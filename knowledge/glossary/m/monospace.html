@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html><head>
+<title>Monospace</title>
+<meta name="topic" content="glossary-monospace">
+<meta name="summary" content="Monospace: A font whose characters have equal width.">
+<meta name="keywords" content="glossary-monospace, Monospace, fixed-width font">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="glossary">
+<meta name="parent" content="glossary/m/index.html">
+<meta name="kind" content="glossary">
+<meta name="skills" content="">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A–Z</a> / <a href="glossary/m/index.html">Terms beginning with M</a> / Monospace</p></nav>
+
+<p>A typeface in which every character occupies the exact same horizontal width.</p>
+<section data-level="novice"><p>In books and websites a narrow letter like i takes less space than w. A monospace font works like a typewriter or graph paper: every character gets an identical box. Columns of numbers, code indentation and text tables then line up cleanly down the page.</p></section>
+<section data-level="learner"><p>Terminal emulators, code editors and tools such as <code>ls -l</code> rely on uniform advance widths for alignment without tab stops. Programming monospace fonts often distinguish easily confused characters such as 0 and O, and some add coding ligatures for operators like !=; those joins keep the underlying characters and cell count. Gap-filling glyphs and icons must also be given one-cell widths.</p><details class="q"><summary><i>Why does a table of numbers printed in a terminal misalign when pasted into a word processor?</i></summary><p>A proportional font gives digits, spaces and punctuation different widths, so equal numbers of spaces no longer produce equal offsets.</p></details></section>
+<section data-level="expert"><p>Fonts set uniform <code>hmtx</code> advances across their core glyphs and usually flag <code>isFixedPitch</code> in <code>post</code> and proportion 9 in OS/2. Edge cases include double-width CJK characters occupying two terminal cells, combining marks with zero advance, emoji sequences and fallback glyphs whose height or baseline differs from the primary face. Terminals must clip, scale or allow overflow when a fallback breaks the cell assumption.</p></section>
+<p><a href="glossary/index.html">All glossary terms</a>; <a href="bibliography/index.html">reference sources</a>.</p>
+<h2>Learn more</h2><ul><li><a href="desktop/typography/index.html">Typography</a></li></ul>
+</body></html>

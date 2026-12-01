@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Algorithm analysis</title>
+<meta name="kind" content="explanation">
+<meta name="skills" content="algorithms.novice, algorithms.learner, algorithms.expert">
+<meta name="topic" content="algorithm-analysis-overview">
+<meta name="summary" content="Learn how to measure and categorize algorithms by running time and memory use, and why growth rates matter more than stopwatch numbers.">
+<meta name="keywords" content="algorithm analysis, time complexity, space complexity, big-o, running time, memory, growth rate">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="systems">
+<meta name="parent" content="algorithms/index.html">
+<meta name="paths" content="algorithm-analysis:1">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="systems/index.html">Systems and computing</a> / <a href="algorithms/index.html">Important algorithms for modern computing</a> / Algorithm analysis</p></nav>
+
+<p>Algorithm analysis predicts how much time and memory a method needs as its input grows. It helps you compare approaches before a slow one meets a huge <a href="glossary/f/file.html">file</a>.</p>
+
+<section data-level="novice">
+<h2>Why counting steps matters</h2>
+<p>Two methods can solve the same problem, but one may become unusably slow when the input gets large. A stopwatch reports one run; analysis describes the pattern behind many runs.</p>
+<h3>Why it matters</h3>
+<p>Choosing a method that grows gently means your program still works when a list grows from a hundred items to a million. Choosing one that grows quickly can turn a small delay into hours.</p>
+<h3>How to think about it</h3>
+<p>Imagine finding a name in a phone book. Reading every page works, but splitting the book in half again and again works much better as the book thickens. Analysis gives names to those two strategies.</p>
+<h3>New words</h3>
+<dl>
+<dt><dfn><a href="glossary/t/time-complexity.html">Time complexity</a></dfn></dt><dd>How the work grows as the input grows.</dd>
+<dt><dfn><a href="glossary/s/space-complexity.html">Space complexity</a></dfn></dt><dd>How much memory the method needs as the input grows.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Input size, cases and growth</h2>
+<p><strong>Goal:</strong> use a table of step counts to explain why the worst case matters.</p>
+<tam-sandbox
+  title="Try it: find the slowest search"
+  prompt="you@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="pipes"
+  goal="Show the searches that take ten steps">
+  <tam-fs>
+<dir name="/home/alex">
+      <file name="steps.txt" size="84">target-first steps=1
+target-middle steps=5
+target-last steps=10
+not-present steps=10</file>
+    </dir>
+  </tam-fs>
+    <tam-cmd match="cat steps.txt" hint="Four searches, four different amounts of work. Now narrow to the largest count.">
+      <out>target-first steps=1</out>
+      <out>target-middle steps=5</out>
+      <out>target-last steps=10</out>
+      <out>not-present steps=10</out>
+    </tam-cmd>
+    <tam-cmd match="grep 10 steps.txt" goal="true" hint="Both lines scan all ten items. That is the worst case for this list.">
+      <out>target-last steps=10</out>
+      <out>not-present steps=10</out>
+    </tam-cmd>
+  <tam-init>Try: cat steps.txt, then grep 10 steps.txt</tam-init>
+  <tam-hint after="1">Type grep 10 steps.txt to keep only the slowest searches.</tam-hint>
+  <tam-fallback>Try cat steps.txt, or grep 10 steps.txt (or type help).</tam-fallback>
+</tam-sandbox>
+
+<h3>What just happened</h3>
+<p>The first target was found after one check, but finding the last item and finding no item both took ten checks. Analysis usually reports how the count grows with <code>n</code>, not the lucky first run. The table is sample data for a ten-item list, not a <a href="glossary/m/measurement.html">measurement</a> from your machine.</p>
+<h3>Try it</h3>
+<p>Run <code>head -n 1 steps.txt</code>. Predict which row would change if the list grew to a thousand items: the happy first row stays small, while the last and missing rows grow with the list.</p>
+<h3>If it goes wrong</h3>
+<dl>
+<dt>The grep command finds nothing.</dt><dd>Check the spacing and type grep 10 steps.txt exactly. The count is plain text, not a calculation.</dd>
+<dt>I expected four output lines.</dt><dd>The goal rule keeps only lines containing 10. Use cat steps.txt to see all four rows.</dd>
+</dl>
+<section class="quiz">
+<h3>Check yourself</h3>
+<p>Decide your answer before you reveal it.</p>
+<details class="q">
+<summary><i>Why is worst-case analysis common?</i></summary>
+<p>It gives a guarantee: no input of that size needs more work. That matters when a slow run would be unacceptable, even if typical inputs are easier.</p>
+</details>
+<details class="q">
+<summary><i>Does a stopwatch result replace analysis?</i></summary>
+<p>No. A stopwatch records one machine and one input. Analysis explains how the work grows when either changes.</p>
+</details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>Reference: models and limits</h2>
+<h3>Reference</h3>
+<table>
+<tr><th>Concept</th><th>Purpose</th><th>Caveat</th></tr>
+<tr><td><a href="glossary/a/asymptotic-notation.html">Asymptotic notation</a></td><td>Describe growth as n becomes large</td><td>Ignores constants and lower-order terms</td></tr>
+<tr><td>Cost model</td><td>Define what counts as one step</td><td>RAM, bit and I/O models can disagree</td></tr>
+<tr><td>Empirical measurement</td><td>Observe real runtime and memory</td><td>Depends on hardware, compiler, input and cache</td></tr>
+</table>
+<h3>How it works</h3>
+<p>Analysis fixes a cost model, counts the model's steps as a function of input size, then simplifies with <a href="glossary/b/big-o-notation.html">Big-O notation</a> and related notations. It yields machine-independent growth trends, not exact seconds. Define <code>n</code> explicitly: a list's length, a number's bits, a graph's vertices plus edges, and an image's pixels lead to different bounds.</p>
+<h3>Edge cases and failure modes</h3>
+<ul>
+<li>For small n, constants dominate; a method with a worse bound can win.</li>
+<li>Memory hierarchy effects can outweigh operation counts.</li>
+<li>Amortized bounds describe sequences, not one isolated call.</li>
+<li>Average-case bounds depend on an input distribution that may not hold.</li>
+</ul>
+<h3>Sources</h3>
+<p><a href="https://en.wikipedia.org/wiki/Analysis_of_algorithms">Analysis of algorithms</a>; Cormen, Leiserson, Rivest and Stein, <em>Introduction to Algorithms</em>.</p>
+
+<h3>Related reading</h3>
+<p>Follow these links for definitions, sources and onward steps: <a href="algorithms/time-complexity.html">Time complexity and Big-O notation</a>, <a href="algorithms/space-complexity.html">Space complexity and memory use</a>, <a href="algorithms/measuring-performance.html">Measuring algorithm performance</a>, <a href="paths/algorithm-analysis.html">Analyzing algorithms</a>.</p>
+</section>
+
+<h2>Where next</h2>
+<ul>
+<li><a href="algorithms/time-complexity.html">Time complexity and Big-O notation</a> &mdash; categorize running-time growth.</li>
+<li><a href="algorithms/space-complexity.html">Space complexity and memory use</a> &mdash; categorize memory growth.</li>
+<li><a href="algorithms/measuring-performance.html">Measuring algorithm performance</a> &mdash; measure real implementations.</li>
+<li><a href="paths/algorithm-analysis.html">Analyzing algorithms</a> &mdash; follow the full series.</li>
+</ul>
+</body>
+</html>

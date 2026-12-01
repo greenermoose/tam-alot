@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Measuring algorithm performance</title>
+<meta name="kind" content="explanation">
+<meta name="skills" content="algorithms.novice, algorithms.learner, algorithms.expert">
+<meta name="topic" content="measuring-algorithm-performance">
+<meta name="summary" content="Learn how to measure real algorithm performance with benchmarks and profiling, and how to interpret results alongside asymptotic analysis.">
+<meta name="keywords" content="benchmarking, profiling, performance, runtime, memory, wall clock, cpu time, algorithm analysis">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="systems">
+<meta name="parent" content="algorithms/index.html">
+<meta name="prereqs" content="space-complexity">
+<meta name="paths" content="algorithm-analysis:4">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="systems/index.html">Systems and computing</a> / <a href="algorithms/index.html">Important algorithms for modern computing</a> / Measuring algorithm performance</p></nav>
+
+<p>Measurement shows how long code really takes on a particular machine. It complements analysis, because theory predicts growth while a benchmark records one run.</p>
+
+<section data-level="novice">
+<h2>Stopwatch and map</h2>
+<p>A benchmark times a piece of work. Profiling looks for the parts that take the most time. Both give evidence about a real <a href="glossary/p/program.html">program</a>, but only for the inputs and machine used.</p>
+<h3>Why it matters</h3>
+<p>A change that looks clever on paper may lose to cache effects or a <a href="glossary/l/library.html">library</a> call. Measuring tells you whether the change actually helped.</p>
+<h3>How to think about it</h3>
+<p>Analysis is a map of the roads; a benchmark is one trip with a stopwatch. You need both to choose a route and to know how the trip went.</p>
+</section>
+
+<section data-level="learner">
+<h2>Read a benchmark table</h2>
+<p><strong>Goal:</strong> spot a doubling pattern in sample timings and say what it does not prove.</p>
+<tam-sandbox
+  title="Try it: check the doubling pattern"
+  prompt="you@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="pipes"
+  goal="Show the largest sample timing">
+  <tam-fs>
+<dir name="/home/alex">
+      <file name="bench.txt" size="57">100000 2.31 ms
+200000 4.62 ms
+400000 9.10 ms</file>
+    </dir>
+  </tam-fs>
+    <tam-cmd match="cat bench.txt" hint="The input doubles on each row. What happens to the time?">
+      <out>100000 2.31 ms</out>
+      <out>200000 4.62 ms</out>
+      <out>400000 9.10 ms</out>
+    </tam-cmd>
+    <tam-cmd match="grep 400000 bench.txt" goal="true" hint="Correct: four times the input takes about four times the time here.">
+      <out>400000 9.10 ms</out>
+    </tam-cmd>
+  <tam-init>Try: cat bench.txt, then grep 400000 bench.txt</tam-init>
+  <tam-hint after="1">Type grep 400000 bench.txt for the last row.</tam-hint>
+  <tam-fallback>Try cat bench.txt, or grep 400000 bench.txt (or type help).</tam-fallback>
+</tam-sandbox>
+
+<h3>What just happened</h3>
+<p>The sample input doubles from 100000 to 400000 and the time roughly quadruples, matching a linear-looking cost over this tiny range. These numbers are sample output, not timings from your machine; one short run cannot establish a general bound.</p>
+<h3>Try it</h3>
+<p>Run <code>grep 200000 bench.txt</code>. The time is about twice the first row, which is the pattern you would expect from a single pass over the input.</p>
+<h3>If it goes wrong</h3>
+<dl>
+<dt>The numbers are not from my computer.</dt><dd>Correct. They are sample data chosen to show a pattern. The sandbox does not benchmark your machine.</dd>
+<dt>grep returned nothing.</dt><dd>Type grep 400000 bench.txt exactly, including the six digits.</dd>
+</dl>
+<section class="quiz">
+<h3>Check yourself</h3>
+<p>Decide your answer before you reveal it.</p>
+<details class="q">
+<summary><i>Why not trust a single timing?</i></summary>
+<p>Background work, caching and clock resolution can change one run. Repeat measurements and report variation.</p>
+</details>
+<details class="q">
+<summary><i>What does this table tell you about 10 million items?</i></summary>
+<p>Very little on its own. It covers three small inputs; you need wider data and analysis before extrapolating.</p>
+</details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>Reference: trustworthy measurement</h2>
+<h3>Reference</h3>
+<table>
+<tr><th>Tool</th><th>Question</th><th>Pitfall</th></tr>
+<tr><td><a href="https://en.wikipedia.org/wiki/Benchmark_(computing)">Benchmark</a></td><td>How long does a workload take?</td><td>Unrepresentative inputs</td></tr>
+<tr><td><a href="https://en.wikipedia.org/wiki/Profiling_(computer_programming)">Profiler</a></td><td>Where is time spent?</td><td>Observer overhead</td></tr>
+<tr><td>Hardware counters</td><td>Why is it slow?</td><td>Needs careful interpretation</td></tr>
+</table>
+<h3>How it works</h3>
+<p>Warm up the code, repeat runs, and report a median or distribution rather than one number. Keep the input realistic, pin the build, and separate setup from measured work. Compare against a cost model so a surprising result points to a hypothesis, not a guess.</p>
+<h3>Edge cases and failure modes</h3>
+<ul>
+<li>Turbo boost and thermal throttling change clocks during a run.</li>
+<li>Compiler optimisations can remove work whose result is unused.</li>
+<li>Cache warmth can dominate small benchmarks.</li>
+<li>Profiler sampling can miss short, frequent events.</li>
+</ul>
+<h3>Sources</h3>
+<p><a href="algorithms/algorithm-analysis.html">Algorithm analysis</a>; <a href="paths/algorithm-analysis.html">Analyzing algorithms</a>.</p>
+
+<h3>Related reading</h3>
+<p>Follow these links for definitions, sources and onward steps: <a href="algorithms/sorting-algorithms.html">Sorting algorithms</a>.</p>
+</section>
+
+<h2>Where next</h2>
+<ul>
+<li><a href="algorithms/algorithm-analysis.html">Algorithm analysis</a> &mdash; revisit the big picture.</li>
+<li><a href="algorithms/sorting-algorithms.html">Sorting algorithms</a> &mdash; apply analysis to a familiar family.</li>
+<li><a href="paths/algorithm-analysis.html">Analyzing algorithms</a> &mdash; follow the full series.</li>
+</ul>
+</body>
+</html>

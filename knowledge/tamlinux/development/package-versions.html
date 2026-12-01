@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Keeping track of software versions</title>
+<meta name="topic" content="package-versions">
+<meta name="summary" content="How Tamlinux specifies, pins, and verifies package versions across component releases and system assemblies">
+<meta name="keywords" content="package-versions, packages, assembly, tamlinux-packages, flake, flake.lock, pinning, bill of materials, bom, versioning, dependencies, nixpkgs, components, cultivar">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="tamlinux">
+<meta name="parent" content="tamlinux/development/index.html">
+<meta name="prereqs" content="ecosystem, packaging">
+<meta name="kind" content="how-to">
+<meta name="skills" content="software.novice, software.learner, software.expert">
+<meta name="paths" content="diagnose-from-principles:5, how-software-runs:4, understand-design:5">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="tamlinux/index.html">Tamlinux</a> / <a href="tamlinux/development/index.html">Developing Tamlinux</a> / Keeping track of software versions</p></nav>
+
+<p>A version name can identify a whole cultivar, a component binary, a corpus or an exact pinned source in a recorded delivery.</p>
+<h2>Before this</h2><p><a href="tamlinux/components.html">Understanding the whole system</a> · <a href="systems/packages/packaging.html">How software is delivered</a></p>
+<p>A Tamlinux release has its own version, and the tools that make it up have their own versions. Recording the exact choices makes it possible to identify and reproduce a release.</p>
+
+<section data-level="novice">
+<h2>What does a package version name?</h2>
+<p>A version identifier pins down the exact edition of a program or workstation release. On Tamlinux, both the overall workstation cultivar and individual components carry explicit version numbers tied to recorded source revisions.</p>
+<h3>Why it matters</h3>
+<p>An <a href="glossary/o/operating-system.html">operating system</a> should be reproducible and free from silent drift. Knowing whether you are running a released version or a development build prevents troubleshooting the wrong code and ensures every fix is verified against the exact source.</p>
+<h3>How to think about it</h3>
+<p>Think of a cultivar version like the edition number on a book&apos;s cover, and component versions like the individual chapter revision numbers listed on the copyright page.</p>
+<h3>New words</h3>
+<dl>
+<dt><a href="glossary/c/cultivar.html">Cultivar</a></dt>
+<dd>The named Tamlinux product release representing a cohesive set of workstation milestones.</dd>
+<dt><a href="glossary/a/assembly-tamlinux.html">Assembly</a></dt>
+<dd>The recorded bill of materials specifying the exact source revisions of Tamlinux components for a candidate.</dd>
+<dt><a href="glossary/p/package.html">Package</a></dt>
+<dd>A bundled piece of software with metadata recording its version and installed files.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Read four decoupled versions</h2>
+<p><strong>Goal:</strong> match each version line in a fixed report to its component</p>
+
+<tam-sandbox
+  title="Try it: inspect version metadata"
+  prompt="you@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="all"
+  goal="Print a fixed tam version report">
+   <tam-fs>
+    <dir name="/home/alex">
+      <file name="notes.txt" size="20">Practice notes.</file>
+    </dir>
+  </tam-fs>
+   <tam-cmd match="tam --version" goal="true" hint="Command and corpus versions advance on separate schedules.">
+    <out>tam command 0.48.1 (dev 4788787)
+knowledge corpus 0.59.0 (dev 4788787)
+libtam 0.4.0
+Tamlinux cultivar KBN WB 0.6.1</out>
+  </tam-cmd>
+  <tam-cmd match="type -a tam" hint="A local override appears before the packaged binary.">
+    <out>/home/alex/.local/bin/tam
+/usr/bin/tam</out>
+  </tam-cmd>
+  <tam-init>A fixed report separates command, corpus, library and cultivar versions.</tam-init>
+   <tam-hint after="1">Command and corpus versions advance on separate schedules.</tam-hint>
+  <tam-hint after="2">A local override appears before the packaged binary.</tam-hint>
+  <tam-fallback>Type tam --version, or type help.</tam-fallback>
+</tam-sandbox>
+<h3>What just happened</h3>
+<p>The four lines name distinct tiers: the C <a href="glossary/c/command.html">command</a>, the HTML corpus, libtam and the workstation cultivar. The output shown in this sandbox is a sample from fixed teaching data, not a reading from your machine. A (dev ...) suffix indicates a user-local build in this teaching sample.</p>
+<h3>Try it</h3>
+<p>Read the type rule and explain which executable a new shell would start.</p>
+<h3>If it goes wrong</h3>
+<p>If the command and corpus versions differ, that is expected; documentation can change without recompiling the binary.</p>
+<section class="quiz">
+<h3>Check yourself</h3>
+<details class="q"><summary><i>Why are command and corpus versions independent?</i></summary><p>Pages can be revised without rebuilding the C executable.</p></details>
+</section>
+</section>
+<section data-level="expert">
+<h2>The step-by-step lifecycle from development to release</h2>
+
+<h3>Reference</h3>
+
+<table>
+<tr><th>Tier / Component</th><th>Source of Truth</th><th>Declared In</th><th>Promotion Gate</th></tr>
+<tr><td><code>tam</code> command binary</td><td><code>TAM_COMMAND_VERSION</code></td><td><code>src/version.h</code></td><td>Tests pass (<code>make test-command</code>); fast-forward dev</td></tr>
+<tr><td><code>tam</code> knowledge corpus</td><td>Corpus version string</td><td><code>knowledge/version</code></td><td>Lint and guide tests pass (<code>make corpus-and-test</code>)</td></tr>
+<tr><td><code>libtam</code> shared library</td><td>Library version</td><td><code>include/tam.h</code>, <code>meson.build</code></td><td><a href="glossary/a/abi.html">ABI</a> compliance and test suite pass</td></tr>
+<tr><td><code>tamlinux</code> desktop / plugins</td><td>Product version</td><td><code>tamlinux/VERSION</code></td><td><a href="glossary/q/quickshell.html">Quickshell</a> syntax checks and plugin unit tests</td></tr>
+<tr><td>Source lock &amp; delivery</td><td>Pinned component revisions</td><td>Component lock &amp; staged manifest</td><td><code>make preflight</code>, staged <a href="glossary/s/sha-256.html">SHA-256</a> manifest, and isolated root tests</td></tr>
+<tr><td>Tamlinux cultivar</td><td>Cultivar name &amp; milestone</td><td><code>VERSION</code> in packages repo</td><td>Explicit developer instruction (Test, Run, Release)</td></tr>
+</table>
+
+<h3>How it works</h3>
+
+<p>Advancing software through the Tamlinux lifecycle follows four structured phases:</p>
+
+<ol>
+<li><strong>Component Development and Override:</strong>
+Work in the component checkout on the <code>dev</code> branch. Install a development build directly into the user prefix:
+Because <code>~/.local/bin</code> sits first on the shell <code>PATH</code>, this binary immediately overrides the packaged version for interactive testing without root privileges or modifying system files.</li>
+
+<li><strong>Component Verification, Version Bump, and Commit:</strong>
+Verify all unit, integration, and guide tests pass (<code>make test</code>). Bump the component version in source:
+<ul>
+<li><a href="glossary/b/binary.html">Binary</a> version: <code>src/version.h</code> (<code>TAM_COMMAND_VERSION</code>).</li>
+<li>Corpus version: <code>knowledge/version</code>, its only source. A corpus release changes no command source.</li>
+</ul>
+Record AI-assisted work in <code>work/</code> following <code>AI-BLAME.md</code> (not <code>AI_PROVENANCE.md</code>). Commit only your claimed paths (<code>git commit -m '...' -- &lt;paths&gt;</code>) and push to <code>dev</code> on GitHub. Note the resulting commit hash.</li>
+
+<li><strong>Pinning and Staging a Candidate:</strong>
+Update the component lock to the exact pushed commit hashes, run <code>make preflight</code> and <code>make</code> from the <code>tamlinux</code> checkout to build the complete workstation stage in private staging, and record the resulting manifest digest and candidate version.</li>
+
+<li><strong>Promotion to Test, Run, and Dev Override Cleanup:</strong>
+<table>
+<tr><td><strong>Test</strong></td><td>On the developer's explicit "Test" instruction, promote the candidate commit to the <code>test</code> branch (fast-forward only). Install the recorded candidate stage on the target host following the approved deployment procedure.</td></tr>
+<tr><td><strong>Clean up the dev override</strong></td><td>Right after the deploy that delivers the pinned version, remove the development override: Confirm <code>type -a tam</code> points back to <code>/usr/bin/tam</code>.</td></tr>
+<tr><td><strong>Run</strong></td><td>After thorough daily-driver testing, on the developer's explicit "Run" instruction, promote the exact same tested commit to <code>main</code> and promote the identical verified stage to Run.</td></tr>
+<tr><td><strong>Release</strong></td><td>When all planned steps for the version are accepted, tag the release on GitHub with release notes on the developer's explicit "Release" instruction.</td></tr>
+</table>
+</li>
+</ol>
+
+<h3>Why Tamlinux chose this</h3>
+
+<p>Separating product cultivar milestones from independent component versions enables fast, focused iteration on individual utilities without triggering massive system-wide builds. Pinning components via exact Git commit hashes and staged SHA-256 manifests eliminates runtime drift, guaranteeing that any developer or machine building a candidate produces identical software. Placing local development builds first on <code>PATH</code> allows safe, unprivileged testing while maintaining pristine package integrity in the rootstock.</p>
+<p><strong>Further reading in this topic:</strong> <a href="glossary/r/rootstock.html">rootstock</a> · <a href="tamlinux/design/distros.html">distributions and rootstocks</a> · <a href="glossary/b/bom.html">BOM</a> · <a href="glossary/g/git.html">Git</a>.</p>
+</section>
+
+<h2>Sources and further reading</h2><ul><li><a href="bibliography/deployment.html">Tamlinux package deployment contract</a></li></ul>
+</body>
+</html>

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Network, Messaging, and Identity Security Protocols</title>
+<meta name="kind" content="explanation">
+<meta name="skills" content="cryptography.novice, cryptography.learner, cryptography.expert, security.expert">
+<meta name="topic" content="security-protocols">
+<meta name="summary" content="WireGuard (Noise), IPsec, Signal (X3DH and Double Ratchet), Kerberos, OAuth 2.0/OIDC, DNSSEC, FIDO2/WebAuthn, and formal protocol verification">
+<meta name="keywords" content="wireguard, noise, ipsec, signal, double ratchet, x3dh, kerberos, oauth2, oidc, jwt, dnssec, fido2, webauthn, dolev-yao, proverif">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="security">
+<meta name="parent" content="security/protocols/index.html">
+<meta name="prereqs" content="ssh-protocol">
+<meta name="paths" content="security-protocols-and-access-control:8">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="security/index.html">Security</a> / <a href="security/protocols/index.html">Secure protocols</a> / Network, Messaging, and Identity Security Protocols</p></nav>
+
+<p>Security protocols wrap familiar tasks such as remote access, messaging and logins in rules that protect confidentiality, integrity and identity in different ways.</p>
+
+<section data-level="novice">
+<h2>Different security tools for different jobs</h2>
+<p>TLS and SSH protect individual connections, but computers also need to encrypt entire network tunnels (VPNs), protect private chat messages even when servers are hacked, verify internet domain names (<dfn><a href="glossary/d/dns.html">DNS</a></dfn>), and let you sign in to websites with a hardware security key instead of a password.</p>
+
+<h3>Why it matters</h3>
+<p>Each environment has different rules: a chat app must work even when your friend's phone is turned off; a VPN must recover instantly when your laptop switches from <a href="glossary/w/wi-fi.html">Wi-Fi</a> to a phone hotspot; and a login system must verify your identity without giving every website your password.</p>
+
+<h3>How to think about it</h3>
+<p>Think of protocols as specialized vehicles built from the same engine parts (hashes, symmetric <a href="glossary/a/aead.html">AEAD</a> ciphers, and public-key signatures): WireGuard is a stripped-down armored courier carrying <a href="glossary/i/ip.html">IP</a> packets; the Signal protocol shreds and replaces its keys after every single text message; and FIDO2 is a physical badge that signs a unique challenge for each website so phishing pages cannot reuse it.</p>
+
+<h3>New words</h3>
+<dl>
+<dt><dfn><a href="glossary/f/fido.html">FIDO2</a></dfn></dt>
+<dd>An open standard using hardware-backed public/private keys so websites and machines verify you without passwords.</dd>
+<dt><dfn><a href="glossary/d/digital-signature.html">Digital signature</a></dfn></dt>
+<dd>A cryptographic proof used by <a href="glossary/d/dnssec.html">DNSSEC</a>, FIDO2, and tokens to verify who issued a record or challenge.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Check readiness for three protocol families</h2>
+<p><strong>Goal:</strong> read sample readiness lines for WireGuard, FIDO2 and DNS security.</p>
+<p><strong>Before you start:</strong> The sandbox is a local model. <a href="glossary/c/command.html">Command</a> replies here are authored sample output, not readings from your machine. Nothing you type changes your system.</p>
+<h3>Sandbox</h3>
+<tam-sandbox
+  title="Worked example: protocol readiness clues"
+  prompt="you@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="flags"
+  goal="Find WireGuard in the sample readiness list">
+  <tam-fs>
+    <dir name="/home/alex">
+      <file name="clues.txt">wireguard: kernel module available
+wg: command available
+fido2-token: command available
+pam_u2f.so: present
+dnssec: supported by resolver</file>
+    </dir>
+  </tam-fs>
+    <tam-cmd match="grep wireguard clues.txt" goal="true" hint="Try grep wireguard clues.txt first.">
+      <out>wireguard: kernel module available</out>
+    </tam-cmd>
+    <tam-cmd match="grep fido2 clues.txt" hint="FIDO2 needs both a token tool and PAM integration for prompt use.">
+      <out>fido2-token: command available</out>
+      <out>pam_u2f.so: present</out>
+    </tam-cmd>
+    <tam-cmd match="grep dnssec clues.txt" hint="DNSSEC validation depends on the resolver, not just the domain.">
+      <out>dnssec: supported by resolver</out>
+    </tam-cmd>
+  <tam-init>Sample readiness: WireGuard, FIDO2 and DNSSEC clues.</tam-init>
+  <tam-hint after="1">Try grep wireguard clues.txt first.</tam-hint>
+  <tam-hint after="2">Now try grep fido2 clues.txt for the token tool.</tam-hint>
+  <tam-fallback>Try grep wireguard clues.txt, grep fido2 clues.txt or grep dnssec clues.txt (or type help).</tam-fallback>
+</tam-sandbox>
+<h3>What just happened</h3>
+<p>The prepared lines show three separate families: a VPN protocol, a hardware <a href="glossary/a/authentication.html">authentication</a> path and DNS validation. The <code>grep</code> replies come from the prepared file. On a real machine availability depends on the kernel and installed packages.</p>
+<h3>Try it</h3>
+<p>Use <code>cat clues.txt</code> to see every line. Each protocol answers a different question: protect a link, prove a user, or protect name answers.</p>
+<h3>If it goes wrong</h3>
+<dl>
+<dt>The sandbox does not answer a command</dt><dd>Type <code>help</code> to see the simulated commands, or use the command in the goal exactly as written. Press Esc to close the sandbox.</dd>
+<dt>A file looks empty or missing</dt><dd>Use <code>ls</code> to list the prepared files, then <code>cat clues.txt</code> (or the named file above) to see the exact text.</dd>
+</dl>
+<section class="quiz"><h3>Check yourself</h3>
+<details class="q"><summary><i>Why is DNSSEC different from HTTPS?</i></summary><p>DNSSEC authenticates DNS records; HTTPS authenticates and protects the web connection after an address is known.</p></details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>WireGuard, Signal Double Ratchet, Kerberos, <a href="glossary/o/oidc.html">OIDC</a>, and formal verification</h2>
+<p><strong>Reference:</strong> advanced protocol design balances latency, statefulness, compromise recovery, and formal verifiability under active network adversaries.</p>
+
+<table>
+<tr><th>Protocol</th><th>Core Primitives</th><th>Key Security Properties</th></tr>
+<tr><td>WireGuard (Noise_IKpsk2)</td><td>Curve25519, ChaCha20-Poly1305, BLAKE2s</td><td>1-<a href="glossary/r/rtt.html">RTT</a> mutual auth, identity hiding, DoS cookie, ~4k LoC</td></tr>
+<tr><td>Signal (<a href="glossary/x/x3dh.html">X3DH</a> + Double Ratchet)</td><td>X25519, Ed25519/XEdDSA, HKDF, AES-<a href="glossary/g/gcm.html">GCM</a>/<a href="glossary/h/hmac.html">HMAC</a></td><td>Asynchronous key agreement, forward secrecy + post-compromise security</td></tr>
+<tr><td>Kerberos v5</td><td>Symmetric AEAD (<a href="glossary/a/aes-256.html">AES-256</a>-<a href="glossary/c/cts-hmac.html">CTS-HMAC</a>-SHA384)</td><td>Trusted <a href="glossary/k/kdc.html">KDC</a> / <a href="glossary/t/tgt.html">TGT</a>, mutually authenticated intranet SSO</td></tr>
+<tr><td><a href="glossary/o/oauth.html">OAuth</a> 2.0 + OIDC + <a href="glossary/p/pkce.html">PKCE</a></td><td>TLS 1.3 + <a href="glossary/s/sha-256.html">SHA-256</a> code challenge + <a href="glossary/j/jws.html">JWS</a>/EdDSA</td><td>Delegated authorization &amp; federated identity; PKCE stops code interception</td></tr>
+<tr><td>DNSSEC / <a href="glossary/r/rpki.html">RPKI</a></td><td>ECDSA P-256 / Ed25519 signatures over RRsets / ROAs</td><td>Origin authenticity &amp; integrity of DNS / <a href="glossary/b/bgp.html">BGP</a> prefix-to-AS bindings</td></tr>
+</table>
+
+<h3>How it works: protocol mechanics and formal models</h3>
+<p><strong>WireGuard &amp; the Noise Protocol Framework:</strong> WireGuard instantiates <code>Noise_IKpsk2</code>: the initiator already knows the responder's static Curve25519 key <code>S_r</code>, performs ephemeral-static and ephemeral-ephemeral DH (<code>es</code>, <code>ee</code>, <code>ss</code>, optional <code>psk</code>) mixed into chaining key <code>ck</code> and transcript hash <code>h</code> via BLAKE2s, and sends a single 148-byte initiation packet. A stateless responder under flood sends an encrypted <a href="glossary/m/mac2.html">MAC2</a> cookie before allocating state.</p>
+<p><strong>Signal Protocol (X3DH &amp; Double Ratchet):</strong> To message an offline peer, X3DH combines four DH values between identity keys <code>(IK_A, IK_B)</code>, signed prekey <code>SPK_B</code>, one-time prekey <code>OPK_B</code>, and ephemeral <code>EK_A</code>. Afterward, the <strong>Double Ratchet</strong> advances a symmetric-key <a href="glossary/k/kdf.html">KDF</a> chain per message (providing per-message <em>forward secrecy</em>) and performs a new DH ratchet step whenever message direction reverses (providing <em>post-compromise security</em> / self-healing after a temporary state leak).</p>
+<p><strong><a href="glossary/o/oauth.html">OAuth</a> 2.0 / OIDC &amp; JWT Pitfalls:</strong> Public clients use <a href="glossary/a/authorization.html">Authorization</a> Code flow with <strong>PKCE</strong> (sending <code>SHA-256(code_verifier)</code> so an intercepted authorization code cannot be redeemed). <a href="glossary/j/json.html">JSON</a> Web Tokens (JWTs) fail catastrophically when libraries trust the unverified <code>alg</code> header (<code>"alg": "none"</code> bypass or <a href="glossary/r/rsa.html">RSA</a>-vs-HMAC key-confusion where an HMAC check uses the server's public RSA key).</p>
+<p><strong>Formal Protocol Verification:</strong> Protocols are analyzed under the <strong>Dolev–Yao adversary model</strong> (attacker controls the entire network—intercepting, replaying, and synthesizing messages—while cryptography is idealized as black-box algebra). Automated tools such as <strong>ProVerif</strong> (applied pi-calculus) and <strong>Tamarin Prover</strong> (multiset rewriting) symbolically prove secrecy and injective agreement or discover subtle multi-session reflection and downgrade counterexamples.</p>
+
+<h3>Edge cases and failure modes</h3>
+<ul>
+<li><strong>Triple-ratchet / out-of-order skipped keys in Signal:</strong> Storing skipped message keys for out-of-order UDP/mobile delivery creates a bounded window where a device compromise could decrypt recent skipped messages unless caps and deletion policies are enforced.</li>
+<li><strong>Needham–Schroeder / Kerberos clock &amp; KDC trust:</strong> The KDC is a total single point of compromise (Golden Ticket attacks if the <code>krbtgt</code> key leaks), and replay caches must cover the full clock-skew window.</li>
+</ul>
+
+
+
+<h3>Sources</h3>
+<ul>
+<li><cite data-ref="boneh-shoup"><a href="bibliography/boneh-shoup.html">A Graduate Course in Applied Cryptography</a></cite> (Chapters 21–22: Key exchange, Signal/Noise concepts, authentication protocols).</li>
+</ul>
+</section>
+
+<h2>Related reading</h2>
+<ul>
+<li><a href="glossary/t/tls.html">TLS</a></li>
+<li><a href="glossary/s/ssh.html">SSH</a></li>
+<li><a href="glossary/v/vpn.html">VPN</a></li>
+<li><a href="security/protocols/ssh-protocol.html">The SSH Protocol Internals</a></li>
+<li><a href="glossary/u/udp.html">UDP</a></li>
+<li><a href="glossary/p/pam.html">PAM</a></li>
+<li><a href="glossary/j/jwt.html">JWT</a></li>
+<li><a href="glossary/k/kerberos.html">Kerberos</a></li>
+<li><a href="glossary/n/ntp.html">NTP</a></li>
+<li><a href="glossary/p/polkit.html">Polkit</a></li>
+<li><a href="security/hardware-authentication.html">Hardware Security and Privilege Management</a></li>
+<li><a href="glossary/p/pcs.html">PCS</a></li>
+</ul>
+
+
+</body>
+</html>

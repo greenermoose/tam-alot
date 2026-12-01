@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Fixing software while waiting for a lasting fix</title>
+<meta name="topic" content="patches">
+<meta name="summary" content="Carried patches: why Tamlinux publishes fixes on public forks, verifies builds, and retires them automatically">
+<meta name="keywords" content="patches, patch, carried patch, registry, upstream, forks, fork, pkgbuild, local-patches, ignorepkg, retire, pacman, pkgrel">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="tamlinux">
+<meta name="parent" content="tamlinux/development/index.html">
+<meta name="prereqs" content="improve, packaging">
+<meta name="kind" content="how-to">
+<meta name="skills" content="customizing.novice, customizing.learner, customizing.expert">
+<meta name="paths" content="build-and-contribute:7, understand-design:7">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="tamlinux/index.html">Tamlinux</a> / <a href="tamlinux/development/index.html">Developing Tamlinux</a> / Fixing software while waiting for a lasting fix</p></nav>
+
+<p>Carried patches are small rootstock fixes published through a native repository and retired when upstream catches up.</p>
+<h2>Before this</h2><p><a href="tamlinux/development/index.html">Developing Tamlinux</a> · <a href="systems/packages/packaging.html">How software is delivered</a></p>
+<p>A patch is a change made to fix or improve software. Tamlinux may use a temporary fix while waiting for the original project to include it, then remove the temporary fix.</p>
+
+<section data-level="novice">
+<h2>What are carried patches?</h2>
+<p>A carried patch is a small, documented fix that Tamlinux temporarily applies to a third-party package when an upstream bug has not been released yet. Once the upstream project ships the fix, the carried patch is retired automatically.</p>
+<h3>Why it matters</h3>
+<p>Third-party software occasionally suffers critical bugs such as display freezes or crashes. Carrying an explicit, self-retiring patch fixes the problem cleanly without editing system <a href="glossary/f/file.html">files</a> by hand or freezing security updates.</p>
+<h3>How to think about it</h3>
+<p>Think of a carried patch like a clearly tagged temporary bridge over a washed-out section of road: it keeps traffic moving safely, displays a sign explaining why it is there, and comes down the day the permanent road reopens.</p>
+<h3>New words</h3>
+<dl>
+<dt><a href="glossary/c/carried-patch.html">Carried patch</a></dt>
+<dd>A local source code fix maintained and applied to an upstream package until upstream releases an official fix.</dd>
+<dt><a href="glossary/u/upstream.html">Upstream</a></dt>
+<dd>The original authors, maintainers, and official repositories of an open-source project or distribution.</dd>
+<dt><a href="glossary/r/retirement.html">Retirement</a></dt>
+<dd>Removing a carried patch and its local package once upstream includes the fix in an official release.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Read a patch status table</h2>
+<p><strong>Goal:</strong> find a patched package version in a fixed status sample</p>
+
+<tam-sandbox
+  title="Try it: inspect patch status"
+  prompt="you@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="flags"
+  goal="Print two fixed patched package rows">
+   <tam-fs>
+    <dir name="/home/alex">
+      <file name="notes.txt" size="20">Practice notes.</file>
+    </dir>
+  </tam-fs>
+   <tam-cmd match="pacman -Q aquamarine hyprland" goal="true" hint="The decimal release suffix marks a locally patched build.">
+    <out>aquamarine 0.15.1-1.1
+hyprland 0.56.2-4.1</out>
+  </tam-cmd>
+  <tam-cmd match="cat /var/lib/local-patches-upstream/status" hint="The verdict shows whether the local patch is still ahead of upstream.">
+    <out>aquamarine	0.15.1-1.1	extra/0.15.1-1	ok
+hyprland	0.56.2-4.1	extra/0.56.2-4	ok</out>
+  </tam-cmd>
+  <tam-init>A fixed table shows package names, local versions and upstream comparisons.</tam-init>
+   <tam-hint after="1">The decimal release suffix marks a locally patched build.</tam-hint>
+  <tam-hint after="2">The verdict shows whether the local patch is still ahead of upstream.</tam-hint>
+  <tam-fallback>Type pacman -Q aquamarine hyprland, or type help.</tam-fallback>
+</tam-sandbox>
+<h3>What just happened</h3>
+<p>The local version suffix distinguishes a carried patch from the upstream package. The output shown in this sandbox is a sample from fixed teaching data, not a reading from your machine. The status verdict tells you when a patch should be retired; it does not authorise removing it by hand.</p>
+<h3>Try it</h3>
+<p>Read the status rule and identify which column would change when upstream ships a newer release.</p>
+<h3>If it goes wrong</h3>
+<p>Never edit files under /usr to patch a package; use a native package recipe that retires itself.</p>
+<section class="quiz">
+<h3>Check yourself</h3>
+<details class="q"><summary><i>What does ok mean in the status sample?</i></summary><p>The local patch is still ahead of the listed upstream version.</p></details>
+</section>
+</section>
+<section data-level="expert">
+<h2>Fork branch conventions, <a href="glossary/p/pkgbuild.html">PKGBUILD</a> maintenance, and upstream policy</h2>
+
+<h3>Reference</h3>
+
+<table>
+<tr><th>Component</th><th>Path or Convention</th><th>Purpose</th></tr>
+<tr><td>Fork checkout</td><td><code>~/Code/&lt;Upstream&gt;</code></td><td>Public fork (<code>greenermoose/&lt;Upstream&gt;</code>); branch <code>patch/&lt;slug&gt;</code> off release tag.</td></tr>
+<tr><td><a href="glossary/p/patch.html">Patch</a> set tag</td><td><code>patchset/&lt;tag&gt;</code></td><td>Release tag plus all applied patches in order, tagged <code>&lt;tag&gt;-fred.&lt;N&gt;</code>.</td></tr>
+<tr><td>Default branch</td><td><code>fred</code></td><td>Points to latest <code>patchset/&lt;tag&gt;</code> so fork landing page shows patched tree.</td></tr>
+<tr><td>Scratch build</td><td><code>~/pkgs/&lt;pkg&gt;/</code></td><td>Arch PKGBUILD, <code>PKGBUILD.arch-orig</code>, exported patch files, and <code>.SRCINFO</code>.</td></tr>
+<tr><td>Local repo</td><td><code>/var/cache/local-patches/</code></td><td>Published pacman repository owned by user (mode 755), indexed by <code>repo-add</code>.</td></tr>
+<tr><td>Upstream hook</td><td><code>/etc/pacman.d/hooks/50-local-patches-upstream.hook</code></td><td>Runs <code>local-patches-upstream-check</code> after every pacman transaction.</td></tr>
+<tr><td>Public registry</td><td><code>ecosystem-fred-tamlinux</code></td><td>Public registry recording every carried patch, upstream commit, and retirement condition.</td></tr>
+</table>
+
+<h3>How it works</h3>
+
+<p>The complete carried patch lifecycle consists of four stages:</p>
+
+<ol>
+<li><strong>Patch creation on a public fork:</strong> The fix is committed to a branch (<code>patch/&lt;slug&gt;</code>) created directly from the upstream release tag that matches the installed package. The commit message includes the bug description, crash evidence, and retirement criteria.</li>
+<li><strong>Exporting patches and tuning PKGBUILD:</strong> Patches are exported with <code>git format-patch</code> into <code>~/pkgs/&lt;pkg&gt;/</code>. The PKGBUILD increments <code>pkgrel</code> with a decimal suffix (e.g. <code>pkgrel=4.1</code>), appends patches to <code>source=()</code> and <code>b2sums=()</code>, and applies them in <code>prepare()</code> with <code>patch -Np1</code>.</li>
+<li><strong>Building and local publishing:</strong> The package is built as an unprivileged user using <code>makepkg -Cf --noconfirm</code>. The <code>-C</code> flag ensures a clean source directory, preventing already-patched errors. The built <code>.pkg.tar.zst</code> and <code>-debug</code> archives are copied to <code>/var/cache/local-patches/</code> and registered with <code>repo-add</code>.</li>
+<li><strong>Automated retirement detection:</strong> After every package transaction, <code>local-patches-upstream-check</code> runs <code>vercmp</code> against the official distribution mirrors. When upstream releases a version containing the fix, the patch is retired: the local repository files, hook, and status files are deleted, and pacman synchronizes the official upstream build.</li>
+</ol>
+
+<h3>Why Tamlinux chose this</h3>
+
+<p>Public open-source pull request queues face high maintainer fatigue and increasing restrictions, including contributor vouch gates and strict bans on AI-assisted contributions (such as <a href="glossary/h/hyprland.html">Hyprland</a>'s policy). Rather than adding review burden to upstream queues where AI-assisted contributions are unwelcome, Tamlinux publishes each fix where it costs upstream nothing: a clean branch on a public fork based on the upstream release tag, indexed in a public registry. Anyone can inspect, verify, or cherry-pick the change.</p>
+
+<h3>Edge cases</h3>
+
+<ul>
+<li><strong>Building from tarball vs git tree:</strong> Packages must always be built from upstream source tarballs, never raw git repository checkouts. For example, Hyprland bakes its source <code>GIT_COMMIT_HASH</code> into its plugin <a href="glossary/a/abi.html">ABI</a> validation string; building from git alters this hash and breaks all desktop plugins.</li>
+<li><strong>Shared library <a href="glossary/s/soname.html">SONAME</a> preservation:</strong> Carried patches should not alter exported symbol signatures or increment library SONAMEs, as doing so requires rebuilding all dependent packages.</li>
+<li><strong>Partial upgrade risk:</strong> Running <code>pacman -Sy</code> against local repositories without performing a full system upgrade (<code>pacman -Syu</code>) leaves sync databases newer than installed packages. Always upgrade packages cohesively.</li>
+</ul>
+
+<h3>Explore</h3>
+
+<p>Inspect the detailed metadata of a carried package to verify its build origin and patch release suffix:</p>
+
+<h3>Sources</h3>
+
+<ul>
+<li><a href="man:pacman(8)">pacman(8)</a> &mdash; package manager utility.</li>
+<li><a href="man:makepkg(8)">makepkg(8)</a> &mdash; package build utility.</li>
+<li><a href="man:PKGBUILD(5)">PKGBUILD(5)</a> &mdash; Arch Linux package build description file.</li>
+<li><cite data-ref="pacman"><a href="bibliography/pacman.html">pacman manual</a></cite> &mdash; official package management reference.</li>
+<li><a href="https://github.com/greenermoose/ecosystem-fred-tamlinux">greenermoose/ecosystem-fred-tamlinux</a> &mdash; public carried patch registry.</li>
+</ul>
+
+<h3>Improve it</h3>
+
+<p>Carried patch recipes, public fork branches, and retirement criteria are recorded and maintained in the public <code>greenermoose/ecosystem-fred-tamlinux</code> repository.</p>
+<p><strong>Further reading in this topic:</strong> <a href="glossary/r/rootstock.html">rootstock</a> · <a href="glossary/s/scion.html">scion</a>.</p>
+</section>
+
+<h2>Next</h2><p><a href="programming/c/toolchains.html">Native toolchains and multi-agent workflows</a> &mdash; native compilation and sharing one clone between agents.</p>
+<h2>Related</h2><ul><li><a href="systems/packages/packaging.html">Software packaging and delivery</a> &mdash; native package management layers and Tamlinux source installs.</li><li><a href="programming/ai/local-inference.html">Physics of local AI generation</a> &mdash; evaluate memory bandwidth and quantization constraints.</li><li><a href="tamlinux/development/index.html">Extending and improving</a> &mdash; return to the improve track overview.</li></ul>
+</body>
+</html>

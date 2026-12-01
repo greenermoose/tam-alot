@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html><head>
+<title>Raster graphics</title>
+<meta name="topic" content="glossary-raster-graphics">
+<meta name="summary" content="Raster graphics: Images made of a grid of pixels.">
+<meta name="keywords" content="glossary-raster-graphics, raster graphics, bitmap graphics, raster images">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="glossary">
+<meta name="parent" content="glossary/r/index.html">
+<meta name="kind" content="glossary">
+<meta name="skills" content="">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A–Z</a> / <a href="glossary/r/index.html">Terms beginning with R</a> / Raster graphics</p></nav>
+
+<p>Digital images represented as a rectangular grid of colored dots (pixels), such as photographs, screenshots, and web graphics.</p>
+<section data-level="novice"><p>Zoom way in on a digital photo and you will see tiny colored squares—those are pixels. Raster graphics store a picture by recording the color of every square in that grid, which works well for detailed photos and shading, though zooming in too far makes the squares look blocky or blurry.</p></section>
+<section data-level="learner"><p>Unlike vector graphics (such as <a href="glossary/s/svg.html">SVG</a>), which store mathematical paths that scale cleanly to any size, raster formats like <a href="glossary/p/png.html">PNG</a> (lossless) and JPEG or WebP store fixed pixel dimensions. Resizing a raster image in tools like GIMP or ImageMagick requires resampling—blending or inventing pixels—which can soften sharp edges.</p>
+<details class="q"><summary><i>Why does enlarging a raster image make it blurry or blocky, while enlarging an SVG stays crisp?</i></summary><p>A raster file only contains a fixed grid of sampled pixels, so enlarging it forces interpolation between existing samples; an SVG stores geometric equations that are re-rasterized cleanly at the new target resolution.</p></details></section>
+<section data-level="expert"><p>Formally, a raster image is a 2D discrete lattice of samples over color channels (such as sRGB, linear <a href="glossary/r/rgb.html">RGB</a>, or <a href="glossary/y/ycbcr.html">YCbCr</a>) with finite bit depth (8, 10, 16 bits/channel, or half-float <a href="glossary/h/hdr.html">HDR</a>) and optional straight or premultiplied alpha. Resampling applies a reconstruction filter (nearest-neighbor, bilinear, bicubic, or Lanczos) governed by the Nyquist–Shannon sampling theorem: downsampling without a low-pass prefilter causes spatial aliasing (moiré), while bit-depth reduction introduces quantization banding unless dithered.</p></section>
+<p><a href="glossary/index.html">All glossary terms</a>; <a href="bibliography/index.html">reference sources</a>.</p>
+</body></html>

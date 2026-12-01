@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Cryptography and quantum safety</title>
+<meta name="topic" content="cryptography-and-quantum-safety">
+<meta name="summary" content="Build from zero prior knowledge to modern symmetric ciphers, SHA hashes, public-key math, and post-quantum cryptography.">
+<meta name="keywords" content="path, cryptography, quantum-safe, sha, aes, rsa, ecc, ml-kem, ml-dsa, post-quantum">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="paths">
+<meta name="parent" content="paths/index.html">
+<meta name="kind" content="path">
+<meta name="skills" content="cryptography.novice, cryptography.learner, cryptography.expert">
+<meta name="path-category" content="stay-safe">
+<meta name="path-order" content="3">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="paths/index.html">Learn step by step</a> / Cryptography and quantum safety</p></nav>
+
+<p>This path connects hashes, encryption, keys and post-quantum <a href="glossary/a/algorithm.html">algorithms</a>, then shows how to read the primitives offered by installed tools.</p>
+
+<p><strong>Outcome:</strong> After this path, you can explain hashes, symmetric and public-key ciphers, and post-quantum algorithms, then read the primitives offered by installed tools.</p>
+<p><strong>Prerequisites:</strong> none beyond reading</p>
+<p><strong>Time:</strong> About 50 minutes, including checkpoints and the capstone.</p>
+<aside class="note"><p><strong>If you're stuck:</strong> read the
+<a href="help/manuals.html">program manuals</a> with <code>tam man &lt;command&gt;</code>,
+list built-in help with <code>tam help</code>, or search this guide with
+<code>tam search -- &lt;term&gt;</code>.</p></aside>
+<section data-level="novice">
+<p>If any page feels too advanced, step back one stop along the path until the terms feel familiar. Every exercise uses read-only <a href="glossary/c/command.html">commands</a> or temporary scratch directories.</p>
+<h2>What cryptographic tools promise</h2>
+
+<p>A cryptographic hash turns data into a fixed-size fingerprint. Encryption protects confidentiality, signatures help prove who wrote a message, and key exchange lets two parties agree on a shared secret. Quantum-safe algorithms are designed for a future with large quantum computers.</p>
+<p>Think of a hash as a tamper-evident seal: the seal does not hide the parcel, but changing the parcel changes the seal. A cipher is more like a locked box.</p>
+
+</section>
+
+<section data-level="learner">
+<h2>Fingerprint a fixed message</h2>
+<p><strong>Goal:</strong> hash a fixed input and recognize a deterministic digest</p>
+
+<tam-sandbox
+  title="Try it: hash a fixed string"
+  prompt="you@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="pipes"
+  goal="Print the SHA-256 digest of tamlinux">
+   <tam-fs>
+    <dir name="/home/alex">
+      <file name="notes.txt" size="20">Practice notes.</file>
+    </dir>
+  </tam-fs>
+   <tam-cmd match="printf &#x27;tamlinux&#x27; | sha256sum" goal="true" hint="A hash is deterministic: identical input gives identical output.">
+    <out>921e8ce7c650bc1046e7bbdf97bb9386daeb809e61a86bd38fd644829ef0a1cc  -</out>
+  </tam-cmd>
+  <tam-cmd match="printf &#x27;hello&#x27; | sha256sum" hint="A one-character change gives an unrelated-looking digest.">
+    <out>2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824  -</out>
+  </tam-cmd>
+  <tam-init>The same input always gives the same SHA-256 fingerprint.</tam-init>
+   <tam-hint after="1">A hash is deterministic: identical input gives identical output.</tam-hint>
+  <tam-hint after="2">A one-character change gives an unrelated-looking digest.</tam-hint>
+  <tam-fallback>Try printf 'tamlinux' | sha256sum, or type help.</tam-fallback>
+</tam-sandbox>
+<h3>What just happened</h3>
+<p>The digest is a fixed-length fingerprint of the input bytes. Changing one character changes the whole digest; the sample output comes from the fixed literal string, not from a file on your machine.</p>
+<h3>Try it</h3>
+<p>Change the literal to hello and predict whether the digest changes only slightly or completely.</p>
+<h3>If it goes wrong</h3>
+<p>If your real terminal prints a different digest, confirm the exact input bytes, including any trailing newline.</p>
+<section class="quiz">
+<h3>Check yourself</h3>
+<details class="q"><summary><i>Does a hash hide the original message?</i></summary><p>No. A hash is a fingerprint; the message must be protected separately if confidentiality matters.</p><p><strong>Expected sandbox state:</strong> printf tamlinux through sha256sum prints 921e8ce7c650bc1046e7bbdf97bb9386daeb809e61a86bd38fd644829ef0a1cc; printf hello prints 2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824. No host file is changed.</p></details>
+</section>
+<h2>Stage 1: Foundations and randomness</h2>
+<ol>
+<li><a href="security/cryptography/cryptography-foundations.html?level=1">Foundations of Cryptography</a> &mdash; Kerckhoffs's principle, clock arithmetic, randomness, and formal security games.</li>
+</ol>
+<section class="quiz">
+<h3><a href="glossary/c/checkpoint.html">Checkpoint</a></h3>
+<p>Answer these before you go on.</p>
+<details class="q">
+<summary><i>Why does modern cryptography publish its algorithms instead of keeping them secret?</i></summary>
+<p>By Kerckhoffs's principle, security rests solely on keeping the key secret so public scrutiny can find flaws and keys can be rotated easily.</p>
+<p><strong>Expected sandbox state:</strong> No sandbox in this stage; no simulated files or output are expected.</p></details>
+</section>
+
+<h2>Stage 2: Symmetric encryption and <a href="glossary/a/aead.html">AEAD</a></h2>
+<ol>
+<li><a href="security/cryptography/symmetric-cryptography.html?level=1">Symmetric Cryptography and Authenticated Encryption</a> &mdash; shared-key ciphers, AES, ChaCha20, nonces, and tamper-evident AEAD.</li>
+</ol>
+<section class="quiz">
+<h3>Checkpoint</h3>
+<p>Answer these before you go on.</p>
+<details class="q">
+<summary><i>What happens if you reuse the same (Key, Nonce) pair in AES-<a href="glossary/g/gcm.html">GCM</a>?</i></summary>
+<p>Reusing a nonce leaks the <a href="glossary/x/xor.html">XOR</a> of plaintexts and allows an attacker to recover the <a href="glossary/g/ghash.html">GHASH</a> authentication key and forge future tags.</p>
+<p><strong>Expected sandbox state:</strong> No sandbox in this stage; no simulated files or output are expected.</p></details>
+</section>
+
+<h2>Stage 3: Cryptographic hashes, SHA, and KDFs</h2>
+<ol>
+<li><a href="security/cryptography/cryptographic-hashes.html?level=1">Cryptographic Hash Functions, SHA, HMAC, and Key Derivation</a> &mdash; digital fingerprints, <a href="glossary/s/sha-256.html">SHA-256</a> vs. <a href="glossary/s/sha-3.html">SHA-3</a>, HMAC, and Argon2id.</li>
+</ol>
+<section class="quiz">
+<h3>Checkpoint</h3>
+<p>Answer these before you go on.</p>
+<details class="q">
+<summary><i>Why can a fast hash like SHA-256 check a file download safely yet still be unsafe for storing user passwords?</i></summary>
+<p>Attackers can test billions of password guesses per second against fast hashes; password storage needs salted, memory-hard KDFs like Argon2id or yescrypt.</p>
+<p><strong>Expected sandbox state:</strong> No sandbox in this stage; no simulated files or output are expected.</p></details>
+</section>
+
+<h2>Stage 4: Public-key cryptography and PKI</h2>
+<ol>
+<li><a href="security/cryptography/public-key-cryptography.html?level=1">Public-Key Cryptography, Elliptic Curves, and PKI</a> &mdash; <a href="glossary/d/diffie-hellman.html">Diffie-Hellman</a>, <a href="glossary/r/rsa.html">RSA</a>, Curve25519/Ed25519 signatures, and <a href="glossary/x/x509.html">X.509</a> certificates.</li>
+</ol>
+<section class="quiz">
+<h3>Checkpoint</h3>
+<p>Answer these before you go on.</p>
+<details class="q">
+<summary><i>What binds a website's domain name to its public key in <a href="glossary/h/https.html">HTTPS</a>?</i></summary>
+<p>An X.509 certificate signed by a trusted Certificate Authority (and publicly logged in Certificate Transparency).</p>
+<p><strong>Expected sandbox state:</strong> No sandbox in this stage; no simulated files or output are expected.</p></details>
+</section>
+
+<h2>Stage 5: <a href="glossary/q/quantum.html">Quantum</a> computing and quantum-safe algorithms</h2>
+<ol>
+<li><a href="security/cryptography/quantum-safe-cryptography.html?level=1">Quantum Computing and Quantum-Safe Cryptography</a> &mdash; Shor's and Grover's algorithms, Harvest Now Decrypt Later, <a href="glossary/m/ml-kem.html">ML-KEM</a>, <a href="glossary/m/ml-dsa.html">ML-DSA</a>, and SLH-DSA.</li>
+</ol>
+<section class="quiz">
+<h3>Checkpoint</h3>
+<p>Answer these before you go on.</p>
+<details class="q">
+<summary><i>Why do quantum computers break RSA and <a href="glossary/e/ecc.html">ECC</a> in polynomial time while <a href="glossary/a/aes-256.html">AES-256</a> remains safe?</i></summary>
+<p>Shor's algorithm uses the Quantum Fourier Transform to solve factoring and discrete logarithms exponentially faster, whereas Grover's algorithm only halves the effective bit-strength of unstructured symmetric search (leaving AES-256 at ~128-bit quantum security).</p>
+<p><strong>Expected sandbox state:</strong> No sandbox in this stage; no simulated files or output are expected.</p></details>
+</section>
+
+<h2>Capstone: Audit your workstation's cryptographic primitives, read-only</h2>
+<p>Verify that your workstation's OpenSSL and OpenSSH tools provide modern AEAD ciphers, <a href="glossary/s/sha-2.html">SHA-2</a>/SHA-3 hashes, Ed25519 signatures, and post-quantum hybrid key exchange without changing any system file.</p>
+<details class="solution">
+<p>Run these read-only checks in a terminal:</p>
+<tam-sandbox title="Try the sample command sequence" prompt="alex@tamlinux:~ $ " cwd="/home/alex" lesson="plain" goal="Explore this fixed sample command sequence">
+<tam-cmd match="printf &#x27;tamlinux&#x27; | sha256sum"></tam-cmd>
+<tam-cmd match="openssl ciphers -v -s -tls1_3"></tam-cmd>
+<tam-cmd match="openssl list -kem-algorithms | grep -iE &#x27;ml-?kem&#x27;"></tam-cmd>
+<tam-cmd match="ssh -G localhost | grep &#x27;^kexalgorithms&#x27;" goal="true"></tam-cmd>
+<tam-init>Try: printf 'tamlinux' | sha256sum</tam-init>
+<tam-hint after="1">Read the sample output and compare it with the task.</tam-hint>
+<tam-hint after="2">These commands are simulated; nothing runs on the host.</tam-hint>
+<tam-fallback>Type one of the sample commands, or type help.</tam-fallback>
+</tam-sandbox>
+<p>The sandbox uses fixed sample output and does not run commands on your system.</p>
+<p>Confirm that <a href="glossary/t/tls.html">TLS</a> 1.3 offers only AEAD suites, OpenSSL lists <code>ML-KEM-768</code> and <code>X25519MLKEM768</code>, and OpenSSH prefers <code>mlkem768x25519-sha256</code> / <code>sntrup761x25519-sha512</code> ahead of classical-only ECDH.</p>
+</details>
+</section>
+
+<section data-level="expert">
+<h2>Reading the primitives</h2>
+
+<p>Use installed tools read-only to list available TLS 1.3 cipher suites, hash algorithms and SSH key exchanges. Treat a listed algorithm as an available option, not proof of what a particular connection negotiated. Post-quantum hybrid exchanges combine a classical method with a quantum-resistant one.</p>
+
+</section>
+
+<h2>Next paths</h2>
+<ul>
+<li><a href="paths/security-protocols-and-access-control.html?level=1">Security protocols and access control</a> &mdash; threat modeling, authentication, Linux access control, TLS, <a href="glossary/s/ssh.html">SSH</a>, and formal protocol verification.</li>
+<li><a href="paths/people-and-security.html?level=1">People and security</a> &mdash; practical account, SSH, firewall, and disk-encryption tasks on Tamlinux.</li>
+<li><a href="paths/index.html">All goal paths</a>.</li>
+</ul>
+
+<h2>Sources and further reading</h2>
+<p>See the <a href="bibliography/index.html">bibliography</a> for external sources and background reading.</p>
+</body>
+</html>

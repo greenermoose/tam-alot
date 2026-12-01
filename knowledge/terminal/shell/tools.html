@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Shell tools</title>
+<meta name="kind" content="tutorial">
+<meta name="skills" content="shell.novice, shell.learner, desktop.learner">
+<meta name="topic" content="shell-tools">
+<meta name="summary" content="Launchers, TUI wrappers, and web apps from the Tamlinux shell tools">
+<meta name="keywords" content="launch, tui, webapp, menu, terminal tools">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="terminal">
+<meta name="parent" content="terminal/shell/index.html">
+<meta name="prereqs" content="shell">
+<meta name="paths" content="command-line-fluency:2">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="terminal/index.html">Terminals and shells</a> / <a href="terminal/shell/index.html">Giving your computer written instructions</a> / Shell tools</p></nav>
+
+<p>Tamlinux shell tools start terminals, TUIs, browsers and web apps, or focus an existing window when a new one would be noise.</p>
+<h2>Before this</h2><p><a href="terminal/shell/index.html">Giving your computer written instructions</a></p>
+
+<section data-level="novice">
+<h2>What are shell tools here?</h2>
+<p>Besides the interactive shell itself, Tamlinux ships small <a href="glossary/c/command.html">commands</a> that start programs: a launcher, terminal <a href="glossary/u/ui.html">UI</a> helpers, and web-app wrappers. They keep launch paths consistent from the keyboard and menus.</p>
+
+<h3>Why it matters</h3>
+<p>You get one way to open a browser app or a TUI instead of hunting for each binary.</p>
+
+<h3>How to think about it</h3>
+<p>Menus call these commands; you can also run them from a terminal when scripting or debugging.</p>
+
+<h3>New words</h3>
+<dl>
+<dt><a href="glossary/t/tui.html">TUI</a></dt>
+<dd>Text user interface: a full-screen program in a terminal.</dd>
+<dt><a href="glossary/w/web-app.html">Web app</a></dt>
+<dd>A site opened in an app-like browser window.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Choose the right launcher</h2>
+<p><strong>Goal:</strong> find the TUI launcher in a fixed command reference</p>
+
+<tam-sandbox
+  title="Try it: read the launcher list"
+  prompt="you@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="flags"
+  goal="Find the TUI launcher line">
+   <tam-fs>
+    <dir name="/home/alex">
+      <file name="commands.txt" size="108">tam-launch-terminal: terminal window
+tam-launch-tui: open a TUI in a terminal
+tam-launch-or-focus: raise or start</file>
+    </dir>
+  </tam-fs>
+   <tam-cmd match="grep &#x27;tam-launch-tui&#x27; commands.txt" goal="true" hint="Use this when a script needs to start a terminal utility.">
+    <out>tam-launch-tui: open a TUI in a terminal</out>
+  </tam-cmd>
+  <tam-cmd match="cat commands.txt" hint="Prefer focus when an existing window would do.">
+    <out>tam-launch-terminal: terminal window
+tam-launch-tui: open a TUI in a terminal
+tam-launch-or-focus: raise or start</out>
+  </tam-cmd>
+  <tam-init>A fixed reference separates starting from focusing.</tam-init>
+   <tam-hint after="1">Use this when a script needs to start a terminal utility.</tam-hint>
+  <tam-hint after="2">Prefer focus when an existing window would do.</tam-hint>
+  <tam-fallback>Try cat commands.txt, then grep tam-launch-tui commands.txt.</tam-fallback>
+</tam-sandbox>
+<h3>What just happened</h3>
+<p>tam-launch-tui starts a terminal utility; tam-launch-or-focus raises an existing window. The output shown in this sandbox is a sample from fixed teaching data, not a reading from your machine. Menus are preferred for daily use because commands need exact arguments.</p>
+<h3>Try it</h3>
+<p>Read the third line and explain when a script would choose it instead of opening a new window.</p>
+<h3>If it goes wrong</h3>
+<p>If a launcher says executable not found, check the target program with tam-cmd-present before changing wrapper <a href="glossary/f/file.html">files</a>.</p>
+<section class="quiz">
+<h3>Check yourself</h3>
+<details class="q"><summary><i>Which command opens a packaged TUI in a terminal?</i></summary><p>tam-launch-tui.</p></details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>Launch / TUI / webapp commands</h2>
+<table>
+<tr><th>Command</th><th>Role</th></tr>
+<tr><td><code>tam-launch-terminal</code></td><td><a href="glossary/t/terminal.html">Terminal</a> window</td></tr>
+<tr><td><code>tam-launch-browser</code></td><td>Browser</td></tr>
+<tr><td><code>tam-launch-editor</code></td><td>Configured editor</td></tr>
+<tr><td><code>tam-launch-config-editor</code></td><td>Config editor path</td></tr>
+<tr><td><code>tam-launch-about</code></td><td>About dialog</td></tr>
+<tr><td><code>tam-launch-nautilus</code> / <code>tam-launch-nautilus-cwd</code></td><td>File manager</td></tr>
+<tr><td><code>tam-launch-docker-tui</code></td><td>Docker TUI helper</td></tr>
+<tr><td><code>tam-launch-tui</code></td><td>Open a TUI in a terminal</td></tr>
+<tr><td><code>tam-launch-webapp</code></td><td>Open a packaged web app</td></tr>
+<tr><td><code>tam-open</code></td><td>Inspect and open a file, directory, or URL with an appropriate viewer</td></tr>
+<tr><td><code>tam-launch-or-focus</code> / <code>tam-launch-or-focus-tui</code> / <code>tam-launch-or-focus-webapp</code></td><td>Raise or start</td></tr>
+<tr><td><code>tam-launch-floating-terminal-with-presentation</code></td><td>Presentation terminal</td></tr>
+<tr><td><code>tam-tui-install</code> / <code>tam-tui-remove</code></td><td>Install or remove a TUI helper</td></tr>
+<tr><td><code>tam-webapp-install</code> / <code>tam-webapp-remove</code></td><td>Install or remove a web app</td></tr>
+<tr><td><code>tam-webapp-handler-hey</code> / <code>tam-webapp-handler-zoom</code></td><td>Named web-app handlers</td></tr>
+<tr><td><code>tam-remove-launcher-entry</code></td><td>Remove a launcher entry</td></tr>
+</table>
+<p><strong>Further reading in this topic:</strong> <a href="glossary/u/url.html">URL</a> · <a href="desktop/tasks/screenshots.html">Screen capture</a> · <a href="desktop/navigation/toggles.html">Desktop toggles</a>.</p>
+</section>
+
+<h2>Next</h2><p><a href="desktop/apps/editor.html">Editors</a></p>
+<h2>Related</h2><ul><li><a href="desktop/navigation/hotkeys.html">Desktop hotkeys</a></li><li><a href="terminal/shell/index.html">The Shell</a></li></ul>
+
+<h2>Sources and further reading</h2>
+<p>See the <a href="bibliography/index.html">bibliography</a> for external sources and background reading.</p>
+</body>
+</html>

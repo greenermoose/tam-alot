@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Link layer</title>
+<meta name="topic" content="link-layer">
+<meta name="summary" content="How the link layer delivers frames on the local network using hardware addresses and physical media">
+<meta name="keywords" content="link layer, data link layer, layer 2, ethernet, wi-fi, frame, mac address, arp, ndp, mtu">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="networking">
+<meta name="parent" content="networking/stack/index.html">
+<meta name="kind" content="explanation">
+<meta name="skills" content="networking.novice, networking.learner, networking.expert">
+<meta name="prereqs" content="the-internet-protocol-stack">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="networking/index.html">Networking</a> / <a href="networking/stack/index.html">Internet protocol stack</a> / Link layer</p></nav>
+
+<p>The link layer moves frames across one local network using hardware addresses, before a router sends the <a href="glossary/p/packet.html">packet</a> toward another network.</p>
+
+<section data-level="novice">
+<h2>What the link layer does</h2>
+<p>The <a href="networking/stack/internet-layer.html">internet layer</a> decides where a packet should go next. The link layer handles the last local step: getting that packet across the cable, switch, or radio link to the next device. It wraps the packet in a frame with local delivery information.</p>
+<h3>Why it matters</h3>
+<p>Different links work differently. Wi-Fi, Ethernet, and mobile links have different signals and rules. The link layer hides those local details so higher layers can work over many kinds of networks.</p>
+<h3>How to think about it</h3>
+<p>If the internet layer is the road map between cities, the link layer is the local delivery truck that moves a package from one stop to the next on the current street.</p>
+</section>
+
+<section data-level="learner">
+<h2>Match an address to a hardware neighbour</h2>
+<p><strong>Goal:</strong> find the hardware address beside a local <a href="glossary/i/ip-address.html">IP</a> address in sample neighbour data.</p>
+<p><strong>Before you start:</strong> The sandbox is a local model. <a href="glossary/c/command.html">Command</a> replies here are authored sample output, not readings from your machine. Nothing you type changes your system.</p>
+<h3>Sandbox</h3>
+<tam-sandbox
+  title="Worked example: read the neighbour table"
+  prompt="you@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="flags"
+  goal="Find the hardware address for 192.0.2.1">
+  <tam-fs>
+    <dir name="/home/alex">
+      <file name="clues.txt">interface: enp1s0 state UP
+address: 192.0.2.26/24
+neighbour: 192.0.2.1 lladdr 10:0c:6b:20:34:e6 REACHABLE</file>
+    </dir>
+  </tam-fs>
+    <tam-cmd match="grep neighbour clues.txt" goal="true" hint="Try grep neighbour clues.txt to see the mapping.">
+      <out>neighbour: 192.0.2.1 lladdr 10:0c:6b:20:34:e6 REACHABLE</out>
+    </tam-cmd>
+    <tam-cmd match="ip neigh show dev enp1s0" hint="Sample neighbour-table output for the same mapping.">
+      <out>192.0.2.1 lladdr 10:0c:6b:20:34:e6 REACHABLE</out>
+    </tam-cmd>
+  <tam-init>Sample neighbour: 192.0.2.1 maps to a hardware address.</tam-init>
+  <tam-hint after="1">Try grep neighbour clues.txt to see the mapping.</tam-hint>
+  <tam-hint after="2">Now try grep interface clues.txt for the local link.</tam-hint>
+  <tam-fallback>Try grep neighbour clues.txt, grep interface clues.txt or ip neigh show dev enp1s0 (or type help).</tam-fallback>
+</tam-sandbox>
+<h3>What just happened</h3>
+<p>The neighbour record maps a local IP address to a hardware address. That mapping lets the interface build a frame for the next hop. The <code>ip neigh</code> reply is sample output, not a reading from your machine.</p>
+<h3>Try it</h3>
+<p>Use <code>cat clues.txt</code> to see the interface and its address too. Predict what happens when a neighbour entry becomes stale: the host asks again for the hardware address before sending a frame.</p>
+<h3>If it goes wrong</h3>
+<dl>
+<dt>The sandbox does not answer a command</dt><dd>Type <code>help</code> to see the simulated commands, or use the command in the goal exactly as written. Press Esc to close the sandbox.</dd>
+<dt>A file looks empty or missing</dt><dd>Use <code>ls</code> to list the prepared files, then <code>cat clues.txt</code> (or the named file above) to see the exact text.</dd>
+</dl>
+<section class="quiz"><h3>Check yourself</h3>
+<details class="q"><summary><i>Why is a hardware address needed if the packet already has an IP destination?</i></summary><p>The local link delivers frames using hardware addresses; the IP destination may be on another network and require a router as the next hop.</p></details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>Reference</h2>
+<table>
+<tr><th>Property</th><th>Link layer</th></tr>
+<tr><td>Common OSI name</td><td>Data link and physical layers, Layers 2 and 1 (often grouped as link in the internet model)</td></tr>
+<tr><td>Data unit</td><td>Frame</td></tr>
+<tr><td>Main identifiers</td><td>MAC addresses, interface names</td></tr>
+<tr><td>Main protocols/technologies</td><td><a href="glossary/e/ethernet.html">Ethernet</a>, <a href="glossary/w/wi-fi.html">Wi-Fi</a>, ARP, NDP</td></tr>
+<tr><td>Linux tools</td><td><code>ip link</code>, <code>ip neigh</code>, <code>ethtool</code></td></tr>
+</table>
+
+<h3>How it works</h3>
+<p>The link layer encapsulates an IP packet in a frame with source and destination link addresses and a frame check sequence. It also defines how nodes share the medium, detect errors, and handle local delivery. In the four-layer internet model, the physical signaling details are often included in the link layer; in the OSI model, physical signaling is Layer 1 and framing/addressing is Layer 2.</p>
+
+<h3>Advanced usage</h3>
+
+<p>Detailed link output shows MTU, queueing, and driver information. Neighbor states reveal whether local resolution is fresh, stale, or failed.</p>
+
+<h3>Edge cases</h3>
+<ul>
+<li><strong>MTU limits:</strong> The link MTU limits frame payload size and affects IP fragmentation or path MTU discovery.</li>
+<li><strong>Changing MACs:</strong> Privacy features and virtualization can change link-layer addresses; stale neighbor caches can cause brief delivery failures.</li>
+<li><strong>Shared media:</strong> Wi-Fi and switched Ethernet have very different collision, retry, and latency behavior despite serving the same layer role.</li>
+</ul>
+
+
+
+<h3>Sources</h3>
+<p><a href="man:ip-link(8)">ip-link(8)</a>, <a href="man:ip-neighbour(8)">ip-neighbour(8)</a>, and RFC 826 for ARP.</p>
+</section>
+
+<h2>Related reading</h2>
+<ul>
+<li><a href="networking/stack/the-internet-protocol-stack.html">The internet protocol stack</a></li>
+<li><a href="glossary/m/mac-address.html">MAC</a></li>
+<li><a href="glossary/a/arp.html">ARP</a></li>
+<li><a href="glossary/n/ndp.html">NDP</a></li>
+</ul>
+
+
+
+<h2>Where next</h2>
+<ul>
+<li><a href="networking/stack/internet-layer.html">Internet layer</a> &mdash; how packets are routed across networks.</li>
+<li><a href="networking/communication-protocols.html">Communication protocols, framing, and data rates</a> &mdash; signals, framing, and physical-layer details.</li>
+</ul>
+
+<h2>Sources and further reading</h2>
+<p>See the <a href="bibliography/index.html">bibliography</a> for external sources and background reading.</p>
+</body>
+</html>

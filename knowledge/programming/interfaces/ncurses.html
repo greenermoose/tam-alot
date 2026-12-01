@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>ncurses</title>
+<meta name="kind" content="tutorial">
+<meta name="skills" content="desktop.novice, desktop.learner, desktop.expert">
+<meta name="topic" content="ncurses">
+<meta name="summary" content="What ncurses is, programs that use it, virtual screen updates via terminfo, wide-character ncursesw, and how tam links it">
+<meta name="keywords" content="ncurses, ncursesw, libncursesw, curses, tput, clear, terminal UI, TUI, initscr, setupterm, terminfo library">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="programming">
+<meta name="parent" content="programming/interfaces/index.html">
+<meta name="prereqs" content="ecosystem, terminfo-and-termcap">
+<meta name="paths" content="terminal-stack:2">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="programming/index.html">Programming</a> / <a href="programming/interfaces/index.html">Application interfaces</a> / ncurses</p></nav>
+
+<p>ncurses is a <a href="glossary/l/library.html">library</a> that helps a text <a href="glossary/p/program.html">program</a> draw a full-screen interface. It works out each terminal’s controls from terminfo data.</p>
+
+<section data-level="novice">
+<h2>Drawing on a text screen</h2>
+<p><a href="glossary/n/ncurses.html">ncurses</a> gives a C program a virtual screen to draw on. It then sends only the needed changes, using the right control codes for that terminal.</p>
+<h3>Why it matters</h3>
+<p>A program does not need to know every terminal's escape sequences. <a href="glossary/t/terminfo.html">Terminfo</a> describes them, and ncurses reads the description.</p>
+<h3>How to think about it</h3>
+<p>Imagine a stage manager with a script that says where each actor stands. The manager adapts the instructions to the size and shape of each theatre.</p>
+</section>
+
+<section data-level="learner">
+<h2>Find the wide-character library</h2>
+<p><strong>Goal:</strong> name the library a UTF-8-aware text interface links against.</p>
+<tam-sandbox
+  title="Try it: inspect a linked library"
+  prompt="you@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="paths"
+  goal="Show the ncursesw dependency">
+  <tam-fs>
+<dir name="/home/alex"></dir>
+  </tam-fs>
+    <tam-cmd match="ldd /usr/bin/clear | grep ncurses" goal="true" hint="Correct: the w suffix is the wide-character build.">
+      <out>libncursesw.so.6 =&gt; /usr/lib/libncursesw.so.6</out>
+    </tam-cmd>
+    <tam-cmd match="ls /usr/lib/libncurses*" hint="Both builds may exist; the wide one handles UTF-8 text.">
+      <out>libncurses.so.6</out>
+      <out>libncursesw.so.6</out>
+    </tam-cmd>
+  <tam-init>Try: ldd /usr/bin/clear | grep ncurses</tam-init>
+  <tam-hint after="1">Type ldd /usr/bin/clear | grep ncurses.</tam-hint>
+  <tam-fallback>Try ldd /usr/bin/clear | grep ncurses, or type help.</tam-fallback>
+</tam-sandbox>
+
+<h3>What just happened</h3>
+<p>The sample shows <code>libncursesw.so.6</code>, the wide-character build that handles <a href="glossary/u/unicode.html">Unicode</a> text. The <code>ldd</code> output is authored sample data: the sandbox does not inspect your binaries.</p>
+<h3>Try it</h3>
+<p>Think about a program that draws box characters and accented names. Linking the narrow build would not handle those characters correctly; the wide build is the right choice.</p>
+<aside class="tamlinux"><p><strong>On Tamlinux:</strong> <a href="tamlinux/development/tam.html">tam</a> links the wide ncurses library so text interfaces work with UTF-8 labels.</p></aside>
+<h3>If it goes wrong</h3>
+<dl>
+<dt>The path is not from my system.</dt><dd>It is a sample path. Real library locations come from your package manager and linker.</dd>
+<dt>grep returned nothing.</dt><dd>Type ldd /usr/bin/clear | grep ncurses exactly. The sample rule is literal.</dd>
+</dl>
+<section class="quiz">
+<h3>Check yourself</h3>
+<p>Decide your answer before you reveal it.</p>
+<details class="q">
+<summary><i>What does terminfo provide?</i></summary>
+<p>Terminal capability descriptions: what codes move the cursor, clear the screen and set attributes.</p>
+</details>
+<details class="q">
+<summary><i>Why use ncursesw?</i></summary>
+<p>It supports wide characters such as UTF-8 text, not just single-byte characters.</p>
+</details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>Reference: capabilities and screen model</h2>
+<h3>Reference</h3>
+<table>
+<tr><th>Item</th><th>Purpose</th><th>Source</th></tr>
+<tr><td>Virtual screen</td><td>Hold desired contents</td><td>ncurses API</td></tr>
+<tr><td>Physical screen</td><td>What the terminal shows</td><td>Terminal emulator</td></tr>
+<tr><td>Capabilities</td><td>Control codes for a terminal</td><td><a href="man:terminfo(5)">terminfo(5)</a></td></tr>
+<tr><td>ncursesw</td><td>Wide-character build</td><td><a href="glossary/l/libncursesw.html">libncursesw</a></td></tr>
+</table>
+<h3>How it works</h3>
+<p>ncurses keeps a desired screen and an actual screen, computes a minimal diff, and emits the capability codes needed to transform one into the other. <a href="man:curs_terminfo(3)">curs_terminfo(3)</a> loads the description selected by <code>TERM</code>. Incorrect <code>TERM</code> values produce garbled output even when the program is correct.</p>
+<h3>Edge cases and failure modes</h3>
+<ul>
+<li>Resizing requires a refresh and a fresh capabilities query.</li>
+<li>Combining characters and variable-width glyphs need careful layout.</li>
+<li>Some terminals advertise capabilities they implement poorly.</li>
+<li>Mixing raw escape sequences with ncurses corrupts its screen model.</li>
+</ul>
+<h3>Sources</h3>
+<p><a href="man:ncurses(3)">ncurses(3)</a>; <a href="terminal/terminfo-and-termcap.html">How terminals display text</a>; <a href="glossary/t/tui.html">TUI</a>.</p>
+
+<h3>Related reading</h3>
+<p>Follow these links for definitions, sources and onward steps: <a href="tamlinux/components.html">Understanding the whole system</a>, <a href="glossary/a/api.html">API</a>, <a href="glossary/u/ui.html">UI</a>, <a href="glossary/b/build.html">Build</a>, <a href="programming/c/toolchains.html">toolchains</a>, <a href="glossary/u/utf-8.html">UTF-8</a>, <a href="man:tput(1)">tput(1)</a>, <a href="glossary/c/capability.html">Capability</a>, <a href="terminal/ttys-and-virtual-consoles.html">Text screens and terminal windows</a>, <a href="terminal/configuration.html">A comfortable place to type and edit text</a>, <a href="bibliography/index.html">bibliography</a>.</p>
+</section>
+
+<h2>Next</h2><p><a href="terminal/terminfo-and-termcap.html">How terminals display text</a> — terminfo, termcap, and <code>TERM</code>.</p>
+<h2>Related</h2><ul><li><a href="terminal/ttys-and-virtual-consoles.html">Text screens and terminal windows</a> — PTYs and virtual consoles.</li><li><a href="tamlinux/development/tam.html">tam</a> — command build and <code>-lncursesw</code>.</li><li><a href="terminal/configuration.html">A comfortable place to type and edit text</a> — foot and remote terminfo.</li></ul>
+
+<h2>Sources and further reading</h2>
+<p>See the <a href="bibliography/index.html">bibliography</a> for external sources and background reading.</p>
+</body>
+</html>

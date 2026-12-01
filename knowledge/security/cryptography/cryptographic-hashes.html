@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Cryptographic Hash Functions, SHA, HMAC, and Key Derivation</title>
+<meta name="kind" content="explanation">
+<meta name="skills" content="cryptography.novice, cryptography.learner, cryptography.expert">
+<meta name="topic" content="cryptographic-hashes">
+<meta name="summary" content="SHA-256 and SHA-3 internals, Merkle-Damgard vs Keccak sponge constructions, HMAC, HKDF, and memory-hard password KDFs">
+<meta name="keywords" content="sha, sha256, sha3, keccak, blake2, hash, hmac, hkdf, argon2, kdf, collision, preimage, merkle-damgard">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="security">
+<meta name="parent" content="security/cryptography/index.html">
+<meta name="prereqs" content="symmetric-cryptography">
+<meta name="paths" content="cryptography-and-quantum-safety:3">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="security/index.html">Security</a> / <a href="security/cryptography/index.html">Cryptography</a> / Cryptographic Hash Functions, SHA, HMAC, and Key Derivation</p></nav>
+
+<p>A cryptographic hash turns data into a fixed-size fingerprint, so a small change in the input produces a completely different-looking digest.</p>
+
+<section data-level="novice">
+<h2>Digital fingerprints that cannot be forged</h2>
+<p>A cryptographic <dfn><a href="glossary/h/hash.html">hash</a></dfn> function takes any amount of data—a one-word password, an email, or a multi-gigabyte disk image—and scrambles it into a fixed-length code called a digest. Unlike <a href="glossary/e/encryption.html">encryption</a>, hashing is strictly one-way: you cannot reverse a digest back into the original file.</p>
+
+<h3>Why it matters</h3>
+<p>When you download a Linux installation image or install a software package, a single flipped bit (from a noisy wire or an attacker) changes the SHA-256 fingerprint completely. Hashes also protect stored login passwords: systems store a slow hash of your password rather than the password itself.</p>
+
+<h3>How to think about it</h3>
+<p>Think of a hash function as blending ingredients into a smoothie: you can verify that two smoothies match down to the molecule, and changing even one berry turns the whole mixture a different color—but nobody can un-blend the smoothie back into intact fruit.</p>
+
+<h3>New words</h3>
+<dl>
+<dt><dfn><a href="glossary/h/hash.html">Hash</a></dfn></dt>
+<dd>A fixed-size digest produced by a one-way mathematical compression function.</dd>
+<dt><dfn><a href="glossary/h/hmac.html">HMAC</a></dfn></dt>
+<dd>A keyed hash construction that proves a message came from someone holding a shared secret key.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>See a small change in a digest</h2>
+<p><strong>Goal:</strong> compare two sample SHA-256 digests and explain why they differ completely.</p>
+<p><strong>Before you start:</strong> The sandbox is a local model. <a href="glossary/c/command.html">Command</a> replies here are authored sample output, not readings from your machine. Nothing you type changes your system.</p>
+<h3>Sandbox</h3>
+<tam-sandbox
+  title="Worked example: compare hash digests"
+  prompt="you@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="pipes"
+  goal="Compare the two sample SHA-256 digests">
+  <tam-fs>
+    <dir name="/home/alex">
+    </dir>
+  </tam-fs>
+    <tam-cmd match="printf &#x27;hello&#x27; | sha256sum" goal="true" hint="This is the digest of hello in the sample.">
+      <out>2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824  -</out>
+    </tam-cmd>
+    <tam-cmd match="printf &#x27;hellp&#x27; | sha256sum" hint="One changed letter gives an unrelated-looking digest.">
+      <out>fdd7585e08c4e2afd71dcabdb4636c89d557a3f42db9e2040c8bbd1708aa4ce7  -</out>
+    </tam-cmd>
+    <tam-cmd match="printf &#x27;hello&#x27; | b2sum" hint="BLAKE2 is a different hash construction with a different digest length.">
+      <out>e4cfa39a3d37be31c59609e807970799caa68a19bfaa15135f165085e01d41a65ba1e1b146aeb6bd0092b49eac214c103ccfa3a365954bbbe52f74a2b3620c94  -</out>
+    </tam-cmd>
+  <tam-init>Sample digests: hello and hellp look unrelated.</tam-init>
+  <tam-hint after="1">Try printf 'hello' | sha256sum first.</tam-hint>
+  <tam-hint after="2">Now try printf 'hellp' | sha256sum and compare.</tam-hint>
+  <tam-fallback>Try printf 'hello' | sha256sum, printf 'hellp' | sha256sum or printf 'hello' | b2sum (or type help).</tam-fallback>
+</tam-sandbox>
+<h3>What just happened</h3>
+<p>Changing one letter changed every part of the sample digest. That is the avalanche property: a hash should not reveal a simple relationship between similar inputs. These digests are authored samples, not values computed on your machine.</p>
+<h3>Try it</h3>
+<p>Predict whether <code>printf 'HELLO' | sha256sum</code> would match the first digest. It will not: case is part of the input. HMAC adds a secret key; a plain hash alone does not authenticate a message.</p>
+<h3>If it goes wrong</h3>
+<dl>
+<dt>The sandbox does not answer a command</dt><dd>Type <code>help</code> to see the simulated commands, or use the command in the goal exactly as written. Press Esc to close the sandbox.</dd>
+<dt>A file looks empty or missing</dt><dd>Use <code>ls</code> to list the prepared files, then <code>cat clues.txt</code> (or the named file above) to see the exact text.</dd>
+</dl>
+<section class="quiz"><h3>Check yourself</h3>
+<details class="q"><summary><i>Does a matching hash prove a file is authentic?</i></summary><p>Only if the expected digest came from a trusted source. A hash detects change; it does not by itself prove who produced the file.</p></details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>SHA-256, Keccak sponge, collision bounds, HMAC, and Argon2id</h2>
+<p><strong>Reference:</strong> an <code>n</code>-bit cryptographic hash <code>H: {0,1}* → {0,1}^n</code> must satisfy three hardness properties against <a href="glossary/p/ppt.html">PPT</a> adversaries:</p>
+<table>
+<tr><td><strong>Preimage resistance (one-wayness)</strong></td><td>given <code>y</code>, finding <code>x</code> with <code>H(x) = y</code> requires <code>~2^n</code> work.</td></tr>
+<tr><td><strong>Second-preimage resistance</strong></td><td>given <code>x_1</code>, finding <code>x_2 ≠ x_1</code> with <code>H(x_2) = H(x_1)</code> requires <code>~2^n</code> work.</td></tr>
+<tr><td><strong>Collision resistance</strong></td><td>finding any pair <code>(x_1, x_2)</code> with <code>x_1 ≠ x_2</code> and <code>H(x_1) = H(x_2)</code> requires <code>~2^(n/2)</code> work by the birthday paradox (e.g., <code>2^128</code> for SHA-256).</td></tr>
+</table>
+
+<table>
+<tr><th>Family</th><th>Construction</th><th>Internal State / Digest</th><th>Status &amp; Notes</th></tr>
+<tr><td><a href="glossary/m/md5.html">MD5</a> / <a href="glossary/s/sha-1.html">SHA-1</a></td><td>Merkle–Damgård</td><td>128 / 160 bits</td><td><strong>Broken</strong> for collisions (MD5 trivial; SHA-1 SHAttered <code>2^63.1</code>)</td></tr>
+<tr><td>SHA-256 / SHA-512</td><td>Merkle–Damgård (Davies–Meyer)</td><td>256 / 512 bits</td><td>Secure; 64 / 80 rounds; vulnerable to length-extension unless wrapped in HMAC</td></tr>
+<tr><td>SHA3-256 / SHAKE</td><td>Keccak-f[1600] Sponge</td><td>1600-bit state (<code>r=1088, c=512</code>)</td><td>Secure; indifferentiable from RO up to <code>2^(c/2)</code>; no length-extension</td></tr>
+<tr><td>BLAKE2b / <a href="glossary/b/blake3.html">BLAKE3</a></td><td><a href="glossary/h/haifa.html">HAIFA</a> / Merkle-tree ChaCha</td><td>512 / 256 bits</td><td>High-speed parallel hashing, built-in keyed/KDF modes</td></tr>
+</table>
+
+<h3>How it works: SHA-256 vs. SHA-3 Sponge</h3>
+<p><strong>SHA-256 (<a href="glossary/f/fips.html">FIPS</a> 180-4) Internals:</strong> Messages are padded with a <code>1</code> bit, <code>k</code> zero bits, and a 64-bit big-endian length so total length is a multiple of 512 bits. Each 512-bit block <code>M^(i)</code> is expanded into sixty-four 32-bit words <code>W_0..W_63</code> using <code>σ_0(x) = ROTR^7(x) ⊕ ROTR^18(x) ⊕ SHR^3(x)</code> and <code>σ_1(x) = ROTR^17(x) ⊕ ROTR^19(x) ⊕ SHR^10(x)</code>. Eight 32-bit state registers <code>(a..h)</code>—initialized from the fractional parts of the square roots of the first 8 primes—run 64 rounds using <code>Ch(e,f,g) = (e ∧ f) ⊕ (¬e ∧ g)</code>, <code>Maj(a,b,c) = (a ∧ b) ⊕ (a ∧ c) ⊕ (b ∧ c)</code>, <code>Σ_0</code>, <code>Σ_1</code>, and round constants <code>K_t</code> (fractional parts of cube roots of the first 64 primes), followed by Davies–Meyer feed-forward addition modulo <code>2^32</code>.</p>
+<p><strong>Length-Extension Attack on Merkle–Damgård:</strong> Because SHA-256 outputs its full internal chaining state, an attacker given <code>H(secret || m)</code> and <code>|secret || m|</code> can append <code>padding || m'</code> and continue running the compression function to compute <code>H(secret || m || padding || m')</code> without knowing <code>secret</code>. <strong>HMAC</strong> defeats this by nesting: <code>HMAC(K, m) = H((K' ⊕ opad) || H((K' ⊕ ipad) || m))</code>, where <code>ipad = 0x36...</code> and <code>opad = 0x5c...</code>. <strong>HKDF</strong> (<a href="glossary/r/rfc.html">RFC</a> 5869) builds a two-stage Extract-then-Expand KDF on top of HMAC.</p>
+<p><strong>SHA-3 / Keccak Sponge (FIPS 202):</strong> A 1600-bit state (<code>5×5×64</code> lanes) is partitioned into bitrate <code>r</code> (outer, exposed) and capacity <code>c</code> (inner, hidden; <code>r + c = 1600</code>, with <code>c = 2n</code> for SHA3-<code>n</code>). Input blocks are XORed into the first <code>r</code> bits interleaved with the 24-round <code>Keccak-f[1600]</code> permutation (<code>θ, ρ, π, χ, ι</code> steps), then output blocks are squeezed from the <code>r</code> bits. Because the capacity <code>c</code> is never output directly, sponge hashes resist length-extension attacks natively and are proved indifferentiable from a Random Oracle up to <code>2^(c/2)</code> queries.</p>
+<p><strong>Memory-Hard Password KDFs (Argon2id):</strong> Unlike <a href="glossary/p/pbkdf2.html">PBKDF2</a> (low memory, easily parallelized on ASICs/GPUs), Argon2id fills a large 2D memory matrix (e.g., 64 MiB–1 GiB) with pseudo-random dependencies—using data-independent addressing (Argon2i) in early passes to resist cache-timing side channels and data-dependent addressing (Argon2d) in later passes to maximize time-memory tradeoff resistance.</p>
+
+<h3>Edge cases and failure modes</h3>
+<ul>
+<li><strong>Truncating hashes &amp; multi-target attacks:</strong> Truncating SHA-256 to 128 bits reduces collision resistance to <code>2^64</code> (infeasible for security today). Similarly, lacking per-user salts enables multi-target preimage attacks where cracking any one of <code>T</code> targets drops cost by factor <code>T</code>.</li>
+<li><strong>Comparing <a href="glossary/m/mac.html">MAC</a> tags with <code>==</code> / <code>memcmp</code>:</strong> Non-constant-time byte comparison leaks how many leading bytes of a forged MAC match via timing side channels; always use constant-time comparison (e.g., <code>CRYPTO_memcmp</code>).</li>
+</ul>
+
+
+
+<h3>Sources</h3>
+<ul>
+<li><cite data-ref="nist-fips-180-4"><a href="bibliography/nist-fips-180-4.html">NIST FIPS 180-4 (Secure Hash Standard)</a></cite>.</li>
+<li><cite data-ref="nist-fips-202"><a href="bibliography/nist-fips-202.html">NIST FIPS 202 (SHA-3 Standard)</a></cite>.</li>
+<li><cite data-ref="boneh-shoup"><a href="bibliography/boneh-shoup.html">A Graduate Course in Applied Cryptography</a></cite> (Chapters 6–8: Collision resistance, Merkle–Damgård, Sponge, HMAC).</li>
+</ul>
+</section>
+
+<h2>Related reading</h2>
+<ul>
+<li><a href="glossary/s/sha-256.html">SHA-256</a></li>
+<li><a href="security/cryptography/symmetric-cryptography.html">Symmetric Cryptography and Authenticated Encryption</a></li>
+<li><a href="glossary/b/blake2.html">BLAKE2</a></li>
+<li><a href="glossary/s/sha-3.html">SHA-3</a></li>
+<li><a href="glossary/h/hmac-sha256.html">HMAC-SHA256</a></li>
+<li><a href="glossary/s/sha3-256.html">SHA3-256</a></li>
+<li><a href="glossary/a/ascii.html">ASCII</a></li>
+<li><a href="glossary/s/sha-2.html">SHA-2</a></li>
+<li><a href="glossary/k/kdf.html">KDF</a></li>
+<li><a href="glossary/p/pam.html">PAM</a></li>
+<li><a href="glossary/l/luks2.html">LUKS2</a></li>
+<li><a href="glossary/n/nix.html">Nix</a></li>
+<li><a href="glossary/k/kmac.html">KMAC</a></li>
+</ul>
+
+
+</body>
+</html>

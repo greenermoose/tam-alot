@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Analog values and digital approximations</title>
+<meta name="kind" content="tutorial">
+<meta name="skills" content="algorithms.novice, algorithms.learner, algorithms.expert">
+<meta name="topic" content="analog-and-digital">
+<meta name="summary" content="Turn continuous physical values into sampled, quantized digital codes and back again.">
+<meta name="keywords" content="analog, digital, ADC, DAC, sampling, quantization, Nyquist, PCM, bit depth, aliasing">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="programming">
+<meta name="parent" content="programming/numeric/index.html">
+<meta name="prereqs" content="fractions-and-floating-point">
+<meta name="paths" content="numeric-systems:4">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="programming/index.html">Programming</a> / <a href="programming/numeric/index.html">Numbers in computers</a> / Analog values and digital approximations</p></nav>
+
+<p>Analog values change smoothly, but a computer stores a finite set of numbers. Sampling and quantization turn a changing value into codes a <a href="glossary/p/program.html">program</a> can keep.</p>
+
+<section data-level="novice">
+<h2>From smooth to stepped</h2>
+<p>An analog value can be any value in a range. A digital system stores one of a fixed set of codes. <a href="glossary/s/sampling.html">Sampling</a> chooses moments; <a href="glossary/q/quantization.html">quantization</a> rounds each moment to the nearest available code.</p>
+<h3>Why it matters</h3>
+<p>Audio, temperature and light all arrive smoothly. Converters turn them into numbers software can store, send and process.</p>
+<h3>How to think about it</h3>
+<p>Reading a thermometer to the nearest degree is quantization. Looking at it once per minute is sampling. You lose detail in both steps.</p>
+</section>
+
+<section data-level="learner">
+<h2>Spot the rounding error</h2>
+<p><strong>Goal:</strong> explain why a converted voltage does not come back exactly the same.</p>
+<tam-sandbox
+  title="Try it: read a conversion table"
+  prompt="you@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="pipes"
+  goal="Show the row with the largest rounding gap">
+  <tam-fs>
+<dir name="/home/alex">
+      <file name="levels.txt" size="84">0.00 V code 0 back 0.00 V
+0.30 V code 4 back 0.27 V
+0.99 V code 15 back 1.00 V</file>
+    </dir>
+  </tam-fs>
+    <tam-cmd match="cat levels.txt" hint="Sixteen levels give a step of about 0.067 V. Which row changes most?">
+      <out>0.00 V code 0 back 0.00 V</out>
+      <out>0.30 V code 4 back 0.27 V</out>
+      <out>0.99 V code 15 back 1.00 V</out>
+    </tam-cmd>
+    <tam-cmd match="grep 0.30 levels.txt" goal="true" hint="Correct: 0.30 V rounds to code 4, which converts back as 0.27 V.">
+      <out>0.30 V code 4 back 0.27 V</out>
+    </tam-cmd>
+  <tam-init>Try: grep 0.30 levels.txt</tam-init>
+  <tam-hint after="1">Type cat levels.txt to compare all three rows.</tam-hint>
+  <tam-fallback>Try cat levels.txt, or grep 0.30 levels.txt (or type help).</tam-fallback>
+</tam-sandbox>
+
+<h3>What just happened</h3>
+<p>With sixteen levels the step size is about 1/15 volt. An input that sits between steps rounds to the nearest code, so coming back through a <a href="glossary/d/digital-to-analog-converter.html">digital-to-analog converter</a> gives a slightly different voltage. The table is sample output, not a reading from a converter.</p>
+<h3>Try it</h3>
+<p>Run <code>grep 15 levels.txt</code>. Near the top of the range another rounding occurs, showing that error is spread across the scale.</p>
+<h3>If it goes wrong</h3>
+<dl>
+<dt>grep returned nothing.</dt><dd>Type grep 0.30 levels.txt including the leading zero.</dd>
+<dt>I expected exact round-tripping.</dt><dd>Finite bit depth cannot represent every analog value exactly; rounding is inherent.</dd>
+</dl>
+<section class="quiz">
+<h3>Check yourself</h3>
+<p>Decide your answer before you reveal it.</p>
+<details class="q">
+<summary><i>What does bit depth control?</i></summary>
+<p>How many distinct codes are available, and therefore how small each step is.</p>
+</details>
+<details class="q">
+<summary><i>What happens if sampling is too slow?</i></summary>
+<p>High frequencies can alias, appearing as lower frequencies in the samples.</p>
+</details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>Reference: converters and limits</h2>
+<h3>Reference</h3>
+<table>
+<tr><th>Concept</th><th>Meaning</th><th>Consequence</th></tr>
+<tr><td><a href="glossary/a/analog-to-digital-converter.html">ADC</a></td><td>Analog to digital converter</td><td>Samples and quantizes</td></tr>
+<tr><td>DAC</td><td>Digital to analog converter</td><td>Reconstructs a voltage</td></tr>
+<tr><td><a href="glossary/n/nyquist-criterion.html">Nyquist criterion</a></td><td>Sample rate at least twice the bandwidth</td><td>Avoids aliasing</td></tr>
+<tr><td><a href="glossary/b/bit-depth.html">Bit depth</a></td><td>Number of bits per sample</td><td>Sets quantization resolution</td></tr>
+</table>
+<h3>How it works</h3>
+<p>An ideal sampler takes values at regular intervals. Quantization maps each to the nearest code. Reconstruction filters smooth the stepped output back into a continuous signal. <a href="glossary/p/pulse-code-modulation.html">Pulse-code modulation</a> is the common digital representation.</p>
+<h3>Edge cases and failure modes</h3>
+<ul>
+<li>Aliasing folds frequencies above half the sample rate into lower bins.</li>
+<li>Dither trades a fixed pattern for less objectionable noise.</li>
+<li>Non-linear codecs allocate more codes to quiet sounds.</li>
+<li>Clock jitter becomes phase noise at high frequencies.</li>
+</ul>
+<h3>Sources</h3>
+<p><a href="glossary/a/aliasing.html">Aliasing</a>; <a href="programming/numeric/fast-numerical-computing.html">Fast numerical computing</a>; <a href="algorithms/fourier-transforms.html">Fourier transforms</a>.</p>
+
+<h3>Related reading</h3>
+<p>Follow these links for definitions, sources and onward steps: <a href="programming/numeric/fractions-and-floating-point.html?level=2">fractions and floating point</a>, <a href="programming/numeric/fast-numerical-computing.html?level=2">fast numerical computing</a>, <a href="glossary/b/bit.html">bit</a>, <a href="bibliography/index.html">bibliography</a>, <a href="paths/numeric-systems.html">Numbers and how computers use them</a>, <a href="hardware/foundations/digital-logic.html">Digital logic and binary computation</a>.</p>
+</section>
+
+<h2>Where next</h2>
+<ul>
+<li><a href="programming/numeric/fast-numerical-computing.html">Fast numerical computing</a> &mdash; process large arrays of these numbers quickly.</li>
+<li><a href="algorithms/fourier-transforms.html">Fourier transforms</a> &mdash; move from samples to frequencies.</li>
+</ul>
+<h2>See also</h2>
+<ul>
+<li><a href="paths/numeric-systems.html">Numbers and how computers use them</a> &mdash; the five-stage path.</li>
+<li><a href="hardware/foundations/digital-logic.html">Digital logic and binary computation</a> &mdash; the circuits behind converters.</li>
+</ul>
+</body>
+</html>

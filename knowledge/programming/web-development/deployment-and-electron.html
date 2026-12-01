@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Deployment and Electron desktop apps</title>
+<meta name="kind" content="tutorial">
+<meta name="skills" content="web.novice, web.learner, web.expert">
+<meta name="topic" content="deployment-electron">
+<meta name="summary" content="Publish a web application over HTTPS and package the same interface as a desktop program with Electron.">
+<meta name="keywords" content="deployment, web server, HTTPS, Electron, Chromium, desktop app, static files, release">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="programming">
+<meta name="parent" content="programming/web-development/index.html">
+<meta name="prereqs" content="web-testing-debugging-performance">
+<meta name="paths" content="web-development:10">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="programming/index.html">Programming</a> / <a href="programming/web-development/index.html">Web development</a> / Deployment and Electron desktop apps</p></nav>
+
+<p>Deployment puts a web app where people can reach it; Electron can put the same interface inside a desktop <a href="glossary/p/program.html">program</a>.</p>
+
+<section data-level="novice">
+<h2>Serving and packaging</h2>
+<p>A <a href="glossary/w/web-server.html">web server</a> sends pages to browsers over the network. <a href="glossary/e/electron-framework.html">Electron</a> bundles a browser engine and Node with a web interface so it can run as a desktop program.</p>
+<h3>Why it matters</h3>
+<p>The same interface can reach people through a URL or sit in an application window. Each route has different security and update needs.</p>
+<h3>How to think about it</h3>
+<p>Deployment is publishing a poster where anyone can read it. Electron is framing that poster and selling it as a book.</p>
+</section>
+
+<section data-level="learner">
+<h2>Read a local server request</h2>
+<p><strong>Goal:</strong> identify method, path and status in a sample server log.</p>
+<tam-sandbox
+  title="Try it: read a server log line"
+  prompt="you@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="plain"
+  goal="Show the sample GET request">
+  <tam-fs>
+<dir name="/home/alex"></dir>
+  </tam-fs>
+    <tam-cmd match="python3 -m http.server --bind 127.0.0.1" goal="true" hint="Correct: GET is the method, / the path, and 200 means success.">
+      <out>127.0.0.1 - - [24/Nov/2026 08:09:18] "GET / HTTP/1.1" 200 -</out>
+    </tam-cmd>
+    <tam-cmd match="npm run build" hint="A build step often creates the files that get deployed.">
+      <out>Sample: wrote dist/index.html and dist/app.js</out>
+    </tam-cmd>
+  <tam-init>Try: python3 -m http.server --bind 127.0.0.1</tam-init>
+  <tam-hint after="1">The second sample command shows a typical build output.</tam-hint>
+  <tam-fallback>Try one of the two sample commands, or type help.</tam-fallback>
+</tam-sandbox>
+
+<h3>What just happened</h3>
+<p>The log line is sample output from a local server; the sandbox does not bind a port. A public deployment should use <a href="glossary/h/https.html">HTTPS</a>, not plain HTTP. Electron's browser window still needs the same web security care as a hosted page.</p>
+<h3>Try it</h3>
+<p>Imagine the path changing from <code>/</code> to <code>/app.js</code>. The method and status stay the same; only the requested resource changes.</p>
+<h3>If it goes wrong</h3>
+<dl>
+<dt>No server is listening.</dt><dd>Correct: the log line is scripted sample text, not a live service.</dd>
+<dt>I expected a browser window.</dt><dd>Electron cannot be launched in the sandbox; the page only describes its role.</dd>
+</dl>
+<section class="quiz">
+<h3>Check yourself</h3>
+<p>Decide your answer before you reveal it.</p>
+<details class="q">
+<summary><i>What does status 200 mean?</i></summary>
+<p>The server successfully answered the request.</p>
+</details>
+<details class="q">
+<summary><i>Why does Electron still need web security?</i></summary>
+<p>It renders web content, so injection and unsafe APIs can affect the desktop app too.</p>
+</details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>Reference: deployment and desktop packaging</h2>
+<h3>Reference</h3>
+<table>
+<tr><th>Layer</th><th>Concern</th><th>Example</th></tr>
+<tr><td>Static hosting</td><td>Files and caching</td><td>HTML, CSS, JS assets</td></tr>
+<tr><td>Transport</td><td>Privacy and identity</td><td>HTTPS with certificates</td></tr>
+<tr><td>Electron main</td><td>Native privileges</td><td>Windows, menus, filesystem</td></tr>
+<tr><td>Electron renderer</td><td>Page content</td><td>Chromium web view</td></tr>
+</table>
+<h3>How it works</h3>
+<p>A deployment pipeline builds assets, uploads them and invalidates caches. Electron documents describe the boundary between the privileged main <a href="glossary/p/process.html">process</a> and renderer processes. <a href="glossary/c/chromium.html">Chromium</a> supplies the rendering engine, while Node supplies local APIs.</p>
+<h3>Edge cases and failure modes</h3>
+<ul>
+<li>Stale cached assets can serve old JavaScript after a release.</li>
+<li>Exposing broad Node APIs to renderer content turns XSS into local code execution.</li>
+<li>Desktop auto-updates need signing and rollback planning.</li>
+<li>Deep links must be validated before opening files or URLs.</li>
+</ul>
+<h3>Sources</h3>
+<p><a href="bibliography/electron-docs.html">the Electron documentation</a>; <a href="bibliography/node-docs.html">the Node.js documentation</a>; <a href="glossary/x/xss.html">XSS</a>.</p>
+
+<h3>Related reading</h3>
+<p>Follow these links for definitions, sources and onward steps: <a href="glossary/d/deployment.html">Deployment</a>, <a href="programming/web-development/testing-debugging-performance.html?level=2">Testing, debugging, and performance</a>, <a href="paths/web-development.html">course checkpoint</a>, <a href="paths/web-development.html">From first page to full-stack web developer</a>, <a href="bibliography/index.html">Sources and further reading</a>, <a href="desktop/apps/browser.html">Opening the web browser</a>.</p>
+</section>
+
+<h2>Where next</h2>
+<ul>
+<li><a href="paths/web-development.html">From first page to full-stack web developer</a> &mdash; review the course and attempt the capstone.</li>
+<li><a href="bibliography/index.html">Sources and further reading</a> &mdash; go beyond this series.</li>
+</ul>
+<h2>See also</h2>
+<ul>
+<li><a href="programming/web-development/index.html">Web development hub</a> &mdash; every page in the series.</li>
+<li><a href="desktop/apps/browser.html">Opening the web browser</a> &mdash; the browser as a desktop application.</li>
+</ul>
+</body>
+</html>

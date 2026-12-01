@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>People and security</title>
+<meta name="topic" content="people-and-security">
+<meta name="summary" content="User accounts, passwords and keys, elevated privileges, network and disk boundaries, and trusted system updates.">
+<meta name="keywords" content="path, people-and-security, people-and-security-path, accounts, passwords, ssh, sudo, security, trust">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="paths">
+<meta name="parent" content="paths/index.html">
+<meta name="kind" content="path">
+<meta name="skills" content="security.novice, security.learner, accounts.novice, accounts.learner, updates.novice">
+<meta name="path-category" content="stay-safe">
+<meta name="path-order" content="1">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="paths/index.html">Learn step by step</a> / People and security</p></nav>
+
+<p>This path covers accounts, secrets, keys, network boundaries, privileges and trusted updates through small read-only audits and change notes.</p>
+
+<p><strong>Outcome:</strong> After this path, you can audit accounts, secrets, keys, privileges, network and disk boundaries, and trusted updates read-only.</p>
+<p><strong>Prerequisites:</strong> none beyond reading</p>
+<p><strong>Time:</strong> About 50 minutes, including checkpoints and the capstone.</p>
+<aside class="note"><p><strong>If you're stuck:</strong> read the
+<a href="help/manuals.html">program manuals</a> with <code>tam man &lt;command&gt;</code>,
+list built-in help with <code>tam help</code>, or search this guide with
+<code>tam search -- &lt;term&gt;</code>.</p></aside>
+<section data-level="novice">
+<p>Every exercise here is read-only: no account, <a href="glossary/p/password.html">password</a>, key, firewall rule or disk is changed. Changing <a href="glossary/a/authentication.html">authentication</a> or disk settings is privileged work that needs its own recovery point and explicit approval.</p>
+<h2>People, secrets and boundaries</h2>
+
+<p>Security is built from boundaries: who you are, what secret proves it, which devices hold keys, and which programs may cross a privilege boundary. A read-only audit names those boundaries before a change is proposed.</p>
+<p>Think of it as a diary with a lock, a key and a guest list. Knowing which drawer the key opens matters more than merely knowing that a key exists.</p>
+
+</section>
+
+<section data-level="learner">
+<h2>Read an account boundary</h2>
+<p><strong>Goal:</strong> interpret a fixed identity report without exposing secrets</p>
+
+<tam-sandbox
+  title="Try it: inspect an identity report"
+  prompt="you@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="all"
+  goal="Print the sample id report">
+   <tam-fs>
+    <dir name="/home/alex">
+      <file name="notes.txt" size="20">Practice notes.</file>
+    </dir>
+  </tam-fs>
+   <tam-cmd match="id" goal="true" hint="Groups describe membership; they do not grant a passwordless privilege window.">
+    <out>uid=1000(alex) gid=1000(alex) groups=1000(alex),998(wheel)</out>
+  </tam-cmd>
+  <tam-cmd match="id -Gn" hint="The same groups can be listed by name.">
+    <out>alex wheel</out>
+  </tam-cmd>
+  <tam-init>A fixed report shows the user, group and wheel membership.</tam-init>
+   <tam-hint after="1">Groups describe membership; they do not grant a passwordless privilege window.</tam-hint>
+  <tam-hint after="2">The same groups can be listed by name.</tam-hint>
+  <tam-fallback>Type id, or type help.</tam-fallback>
+</tam-sandbox>
+<h3>What just happened</h3>
+<p>The report names an ordinary user and the groups it belongs to. The output shown in this sandbox is a sample from fixed teaching data, not a reading from your machine. Group membership is evidence about account boundaries, not proof that privilege escalation is enabled.</p>
+<h3>Try it</h3>
+<p>Run id -Gn and compare the named groups with the numeric report.</p>
+<h3>If it goes wrong</h3>
+<p>If your own output differs, record the values you actually saw; do not copy teaching identities into a real change note.</p>
+<section class="quiz">
+<h3>Check yourself</h3>
+<details class="q"><summary><i>Does wheel membership prove passwordless privilege?</i></summary><p>No. Configuration and policy decide how a group is used.</p><p><strong>Expected sandbox state:</strong> id prints uid=1000(alex) gid=1000(alex) groups=1000(alex),998(wheel) and id -Gn prints alex wheel; no account is changed.</p></details>
+</section>
+<h2>Stage 1: Identity and secrets</h2>
+<ol>
+<li><a href="security/practice/passwords.html?level=1">Passwords, sudo, and keeping secrets safe</a> &mdash; why your daily account has limits, and where secrets must not be written.</li>
+<li><a href="security/accounts.html?level=1">User accounts and groups</a> &mdash; identify your account, home folder and groups, and plan a second account.</li>
+</ol>
+<section class="quiz">
+<h3><a href="glossary/c/checkpoint.html">Checkpoint</a></h3>
+<p>Answer these before you go on.</p>
+<details class="q">
+<summary><i>Why do daily work as an ordinary user rather than <code>root</code>?</i></summary>
+<p>Mistakes and buggy programs then cannot silently rewrite system binaries or boot files. <a href="glossary/p/privilege.html">Privilege</a> is requested only for the action that needs it.</p>
+<p><strong>Expected sandbox state:</strong> No sandbox in this stage; no simulated files or output are expected.</p></details>
+<details class="q">
+<summary><i>Which command lists the groups your account belongs to?</i></summary>
+<p><code>id -Gn</code> prints group names; <code>id</code> also shows the numeric user and group IDs.</p>
+<p><strong>Expected sandbox state:</strong> No sandbox in this stage; no simulated files or output are expected.</p></details>
+</section>
+
+<h2>Stage 2: Keys and hardware tokens</h2>
+<ol>
+<li><a href="security/practice/ssh.html?level=1">SSH keys and remote access</a> &mdash; generate a key, connect to another machine, and inspect the local server state.</li>
+<li><a href="security/practice/fingerprint-and-fido.html?level=1">Fingerprints and FIDO2 security keys</a> &mdash; check hardware readiness and see which <a href="glossary/p/pam.html">PAM</a> modules are enrolled.</li>
+</ol>
+<section class="quiz">
+<h3>Checkpoint</h3>
+<p>Answer these before you go on.</p>
+<details class="q">
+<summary><i>What crosses the network when you sign in with an SSH key?</i></summary>
+<p>A proof signed with your private key. The private key itself stays on your machine; only the public key is installed on the server.</p>
+<p><strong>Expected sandbox state:</strong> No sandbox in this stage; no simulated files or output are expected.</p></details>
+<details class="q">
+<summary><i>Which files show whether a fingerprint or FIDO2 module is enrolled for privilege prompts?</i></summary>
+<p>The PAM stacks under <code>/etc/pam.d/</code>, for example <code>sudo</code> and <code>polkit-1</code>. Reading them needs no change.</p>
+<p><strong>Expected sandbox state:</strong> No sandbox in this stage; no simulated files or output are expected.</p></details>
+</section>
+
+<h2>Stage 3: Network and disk boundaries</h2>
+<ol>
+<li><a href="security/practice/firewall.html?level=1">Checking and managing the host firewall</a> &mdash; inspect the active firewall before changing a rule.</li>
+<li><a href="security/practice/disk-encryption.html?level=1">Disk encryption and LUKS passphrases</a> &mdash; what full-disk encryption protects and when the drive is unlocked.</li>
+</ol>
+<section class="quiz">
+<h3>Checkpoint</h3>
+<p>Answer these before you go on.</p>
+<details class="q">
+<summary><i>What does LUKS protect, and when?</i></summary>
+<p>Data at rest while the machine is powered off or the drive is locked. Once unlocked, the running system can read the files normally.</p>
+<p><strong>Expected sandbox state:</strong> No sandbox in this stage; no simulated files or output are expected.</p></details>
+<details class="q">
+<summary><i>Which command reports whether the host firewall service is active?</i></summary>
+<p><code>systemctl is-active nftables.service</code>. It prints the state and exits non-zero when the service is not active.</p>
+<p><strong>Expected sandbox state:</strong> No sandbox in this stage; no simulated files or output are expected.</p></details>
+</section>
+
+<h2>Stage 4: Privilege and file permissions</h2>
+<ol>
+<li><a href="security/hardware-authentication.html?level=1">Hardware Security and Privilege Management</a> &mdash; how tokens, PAM and polkit authorize an administrative action.</li>
+<li><a href="security/permissions.html?level=1">Who can use a file</a> &mdash; read, write and execute bits, and directory traversal.</li>
+</ol>
+<section class="quiz">
+<h3>Checkpoint</h3>
+<p>Answer these before you go on.</p>
+<details class="q">
+<summary><i>Why does a privilege prompt appear for some actions but not others?</i></summary>
+<p>The action needs to change system-wide state. Ordinary work inside your home folder does not, so it runs as your user.</p>
+<p><strong>Expected sandbox state:</strong> No sandbox in this stage; no simulated files or output are expected.</p></details>
+<details class="q">
+<summary><i>Does a file's mode alone decide who can open it?</i></summary>
+<p>No. <a href="glossary/o/owner.html">Owner</a>, group and other bits combine with directory traversal permission, and a privileged process can bypass ordinary checks.</p>
+<p><strong>Expected sandbox state:</strong> No sandbox in this stage; no simulated files or output are expected.</p></details>
+</section>
+
+<h2>Stage 5: Trusted change</h2>
+<ol>
+<li><a href="systems/maintenance/updates.html?level=1">Checking and updating your software</a> &mdash; identify the owner and prepare recovery before changing software.</li>
+</ol>
+<section class="quiz">
+<h3>Checkpoint</h3>
+<p>Answer these before you go on.</p>
+<details class="q">
+<summary><i>What must exist before a real update changes installed software?</i></summary>
+<p>A verified recovery point for the affected boundary, plus a way to check the new version afterwards. Without it, the change stays pending.</p>
+<p><strong>Expected sandbox state:</strong> No sandbox in this stage; no simulated files or output are expected.</p></details>
+<details class="q">
+<summary><i>Does restoring a software generation also restore an edited document?</i></summary>
+<p>No. Package recovery and your own data are separate. Documents need their own backup or documented recovery method.</p>
+<p><strong>Expected sandbox state:</strong> No sandbox in this stage; no simulated files or output are expected.</p></details>
+</section>
+
+<h2>Capstone: Audit your account and write a change note, read-only</h2>
+<p>Collect a short, read-only picture of your account and this machine's security boundaries: your identity and groups, whether a password is set, how many public SSH keys exist, whether the SSH server is enabled, whether the firewall is active, and whether a disk is encrypted. Then write a four-line note for a future software update.</p>
+<details class="solution">
+<p>Run these commands as your ordinary user. None of them changes anything, and none prints a private key.</p>
+<tam-sandbox title="Try the sample command sequence" prompt="alex@tamlinux:~ $ " cwd="/home/alex" lesson="plain" goal="Explore this fixed sample command sequence">
+<tam-cmd match="id"><out>uid=1000(alex) gid=1000(alex) groups=1000(alex),998(wheel)</out></tam-cmd>
+<tam-cmd match="id -Gn"><out>alex wheel</out></tam-cmd>
+<tam-cmd match="passwd --status"><out>alex P 2026-09-03 -1 -1 -1 -1</out></tam-cmd>
+<tam-cmd match="ls -la ~/.ssh/*.pub"><out>-rw-r--r-- 1 alex alex 102 Sep  4 10:09 /home/alex/.ssh/id_ed25519_work.pub</out></tam-cmd>
+<tam-cmd match="systemctl is-enabled sshd.service"><out>enabled</out></tam-cmd>
+<tam-cmd match="systemctl is-active nftables.service"><out>inactive</out></tam-cmd>
+<tam-cmd match="lsblk -f -o NAME,FSTYPE,FSVER,LABEL" goal="true"><out>NAME        FSTYPE      FSVER LABEL
+nvme0n1
+├─nvme0n1p1 vfat        FAT32  EFI
+└─nvme0n1p2 crypto_LUKS 2</out></tam-cmd>
+<tam-init>Try: id</tam-init>
+<tam-hint after="1">Read the sample output and compare it with the task.</tam-hint>
+<tam-hint after="2">These commands are simulated; nothing runs on the host.</tam-hint>
+<tam-fallback>Type one of the sample commands, or type help.</tam-fallback>
+</tam-sandbox>
+<p>The sandbox uses fixed sample output and does not run commands on your system.</p>
+<p>The sandbox uses fixed sample data. your output will differ. <code>P</code> in the password status means a password is set. <code>crypto_LUKS</code> identifies an encrypted device; it does not mean the disk is unlocked or that the passphrase is known.</p>
+<p>Now write the note. Keep it to four lines:</p>
+<ol>
+<li><strong>Current state:</strong> the values you just collected, one per line or grouped.</li>
+<li><strong>Owner:</strong> who or what supplies the change, for example the native package manager or a recorded Tamlinux assembly.</li>
+<li><strong>Verification:</strong> the command you will run afterwards and the value you expect.</li>
+<li><strong>Recovery:</strong> the exact checkpoint or backup you would need, or <em>unknown</em>.</li>
+</ol>
+<p>If the recovery line says <em>unknown</em>, the real change stays pending. Do not invent a checkpoint identifier, and do not enable a passwordless privilege window to make the exercise easier. The audit itself is the deliverable.</p>
+</details>
+</section>
+
+<section data-level="expert">
+<h2>Account and security reading map</h2>
+
+<p>Follow the linked stages for identity and secrets, keys and hardware tokens, network and disk boundaries, privileges and trusted change. Keep the audit read-only: no private key, enabled service or firewall change is needed to write a useful four-line change note.</p>
+
+</section>
+
+<h2>Next paths</h2>
+<ul>
+<li><a href="paths/security-protocols-and-access-control.html?level=1">Security protocols and access control</a> &mdash; threat modeling, authentication, Linux access control, <a href="glossary/t/tls.html">TLS</a>, SSH, and formal protocol verification.</li>
+<li><a href="paths/cryptography-and-quantum-safety.html?level=1">Cryptography and quantum safety</a> &mdash; the mathematical and algorithmic foundations behind encryption, hashes, keys, and post-quantum safety.</li>
+<li><a href="paths/keep-it-healthy.html?level=2">Keep it healthy</a> &mdash; read focused logs and plan recovery at the matching layer.</li>
+<li><a href="paths/rescue.html?level=2">Rescue</a> &mdash; choose a recovery procedure for a failed update or startup.</li>
+<li><a href="paths/command-line-fluency.html?level=2">Command-line fluency</a> &mdash; read and adapt the commands this path used.</li>
+<li><a href="paths/index.html">All goal paths</a>.</li>
+</ul>
+
+<h2>Sources and further reading</h2>
+<p>See the <a href="bibliography/index.html">bibliography</a> for external sources and background reading.</p>
+</body>
+</html>

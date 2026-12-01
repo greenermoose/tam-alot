@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Network connections and DNS</title>
+<meta name="kind" content="how-to">
+<meta name="skills" content="networking.novice, networking.learner, networking.expert">
+<meta name="topic" content="networking">
+<meta name="summary" content="Identify the active connection, separate link, address, and name-resolution failures, and choose the right diagnostic command">
+<meta name="keywords" content="networking, network, connection, ethernet, wifi, wi-fi, ssid, ip address, gateway, dns, resolve, nmcli, ip, ping, networkmanager, signal, band, qr, speed test">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="networking">
+<meta name="parent" content="networking/index.html">
+<meta name="prereqs" content="shell">
+<meta name="paths" content="keep-it-healthy:2">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="networking/index.html">Networking</a> / Network connections and DNS</p></nav>
+
+<p>A network connection needs a working link, an address and route, and a name resolver. Checking those parts in order turns a vague failure into a specific clue.</p>
+
+<section data-level="novice">
+<h2>What makes a network connection work?</h2>
+<p>A working connection needs a network card that is up, an address and a route to a router, and a way to turn names such as example.com into addresses. Each layer can fail on its own, so check them in order instead of guessing.</p>
+
+<h3>Why it matters</h3>
+<p>When a web page or an update fails, the useful first question is whether the computer is offline, connected to the wrong network, or online but unable to look up a name. One status <a href="glossary/c/command.html">command</a> separates those cases and gives you something specific to report.</p>
+
+<h3>How to think about it</h3>
+<pre>
+name (example.com)
+  |  DNS lookup
+  v
+address (203.0.113.10)
+  |  routing table chooses a gateway
+  v
+link (ethernet or wifi) --> router --> internet
+</pre>
+<p>The <dfn><a href="glossary/k/kernel.html">kernel</a></dfn> owns the link and the routing table. NetworkManager asks the kernel to configure them. The <a href="glossary/d/dns.html">DNS</a> resolver turns names into addresses.</p>
+
+<h3>New words</h3>
+<dl>
+<dt><a href="glossary/n/network-interface.html">Interface</a></dt>
+<dd>The kernel's name for a network device, such as <code>enp1s0</code> or <code>wlp3s0</code>.</dd>
+<dt><a href="glossary/i/ip-address.html">IP address</a></dt>
+<dd>The number that identifies this computer on a network.</dd>
+<dt><a href="glossary/g/gateway.html">Gateway</a></dt>
+<dd>The router that carries traffic from your local network to other networks.</dd>
+<dt><a href="glossary/d/dns.html">DNS</a></dt>
+<dd>The Domain Name System, which turns a name such as example.com into an IP address.</dd>
+<dt><a href="glossary/s/ssid.html">SSID</a></dt>
+<dd>The public name of a <a href="glossary/w/wi-fi.html">Wi-Fi</a> network.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Separate a link fault from a name fault</h2>
+<p><strong>Goal:</strong> read a sample connection report and name the field that identifies the network card.</p>
+<p><strong>Before you start:</strong> The sandbox is a local model. Command replies here are authored sample output, not readings from your machine. Nothing you type changes your system.</p>
+<h3>Sandbox</h3>
+<tam-sandbox
+  title="Worked example: read connection state"
+  prompt="you@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="flags"
+  goal="Read the sample connection report with tam-network-status --verbose">
+  <tam-fs>
+    <dir name="/home/alex">
+    </dir>
+  </tam-fs>
+    <tam-cmd match="tam-network-status --verbose" goal="true" hint="iface names the card; ip and prefix describe its address; gateway is the next router.">
+      <out>iface             enp1s0</out>
+      <out>ip                192.168.1.26</out>
+      <out>prefix            24</out>
+      <out>gateway           192.168.1.1</out>
+      <out>type              ethernet</out>
+      <out>speed             1000</out>
+      <out>router_ping_ms    0.684</out>
+      <out>internet_ping_ms  20.2</out>
+    </tam-cmd>
+    <tam-cmd match="nmcli device status" hint="This sample shows the same interface as connected.">
+      <out>DEVICE   TYPE      STATE      CONNECTION</out>
+      <out>enp1s0   ethernet  connected  Wired connection 1</out>
+    </tam-cmd>
+    <tam-cmd match="getent ahosts example.com" hint="A name answer is the final step; the sample address is reserved for documentation.">
+      <out>192.0.2.20   STREAM example.com</out>
+      <out>192.0.2.20   DGRAM</out>
+      <out>192.0.2.20   RAW</out>
+    </tam-cmd>
+  <tam-init>Sample report: iface enp1s0, address 192.168.1.26/24.</tam-init>
+  <tam-hint after="1">Try nmcli device status to see the device state.</tam-hint>
+  <tam-hint after="2">Now try getent ahosts example.com for the resolver step.</tam-hint>
+  <tam-fallback>Try tam-network-status --verbose, nmcli device status or getent ahosts example.com (or type help).</tam-fallback>
+</tam-sandbox>
+<h3>What just happened</h3>
+<p><code>iface</code> names the card, <code>ip</code> and <code>prefix</code> describe its address, and <code>gateway</code> is the router beyond the local network. The ping fields are round-trip samples. All replies here are authored sample output, not live readings.</p>
+<h3>Try it</h3>
+<p>In the sandbox, compare the three replies: device state, address and name. On a real machine these are read-only checks. If a numeric address replies but a name fails, the remaining question is DNS.</p>
+<h3>If it goes wrong</h3>
+<dl>
+<dt>The sandbox does not answer a command</dt><dd>Type <code>help</code> to see the simulated commands, or use the command in the goal exactly as written. Press Esc to close the sandbox.</dd>
+<dt>A file looks empty or missing</dt><dd>Use <code>ls</code> to list the prepared files, then <code>cat clues.txt</code> (or the named file above) to see the exact text.</dd>
+</dl>
+<section class="quiz"><h3>Check yourself</h3>
+<details class="q"><summary><i>A machine replies to 1.1.1.1 but cannot open example.com. Which layer is suspect?</i></summary><p>Name resolution. A numeric reply already proves the link, address and routing layers work in that test.</p></details>
+</section>
+</section>
+
+<section data-level="expert">
+<h3>Reference</h3>
+
+<table>
+<tr><th>Command or file</th><th>Reads or changes</th><th>Notes</th></tr>
+<tr><td><code>tam-network-status [--verbose]</code></td><td>Reads the default route, link, Wi-Fi details and ping samples</td><td>Short form prints <code>type name signal freq</code> separated by tabs; <code>--verbose</code> prints named key/value lines.</td></tr>
+<tr><td><code>tam-network-band [auto|2.4|5|6]</code></td><td>Reads or pins <code>802-11-wireless.band</code></td><td>Shows <code>band</code>, <code>available</code> and <code>selected</code>. A failed reconnect restores the previous band.</td></tr>
+<tr><td><code>tam-network-password &lt;interface&gt;</code></td><td>Reads the saved <a href="glossary/p/psk.html">PSK</a> or <a href="glossary/w/wep.html">WEP</a> key</td><td>Refuses enterprise Wi-Fi, which has no shareable password. Writes the secret only to standard output.</td></tr>
+<tr><td><code>tam-network-qr [--meta] [interface]</code></td><td>Reads the saved profile and renders a matrix</td><td><a href="glossary/p/payload.html">Payload</a> is <code>WIFI:T:&lt;security&gt;;S:&lt;ssid&gt;;P:&lt;password&gt;;</code>. <code>--meta</code> adds interface, security and SSID.</td></tr>
+<tr><td><code>tam-network-speedtest down|up</code></td><td>Reads interface byte counters while transferring</td><td>Uses fast.com endpoints and <code>curl</code>; reports one direction at a time.</td></tr>
+<tr><td><code>tam-dns [Cloudflare|Google|DHCP|Custom]</code></td><td>Reads or writes the DNS provider</td><td>No argument prints the current provider. Changing it requires authorization and records a snapshot.</td></tr>
+<tr><td><code>tam-dns --checkpoint</code></td><td>Writes a recovery snapshot</td><td>Privileged; uses the same lock and recovery directory as a change.</td></tr>
+<tr><td><code>tam-dns --restore PATH</code></td><td>Restores a snapshot</td><td>Privileged; <code>PATH</code> names a checkpoint under <code>/var/lib/tamlinux/network-recovery</code>.</td></tr>
+<tr><td><code>tam-restart-wifi</code></td><td>Changes radio and NetworkManager state</td><td>Runs <code>rfkill unblock wifi</code>, <code>nmcli networking on</code>, <code>nmcli radio wifi on</code>, a rescan and <code>rfkill list wifi</code>.</td></tr>
+<tr><td><code>tam-weather-location</code></td><td>Show or set the location coordinates used for weather reports</td><td>Configures coordinates or city name for the weather and tides desktop status panels.</td></tr>
+</table>
+
+<h3>How it works</h3>
+
+<p>NetworkManager owns device and connection state. The desktop panel in the public <code>tamlinux</code> repository at <code>desktop/shell/panels/network/Panel.qml</code> uses <a href="glossary/q/quickshell.html">Quickshell</a>'s Networking module for devices and Wi-Fi networks, and calls <code>tam-network-status</code>, <code>tam-network-band</code>, <code>tam-network-qr</code> and <code>tam-network-speedtest</code> for details the module does not expose.</p>
+
+<p><code>tam-network-status</code> finds the device that would carry traffic to 1.1.1.1 with <code>ip route get 1.1.1.1</code>. It treats the device as wireless when <code>/sys/class/net/&lt;device&gt;/wireless</code> exists. Wi-Fi details come from <code>nmcli -t</code> and <code>iw dev &lt;device&gt; link</code>. The verbose path reads <code>ip -j route get</code>, the interface's <code>addr_info</code>, and the kernel counters under <code>/sys/class/net/&lt;device&gt;/statistics</code>. <a href="glossary/p/ping.html">Ping</a> samples run in parallel with a one-second deadline.</p>
+
+<p>DNS has two possible authorities. <code>tam-dns</code> first reads the NetworkManager global-DNS drop-in at <code>/etc/NetworkManager/conf.d/20-tamlinux-dns.conf</code>. If that file has no servers, it reads <code>DNS=</code> from <code>/etc/systemd/resolved.conf</code>. If neither names a server, the provider is <a href="glossary/d/dhcp.html">DHCP</a>. A change preserves the original files through <code>dns_recovery.py</code> under <code>/var/lib/tamlinux/network-recovery</code>, writes or clears the drop-in and rewrites <code>resolved.conf</code>, reloads NetworkManager's configuration, reapplies the active wired and wireless profiles, reloads or restarts systemd-resolved, and asks NetworkManager to publish DNS again. The privileged half runs only from the read-only <a href="glossary/n/nix.html">Nix</a>-store copy of the command.</p>
+
+<p><code>resolvectl</code> talks to systemd-resolved, which usually listens on the stub address <code>127.0.0.53</code>. The kernel sends DNS packets there, and resolved forwards them to the per-link or global servers. A link can have its own DNS scope and default-route flag; <code>resolvectl status</code> shows both.</p>
+
+<h3>Why Tamlinux chose this</h3>
+
+<p>Tamlinux keeps connection management in NetworkManager and DNS changes in one command that records the previous state before writing. The panel does not keep a second copy of connection state; it reads NetworkManager and calls the same commands a terminal user calls. The effect is one owner for the link and one recorded undo path for DNS changes, and the authorization prompt appears in the session instead of relying on a passwordless rule.</p>
+
+<h3>Edge cases</h3>
+
+<ul>
+<li>Enterprise Wi-Fi (<a href="glossary/e/eap.html">EAP</a> or 802.1X) has no shareable password. <code>tam-network-password</code> and <code>tam-network-qr</code> refuse it rather than printing a misleading secret.</li>
+<li>NetworkManager models WEP as key management <code>none</code> plus a WEP key. Both sharing commands read that key so the QR code does not claim the network is open.</li>
+<li>A band pin only takes effect after reassociation. If the radio cannot reconnect on the requested band, <code>tam-network-band</code> restores the previous value and reconnects.</li>
+<li>A DNS change is not complete until the active profiles are reapplied and resolved rereads its configuration. Reloading only one side can leave a menu selection one step behind the live resolver.</li>
+<li>Multiple interfaces can carry default routes with different metrics. <code>ip route get</code> names the winner for a specific destination, which is why the status command asks about 1.1.1.1 rather than listing every route.</li>
+<li>A <a href="glossary/v/vpn.html">VPN</a> or a captive portal can intercept traffic without changing the default route. Compare <code>resolvectl status</code> with the browser's actual failure before changing DNS.</li>
+<li>ICMP replies are sometimes blocked. A blank ping is evidence, not proof, that the internet is down.</li>
+</ul>
+
+
+
+
+
+<h3>Sources</h3>
+
+<p><a href="man:nmcli(1)">nmcli(1)</a>, <a href="man:NetworkManager(8)">NetworkManager(8)</a>, <a href="man:ip-route(8)">ip-route(8)</a>, <a href="man:ip-address(8)">ip-address(8)</a>, <a href="man:resolvectl(1)">resolvectl(1)</a>, <a href="man:systemd-resolved.service(8)">systemd-resolved.service(8)</a>, <a href="man:iw(8)">iw(8)</a> and <a href="man:rfkill(8)">rfkill(8)</a>. The command behavior is in the public <code>tamlinux</code> repository under <code>commands/tam-network-status</code>, <code>commands/tam-dns</code>, <code>commands/tam-network-band</code>, <code>commands/tam-network-qr</code>, <code>commands/tam-network-password</code>, <code>commands/tam-network-speedtest</code>, <code>commands/tam-restart-wifi</code> and <code>desktop/shell/panels/network/Panel.qml</code>.</p>
+
+<h3>Improve it</h3>
+
+<p>Corrections and new diagnostics belong in the public <code>tamlinux</code> repository. The panel's command calls and the DNS recovery path are the places to start when a new field or provider needs to be shown.</p>
+</section>
+
+<h2>Related reading</h2>
+<ul>
+<li><a href="terminal/shell/index.html">Giving your computer written instructions</a></li>
+<li><a href="glossary/t/terminal.html">terminal</a></li>
+<li><a href="paths/first-steps.html?level=1">First steps</a></li>
+<li><a href="glossary/e/ethernet.html">Ethernet</a></li>
+<li><a href="glossary/i/icmp.html">ICMP</a></li>
+</ul>
+
+
+
+<h2>Next</h2><p><a href="systems/maintenance/logs.html">Truthful system diagnostics and logs</a> &mdash; use the journal when a connection change leaves a record.</p>
+<h2>Related</h2><ul><li><a href="systems/recovery/rollback.html">Snapshots and generation rollbacks</a> &mdash; undo a system change that affected networking.</li><li><a href="paths/keep-it-healthy.html">Keep it healthy</a> &mdash; fit routine checks into a maintenance habit.</li></ul>
+
+<h2>Sources and further reading</h2>
+<p>See the <a href="bibliography/index.html">bibliography</a> for external sources and background reading.</p>
+</body>
+</html>

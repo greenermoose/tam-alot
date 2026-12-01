@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Troubleshooting and Diagnostics</title>
+<meta name="kind" content="how-to">
+<meta name="skills" content="troubleshooting.novice, troubleshooting.learner, troubleshooting.expert">
+<meta name="topic" content="troubleshooting">
+<meta name="summary" content="Diagnose desktop issues, process crashes, stale caches, and test workstation health">
+<meta name="keywords" content="troubleshooting, diagnose, crash, coredump, quickshell, qmlcache, test, upgrade, logs">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="systems">
+<meta name="parent" content="systems/maintenance/index.html">
+<meta name="prereqs" content="maintain">
+<meta name="paths" content="keep-it-healthy:6">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="systems/index.html">Systems and administration</a> / <a href="systems/maintenance/index.html">System Maintenance and Reliability</a> / Troubleshooting and Diagnostics</p></nav>
+
+
+<p>This page explains how to diagnose <a href="glossary/p/process.html">process</a> crashes, resolve desktop shell glitches, clear compiled caches, and run diagnostic tests on Tamlinux.</p>
+<h2>Before this</h2><p><a href="systems/maintenance/index.html">System Maintenance and Reliability</a></p>
+
+<section data-level="novice">
+<h2>What is troubleshooting?</h2>
+<p>Troubleshooting means finding out why a program stopped working and applying a targeted fix. On Tamlinux, issues are isolated so one failing program does not bring down the entire computer.</p>
+
+<h3>Why it matters</h3>
+<p>When an application crashes or a status icon disappears, you can find the exact error message and recover without rebooting or guessing.</p>
+
+<h3>How to think about it</h3>
+<p>Separate symptoms by layer: application crash, desktop shell glitch, or system service fault. Always check recent logs before making changes.</p>
+
+<h3>New words</h3>
+<dl>
+<dt>Crash</dt>
+<dd>An unexpected termination of a running program caused by an unhandled error or signal.</dd>
+<dt>Core dump</dt>
+<dd>A snapshot of a program's memory recorded by the kernel when it crashes, used for debugging.</dd>
+<dt><a href="glossary/c/cache.html">Cache</a></dt>
+<dd>Temporary stored data designed to speed up loading, which can sometimes become stale after an update.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Investigate crashes and clear stale state safely</h2>
+<p><strong>Goal:</strong> you will be able to review crash notices, purge compiled desktop caches, and execute diagnostic dry-runs.</p>
+
+
+
+<ol>
+<li>When an application crashes, <code>tam-crash-watch</code> issues a desktop alert naming the process ID (<a href="glossary/p/pid.html">PID</a>).</li>
+<li>To gather crash evidence and view an automated report, run:
+<tam-sandbox
+  title="Try it: To gather crash evidence and view an automated report, run"
+  prompt="alex@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="plain"
+  goal="To gather crash evidence and view an automated report, run">
+  <tam-cmd match="tam-agent-crash 12345" goal="true" hint="Look for the value that answers the task.">
+    <out>Sample: the simulated command completed.</out>
+  </tam-cmd>
+  <tam-init>Try: tam-agent-crash 12345</tam-init>
+  <tam-hint after="1">Read the output and connect it to the task above.</tam-hint>
+  <tam-hint after="2">The output is fixed teaching data; compare it with the command.</tam-hint>
+  <tam-fallback>Try tam-agent-crash 12345 (or type help).</tam-fallback>
+</tam-sandbox>
+<p>The sandbox shows fixed sample output; it does not read or change your system.</p>
+</li>
+<li>If desktop status bar plugins fail to display updated code after an update, purge stale <a href="glossary/q/qml.html">QML</a> caches:
+<tam-sandbox
+  title="Try it: If desktop status bar plugins fail to display updated code aft"
+  prompt="alex@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="plain"
+  goal="If desktop status bar plugins fail to display updated code after an update, purge stale QML caches">
+  <tam-cmd match="tam-qmlcache-purge" goal="true" hint="Look for the value that answers the task.">
+    <out>Sample: the simulated command completed.</out>
+  </tam-cmd>
+  <tam-init>Try: tam-qmlcache-purge</tam-init>
+  <tam-hint after="1">Read the output and connect it to the task above.</tam-hint>
+  <tam-hint after="2">The output is fixed teaching data; compare it with the command.</tam-hint>
+  <tam-fallback>Try tam-qmlcache-purge (or type help).</tam-fallback>
+</tam-sandbox>
+
+</li>
+<li>Verify desktop layout without making changes using the test battery:
+<tam-sandbox
+  title="Try it: Verify desktop layout without making changes using the test ba"
+  prompt="alex@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="plain"
+  goal="Verify desktop layout without making changes using the test battery">
+  <tam-cmd match="tam-desktop-test --dry-run" goal="true" hint="Look for the value that answers the task.">
+    <out>Sample: the simulated command completed.</out>
+  </tam-cmd>
+  <tam-init>Try: tam-desktop-test --dry-run</tam-init>
+  <tam-hint after="1">Read the output and connect it to the task above.</tam-hint>
+  <tam-hint after="2">The output is fixed teaching data; compare it with the command.</tam-hint>
+  <tam-fallback>Try tam-desktop-test --dry-run (or type help).</tam-fallback>
+</tam-sandbox>
+
+</li>
+</ol>
+
+<h3>Try it</h3>
+<p>Run <code>coredumpctl list -n 5</code> in your terminal. This prints recent process crash records recorded by systemd without altering any <a href="glossary/f/file.html">files</a>.</p>
+
+<h3>If it goes wrong</h3>
+<dl>
+<dt>The graphical desktop is completely unresponsive</dt>
+<dd>Press <kbd>Ctrl + Alt + F2</kbd> to switch to a text virtual console, log in, and check journal logs.</dd>
+<dt>Inspecting or verifying a staged upgrade</dt>
+<dd>Log in to a text virtual console and run <code>tam-workstation-upgrade --check</code> to inspect the upgrade plan without applying changes, or <code>tam-workstation-upgrade --status</code> to view the last local receipt.</dd>
+</dl>
+
+<aside class="tamlinux">
+<p>Tamlinux services record detailed diagnostic traces in the system journal; cite boot IDs and precise time windows when reviewing issues.</p>
+</aside>
+
+<section class="quiz">
+<h3>Check yourself</h3>
+<details class="q"><summary><i>Which background daemon monitors user processes for crashes and offers diagnosis?</i></summary>
+<p><code>tam-crash-watch</code>.</p></details>
+<details class="q"><summary><i>What tool purges compiled QML caches when plugin code changes?</i></summary>
+<p><code>tam-qmlcache-purge</code>.</p></details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>Diagnostic and troubleshooting command family</h2>
+<table>
+<tr><th>Command</th><th>Role</th></tr>
+<tr><td><code>tam-crash-watch</code></td><td>Monitor user process exits and notify with AI diagnosis options</td></tr>
+<tr><td><code>tam-agent-crash</code></td><td>Collect stack trace and crash context for a PID using the default agent</td></tr>
+<tr><td><code>tam-qmlcache-purge</code></td><td>Remove stale compiled <a href="glossary/q/quickshell.html">Quickshell</a> QML caches for deployed desktop plugins</td></tr>
+<tr><td><code>tam-desktop-test</code></td><td><a href="glossary/e/execute.html">Execute</a> physical desktop test battery for layout and workspace validation</td></tr>
+<tr><td><code>tam-workstation-upgrade</code></td><td>Perform workstation assembly upgrade and migration from text console</td></tr>
+</table>
+<p>When deployed plugins share reproducible timestamps or staged paths across upgrades, Qt&apos;s QML bytecode cache can serve stale code. <code>tam-qmlcache-purge</code> clears cached bytecode by matching plugin paths against <a href="glossary/s/sha-1.html">SHA-1</a> cache entries, preventing stale execution across version switches.</p>
+</section>
+
+<h2>Next</h2><p><a href="systems/maintenance/logs.html">Truthful system diagnostics and logs</a> — journal inspection and filtering.</p>
+<h2>Related</h2><ul><li><a href="systems/recovery/recovery.html">Emergency disaster recovery</a> — Magic SysRq and virtual consoles.</li><li><a href="systems/recovery/rollback.html">Returning to an earlier working state</a> — generational rollbacks.</li></ul>
+
+<h2>Sources and further reading</h2>
+<p>See the <a href="bibliography/index.html">bibliography</a> for external sources and background reading.</p>
+</body>
+</html>

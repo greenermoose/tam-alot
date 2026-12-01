@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Computer architecture and hardware systems</title>
+<meta name="topic" content="computer-architecture">
+<meta name="summary" content="Von Neumann and Harvard models, CPU and memory hierarchy, buses, cache architecture, and instruction set architectures (x86-64, ARM, RISC-V)">
+<meta name="keywords" content="computer-architecture, architecture, cpu, memory, isa, x86-64, arm, risc-v, risc, cisc, von-neumann, harvard, pcie, dma, cache, ddr, dram, sram, storage, registers">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="hardware">
+<meta name="parent" content="hardware/architecture/index.html">
+<meta name="prereqs" content="digital-logic">
+<meta name="kind" content="explanation">
+<meta name="skills" content="hardware.novice, hardware.learner, hardware.expert">
+<meta name="paths" content="from-gates-to-machine:1">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="hardware/index.html">Hardware</a> / <a href="hardware/architecture/index.html">Computer architecture</a> / Computer architecture and hardware systems</p></nav>
+
+
+<p>This page explains how the physical parts of a computer are organized to store data and execute instructions.</p>
+<h2>Before this</h2><p><a href="hardware/foundations/digital-logic.html">Digital logic and binary computation</a></p>
+<p>Every digital computer coordinates three primary components: a Central Processing Unit (<a href="glossary/c/cpu.html">CPU</a>) to perform calculations, Primary Memory (<a href="glossary/r/ram.html">RAM</a>) to hold active instructions and data, and Secondary Storage (<a href="glossary/n/nvme.html">NVMe</a>, <a href="glossary/s/ssd.html">SSD</a>, or hard disk) to persist information when powered off. Understanding computer architecture clarifies how data travels across system buses, why cache hierarchies exist, and how instruction set architectures bridge software with silicon.</p>
+
+<section data-level="novice">
+<h2>What is computer architecture?</h2>
+<p>Computer architecture is the blueprint of how a computer&apos;s main parts—its processor, caches, memory, and buses—are organized and connected so software instructions can actually run on physical silicon.</p>
+<h3>Why it matters</h3>
+<p>Software does not run in an abstract void; it executes on physical chips constrained by bandwidth, electricity, and distance. Knowing how your CPU and memory communicate helps you recognize hardware limits and understand why some operations finish in nanoseconds while others take milliseconds.</p>
+<h3>How to think about it</h3>
+<p>Think of the CPU as a chef at a small cutting board (its registers and cache), main RAM as the pantry across the kitchen, and the disk drive as the grocery store down the street. Fetching ingredients close at hand is instant; walking farther away takes orders of magnitude longer.</p>
+<h3>New words</h3>
+<dl>
+<dt><a href="glossary/c/cpu.html">CPU</a></dt>
+<dd>Central Processing Unit; the primary silicon chip that executes program instructions and coordinates hardware.</dd>
+<dt><a href="glossary/r/ram.html">RAM</a></dt>
+<dd>Random Access Memory; fast temporary storage holding instructions and data currently used by the CPU.</dd>
+<dt><a href="glossary/c/cache-line.html">Cache line</a></dt>
+<dd>The smallest chunk of data transferred between main memory and CPU caches, commonly 64 bytes on modern processors.</dd>
+<dt><a href="glossary/i/isa.html">ISA</a></dt>
+<dd>Instruction Set Architecture; the vocabulary of basic instructions a processor understands.</dd>
+</dl>
+<p>Every running program executes as an operating system <dfn><a href="glossary/p/process.html">process</a></dfn>.</p>
+</section>
+
+<section data-level="learner">
+<h2>The computer hardware triad and CPU inspection</h2>
+<p><strong>Goal:</strong> you will be able to identify the primary hardware components of a computer, inspect your processor architecture and cache topology using standard <a href="glossary/c/command.html">commands</a>, and understand the Von Neumann model.</p>
+<p><strong>Before you start:</strong> open a terminal window (<a href="terminal/shell/index.html">The Shell and Streams</a>). All inspection commands in this section are read-only and require no administrative privileges.</p>
+<aside class="first-time">
+<p><strong>New to this?</strong> The <code>$</code> prompt indicates the shell is ready for a command. Do not type the <code>$</code>. The <code>lscpu</code> command reads hardware data from the Linux kernel without changing any system configuration.</p>
+</aside>
+<h3>Mental model</h3>
+<pre>
+        +----------------------------+  Latency    Capacity     Cost
+        | CPU Registers (64-bit)     |  &lt; 1 ns     ~1 KB        Highest
+        +----------------------------+
+        | L1 Cache (Per Core, I &amp; D) |  ~1 ns      ~64 KB
+        +----------------------------+
+        | L2 Cache (Per Core)        |  ~3-5 ns    ~512 KB - 1 MB
+        +----------------------------+
+        | L3 Cache (Shared LLC)      |  ~10-20 ns  ~4 MB - 64 MB
+        +----------------------------+
+        | Main Memory (DDR4/DDR5)    |  ~60-100 ns ~8 GB - 128 GB
+        +----------------------------+
+        | NVMe SSD Storage (NAND)    |  ~10-50 us  ~500 GB - 4 TB
+        +----------------------------+
+        | Mechanical HDD / Network   |  ~5-10 ms   ~Terabytes   Lowest
+</pre>
+
+<p>As you move down the hierarchy, storage capacity grows exponentially, cost per gigabyte plummets, but latency jumps by orders of magnitude. A register access takes less than a third of a nanosecond; reading from main memory takes roughly 100 times longer; and retrieving a block from an NVMe SSD takes 100,000 times longer. For a human-scaled comparison of these delays, see <a href="hardware/foundations/computer-timescales.html">Time and timescales in computing</a>.</p>
+<h3>Explore: query CPU architecture and cache sizes</h3>
+<tam-sandbox
+  title="Try it: query CPU architecture and cache sizes"
+  prompt="alex@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="plain"
+  goal="Query CPU architecture and cache sizes">
+  <tam-cmd match="lscpu | grep -E &quot;Architecture|Byte Order|Address sizes|Model name|Thread\(s\) per core|Core\(s\) per socket&quot;" hint="Look for the value that answers the task.">
+    <out>Architecture:                            x86_64
+Address sizes:                           48 bits physical, 48 bits virtual
+Byte Order:                              Little Endian
+Model name:                              AMD Ryzen 7 5700U with Radeon Graphics
+Thread(s) per core:                      2
+Core(s) per socket:                      8</out>
+  </tam-cmd>
+  <tam-cmd match="lscpu -C" goal="true">
+    <out>NAME ONE-SIZE ALL-SIZE WAYS TYPE        LEVEL SETS PHY-LINE COHERENCY-SIZE
+L1d       32K     256K    8 Data            1   64        1             64
+L1i       32K     256K    8 Instruction     1   64        1             64
+L2       512K       4M    8 Unified         2 1024        1             64
+L3         4M       8M   16 Unified         3 4096        1             64</out>
+  </tam-cmd>
+  <tam-init>Try: lscpu | grep -E "Architecture|Byte Order|Address sizes|Model name|Thread\(s\) per core|Core\(s\) per socket"</tam-init>
+  <tam-hint after="1">Read the output and connect it to the task above.</tam-hint>
+  <tam-hint after="2">The output is fixed teaching data; compare it with the command.</tam-hint>
+  <tam-fallback>Try lscpu | grep -E "Architecture|Byte Order|Address sizes|Model name|Thread\(s\) per core|Core\(s\) per socket" (or type help).</tam-fallback>
+</tam-sandbox>
+<p>The sandbox shows fixed sample output; it does not read or change your system.</p>
+
+<h3>What just happened</h3>
+<ol>
+<li><code>lscpu</code> reports the fundamental CPU architecture: <code>x86_64</code> (64-bit x86 extensions), using Little Endian byte ordering (least significant byte stored at the lowest address).</li>
+<li><code>Address sizes</code> shows that the processor uses 48-bit virtual and physical memory addresses, allowing up to 256 terabytes of addressable space.</li>
+<li><code>Thread(s) per core: 2</code> indicates simultaneous multithreading (<a href="glossary/s/smt.html">SMT</a>), allowing two logical execution contexts to share execution resources on each physical core.</li>
+<li><code>lscpu -C</code> exposes the hardware cache hierarchy: Level 1 has separate Data (L1d, 32 <a href="glossary/b/byte.html">KB</a>) and Instruction (L1i, 32 KB) caches per core; Level 2 (L2, 512 KB per core) is unified; and Level 3 (L3, 4 <a href="glossary/b/byte.html">MB</a> to 8 MB) is shared across cores. All caches use 64-byte coherency lines.</li>
+</ol>
+<h3>Try it</h3>
+<p>Run <code>lscpu</code> on your terminal without filtering. Identify your CPU family, maximum clock frequency in MHz, and virtualization capabilities.</p>
+<h3>If it goes wrong</h3>
+<dl>
+<dt><code>lscpu: command not found</code></dt>
+<dd>The <code>util-linux</code> package is missing or corrupted. On Tamlinux, <code>lscpu</code> is part of the standard rootstock base.</dd>
+<dt><code>lscpu -C</code> prints an error</dt>
+<dd>Older versions of <code>util-linux</code> do not support the <code>-C</code> cache table flag. Query cache parameters directly via sysfs: <code>cat /sys/devices/system/cpu/cpu0/cache/index0/size</code>.</dd>
+</dl>
+<aside class="tamlinux">
+<p><strong>On Tamlinux:</strong> core product packages are built targeting generic x86-64 baselines (x86-64-v2/v3) so binaries run reliably across different CPU generations without generating illegal instruction faults. Tamlinux avoids persistent disk swap on solid-state drives, using compressed in-RAM <a href="glossary/z/zram.html">ZRAM</a> to preserve flash memory lifespan and keep memory operations operating at bus speeds. See the <a href="systems/memory-compression.html">memory compression guide</a>.</p>
+</aside>
+<section class="quiz">
+<h3>Check yourself</h3>
+<p>Decide your answer before you reveal it.</p>
+<details class="q">
+<summary><i>What is the primary defining characteristic of the Von Neumann architecture?</i></summary>
+<p>Program instructions and application data share the same physical memory space and bus system, rather than residing in physically separate memories.</p>
+</details>
+<details class="q">
+<summary><i>Why does the CPU have separate L1i and L1d caches if the system follows the Von Neumann model?</i></summary>
+<p>While main memory is unified (Von Neumann), the CPU core internally uses a modified Harvard architecture at Level 1 cache: separating instruction fetch from data access prevents structural contention between reading instructions and reading variables.</p>
+</details>
+</section>
+
+<h3>Explore this with a sandbox</h3>
+<tam-sandbox
+  title="Try it: Inspect the sample for grep -m 1 &quot;model name&quot; /proc/cpuinfo"
+  prompt="alex@tamlinux:~ $ "
+  cwd="/home/alex" lesson="plain"
+  goal="Inspect the sample for grep -m 1 &quot;model name&quot; /proc/cpuinfo">
+<tam-cmd match="grep -m 1 &quot;model name&quot; /proc/cpuinfo" hint="Read the labels and connect each value to the task.">
+    <out>model name	: AMD Ryzen 7 5700U with Radeon Graphics</out>
+  </tam-cmd>
+<tam-cmd match="cat /sys/devices/system/node/node0/meminfo | head -n 3" goal="true">
+    <out>Node 0 MemTotal:       28522496 kB
+Node 0 MemFree:         8912340 kB
+Node 0 MemUsed:        19610156 kB</out>
+  </tam-cmd>
+  <tam-init>Try: grep -m 1 "model name" /proc/cpuinfo</tam-init>
+  <tam-hint after="1">Read the output labels before comparing values.</tam-hint>
+  <tam-hint after="2">The sandbox uses fixed sample data, not your machine.</tam-hint>
+  <tam-fallback>Try grep -m 1 "model name" /proc/cpuinfo (or type help).</tam-fallback>
+</tam-sandbox>
+<p>The output is fixed sample data; the sandbox does not inspect or change your system.</p>
+</section>
+<section data-level="expert">
+<h2>Hardware interconnects, <a href="glossary/d/dma.html">DMA</a>, and memory management units</h2>
+
+<h3>Reference</h3>
+
+<table>
+<tr><th>Subsystem / <a href="glossary/b/bus.html">Bus</a></th><th>Typical Standard</th><th>Peak <a href="glossary/b/bandwidth.html">Bandwidth</a></th><th><a href="glossary/l/latency.html">Latency</a></th><th>Function</th></tr>
+<tr><td>CPU <a href="glossary/r/register.html">Register</a> File</td><td>Internal <a href="glossary/s/sram.html">SRAM</a></td><td>&gt; 1 <a href="glossary/b/byte.html">TB</a>/s</td><td>&lt; 0.3 ns</td><td>Holds operands actively manipulated by CPU functional units</td></tr>
+<tr><td>L1 Cache Bus</td><td>Dedicated on-die interconnect</td><td>&gt; 500 <a href="glossary/b/byte.html">GB</a>/s</td><td>~1 ns</td><td>Delivers 64-byte lines to execution pipelines with zero contention</td></tr>
+<tr><td><a href="glossary/d/ddr5.html">DDR5</a> Memory Bus</td><td>Dual-channel 128-bit bus</td><td>~60 - 100 GB/s</td><td>~60 - 90 ns</td><td>Connects CPU integrated memory controller (<a href="glossary/i/imc.html">IMC</a>) to <a href="glossary/d/dram.html">DRAM</a> DIMMs</td></tr>
+<tr><td><a href="glossary/p/pcie.html">PCIe</a> 4.0 / 5.0 (x16)</td><td>Point-to-point serial lanes</td><td>~32 - 64 GB/s</td><td>~100 - 200 ns</td><td>High-throughput connection to GPUs, fast NVMe arrays, and NICs</td></tr>
+<tr><td>NVMe / PCIe (x4)</td><td>PCIe bus over M.2/U.2</td><td>~4 - 8 GB/s</td><td>~10 - 30 us</td><td>Direct block storage transfers via NVMe command queues</td></tr>
+</table>
+
+<h3>How it works: Direct Memory Access (DMA) and the <a href="glossary/m/mmu.html">MMU</a></h3>
+
+<p>When an operating system loads an executable binary or writes data to disk, involving the CPU in every single byte transfer would starve computational tasks. Modern architecture solves this through <strong>Direct Memory Access (DMA)</strong> and the <strong>Memory Management Unit (MMU)</strong>:</p>
+
+<ol>
+<li><strong>DMA Transfers:</strong> The CPU programs the storage controller (such as an NVMe host controller) with memory addresses and block counts, then issues a transfer command. The storage controller takes ownership of the PCIe bus, reading or writing data directly to physical DRAM buffers without CPU intervention. Upon completion, the controller issues a hardware interrupt to signal the kernel.</li>
+<li><strong>Virtual Memory Translation (MMU):</strong> Every user-space process operates in its own virtual address space. The CPU's hardware MMU translates virtual addresses to physical RAM addresses on every single instruction and data reference using multi-level page tables (e.g., 4-level or 5-level paging on x86-64).</li>
+<li><strong>Translation Lookaside Buffer (<a href="glossary/t/tlb.html">TLB</a>):</strong> Walking page tables in DRAM on every memory access would quadruple memory latency. The MMU relies on an on-die associative cache called the TLB. When a virtual page translation hits the TLB, address resolution takes less than a cycle. On a TLB miss, the hardware page table walker traverses the page hierarchy in memory.</li>
+<li><strong>Cache Coherence (<a href="glossary/m/mesi.html">MESI</a>):</strong> When multiple CPU cores access shared memory, caches must remain coherent. Processors implement protocols like MESI (Modified, Exclusive, Shared, Invalid) over on-die interconnects (such as Intel <a href="glossary/u/upi.html">UPI</a> or AMD Infinity Fabric) to ensure that writes on one core invalidate stale copies in neighbouring caches.</li>
+</ol>
+
+<h3>Why Tamlinux chose this</h3>
+
+<p>Understanding memory bus bottlenecks directly shapes Tamlinux system engineering. Rather than treating RAM merely as passive storage, Tamlinux configures in-RAM compressed memory (ZRAM) with <a href="glossary/l/lz4.html">LZ4</a> or zstd <a href="glossary/a/algorithm.html">algorithms</a>. Because the CPU can compress and decompress data at memory bus speeds (tens of gigabytes per second), ZRAM trades a negligible fraction of compute cycles to effectively double workstation memory headroom while completely avoiding the massive latency cliffs (tens of microseconds) of solid-state storage.</p>
+
+<h3>Edge cases and failure modes</h3>
+
+<ul>
+<li><strong>False sharing:</strong> When two threads running on different cores modify unrelated variables that happen to share the same 64-byte cache line, the MESI protocol repeatedly invalidates the cache line across both cores. The system spends immense bus bandwidth bouncing cache lines back and forth (&ldquo;cache ping-pong&rdquo;) rather than executing useful work.</li>
+<li><strong>TLB shootdowns:</strong> When the Linux kernel reclaims or remaps virtual memory, it must invalidate TLB entries across all CPU cores executing threads of that process. This requires inter-processor interrupts (IPIs) that stall execution across cores.</li>
+<li><strong>Microarchitectural side-channels:</strong> Modern speculative execution engines leave timing traces in shared cache lines (Spectre and Meltdown attacks), requiring operating system mitigations like Kernel Page Table Isolation (<a href="glossary/k/kpti.html">KPTI</a>) that introduce modest syscall performance overhead.</li>
+</ul>
+
+<h3>Explore</h3>
+
+<p>Inspect the physical memory controller configuration and active memory clock rates:</p>
+
+
+
+<section class="quiz">
+<h3>Check yourself</h3>
+<p>Decide your answer before you reveal it.</p>
+<details class="q open">
+<summary>How does Direct Memory Access (DMA) interact with CPU caches, and what mechanism ensures consistency?</summary>
+<p>When a DMA controller writes data from a storage device directly into DRAM, CPU caches might still hold older, stale versions of those memory addresses. On coherent architectures like modern x86 and <a href="glossary/a/arm.html">ARM</a>, the hardware bus interface snoops DMA transactions and automatically invalidates or updates matching cache lines, ensuring processor cores read fresh data without manual cache flushing.</p>
+</details>
+</section>
+
+<h3>Sources</h3>
+
+<ul>
+<li><cite data-ref="linux-api"><a href="bibliography/linux-api.html">Linux man-pages</a></cite> &mdash; mmap(2), madvise(2), and getpagesize(2).</li>
+<li>Patterson, D. A., &amp; Hennessy, J. L. <em>Computer Organization and Design: The Hardware/Software Interface</em>.</li>
+<li>Intel 64 and IA-32 Architectures Software Developer's Manual / <a href="glossary/a/amd64.html">AMD64</a> Architecture Programmer's Manual.</li>
+</ul>
+
+<h3>Improve it</h3>
+
+<p>Contribute hardware diagnostic improvements to the public <a href="tamlinux/development/tam.html">tam</a> command repository.</p>
+</section>
+
+<h2>Next</h2><p><a href="hardware/foundations/digital-logic.html">Digital logic and binary computation</a> &mdash; how transistors form logic gates and ALUs.</p>
+<h2>Related</h2><ul><li><a href="hardware/architecture/instruction-cycle.html">The microarchitectural instruction cycle</a> &mdash; how instructions are fetched, decoded, and executed.</li><li><a href="programming/assembly.html">Assembly language programming</a> &mdash; writing and disassembling native processor instructions.</li><li><a href="hardware/architecture/gpu-architecture.html">Graphics processing units and CPU-GPU architecture</a> &mdash; compare CPU latency optimization with GPU throughput parallelism.</li><li><a href="systems/maintenance/resources.html">Resource monitoring</a> &mdash; inspect system memory, disk, and CPU load.</li><li><a href="tamlinux/components.html">The Tamlinux Ecosystem</a> &mdash; return to the ecosystem overview.</li></ul>
+</body>
+</html>

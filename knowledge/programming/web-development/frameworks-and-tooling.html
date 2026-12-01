@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Frameworks and tooling</title>
+<meta name="kind" content="tutorial">
+<meta name="skills" content="web.novice, web.learner, web.expert">
+<meta name="topic" content="web-frameworks-tooling">
+<meta name="summary" content="Choose libraries, modules, build steps, and rendering strategies without losing sight of how the browser works.">
+<meta name="keywords" content="framework, library, module, bundler, npm, single-page application, server-side rendering, build tool, lint">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="programming">
+<meta name="parent" content="programming/web-development/index.html">
+<meta name="prereqs" content="web-security">
+<meta name="paths" content="web-development:8">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="programming/index.html">Programming</a> / <a href="programming/web-development/index.html">Web development</a> / Frameworks and tooling</p></nav>
+
+<p>Frameworks and tools help teams build larger web applications, but they still produce ordinary HTML, CSS, and JavaScript in the end.</p>
+
+<section data-level="novice">
+<h2>Helpful machinery, ordinary output</h2>
+<p>A <a href="glossary/l/library.html">library</a> offers reusable functions; a <a href="glossary/f/framework.html">framework</a> also shapes how your code is organised. A <a href="glossary/b/bundler.html">bundler</a> combines <a href="glossary/f/file.html">files</a> for delivery.</p>
+<h3>Why it matters</h3>
+<p>Tools scale a team's work, but debugging still comes back to the browser's view of HTML, CSS and JavaScript.</p>
+<h3>How to think about it</h3>
+<p>Pre-cut parts speed up building a cupboard, but the finished cupboard is still made of wood and screws.</p>
+</section>
+
+<section data-level="learner">
+<h2>Read a module check</h2>
+<p><strong>Goal:</strong> name what a syntax check and an import assertion each verify.</p>
+<tam-sandbox
+  title="Try it: read a module check log"
+  prompt="you@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="paths"
+  goal="Show the passing assertion in the sample log">
+  <tam-fs>
+<dir name="/home/alex">
+      <file name="app.mjs" size="91">export function total(xs) {
+  return xs.reduce((a, b) => a + b, 0);
+}</file>
+      <file name="checks.txt" size="42">syntax: OK
+import: OK
+assert: 6 == 6</file>
+    </dir>
+  </tam-fs>
+    <tam-cmd match="cat app.mjs" hint="A module exports a reusable function. Other files can import it.">
+      <out>export function total(xs) {</out>
+      <out>  return xs.reduce((a, b) =&gt; a + b, 0);</out>
+      <out>}</out>
+    </tam-cmd>
+    <tam-cmd match="cat checks.txt" hint="The log records three separate checks against the sample module.">
+      <out>syntax: OK</out>
+      <out>import: OK</out>
+      <out>assert: 6 == 6</out>
+    </tam-cmd>
+    <tam-cmd match="grep assert checks.txt" goal="true" hint="Correct: the assertion passed because the expected value matched.">
+      <out>assert: 6 == 6</out>
+    </tam-cmd>
+  <tam-init>Try: cat checks.txt</tam-init>
+  <tam-hint after="1">Use cat app.mjs to see the module the checks describe.</tam-hint>
+  <tam-hint after="2">Type grep assert checks.txt to focus on the expectation.</tam-hint>
+  <tam-fallback>Try cat checks.txt, cat app.mjs, or grep assert checks.txt (or type help).</tam-fallback>
+</tam-sandbox>
+
+<h3>What just happened</h3>
+<p>The sample module exports a function; the log records a syntax check, an import check and an assertion. The assertion turns an expectation into a clear pass or failure. These lines are sample data because the sandbox does not run Node.</p>
+<h3>Try it</h3>
+<p>Imagine the assertion line said <code>assert: 6 == 5</code>. That would be a failure, which is exactly what a check should report when an expectation is wrong.</p>
+<h3>If it goes wrong</h3>
+<dl>
+<dt>The sandbox did not run my module.</dt><dd>The files and log are sample data. Use a real Node project to check your own files.</dd>
+<dt>I expected a bundle.</dt><dd>Bundling is a build step; these samples show module structure and checks.</dd>
+</dl>
+<section class="quiz">
+<h3>Check yourself</h3>
+<p>Decide your answer before you reveal it.</p>
+<details class="q">
+<summary><i>What does node --check do?</i></summary>
+<p>Parses a file for syntax errors without executing it.</p>
+</details>
+<details class="q">
+<summary><i>Why import assert in a check?</i></summary>
+<p>It turns an expected condition into a clear failure when the condition is false.</p>
+</details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>Reference: modules and rendering</h2>
+<h3>Reference</h3>
+<table>
+<tr><th>Term</th><th>Meaning</th><th>Trade-off</th></tr>
+<tr><td><a href="glossary/m/module.html">Module</a></td><td>Self-contained code unit</td><td>Explicit imports improve structure</td></tr>
+<tr><td>Bundler</td><td>Combines modules for delivery</td><td>Adds a build step</td></tr>
+<tr><td><a href="glossary/s/single-page-application.html">SPA</a></td><td>Client-side routing and rendering</td><td>Large initial JavaScript</td></tr>
+<tr><td><a href="glossary/s/server-side-rendering.html">SSR</a></td><td>Server renders page HTML</td><td>More server work, faster first view</td></tr>
+</table>
+<h3>How it works</h3>
+<p>Tooling resolves imports, transforms syntax for target browsers, and can remove unused code. Frameworks add conventions for state and components, but the browser still receives HTML, CSS and JavaScript. Keep a way to inspect that output when debugging.</p>
+<h3>Edge cases and failure modes</h3>
+<ul>
+<li>Source maps can be wrong after several transforms.</li>
+<li>Tree shaking depends on static analysis and can miss dynamic imports.</li>
+<li>Dependency duplication inflates bundles.</li>
+<li>Rendering strategies change caching and authentication behaviour.</li>
+</ul>
+<h3>Sources</h3>
+<p><a href="bibliography/mdn-web-docs.html">MDN Web Docs</a>; <a href="bibliography/node-docs.html">the Node.js documentation</a>; <a href="programming/web-development/testing-debugging-performance.html">Testing, debugging, and performance</a>.</p>
+
+<h3>Related reading</h3>
+<p>Follow these links for definitions, sources and onward steps: <a href="programming/web-development/web-security.html?level=2">Web security</a>, <a href="programming/web-development/testing-debugging-performance.html?level=2">Testing, debugging, and performance</a>, <a href="programming/web-development/deployment-and-electron.html">Deployment and Electron desktop apps</a>, <a href="programming/web-development/node-and-npm.html">Node.js and npm</a>, <a href="paths/web-development.html">From first page to full-stack web developer</a>.</p>
+</section>
+
+<h2>Where next</h2>
+<ul>
+<li><a href="programming/web-development/testing-debugging-performance.html">Testing, debugging, and performance</a> &mdash; verify a larger codebase.</li>
+<li><a href="programming/web-development/deployment-and-electron.html">Deployment and Electron desktop apps</a> &mdash; ship the build.</li>
+</ul>
+<h2>See also</h2>
+<ul>
+<li><a href="programming/web-development/node-and-npm.html">Node.js and npm</a> &mdash; where modules and scripts began.</li>
+<li><a href="paths/web-development.html">From first page to full-stack web developer</a> &mdash; the whole sequence.</li>
+</ul>
+</body>
+</html>

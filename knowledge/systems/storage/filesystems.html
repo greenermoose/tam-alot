@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Filesystems that keep state</title>
+<meta name="topic" content="filesystems">
+<meta name="summary" content="How disks store files, with Btrfs snapshots as a Tamlinux recovery boundary">
+<meta name="keywords" content="filesystem, btrfs, snapshot, subvolume, disk, storage">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="systems">
+<meta name="parent" content="systems/storage/index.html">
+<meta name="prereqs" content="kernel-and-processes">
+<meta name="kind" content="tutorial">
+<meta name="skills" content="files.novice, files.learner, boot.learner">
+<meta name="paths" content="how-software-runs:2">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="systems/index.html">Systems and administration</a> / <a href="systems/storage/index.html">Files and storage</a> / Filesystems that keep state</p></nav>
+
+
+<p>This page explains how a computer organizes <a href="glossary/f/file.html">files</a> on a disk and how snapshots help recovery.</p>
+<h2>Before this</h2><p><a href="systems/kernel-and-processes.html">Kernel and processes</a></p>
+
+<section data-level="novice">
+<h2>What does a filesystem keep?</h2>
+<p>A <dfn><a href="glossary/f/filesystem.html">filesystem</a></dfn> is the structure an operating system uses to turn raw storage blocks on a drive into named files, folders, permissions, and—on filesystems like <dfn><a href="glossary/b/btrfs.html">Btrfs</a></dfn>—snapshots.</p>
+<h3>Why it matters</h3>
+<p>Updates, backups, and mistakes are much safer when you know which files live on which filesystem or subvolume, because recovery boundaries follow those divisions.</p>
+<h3>How to think about it</h3>
+<p>Think of a blank drive like an empty warehouse and a filesystem like the shelving, aisle labels, and inventory catalog that let the computer find any document by name and keep separate rooms for system files and personal files.</p>
+<h3>New words</h3>
+<dl>
+<dt><a href="glossary/b/btrfs.html">Btrfs</a></dt>
+<dd>A modern Linux filesystem that supports copy-on-write subvolumes and snapshots.</dd>
+<dt><a href="glossary/f/filesystem.html">Filesystem</a></dt>
+<dd>The rules and structures that organize raw disk space into named files and directories.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Files live on a filesystem</h2>
+<p><strong>Goal:</strong> you will be able to say what a <dfn><a href="glossary/f/filesystem.html">filesystem</a></dfn> is and that <dfn><a href="glossary/b/btrfs.html">Btrfs</a></dfn> can take snapshots.</p>
+<p><strong>Before you start:</strong> read-only <a href="glossary/c/command.html">commands</a> only.</p>
+<aside class="first-time"><p>A filesystem is the rules and structures that turn a disk into named files and directories.</p></aside>
+<h3>Mental model</h3>
+<pre>Btrfs subvolume snapshot  |  Cultivar source stage    |  mutable documents
+</pre>
+<p>Each column recovers different state. A healthy plan names which column covers the change you are about to make.</p>
+<aside class="tamlinux"><p><strong>On Tamlinux:</strong> Snapper timelines and deploy generations are both used; neither replaces the other. See <a href="systems/recovery/rollback.html">rollback</a>.</p></aside>
+
+<tam-sandbox
+  title="Try it: Explore findmnt output"
+  prompt="alex@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="plain"
+  goal="Explore findmnt output">
+  <tam-cmd match="findmnt -T /" goal="true" hint="Look for the value that answers the task.">
+    <out>TARGET SOURCE FSTYPE OPTIONS
+/ /dev/... btrfs ...</out>
+  </tam-cmd>
+  <tam-init>Try: findmnt -T /</tam-init>
+  <tam-hint after="1">Read the output and connect it to the task above.</tam-hint>
+  <tam-hint after="2">The output is fixed teaching data; compare it with the command.</tam-hint>
+  <tam-fallback>Try findmnt -T / (or type help).</tam-fallback>
+</tam-sandbox>
+<p>The sandbox shows fixed sample output; it does not read or change your system.</p>
+<p>Captured pattern on Arch Linux, 2026-11-02. Your device name and options differ. If the type is btrfs, snapshot tools may apply; if not, do not invent Snapper steps.</p>
+<h3>Try it</h3>
+<p>Run <code>findmnt -T /home</code> as well and compare types.</p>
+<h3>If it goes wrong</h3>
+<dl><dt>findmnt missing</dt><dd>Use the documentation for your rootstock; do not invent filesystem types.</dd></dl>
+<aside class="tamlinux"><p><strong>On Tamlinux:</strong> Snapper timelines and deploy generations are both used; neither replaces the other. See <a href="systems/recovery/rollback.html">rollback</a>.</p></aside>
+<section class="quiz"><h3>Check yourself</h3>
+<details class="q"><summary><i>Does a Btrfs snapshot always restore a document you edited today?</i></summary><p>No. Snapshots cover configured subvolumes at taken times. Mutable files outside that boundary need their own backup story.</p></details>
+</section>
+</section>
+<section data-level="expert">
+<h2>Checksums, CoW and evidence</h2>
+<p>Btrfs copy-on-write snapshots and checksums change failure modes: bitrot detection and cheap snapshot creation trade against free-space and balance concerns. Before rollback, inventory Snapper checkpoints and confirm the subvolume layout. Never treat teaching snapshot IDs as live identifiers.</p>
+<section class="quiz"><h3>Check yourself</h3>
+<details class="q open"><summary>Why record the subvolume and checkpoint ID before a rollback?</summary><p><a href="glossary/r/rollback.html">Rollback</a> is targeted. The wrong subvolume or ID can discard the wrong state or miss the intended recovery point.</p></details>
+</section>
+</section>
+
+<h2>Sources and further reading</h2>
+<p>See the <a href="bibliography/index.html">bibliography</a> for external sources and background reading.</p>
+</body>
+</html>

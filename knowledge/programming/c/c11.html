@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>The C11 programming language and portable systems code</title>
+<meta name="topic" content="c11">
+<meta name="summary" content="The ISO C11 standard, compiler flags, libc portability across glibc and musl, and native systems programming in Tamlinux">
+<meta name="keywords" content="c11, c, iso c11, std=c11, compiler, gcc, clang, libtam, tam, c23, c99, libc, glibc, musl, static-assert, generic, atomics, system-programming, rust, go, c++, architecture, anti-bloat">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="programming">
+<meta name="parent" content="programming/c/index.html">
+<meta name="prereqs" content="assembly, toolchains">
+<meta name="kind" content="how-to">
+<meta name="skills" content="contributing.novice, contributing.learner, contributing.expert">
+<meta name="paths" content="c11-systems:1">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="programming/index.html">Programming</a> / <a href="programming/c/index.html">C and native toolchains</a> / The C11 programming language and portable systems code</p></nav>
+
+<p>C11 is a version of the C programming language standard. It sets rules that help the same source build with different compilers and system libraries.</p>
+
+<section data-level="novice">
+<h2>A shared recipe for C</h2>
+<p>The <a href="glossary/i/iso.html">ISO</a> C standard describes what a C <a href="glossary/p/program.html">program</a> means. C11 is one edition of that standard, supported by compilers such as <a href="glossary/g/gcc.html">GCC</a> and by C libraries such as glibc and musl.</p>
+<h3>Why it matters</h3>
+<p>Tamlinux builds core tools from source. Naming the standard in build flags helps those tools behave the same on different machines.</p>
+<h3>How to think about it</h3>
+<p>A standard is like a recipe shared by many kitchens. Each kitchen has different equipment, but the recipe fixes what the finished dish should be.</p>
+<h3>New words</h3>
+<dl>
+<dt><dfn><a href="glossary/c/c11.html">C11</a></dfn></dt><dd>The ISO C edition published in 2011.</dd>
+<dt><dfn><a href="glossary/l/libc.html">libc</a></dfn></dt><dd>The standard C library a program links against.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Read a standards check</h2>
+<p><strong>Goal:</strong> say what <code>-std=c11</code> and a static assertion verify.</p>
+<tam-sandbox
+  title="Try it: inspect a C11 build check"
+  prompt="you@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="flags"
+  goal="Show the static assertion check result">
+  <tam-fs>
+<dir name="/home/alex"></dir>
+  </tam-fs>
+    <tam-cmd match="gcc -std=c11 -dM -E - &lt;/dev/null | grep __STDC_VERSION__" hint="The macro value identifies the C11 edition. Now see a compile-time assertion.">
+      <out>#define __STDC_VERSION__ 201112L</out>
+    </tam-cmd>
+    <tam-cmd match="gcc -std=c11 -Wall -Wextra -Wpedantic -fsyntax-only check.c" goal="true" hint="Correct: strict flags and the requested standard were applied.">
+      <out>Sample: check.c passed with no warnings</out>
+    </tam-cmd>
+  <tam-init>Try: gcc -std=c11 -dM -E - &lt;/dev/null | grep __STDC_VERSION__</tam-init>
+  <tam-hint after="1">Type the second gcc command to see the strict-check result.</tam-hint>
+  <tam-fallback>Try the gcc command shown above, or type help.</tam-fallback>
+</tam-sandbox>
+
+<h3>What just happened</h3>
+<p><code>-std=c11</code> asks the compiler to follow the C11 rules. The macro value <code>201112L</code> is the standard's marker. <a href="glossary/s/static-assertion.html">Static assertions</a> check conditions while compiling, before the program ever runs. Both lines are sample output; the sandbox does not compile C.</p>
+<h3>Try it</h3>
+<p>Imagine changing the assertion to require a 32-bit pointer. On this sample 64-bit build, that check would stop compilation with a clear message.</p>
+<aside class="tamlinux"><p><strong>On Tamlinux:</strong> the build uses <code>-std=c17</code> with warning flags so source stays portable across the project's native toolchains.</p></aside>
+<h3>If it goes wrong</h3>
+<dl>
+<dt>The sandbox does not compile my file.</dt><dd>Only the two sample checks are scripted. Use a real toolchain outside the sandbox to compile your own source.</dd>
+<dt>The macro line looks strange.</dt><dd>201112L is how C encodes the C11 publication date in a predefined macro.</dd>
+</dl>
+<section class="quiz">
+<h3>Check yourself</h3>
+<p>Decide your answer before you reveal it.</p>
+<details class="q">
+<summary><i>Why request a standard explicitly?</i></summary>
+<p>Otherwise compiler defaults can change, and extensions may hide portability mistakes.</p>
+</details>
+<details class="q">
+<summary><i>When does a static assertion run?</i></summary>
+<p>During compilation, not at runtime.</p>
+</details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>Reference: editions and portability</h2>
+<h3>Reference</h3>
+<table>
+<tr><th>Edition</th><th>Year</th><th>Notable idea</th></tr>
+<tr><td><a href="glossary/c/c89.html">C89</a> / <a href="glossary/c/c90.html">C90</a></td><td>1989/1990</td><td>First standard edition</td></tr>
+<tr><td><a href="glossary/c/c99.html">C99</a></td><td>1999</td><td><code>//</code> comments, variable declarations in loops</td></tr>
+<tr><td>C11</td><td>2011</td><td>Threads, atomics, <code>_Static_assert</code></td></tr>
+<tr><td><a href="glossary/c/c17.html">C17</a> / <a href="glossary/c/c23.html">C23</a></td><td>2018/2024</td><td>Later corrections and features</td></tr>
+</table>
+<h3>How it works</h3>
+<p>The standard defines language semantics and the <a href="glossary/l/libc.html">C library</a>. It does not define every system detail: POSIX and platform headers add those. Strict flags such as <code>-Wall -Wextra -Wpedantic</code> expose extensions that might not build elsewhere.</p>
+<h3>Edge cases and failure modes</h3>
+<ul>
+<li>glibc and musl differ in headers, locale behaviour and some extensions.</li>
+<li>Undefined behaviour may appear to work until optimisation changes the code.</li>
+<li>ABI details, such as structure layout, are outside the C standard.</li>
+<li>Optional C11 features may be absent from a particular library implementation.</li>
+</ul>
+<h3>Sources</h3>
+<p><a href="programming/c/libc.html">C standard libraries</a>; <a href="tamlinux/design/language-choices.html">Systems programming philosophy and language choices</a>.</p>
+
+<h3>Related reading</h3>
+<p>Follow these links for definitions, sources and onward steps: <a href="programming/assembly.html">Assembly language programming and machine code</a>, <a href="programming/c/toolchains.html">Tools for building programs</a>, <a href="glossary/m/machine-code.html">machine code</a>, <a href="terminal/shell/index.html">The Shell and Streams</a>, <a href="glossary/u/user-space.html">user space</a>, <a href="glossary/g/gnu.html">GNU</a>, <a href="glossary/a/ansi.html">ANSI</a>, <a href="glossary/p/posix.html">POSIX</a>, <a href="glossary/b/bsd.html">BSD</a>, <a href="glossary/s/svid.html">SVID</a>, <a href="glossary/p/posix.html">POSIX.1</a>, <a href="glossary/s/susv3.html">SUSv3</a>, <a href="glossary/b/byte.html">GB</a>, <a href="programming/c/sanitizers.html">AddressSanitizer (ASan)</a>, <a href="glossary/b/byte.html">MB</a>, <a href="glossary/a/abi.html">ABI</a>, <a href="glossary/m/make.html">Make</a>, <a href="tamlinux/development/tam.html">tam</a>, <a href="programming/c/sanitizers.html">Compiler sanitizers</a>, <a href="programming/c/toolchains.html">Toolchains and compilation</a>, <a href="programming/assembly.html">Assembly language programming</a>, <a href="tamlinux/development/tam.html">The tam command architecture</a>, <a href="tamlinux/components.html">The Tamlinux Ecosystem</a>, <a href="bibliography/index.html">bibliography</a>.</p>
+</section>
+
+<h2>Next</h2><p><a href="tamlinux/design/language-choices.html">Systems programming philosophy and language choices</a> &mdash; why Tamlinux chooses C17 over Rust, Go, or C++, and AI synthesis.</p>
+<h2>Related</h2><ul><li><a href="programming/c/sanitizers.html">Compiler sanitizers</a> &mdash; detecting memory corruption and buffer overflows with AddressSanitizer.</li><li><a href="programming/c/toolchains.html">Toolchains and compilation</a> &mdash; how Make, GCC, and Clang coordinate builds.</li><li><a href="programming/assembly.html">Assembly language programming</a> &mdash; human-readable machine code mnemonics.</li><li><a href="programming/c/libc.html">C standard libraries</a> &mdash; comparing glibc and musl.</li><li><a href="tamlinux/development/tam.html">The tam command architecture</a> &mdash; C17 implementation and transactional generations.</li><li><a href="tamlinux/components.html">The Tamlinux Ecosystem</a> &mdash; return to the ecosystem overview.</li></ul>
+
+<h2>Sources and further reading</h2>
+<p>See the <a href="bibliography/index.html">bibliography</a> for external sources and background reading.</p>
+</body>
+</html>

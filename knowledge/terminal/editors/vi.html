@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>The vi screen editor</title>
+<meta name="kind" content="tutorial">
+<meta name="skills" content="shell.novice, shell.learner, files.novice">
+<meta name="topic" content="vi-editor">
+<meta name="summary" content="Learn vi's modal editing: motions, operators, registers, and the ex command line beneath the screen">
+<meta name="keywords" content="vi, vim, neovim, modal editing, command mode, insert mode, motion, operator, register, swap file, ex-vi-compat, hjkl">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="terminal">
+<meta name="parent" content="terminal/editors/index.html">
+<meta name="prereqs" content="shell">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="terminal/index.html">Terminals and shells</a> / <a href="terminal/editors/index.html">Classic text editors</a> / The vi screen editor</p></nav>
+
+<p>vi combines a full-screen view with a modal <a href="glossary/c/command.html">command</a> language, so the same keystroke can mean different things in different modes.</p>
+<section data-level="novice">
+<h2>A screen with two jobs</h2>
+
+<p>Most editors have one job: whatever you type appears in the file. vi has two. In <dfn><a href="glossary/m/modal-editing.html">modal editing</a></dfn>, the same keys mean different things depending on the current mode. In command mode, <code>d</code> means delete, <code>w</code> means word, and <code>i</code> means insert. In insert mode, <code>d</code>, <code>w</code>, and <code>i</code> are just letters.</p>
+
+<p>That sounds inconvenient until you see the trade. Commands compose. <code>dw</code> deletes a word, <code>d2w</code> deletes two words, <code>dd</code> deletes a line, and <code>3dd</code> deletes three lines. The keyboard becomes a small language for changing text, and your hands rarely leave the main letter keys.</p>
+
+<h3>Why it matters</h3>
+
+<p>vi is the common editor on <a href="glossary/u/unix.html">Unix</a>-like systems and inside many tools that borrow its keys. If you administer a machine with no graphical desktop, or open a file in a rescue environment, vi or one of its clones is often what exists. Learning a few commands turns a stuck moment into a two-second edit.</p>
+
+<h3>How to think about it</h3>
+
+<p>Think of a craftsperson at a bench. In command mode you are naming actions: "delete this word", "change inside the quotation marks", "go to the end". In insert mode you have picked up a pencil and are writing. Pressing Escape puts the pencil down and returns you to naming actions. The confusion beginners feel comes from not noticing which of the two states they are in.</p>
+
+<h3>New words</h3>
+
+<dl>
+<dt><a href="glossary/m/modal-editing.html">Modal editing</a></dt>
+<dd>Editing in which the meaning of a key depends on the editor's current mode.</dd>
+<dt><a href="glossary/m/modal-editing.html">Command mode</a></dt>
+<dd>The mode where keystrokes are editing commands, such as <code>dd</code> or <code>p</code>.</dd>
+<dt><a href="glossary/m/modal-editing.html">Insert mode</a></dt>
+<dd>The mode where ordinary typing becomes file text. Escape returns to command mode.</dd>
+<dt><a href="glossary/m/motion.html">Motion</a></dt>
+<dd>A command that moves the cursor, such as <code>w</code> for the next word or <code>$</code> for the end of a line.</dd>
+<dt><a href="glossary/o/operator.html">Operator</a></dt>
+<dd>A command that acts on the text a motion reaches, such as <code>d</code> for delete or <code>y</code> for copy.</dd>
+<dt><a href="glossary/b/buffer.html">Buffer</a></dt>
+<dd>The in-memory copy of the file being edited.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Read the mode map before editing</h2>
+<p><strong>Goal:</strong> find the insert-mode line in a fixed mode reference</p>
+
+<tam-sandbox
+  title="Try it: identify a mode"
+  prompt="you@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="flags"
+  goal="Find the insert line in modes.txt">
+   <tam-fs>
+    <dir name="/home/alex">
+      <file name="modes.txt" size="72">normal: move and operate
+insert: type text until Esc
+command: ex commands after :</file>
+    </dir>
+  </tam-fs>
+   <tam-cmd match="grep &#x27;^insert&#x27; modes.txt" goal="true" hint="Command mode is the safe way back: press Esc.">
+    <out>insert: type text until Esc</out>
+  </tam-cmd>
+  <tam-cmd match="cat modes.txt" hint="Mode confusion is the cost of the modal design.">
+    <out>normal: move and operate
+insert: type text until Esc
+command: ex commands after :</out>
+  </tam-cmd>
+  <tam-init>A fixed reference maps vi modes to their jobs.</tam-init>
+   <tam-hint after="1">Command mode is the safe way back: press Esc.</tam-hint>
+  <tam-hint after="2">Mode confusion is the cost of the modal design.</tam-hint>
+  <tam-fallback>Try cat modes.txt, then grep ^insert modes.txt.</tam-fallback>
+</tam-sandbox>
+<h3>What just happened</h3>
+<p>The insert line explains why typing needs i first and Esc afterwards. The output shown in this sandbox is a sample from fixed teaching data, not a reading from your machine. Command mode begins with : and uses the ex language.</p>
+<h3>Try it</h3>
+<p>Find the command-mode line and name one ex action you could run there.</p>
+<h3>If it goes wrong</h3>
+<p>If you are lost, press Esc a few times and use :q! to leave without saving.</p>
+<section class="quiz">
+<h3>Check yourself</h3>
+<details class="q"><summary><i>What does Esc do from insert mode?</i></summary><p>It returns to command mode so motions and ex commands work again.</p></details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>Grammar, buffers, and implementations</h2>
+
+<h3>Reference</h3>
+
+<p>vi's command language takes an optional count, an operator, another optional count, and a motion: <code>[count] operator [count] motion</code>. A doubled operator works on whole lines: <code>dd</code>, <code>cc</code>, <code>yy</code>. A handful of commands take a text object or a search target instead of a simple motion.</p>
+
+<table>
+<tr><th>Part</th><th>Examples</th><th>Meaning</th></tr>
+<tr><td>Motions</td><td><code>h j k l w b e 0 ^ $ G</code></td><td>Character, word, line, and buffer movement. <code>gg</code> is a Vim extension for the first line.</td></tr>
+<tr><td>Search motions</td><td><code>f x</code>, <code>t x</code>, <code>%</code></td><td>Move to or before a character; <code>%</code> jumps to the matching bracket.</td></tr>
+<tr><td>Operators</td><td><code>d c y</code></td><td>Delete, change, or yank the text a motion reaches.</td></tr>
+<tr><td>Put and undo</td><td><code>p P u .</code></td><td>Put after or before, undo one change, repeat the last change.</td></tr>
+<tr><td>Registers</td><td><code>"a</code>, <code>"1</code>, <code>"_</code></td><td>Named, numbered, and, in Vim, black-hole registers used before a command.</td></tr>
+<tr><td>Marks</td><td><code>ma</code>, <code>'a</code></td><td>Set and return to a named position.</td></tr>
+<tr><td>Ex command line</td><td><code>:</code></td><td>Run ex commands such as <code>:s</code>, <code>:g</code>, and <code>:w</code>.</td></tr>
+<tr><td>Visual selection</td><td><code>v</code>, <code>V</code>, <code>Ctrl + V</code></td><td>Vim extensions for character, line, and block selection. <a href="glossary/p/posix.html">POSIX</a> "visual mode" means the full-screen mode, not this selection.</td></tr>
+</table>
+
+<h3>How it works</h3>
+
+<p>vi keeps an edit <a href="glossary/b/buffer.html">buffer</a>, a cursor position, a set of registers, marks, and an undo state. The screen is a view of the buffer, not the file. Changes accumulate in memory until <code>:w</code> writes them. In Vim, the undo tree also records branches, and an optional undo file can persist that history across sessions.</p>
+
+<p>vi and ex are two interfaces to the same state. POSIX specifies the screen editor in the vi utility and the command language in the ex utility; the vi specification covers only open and visual modes and refers to ex for the rest. <code>Q</code> enters ex mode; the ex command <code>visual</code> returns to the screen. A colon in vi starts an ex command line, which is why the same <code>s</code>, <code>g</code>, and <code>w</code> commands work in both.</p>
+
+<p>Compatibility is an implementation choice, not a single behaviour. Vim starts with <code>nocompatible</code> when it finds a vimrc, and with <code>compatible</code> when invoked as <code>vi</code> or with <code>-C</code>. The <code>compatible</code> option changes many small defaults, including the behaviour of some commands and options. <code>vim -u NONE</code> skips your vimrc; <code>--noplugin</code> also skips plugins. Neither makes Vim identical to a 1970s vi, and neither is needed just to edit a file.</p>
+
+<p><a href="glossary/s/swap.html">Swap</a> files are a Vim feature, not part of POSIX vi. Vim writes <code>.filename.swp</code> in the same directory by default, updating it after a period of inactivity and after a number of typed characters. If the process dies, the swap file holds enough information to recover. <code>:recover</code> reads it; <code>vim -r file</code> does the same from the shell; <code>:preserve</code> forces a swap write; <code>:set noswapfile</code> or <code>-n</code> disables the protection. The trade is explicit: no swap file means no crash recovery for that session.</p>
+
+<h3>Advanced usage</h3>
+
+<p>Operators compose with counts and motions rather than forming a fixed list. These examples are illustrative Vim commands, not exercises:</p>
+
+<p><code>ci"</code>, <code>yap</code>, and <code>&gt;&gt;</code> are Vim text-object and operator extensions. A strict POSIX vi does not provide them. Macros are likewise implementation-specific: Vim records with <code>qa</code>, ends with <code>q</code>, and replays with <code>@a</code>. POSIX vi instead has the <code>@</code> command for executing a named buffer, which is powerful but less convenient for recording.</p>
+
+<h3>Edge cases</h3>
+
+<ul>
+<li><strong>Modelines are executable input.</strong> Vim can read settings from a comment in the first or last few lines of a file. A malicious file can therefore try to set options when opened. Use <code>:set nomodeline</code> for untrusted files, or start Vim with modelines disabled. Do not treat a modeline as harmless metadata.</li>
+<li><strong>Encodings and BOMs.</strong> <code>:set encoding</code> controls Vim's internal encoding; <code>fileencoding</code> and <code>fileencodings</code> control conversion on read and write. Reopen a wrongly decoded file with <code>:e ++enc=latin1</code> instead of retyping it. A byte-order mark can survive a round trip and surprise the next tool.</li>
+<li><strong>Very large files.</strong> Swap files add disk writes, syntax highlighting costs memory and time, and one enormous line is slow to redraw. <code>-n</code>, <code>:syntax off</code>, and a larger <code>updatetime</code> can help, at the cost of crash recovery and feedback.</li>
+<li><strong>Concurrent editing.</strong> Two Vim sessions on one file can both write and silently lose one set of changes. The swap warning is the protection, not an obstacle; do not disable it just to silence the message.</li>
+<li><strong>Read-only files.</strong> <code>view</code> and <code>vim -R</code> open read-only. <code>:w</code> still fails if the file permissions forbid writing; use the proper ownership or a deliberate save-as, not a workaround that leaves a root-owned file behind.</li>
+<li><strong><a href="glossary/t/terminal.html">Terminal</a> and locale assumptions.</strong> vi assumes a terminal that can address the screen and a locale whose encoding matches the file. A mismatch produces broken accents, wrong cursor positions, or a corrupted display. <code>Ctrl + L</code> redraws; <code>reset</code> repairs the terminal after exit.</li>
+<li><strong>Undo is not a backup.</strong> Vim's undo history can be lost with the process, and a write can overwrite a good file with bad text. Keep important files under version control or take a copy before a large mechanical edit.</li>
+</ul>
+
+<h3>Sources</h3>
+
+<ul>
+<li><cite data-ref="posix-vi"><a href="bibliography/posix-vi.html">POSIX vi and ex</a></cite> &mdash; the standardized command language, modes, buffers, and exit status.</li>
+<li><cite data-ref="vim"><a href="bibliography/vim.html">Vim documentation</a></cite> &mdash; compatibility options, swap files, modelines, encodings, and the differences from vi.</li>
+</ul>
+
+<h3>Improve it</h3>
+
+
+</section>
+
+<h2>Next</h2>
+
+<p><a href="terminal/editors/emacs.html">GNU Emacs</a> &mdash; the modeless editor built on a different set of assumptions.</p>
+
+<h2>Related</h2>
+
+<ul>
+<li><a href="terminal/editors/ex.html">The ex line editor</a> &mdash; the command language behind the colon.</li>
+<li><a href="terminal/editors/emacs-vs-vi.html">The great Emacs versus vi debate</a> &mdash; why the two philosophies became a cultural argument.</li>
+<li><a href="glossary/m/modal-editing.html">Modal editing</a> &mdash; the definition and the cost of switching modes.</li>
+<li><a href="terminal/configuration.html">A comfortable place to type and edit text</a> &mdash; terminal and editor settings on Tamlinux.</li>
+</ul>
+</body>
+</html>

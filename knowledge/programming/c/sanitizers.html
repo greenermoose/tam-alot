@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Compiler sanitizers, AddressSanitizer, and memory safety in C</title>
+<meta name="topic" content="sanitizers">
+<meta name="summary" content="Detecting buffer overflows, memory corruption, and undefined behavior using GCC/Clang compiler sanitizers and AddressSanitizer (ASan)">
+<meta name="keywords" content="sanitizers, asan, addresssanitizer, ubsan, tsan, msan, memory safety, buffer overflow, use-after-free, double-free, leaks, compiler, gcc, clang, libtam, verification">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="programming">
+<meta name="parent" content="programming/c/index.html">
+<meta name="prereqs" content="c11, toolchains">
+<meta name="kind" content="how-to">
+<meta name="skills" content="contributing.novice, contributing.learner, contributing.expert">
+<meta name="paths" content="c11-systems:3">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="programming/index.html">Programming</a> / <a href="programming/c/index.html">C and native toolchains</a> / Compiler sanitizers, AddressSanitizer, and memory safety in C</p></nav>
+
+<p>A sanitizer adds checks to a compiled <a href="glossary/p/program.html">program</a> so it reports memory mistakes when they happen. AddressSanitizer catches reads or writes outside the memory a program owns.</p>
+
+<section data-level="novice">
+<h2>Runtime smoke alarms</h2>
+<p>A <a href="glossary/s/sanitizer.html">sanitizer</a> is a compiler feature that adds checks to a program. <a href="glossary/a/addresssanitizer.html">AddressSanitizer</a>, or ASan, watches memory accesses and reports a <a href="glossary/b/buffer.html">buffer overflow</a> or use-after-free.</p>
+<h3>Why it matters</h3>
+<p>Memory mistakes can crash a program or be exploited. A clear report during development is much easier to fix than a strange failure much later.</p>
+<h3>How to think about it</h3>
+<p>It is like a smoke alarm in a workshop. The work still happens, but the alarm points to the exact moment something starts burning.</p>
+</section>
+
+<section data-level="learner">
+<h2>Read an AddressSanitizer report</h2>
+<p><strong>Goal:</strong> identify the bad operation and the line that caused it.</p>
+<tam-sandbox
+  title="Try it: diagnose a memory error"
+  prompt="you@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="flags"
+  goal="Show the report for a heap overflow">
+  <tam-fs>
+<dir name="/home/alex"></dir>
+  </tam-fs>
+    <tam-cmd match="gcc -std=c11 -fsanitize=address -g -O1 overflow.c -o overflow" hint="The -g flag keeps source line numbers in the report.">
+      <out>Sample: built overflow with AddressSanitizer and debug symbols</out>
+    </tam-cmd>
+    <tam-cmd match="./overflow" goal="true" hint="Correct: line 8 writes past the allocated region.">
+      <out>ERROR: AddressSanitizer: heap-buffer-overflow</out>
+      <out>WRITE of size 4</out>
+      <out>SUMMARY: heap-buffer-overflow at overflow.c:8</out>
+    </tam-cmd>
+    <tam-cmd match="gcc -std=c11 -fsanitize=address,undefined -g -O1 main.c -o my_tool" hint="ASan watches addresses; UBSan watches undefined operations.">
+      <out>Sample: built my_tool with ASan and UBSan checks</out>
+    </tam-cmd>
+  <tam-init>Try: gcc -std=c11 -fsanitize=address -g -O1 overflow.c -o overflow</tam-init>
+  <tam-hint after="1">Next: ./overflow</tam-hint>
+  <tam-hint after="2">The final sample command adds undefined-behaviour checks too.</tam-hint>
+  <tam-fallback>Try the three sample commands, or type help.</tam-fallback>
+</tam-sandbox>
+
+<h3>What just happened</h3>
+<p>The sample report names the error class, the operation, and the source line. Because the build used <code>-g</code>, the report can point to a line rather than only a raw address. Every line is authored sample output; the sandbox does not compile or run C code.</p>
+<h3>Try it</h3>
+<p>Predict what a use-after-free report would say. It would name a read or write to memory that had already been released, with the line that freed it and the line that used it again.</p>
+<h3>If it goes wrong</h3>
+<dl>
+<dt>The report is short.</dt><dd>It is a sample trimmed to the teaching points. A real ASan report also shows allocation and stack traces.</dd>
+<dt>The sandbox did not run my program.</dt><dd>Only the sample commands are scripted. Build your own program with a real compiler and sanitizer flags.</dd>
+</dl>
+<section class="quiz">
+<h3>Check yourself</h3>
+<p>Decide your answer before you reveal it.</p>
+<details class="q">
+<summary><i>What does -g add?</i></summary>
+<p>Debug information that lets the report name source files and lines.</p>
+</details>
+<details class="q">
+<summary><i>Why combine ASan and UBSan?</i></summary>
+<p>They catch different classes: invalid memory access and undefined operations such as signed overflow.</p>
+</details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>Reference: checks and options</h2>
+<h3>Reference</h3>
+<table>
+<tr><th>Flag or option</th><th>Effect</th><th>Note</th></tr>
+<tr><td><code>-fsanitize=address</code></td><td>Enable ASan</td><td>Adds redzones and shadow memory</td></tr>
+<tr><td><code>-fsanitize=undefined</code></td><td>Enable UBSan</td><td>Reports many undefined behaviours</td></tr>
+<tr><td><code>ASAN_OPTIONS</code></td><td>Runtime configuration</td><td>Controls leaks, abort behaviour and output</td></tr>
+<tr><td><code>-fno-omit-frame-pointer</code></td><td>Better stack traces</td><td>Useful when debugging optimized builds</td></tr>
+</table>
+<h3>How it works</h3>
+<p>ASan reserves shadow memory that records which bytes are addressable, surrounds allocations with redzones, and quarantines freed regions. A checked access consults the shadow state and reports the nearest source location from <a href="glossary/d/dwarf.html">DWARF</a> data. UBSan instruments individual language rules instead.</p>
+<h3>Edge cases and failure modes</h3>
+<ul>
+<li>ASan increases memory use and slows execution; it is a development tool.</li>
+<li>Some errors appear only with particular optimization levels.</li>
+<li>Custom allocators may need explicit annotations to be checked.</li>
+<li>Leak detection can be disabled when third-party libraries retain allocations.</li>
+</ul>
+<h3>Sources</h3>
+<p><a href="programming/c/c11.html">The C11 programming language</a>; <a href="programming/c/toolchains.html">Tools for building programs</a>; <a href="glossary/g/gdb.html">GDB</a>.</p>
+
+<h3>Related reading</h3>
+<p>Follow these links for definitions, sources and onward steps: <a href="glossary/c/cpu.html">CPU</a>, <a href="glossary/g/gcc.html">GCC</a>, <a href="glossary/c/compiler.html">Compiler flag</a>, <a href="terminal/shell/index.html">The Shell and Streams</a>, <a href="glossary/h/html.html">HTML</a>, <a href="glossary/p/pty.html">PTY</a>, <a href="glossary/r/ram.html">RAM</a>, <a href="glossary/l/llvm.html">LLVM</a>, <a href="glossary/g/gnu.html">GNU</a>, <a href="tamlinux/development/tam.html">tam</a>, <a href="glossary/i/iso.html">ISO</a>, <a href="tamlinux/design/language-choices.html">Systems programming philosophy and language choices</a>, <a href="glossary/m/make.html">Make</a>, <a href="programming/c/object-files.html">Object files and linking</a>, <a href="programming/c/libc.html">C standard libraries</a>, <a href="tamlinux/development/tam.html">The tam command architecture</a>, <a href="tamlinux/components.html">The Tamlinux Ecosystem</a>, <a href="bibliography/index.html">bibliography</a>.</p>
+</section>
+
+<h2>Next</h2><p><a href="programming/c/c11.html">The C11 programming language</a> &mdash; <a href="glossary/i/iso.html">ISO</a> C11 standard, compiler flags, and static assertions.</p>
+<h2>Related</h2><ul><li><a href="tamlinux/design/language-choices.html">Systems programming philosophy and language choices</a> &mdash; why Tamlinux chooses C17 over Rust, Go, or C++, and AI synthesis.</li><li><a href="programming/c/toolchains.html">Toolchains and compilation</a> &mdash; native compilation, <a href="glossary/m/make.html">Make</a> recipes, and multi-agent workflows.</li><li><a href="programming/c/object-files.html">Object files and linking</a> &mdash; C source files, object files, and static libraries.</li><li><a href="programming/c/libc.html">C standard libraries</a> &mdash; comparing glibc and musl.</li><li><a href="tamlinux/development/tam.html">The tam command architecture</a> &mdash; native C17 implementation and development verification.</li><li><a href="tamlinux/components.html">The Tamlinux Ecosystem</a> &mdash; return to the ecosystem overview.</li></ul>
+
+<h2>Sources and further reading</h2>
+<p>See the <a href="bibliography/index.html">bibliography</a> for external sources and background reading.</p>
+</body>
+</html>

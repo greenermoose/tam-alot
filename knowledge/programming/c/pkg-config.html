@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>pkg-config: finding compiler and linker flags</title>
+<meta name="kind" content="tutorial">
+<meta name="skills" content="contributing.novice, contributing.learner, contributing.expert">
+<meta name="topic" content="pkg-config">
+<meta name="summary" content="Ask installed libraries for their version, header paths, and link flags with pkg-config and PKG_CONFIG_PATH">
+<meta name="keywords" content="pkg-config, pkgconf, .pc files, package config, compiler flags, linker flags, Cflags, Libs, PKG_CONFIG_PATH, libtam, libtam-portal, library metadata, build settings">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="programming">
+<meta name="parent" content="programming/c/index.html">
+<meta name="prereqs" content="toolchains">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="programming/index.html">Programming</a> / <a href="programming/c/index.html">C and native toolchains</a> / pkg-config: finding compiler and linker flags</p></nav>
+
+<p>pkg-config asks an installed library for the compiler and linker settings it needs. Build scripts use those answers instead of guessing paths.</p>
+
+<section data-level="novice">
+<h2>Asking a library for its settings</h2>
+<p>A <a href="glossary/l/library.html">library</a> needs include paths for its headers and link flags for its code. <code>pkg-config</code> reads a small description <a href="glossary/f/file.html">file</a> and prints those settings.</p>
+<h3>Why it matters</h3>
+<p>Hard-coded paths break when a package is installed somewhere else. Asking the library keeps a build portable across user and system installs.</p>
+<h3>How to think about it</h3>
+<p>Imagine calling a supplier for the exact parts list instead of guessing what size screws you need. The answer comes from the source that knows.</p>
+</section>
+
+<section data-level="learner">
+<h2>Compare cflags and libs</h2>
+<p><strong>Goal:</strong> explain why header flags and link flags are different answers.</p>
+<tam-sandbox
+  title="Try it: ask about an installed library"
+  prompt="you@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="flags"
+  goal="Show the linker flags for libtam">
+  <tam-fs>
+<dir name="/home/alex"></dir>
+  </tam-fs>
+    <tam-cmd match="pkg-config --modversion libtam" hint="That is the installed version. Now ask for the compile-time settings.">
+      <out>0.7.1</out>
+    </tam-cmd>
+    <tam-cmd match="pkg-config --cflags libtam" hint="Include paths tell the compiler where headers live.">
+      <out>-I/home/alex/.local/include</out>
+    </tam-cmd>
+    <tam-cmd match="pkg-config --libs libtam" goal="true" hint="Correct: link flags name the library directory and the library to link.">
+      <out>-L/home/alex/.local/lib -ltam</out>
+    </tam-cmd>
+    <tam-cmd match="pkg-config --cflags --libs libtam" hint="Both sets can be requested in one line for a build.">
+      <out>-I/home/alex/.local/include -L/home/alex/.local/lib -ltam</out>
+    </tam-cmd>
+  <tam-init>Try: pkg-config --modversion libtam</tam-init>
+  <tam-hint after="1">Type pkg-config --cflags libtam.</tam-hint>
+  <tam-hint after="2">Now type pkg-config --libs libtam.</tam-hint>
+  <tam-fallback>Try one of the four pkg-config commands, or type help.</tam-fallback>
+</tam-sandbox>
+
+<h3>What just happened</h3>
+<p>The version, include path and link flags are authored samples for a user-local <code>libtam</code> install. The sandbox does not inspect your system. Include flags help the <a href="glossary/c/compiler.html">compiler</a> find headers; link flags help the <a href="glossary/l/linker.html">linker</a> find code.</p>
+<h3>Try it</h3>
+<p>Run <code>pkg-config --cflags --libs libtam</code>. Build scripts often place this whole answer directly on a compiler <a href="glossary/c/command.html">command</a> line.</p>
+<h3>If it goes wrong</h3>
+<dl>
+<dt>The paths mention <code>/home/alex</code>.</dt><dd>That is the sample account used by the sandbox. On your system the answer depends on where the library was installed.</dd>
+<dt>The sandbox did not find my library.</dt><dd>Only the sample commands are scripted; it does not read your system package database.</dd>
+</dl>
+<section class="quiz">
+<h3>Check yourself</h3>
+<p>Decide your answer before you reveal it.</p>
+<details class="q">
+<summary><i>What does --cflags provide?</i></summary>
+<p>Include and define flags needed while compiling source that uses the library.</p>
+</details>
+<details class="q">
+<summary><i>What does --libs provide?</i></summary>
+<p>Search paths and library names needed while linking.</p>
+</details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>Reference: description files and searches</h2>
+<h3>Reference</h3>
+<table>
+<tr><th>Item</th><th>Meaning</th><th>Note</th></tr>
+<tr><td><code>.pc</code> file</td><td>Package metadata</td><td>Defines Version, Cflags and Libs</td></tr>
+<tr><td><a href="glossary/e/environment-variable.html">PKG_CONFIG_PATH</a></td><td>Extra search directories</td><td>Used for user-local or staging installs</td></tr>
+<tr><td><code>--static</code></td><td>Static-link flags</td><td>May add private dependencies</td></tr>
+<tr><td><code>pkgconf</code></td><td>Compatible implementation</td><td>Common on minimal systems</td></tr>
+</table>
+<h3>How it works</h3>
+<p>pkg-config reads description files from its search path and substitutes variables such as <code>${prefix}</code>. It emits flags for the requested packages and their dependencies. A build script should quote the result or use an array so spaces do not split arguments incorrectly.</p>
+<h3>Edge cases and failure modes</h3>
+<ul>
+<li>Multiple <code>.pc</code> files with the same name: the first search hit wins.</li>
+<li>Cross-compilation needs a sysroot-aware pkg-config wrapper.</li>
+<li>Missing private dependencies appear only when static linking is requested.</li>
+<li>A wrong prefix produces headers from one install and libraries from another.</li>
+</ul>
+<h3>Sources</h3>
+<p><a href="man:pkg-config(1)">pkg-config(1)</a>; <a href="man:pkgconf(1)">pkgconf(1)</a>; <a href="programming/c/object-files.html">Object files and compilation stages</a>.</p>
+
+<h3>Related reading</h3>
+<p>Follow these links for definitions, sources and onward steps: <a href="glossary/b/build.html">build</a>, <a href="programming/c/toolchains.html">Tools for building programs</a>, <a href="glossary/m/make.html">Make</a>, <a href="programming/c/c11.html">The C11 programming language and portable systems code</a>, <a href="bibliography/index.html">bibliography</a>.</p>
+</section>
+
+<h2>Where next</h2>
+<ul>
+<li><a href="programming/c/toolchains.html">Tools for building programs</a> &mdash; see where pkg-config fits among the compiler, <a href="glossary/m/make.html">Make</a> and the linker.</li>
+<li><a href="programming/c/object-files.html">Object files, static libraries, and compilation stages</a> &mdash; follow the flags into the compiled output.</li>
+</ul>
+<h2>See also</h2>
+<ul>
+<li><a href="programming/c/c11.html">The C11 programming language and portable systems code</a> &mdash; the language those flags compile.</li>
+</ul>
+
+<h2>Sources and further reading</h2>
+<p>See the <a href="bibliography/index.html">bibliography</a> for external sources and background reading.</p>
+</body>
+</html>

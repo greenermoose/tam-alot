@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html><head>
+<title>EOT (End of Transmission, 0x04)</title>
+<meta name="topic" content="glossary-eot">
+<meta name="summary" content="EOT: ASCII 0x04 control character (Ctrl+D), signaling end-of-file in terminals.">
+<meta name="keywords" content="glossary-eot, EOT, 0x04, ctrl+d, end of transmission">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="glossary">
+<meta name="parent" content="glossary/e/index.html">
+<meta name="kind" content="glossary">
+<meta name="skills" content="">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A–Z</a> / <a href="glossary/e/index.html">Terms beginning with E</a> / EOT (End of Transmission, 0x04)</p></nav>
+
+<p>End of Transmission (ASCII <code>0x04</code>), a control character that marks the end of input—most familiarly sent by Ctrl+D in a <a href="glossary/t/terminal.html">terminal</a>.</p>
+<section data-level="novice"><p>When a command waits for you to type lines of text, Enter finishes one line. Ctrl+D sends the EOT code, telling the program you are completely finished typing—like saying 'over and out' on a radio. The same acronym also names an obsolete web font format, described below.</p></section>
+<section data-level="learner"><p>EOT (<code>0x04</code>) is part of the C0 control codes and maps to the terminal's <code>eof</code> setting in canonical line mode. On an empty line it delivers zero bytes, meaning end of file; after typed characters it flushes them without a newline. In typography, EOT also means Embedded OpenType, a compressed web font format from the early web that browsers have largely dropped in favor of <a href="glossary/w/woff.html">WOFF</a>. The two meanings are unrelated.</p><details class="q"><summary><i>What happens if you type hello and press Ctrl+D without pressing Enter?</i></summary><p>The terminal flushes hello without a trailing newline; a second Ctrl+D on the empty line signals end of file.</p></details></section>
+<section data-level="expert"><p>In canonical mode <code>ICANON</code>, the <code>VEOF</code> control character (default <code>0x04</code>) makes the TTY line discipline wake a pending <code>read(2)</code> with the current buffer and discard the EOT byte; an empty buffer yields a zero-length read. In raw mode the byte reaches the application unchanged. Embedded OpenType, the other EOT, wrapped OpenType outlines with MicroType Express compression and used a different license-checking model; modern web fonts prefer WOFF or <a href="glossary/w/woff2.html">WOFF2</a>.</p></section>
+<p><a href="glossary/index.html">All glossary terms</a>; <a href="bibliography/index.html">reference sources</a>.</p>
+</body></html>

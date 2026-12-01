@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>The ex line editor</title>
+<meta name="kind" content="tutorial">
+<meta name="skills" content="shell.novice, shell.learner, files.novice">
+<meta name="topic" content="ex-editor">
+<meta name="summary" content="Edit files by line address and command with ex, the line editor whose command language vi still uses">
+<meta name="keywords" content="ex, ex editor, line editor, vi, vim, ex-vi-compat, POSIX ex, substitute, global, ed, batch editing, exrc, EXINIT, sed">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="terminal">
+<meta name="parent" content="terminal/editors/index.html">
+<meta name="prereqs" content="shell">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="terminal/index.html">Terminals and shells</a> / <a href="terminal/editors/index.html">Classic text editors</a> / The ex line editor</p></nav>
+
+<p>ex edits by line address and <a href="glossary/c/command.html">command</a>, and its command language remains visible beneath vi.</p>
+<section data-level="novice">
+<h2>Editing by line number</h2>
+
+<p>A <dfn><a href="glossary/l/line-editor.html">line editor</a></dfn> works on a numbered list of lines. You do not point at a character and type over it. You say which line you mean and what should happen to it: print line 2, delete lines 3 to 5, replace every "beta" with "BETA", write the file, quit.</p>
+
+<p>ex is the line editor that grew out of an earlier program called ed. When Bill Joy added a full-screen display at Berkeley in the 1970s, he kept the ex command language underneath it. That is why a vi user types a colon and then commands such as <code>:wq</code> or <code>:%s/old/new/g</code>: the colon hands the rest of the line to ex.</p>
+
+<h3>Why it matters</h3>
+
+<p>ex is useful when there is no screen to draw on, when the edit must happen inside a script, or when a remote connection is too slow or too small for a full-screen editor. It is also the fastest way to understand what vi is doing: vi is a visual front end to the same <a href="glossary/b/buffer.html">buffer</a> and the same commands.</p>
+
+<h3>How to think about it</h3>
+
+<p>Imagine a numbered shopping list on a clipboard and an assistant who only takes instructions. "Cross out line 2." "Add eggs after line 4." "Change the word milk to oat milk on every line." You never touch the paper. You read the numbers, speak a command, and the assistant edits the list. ex works the same way, with the file held in a buffer in memory until you write it back.</p>
+
+<h3>New words</h3>
+
+<dl>
+<dt><a href="glossary/l/line-editor.html">Line editor</a></dt>
+<dd>An editor that works on numbered lines with commands rather than a movable cursor.</dd>
+<dt><a href="glossary/b/buffer.html">Buffer</a></dt>
+<dd>The in-memory copy of the file that changes are made to before they are written back.</dd>
+<dt>Address</dt>
+<dd>The line or range of lines a command applies to, such as <code>2</code>, <code>1,3</code>, <code>.</code> for the current line, or <code>$</code> for the last line.</dd>
+<dt><a href="glossary/r/regular-expression.html">Regular expression</a></dt>
+<dd>A pattern that describes text to find, such as <code>^#</code> for a line beginning with a hash mark.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Predict a line range</h2>
+<p><strong>Goal:</strong> read the first two lines that a line-address task would affect</p>
+
+<tam-sandbox
+  title="Try it: inspect a line range"
+  prompt="you@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="paths"
+  goal="Show the first two lines of lines.txt">
+   <tam-fs>
+    <dir name="/home/alex">
+      <file name="lines.txt" size="24">alpha
+beta
+gamma
+delta</file>
+    </dir>
+  </tam-fs>
+   <tam-cmd match="head -n 2 lines.txt" goal="true" hint="An ex address such as 1,2 names this same range.">
+    <out>alpha
+beta</out>
+  </tam-cmd>
+  <tam-cmd match="cat lines.txt" hint="Read the whole file before predicting a range.">
+    <out>alpha
+beta
+gamma
+delta</out>
+  </tam-cmd>
+  <tam-init>A fixed four-line file makes addresses concrete.</tam-init>
+   <tam-hint after="1">An ex address such as 1,2 names this same range.</tam-hint>
+  <tam-hint after="2">Read the whole file before predicting a range.</tam-hint>
+  <tam-fallback>Try cat lines.txt, then head -n 2 lines.txt.</tam-fallback>
+</tam-sandbox>
+<h3>What just happened</h3>
+<p>The first two lines are alpha and beta. The output shown in this sandbox is a sample from fixed teaching data, not a reading from your machine. In ex, an address names a line or range before a command acts on it.</p>
+<h3>Try it</h3>
+<p>Predict what range 3,$ would select, then read the whole file to check.</p>
+<h3>If it goes wrong</h3>
+<p>If an ex command reports an invalid address, read the file again before repeating it.</p>
+<section class="quiz">
+<h3>Check yourself</h3>
+<details class="q"><summary><i>What does an ex address identify?</i></summary><p>A line or range of lines on which the following command operates.</p></details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>ex as a language</h2>
+
+<h3>Reference</h3>
+
+<p>POSIX ex reads a command line in the form <code>[address[,address]]command[arguments]</code>. A missing address usually means the current line; a missing second address means the same line as the first.</p>
+
+<table>
+<tr><th>Address</th><th>Meaning</th></tr>
+<tr><td><code>3</code></td><td>Line 3.</td></tr>
+<tr><td><code>.</code></td><td>The current line.</td></tr>
+<tr><td><code>$</code></td><td>The last line in the buffer.</td></tr>
+<tr><td><code>%</code></td><td>All lines; shorthand for <code>1,$</code>.</td></tr>
+<tr><td><code>1,4</code></td><td>The inclusive range from line 1 to line 4.</td></tr>
+<tr><td><code>/pattern/</code></td><td>The next line matching a basic regular expression.</td></tr>
+<tr><td><code>?pattern?</code></td><td>The previous line matching the pattern.</td></tr>
+<tr><td><code>'a</code></td><td>The line marked with the vi command <code>ma</code>.</td></tr>
+<tr><td><code>.+2</code>, <code>$-1</code></td><td>An offset from another address.</td></tr>
+</table>
+
+<table>
+<tr><th>Command</th><th>Effect</th></tr>
+<tr><td><code>p</code></td><td>Print the addressed lines. <code>=</code> prints a line number instead.</td></tr>
+<tr><td><code>d</code></td><td>Delete the addressed lines from the buffer.</td></tr>
+<tr><td><code>s/pat/repl/flags</code></td><td>Substitute in the addressed lines. Without <code>g</code>, replace the first match on each addressed line; with <code>g</code>, every match.</td></tr>
+<tr><td><code>g/pat/cmd</code>, <code>v/pat/cmd</code></td><td>Run <code>cmd</code> on every line matching, or not matching, the pattern.</td></tr>
+<tr><td><code>m target</code>, <code>t target</code></td><td>Move or copy the addressed lines to after <code>target</code>.</td></tr>
+<tr><td><code>r file</code></td><td>Read another file into the buffer after the current line.</td></tr>
+<tr><td><code>w file</code>, <code>wq</code></td><td>Write the buffer, optionally to another file, and quit after writing.</td></tr>
+<tr><td><code>e file</code></td><td>Replace the buffer with another file, refusing if there are unsaved changes.</td></tr>
+<tr><td><code>q</code>, <code>q!</code></td><td>Quit, or quit and discard unsaved changes.</td></tr>
+<tr><td><code>[addr]!cmd</code></td><td>Filter the addressed lines through a shell command, or run the command when no lines are addressed.</td></tr>
+</table>
+
+<h3>How it works</h3>
+
+<p>ex holds the file in an edit buffer and keeps a current line. Every command updates that current line, which is why a sequence of edits can be written without repeating an address. That statefulness is the main difference from a filter such as <code>sed</code>: ex is a session with a cursor line, a buffer, marks, and options; sed is a stream transform.</p>
+
+<p>vi is not a separate editing model. POSIX describes vi as the screen-oriented utility and ex as the line editor; the vi specification covers only open and visual modes and sends the reader to ex for the remaining editing capabilities. Inside vi, <code>Q</code> enters ex mode and <code>visual</code> returns to the screen. The colon command line in vi accepts the same ex commands.</p>
+
+<p>Startup files follow POSIX rules. If <code>EXINIT</code> is set, ex executes the commands it contains. Otherwise it reads <code>$HOME/.exrc</code>, subject to ownership checks. Vim's compatibility wrapper used for <code>ex</code> on Arch also reads <code>./.exrc</code> when the home file is absent. The <code>-s</code> option suppresses prompting and informational messages, but diagnostic errors still go to standard error.</p>
+
+<p>The exit status is 0 for success and greater than 0 after an error. POSIX adds a sharp edge: when standard input is not a terminal and an error occurs, ex must not write the file and must terminate with a nonzero status. A script that pipes commands into ex therefore fails closed rather than saving a half-edited buffer.</p>
+
+<h3>Advanced usage</h3>
+
+<p>This capture deletes comment lines with <code>g</code>, then substitutes without the <code>g</code> flag. Each line changes at most once, which is why only the first letter of each word is capitalized.</p>
+
+<p>Two details are easy to miss. <code>g/^#/d</code> runs <code>d</code> on line 1 first; ex adjusts the line numbers as it goes, so a global command does not leave dangling addresses. And <code>%s/a/A/</code> without <code>g</code> replaces one match per line. Add <code>g</code> as the final flag to replace every match on each line. A different delimiter avoids escaping slashes: <code>s#/usr/local#/usr#</code>.</p>
+
+<h3>Edge cases</h3>
+
+<ul>
+<li><strong>Basic versus extended regular expressions.</strong> POSIX ex uses basic regular expressions, where grouping is <code>\(</code> and <code>\)</code> and alternation is not portable. Vim also accepts <code>\|</code> and other extensions; a script meant for another ex implementation should stay with the portable subset.</li>
+<li><strong>An empty pattern repeats the last one.</strong> <code>s//replacement/</code> reuses the previous search pattern. That is useful in a <code>g/pat/s//new/</code> command and surprising when the previous pattern was set somewhere else.</li>
+<li><strong>Global commands and line shifts.</strong> Commands that delete or move lines interact with <code>g</code> in implementation-defined ways beyond the simple cases. Prefer one pass for selection and another for editing when a script must be portable.</li>
+<li><strong>No terminal, no recovery prompt.</strong> In batch mode a failed command ends the session. Check ex's exit status in the calling script instead of assuming the file was written.</li>
+<li><strong>Write failures.</strong> A full disk, a read-only file, or a lost permission makes <code>w</code> fail. ex reports the error and does not pretend the write succeeded; a script must still check the exit status.</li>
+<li><strong><a href="glossary/b/binary.html">Binary</a> data and encodings.</strong> ex is a text editor. <a href="glossary/n/nul.html">NUL</a> bytes and invalid byte sequences in the current encoding are not safely round-tripped. Use a binary-aware tool for those files.</li>
+<li><strong><a href="glossary/s/swap.html">Swap</a> files and concurrent sessions.</strong> Vim-based ex creates a swap file next to the edited file. Two sessions on one file can collide; recovery is covered on the vi page.</li>
+<li><strong>Naming the file.</strong> Without a file operand, <code>w</code> needs a name. In a pipeline, pass the path as an argument rather than relying on interactive state.</li>
+</ul>
+
+<h3>Sources</h3>
+
+<ul>
+<li><cite data-ref="posix-vi"><a href="bibliography/posix-vi.html">POSIX ex and vi</a></cite> &mdash; command grammar, addresses, startup files, and exit status.</li>
+<li><cite data-ref="vim"><a href="bibliography/vim.html">Vim documentation</a></cite> &mdash; ex mode, compatibility behaviour, and the <code>ex-vi-compat</code> wrapper's startup file order.</li>
+</ul>
+
+<h3>Improve it</h3>
+
+
+<p><strong>Further reading in this topic:</strong> <a href="glossary/p/posix.html">POSIX</a> · <a href="glossary/m/make.html">Make</a> · <a href="systems/packages/index.html">Packages and updates</a>.</p>
+</section>
+
+<h2>Next</h2>
+
+<p><a href="terminal/editors/vi.html">The vi screen editor</a> &mdash; the visual mode that made the same command language famous.</p>
+
+<h2>Related</h2>
+
+<ul>
+<li><a href="terminal/editors/emacs.html">GNU Emacs</a> &mdash; the modeless alternative with a different command language.</li>
+<li><a href="glossary/l/line-editor.html">Line editor</a> &mdash; the definition and a short comparison with screen editors.</li>
+<li><a href="terminal/shell/pipelines.html">Pipelines</a> &mdash; how to feed commands to a program and check what happened.</li>
+</ul>
+</body>
+</html>

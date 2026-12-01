@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Lua: a language for giving programs instructions</title>
+<meta name="topic" content="lua">
+<meta name="summary" content="Lua on this system: embedded interpreters, desktop configuration, and the host C API">
+<meta name="keywords" content="lua, lua script, scripting, script, embedded, embedded scripting, interpreter, configuration, config, bindings.lua, monitors.lua, hyprland lua, hyprctl reload, hyprctl repl, config language, neovim, nvim, mpv, luajit, luarocks, lua5.4, lua5.1, luac, table, tables, stack, lua_pcall, c api">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="programming">
+<meta name="parent" content="programming/index.html">
+<meta name="prereqs" content="ecosystem">
+<meta name="kind" content="how-to">
+<meta name="skills" content="customizing.novice, customizing.learner, customizing.expert">
+<meta name="paths" content="terminal-stack:5">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="programming/index.html">Programming</a> / Lua: a language for giving programs instructions</p></nav>
+
+<p>Lua is a small programming language that other <a href="glossary/p/program.html">programs</a> can embed. On this system it helps configure desktop tools and can be driven from C.</p>
+
+<section data-level="novice">
+<h2>A small language inside a bigger one</h2>
+<p><a href="glossary/e/embedded-interpreter.html">Lua</a> is a lightweight language with a small core. A larger program can include a Lua interpreter and let you configure it with short scripts.</p>
+<h3>Why it matters</h3>
+<p>Desktop tools can expose a simple scripting language without shipping a huge runtime. You can change behaviour without rebuilding the main program.</p>
+<h3>How to think about it</h3>
+<p>Lua is like a notebook tucked into a toolbox. The toolbox does the heavy work; the notebook records short instructions you can rewrite.</p>
+</section>
+
+<section data-level="learner">
+<h2>Predict the printed lines</h2>
+<p><strong>Goal:</strong> read sample Lua output and explain how string concatenation works.</p>
+<tam-sandbox
+  title="Try it: run two sample Lua snippets"
+  prompt="you@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="plain"
+  goal="Show the concatenated workstation message">
+  <tam-fs>
+<dir name="/home/alex"></dir>
+  </tam-fs>
+    <tam-cmd match="lua -e &#x27;print(&quot;hello from &quot; .. _VERSION)&#x27;" hint="The .. operator joins strings. _VERSION is a sample version string.">
+      <out>hello from Lua 5.4</out>
+    </tam-cmd>
+    <tam-cmd match="lua -e &#x27;local msg=&quot;Workstation ready&quot;; local cores=16; print(msg .. &quot; across &quot; .. cores .. &quot; cores&quot;)&#x27;" goal="true" hint="Correct: three pieces joined into one line.">
+      <out>Workstation ready across 16 cores</out>
+    </tam-cmd>
+    <tam-cmd match="hyprctl repl &#x27;print(&quot;active workspace:&quot;, hl.activeworkspace())&#x27;" hint="Hyprland exposes a Lua-like REPL through hyprctl; sample output only.">
+      <out>active workspace: 1</out>
+    </tam-cmd>
+  <tam-init>Try: lua -e 'print("hello from " .. _VERSION)'</tam-init>
+  <tam-hint after="1">Use the longer lua -e command with msg and cores.</tam-hint>
+  <tam-hint after="2">The hyprctl sample shows a desktop configuration query.</tam-hint>
+  <tam-fallback>Try one of the three printed commands, or type help.</tam-fallback>
+</tam-sandbox>
+
+<h3>What just happened</h3>
+<p>Concatenation with <code>..</code> joins text and numbers into one string. The version and workspace lines are sample output; the sandbox does not run Lua or query Hyprland.</p>
+<h3>Try it</h3>
+<p>Predict what happens if <code>cores</code> changes from 16 to 8. Only the number in the middle of the sentence changes; the joining operator stays the same.</p>
+<aside class="tamlinux"><p><strong>On Tamlinux:</strong> Lua appears in desktop configuration paths and can be embedded through the host C <a href="glossary/a/api.html">API</a>.</p></aside>
+<h3>If it goes wrong</h3>
+<dl>
+<dt>The sandbox did not start Lua.</dt><dd>Only the sample lines are scripted. Use a real interpreter to run your own snippets.</dd>
+<dt>The version is not 5.5.</dt><dd>It is a sample string. The sandbox does not report your installed version.</dd>
+</dl>
+<section class="quiz">
+<h3>Check yourself</h3>
+<p>Decide your answer before you reveal it.</p>
+<details class="q">
+<summary><i>What does .. do in Lua?</i></summary>
+<p>It concatenates values into a string.</p>
+</details>
+<details class="q">
+<summary><i>Why embed Lua rather than a full language runtime?</i></summary>
+<p>Lua has a small core and a C API, so a host program can expose scripting cheaply.</p>
+</details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>Reference: embedding and desktop use</h2>
+<h3>Reference</h3>
+<table>
+<tr><th>Item</th><th>Role</th><th>Note</th></tr>
+<tr><td><code>lua(1)</code></td><td>Standalone interpreter</td><td>Runs scripts and one-line snippets</td></tr>
+<tr><td><code>luac(1)</code></td><td>Compiler</td><td>Produces bytecode for a matching Lua version</td></tr>
+<tr><td>C API</td><td>Host integration</td><td>Registers functions and exchanges values</td></tr>
+<tr><td>Hyprland</td><td>Compositor scripting target</td><td>Configuration through its REPL interface</td></tr>
+</table>
+<h3>How it works</h3>
+<p>An embedded interpreter exposes a stack-based C API. The host registers functions, loads a chunk, and calls it with arguments. <a href="glossary/c/concatenation.html">Concatenation</a> converts numbers to strings, while tables provide the main data structure for configuration.</p>
+<h3>Edge cases and failure modes</h3>
+<ul>
+<li>Bytecode is not portable across Lua versions.</li>
+<li>Untrusted scripts need a restricted environment.</li>
+<li>Global state shared between chunks can leak configuration between reloads.</li>
+<li>Long-running chunks block the host unless explicitly yielded.</li>
+</ul>
+<h3>Sources</h3>
+<p><a href="man:lua(1)">lua(1)</a>; <a href="man:luac(1)">luac(1)</a>; <a href="programming/scripting.html">Shell scripting and tool conventions</a>.</p>
+
+<h3>Related reading</h3>
+<p>Follow these links for definitions, sources and onward steps: <a href="tamlinux/components.html">Understanding the whole system</a>, <a href="desktop/navigation/index.html">The Tamlinux Desktop</a>, <a href="glossary/h/hyprland.html">Hyprland</a>, <a href="glossary/w/wayland.html">Wayland</a>, <a href="glossary/h/html.html">HTML</a>, <a href="systems/packages/packaging.html">Software packaging and delivery</a>, <a href="tamlinux/development/index.html">Extending and improving</a>, <a href="bibliography/index.html">bibliography</a>.</p>
+</section>
+
+<h2>Next</h2><p><a href="programming/scripting.html">Shell scripting and tool conventions</a> &mdash; strict Bash headers and utility conventions.</p>
+<h2>Related</h2><ul><li><a href="desktop/navigation/index.html">The Tamlinux Desktop</a> &mdash; what the configuration drives.</li><li><a href="tamlinux/development/index.html">Extending and improving</a> &mdash; return to the improve track overview.</li><li><a href="index.html">Guide index</a> &mdash; browse all topics.</li></ul>
+
+<h2>Sources and further reading</h2>
+<p>See the <a href="bibliography/index.html">bibliography</a> for external sources and background reading.</p>
+</body>
+</html>

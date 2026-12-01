@@ -1,0 +1,24 @@
+TAM-ALOT - TAMLINUX GUIDE VOLUME 1
+
+This repository holds the extended Tamlinux Guide and curated tldr
+pages. The essential Guide and its reader live in tam-bud. A full
+Tamlinux installation assembles both volumes into one offline Guide.
+
+From a sibling tam-bud checkout, build the full Guide with:
+
+  make corpus TAM_ALOT_SRC=../tam-alot
+
+Use make corpus-check with the same argument to validate the links,
+indexes, and rendered pages. The build output is in tam-bud/build/guide.
+
+Follows the tam-idol 1.5.1 standard.
+
+WHERE THINGS ARE
+
+  knowledge/    Volume 1 pages and curated tldr
+  tools/        tldr indexing and optional Arch Wiki preparation
+  patches/      Arch Wiki preparation notes and link corrections
+  tests/        Arch Wiki preparation tests
+  docs/         corpus authoring guides, templates, and curriculum plans
+  work/         current handoff and AI-assisted work records
+  ROADMAP.md    milestones and plan links

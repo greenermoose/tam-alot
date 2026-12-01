@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Avahi and Zeroconf</title>
+<meta name="kind" content="tutorial">
+<meta name="skills" content="networking.novice, networking.learner, networking.expert">
+<meta name="topic" content="avahi-and-zeroconf">
+<meta name="summary" content="Find printers and other local services without a central server, then learn how multicast DNS and DNS-Based Service Discovery work">
+<meta name="keywords" content="avahi, zeroconf, bonjour, mdns, multicast dns, dns-sd, service discovery, local network, .local, 224.0.0.251, 5353, avahi-browse, avahi-resolve">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="networking">
+<meta name="parent" content="networking/services/index.html">
+<meta name="prereqs" content="name-resolution">
+<meta name="paths" content="network-setup:6">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="networking/index.html">Networking</a> / <a href="networking/services/index.html">Local services and discovery</a> / Avahi and Zeroconf</p></nav>
+
+<p>Avahi lets devices announce and find services on a local network without a central server, using multicast <a href="glossary/d/dns.html">DNS</a> and DNS-Based Service Discovery.</p>
+
+<section data-level="novice">
+<h2>Finding things on a network with no central list</h2>
+<p>Imagine walking into a room where everyone wears a name badge and calls out what they can do. You do not need a directory of the room; you listen. A network can work the same way: a device calls out "I am a printer called Demo Printer at this address and port", and your computer hears it.</p>
+
+<h3>Why it matters</h3>
+<p>You rarely type a printer's address. A browser shows a list of nearby screens, a print dialog shows nearby printers, and a file manager shows nearby shares. That works because the devices announced themselves on the local network. Understanding the announcement lets you explain why a device appears on one network but not another.</p>
+
+<h3>How to think about it</h3>
+<pre>
+Device with a service     --- announces ---&gt;  everyone on the local link
+Your computer             --- asks --------&gt;  everyone on the local link
+                          &lt;--- answers -----  the device that offers it
+</pre>
+<p>Several names describe the same idea. <a href="glossary/z/zeroconf.html">Zeroconf</a> is the general set of "zero configuration" techniques. <a href="glossary/b/bonjour.html">Bonjour</a> is Apple's name for its implementation. <a href="glossary/a/avahi.html">Avahi</a> is the free implementation used on Linux. Underneath, <a href="glossary/m/mdns.html">mDNS</a> answers names on the local link and <a href="glossary/d/dns-sd.html">DNS-SD</a> describes services using DNS record types.</p>
+
+<h3>New words</h3>
+<dl>
+<dt><a href="glossary/a/avahi.html">Avahi</a></dt>
+<dd>The Linux daemon and tools that publish and discover local services.</dd>
+<dt><a href="glossary/z/zeroconf.html">Zeroconf</a></dt>
+<dd>Zero-configuration networking: connecting devices without a central configuration service.</dd>
+<dt><a href="glossary/b/bonjour.html">Bonjour</a></dt>
+<dd>Apple's name for its Zeroconf implementation, compatible with Avahi.</dd>
+<dt><a href="glossary/m/mdns.html">mDNS</a></dt>
+<dd>Multicast DNS, which resolves names by asking every device on the local link.</dd>
+<dt><a href="glossary/d/dns-sd.html">DNS-SD</a></dt>
+<dd>DNS-Based Service Discovery, which lists service instances and resolves each to a host and port.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Match a service type to an advertised record</h2>
+<p><strong>Goal:</strong> pick the Internet Printer record from sample Avahi browse output.</p>
+<p><strong>Before you start:</strong> The sandbox is a local model. <a href="glossary/c/command.html">Command</a> replies here are authored sample output, not readings from your machine. Nothing you type changes your system.</p>
+<h3>Sandbox</h3>
+<tam-sandbox
+  title="Worked example: discover a local printer"
+  prompt="you@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="flags"
+  goal="Find the IPP printer line in sample Avahi output">
+  <tam-fs>
+    <dir name="/home/alex">
+    </dir>
+  </tam-fs>
+    <tam-cmd match="avahi-browse _ipp._tcp -t -r -p" goal="true" hint="The = line is a resolved record with host, address and port.">
+      <out>+;enp1s0;IPv4;Demo Printer;Internet Printer;local</out>
+      <out>=;enp1s0;IPv4;Demo Printer;Internet Printer;local;workstation.local;192.0.2.26;631;</out>
+    </tam-cmd>
+    <tam-cmd match="avahi-resolve -4 -n workstation.local" hint="The name resolves to the address used in the browse record.">
+      <out>workstation.local       192.0.2.26</out>
+    </tam-cmd>
+  <tam-init>Sample Avahi browse: _ipp._tcp shows an Internet Printer.</tam-init>
+  <tam-hint after="1">Try avahi-browse _ipp._tcp -t -r -p.</tam-hint>
+  <tam-hint after="2">Now try avahi-resolve -4 -n workstation.local.</tam-hint>
+  <tam-fallback>Try avahi-browse _ipp._tcp -t -r -p or avahi-resolve -4 -n workstation.local (or type help).</tam-fallback>
+</tam-sandbox>
+<h3>What just happened</h3>
+<p>The browse reply is authored sample output. The <code>=</code> line gives the resolved name, address and port; the <code>+</code> line is the service as it first appeared. <code>avahi-resolve</code> confirms the name-to-address step for the same sample host.</p>
+<h3>Try it</h3>
+<p>Change the service type in your prediction: <code>_ssh._tcp</code> would describe remote login rather than printing. This sandbox has rules only for the commands shown; on a real local network, Avahi answers from neighbouring devices.</p>
+<h3>If it goes wrong</h3>
+<dl>
+<dt>The sandbox does not answer a command</dt><dd>Type <code>help</code> to see the simulated commands, or use the command in the goal exactly as written. Press Esc to close the sandbox.</dd>
+<dt>A file looks empty or missing</dt><dd>Use <code>ls</code> to list the prepared files, then <code>cat clues.txt</code> (or the named file above) to see the exact text.</dd>
+</dl>
+<section class="quiz"><h3>Check yourself</h3>
+<details class="q"><summary><i>What does DNS-SD add beyond plain mDNS name lookup?</i></summary><p>It standardises service types and records, so a client can ask for printers or SSH servers instead of guessing host names.</p></details>
+</section>
+</section>
+
+<section data-level="expert">
+<h3>Reference</h3>
+<table>
+<tr><th>Item</th><th>Meaning</th><th>Authority</th></tr>
+<tr><td>UDP 5353</td><td>Port used for multicast DNS queries and responses</td><td><a href="bibliography/rfc6762-mdns.html">RFC 6762</a></td></tr>
+<tr><td><code>224.0.0.251</code> / <code>FF02::FB</code></td><td><a href="glossary/i/ipv4.html">IPv4</a> and <a href="glossary/i/ipv6.html">IPv6</a> link-local multicast groups</td><td><a href="bibliography/rfc6762-mdns.html">RFC 6762</a></td></tr>
+<tr><td><code>.local</code></td><td>DNS suffix reserved for link-local names</td><td><a href="bibliography/rfc6762-mdns.html">RFC 6762</a></td></tr>
+<tr><td><code>_ipp._tcp.local</code></td><td>A service type within the local domain</td><td><a href="bibliography/rfc6763-dns-sd.html">RFC 6763</a></td></tr>
+<tr><td>PTR / SRV / TXT</td><td>Instance enumeration, host and port, and service metadata</td><td><a href="bibliography/rfc6763-dns-sd.html">RFC 6763</a></td></tr>
+<tr><td><code>/etc/avahi/services/*.service</code></td><td><a href="glossary/x/xml.html">XML</a> definitions of services published at daemon start</td><td><code>avahi-daemon.conf(5)</code></td></tr>
+</table>
+
+<h3>How it works</h3>
+<p>mDNS uses the DNS wire format without a configured server. A query is sent to the multicast group with a destination port of 5353 and <a href="glossary/i/ip.html">IP</a> <a href="glossary/t/ttl.html">TTL</a> 255; every host on the link receives it, and the host that owns the answer multicasts a response. Responses are delayed by a random interval of 20 to 120 milliseconds so that several hosts answering at once do not collide. A host choosing a name first probes for it with tentative records, then announces it with unsolicited responses; a later claimant that wins a conflict sends its own announcement while the loser picks a new name. A withdrawal is announced with a record whose TTL is zero, called a goodbye packet.</p>
+<p>Unique records, such as an address record for a host name, carry a cache-flush bit so receivers discard older copies; shared records do not. Negative answers use NSEC records to prove that a name or type does not exist, which avoids repeated multicast queries for missing names. Known-suppression keeps a host from repeating an answer it recently heard from someone else, at the cost of losing some redundancy.</p>
+<p>DNS-SD adds naming structure to those DNS records. A service instance is named <code>&lt;Instance&gt;.&lt;Service&gt;.&lt;Domain&gt;</code>, for example <code>Demo Printer._ipp._tcp.local</code>. A PTR query for <code>_ipp._tcp.local</code> enumerates instances; resolving an instance fetches its SRV record, which gives host and port, and its TXT record, which carries small key/value attributes. Every DNS-SD service has a TXT record even when it is empty. Service type enumeration uses <code>_services._dns-sd._udp.local</code>, and subtypes such as <code>_printer._sub._ipp._tcp.local</code> narrow a browse.</p>
+<p>Avahi is the Linux implementation: <code>avahi-daemon</code> owns multicast responses and records, applications talk to it over D-<a href="glossary/d/d-bus.html">Bus</a>, and <code>avahi-browse</code>, <code>avahi-resolve</code> and <code>avahi-publish</code> are clients of that interface. Its configuration file controls <code>host-name</code>, <code>domain-name</code>, <code>use-ipv4</code>, <code>use-ipv6</code>, <code>allow-interfaces</code>, <code>deny-interfaces</code>, <code>enable-dbus</code>, the <code>publish-*</code> switches and <code>enable-wide-area</code>. Host-name resolution for applications uses a Name Service Switch module such as <code>nss-mdns</code>, which is separate from the daemon.</p>
+
+<h3>Advanced usage</h3>
+
+<p>A static definition publishes a service even when no application is running. Reload the daemon after a change. This is an illustrative file, not an exercise; a typo in <code>/etc/avahi/services/</code> can publish a misleading service to the whole link.</p>
+
+<h3>Edge cases</h3>
+<ul>
+<li>mDNS has no built-in authentication. Any host on the link can claim a name or service, so it is unsuitable as a security boundary.</li>
+<li>The <code>.local</code> suffix is for link-local use. Sending those queries to a global DNS server, or using <code>.local</code> inside a corporate DNS domain, creates conflicts.</li>
+<li>Multicast does not cross routers by default. A printer on another VLAN will not appear unless a repeater or a conventional DNS-SD deployment bridges the domains.</li>
+<li>Hosts with several interfaces can answer on all of them. Interface allow and deny lists keep a service off a guest or <a href="glossary/v/vpn.html">VPN</a> network.</li>
+<li>Name conflicts are resolved by probing, so two devices with the same factory name will change one another's names; the name a user saved may not be the name that appears tomorrow.</li>
+<li>DNS-SD TXT records are meant to be small. Large records are expensive on wireless links and may be truncated; a missing key must be handled as unknown, not as an error.</li>
+<li>Wide-area mode changes how queries and responses are framed for unicast DNS. It is not the normal home-network setting and needs deliberate configuration.</li>
+</ul>
+
+
+
+<h3>Sources</h3>
+<p><cite data-ref="rfc6762-mdns"><a href="bibliography/rfc6762-mdns.html">RFC 6762, Multicast DNS</a></cite> and <cite data-ref="rfc6763-dns-sd"><a href="bibliography/rfc6763-dns-sd.html">RFC 6763, DNS-Based Service Discovery</a></cite> are the standards. <a href="man:avahi-daemon(8)">avahi-daemon(8)</a>, <a href="man:avahi-daemon.conf(5)">avahi-daemon.conf(5)</a>, <a href="man:avahi-browse(1)">avahi-browse(1)</a>, <a href="man:avahi-resolve(1)">avahi-resolve(1)</a> and <a href="man:avahi-publish(1)">avahi-publish(1)</a> describe the implementation.</p>
+
+<h3>Improve it</h3>
+<p>Verify new capture against the installed Avahi version and date. A change in output format is easy to mistake for a protocol detail.</p>
+</section>
+
+<h2>Related reading</h2>
+<ul>
+<li><a href="glossary/d/dns.html">DNS</a></li>
+<li><a href="glossary/u/udp.html">UDP</a></li>
+<li><a href="glossary/t/tcp.html">TCP</a></li>
+</ul>
+
+
+
+<h2>Next</h2><p><a href="networking/ietf-and-rfcs.html">The IETF and how RFCs work</a> &mdash; read the standards behind the behavior you just observed.</p>
+<h2>Related</h2><ul><li><a href="networking/setup/name-resolution.html">Name resolution</a> &mdash; where ordinary DNS ends and <code>.local</code> begins.</li><li><a href="paths/network-setup.html">Set up a network connection</a> &mdash; the path that leads here.</li></ul>
+</body>
+</html>

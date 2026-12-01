@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Writing instructions your computer can repeat</title>
+<meta name="topic" content="scripting">
+<meta name="summary" content="Defensive Bash headers, safe whitespace quoting, exit code contracts, and tam-* vs fred-* tool namespaces">
+<meta name="keywords" content="scripting, scripts, bash, conventions, headers, pipefail, arguments, tam-work, portability, trap, errexit, nounset">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="programming">
+<meta name="parent" content="programming/index.html">
+<meta name="prereqs" content="shell, filesystem">
+<meta name="kind" content="how-to">
+<meta name="skills" content="customizing.novice, customizing.learner, customizing.expert">
+<meta name="paths" content="build-and-contribute:3">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="programming/index.html">Programming</a> / Writing instructions your computer can repeat</p></nav>
+
+<p>A script is a short program you can run again. Careful scripts check their inputs and stop early when a step fails.</p>
+
+<section data-level="novice">
+<h2>A recipe the computer repeats</h2>
+<p>A <a href="glossary/s/script.html">script</a> is a text file of <a href="glossary/c/command.html">commands</a>. A <a href="glossary/s/shebang.html">shebang</a> on the first line tells the system which interpreter should read it.</p>
+<h3>Why it matters</h3>
+<p>Repeating a task by hand invites typos. A script records the steps so the same work happens the same way each time.</p>
+<h3>How to think about it</h3>
+<p>A script is a recipe card. The shebang names the cook; the remaining lines are the steps in order.</p>
+</section>
+
+<section data-level="learner">
+<h2>Read a trace and spot the guard</h2>
+<p><strong>Goal:</strong> say how <code>set -euo pipefail</code> changes a script's behaviour.</p>
+<tam-sandbox
+  title="Try it: inspect a traced script"
+  prompt="you@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="flags"
+  goal="Show the successful traced run">
+  <tam-fs>
+<dir name="/home/alex"></dir>
+  </tam-fs>
+    <tam-cmd match="bash -x test-unbound.sh Tamlinux" goal="true" hint="Correct: -x prints each step, and the strict flags guard failures and unset variables.">
+      <out>+ set -euo pipefail</out>
+      <out>+ target=Tamlinux</out>
+      <out>+ echo 'Hello, Tamlinux!'</out>
+      <out>Hello, Tamlinux!</out>
+    </tam-cmd>
+    <tam-cmd match="bash -x missing.sh" hint="nounset stops the script when a variable has not been set.">
+      <out>+ set -euo pipefail</out>
+      <out>+ echo "$UNSET_VARIABLE"</out>
+      <out>line 3: UNSET_VARIABLE: unbound variable</out>
+    </tam-cmd>
+  <tam-init>Try: bash -x test-unbound.sh Tamlinux</tam-init>
+  <tam-hint after="1">Type bash -x missing.sh to see the unbound-variable guard.</tam-hint>
+  <tam-fallback>Try one of the two sample commands, or type help.</tam-fallback>
+</tam-sandbox>
+
+<h3>What just happened</h3>
+<p><code>-e</code> stops on a failed command, <code>-u</code> stops on an unset variable, and <code>pipefail</code> makes a failed pipeline step count as failure. <code>-x</code> prints each step for debugging. The traces are sample output; the sandbox does not execute Bash scripts.</p>
+<h3>Try it</h3>
+<p>Think about a script that copies a file then deletes the original. With <code>set -e</code>, a failed copy stops the script before deletion.</p>
+<aside class="tamlinux"><p><strong>On Tamlinux:</strong> shared commands use the <code>tam-</code> prefix; personal helper commands use <code>fred-</code>. Development installs stay under your home <a href="glossary/d/directory.html">directory</a>.</p></aside>
+<h3>If it goes wrong</h3>
+<dl>
+<dt>The sandbox did not run my script.</dt><dd>Only the two trace samples are scripted. Run your own script with a real shell.</dd>
+<dt>I expected an error in the first run.</dt><dd>All variables are set there. The second sample shows the unbound case.</dd>
+</dl>
+<section class="quiz">
+<h3>Check yourself</h3>
+<p>Decide your answer before you reveal it.</p>
+<details class="q">
+<summary><i>What does pipefail add?</i></summary>
+<p>A pipeline reports failure if any stage fails, not only the last stage.</p>
+</details>
+<details class="q">
+<summary><i>Why trace a script with -x?</i></summary>
+<p>To see the commands and expansions actually executed while debugging.</p>
+</details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>Reference: contracts and execution</h2>
+<h3>Reference</h3>
+<table>
+<tr><th>Flag</th><th>Name</th><th>Effect</th></tr>
+<tr><td><code>-e</code></td><td><a href="glossary/e/errexit.html">errexit</a></td><td>Exit on an unhandled failed command</td></tr>
+<tr><td><code>-u</code></td><td><a href="glossary/n/nounset.html">nounset</a></td><td>Treat unset variables as errors</td></tr>
+<tr><td><code>pipefail</code></td><td>Pipeline status</td><td>Use the rightmost failed stage</td></tr>
+<tr><td><code>-x</code></td><td>Trace</td><td>Print commands as they run</td></tr>
+</table>
+<h3>How it works</h3>
+<p>The kernel starts an interpreter through <a href="man:execve(2)">execve(2)</a>, which reads the shebang. Strict flags turn silent mistakes into visible failures. A script should define its exit-code contract: zero for success, distinct non-zero values for distinct failures.</p>
+<h3>Edge cases and failure modes</h3>
+<ul>
+<li><code>-e</code> is ignored in conditions such as <code>if cmd; then</code>.</li>
+<li>Arithmetic with an unset variable under <code>-u</code> can still evaluate as zero.</li>
+<li>A cleanup trap may change the final exit status.</li>
+<li>POSIX sh lacks arrays and pipefail, so portability needs care.</li>
+</ul>
+<h3>Sources</h3>
+<p><a href="man:bash(1)">bash(1)</a>; <a href="programming/robust-shell-data.html">Handling real data safely</a>; <a href="tamlinux/development/tam.html">The tam command</a>.</p>
+
+<h3>Related reading</h3>
+<p>Follow these links for definitions, sources and onward steps: <a href="terminal/shell/index.html">Giving your computer written instructions</a>, <a href="systems/storage/hierarchy.html">Files and folders</a>, <a href="terminal/shell/pipelines.html">Shell Pipelines</a>, <a href="security/permissions.html">File Permissions and Ownership</a>, <a href="glossary/n/nul.html">NUL</a>, <a href="glossary/n/nix.html">Nix</a>, <a href="glossary/p/posix.html">POSIX</a>, <a href="glossary/c/cli.html">CLI</a>, <a href="glossary/t/target.html">Target</a>, <a href="glossary/b/binary.html">Binary</a>, <a href="glossary/g/gnu.html">GNU</a>, <a href="programming/c/toolchains.html">Native toolchains and multi-agent workflows</a>, <a href="terminal/configuration.html">Terminal and editor ergonomics</a>, <a href="tamlinux/development/index.html">Extending and improving</a>, <a href="bibliography/index.html">bibliography</a>.</p>
+</section>
+
+<h2>Next</h2><p><a href="programming/c/toolchains.html">Native toolchains and multi-agent workflows</a> &mdash; native C compilation and sharing one clone between agents.</p>
+<h2>Related</h2><ul><li><a href="terminal/configuration.html">Terminal and editor ergonomics</a> &mdash; editor settings and shell startup.</li><li><a href="tamlinux/development/index.html">Extending and improving</a> &mdash; return to the improve track overview.</li></ul>
+
+<h2>Sources and further reading</h2>
+<p>See the <a href="bibliography/index.html">bibliography</a> for external sources and background reading.</p>
+</body>
+</html>

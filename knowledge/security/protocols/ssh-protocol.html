@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>The SSH Protocol Internals</title>
+<meta name="kind" content="explanation">
+<meta name="skills" content="cryptography.novice, cryptography.learner, cryptography.expert, security.expert">
+<meta name="topic" content="ssh-protocol">
+<meta name="summary" content="RFC 4251-4254 SSH architecture, binary packet protocol, key exchange, TOFU host verification, channel multiplexing, and Terrapin/agent-forwarding risks">
+<meta name="keywords" content="ssh, rfc 4251, rfc 4253, kex, curve25519, sntrup761, mlkem768, tofu, known_hosts, terrapin, strict-kex, agent forwarding">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="security">
+<meta name="parent" content="security/protocols/index.html">
+<meta name="prereqs" content="tls-and-https">
+<meta name="paths" content="security-protocols-and-access-control:7">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="security/index.html">Security</a> / <a href="security/protocols/index.html">Secure protocols</a> / The SSH Protocol Internals</p></nav>
+
+<p>The SSH protocol builds an encrypted channel over TCP, verifies the server’s host key, and then multiplexes <a href="glossary/a/authentication.html">authentication</a> and terminal or file-transfer sessions.</p>
+
+<section data-level="novice">
+<h2>Proving both sides before opening a remote terminal</h2>
+<p>When you connect to another computer with SSH, two separate checks happen before you ever see a shell prompt: your computer checks that it is talking to the real remote server, and the server checks that you are an authorized user using your <dfn><a href="glossary/s/ssh-key.html">SSH key</a></dfn>.</p>
+
+<h3>Why it matters</h3>
+<p>Unlike websites, personal servers and lab machines usually do not have commercial <a href="glossary/x/x509.html">X.509</a> certificates signed by a browser certificate authority. Instead, SSH remembers each server's public host key the first time you connect—a model called <strong>Trust On First Use (<a href="glossary/t/tofu.html">TOFU</a>)</strong>—and warns you loudly if that key ever changes unexpectedly.</p>
+
+<h3>How to think about it</h3>
+<p>Think of SSH as a two-key lockbox inside an armored pipe: first, both machines build the armored pipe and check the server's permanent fingerprint against your saved address book (<code>~/.ssh/known_hosts</code>). Second, once the pipe is sealed, you prove your identity by signing a fresh challenge with your private key—never sending the private key over the wire.</p>
+
+<h3>New words</h3>
+<dl>
+<dt><dfn><a href="glossary/s/ssh-key.html">SSH key</a></dfn></dt>
+<dd>An asymmetric key pair used by SSH to authenticate users or identify host machines.</dd>
+<dt><dfn><a href="glossary/f/forward-secrecy.html">Forward secrecy</a></dfn></dt>
+<dd>Deriving temporary per-session keys so stolen long-term keys cannot decrypt past SSH recordings.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Read a sample algorithm negotiation list</h2>
+<p><strong>Goal:</strong> name the key-exchange family and cipher list in a sample SSH configuration.</p>
+<p><strong>Before you start:</strong> The sandbox is a local model. Command replies here are authored sample output, not readings from your machine. Nothing you type changes your system.</p>
+<h3>Sandbox</h3>
+<tam-sandbox
+  title="Worked example: inspect SSH algorithms"
+  prompt="you@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="flags"
+  goal="Find the key-exchange list in sample SSH output">
+  <tam-fs>
+    <dir name="/home/alex">
+    </dir>
+  </tam-fs>
+    <tam-cmd match="ssh -Q kex | tail -n 4" goal="true" hint="The list includes classical and post-quantum hybrid exchanges.">
+      <out>curve25519-sha256</out>
+      <out>curve25519-sha256@libssh.org</out>
+      <out>sntrup761x25519-sha512</out>
+      <out>mlkem768x25519-sha256</out>
+    </tam-cmd>
+    <tam-cmd match="ssh -G localhost" hint="Sample effective configuration; it is not read from your SSH client.">
+      <out>kexalgorithms mlkem768x25519-sha256,curve25519-sha256</out>
+      <out>ciphers chacha20-poly1305@openssh.com,aes256-gcm@openssh.com</out>
+      <out>macs hmac-sha2-256-etm@openssh.com,hmac-sha2-512-etm@openssh.com</out>
+    </tam-cmd>
+  <tam-init>Sample SSH: hybrid KEX, AEAD ciphers, EtM MACs.</tam-init>
+  <tam-hint after="1">Try ssh -Q kex | tail -n 4 first.</tam-hint>
+  <tam-hint after="2">Now try ssh -G localhost for the effective list.</tam-hint>
+  <tam-fallback>Try ssh -Q kex | tail -n 4 or ssh -G localhost (or type help).</tam-fallback>
+</tam-sandbox>
+<h3>What just happened</h3>
+<p>The sample key-exchange list includes <code>mlkem768x25519-sha256</code>, a hybrid method. The cipher list prefers AEAD modes, and the MAC list uses encrypt-then-MAC variants. These lines are authored sample output, not a reading of your OpenSSH build.</p>
+<h3>Try it</h3>
+<p>Compare host-key verification with certificate verification: SSH traditionally trusts a host key on first use, while TLS uses a certificate authority chain. Both are trying to answer “am I talking to the right server?”</p>
+<h3>If it goes wrong</h3>
+<dl>
+<dt>The sandbox does not answer a command</dt><dd>Type <code>help</code> to see the simulated commands, or use the command in the goal exactly as written. Press Esc to close the sandbox.</dd>
+<dt>A file looks empty or missing</dt><dd>Use <code>ls</code> to list the prepared files, then <code>cat clues.txt</code> (or the named file above) to see the exact text.</dd>
+</dl>
+<section class="quiz"><h3>Check yourself</h3>
+<details class="q"><summary><i>What does the exchange hash bind?</i></summary><p>The negotiated parameters and shared secret, so an attacker cannot alter the negotiation without detection.</p></details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2><a href="glossary/r/rfc.html">RFC</a> 4251–4254 layers, exchange hash binding, and Terrapin</h2>
+<p><strong>Reference:</strong> <a href="glossary/s/ssh-2.html">SSH-2</a> is a three-layer protocol over <a href="glossary/t/tcp.html">TCP</a>: (1) <strong>Transport Layer</strong> (RFC 4253), (2) <strong>User <a href="glossary/a/authentication.html">Authentication</a> Protocol</strong> (RFC 4252), and (3) <strong>Connection Protocol</strong> (RFC 4254).</p>
+
+<pre>
++-------------------------------------------------------------+
+| Connection Layer (RFC 4254): Multiplexed Channels           |
+|   PTYs, shells, SFTP, TCP port forwarding, agent forwarding |
++-------------------------------------------------------------+
+| User Authentication (RFC 4252): "ssh-userauth"              |
+|   publickey (signs session_id), sk-ssh-ed25519 (FIDO2)      |
++-------------------------------------------------------------+
+| Transport Layer (RFC 4253): Binary Packet Protocol          |
+|   Version exchange -&gt; KEXINIT -&gt; ECDH/PQ-Hybrid -&gt; NEWKEYS  |
++-------------------------------------------------------------+
+</pre>
+
+<h3>How it works: Transport KEX, Session ID binding, and UserAuth</h3>
+<p><strong><a href="glossary/b/binary.html">Binary</a> <a href="glossary/p/packet.html">Packet</a> Protocol &amp; KEX:</strong> After exchanging plaintext version banners (<code>SSH-2.0-...</code>), both sides send <code>SSH_MSG_KEXINIT</code> listing <a href="glossary/a/algorithm.html">algorithm</a> preferences and a 16-byte random cookie. In ephemeral ECDH / hybrid KEX (e.g., <code>mlkem768x25519-sha256</code>), client and server exchange ephemeral public values <code>Q_C, Q_S</code>, compute shared secret <code>K</code>, and compute the exchange hash:</p>
+<pre>
+H = SHA-256(V_C || V_S || I_C || I_S || K_S || Q_C || Q_S || K)
+</pre>
+<p>where <code>V_C, V_S</code> are version strings, <code>I_C, I_S</code> are full <code>KEXINIT</code> payloads, and <code>K_S</code> is the server's long-term host public key. The server signs <code>H</code> with its host private key, authenticating both the ephemeral exchange and the algorithm negotiation transcript. The first exchange hash <code>H</code> becomes the permanent <strong>session identifier</strong> (<code>session_id</code>), and encryption/integrity keys are derived as <code>Hash(K || H || "A".."F" || session_id)</code>.</p>
+<p><strong>User Authentication Binding:</strong> Under <code>publickey</code> authentication, the client signs a structured payload containing <code>session_id || SSH_MSG_USERAUTH_REQUEST || user || "ssh-connection" || "publickey" || TRUE || alg || pubkey</code>. Binding the signature to <code>session_id</code> prevents cross-session signature replay even if an attacker intercepts a legitimate authentication attempt.</p>
+
+<h3>Edge cases and failure modes</h3>
+<ul>
+<li><strong>Terrapin Prefix-Truncation Attack (CVE-2023-48795):</strong> Because SSH packet sequence numbers reset or increment predictably across <code>NEWKEYS</code>, an active <a href="glossary/m/mitm.html">MITM</a> could inject or drop packets during plaintext KEX (e.g., stripping <code>SSH_MSG_EXT_INFO</code> to disable signature-algorithm extensions) while keeping ChaCha20-Poly1305 or CBC-EtM sequence counters aligned. OpenSSH and peers mitigated this with <strong>strict-kex</strong> (<code>kex-strict-c-v00@openssh.com</code>), which forbids extraneous packets during KEX and resets sequence numbers to zero upon <code>NEWKEYS</code>.</li>
+<li><strong><code>ssh-agent</code> forwarding hijacking:</strong> Forwarding <code>SSH_AUTH_SOCK</code> (<code>ssh -A</code>) exposes a <a href="glossary/u/unix.html">Unix</a> socket on the remote host; any root user or compromised process on that remote host can request signatures from your local agent for the lifetime of the session. Prefer <code>ProxyJump</code> (<code>ssh -J</code>), where the local client authenticates end-to-end without exposing the agent socket.</li>
+</ul>
+
+
+
+<h3>Sources</h3>
+<ul>
+<li><cite data-ref="rfc4251-ssh"><a href="bibliography/rfc4251-ssh.html">RFC 4251–4254: The Secure Shell (SSH) Protocol Architecture</a></cite>.</li>
+</ul>
+</section>
+
+<h2>Related reading</h2>
+<ul>
+<li><a href="security/protocols/tls-and-https.html">SSL, TLS, and HTTPS</a></li>
+<li><a href="glossary/k/kex.html">KEX</a></li>
+<li><a href="glossary/m/mac.html">MAC</a></li>
+<li><a href="glossary/a/aead.html">AEAD</a></li>
+<li><a href="glossary/g/gcm.html">GCM</a></li>
+<li><a href="security/practice/ssh.html">SSH keys and remote access</a></li>
+<li><a href="glossary/h/hmac-sha1.html">HMAC-SHA1</a></li>
+<li><a href="glossary/s/sshfp.html">SSHFP</a></li>
+<li><a href="glossary/d/dnssec.html">DNSSEC</a></li>
+<li><a href="glossary/c/cbc.html">CBC</a></li>
+<li><a href="glossary/k/kexinit.html">KEXINIT</a></li>
+</ul>
+
+
+</body>
+</html>

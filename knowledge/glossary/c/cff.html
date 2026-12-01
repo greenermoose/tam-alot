@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html><head>
+<title>CFF (Compact Font Format)</title>
+<meta name="topic" content="glossary-cff">
+<meta name="summary" content="CFF: Compact outline font format used inside OpenType (.otf) fonts with cubic Bezier curves.">
+<meta name="keywords" content="glossary-cff, CFF, opentype, otf">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="glossary">
+<meta name="parent" content="glossary/c/index.html">
+<meta name="kind" content="glossary">
+<meta name="skills" content="">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A–Z</a> / <a href="glossary/c/index.html">Terms beginning with C</a> / CFF (Compact Font Format)</p></nav>
+
+<p>A compact outline font format used inside OpenType <code>.otf</code> fonts that describes letter shapes with cubic Bézier curves.</p>
+<section data-level="novice"><p>Fonts store letters as mathematical curves rather than pixel grids so they stay sharp at any zoom level. CFF is a space-saving way of storing those curves inside an <code>.otf</code> font file, letting one file hold a detailed typeface without wasting disk space or memory.</p></section>
+<section data-level="learner"><p>Two outline flavors are common on Linux: TrueType <code>.ttf</code> fonts use quadratic curves, while CFF/<code>.otf</code> fonts use PostScript cubic curves. CFF supports subroutines—reusable fragments such as serifs or bowls—which shrink files for large character sets such as CJK. It pairs with standard OpenType layout tables for ligatures, small caps and kerning.</p><details class="q"><summary><i>How do .otf (CFF) and .ttf (TrueType) files differ in how they represent glyph outlines?</i></summary><p>CFF uses cubic Bézier curves from PostScript; TrueType uses quadratic curves, which need more control points for the same smooth shape.</p></details></section>
+<section data-level="expert"><p>CFF and its successor <a href="glossary/c/cff2.html">CFF2</a> live in the <code>'CFF '</code> or <code>'CFF2'</code> SFNT table, encoding Type 2 charstrings in a compact stack machine with local and global subroutines. Its stems and blue zones are declarative hints, unlike TrueType's imperative bytecode. FreeType's CFF hinter snaps stems automatically at small pixels per em; CFF2 drops legacy PostScript dictionary fields in favor of SFNT mappings and <code>VarStore</code> variation deltas.</p></section>
+<p><a href="glossary/index.html">All glossary terms</a>; <a href="bibliography/index.html">reference sources</a>.</p>
+<h2>Learn more</h2><ul><li><a href="desktop/typography/index.html">Typography</a></li></ul>
+</body></html>

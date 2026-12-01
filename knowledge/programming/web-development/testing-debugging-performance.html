@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Testing, debugging, and performance</title>
+<meta name="kind" content="tutorial">
+<meta name="skills" content="web.novice, web.learner, web.expert">
+<meta name="topic" content="web-testing-debugging-performance">
+<meta name="summary" content="Find web faults early, read failures and traces, and measure page speed with evidence instead of guesses.">
+<meta name="keywords" content="testing, debugging, performance, node test, assertion, stack trace, DevTools, profiling, Web Vitals">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="programming">
+<meta name="parent" content="programming/web-development/index.html">
+<meta name="prereqs" content="web-frameworks-tooling">
+<meta name="paths" content="web-development:9">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="programming/index.html">Programming</a> / <a href="programming/web-development/index.html">Web development</a> / Testing, debugging, and performance</p></nav>
+
+<p>Tests tell you when behaviour changes, debugging tells you why it changed, and <a href="glossary/m/measurement.html">measurement</a> tells you whether a fix helped.</p>
+
+<section data-level="novice">
+<h2>Three different clues</h2>
+<p>A test checks an expected result. A <a href="glossary/s/stack-trace.html">stack trace</a> shows the calls that led to a failure. A measurement records time or resource use.</p>
+<h3>Why it matters</h3>
+<p>Guessing wastes time. Each clue narrows a different question: what broke, where it broke, and whether the repair worked.</p>
+<h3>How to think about it</h3>
+<p>A smoke alarm tells you something is wrong, a map tells you which room to enter, and a stopwatch tells you whether the fix made the journey shorter.</p>
+</section>
+
+<section data-level="learner">
+<h2>Read three tool outputs</h2>
+<p><strong>Goal:</strong> say which question each sample output answers.</p>
+<tam-sandbox
+  title="Try it: compare test, trace and timing"
+  prompt="you@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="pipes"
+  goal="Show the passing test line in the sample report">
+  <tam-fs>
+<dir name="/home/alex">
+      <file name="report.txt" size="69">test sum: PASS
+trace: sum.test.mjs:4
+timing: 9.5 ms</file>
+    </dir>
+  </tam-fs>
+    <tam-cmd match="cat report.txt" hint="Read the three lines. Each answers a different question about the same run.">
+      <out>test sum: PASS</out>
+      <out>trace: sum.test.mjs:4</out>
+      <out>timing: 9.5 ms</out>
+    </tam-cmd>
+    <tam-cmd match="grep PASS report.txt" goal="true" hint="Correct: the test result says behaviour still matched the expectation.">
+      <out>test sum: PASS</out>
+    </tam-cmd>
+    <tam-cmd match="grep timing report.txt" hint="The timing answers a different question: how long the sample run took.">
+      <out>timing: 9.5 ms</out>
+    </tam-cmd>
+  <tam-init>Try: cat report.txt</tam-init>
+  <tam-hint after="1">Type grep PASS report.txt to isolate the test result.</tam-hint>
+  <tam-hint after="2">Use grep timing report.txt to see the measurement.</tam-hint>
+  <tam-fallback>Try cat report.txt, grep PASS report.txt, or grep timing report.txt (or type help).</tam-fallback>
+</tam-sandbox>
+
+<h3>What just happened</h3>
+<p>The test line answers “does it still behave as expected?”, the trace line points to a place to look, and the timing line records how long a run took. These lines are authored samples in a report <a href="glossary/f/file.html">file</a>; the sandbox does not run a test suite.</p>
+<h3>Try it</h3>
+<p>Imagine the first line said <code>FAIL</code>. The trace would help find the call path, and a fresh timing after the fix would show whether the change helped.</p>
+<h3>If it goes wrong</h3>
+<dl>
+<dt>The sandbox did not run the tests.</dt><dd>The report is scripted sample data. Run the real suite in your project.</dd>
+<dt>I expected a browser trace.</dt><dd>This sample points to a test file. The idea is the same: messages narrow the search.</dd>
+</dl>
+<section class="quiz">
+<h3>Check yourself</h3>
+<p>Decide your answer before you reveal it.</p>
+<details class="q">
+<summary><i>Can a passing test prove code is fast?</i></summary>
+<p>No. It proves an expected behaviour held; speed needs separate measurement.</p>
+</details>
+<details class="q">
+<summary><i>Why read a trace before changing code?</i></summary>
+<p>It shows which path actually ran, so the fix targets the real cause.</p>
+</details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>Reference: evidence and trade-offs</h2>
+<h3>Reference</h3>
+<table>
+<tr><th>Tool</th><th>Evidence</th><th>Limit</th></tr>
+<tr><td>Unit test</td><td>Small behaviour contract</td><td>Can miss integration faults</td></tr>
+<tr><td>Stack trace</td><td>Call path at failure</td><td>May be shortened by async boundaries</td></tr>
+<tr><td>Profiler</td><td>Where time is spent</td><td>Sampling adds uncertainty</td></tr>
+<tr><td>Tracing</td><td>Timeline across services</td><td>Needs consistent identifiers</td></tr>
+</table>
+<h3>How it works</h3>
+<p>Tests should fail for a clear reason and stay deterministic. Debugger breakpoints pause execution so state can be inspected. Performance work starts with a representative workload, then measures a baseline and a change under the same conditions. <a href="glossary/e/event-loop.html">Event-loop</a> latency matters as much as average <a href="glossary/c/cpu.html">CPU</a> time in interactive pages.</p>
+<h3>Edge cases and failure modes</h3>
+<ul>
+<li>Flaky tests hide real regressions.</li>
+<li>Optimised builds change line numbers and stack shapes.</li>
+<li>Source maps can misattribute a frame.</li>
+<li>Microbenchmarks may be optimised away entirely.</li>
+</ul>
+<h3>Sources</h3>
+<p><a href="bibliography/node-docs.html">the Node.js documentation</a>; <a href="bibliography/mdn-web-docs.html">MDN Web Docs</a>; <a href="programming/web-development/frameworks-and-tooling.html">Frameworks and tooling</a>.</p>
+
+<h3>Related reading</h3>
+<p>Follow these links for definitions, sources and onward steps: <a href="programming/web-development/deployment-and-electron.html">Next: deployment and Electron desktop apps</a>, <a href="programming/web-development/frameworks-and-tooling.html?level=2">Frameworks and tooling</a>, <a href="programming/web-development/deployment-and-electron.html?level=2">Deployment and Electron desktop apps</a>, <a href="programming/web-development/deployment-and-electron.html">Deployment and Electron desktop apps</a>, <a href="paths/web-development.html">From first page to full-stack web developer</a>, <a href="programming/web-development/browser-engines-and-dom.html">Browser engines and the DOM</a>.</p>
+</section>
+
+<h2>Where next</h2>
+<ul>
+<li><a href="programming/web-development/deployment-and-electron.html">Deployment and Electron desktop apps</a> &mdash; publish a verified build.</li>
+<li><a href="paths/web-development.html">From first page to full-stack web developer</a> &mdash; review the whole path.</li>
+</ul>
+<h2>See also</h2>
+<ul>
+<li><a href="programming/web-development/browser-engines-and-dom.html">Browser engines and the DOM</a> &mdash; the source of layout and paint work.</li>
+<li><a href="programming/web-development/frameworks-and-tooling.html">Frameworks and tooling</a> &mdash; production builds to test.</li>
+</ul>
+</body>
+</html>

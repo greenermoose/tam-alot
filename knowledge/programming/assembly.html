@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Assembly language programming and machine code</title>
+<meta name="topic" content="assembly">
+<meta name="summary" content="Writing, assembling, linking, and disassembling low-level machine instructions for x86-64 and ARM64 processors">
+<meta name="keywords" content="assembly, assembler, machine-code, x86-64, arm64, registers, mnemonics, nasm, gas, objdump, gdb, calling-convention, abi, syscall, system-call, elf">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="programming">
+<meta name="parent" content="programming/index.html">
+<meta name="prereqs" content="computer-architecture, toolchains">
+<meta name="kind" content="how-to">
+<meta name="skills" content="contributing.novice, contributing.learner, contributing.expert">
+<meta name="paths" content="from-gates-to-machine:3">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="programming/index.html">Programming</a> / Assembly language programming and machine code</p></nav>
+
+<p>Assembly language gives short names to the numeric instructions a processor runs. A <a href="glossary/p/program.html">program</a> called an assembler turns those names into machine code.</p>
+
+<section data-level="novice">
+<h2>Words for machine instructions</h2>
+<p><a href="glossary/m/machine-code.html">Machine code</a> is made of numbers the <a href="glossary/c/cpu.html">CPU</a> follows directly. Assembly replaces those numbers with readable names called <a href="glossary/m/mnemonic.html">mnemonics</a>.</p>
+<h3>Why it matters</h3>
+<p>Reading a little assembly helps you understand compiler output, ABI calls and why a small C function may become a handful of instructions.</p>
+<h3>How to think about it</h3>
+<p>It is like a recipe written in kitchen shorthand. The shorthand is easier for a person to read, while the oven still follows the same steps.</p>
+<h3>New words</h3>
+<dl>
+<dt><dfn><a href="glossary/r/register.html">Register</a></dfn></dt><dd>A tiny, fast storage slot inside the processor.</dd>
+<dt><dfn><a href="glossary/d/disassembler.html">Disassembler</a></dfn></dt><dd>A tool that turns machine code back into assembly text.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Read two tiny instruction samples</h2>
+<p><strong>Goal:</strong> predict what one annotated assembly instruction does.</p>
+<tam-sandbox
+  title="Try it: read compiler assembly"
+  prompt="you@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="plain"
+  goal="Show the two-argument addition sample">
+  <tam-fs>
+<dir name="/home/alex"></dir>
+  </tam-fs>
+    <tam-cmd match="printf &#x27;int add(int a,int b){return a+b;}&#x27; | gcc -x c -S -O2 -o - -" hint="The two arguments arrive in rdi and rsi. lea combines them; ret returns.">
+      <out>add:</out>
+      <out>    lea (%rdi,%rsi), %eax</out>
+      <out>    ret</out>
+    </tam-cmd>
+    <tam-cmd match="objdump -d -M intel build/tam | head -n 4" goal="true" hint="Correct: objdump shows the real instruction bytes and their readable names.">
+      <out>0000000000005190 &lt;_start&gt;:</out>
+      <out>    endbr64</out>
+      <out>    xor ebp,ebp</out>
+    </tam-cmd>
+  <tam-init>Try: printf ... | gcc -x c -S -O2 -o - -</tam-init>
+  <tam-hint after="1">Use the printf-to-gcc command shown in the sandbox title area.</tam-hint>
+  <tam-hint after="2">Try objdump -d -M intel build/tam | head -n 4.</tam-hint>
+  <tam-fallback>Try one of the two printed sample commands, or type help.</tam-fallback>
+</tam-sandbox>
+
+<h3>What just happened</h3>
+<p>The compiler turned a two-argument addition into one address-computation instruction and a return. The disassembler sample shows how a program entry point begins. Both outputs are authored samples: the sandbox does not run <code>gcc</code> or <code>objdump</code> on your machine.</p>
+<h3>Try it</h3>
+<p>Predict what changes if the function returns <code>a - b</code> instead. The sample would need a subtract instruction; the idea is that C statements become a short instruction sequence, not a literal translation word for word.</p>
+<h3>If it goes wrong</h3>
+<dl>
+<dt>The sandbox does not run gcc.</dt><dd>Only the exact sample commands are scripted. Type help or repeat the printed command.</dd>
+<dt>I do not recognise the registers.</dt><dd>rdi and rsi carry the first two integer arguments in the common x86-64 calling convention.</dd>
+</dl>
+<section class="quiz">
+<h3>Check yourself</h3>
+<p>Decide your answer before you reveal it.</p>
+<details class="q">
+<summary><i>What does a mnemonic give you?</i></summary>
+<p>A readable name for one numeric processor instruction.</p>
+</details>
+<details class="q">
+<summary><i>Why can two source lines become one instruction?</i></summary>
+<p>Optimising compilers combine simple operations when a single instruction expresses the same result.</p>
+</details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>Reference: instruction sets and binaries</h2>
+<h3>Reference</h3>
+<table>
+<tr><th>Item</th><th>Meaning</th><th>Note</th></tr>
+<tr><td><a href="glossary/a/amd64.html">AMD64</a></td><td>64-bit x86 instruction set</td><td>Also called x86-64</td></tr>
+<tr><td><a href="glossary/a/arm64.html">ARM64</a></td><td>64-bit Arm instruction set</td><td>Common in mobile and some servers</td></tr>
+<tr><td><a href="glossary/a/abi.html">ABI</a></td><td>Calling and layout rules</td><td>Decides register use and stack shape</td></tr>
+<tr><td><a href="glossary/e/elf.html">ELF</a></td><td>Binary file format</td><td>Carries sections, symbols and relocations</td></tr>
+</table>
+<h3>How it works</h3>
+<p>Assembly is tied to an instruction set and an assembler syntax. The <a href="glossary/g/gnu.html">GNU</a> toolchain uses AT&amp;T syntax by default; Intel syntax rearranges operands. Position-independent code uses <a href="glossary/r/rip.html">RIP</a>-relative addressing so <a href="glossary/a/aslr.html">ASLR</a> can move a loaded program without rewriting every address.</p>
+<h3>Edge cases and failure modes</h3>
+<ul>
+<li>Extended instructions such as <a href="glossary/a/avx2.html">AVX2</a> depend on CPU features.</li>
+<li>Hand-written assembly must preserve the ABI's callee-saved registers.</li>
+<li>Disassembly cannot recover source comments or original variable names.</li>
+<li>Self-modifying and data-dependent code defeat simple static reading.</li>
+</ul>
+<h3>Sources</h3>
+<p><a href="bibliography/linux-api.html">Linux man-pages</a>; <a href="hardware/architecture/instruction-cycle.html">The microarchitectural instruction cycle</a>.</p>
+
+<h3>Related reading</h3>
+<p>Follow these links for definitions, sources and onward steps: <a href="hardware/architecture/computer-architecture.html">Computer architecture and hardware systems</a>, <a href="programming/c/toolchains.html">Tools for building programs</a>, <a href="terminal/shell/index.html">The Shell and Streams</a>, <a href="glossary/c/c11.html">C11</a>, <a href="glossary/r/risc-v.html">RISC-V</a>, <a href="programming/c/toolchains.html">native toolchains guide</a>, <a href="glossary/c/cisc.html">CISC</a>, <a href="glossary/a/avx.html">AVX</a>, <a href="glossary/p/pie.html">PIE</a>, <a href="glossary/e/elf64.html">ELF64</a>, <a href="glossary/b/binary.html">Binary</a>, <a href="tamlinux/development/tam.html">tam</a>, <a href="programming/c/toolchains.html">Toolchains and compilation</a>, <a href="glossary/m/make.html">Make</a>, <a href="glossary/g/gcc.html">GCC</a>, <a href="hardware/foundations/digital-logic.html">Digital logic and binary computation</a>, <a href="hardware/architecture/computer-architecture.html">Computer architecture</a>, <a href="tamlinux/components.html">The Tamlinux Ecosystem</a>.</p>
+</section>
+
+<h2>Next</h2><p><a href="programming/c/toolchains.html">Toolchains and compilation</a> &mdash; how <a href="glossary/m/make.html">Make</a>, <a href="glossary/g/gcc.html">GCC</a>, and Clang coordinate builds.</p>
+<h2>Related</h2><ul><li><a href="hardware/architecture/instruction-cycle.html">The microarchitectural instruction cycle</a> &mdash; how instructions execute in the CPU pipeline.</li><li><a href="hardware/foundations/digital-logic.html">Digital logic and binary computation</a> &mdash; boolean gates, adders, and ALUs.</li><li><a href="hardware/architecture/computer-architecture.html">Computer architecture</a> &mdash; CPU, memory, and bus system organization.</li><li><a href="tamlinux/components.html">The Tamlinux Ecosystem</a> &mdash; return to the ecosystem overview.</li></ul>
+</body>
+</html>

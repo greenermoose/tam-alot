@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Coming from Mac or Windows</title>
+<meta name="kind" content="tutorial">
+<meta name="skills" content="desktop.novice">
+<meta name="topic" content="transition">
+<meta name="summary" content="Orient Mac and Windows users to the Tamlinux desktop">
+<meta name="keywords" content="mac, windows, transition, beginner, Meta, tiling">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="desktop">
+<meta name="parent" content="desktop/navigation/index.html">
+<meta name="prereqs" content="desktop">
+<meta name="paths" content="desktop-basics:11">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="desktop/index.html">Desktop and applications</a> / <a href="desktop/navigation/index.html">The Tamlinux Desktop</a> / Coming from Mac or Windows</p></nav>
+
+
+<p>This page orients people who know macOS or Windows to the Tamlinux graphical desktop.</p>
+<h2>Before this</h2><p><a href="desktop/navigation/index.html">The Tamlinux Desktop</a></p>
+
+<section data-level="novice">
+<h2>What stays familiar?</h2>
+<p>You still have windows, a keyboard, a pointer, and a place for the time of day. Tamlinux boots first to text; the graphical desktop starts when you ask for it. The special desktop key is called <dfn><a href="glossary/m/meta.html">Meta</a></dfn>—on many keyboards it is the key with a Windows logo (not <a href="glossary/c/command.html">Command</a> on a Mac keyboard unless you remap).</p>
+
+<h3>Why it matters</h3>
+<p>A few renamed ideas (Meta instead of Super/Win, tiling instead of overlapping cascades) prevent early frustration.</p>
+
+<h3>How to think about it</h3>
+<p>Imagine the desktop as a keyboard-first workshop: Meta chords run the shop; the top bar is the status shelf; workspaces are extra desks.</p>
+
+<h3>New words</h3>
+<dl>
+<dt><dfn><a href="glossary/m/meta.html">Meta</a></dfn></dt>
+<dd>Desktop command key on Tamlinux.</dd>
+<dt><dfn><a href="glossary/t/tiling.html">Tiling</a></dfn></dt>
+<dd>Windows share the screen without stacking by default.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Survive the first session</h2>
+<p><strong>Goal:</strong> you will be able to open the menu, open a terminal, list keybindings, and close a practice window.</p>
+
+
+<h3>Try the idea in a sandbox</h3>
+<tam-sandbox title="Try it: Distinguish switching workspace from moving a window"
+  prompt="alex@tamlinux:~ $ " cwd="/home/alex" lesson="plain"
+  goal="Distinguish switching workspace from moving a window">
+  <tam-cmd match="tam-menu-keybindings" goal="true">
+    <out>Sample: Meta + Shift + 1 moves the focused window</out>
+  </tam-cmd>
+  <tam-init>Try: tam-menu-keybindings</tam-init>
+  <tam-hint after="1">A workspace switch changes the visible group.</tam-hint>
+  <tam-hint after="2">A move changes the window location and may also follow it.</tam-hint>
+  <tam-fallback>Try the command shown above (or type help).</tam-fallback>
+</tam-sandbox>
+<p>The output is fixed teaching data; the sandbox does not inspect or alter your system.</p>
+<h3>What just happened</h3>
+<ol>
+<li>Menus and launchers are keyboard-reachable without a Windows-style Start glyph hunt.</li>
+<li>Keybindings are discoverable live, not only in this guide.</li>
+</ol>
+
+<h3>Try it</h3>
+<p>Open the <a href="glossary/f/file.html">file</a> manager with Meta + F, then close it with Meta + Q after you focus it. Leave any real work windows untouched.</p>
+
+<h3>If it goes wrong</h3>
+<dl>
+<dt>Meta seems dead</dt>
+<dd>You may be pressing Command/Option instead. See <a href="desktop/navigation/meta-key.html">The Meta key</a>.</dd>
+<dt>I want overlapping windows</dt>
+<dd>Toggle floating with Meta + T on the focused window; see <a href="desktop/navigation/windows.html">Windows and layouts</a>.</dd>
+</dl>
+
+<aside class="tamlinux">
+<p>Fred develops Tamlinux. Everyday desktop help lives under Using; deeper recovery stays under Maintaining.</p>
+</aside>
+
+<section class="quiz">
+<h3>Check yourself</h3>
+<details class="q"><summary><i>What is the Tamlinux name for the Windows-logo desktop key?</i></summary>
+<p>Meta.</p></details>
+<details class="q"><summary><i>Which chord lists keybindings?</i></summary>
+<p>Meta + K.</p></details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>Map familiar ideas to Tamlinux pieces</h2>
+
+<h3>Reference</h3>
+<table>
+<tr><th>Familiar idea</th><th>Tamlinux piece</th></tr>
+<tr><td>Start / Spotlight-style launcher</td><td>Meta + Space (<code>tam-menu</code>), Ctrl + F12 apps menu</td></tr>
+<tr><td>Taskbar clock</td><td>Top bar; <code>fred.clock</code></td></tr>
+<tr><td>Settings panels</td><td>Menus and bar plugins; not a single Control Panel app</td></tr>
+<tr><td>Win+Arrow snapping</td><td>Tiling plus Meta focus/move chords in <code>tiling.lua</code></td></tr>
+</table>
+
+<h3>How it works</h3>
+<p>The graphical session is <a href="glossary/h/hyprland.html">Hyprland</a> plus the Tamlinux shell. Packaged defaults are cultivar files; user overrides belong under personal config and must not be cited as product defaults.</p>
+
+<h3>Advanced usage</h3>
+<p>Text consoles remain available for recovery (for example Ctrl + Alt + F2) when the graphical session misbehaves—see the desktop hub.</p>
+
+<h3>Edge cases</h3>
+<ul>
+<li>External Mac keyboards may need remapping before Meta matches muscle memory.</li>
+<li>Preinstalled application chords in <code>applications.lua</code> can be disabled when those apps are absent.</li>
+</ul>
+
+<section class="quiz">
+<h3>Check yourself</h3>
+<details class="q open"><summary>Why does this guide avoid copying macOS or Windows help text?</summary>
+<p>Tamlinux behavior is defined by its packaged bindings and modules; other desktops' manuals describe different systems.</p></details>
+</section>
+</section>
+
+<h2>Next</h2><p><a href="desktop/navigation/index.html">The Tamlinux desktop</a> &mdash; hub for graphical use.</p>
+<h2>Related</h2><ul><li><a href="desktop/navigation/hotkeys.html">Desktop hotkeys</a> &mdash; lookup habits.</li><li><a href="desktop/navigation/bar.html">The top bar</a> &mdash; status modules.</li></ul>
+
+<h2>Related</h2>
+<ul>
+<li><a href="welcome.html">Welcome</a></li>
+<li><a href="desktop/navigation/meta-key.html">The Meta key</a></li>
+</ul>
+
+<h2>Sources and further reading</h2>
+<p>See the <a href="bibliography/index.html">bibliography</a> for external sources and background reading.</p>
+</body>
+</html>

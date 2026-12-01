@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html><head>
+<title>Vector graphics</title>
+<meta name="topic" content="glossary-vector-graphics">
+<meta name="summary" content="Vector graphics: Images described by shapes and lines rather than pixels.">
+<meta name="keywords" content="glossary-vector-graphics, Vector graphics, vector images">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="glossary">
+<meta name="parent" content="glossary/v/index.html">
+<meta name="kind" content="glossary">
+<meta name="skills" content="">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A–Z</a> / <a href="glossary/v/index.html">Terms beginning with V</a> / Vector graphics</p></nav>
+
+<p>Vector graphics describe images as mathematical shapes, lines and curves rather than a fixed grid of colored dots.</p>
+<section data-level="novice"><p>Think of the difference between a mosaic of square tiles and a recipe for drawing a circle. Zoom into a photo and you see squares; a vector is the recipe, saying 'draw a blue circle of this size with a black outline'. The computer redraws it sharply at any size.</p></section>
+<section data-level="learner"><p>Common vector formats include SVG for web and icons, PDF and PostScript for documents, and TrueType or OpenType outlines for fonts. Desktop icons stay crisp at 100% and 200% display scales without separate image files. Photographs are poor vector candidates because millions of subtle color variations are costly to describe as shapes.</p><details class="q"><summary><i>Why do UI icons and logos usually use SVG while camera photos stay raster?</i></summary><p>Icons are clean geometric shapes that redraw sharply; photos have millions of irregular pixel-level colors that vectors cannot represent compactly.</p></details></section>
+<section data-level="expert"><p>Vector scenes use resolution-independent primitives: line segments, quadratic and cubic Bézier curves, transforms, stroke caps and joins, and fill rules such as non-zero winding or even-odd. These are rasterized only at display or print time, with coverage sampling or multisampling to prevent jagged edges. Font outlines are vectors until a rasterizer produces glyph bitmaps; SVG also brings an XML and scripting surface that static image formats do not have.</p></section>
+<p><a href="glossary/index.html">All glossary terms</a>; <a href="bibliography/index.html">reference sources</a>.</p>
+<h2>Learn more</h2><ul><li><a href="desktop/typography/index.html">Typography</a></li></ul>
+</body></html>

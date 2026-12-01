@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>From key press to character</title>
+<meta name="topic" content="key-press-anatomy">
+<meta name="summary" content="The five numbers a single key has: scancode, Linux keycode, Wayland keycode, keysym, and the byte a program reads">
+<meta name="keywords" content="key-press-anatomy, scancode, keycode, keysym, usb hid, evdev, xkb, wayland, keyboard layout, input event">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="terminal">
+<meta name="parent" content="terminal/input/index.html">
+<meta name="kind" content="tutorial">
+<meta name="skills" content="devices.novice, devices.learner, hardware.learner">
+<meta name="prereqs" content="terminal-input">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="terminal/index.html">Terminals and shells</a> / <a href="terminal/input/index.html">How a key press becomes input</a> / From key press to character</p></nav>
+
+<p>One key press travels from hardware scan code through XKB to a keysym, terminal sequence and finally the application.</p>
+<h2>Before this</h2><p><a href="terminal/input/index.html">How a key press becomes input</a></p>
+
+<section data-level="novice">
+<h2>One key, several names</h2>
+
+<p>When you press a key, the computer does not receive a letter. It receives a series of numbers, and each layer gives the key a new name. The keyboard names the switch. The <a href="glossary/k/kernel.html">kernel</a> names the key. The keyboard layout names the symbol. The terminal names the bytes. The program finally decides what those bytes mean.</p>
+
+<h3>Why it matters</h3>
+
+<p>When a key types the wrong character, does nothing, or triggers the wrong <a href="glossary/c/command.html">command</a>, the cause is one of these layers. Knowing the names lets you ask a precise question: did the layout change the symbol, or did the terminal send a different byte? Without the names, every problem looks like "the keyboard is broken".</p>
+
+<h3>How to think about it</h3>
+
+<p>Think of a parcel with a new label added at each depot. The sender writes a stock number. The first depot writes a route number. The second writes a local address. The final courier writes a door number. Every label is correct for its own depot, but only the last one tells you where the parcel arrives. A key press travels the same way, and the last label is the byte the program reads.</p>
+
+<h3>New words</h3>
+
+<dl>
+<dt><a href="glossary/s/scancode.html">Scancode</a></dt>
+<dd>The keyboard's own code for a physical key, before the computer applies a layout.</dd>
+<dt><a href="glossary/k/keycode.html">Keycode</a></dt>
+<dd>A number software uses for a key. The Linux kernel and XKB number keys differently.</dd>
+<dt><a href="glossary/k/keysym.html">Keysym</a></dt>
+<dd>The symbolic meaning a layout gives a key, such as <code>a</code>, <code>A</code>, or <code>BackSpace</code>.</dd>
+<dt><a href="glossary/c/character-encoding.html">Character encoding</a></dt>
+<dd>The rule that turns a character into bytes. <a href="glossary/a/ascii.html">ASCII</a> and <a href="glossary/u/utf-8.html">UTF-8</a> are common encodings.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Follow one key through XKB</h2>
+<p><strong>Goal:</strong> read a fixed XKB report for the letter a</p>
+
+<tam-sandbox
+  title="Try it: inspect a keysym"
+  prompt="you@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="all"
+  goal="Print the sample keysym report">
+   <tam-fs>
+    <dir name="/home/alex">
+      <file name="notes.txt" size="20">Practice notes.</file>
+    </dir>
+  </tam-fs>
+   <tam-cmd match="xkbcli how-to-type --layout us a | sed -n &quot;1,8p&quot;" goal="true" hint="The keysym is the symbolic name after XKB has applied layout and modifiers.">
+    <out>keysym: a (0x0061)
+
+=== Direct access ===
+
+KEYCODE  KEY NAME  LAYOUT   LAYOUT NAME          LEVEL#  MODIFIERS
+38       AC01      1        English (US)         1       [ ]</out>
+  </tam-cmd>
+  <tam-cmd match="printf &#x27;a&#x27; | od -An -tx1" hint="The application eventually receives byte 0x61 for lowercase a.">
+    <out> 61</out>
+  </tam-cmd>
+  <tam-init>A fixed XKB report names the keysym and keycode.</tam-init>
+   <tam-hint after="1">The keysym is the symbolic name after XKB has applied layout and modifiers.</tam-hint>
+  <tam-hint after="2">The application eventually receives byte 0x61 for lowercase a.</tam-hint>
+  <tam-fallback>Type xkbcli how-to-type --layout us a | sed -n "1,8p", or type help.</tam-fallback>
+</tam-sandbox>
+<h3>What just happened</h3>
+<p>XKB reports a keysym and keycode; the terminal later encodes that symbol into bytes. The output shown in this sandbox is a sample from fixed teaching data, not a reading from your machine. A different layout or modifier state can produce a different keysym for the same physical key.</p>
+<h3>Try it</h3>
+<p>Predict the byte for lowercase a before reading the od rule.</p>
+<h3>If it goes wrong</h3>
+<p>If a tool cannot read /dev/input, use XKB evidence rather than guessing a device name.</p>
+<section class="quiz">
+<h3>Check yourself</h3>
+<details class="q"><summary><i>What is a keysym?</i></summary><p>A symbolic name assigned to a key after layout and modifier processing.</p></details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>Reference: the same key at every layer</h2>
+
+<table>
+<tr><th>Stage</th><th><code>a</code></th><th><code>h</code></th><th>Backspace</th><th>Interface</th></tr>
+<tr><td>USB HID usage</td><td><code>0x04</code></td><td><code>0x0B</code></td><td><code>0x2A</code></td><td>HID report</td></tr>
+<tr><td>PS/2 set-1 make</td><td><code>0x1E</code></td><td><code>0x23</code></td><td><code>0x0E</code></td><td>i8042, <a href="glossary/i/irq.html">IRQ</a> 1</td></tr>
+<tr><td>PS/2 set-1 break</td><td><code>0x9E</code></td><td><code>0xA3</code></td><td><code>0x8E</code></td><td>i8042, IRQ 1</td></tr>
+<tr><td>Linux keycode</td><td><code>30</code></td><td><code>35</code></td><td><code>14</code></td><td><code>KEY_A</code>, <code>KEY_H</code>, <code>KEY_BACKSPACE</code></td></tr>
+<tr><td>evdev event</td><td><code>EV_KEY</code> <code>30</code></td><td><code>EV_KEY</code> <code>35</code></td><td><code>EV_KEY</code> <code>14</code></td><td><code>/dev/input/event*</code></td></tr>
+<tr><td>Wayland key</td><td><code>38</code></td><td><code>43</code></td><td><code>22</code></td><td><code>wl_keyboard.key</code></td></tr>
+<tr><td>Keysym</td><td><code>0x0061</code></td><td><code>0x0068</code></td><td><code>0xFF08</code></td><td>XKB</td></tr>
+<tr><td><a href="glossary/t/terminal.html">Terminal</a> byte</td><td><code>0x61</code></td><td><code>0x68</code></td><td><code>0x7F</code> or <code>0x08</code></td><td>terminal encoder</td></tr>
+</table>
+
+<h3>How it works</h3>
+
+<p>A USB keyboard does not send letters. It sends a report containing a modifier byte and up to six usage IDs. The usage ID <code>0x04</code> means the key in the <code>a</code> position on a US keyboard. The kernel's <code>usbhid</code> driver maps the usage to a Linux keycode, and the input core emits an event through the evdev interface:</p>
+
+<pre>
+struct input_event {
+    struct timeval time;   /* timestamp */
+    __u16 type;            /* EV_KEY */
+    __u16 code;            /* KEY_A = 30 */
+    __s32 value;           /* 1 press, 0 release, 2 repeat */
+};
+</pre>
+
+<p>On a graphical session, <code>libinput</code> reads those events through the seat manager. The compositor applies its keymap and sends <code>wl_keyboard.key</code> with the value <code>code + 8</code>, plus a <code>wl_keyboard.modifiers</code> event describing Shift, Ctrl, Alt, Meta, Caps Lock and Num Lock. The client passes the keycode and modifier mask to <code>xkb_state_key_get_one_sym</code>, which returns a keysym. The terminal emulator then runs its own encoder: printable keysyms become UTF-8 bytes, cursor keys become escape sequences, and chords may become control bytes.</p>
+
+<p>On a kernel virtual console the compositor is absent. The kernel keyboard driver applies the console keymap directly and, in <code>K_XLATE</code> mode, converts the resulting keysym to bytes or escape sequences for the foreground program. <a href="terminal/input/linux-console.html">The Linux text console</a> covers that path.</p>
+
+<h3>Advanced usage</h3>
+
+<p>These commands are illustrative. They read device and layout information; none changes a setting.</p>
+
+<p><code>evtest</code> prints the raw <code>input_event</code> stream, including <code>EV_MSC</code> scan codes when the driver supplies them. <code>wev</code> prints Wayland events for the focused surface, including keycodes and modifier state. <code>xkbcli compile-keymap</code> prints the keymap a compositor would compile from the same rules.</p>
+
+<h3>Edge cases</h3>
+
+<ul>
+<li><strong>Key repeat</strong> is a third event value, <code>2</code>, between press and release. A program that treats every non-zero value as a fresh press will repeat an action while a key is held.</li>
+<li><strong>Multiple keyboards</strong> can have different layouts or be merged into one seat. A keycode is only meaningful together with the device and keymap that produced it.</li>
+<li><strong>Media and vendor keys</strong> may arrive as <code>EV_KEY</code> codes outside the letter range, or as <code>EV_MSC</code> scan codes that no keymap entry covers. They may need a udev hardware database entry or <code>setkeycodes</code>.</li>
+<li><strong>Compose and dead keys</strong> produce a keysym only after a sequence. <code>dead_acute</code> followed by <code>e</code> becomes an <code>e</code> with an acute accent; no single key press carries the final character.</li>
+<li><strong>Layout groups</strong> let one keycode produce different keysyms depending on the selected group. The group is part of the modifier state, so the same keycode is not enough to predict the symbol.</li>
+<li><strong>Input methods</strong> can intercept keys before the application and commit text rather than keysyms. The application then receives composed text, not the original key events.</li>
+</ul>
+
+<h3>Sources</h3>
+
+<p><a href="man:evdev(4)">evdev(4)</a>, <a href="man:libinput(4)">libinput(4)</a>, <a href="man:showkey(1)">showkey(1)</a>, the USB HID Usage Tables, the XKB specification, and the kernel documentation under <code>Documentation/input/</code>.</p>
+<p><strong>Further reading in this topic:</strong> <a href="glossary/w/wayland.html">Wayland</a> · <a href="glossary/u/usb.html">USB</a> · <a href="glossary/h/hid.html">HID</a>.</p>
+</section>
+
+<h2>Next</h2><p><a href="terminal/input/control-codes.html">Control characters and the Ctrl key</a> &mdash; what happens after a keysym becomes a control byte.</p>
+<h2>Related</h2><ul><li><a href="terminal/input/linux-console.html">The Linux text console</a> &mdash; the same chain without a compositor.</li><li><a href="desktop/session/evdev.html">The Linux input subsystem and evdev</a> &mdash; the kernel interface in more detail.</li></ul>
+
+<h2>Sources and further reading</h2>
+<p>See the <a href="bibliography/index.html">bibliography</a> for external sources and background reading.</p>
+</body>
+</html>

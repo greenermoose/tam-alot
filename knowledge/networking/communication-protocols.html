@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Communication protocols, framing, and data rates</title>
+<meta name="topic" content="communication-protocols">
+<meta name="summary" content="Baud rate vs bit rate, packet framing, UART frame structure, flow control, and line coding">
+<meta name="keywords" content="communication-protocols, protocols, baud, baud-rate, bit-rate, framing, uart, 8n1, rts-cts, xon-xoff, flow-control, pam4, nrz, manchester">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="networking">
+<meta name="parent" content="networking/index.html">
+<meta name="prereqs" content="serial-and-parallel, cables-and-signaling">
+<meta name="kind" content="explanation">
+<meta name="skills" content="hardware.novice, hardware.learner, hardware.expert, signals.novice, signals.learner, signals.expert">
+<meta name="paths" content="cables-and-protocols:4">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="networking/index.html">Networking</a> / Communication protocols, framing, and data rates</p></nav>
+
+<p>Communication protocols agree how bits are timed, framed and interpreted so two devices can exchange messages without a human translating every byte.</p>
+
+<section data-level="novice">
+<h2>What is a communication protocol?</h2>
+<p>A communication protocol is the shared set of rules that lets two devices exchange data over a wire or radio link—agreeing on how fast signals change, how bits are grouped into messages, and how each side knows where a message starts and ends.</p>
+<h3>Why it matters</h3>
+<p>Two devices connected by a perfect cable will fail completely if their protocol settings do not match. If one side transmits at one speed and the other listens at another, the receiver sees unreadable garbage. Understanding protocol settings helps you configure serial links and diagnose garbled data.</p>
+<h3>How to think about it</h3>
+<p>Think of a protocol like two people talking over a walkie-talkie: both must tune to the same channel, speak at a pace the other can follow, and say &ldquo;over&rdquo; to mark the end of a turn.</p>
+<h3>New words</h3>
+<dl>
+<dt><a href="glossary/b/baud-rate.html">Baud rate</a></dt>
+<dd>The number of electrical signal state transitions or symbols occurring on a communication channel per second.</dd>
+<dt><a href="glossary/b/bit-rate.html">Bit rate</a></dt>
+<dd>The total number of binary information bits transferred across a connection per second.</dd>
+<dt><a href="glossary/f/framing.html">Framing</a></dt>
+<dd>The practice of organizing raw bit streams into discrete packets with defined starting and ending boundaries.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Compare line speed with useful throughput</h2>
+<p><strong>Goal:</strong> predict how a start bit, data bits and a stop bit reduce the payload rate of a serial line.</p>
+<p><strong>Before you start:</strong> The sandbox is a local model. <a href="glossary/c/command.html">Command</a> replies here are authored sample output, not readings from your machine. Nothing you type changes your system.</p>
+<h3>Sandbox</h3>
+<tam-sandbox
+  title="Worked example: serial line speed"
+  prompt="you@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="plain"
+  goal="Compare stty speed with the payload throughput in the sample calculation">
+  <tam-fs>
+    <dir name="/home/alex">
+    </dir>
+  </tam-fs>
+    <tam-cmd match="stty speed" goal="true" hint="stty reports the line speed in bits per second, not the payload rate.">
+      <out>38400</out>
+    </tam-cmd>
+    <tam-cmd match="python3 -c &#x27;baud=115200; bits_per_char=10; print(f&quot;Max throughput: {baud/bits_per_char:.0f} bytes/sec ({baud*8/bits_per_char/1000:.1f} kbps)&quot;)&#x27;" hint="Ten line bits carry eight data bits, so the payload rate is lower than the raw bit rate.">
+      <out>Max throughput: 11,520 bytes/sec (92.2 kbps)</out>
+    </tam-cmd>
+    <tam-cmd match="python3 -c &#x27;import termios, sys; attrs = termios.tcgetattr(sys.stdin); print(f&quot;c_cflag: {attrs[2]:#x}, ispeed: {attrs[4]}, ospeed: {attrs[5]}&quot;)&#x27;" hint="The terminal attributes store input and output speeds separately.">
+      <out>c_cflag: 0x4bf, ispeed: 38400, ospeed: 38400</out>
+    </tam-cmd>
+  <tam-init>Sample: stty speed 38400; 115200 baud carries 11,520 bytes/sec.</tam-init>
+  <tam-hint after="1">Try stty speed to see the configured line rate.</tam-hint>
+  <tam-hint after="2">Now run the python3 calculation to compare raw rate with payload.</tam-hint>
+  <tam-fallback>Try stty speed or the python3 command shown above (or type help).</tam-fallback>
+</tam-sandbox>
+<h3>What just happened</h3>
+<p>The sample sets a raw rate of 115,200 bits per second. A ten-bit frame carries eight data bits, so the payload is 11,520 bytes per second, or about 92.2 kilobits per second. The <code>stty speed</code> reply is a sample value; it is not a reading from your machine.</p>
+<h3>Try it</h3>
+<p>Change the pattern in your head: if a frame used eleven bits instead of ten, would the payload increase or decrease? The python command in this sandbox only prints the authored calculation; on a real machine <code>stty speed</code> reports the active terminal line.</p>
+<h3>If it goes wrong</h3>
+<dl>
+<dt>The sandbox does not answer a command</dt><dd>Type <code>help</code> to see the simulated commands, or use the command in the goal exactly as written. Press Esc to close the sandbox.</dd>
+<dt>A file looks empty or missing</dt><dd>Use <code>ls</code> to list the prepared files, then <code>cat clues.txt</code> (or the named file above) to see the exact text.</dd>
+</dl>
+<section class="quiz"><h3>Check yourself</h3>
+<details class="q"><summary><i>Why is 115200 baud not 115200 bytes per second?</i></summary><p>Each character needs framing bits as well as eight data bits. At ten line bits per character, the payload is 11,520 bytes per second.</p></details>
+</section>
+</section>
+
+<section data-level="expert">
+<h3>Reference</h3>
+
+<table>
+<tr><th>Line Coding / Modulation</th><th>Bits / Symbol</th><th>Clock Recovery</th><th>DC Balance</th><th>Primary Application</th></tr>
+<tr><td>Non-Return-to-Zero (<a href="glossary/n/nrz.html">NRZ</a>)</td><td>1 bit / baud</td><td>Poor (Fails on long runs of 0s or 1s)</td><td>No (Suffers baseline wander)</td><td><a href="glossary/r/rs-232.html">RS-232</a>, internal microcontroller buses</td></tr>
+<tr><td>Non-Return-to-Zero Inverted (<a href="glossary/n/nrzi.html">NRZI</a>)</td><td>1 bit / baud</td><td>Requires bit-stuffing (transitions on 0)</td><td>Partial</td><td><a href="glossary/u/usb.html">USB</a> 2.0 Full-Speed / High-Speed</td></tr>
+<tr><td>Manchester Encoding</td><td>0.5 bits / baud (50% overhead)</td><td>Guaranteed (Transition in every bit cell)</td><td>Yes (Perfect zero DC bias)</td><td>10BASE-T <a href="glossary/e/ethernet.html">Ethernet</a>, <a href="glossary/r/rfid.html">RFID</a>, aerospace telemetry</td></tr>
+<tr><td>8b/10b Encoding</td><td>0.8 bits / baud (20% overhead)</td><td>Guaranteed (Max 5 consecutive identical bits)</td><td>Yes (Bounded running disparity)</td><td><a href="glossary/p/pcie.html">PCIe</a> Gen 1/2, <a href="glossary/s/sata.html">SATA</a>, <a href="glossary/d/displayport.html">DisplayPort</a>, USB 3.0</td></tr>
+<tr><td>128b/130b Encoding</td><td>0.984 bits / baud (1.5% overhead)</td><td>Scrambler-based pseudo-random transitions</td><td>Yes</td><td>PCIe Gen 3/4/5, <a href="glossary/u/usb4.html">USB4</a></td></tr>
+<tr><td><a href="glossary/p/pam-4.html">PAM-4</a> (4-Level Pulse Amplitude)</td><td>2 bits / baud</td><td>Multi-level <a href="glossary/d/dsp.html">DSP</a> clock recovery</td><td>Yes</td><td>PCIe Gen 6, 100G/400G Ethernet (802.3ck)</td></tr>
+<tr><td>1024-<a href="glossary/q/qam.html">QAM</a></td><td>10 bits / baud</td><td>Complex carrier constellation tracking</td><td>Yes</td><td><a href="glossary/w/wi-fi.html">Wi-Fi</a> 6 (802.11ax), <a href="glossary/d/docsis.html">DOCSIS</a> 3.1 cable modems</td></tr>
+</table>
+
+<h3>How it works: mathematical channel limits</h3>
+
+<p>Every physical communication channel is bounded by the laws of physics and information theory:</p>
+
+<ol>
+<li><strong>The Nyquist Limit (Noiseless Channels):</strong> In 1928, Harry Nyquist proved that the maximum symbol transmission rate over an analog channel is strictly twice its analog bandwidth ($B$ in Hertz):
+<pre data-risk="read-only">
+Max Baud Rate = 2 * B
+Max Bit Rate = 2 * B * log2( M )
+</pre>
+Where $M$ is the number of discrete signal voltage levels. Doubling the analog bandwidth doubles the possible symbol rate; doubling the voltage states ($M$) increases bit rate logarithmically.</li>
+<li><strong>The Shannon-Hartley Theorem (Noisy Channels):</strong> In 1948, Claude Shannon proved that physical thermal noise sets the absolute theoretical upper limit on error-free information capacity (<code>C</code> in bps) across any noisy channel:
+<pre data-risk="read-only">
+Capacity = B * log2( 1 + Signal_Power / Noise_Power )
+</pre>
+Even with infinite voltage levels (as <code>M</code> approaches infinity), channel capacity cannot exceed Shannon's limit: as voltage levels are packed closer together, thermal noise causes adjacent states to blur into each other, triggering bit errors. Increasing data rate across fixed bandwidth requires either boosting signal power or reducing physical noise.</li>
+</ol>
+
+<h3>Line coding mechanics: DC balance and run-length limiting</h3>
+
+<p>Raw digital bit streams cannot be transmitted directly across high-speed AC-coupled channels without encoding:</p>
+
+<table>
+<tr><td><strong>Baseline Wander</strong></td><td>High-speed serial links place ceramic capacitors in series with differential lines to block DC ground offsets between devices. If a data stream contains a long string of consecutive 1s, the capacitor charges up, shifting the zero-voltage reference level (baseline wander). The receiver's comparator threshold drifts, causing subsequent bits to be misinterpreted.</td></tr>
+<tr><td><strong>Run-Length Limiting (<a href="glossary/r/rll.html">RLL</a>)</strong></td><td>Phase-Locked Loops in Clock Data Recovery (<a href="glossary/c/cdr.html">CDR</a>) circuits require frequent voltage edges to stay synchronized. Encodings like <strong>8b/10b</strong> map every 8-bit byte to a 10-bit symbol chosen from a codebook that limits maximum consecutive identical bits to five, and tracks <em>running disparity</em> (+1 or -1) to guarantee long-term zero DC bias.</td></tr>
+</table>
+
+<h3>Linux kernel tty architecture and termios</h3>
+
+<p>In the Linux operating system, serial communication is abstracted by the <a href="glossary/k/kernel.html">kernel</a> <strong>tty subsystem</strong>:</p>
+
+<pre data-risk="read-only">
+[ User Space Application ] &lt;--- read(2) / write(2)
+          |
+[ POSIX Line Discipline (N_TTY) ] &lt;--- Canonical line editing, echo, signal generation
+          |
+[ Kernel Serial Core (serial_core.c) ] &lt;--- termios state, baud rate prescalers
+          |
+[ Hardware UART Driver (8250/16550) ] &lt;--- MMIO / Port I/O register access, DMA, FIFO
+          |
+[ Physical UART Silicon &amp; Transceiver ] &lt;--- Serial Pin Voltage Swings
+</pre>
+
+<p>Applications configure the interface via the <a href="glossary/p/posix.html">POSIX</a> <code>struct termios</code> data structure using <code>tcgetattr(3)</code> and <code>tcsetattr(3)</code>. The structure separates control flags into four bitmasks:</p>
+<table>
+<tr><td><code>c_iflag</code></td><td>Input processing (e.g. <code>IXON</code> for software flow control, <code>IGNPAR</code> to ignore framing errors).</td></tr>
+<tr><td><code>c_oflag</code></td><td>Output processing (e.g. <code>OPOST</code> to translate newline characters to carriage-return newline pairs).</td></tr>
+<tr><td><code>c_cflag</code></td><td>Hardware control (e.g. <code>CSIZE</code> bitmask for character size, <code>PARENB</code> for parity, <code>CSTOPB</code> for stop bits, <code>CRTSCTS</code> for hardware flow control).</td></tr>
+<tr><td><code>c_lflag</code></td><td>Local line discipline modes (e.g. <code>ICANON</code> for canonical line buffering, <code>ECHO</code> for key reflection, <code>ISIG</code> to generate <code>SIGINT</code> on Ctrl+C).</td></tr>
+</table>
+
+<h3>Why Tamlinux chose this</h3>
+
+<p>Tamlinux preserves pure <a href="glossary/u/unix.html">Unix</a> stream semantics across its terminal and console architecture. By strictly separating hardware <a href="glossary/u/uart.html">UART</a> drivers from POSIX line disciplines, Tamlinux ensures that diagnostic commands, headless serial consoles, and accessibility screen readers operate across identical, predictable APIs. Hardware flow control is enforced on all automated test harnesses, guaranteeing zero dropped bytes during unattended kernel boot logging.</p>
+
+<h3>Edge cases and failure modes</h3>
+
+<ul>
+<li><strong>Inter-Symbol Interference (<a href="glossary/i/isi.html">ISI</a>) from Slew Rate Limiting:</strong> When cable capacitance is high, voltage pulses cannot rise or fall instantaneously (<code>t_rise approx 2.2 * R * C</code>). If the baud period is shorter than the rise time, the signal never reaches full voltage before transitioning to the next bit, causing the pulse to smear into adjacent symbol periods.</li>
+<li><strong>Baud Divisor <a href="glossary/q/quantization.html">Quantization</a> Error:</strong> Hardware UARTs generate baud rates by dividing a master crystal oscillator frequency (e.g. 1.8432 MHz or 24 MHz) by an integer divisor register. If the target baud rate cannot be divided evenly, the actual generated baud rate will deviate from the nominal rate. If divisor quantization error exceeds 2.5%, the receiver will reliably lose synchronization on multi-byte transfers.</li>
+<li><strong>Flow Control Deadlock:</strong> When two devices communicate with hardware flow control enabled, but each device incorrectly configures its CTS pin as an input waiting for the other side to assert RTS before asserting its own, both devices freeze indefinitely in a mutual wait state.</li>
+</ul>
+
+
+
+
+
+
+
+<h3>Sources</h3>
+
+<ul>
+<li>Nyquist, H. (1928). <em>Certain Topics in Telegraph Transmission Theory</em>. Transactions of the <a href="glossary/a/aiee.html">AIEE</a>.</li>
+<li>Shannon, C. E. (1948). <em>A Mathematical Theory of Communication</em>. Bell System Technical <a href="glossary/j/journal.html">Journal</a>.</li>
+<li>IEEE Standards Association. <em>IEEE Standard for Ethernet &mdash; Section 802.3ck (100 Gb/s and 400 Gb/s Electrical Interfaces)</em>.</li>
+</ul>
+
+<h3>Improve it</h3>
+
+<p>Contribute terminal speed optimizations and serial communication diagnostics in the public <a href="tamlinux/development/tam.html">tam</a> command repository.</p>
+</section>
+
+<h2>Related reading</h2>
+<ul>
+<li><a href="terminal/shell/index.html">The Shell and Streams</a></li>
+<li><a href="glossary/t/terminal.html">Terminal</a></li>
+<li><a href="glossary/a/ascii.html">ASCII</a></li>
+</ul>
+
+
+
+<h2>Next</h2><p><a href="hardware/signals/error-detection-and-correction.html">Error detection, correction, and channel reliability</a> &mdash; parity, checksums, CRCs, and Hamming codes.</p>
+<h2>Related</h2><ul><li><a href="hardware/diagnostics/hardware-diagnostics.html">Hardware diagnostics: troubleshooting cables and communication boards</a> &mdash; multimeter testing, loopbacks, and board repair.</li><li><a href="hardware/signals/serial-and-parallel.html">Serial and parallel communication channels</a> &mdash; simplex, half-duplex, and full-duplex architectures.</li><li><a href="hardware/signals/cables-and-signaling.html">Transmission media: electrical cables, optical fiber, and wireless waves</a> &mdash; copper, fiber, and radio physics.</li><li><a href="tamlinux/components.html">The Tamlinux Ecosystem</a> &mdash; return to the ecosystem overview.</li></ul>
+
+<h2>Sources and further reading</h2>
+<p>See the <a href="bibliography/index.html">bibliography</a> for external sources and background reading.</p>
+</body>
+</html>

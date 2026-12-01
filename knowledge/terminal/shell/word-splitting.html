@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html><head>
+<title>IFS and splitting</title>
+<meta name="topic" content="shell-word-splitting">
+<meta name="summary" content="Use IFS to control where an unquoted shell expansion becomes separate fields, and read data safely">
+<meta name="keywords" content="IFS, internal field separator, word splitting, field splitting, unquoted expansion, read, CSV, shell fields">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="terminal">
+<meta name="parent" content="terminal/shell/index.html">
+<meta name="prereqs" content="shell, shell-expansion">
+<meta name="kind" content="tutorial">
+<meta name="skills" content="shelltext.novice, shelltext.learner, shelltext.expert">
+<meta name="paths" content="shell-text-and-ifs:4">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="terminal/index.html">Terminals and shells</a> / <a href="terminal/shell/index.html">Giving your computer written instructions</a> / IFS and splitting</p></nav>
+
+<p>IFS controls how unquoted shell expansions are split, and a non-whitespace separator can preserve empty fields.</p>
+<section data-level="novice">
+<h2>A list of separators</h2>
+<p>IFS is a small list of characters stored by the shell. The shell uses the characters in that list as places where an unquoted value can be cut into pieces. The usual list contains a space, a tab and a new line. If you change the list to a comma, the shell cuts at commas instead.</p>
+<aside class="first-time"><p>This page records <a href="glossary/c/command.html">commands</a> that were already run, so you can read it without typing anything. The dollar sign at the start of a line is a prompt, not part of the command.</p></aside>
+
+<h3>Why it matters</h3>
+<p>Data often arrives with separators built in: a comma-separated line, a list of names on one line, or a filename with a space. IFS determines how the shell interprets those separators.</p>
+
+<h3>How to think about it</h3>
+<p>Picture a row of beads joined by different kinds of string. IFS tells the shell which string colour means “cut here”. Change the colour and the same row breaks in different places.</p>
+
+<h3>New words</h3>
+<dl>
+<dt><dfn><a href="glossary/i/ifs.html">IFS</a></dfn></dt><dd>The shell variable holding the characters used as separators.</dd>
+<dt><dfn><a href="glossary/w/word-splitting.html">Word splitting</a></dfn></dt><dd>The step that cuts expansion results into fields.</dd>
+<dt><dfn><a href="glossary/q/quoting.html">Quoting</a></dfn></dt><dd>Marking text so the shell does not cut it.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Split a comma-separated value</h2>
+<p><strong>Goal:</strong> read the fields produced by a fixed comma IFS example</p>
+<p><strong>Learning path:</strong> <a href="paths/shell-text-and-ifs.html?level=2">Start</a> · <a href="terminal/shell/expansion.html?level=2">Back</a> · <a href="programming/robust-shell-data.html?level=2">Next</a></p>
+<tam-sandbox
+  title="Try it: use a comma separator"
+  prompt="you@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="quoting"
+  goal="Print the fields of one,,three">
+   <tam-fs>
+    <dir name="/home/alex">
+      <file name="notes.txt" size="20">Practice notes.</file>
+    </dir>
+  </tam-fs>
+   <tam-cmd match="IFS=,; v=&#x27;one,,three&#x27;; printf &#x27;[%s]\n&#x27; $v" goal="true" hint="The empty brackets are a real empty field.">
+    <out>[one]
+[]
+[three]</out>
+  </tam-cmd>
+  <tam-cmd match="IFS=,; v=&#x27;one,,three&#x27;; printf &#x27;[%s]\n&#x27; &quot;$v&quot;" hint="Double quotes keep the original value as one field.">
+    <out>[one,,three]</out>
+  </tam-cmd>
+  <tam-init>A fixed IFS=, example shows the empty middle field.</tam-init>
+   <tam-hint after="1">The empty brackets are a real empty field.</tam-hint>
+  <tam-hint after="2">Double quotes keep the original value as one field.</tam-hint>
+  <tam-fallback>Try IFS=,; v='one,,three'; printf '[%s]\n' $v, or type help.</tam-fallback>
+</tam-sandbox>
+<h3>What just happened</h3>
+<p>With IFS set to comma, two adjacent commas leave an empty field. The output shown in this sandbox is a sample from fixed teaching data, not a reading from your machine. Quoting the expansion suppresses splitting entirely.</p>
+<h3>Try it</h3>
+<p>Predict the number of bracketed lines before running the goal rule.</p>
+<h3>If it goes wrong</h3>
+<p>If every later command starts splitting at commas, you changed IFS too widely; restore the default.</p>
+<section class="quiz">
+<h3>Check yourself</h3>
+<details class="q"><summary><i>Why does comma preserve an empty field but a space not?</i></summary><p>Runs of IFS whitespace collapse; non-whitespace separators terminate each field.</p></details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>The splitting algorithm</h2>
+
+<h3>Reference</h3>
+<table>
+<tr><th>IFS state</th><th>Effect on unquoted expansion</th></tr>
+<tr><td>Unset</td><td>Splitting behaves as if IFS held space, tab and newline</td></tr>
+<tr><td>Default whitespace</td><td>Runs of separators are collapsed; leading and trailing runs produce no empty fields</td></tr>
+<tr><td>Non-whitespace character such as comma</td><td>Each character terminates a field; adjacent separators can produce empty fields</td></tr>
+<tr><td>Empty string</td><td>No splitting, but a field made entirely from an empty expansion is removed</td></tr>
+<tr><td>Mixed whitespace and other characters</td><td>Each kind follows its own rule above</td></tr>
+</table>
+
+<h3>How it works</h3>
+<p>The shell scans only the parts of a field that came from unquoted expansion. Literal characters from the original word stay attached to the candidate. An IFS whitespace character ends the current candidate and is discarded; more whitespace is skipped before a new candidate begins. A non-whitespace IFS character also ends the candidate, but it delimits a field even when the candidate is empty. At the end of the input, a non-empty candidate becomes a field. If no field was delimited at all, the result is zero fields rather than one empty field.</p>
+
+<h3>Advanced usage</h3>
+
+
+<h3>Edge cases</h3>
+<ul>
+<li>Only space, tab and newline are always IFS whitespace; other locale whitespace is implementation-defined.</li>
+<li>IFS is also used by <code>read</code> and by the unquoted expansion of <code>*</code>, so changing it affects more than command arguments.</li>
+<li>A value containing bytes that are not valid characters gives unspecified results during field splitting.</li>
+<li><a href="glossary/n/nul.html">NUL</a> bytes cannot be stored in a shell variable or passed in an argument, so splitting cannot represent them.</li>
+</ul>
+
+<h3>Sources</h3>
+<p><cite data-ref="posix-shell"><a href="bibliography/posix-shell.html">POSIX Shell Command Language</a></cite>, sections 2.5.2, 2.5.3 and 2.6.5; <cite data-ref="bash"><a href="bibliography/bash.html">Bash manual</a></cite>.</p>
+<p><strong>Further reading in this topic:</strong> <a href="tamlinux/components.html">Tamlinux components</a>.</p>
+</section>
+
+<h2>Where next</h2>
+<ul>
+<li><a href="terminal/shell/field-splitting-reference.html">Field splitting rules</a> &mdash; read the full algorithm.</li>
+<li><a href="programming/robust-shell-data.html">Handling real data safely</a> &mdash; apply these rules to filenames and input lines.</li>
+</ul>
+</body></html>

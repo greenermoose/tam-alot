@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Administrative privileges</title>
+<meta name="kind" content="how-to">
+<meta name="skills" content="security.novice, security.learner, hardware.expert">
+<meta name="topic" content="hardware-security">
+<meta name="summary" content="Understand sudo authorization, Docker privileges, and bounded administrative access">
+<meta name="keywords" content="security, fido2, fingerprint, sshd, sudo, docker, authentication, pam, polkit">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="security">
+<meta name="parent" content="security/index.html">
+<meta name="prereqs" content="shell">
+<meta name="paths" content="people-and-security:7, security-protocols-and-access-control:5">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="security/index.html">Security</a> / Administrative privileges</p></nav>
+
+<p>Administrative privileges let a user change system-wide state, so authorization should be narrow, explicit and reversible rather than a permanent password-free shortcut.</p>
+
+<section data-level="novice">
+<h2>What is administrative privilege?</h2>
+<p>Some changes affect everyone using the computer. Administrative privilege is the authority to make those changes.</p>
+<h3>Why it matters</h3><p>A program with this authority can change system files and settings. Grant it only for a task you understand.</p>
+<h3>How to think about it</h3><p>Your account is your everyday identity; administrator access grants additional authority. A temporary grant still gives broad power while it lasts.</p>
+<h3>New words</h3><p><a href="glossary/p/privilege.html">Privilege</a> means permission to perform an operation. <a href="glossary/s/sudo.html">Sudo</a> can run a <a href="glossary/c/command.html">command</a> with another user's authority.</p>
+</section>
+
+<section data-level="learner">
+<h2>Read a sample privilege check</h2>
+<p><strong>Goal:</strong> identify what a bounded privilege command reports before a container-related change.</p>
+<p><strong>Before you start:</strong> The sandbox is a local model. Command replies here are authored sample output, not readings from your machine. Nothing you type changes your system.</p>
+<h3>Sandbox</h3>
+<tam-sandbox
+  title="Worked example: inspect a privilege boundary"
+  prompt="you@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="flags"
+  goal="Read the sample Docker privilege check">
+  <tam-fs>
+    <dir name="/home/alex">
+    </dir>
+  </tam-fs>
+    <tam-cmd match="tam-sudo-docker --configured" goal="true" hint="This sample reports configuration, not a live system check.">
+      <out>docker group configured: no</out>
+      <out>tam-sudo-docker: available</out>
+    </tam-cmd>
+    <tam-cmd match="tam-sudo-docker" hint="A zero exit status means the bounded command completed in this sample.">
+      <out>Exit status: 0</out>
+    </tam-cmd>
+  <tam-init>Sample: Docker group not configured; tam-sudo-docker available.</tam-init>
+  <tam-hint after="1">Try tam-sudo-docker --configured first.</tam-hint>
+  <tam-hint after="2">Now try tam-sudo-docker to see the sample exit status.</tam-hint>
+  <tam-fallback>Try tam-sudo-docker --configured or tam-sudo-docker (or type help).</tam-fallback>
+</tam-sandbox>
+<h3>What just happened</h3>
+<p>The sample check distinguishes a configured group from the availability of a bounded command. A zero exit status is not proof that every privilege is safe; the scope of the allowed action still matters. These are authored replies.</p>
+<h3>Try it</h3>
+<p>On a real machine, read the command’s help before granting group access. Membership in <code>docker</code> can be equivalent to root, so it belongs in the same category as administrative privilege.</p>
+<h3>If it goes wrong</h3>
+<dl>
+<dt>The sandbox does not answer a command</dt><dd>Type <code>help</code> to see the simulated commands, or use the command in the goal exactly as written. Press Esc to close the sandbox.</dd>
+<dt>A file looks empty or missing</dt><dd>Use <code>ls</code> to list the prepared files, then <code>cat clues.txt</code> (or the named file above) to see the exact text.</dd>
+</dl>
+<section class="quiz"><h3>Check yourself</h3>
+<details class="q"><summary><i>Why is a bounded privilege command safer than a passwordless broad rule?</i></summary><p>It authorises one narrow action and leaves less power available if a mistake or compromise occurs.</p></details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>Security setup and privilege command family</h2>
+<table>
+<tr><th>Command</th><th>Role</th></tr>
+
+
+
+
+
+
+<tr><td><code>tam-setup-security-sudoless-docker</code></td><td>Add user to docker group after explicit root-equivalence confirmation</td></tr>
+<tr><td><code>tam-remove-security-sudoless-docker</code></td><td>Remove user from docker group and restore sudo requirements</td></tr>
+<tr><td><code>tam-sudo-docker</code></td><td>Predicate returning exit 0 when Docker requires sudo, exit 1 when accessible directly</td></tr>
+<tr><td><code>tam-sudo-keepalive</code></td><td>Maintain an active sudo authentication token during long-running tasks</td></tr>
+<tr><td><code>tam-sudo-passwordless</code></td><td>Temporarily activate bounded passwordless sudo for a specified number of minutes</td></tr>
+</table>
+<p>Hardware <a href="glossary/a/authentication.html">authentication</a> and <a href="glossary/s/ssh.html">SSH</a> setup have their own procedures. See <a href="security/practice/fingerprint-and-fido.html">hardware authentication</a> and <a href="security/practice/ssh.html">SSH access</a> before changing those boundaries.</p>
+</section>
+
+<h2>Related reading</h2>
+<ul>
+<li><a href="terminal/shell/index.html">Giving your computer written instructions</a></li>
+</ul>
+
+
+
+<h2>Next</h2><p><a href="systems/storage/drives.html">Storage drives and encryption</a> — full disk encryption and <a href="glossary/l/luks.html">LUKS</a> passphrases.</p>
+<h2>Related</h2><ul><li><a href="systems/recovery/recovery.html">System recovery</a> — emergency access and rollback points.</li><li><a href="desktop/session/config.html">Desktop configuration</a> — application defaults and settings preservation.</li></ul>
+
+<h2>Sources and further reading</h2>
+<p>See the <a href="bibliography/index.html">bibliography</a> for external sources and background reading.</p>
+</body>
+</html>

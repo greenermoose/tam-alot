@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Transport layer</title>
+<meta name="topic" content="transport-layer">
+<meta name="summary" content="How the transport layer uses ports and protocols like TCP and UDP to deliver data between programs">
+<meta name="keywords" content="transport layer, layer 4, tcp, udp, port, socket, segment, datagram, multiplexing">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="networking">
+<meta name="parent" content="networking/stack/index.html">
+<meta name="kind" content="explanation">
+<meta name="skills" content="networking.novice, networking.learner, networking.expert">
+<meta name="prereqs" content="the-internet-protocol-stack">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="networking/index.html">Networking</a> / <a href="networking/stack/index.html">Internet protocol stack</a> / Transport layer</p></nav>
+
+<p>The transport layer delivers data between programs on different hosts using ports and protocols such as TCP and UDP, each with a different delivery promise.</p>
+
+<section data-level="novice">
+<h2>What the transport layer does</h2>
+<p>The <a href="networking/stack/internet-layer.html">internet layer</a> can deliver a packet to the right machine. The transport layer helps deliver it to the right program on that machine. It also decides whether the conversation should be careful and ordered, like a phone call with confirmations, or quick and simple, like sending postcards.</p>
+<h3>Why it matters</h3>
+<p>Your computer can run many network programs at once: a browser, chat app, and update service. Transport-layer <a href="glossary/p/port.html">ports</a> keep those conversations separate.</p>
+<h3>How to think about it</h3>
+<p>If an <a href="glossary/i/ip-address.html">IP</a> address is the building address, a port number is the apartment number. The transport layer makes sure the message reaches the right apartment.</p>
+</section>
+
+<section data-level="learner">
+<h2>Compare TCP and UDP endpoints</h2>
+<p><strong>Goal:</strong> read sample socket records and tell which transport each one uses.</p>
+<p><strong>Before you start:</strong> The sandbox is a local model. <a href="glossary/c/command.html">Command</a> replies here are authored sample output, not readings from your machine. Nothing you type changes your system.</p>
+<h3>Sandbox</h3>
+<tam-sandbox
+  title="Worked example: two transports"
+  prompt="you@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="flags"
+  goal="Find the UDP record in the sample transport table">
+  <tam-fs>
+    <dir name="/home/alex">
+      <file name="clues.txt">tcp: LISTEN 0.0.0.0:22
+tcp: ESTABLISHED 192.0.2.26:37764 -&gt; 192.0.2.20:443
+udp: UNCONN 127.0.0.53:53
+udp: UNCONN 0.0.0.0:5353</file>
+    </dir>
+  </tam-fs>
+    <tam-cmd match="grep udp clues.txt" goal="true" hint="Try grep udp clues.txt to see datagram endpoints.">
+      <out>udp: UNCONN 127.0.0.53:53</out>
+      <out>udp: UNCONN 0.0.0.0:5353</out>
+    </tam-cmd>
+    <tam-cmd match="grep tcp clues.txt" hint="TCP has listeners and established connections.">
+      <out>tcp: LISTEN 0.0.0.0:22</out>
+      <out>tcp: ESTABLISHED 192.0.2.26:37764 -&gt; 192.0.2.20:443</out>
+    </tam-cmd>
+    <tam-cmd match="ss -tan" hint="Sample TCP socket output.">
+      <out>State     Local Address:Port   Peer Address:Port</out>
+      <out>LISTEN    0.0.0.0:22         0.0.0.0:*</out>
+    </tam-cmd>
+  <tam-init>Sample endpoints: TCP listeners and connections, UDP unconnected sockets.</tam-init>
+  <tam-hint after="1">Try grep udp clues.txt to see datagram endpoints.</tam-hint>
+  <tam-hint after="2">Now try grep tcp clues.txt for stream endpoints.</tam-hint>
+  <tam-fallback>Try grep tcp clues.txt, grep udp clues.txt or ss -tan (or type help).</tam-fallback>
+</tam-sandbox>
+<h3>What just happened</h3>
+<p>TCP records can be listening or established because the protocol sets up a connection. UDP records appear as unconnected sockets because datagrams are sent without that setup. These are sample lines, not live socket state.</p>
+<h3>Try it</h3>
+<p>Use <code>cat clues.txt</code> to compare all four records. Predict which transport a <a href="glossary/d/dns.html">DNS</a> question usually uses: UDP for a small question, with TCP available for larger replies.</p>
+<h3>If it goes wrong</h3>
+<dl>
+<dt>The sandbox does not answer a command</dt><dd>Type <code>help</code> to see the simulated commands, or use the command in the goal exactly as written. Press Esc to close the sandbox.</dd>
+<dt>A file looks empty or missing</dt><dd>Use <code>ls</code> to list the prepared files, then <code>cat clues.txt</code> (or the named file above) to see the exact text.</dd>
+</dl>
+<section class="quiz"><h3>Check yourself</h3>
+<details class="q"><summary><i>What does a port number identify?</i></summary><p>A program or service endpoint on one host, within a particular transport protocol.</p></details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>Reference</h2>
+<table>
+<tr><th>Property</th><th>Transport layer</th></tr>
+<tr><td>Common OSI name</td><td>Transport layer, Layer 4</td></tr>
+<tr><td>Data unit</td><td>Segment (TCP) or datagram (UDP)</td></tr>
+<tr><td>Main identifiers</td><td>Source port, destination port</td></tr>
+<tr><td>Main protocols</td><td><a href="glossary/t/tcp.html">TCP</a>, <a href="glossary/u/udp.html">UDP</a>, QUIC (over UDP)</td></tr>
+<tr><td>Linux tools</td><td><code>ss</code>, <code>nstat</code></td></tr>
+</table>
+
+<h3>How it works</h3>
+<p>The transport layer demultiplexes incoming packets to sockets using the 5-tuple: source IP, source port, destination IP, destination port, and protocol. TCP adds sequence numbers, acknowledgements, flow control, and congestion control. UDP provides a minimal header with ports, length, and checksum. <a href="glossary/q/quic.html">QUIC</a> builds reliable, encrypted transport features in user space over UDP.</p>
+
+<h3>Advanced usage</h3>
+
+<p>TCP info exposes round-trip time, congestion window, retransmissions, and other transport state useful for diagnosing performance.</p>
+
+<h3>Edge cases</h3>
+<ul>
+<li><strong>NAT and firewalls:</strong> Middleboxes may rewrite ports or drop packets, making transport behavior depend on path state.</li>
+<li><strong>Ephemeral ports:</strong> Clients usually use temporary local ports chosen from a configured range.</li>
+<li><strong>Head-of-line blocking:</strong> TCP's ordered stream can delay later bytes when an earlier segment is lost; some applications avoid this with UDP/QUIC.</li>
+</ul>
+
+
+
+<h3>Sources</h3>
+<p><cite data-ref="rfc9293"><a href="bibliography/rfc9293.html">RFC 9293</a></cite> for TCP, <cite data-ref="rfc768"><a href="bibliography/rfc768.html">RFC 768</a></cite> for UDP, <a href="man:ss(8)">ss(8)</a>.</p>
+</section>
+
+<h2>Related reading</h2>
+<ul>
+<li><a href="networking/stack/the-internet-protocol-stack.html">The internet protocol stack</a></li>
+</ul>
+
+
+
+<h2>Where next</h2>
+<ul>
+<li><a href="networking/stack/ports-and-sockets.html">Ports and sockets</a> &mdash; how endpoints are named and inspected.</li>
+<li><a href="networking/stack/transmission-control-protocol.html">Transmission Control Protocol</a> &mdash; reliable streams over IP.</li>
+<li><a href="networking/stack/user-datagram-protocol.html">User Datagram Protocol</a> &mdash; lightweight messages over IP.</li>
+</ul>
+</body>
+</html>

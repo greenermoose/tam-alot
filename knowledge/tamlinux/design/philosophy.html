@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Philosophy: Free Software, Open Standards, and Efficiency</title>
+<meta name="topic" content="philosophy">
+<meta name="summary" content="Free software, open standards, and resource efficiency in Tamlinux">
+<meta name="keywords" content="philosophy, freedom, free software, copyleft, gpl, fsf, freedesktop, xdg, standards, efficiency, daemons, polling, principles, ergonomics, consistency, fun">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="tamlinux">
+<meta name="parent" content="tamlinux/design/index.html">
+<meta name="kind" content="explanation">
+<meta name="paths" content="understand-design:1">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="tamlinux/index.html">Tamlinux</a> / <a href="tamlinux/design/index.html">Design and philosophy</a> / Philosophy: Free Software, Open Standards, and Efficiency</p></nav>
+
+<p>Tamlinux follows a small set of principles: free software, shared standards, efficient resources and human direction over automated assistance.</p>
+<section data-level="novice">
+<h2>What principles guide Tamlinux?</h2>
+<p>Tamlinux is guided by a small set of design principles: keep the workstation calm, keyboard-first, offline-capable, energy-conscious, and understandable from the ground up so its user stays in control.</p>
+<h3>Why it matters</h3>
+<p>Design principles explain <em>why</em> Tamlinux chooses simple, durable tools over complex ones—while keeping in mind that a goal is a direction to measure against, not a claim about any single machine.</p>
+<h3>How to think about it</h3>
+<p>Think of design principles like a carpenter&apos;s rules of thumb: they do not build the chair by themselves, but they guide every choice of wood, joint, and finish so the pieces fit together as one coherent workshop.</p>
+<h3>New words</h3>
+<dl>
+<dt><a href="glossary/o/operating-system.html">Operating system</a></dt>
+<dd>The core software that manages a computer&apos;s hardware and runs your programs.</dd>
+<dt><a href="glossary/p/program.html">Program</a></dt>
+<dd>A set of instructions the computer executes to perform a task.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Find a principle in a fixed record</h2>
+<p><strong>Goal:</strong> filter a short principle list to locate the evidence question</p>
+
+<tam-sandbox
+  title="Try it: search the principles list"
+  prompt="you@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="flags"
+  goal="Show the line about resource efficiency">
+   <tam-fs>
+    <dir name="/home/alex">
+      <file name="principles.txt" size="145">Free software: study and change the program.
+Open standards: share formats and protocols.
+Resource efficiency: measure the workload, do not assert savings.</file>
+    </dir>
+  </tam-fs>
+   <tam-cmd match="grep -i efficiency principles.txt" goal="true" hint="A principle becomes testable when you name the evidence.">
+    <out>Resource efficiency: measure the workload, do not assert savings.</out>
+  </tam-cmd>
+  <tam-cmd match="cat principles.txt" hint="Read the whole list before filtering.">
+    <out>Free software: study and change the program.
+Open standards: share formats and protocols.
+Resource efficiency: measure the workload, do not assert savings.</out>
+  </tam-cmd>
+  <tam-init>A fixed list maps principles to the evidence that would test them.</tam-init>
+   <tam-hint after="1">A principle becomes testable when you name the evidence.</tam-hint>
+  <tam-hint after="2">Read the whole list before filtering.</tam-hint>
+  <tam-fallback>Try cat principles.txt, then grep -i efficiency principles.txt.</tam-fallback>
+</tam-sandbox>
+<h3>What just happened</h3>
+<p>The filtered line turns a broad goal into a check: measure the workload. The output shown in this sandbox is a sample from fixed teaching data, not a reading from your machine. Other principles remain visible in the unfiltered list.</p>
+<h3>Try it</h3>
+<p>Pick a different principle from the list and write one <a href="glossary/m/measurement.html">measurement</a> or observation that would support it.</p>
+<h3>If it goes wrong</h3>
+<p>If a performance claim lacks a measurement, keep it as a hypothesis rather than reporting it as an effect.</p>
+<section class="quiz">
+<h3>Check yourself</h3>
+<details class="q"><summary><i>Does wanting fewer resources prove lower energy use?</i></summary><p>No. The workload and conditions must be measured.</p></details>
+</section>
+</section>
+
+
+<section data-level="expert">
+<h2>Principles as review questions</h2>
+
+<p>Use the principles as questions during review: where is configuration discoverable, which default removes needless choice, what evidence verifies a bug fix, and which <a href="glossary/p/protocol.html">protocol</a> avoids custom glue? Free-software freedoms and XDG conventions are commitments; performance and energy claims need measurements on the actual workload.</p>
+
+<p><strong>Further reading in this topic:</strong> <a href="glossary/g/gpl-3.html">GPL-3.0</a> · <a href="tamlinux/about.html">About Tamlinux</a> · <a href="glossary/m/make.html">Make</a> · <a href="glossary/c/cli.html">CLI</a> · <a href="glossary/u/unix.html">Unix</a> · <a href="glossary/w/wayland.html">Wayland</a> · <a href="glossary/x/xdg.html">XDG</a> · <a href="tamlinux/development/ai.html">AI tooling and human agency</a>.</p>
+</section>
+
+<h2>Sources and further reading</h2>
+<p>See the <a href="bibliography/index.html">bibliography</a> for external sources and background reading.</p>
+</body>
+</html>

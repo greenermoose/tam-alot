@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Creating and opening archives (.tar.gz and .zip)</title>
+<meta name="kind" content="how-to">
+<meta name="skills" content="files.novice">
+<meta name="topic" content="archives">
+<meta name="summary" content="Inspect, unpack, and create .tar.gz and .zip archives safely inside a temporary or target folder">
+<meta name="keywords" content="archive, tar, gzip, tar.gz, zip, unzip, compress, extract">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="systems">
+<meta name="parent" content="systems/storage/index.html">
+<meta name="paths" content="files-and-apps:3">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="systems/index.html">Systems and administration</a> / <a href="systems/storage/index.html">Files and storage</a> / Creating and opening archives (.tar.gz and .zip)</p></nav>
+
+
+<p>This page explains how compressed archive <a href="glossary/f/file.html">files</a> bundle whole folders into one file for sharing or backup, and how to inspect their contents before unpacking them.</p>
+
+<section data-level="novice">
+<h2>Packing folders into a single file</h2>
+<p>An archive stores one or more files and folders—including their subfolders and filenames—inside a single portable file such as <code>project.tar.gz</code> or <code>photos.zip</code>.</p>
+
+<h3>Why it matters</h3>
+<p>Checking what is inside an archive before unpacking stops dozens of unexpected files from spilling straight into your current folder.</p>
+
+<h3>How to think about it</h3>
+<p>Think of an archive as a packed suitcase: <em>listing</em> lets you peek inside at the label list without unpacking, while <em>extracting</em> unpacks everything into the folder you choose.</p>
+
+<h3>New words</h3>
+<dl>
+<dt><dfn><a href="glossary/d/directory.html">Directory</a></dfn></dt>
+<dd>A folder whose entire tree can be bundled into one archive file.</dd>
+<dt><dfn><a href="glossary/f/file.html">Archive file</a></dfn></dt>
+<dd>A single container file holding one or more packed files or folders, optionally compressed to save space.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>List before extracting in a scratch directory</h2>
+<p><strong>Goal:</strong> pack a scratch folder into <code>.tar.gz</code>, list its entries read-only, and unpack into an isolated empty folder cleanly.</p>
+<p><strong>Before you start:</strong> always list an unfamiliar archive before extracting so you know whether it unpacks one clean top-level folder or loose files.</p>
+
+
+<tam-sandbox
+  title="Try it: Explore work=$(mktemp output"
+  prompt="alex@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="plain"
+  goal="Explore work=$(mktemp output">
+  <tam-cmd match="work=$(mktemp -d)" hint="Look for the value that answers the task."></tam-cmd>
+  <tam-cmd match="mkdir -p &quot;$work/src/sub&quot; &quot;$work/out&quot;"></tam-cmd>
+  <tam-cmd match="printf &#x27;hello\n&#x27; &gt; &quot;$work/src/sub/note.txt&quot;"></tam-cmd>
+  <tam-cmd match="tar -czf &quot;$work/bundle.tar.gz&quot; -C &quot;$work/src&quot; sub"></tam-cmd>
+  <tam-cmd match="tar -tf &quot;$work/bundle.tar.gz&quot;"></tam-cmd>
+  <tam-cmd match="tar -xzf &quot;$work/bundle.tar.gz&quot; -C &quot;$work/out&quot;"></tam-cmd>
+  <tam-cmd match="cat &quot;$work/out/sub/note.txt&quot;"></tam-cmd>
+  <tam-cmd match="rm -f -- &quot;$work/bundle.tar.gz&quot; &quot;$work/src/sub/note.txt&quot; &quot;$work/out/sub/note.txt&quot;"></tam-cmd>
+  <tam-cmd match="rmdir -- &quot;$work/src/sub&quot; &quot;$work/src&quot; &quot;$work/out/sub&quot; &quot;$work/out&quot; &quot;$work&quot;" goal="true">
+    <out>Sample: the simulated command completed.</out>
+  </tam-cmd>
+  <tam-init>Try: work=$(mktemp -d)</tam-init>
+  <tam-hint after="1">Read the output and connect it to the task above.</tam-hint>
+  <tam-hint after="2">The output is fixed teaching data; compare it with the command.</tam-hint>
+  <tam-fallback>Try work=$(mktemp -d) (or type help).</tam-fallback>
+</tam-sandbox>
+<p>The sandbox shows fixed sample output; it does not read or change your system.</p>
+<p>Notice the flags in <code>tar</code>: <code>-c</code> creates, <code>-t</code> lists contents read-only, <code>-x</code> extracts, <code>-z</code> uses gzip compression, <code>-f</code> names the archive file, and <code>-C</code> enters a target folder cleanly.</p>
+
+<h3>Try it</h3>
+<p>Run the scratch example above and inspect <code>tar -tf "$work/bundle.tar.gz"</code> output before extracting. If you work with a <code>.zip</code> file instead, use <code>unzip -l file.zip</code> to list entries and <code>unzip file.zip -d target-dir</code> to extract into a dedicated folder.</p>
+
+<h3>If it goes wrong</h3>
+<dl>
+<dt>Files spilled loosely into your home or Downloads folder</dt>
+<dd>List archives first with <code>tar -tf</code> or <code>unzip -l</code>, and create a fresh empty destination directory with <code>mkdir</code> before extracting.</dd>
+<dt><code>unzip</code> reports command not found</dt>
+<dd>Some minimal environments omit <code>unzip</code>; <code>bsdtar -tf file.zip</code> or <code>tam-open file.zip</code> also handle zip archives cleanly.</dd>
+</dl>
+
+<section class="quiz">
+<h3>Check yourself</h3>
+<p>Answer before revealing the explanation.</p>
+<details class="q">
+<summary><i>Which <code>tar</code> flag previews archive paths without creating any extracted files?</i></summary>
+<p><code>-t</code> (for example <code>tar -tf archive.tar.gz</code>).</p>
+</details>
+<details class="q">
+<summary><i>How do you keep a loose archive from cluttering your current directory?</i></summary>
+<p>Extract into a fresh empty folder using <code>tar -xzf archive.tar.gz -C folder</code> or <code>unzip archive.zip -d folder</code>.</p>
+</details>
+</section>
+</section>
+<section data-level="expert">
+<h2>Reference and system behavior</h2>
+<p>An archive groups files and paths; compression reduces their encoded size. These are separate steps, even when a format combines them.</p>
+</section>
+<h2>Next</h2><p><a href="systems/storage/finding-files.html">Finding and opening files</a> &mdash; locate extracted files and reveal their folders.</p>
+<h2>Related</h2><ul><li><a href="security/permissions.html">Who can use a file</a> &mdash; understand preserved file modes after extraction.</li></ul>
+
+<h2>Sources and further reading</h2>
+<p>See the <a href="bibliography/index.html">bibliography</a> for external sources and background reading.</p>
+</body>
+</html>

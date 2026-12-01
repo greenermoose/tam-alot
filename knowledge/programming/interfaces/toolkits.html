@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>The bar and menus around your windows</title>
+<meta name="topic" content="toolkits">
+<meta name="summary" content="Desktop shell and UI: Quickshell, Qt Quick, QML, and the Tamlinux shell">
+<meta name="keywords" content="toolkit, toolkits, quickshell, qt, qml, gtk, tamlinux shell, omarchy, waybar, ags, astal, eww, layer shell, bar, panel">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="programming">
+<meta name="parent" content="programming/interfaces/index.html">
+<meta name="kind" content="explanation">
+<meta name="paths" content="understand-design:9">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="programming/index.html">Programming</a> / <a href="programming/interfaces/index.html">Application interfaces</a> / The bar and menus around your windows</p></nav>
+
+<p>The bar, menus and controls around your windows are drawn by a desktop shell. It uses toolkits and a compositor to turn <a href="glossary/p/program.html">program</a> code into the interface you see.</p>
+
+<section data-level="novice">
+<h2>What draws the desktop</h2>
+<p>A <a href="glossary/c/compositor.html">compositor</a> places windows on the screen. A desktop shell draws extras such as a bar and menus, often with <a href="glossary/q/quickshell.html">Quickshell</a> and <a href="glossary/q/qml.html">QML</a>.</p>
+<h3>Why it matters</h3>
+<p>Separating the shell from applications means the desktop can change without rewriting every program.</p>
+<h3>How to think about it</h3>
+<p>The compositor is the stage, applications are the performers, and the shell is the signage and lighting around them.</p>
+<h3>New words</h3>
+<dl>
+<dt><dfn><a href="glossary/w/wayland.html">Wayland</a></dfn></dt><dd>The protocol applications use to talk to the compositor.</dd>
+<dt><dfn><a href="glossary/h/hyprland.html">Hyprland</a></dfn></dt><dd>The compositor that manages windows on Tamlinux.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Place the layers in order</h2>
+<p><strong>Goal:</strong> say where a toolkit, a shell and a compositor sit in the desktop stack.</p>
+<tam-sandbox
+  title="Try it: read a desktop stack"
+  prompt="you@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="plain"
+  goal="Find the shell layer in the sample stack">
+  <tam-fs>
+<dir name="/home/alex">
+      <file name="stack.txt" size="70">client application
+toolkit Qt Quick
+shell Quickshell
+compositor Hyprland
+protocol Wayland</file>
+    </dir>
+  </tam-fs>
+    <tam-cmd match="cat stack.txt" hint="Read from the application down to the protocol.">
+      <out>client application</out>
+      <out>toolkit Qt Quick</out>
+      <out>shell Quickshell</out>
+      <out>compositor Hyprland</out>
+      <out>protocol Wayland</out>
+    </tam-cmd>
+    <tam-cmd match="grep Quickshell stack.txt" goal="true" hint="Correct: the shell draws the bar and menus above the compositor.">
+      <out>shell Quickshell</out>
+    </tam-cmd>
+  <tam-init>Try: grep Quickshell stack.txt</tam-init>
+  <tam-hint after="1">Type cat stack.txt to see all five layers.</tam-hint>
+  <tam-fallback>Try cat stack.txt, or grep Quickshell stack.txt (or type help).</tam-fallback>
+</tam-sandbox>
+
+<h3>What just happened</h3>
+<p>The sample stack puts the application at the top, a toolkit below it for widgets, the shell for desktop chrome, the compositor for windows, and Wayland as the <a href="glossary/p/protocol.html">protocol</a> underneath. This is a simplified map, not a live reading from your session.</p>
+<h3>Try it</h3>
+<p>Run <code>grep Hyprland stack.txt</code>. The compositor sits below the shell because the shell needs its surfaces and input events.</p>
+<aside class="tamlinux"><p><strong>On Tamlinux:</strong> the shell is built with Quickshell and Qt Quick; the compositor is Hyprland.</p></aside>
+<h3>If it goes wrong</h3>
+<dl>
+<dt>grep returned nothing.</dt><dd>Type grep Quickshell stack.txt with that spelling.</dd>
+<dt>I expected a running process list.</dt><dd>The sandbox shows a layered model, not a process listing.</dd>
+</dl>
+<section class="quiz">
+<h3>Check yourself</h3>
+<p>Decide your answer before you reveal it.</p>
+<details class="q">
+<summary><i>What does a toolkit provide?</i></summary>
+<p>Ready-made widgets and layout tools for building an interface.</p>
+</details>
+<details class="q">
+<summary><i>What does the compositor do?</i></summary>
+<p>Places windows on screen, handles input and presents the final image.</p>
+</details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>Reference: shell and toolkit choices</h2>
+<h3>Reference</h3>
+<table>
+<tr><th>Name</th><th>Role</th><th>Language</th></tr>
+<tr><td>Quickshell</td><td>Tamlinux desktop shell</td><td>QML / Qt Quick</td></tr>
+<tr><td>Hyprland</td><td>Wayland compositor</td><td>C++ / plugins</td></tr>
+<tr><td><a href="glossary/a/ags.html">AGS</a></td><td>Alternative shell toolkit</td><td>GJS</td></tr>
+<tr><td><a href="glossary/e/eww.html">EWW</a></td><td>Alternative widget system</td><td>Configuration language</td></tr>
+</table>
+<h3>How it works</h3>
+<p>QML describes visual objects and bindings; Qt Quick renders them. The shell creates surfaces that the compositor places alongside ordinary application windows. <a href="glossary/g/gtk.html">GTK</a> and <a href="glossary/g/gjs.html">GJS</a> are other toolkit routes, with different licensing and integration trade-offs.</p>
+<h3>Edge cases and failure modes</h3>
+<ul>
+<li>Compositor plugin ABI changes can break shell plugins after an update.</li>
+<li>Wayland clients cannot read another client's contents without explicit protocols.</li>
+<li>Binding loops in QML produce repeated updates.</li>
+<li>A shell crash should not close applications, but it removes the bar and menus.</li>
+</ul>
+<h3>Sources</h3>
+<p><a href="desktop/windowing/toolkits.html">How graphical toolkits build interfaces</a>; <a href="desktop/windowing/desktops.html">GNOME, KDE Plasma and other desktops</a>; <a href="glossary/g/gpl-3.html">GPL-3.0</a>.</p>
+
+<h3>Related reading</h3>
+<p>Follow these links for definitions, sources and onward steps: <a href="bibliography/index.html">bibliography</a>.</p>
+</section>
+
+<p>See also <a href="desktop/windowing/toolkits.html">How graphical toolkits build interfaces</a> for a wider comparison of GTK, Qt, web technology and other widget systems, and <a href="desktop/windowing/desktops.html">GNOME, KDE Plasma and other desktops</a> for the layers around them.</p>
+
+<h2>Sources and further reading</h2>
+<p>See the <a href="bibliography/index.html">bibliography</a> for external sources and background reading.</p>
+</body>
+</html>

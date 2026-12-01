@@ -1,0 +1,17 @@
+W1 VOLUME ONE
+
+AI harness: Codex 0.172.0
+AI model: gpt-6.2-sol
+
+GUIDANCE
+
+  Fred: "Implement the plan."
+
+DONE
+
+  Imported Volume 1, tldr attribution, and Arch Wiki preparation tools.
+  Verified that the combined build indexes all 2010 Guide pages.
+
+HANDOFF
+
+  Pin this source in tam-bud and validate full installation.

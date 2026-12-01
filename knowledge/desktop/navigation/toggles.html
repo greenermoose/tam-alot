@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Desktop toggles</title>
+<meta name="kind" content="tutorial">
+<meta name="skills" content="desktop.novice, desktop.learner">
+<meta name="topic" content="toggles">
+<meta name="summary" content="Idle, night light, notifications, and related Tamlinux toggles">
+<meta name="keywords" content="toggle, idle, nightlight, notifications, silence">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="desktop">
+<meta name="parent" content="desktop/navigation/index.html">
+<meta name="prereqs" content="desktop">
+<meta name="paths" content="desktop-basics:7">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="desktop/index.html">Desktop and applications</a> / <a href="desktop/navigation/index.html">The Tamlinux Desktop</a> / Desktop toggles</p></nav>
+
+
+<p>This page explains on/off switches for idle behaviour, night light, notification silencing, and related helpers.</p>
+<h2>Before this</h2><p><a href="desktop/navigation/index.html">The Tamlinux Desktop</a></p>
+
+<section data-level="novice">
+<h2>What is a toggle?</h2>
+<p>A toggle is an on/off switch for a desktop behavior—such as keeping the screen awake during a presentation, warming display colors at night, or silencing pop-up notifications—without digging through a large settings <a href="glossary/p/program.html">program</a>.</p>
+<h3>Why it matters</h3>
+<p>Quick toggles prevent the machine from sleeping mid-task or interrupting you with alerts while you focus.</p>
+<h3>How to think about it</h3>
+<p>Think of toggles like wall switches in a room: flipping one turns a single behavior on or off immediately, and flipping it again puts it back the way it was.</p>
+<h3>New words</h3>
+<dl>
+<dt><a href="glossary/i/idle.html">Idle</a></dt>
+<dd>Time with no input after which the session may dim, lock, or sleep.</dd>
+<dt><a href="glossary/n/night-light.html">Night light</a></dt>
+<dd>Warmer display colours for evening use.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Find the toggle menu</h2>
+<p><strong>Goal:</strong> you will be able to open the Toggle menu and recognize idle versus night-light controls.</p>
+
+
+<h3>Try the idea in a sandbox</h3>
+<tam-sandbox title="Try it: Predict the effect of a toggle key"
+  prompt="alex@tamlinux:~ $ " cwd="/home/alex" lesson="plain"
+  goal="Predict the effect of a toggle key">
+  <tam-cmd match="tam-menu-keybindings" goal="true">
+    <out>Sample: Meta + U toggles gaps; repeat to restore the previous state</out>
+  </tam-cmd>
+  <tam-init>Try: tam-menu-keybindings</tam-init>
+  <tam-hint after="1">A toggle changes state each time it is pressed.</tam-hint>
+  <tam-hint after="2">Press the same chord again to return to the earlier state.</tam-hint>
+  <tam-fallback>Try the command shown above (or type help).</tam-fallback>
+</tam-sandbox>
+<p>The output is fixed teaching data; the sandbox does not inspect or alter your system.</p>
+<h3>Try it</h3>
+<p>Open and dismiss the Toggle menu once. Do not disable idle on a laptop you will leave unattended.</p>
+
+<h3>If it goes wrong</h3>
+<dl>
+<dt>A setting stayed off or on unexpectedly</dt>
+<dd>Check the explicit read-only status subcommand when supported (such as <code>tam-toggle-idle status</code> or <code>tam-toggle-nightlight --status</code>) before pressing the toggle chord again.</dd>
+<dt>Toggle menu does not appear</dt>
+<dd>Inspect packaged keybindings with <code>Meta + K</code> to see whether a local override rebound <code>Meta + Ctrl + O</code>.</dd>
+</dl>
+
+<section class="quiz">
+<h3>Check yourself</h3>
+<details class="q"><summary><i>Which chord opens the Toggle menu in packaged bindings?</i></summary>
+<p>Meta + Ctrl + O.</p></details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>Toggle commands</h2>
+<table>
+<tr><th>Command</th><th>Role</th></tr>
+<tr><td><code>tam-toggle</code></td><td>Generic toggle entry</td></tr>
+<tr><td><code>tam-toggle-enabled</code></td><td>Predicate testing if a named toggle flag is active</td></tr>
+<tr><td><code>tam-toggle-idle</code></td><td>Idle / stay-awake behaviour</td></tr>
+<tr><td><code>tam-toggle-nightlight</code></td><td>Night light</td></tr>
+<tr><td><code>tam-toggle-notification-silencing</code></td><td>Quiet notifications</td></tr>
+<tr><td><code>tam-toggle-input-device</code></td><td><a href="glossary/t/touchpad.html">Touchpad</a> and related devices</td></tr>
+<tr><td><code>tam-toggle-crash-capture</code></td><td>Crash capture helper</td></tr>
+<tr><td><code>tam-toggle-hybrid-gpu</code></td><td>Hybrid <a href="glossary/g/gpu.html">GPU</a> mode</td></tr>
+<tr><td><code>tam-hyprland-toggle</code></td><td><a href="glossary/h/hyprland.html">Hyprland</a> feature toggles</td></tr>
+<tr><td><code>tam-hyprland-toggle-enabled</code></td><td>Predicate testing if a Hyprland toggle is enabled</td></tr>
+<tr><td><code>tam-hyprland-toggle-disabled</code></td><td>Predicate testing if a Hyprland toggle is disabled</td></tr>
+<tr><td><code>tam-hyprland-window-gaps-toggle</code></td><td>Window gaps</td></tr>
+<tr><td><code>tam-hyprland-window-transparency-toggle</code></td><td>Window transparency</td></tr>
+<tr><td><code>tam-hyprland-window-single-square-aspect-toggle</code></td><td>Square aspect helper</td></tr>
+</table>
+<p>Window layout toggles also appear under
+<a href="desktop/navigation/windows.html">Windows and layouts</a>.</p>
+</section>
+
+<h2>Next</h2><p><a href="desktop/tasks/lock-and-idle.html">Lock and idle</a></p>
+<h2>Related</h2><ul><li><a href="desktop/tasks/night-light.html">Night light</a></li><li><a href="desktop/tasks/notifications.html">Notifications</a></li></ul>
+
+<h2>Sources and further reading</h2>
+<p>See the <a href="bibliography/index.html">bibliography</a> for external sources and background reading.</p>
+</body>
+</html>

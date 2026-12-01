@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Returning to an earlier working state</title>
+<meta name="topic" content="rollback">
+<meta name="summary" content="Choose recovery for software, mutable data and boot state without changing the system">
+<meta name="keywords" content="rollback, snapshots, btrfs, cow, copy-on-write, subvolume, source-install, cultivar, restore">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="systems">
+<meta name="parent" content="systems/recovery/index.html">
+<meta name="prereqs" content="maintain, filesystem, shell">
+<meta name="kind" content="tutorial">
+<meta name="skills" content="updates.novice, updates.learner, updates.expert">
+<meta name="paths" content="keep-it-healthy:5, rescue:7">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="systems/index.html">Systems and administration</a> / <a href="systems/recovery/index.html">Recovery and rollback</a> / Returning to an earlier working state</p></nav>
+
+<p>This page explains how to return to an earlier working state after a change causes trouble.</p>
+<h2>Before this</h2><p><a href="systems/maintenance/index.html">System Maintenance and Reliability</a> · <a href="systems/storage/hierarchy.html">Files and folders</a> · <a href="terminal/shell/index.html">Giving your computer written instructions</a></p>
+
+<section data-level="novice">
+<h2>What does rollback mean?</h2>
+<p>Different changes may require different recovery steps. A problem can affect software you installed, documents you edited, or the files used to start the computer. Returning one of those does not automatically undo the others.</p>
+
+<h3>Why it matters</h3>
+<p>An older application can still open today's edited document. Returning software does not necessarily undo your edits, and a snapshot on the same drive is not the same as an independent backup.</p>
+
+<h3>How to think about it</h3>
+<p>Think of three separate diaries: one for software versions, one for your documents, and one for boot files. Rolling back means opening the right diary and following its recovery procedure, not assuming one undo button covers everything.</p>
+
+<h3>New words</h3>
+<dl>
+<dt><dfn><a href="glossary/s/snapshot.html">Snapshot</a></dfn></dt><dd>A saved filesystem subvolume state; not automatically an independent backup.</dd>
+<dt><dfn><a href="glossary/g/generation.html">Generation</a></dfn></dt><dd>A managed software and configuration selection, with boundaries.</dd>
+<dt><dfn><a href="glossary/r/rollback.html">Rollback</a></dfn></dt><dd>A return to a known earlier state through its recovery procedure.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Separate software from your work</h2>
+<p><strong>Goal:</strong> you will be able to distinguish a saved data copy from a return to an earlier software selection.</p>
+
+
+<p><strong>Before you start:</strong> read <a href="systems/storage/hierarchy.html?level=1">Files and folders</a>. This exercise writes only in a new temporary <a href="glossary/d/directory.html">directory</a>. It makes ordinary copies; it creates no snapshot or software generation.</p>
+<aside class="first-time"><p>Open a terminal and keep it open for this section. Type <a href="glossary/c/command.html">commands</a> without the leading <code>$</code>. Copying or writing a file usually prints nothing on success. Stop if making or entering the temporary directory fails; this exercise needs no administrator privileges.</p></aside>
+
+
+<p><a href="glossary/m/make.html">Make</a> and enter the exercise directory; these commands print nothing on success.</p>
+<pre data-risk="scratch">
+work=$(mktemp -d)
+cd "$work"
+</pre>
+<tam-sandbox
+  title="Try it: Explore printf output"
+  prompt="alex@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="plain"
+  goal="Explore printf output">
+  <tam-cmd match="printf &#x27;%s\n&#x27; before &gt; note.txt" hint="Look for the value that answers the task."></tam-cmd>
+  <tam-cmd match="cp -- note.txt saved.txt"></tam-cmd>
+  <tam-cmd match="printf &#x27;%s\n&#x27; after &gt; note.txt"></tam-cmd>
+  <tam-cmd match="cat saved.txt note.txt" goal="true">
+    <out>before
+after</out>
+  </tam-cmd>
+  <tam-init>Try: printf '%s\n' before &gt; note.txt</tam-init>
+  <tam-hint after="1">Read the output and connect it to the task above.</tam-hint>
+  <tam-hint after="2">The output is fixed teaching data; compare it with the command.</tam-hint>
+  <tam-fallback>Try printf '%s\n' before &gt; note.txt (or type help).</tam-fallback>
+</tam-sandbox>
+<p>The sandbox shows fixed sample output; it does not read or change your system.</p>
+<h3>What just happened</h3>
+<ol>
+<li>You saved a separate copy before editing a file.</li>
+<li>The second write changed only <code>note.txt</code>; the copy kept the earlier text.</li>
+<li>No application version changed. Data and software have different histories.</li>
+</ol>
+
+<h3>Try it</h3>
+<p>Restore the exercise note from its saved copy, then read it.</p>
+<details class="solution">
+<tam-sandbox
+  title="Try it: Explore cp output"
+  prompt="alex@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="plain"
+  goal="Explore cp output">
+  <tam-cmd match="cp -- saved.txt note.txt" hint="Look for the value that answers the task."></tam-cmd>
+  <tam-cmd match="cat note.txt" goal="true">
+    <out>before</out>
+  </tam-cmd>
+  <tam-init>Try: cp -- saved.txt note.txt</tam-init>
+  <tam-hint after="1">Read the output and connect it to the task above.</tam-hint>
+  <tam-hint after="2">The output is fixed teaching data; compare it with the command.</tam-hint>
+  <tam-fallback>Try cp -- saved.txt note.txt (or type help).</tam-fallback>
+</tam-sandbox>
+
+</details>
+
+<h3>If it goes wrong</h3>
+<dl>
+<dt>cannot stat 'saved.txt'</dt>
+<dd>The copy is missing or you are in a different directory. Check <code>pwd</code> and <code>ls</code>; do not restore a real document to complete the exercise.</dd>
+<dt>Permission denied</dt>
+<dd>Stop and check that you entered your own new temporary directory.</dd>
+</dl>
+
+<aside class="tamlinux">
+<p>Product delivery and return use the recorded Tamlinux source-install stage (or prior bundle on transitional hosts) on the developer&apos;s instruction for the exact candidate. Mutable data needs its own recovery procedure.</p>
+</aside>
+
+<h3>Clean up</h3>
+<pre data-risk="scratch">
+rm -- note.txt saved.txt
+cd /tmp
+rmdir -- "$work"
+</pre>
+
+<section class="quiz">
+<h3>Check yourself</h3>
+<details class="q"><summary><i>Will yesterday's application necessarily restore yesterday's document?</i></summary>
+<p>No. Identify the document's own recovery source and preserve later edits before overwriting it.</p></details>
+<details class="q"><summary><i>Can a snapshot on the same drive replace an external backup?</i></summary>
+<p>No. Drive failure can destroy both the working data and its snapshot.</p></details>
+</section>
+
+<h3>Explore this with a sandbox</h3>
+<tam-sandbox
+  title="Try it: Inspect the sample for findmnt --noheadings --output TARGET,FS"
+  prompt="alex@tamlinux:~ $ "
+  cwd="/home/alex" lesson="plain"
+  goal="Inspect the sample for findmnt --noheadings --output TARGET,FSTYPE,FSROOT --target /">
+<tam-cmd match="findmnt --noheadings --output TARGET,FSTYPE,FSROOT --target /" goal="true" hint="Read the labels and connect each value to the task.">
+    <out>/ btrfs /@</out>
+  </tam-cmd>
+  <tam-init>Try: findmnt --noheadings --output TARGET,FSTYPE,FSROOT --target /</tam-init>
+  <tam-hint after="1">Read the output labels before comparing values.</tam-hint>
+  <tam-hint after="2">The sandbox uses fixed sample data, not your machine.</tam-hint>
+  <tam-fallback>Try findmnt --noheadings --output TARGET,FSTYPE,FSROOT --target / (or type help).</tam-fallback>
+</tam-sandbox>
+<p>The output is fixed sample data; the sandbox does not inspect or change your system.</p>
+</section>
+
+<section data-level="expert">
+<h2>Prove what the restored system selects</h2>
+<p><strong>Reference:</strong> <a href="glossary/b/btrfs.html">Btrfs</a> snapshots initially share extents, need metadata space and do not recursively capture nested subvolumes. Software recovery and application-data consistency remain distinct concerns.</p>
+
+<h3>How it works</h3>
+<p>A Btrfs mount can select a named subvolume with <code>subvol=</code> or an ID with <code>subvolid=</code>. Setting the default subvolume does not override explicit selection. Reconcile boot parameters, mounts, subvolume IDs and kernel/module versions before proposing a repair.</p>
+
+<h3>Illustrative reference</h3>
+
+
+<h3>Why Tamlinux records the assembly</h3>
+<p>The <cite data-ref="deployment"><a href="bibliography/deployment.html">deployment contract</a></cite>
+ties candidates to revisions and installed outputs and retains the previous package/generation. The retained source-install recovery tool (or <code>tam-deploy</code> on transitional bundle hosts) restores the recorded previous stage.</p>
+
+<h3>Sources</h3>
+<ul>
+<li><a href="https://btrfs.readthedocs.io/en/latest/btrfs-subvolume.html">Btrfs subvolume manual (online)</a></li>
+<li><a href="man:btrfs(5)">btrfs(5)</a></li>
+<li><a href="https://github.com/greenermoose/tamlinux-packages/blob/dev/docs/deployment.md">Deployment contract (online)</a></li>
+</ul>
+
+<section class="quiz">
+<h3>Check yourself</h3>
+<details class="q open"><summary>Why might changing the default subvolume leave the next boot unchanged?</summary>
+<p>An explicit subvol or subvolid option can still select another root. Trace actual boot and mount configuration.</p></details>
+</section>
+</section>
+
+<h2>Next</h2><p><a href="systems/recovery/checkpoint.html">Checkpoints and rollback points</a></p>
+<h2>Related</h2><ul><li><a href="systems/recovery/recovery.html">Emergency recovery</a></li><li><a href="systems/maintenance/index.html">System maintenance</a></li></ul>
+</body>
+</html>

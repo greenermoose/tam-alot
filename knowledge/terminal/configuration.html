@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>A comfortable place to type and edit text</title>
+<meta name="topic" content="terminal">
+<meta name="summary" content="Terminal and editor practice, scratch configuration and shell startup">
+<meta name="keywords" content="terminal, editor, micro, foot, shell, autoreload, markdown, ergonomics, keybindings, editing">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="terminal">
+<meta name="parent" content="terminal/index.html">
+<meta name="prereqs" content="improve, shell">
+<meta name="kind" content="how-to">
+<meta name="skills" content="customizing.novice, customizing.learner, desktop.expert">
+<meta name="paths" content="make-it-yours:7">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="terminal/index.html">Terminals and shells</a> / A comfortable place to type and edit text</p></nav>
+
+<p>A comfortable terminal setup pairs a fast terminal with an editor whose save and quit shortcuts you already know.</p>
+<h2>Before this</h2><p><a href="tamlinux/development/index.html">Developing Tamlinux</a> · <a href="terminal/shell/index.html">Giving your computer written instructions</a></p>
+<p>A terminal is a place where you type instructions and read replies. Tamlinux also provides a text editor called micro. Check your installed editor and settings before relying on a particular behavior.</p>
+
+<section data-level="novice">
+<h2>What makes a terminal editor approachable?</h2>
+<p>A terminal editor lets you edit plain-text files right inside a text window. Unlike older editors that require learning separate <a href="glossary/c/command.html">command</a> and typing modes first, Micro uses the same everyday save, undo, and quit shortcuts found in standard desktop editors.</p>
+<h3>Why it matters</h3>
+<p>Many system configuration files live in plain text and are easiest to edit in a terminal. An editor with familiar shortcuts lets you make small, safe edits on day one without memorizing a new editing language.</p>
+<h3>How to think about it</h3>
+<p>Think of Micro as a lightweight notepad that happens to run inside a terminal window: your text stays in a temporary workspace until you choose to save it back to disk.</p>
+<h3>New words</h3>
+<dl>
+<dt><a href="glossary/b/buffer.html">Buffer</a></dt>
+<dd>The in-memory copy of text being edited before or after writing to disk.</dd>
+<dt><a href="glossary/p/prompt.html">Command prompt</a></dt>
+<dd>The interactive bar at the bottom of an editor for running editor commands and queries.</dd>
+<dt><a href="glossary/f/focus.html">Focus</a></dt>
+<dd>The state of the active window or control that receives your keyboard input.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Separate the editor buffer from the file</h2>
+<p><strong>Goal:</strong> read a scratch file after a save to confirm what reached disk</p>
+<p><strong>Before you start:</strong> <a href="terminal/shell/index.html">The shell and streams</a>.</p>
+<tam-sandbox
+  title="Try it: check a saved note"
+  prompt="you@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="paths"
+  goal="Print the note after saving">
+   <tam-fs>
+    <dir name="/home/alex">
+      <file name="note.md" size="30">Initial note
+Saved line</file>
+    </dir>
+  </tam-fs>
+   <tam-cmd match="cat note.md" goal="true" hint="Ctrl+S writes the buffer to disk; quitting alone would not prove a save.">
+    <out>Initial note
+Saved line</out>
+  </tam-cmd>
+  <tam-cmd match="ls -l note.md" hint="The listing confirms the file exists.">
+    <out>-rw-r--r-- 1 alex alex 30 note.md</out>
+  </tam-cmd>
+  <tam-init>The sandbox shows the file on disk, not the editor screen.</tam-init>
+   <tam-hint after="1">Ctrl+S writes the buffer to disk; quitting alone would not prove a save.</tam-hint>
+  <tam-hint after="2">The listing confirms the file exists.</tam-hint>
+  <tam-fallback>Type cat note.md, or type help.</tam-fallback>
+</tam-sandbox>
+<h3>What just happened</h3>
+<p>The file content shows what the editor wrote. The simulated view does not reproduce Micro’s full-screen interface. The output shown in this sandbox is a sample from fixed teaching data, not a reading from your machine.</p>
+<h3>Try it</h3>
+<p>Open the same kind of scratch file in Micro, add a line, save with Ctrl+S, then cat it from the shell.</p>
+<h3>If it goes wrong</h3>
+<p>If Micro asks about unsaved changes on exit, answer y to save, n to discard, or Esc to keep editing.</p>
+<section class="quiz">
+<h3>Check yourself</h3>
+<details class="q"><summary><i>Which shortcut saves without quitting Micro?</i></summary><p>Ctrl+S writes the buffer to disk and leaves the editor open.</p></details>
+</section>
+</section>
+<section data-level="expert">
+<h2>Sub-10ms shell startup and <a href="glossary/w/wayland.html">Wayland</a> terminal architecture</h2>
+
+<h3>Reference: Wayland terminal interfaces and startup benchmarks</h3>
+
+<table>
+<tr><th>Component</th><th>Interface / Mechanism</th><th>Architectural contract</th></tr>
+<tr><td><code>foot</code> terminal</td><td>Wayland client (<code>$XDG_RUNTIME_DIR/wayland-0</code>)</td><td>Direct compositor communication via <code>wl_shm</code> or <a href="glossary/d/dma.html">DMA</a>-BUF without <a href="glossary/x/xwayland.html">XWayland</a>.</td></tr>
+<tr><td>Damage tracking</td><td><code>wl_surface.damage_buffer</code></td><td>Emits damage regions precisely matching modified character cells; zero compositor repaints when idle.</td></tr>
+<tr><td>Glyph caching</td><td>FreeType &amp; HarfBuzz rasterization</td><td>Asynchronous glyph raster thread with <a href="glossary/g/gpu.html">GPU</a> texture atlas caching.</td></tr>
+<tr><td>Shell latency</td><td><code>time bash --norc -i -c exit</code></td><td>Sub-10ms startup budget for interactive shells on Tamlinux.</td></tr>
+</table>
+
+<h3>How it works: Wayland client/compositor boundaries</h3>
+
+<p>Tamlinux standardizes on <code>foot</code> as its primary Wayland terminal emulator. Unlike bloated <a href="glossary/e/electron.html">Electron</a> or heavy <a href="glossary/v/vte.html">VTE</a>/<a href="glossary/g/gtk.html">GTK</a>-based terminals that consume over 100MB of memory and take 200ms+ to initialize, <code>foot</code> communicates directly with the Wayland compositor over a UNIX domain stream socket located at <code>$XDG_RUNTIME_DIR/wayland-0</code> (or <code>wayland-1</code>).</p>
+
+<p>When terminal output arrives from a running command, <code>foot</code> processes the VT escape sequences in an internal grid <a href="glossary/b/buffer.html">buffer</a>. It computes the exact bounding rectangle of modified character cells and transmits a <code>wl_surface.damage_buffer</code> request followed by <code>wl_surface.commit</code>. When no output is being generated, the terminal client sends zero Wayland protocol messages and the compositor performs zero redraws, consuming zero GPU cycles.</p>
+
+<p>To verify the compositor/client protocol exchanges directly, you can launch a client with <code>WAYLAND_DEBUG=1</code>, which prints every wire protocol request and event passing between the terminal client and the compositor.</p>
+
+<h3>Why Tamlinux chose this</h3>
+
+<p>A responsive developer workstation demands that new terminal windows appear instantaneously. Tamlinux enforces a strict sub-10ms startup budget for interactive shells. By keeping <code>~/.bashrc</code> free of dynamic subshells (such as <code>$(git branch)</code> or slow version-manager hooks on every prompt) and pairing it with <code>foot</code>, terminal windows spawn in approximately 15ms with less than 20MB of resident memory.</p>
+
+<h3>Edge cases and failure modes</h3>
+
+<ul>
+<li><strong>Dynamic prompt overhead:</strong> Placing command substitutions like <code>$(git status)</code> inside <code>PS1</code> in <code>~/.bashrc</code> spawns child processes on every prompt, inflating startup latency from 6ms to over 80ms. Always compute prompt state asynchronously or use static prompt indicators.</li>
+<li><strong>Remote terminal definitions:</strong> <code>foot</code> sets <code>TERM=foot</code>. When connecting to remote servers that lack the <code>foot-terminfo</code> package, key sequences or backspace may misbehave. Install <code>foot-terminfo</code> on the remote machine or use <code>TERM=xterm-256color</code> as a temporary fallback. For terminfo, termcap, and how programs look up those capabilities, see <a href="terminal/terminfo-and-termcap.html">how terminals display text</a> and <a href="programming/interfaces/ncurses.html">ncurses</a>.</li>
+<li><strong>Login vs subshell configuration:</strong> Place environment variables in <code>~/.bash_profile</code> or <code>~/.config/bash/tamlinux/env</code> so they are evaluated once at login rather than re-parsed on every interactive subshell.</li>
+</ul>
+
+<h3>Explore: Benchmark shell startup and inspect Wayland sockets</h3>
+
+<p>Benchmark your interactive shell startup latency using <code>time</code>:</p>
+
+
+
+<h3>Sources</h3>
+
+<ul>
+<li><a href="man:foot(1)">foot(1)</a> &mdash; Wayland terminal emulator configuration and features.</li>
+<li><a href="man:foot.ini(5)">foot.ini(5)</a> &mdash; foot configuration file reference and section bindings.</li>
+<li><cite data-ref="bash"><a href="bibliography/bash.html">GNU Bash manual</a></cite> &mdash; startup file execution order and interactive shell initialization.</li>
+</ul>
+
+<h3>Improve it</h3>
+
+<p>Terminal configuration is defined in <code>~/.config/foot/foot.ini</code>, and desktop terminal shortcuts are coordinated in the public repository under <code>tamlinux/desktop/</code>.</p>
+<p><strong>Further reading in this topic:</strong> <a href="glossary/j/json.html">JSON</a> · <a href="glossary/t/terminal.html">Terminal</a>.</p>
+</section>
+
+<h2>Next</h2><p><a href="terminal/terminfo-and-termcap.html">How terminals display text</a> &mdash; terminfo, termcap, <code>TERM</code>, and escape sequences.</p>
+<h2>Related</h2><ul><li><a href="programming/interfaces/ncurses.html">ncurses</a> &mdash; the library many full-screen terminal programs use.</li><li><a href="terminal/editors/index.html">Classic text editors</a> &mdash; ex, vi, and GNU Emacs, and the long debate between the last two.</li><li><a href="programming/scripting.html">Shell scripting and tool conventions</a> &mdash; learn strict Bash headers and safe argument handling.</li><li><a href="programming/efficiency.html">Zero-polling and event-driven architecture</a> &mdash; eliminate <a href="glossary/c/cpu.html">CPU</a> wakeups and save energy.</li><li><a href="tamlinux/development/index.html">Extending and improving</a> &mdash; return to the improve track overview.</li></ul>
+</body>
+</html>

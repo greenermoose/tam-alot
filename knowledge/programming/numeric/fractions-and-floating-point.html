@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Fractions, decimals and floating point</title>
+<meta name="kind" content="tutorial">
+<meta name="skills" content="algorithms.novice, algorithms.learner, algorithms.expert">
+<meta name="topic" content="fractions-and-floating-point">
+<meta name="summary" content="Represent decimal numbers and fractions in binary memory with fixed point, floating point and exact decimal formats.">
+<meta name="keywords" content="fractions, decimal, binary fraction, fixed point, floating point, IEEE 754, scientific notation, rounding, BCD, precision">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="programming">
+<meta name="parent" content="programming/numeric/index.html">
+<meta name="prereqs" content="integer-representation">
+<meta name="paths" content="numeric-systems:3">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="programming/index.html">Programming</a> / <a href="programming/numeric/index.html">Numbers in computers</a> / Fractions, decimals and floating point</p></nav>
+
+<p>Computers can store fractions with a fixed decimal point, with floating point, or as exact ratios. Each choice trades range, precision and speed.</p>
+
+<section data-level="novice">
+<h2>Bits below the point</h2>
+<p>In <a href="glossary/f/fixed-point.html">fixed point</a>, a set number of bits sit after the point. In <a href="glossary/f/floating-point.html">floating point</a>, an <a href="glossary/e/exponent.html">exponent</a> moves the point, much like scientific notation.</p>
+<h3>Why it matters</h3>
+<p>Fixed point is predictable but has a narrow range. Floating point covers huge and tiny values but can round in surprising ways.</p>
+<h3>How to think about it</h3>
+<p>Fixed point is a ruler marked in millimetres. Floating point is a label that says how big the marks are for this particular <a href="glossary/m/measurement.html">measurement</a>.</p>
+</section>
+
+<section data-level="learner">
+<h2>See a rounding surprise</h2>
+<p><strong>Goal:</strong> explain why <code>0.1 + 0.2</code> is not stored as exactly <code>0.3</code>.</p>
+<tam-sandbox
+  title="Try it: inspect a floating-point sum"
+  prompt="you@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="plain"
+  goal="Show the sample sum of 0.1 and 0.2">
+  <tam-fs>
+<dir name="/home/alex"></dir>
+  </tam-fs>
+    <tam-cmd match="python3 -c &quot;print(0.1 + 0.2)&quot;" goal="true" hint="Correct: binary floating point cannot store 0.1 exactly.">
+      <out>0.30000000000000004</out>
+    </tam-cmd>
+    <tam-cmd match="python3 -c &quot;print(format(0.1, &#x27;.20f&#x27;))&quot;" hint="The stored value is close to, but not exactly, one tenth.">
+      <out>0.10000000000000000555</out>
+    </tam-cmd>
+    <tam-cmd match="python3 -c &quot;from fractions import Fraction; print(Fraction(13,32))&quot;" hint="An exact ratio keeps numerator and denominator instead.">
+      <out>13/32</out>
+    </tam-cmd>
+  <tam-init>Try: python3 -c "print(0.1 + 0.2)"</tam-init>
+  <tam-hint after="1">The other two sample commands show the stored value and an exact fraction.</tam-hint>
+  <tam-fallback>Try the printed python3 sample command, or type help.</tam-fallback>
+</tam-sandbox>
+
+<h3>What just happened</h3>
+<p>Binary floating point stores a <a href="glossary/s/significand.html">significand</a> and exponent. Common decimal fractions such as 0.1 have no exact finite binary form, so the sum lands a little above 0.3. All output lines are samples from a Python interpreter; the sandbox does not run Python.</p>
+<h3>Try it</h3>
+<p>Predict what <code>Fraction(1,10) + Fraction(2,10)</code> gives: <code>3/10</code> exactly, because rational arithmetic keeps the ratio instead of rounding to a binary float.</p>
+<h3>If it goes wrong</h3>
+<dl>
+<dt>The sandbox did not run Python.</dt><dd>Only the three sample commands are scripted. Use a real interpreter to experiment further.</dd>
+<dt>I expected 0.3.</dt><dd>That is the decimal ideal. The binary stored value is slightly different.</dd>
+</dl>
+<section class="quiz">
+<h3>Check yourself</h3>
+<p>Decide your answer before you reveal it.</p>
+<details class="q">
+<summary><i>Why is 0.1 not exact in binary?</i></summary>
+<p>Its exact value needs a repeating binary fraction, but a float has finitely many significand bits.</p>
+</details>
+<details class="q">
+<summary><i>When might fixed point be preferable?</i></summary>
+<p>When the range is known and predictable rounding matters more than covering huge magnitudes.</p>
+</details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>Reference: representations</h2>
+<h3>Reference</h3>
+<table>
+<tr><th>Format</th><th>Strengths</th><th>Limits</th></tr>
+<tr><td>Fixed point</td><td>Fast, predictable steps</td><td>Fixed range and resolution</td></tr>
+<tr><td><a href="glossary/i/ieee-754.html">IEEE 754</a> float</td><td>Huge dynamic range</td><td>Rounding, <a href="glossary/s/subnormal.html">subnormals</a>, <a href="glossary/n/nan.html">NaN</a></td></tr>
+<tr><td>Rational</td><td>Exact ratios</td><td>Growing numerator and denominator</td></tr>
+<tr><td>Chosen-precision float (<a href="glossary/m/mpfr.html">MPFR</a>)</td><td>Correct rounding at any width</td><td>Precision carried per value</td></tr>
+<tr><td><a href="glossary/b/bcd.html">BCD</a></td><td>Human-readable decimals</td><td>Wastes bit patterns</td></tr>
+</table>
+<h3>How it works</h3>
+<p>A binary float is roughly sign &times; significand &times; 2<sup>exponent</sup>. <a href="glossary/r/rounding.html">Rounding</a> occurs whenever the exact result needs more bits than the format holds. Overflow and <a href="glossary/u/underflow.html">underflow</a> move results outside the representable range.</p>
+<h3>Edge cases and failure modes</h3>
+<ul>
+<li>Comparing floats for equality is fragile after arithmetic.</li>
+<li>Catastrophic cancellation loses digits when nearby values are subtracted.</li>
+<li>Subnormal handling varies with hardware and compiler settings.</li>
+<li>Decimal types help with money but still need defined rounding rules.</li>
+</ul>
+<h3>Sources</h3>
+<p><a href="programming/numeric/integers.html">Whole numbers in binary memory</a>; <a href="glossary/p/precision.html">Precision</a>; <a href="glossary/q/quantization.html">Quantization</a>.</p>
+
+<h3>Related reading</h3>
+<p>Follow these links for definitions, sources and onward steps: <a href="programming/numeric/integers.html?level=2">whole numbers in binary memory</a>, <a href="programming/numeric/analog-and-digital.html?level=2">analog values and digital approximations</a>, <a href="glossary/numeric/8-bit.html">8-bit</a>, <a href="glossary/s/scientific-notation.html">scientific notation</a>, <a href="glossary/o/overflow.html">Overflow</a>, <a href="bibliography/index.html">bibliography</a>, <a href="programming/numeric/analog-and-digital.html">Analog values and digital approximations</a>, <a href="programming/numeric/fast-numerical-computing.html">Fast numerical computing</a>, <a href="paths/numeric-systems.html">Numbers and how computers use them</a>.</p>
+</section>
+
+<h2>Where next</h2>
+<ul>
+<li><a href="programming/numeric/analog-and-digital.html">Analog values and digital approximations</a> &mdash; see how measurements become bit patterns.</li>
+<li><a href="programming/numeric/fast-numerical-computing.html">Fast numerical computing</a> &mdash; do large amounts of this arithmetic efficiently.</li>
+</ul>
+<h2>See also</h2>
+<ul>
+<li><a href="paths/numeric-systems.html">Numbers and how computers use them</a> &mdash; the five-stage path.</li>
+<li><a href="glossary/q/quantization.html">Quantization</a> &mdash; the same rounding idea in signal conversion.</li>
+<li><a href="programming/numeric/math-libraries.html">Math libraries on Linux</a> &mdash; the GMP, MPFR, MPC, quad-float and decimal engines behind Linux calculators.</li>
+</ul>
+</body>
+</html>

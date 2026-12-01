@@ -1,0 +1,7794 @@
+{
+"algorithms/algorithm-analysis.html": [
+4,
+"2026-11-26 00:10"
+],
+"algorithms/factoring-algorithms.html": [
+3,
+"2026-11-25 08:45"
+],
+"algorithms/fast-fourier-transform.html": [
+4,
+"2026-11-25 08:45"
+],
+"algorithms/ffmpeg.html": [
+4,
+"2026-11-26 00:10"
+],
+"algorithms/fourier-transforms.html": [
+4,
+"2026-11-26 00:10"
+],
+"algorithms/index.html": [
+4,
+"2026-11-26 00:10"
+],
+"algorithms/llm-algorithms.html": [
+4,
+"2026-11-26 00:10"
+],
+"algorithms/measuring-performance.html": [
+4,
+"2026-11-26 00:10"
+],
+"algorithms/sorting-algorithms.html": [
+4,
+"2026-11-26 00:10"
+],
+"algorithms/space-complexity.html": [
+4,
+"2026-11-26 00:10"
+],
+"algorithms/time-complexity.html": [
+4,
+"2026-11-26 00:10"
+],
+"bibliography/adisa.html": [
+1,
+"2026-11-30 11:21"
+],
+"bibliography/adobe-type-notes.html": [
+1,
+"2026-11-28 08:43"
+],
+"bibliography/android-docs.html": [
+1,
+"2026-11-24 18:49"
+],
+"bibliography/apns.html": [
+1,
+"2026-11-25 21:45"
+],
+"bibliography/apple-docs.html": [
+1,
+"2026-11-24 18:49"
+],
+"bibliography/application-programmer-reading-list.html": [
+4,
+"2026-11-26 00:10"
+],
+"bibliography/atkinson-hyperlegible.html": [
+1,
+"2026-11-28 08:43"
+],
+"bibliography/bash.html": [
+4,
+"2026-11-26 00:10"
+],
+"bibliography/bell-lapadula.html": [
+3,
+"2026-11-24 09:04"
+],
+"bibliography/bimi-group.html": [
+1,
+"2026-11-25 21:11"
+],
+"bibliography/blancco.html": [
+1,
+"2026-11-30 11:21"
+],
+"bibliography/blue-angel.html": [
+1,
+"2026-11-26 07:19"
+],
+"bibliography/boneh-shoup.html": [
+4,
+"2026-11-26 00:10"
+],
+"bibliography/bringhurst-elements.html": [
+1,
+"2026-11-28 08:43"
+],
+"bibliography/britannica-gutenberg.html": [
+1,
+"2026-11-28 08:43"
+],
+"bibliography/cassandra-docs.html": [
+2,
+"2026-11-26 00:10"
+],
+"bibliography/chip-manufacturing.html": [
+1,
+"2026-11-26 07:19"
+],
+"bibliography/clipboard-manager-spec.html": [
+1,
+"2026-11-28 11:57"
+],
+"bibliography/coreutils.html": [
+3,
+"2026-11-24 09:04"
+],
+"bibliography/cs-reading-list.html": [
+4,
+"2026-11-26 00:10"
+],
+"bibliography/css-fonts-4.html": [
+1,
+"2026-11-28 08:43"
+],
+"bibliography/cta-861.html": [
+3,
+"2026-11-24 09:04"
+],
+"bibliography/dban.html": [
+1,
+"2026-11-30 11:21"
+],
+"bibliography/deployment.html": [
+4,
+"2026-11-24 09:04"
+],
+"bibliography/display-materials.html": [
+1,
+"2026-11-26 07:19"
+],
+"bibliography/drm-kms.html": [
+4,
+"2026-11-26 00:10"
+],
+"bibliography/e-stewards.html": [
+1,
+"2026-11-26 07:19"
+],
+"bibliography/ecma-262.html": [
+2,
+"2026-11-24 09:04"
+],
+"bibliography/ecma-48.html": [
+3,
+"2026-11-24 09:04"
+],
+"bibliography/electron-docs.html": [
+2,
+"2026-11-24 09:04"
+],
+"bibliography/energy-star-specs.html": [
+1,
+"2026-11-26 07:19"
+],
+"bibliography/epa-decabde.html": [
+1,
+"2026-11-26 07:19"
+],
+"bibliography/epa-pcbs.html": [
+1,
+"2026-11-26 07:19"
+],
+"bibliography/epeat-criteria.html": [
+1,
+"2026-11-26 07:19"
+],
+"bibliography/esd-standards.html": [
+1,
+"2026-11-26 07:19"
+],
+"bibliography/eu-batteries-regulation.html": [
+1,
+"2026-11-26 07:19"
+],
+"bibliography/eu-ecodesign.html": [
+1,
+"2026-11-26 07:19"
+],
+"bibliography/eu-repair-directive.html": [
+1,
+"2026-11-26 07:19"
+],
+"bibliography/fcm.html": [
+1,
+"2026-11-25 21:45"
+],
+"bibliography/fischer-history-writing.html": [
+1,
+"2026-11-28 08:43"
+],
+"bibliography/fontconfig-manual.html": [
+1,
+"2026-11-28 08:43"
+],
+"bibliography/fonttools-docs.html": [
+1,
+"2026-11-28 08:43"
+],
+"bibliography/freedesktop-standards.html": [
+2,
+"2026-11-26 00:10"
+],
+"bibliography/freetype-docs.html": [
+1,
+"2026-11-28 08:43"
+],
+"bibliography/global-ewaste-monitor.html": [
+1,
+"2026-11-26 07:19"
+],
+"bibliography/gnome-docs.html": [
+1,
+"2026-11-24 18:49"
+],
+"bibliography/gnu-emacs.html": [
+3,
+"2026-11-24 09:04"
+],
+"bibliography/graphite-docs.html": [
+1,
+"2026-11-28 08:43"
+],
+"bibliography/graphql-spec.html": [
+2,
+"2026-11-26 00:10"
+],
+"bibliography/grep.html": [
+3,
+"2026-11-24 09:04"
+],
+"bibliography/gsma-rcc07.html": [
+1,
+"2026-11-25 21:45"
+],
+"bibliography/gsma-rcc16.html": [
+1,
+"2026-11-25 21:45"
+],
+"bibliography/gsma-rcs-up.html": [
+1,
+"2026-11-25 21:45"
+],
+"bibliography/harfbuzz-manual.html": [
+1,
+"2026-11-28 08:43"
+],
+"bibliography/hbase-docs.html": [
+2,
+"2026-11-26 00:10"
+],
+"bibliography/hdfs-design.html": [
+2,
+"2026-11-26 00:10"
+],
+"bibliography/hdmi-spec.html": [
+3,
+"2026-11-24 09:04"
+],
+"bibliography/icccm.html": [
+1,
+"2026-11-28 11:57"
+],
+"bibliography/ieee-2883.html": [
+1,
+"2026-11-30 11:21"
+],
+"bibliography/ieee-802-3an.html": [
+3,
+"2026-11-24 09:04"
+],
+"bibliography/index.html": [
+23,
+"2026-11-28 11:57"
+],
+"bibliography/ipc-standards.html": [
+1,
+"2026-11-26 07:19"
+],
+"bibliography/iso-14001.html": [
+1,
+"2026-11-26 07:19"
+],
+"bibliography/iso-14040-14044.html": [
+1,
+"2026-11-26 07:19"
+],
+"bibliography/iso-32000-1.html": [
+1,
+"2026-11-28 08:43"
+],
+"bibliography/iso-8859-1.html": [
+3,
+"2026-11-24 09:04"
+],
+"bibliography/iso-iec-10646.html": [
+1,
+"2026-11-28 08:43"
+],
+"bibliography/iso-iec-21031.html": [
+3,
+"2026-11-24 09:04"
+],
+"bibliography/iso-iec-9899.html": [
+4,
+"2026-11-26 13:38"
+],
+"bibliography/itu-e164.html": [
+1,
+"2026-11-25 21:45"
+],
+"bibliography/itu-e212.html": [
+1,
+"2026-11-25 21:45"
+],
+"bibliography/jargon-file.html": [
+2,
+"2026-11-24 09:04"
+],
+"bibliography/journalctl.html": [
+2,
+"2026-11-24 09:04"
+],
+"bibliography/kafka-docs.html": [
+2,
+"2026-11-26 00:10"
+],
+"bibliography/katz-lindell.html": [
+3,
+"2026-11-24 09:04"
+],
+"bibliography/kbd-source.html": [
+1,
+"2026-11-28 08:43"
+],
+"bibliography/kde-docs.html": [
+1,
+"2026-11-24 18:49"
+],
+"bibliography/killdisk.html": [
+1,
+"2026-11-30 11:21"
+],
+"bibliography/kmscon-readme.html": [
+1,
+"2026-11-28 08:43"
+],
+"bibliography/linux-api.html": [
+5,
+"2026-11-26 00:10"
+],
+"bibliography/linux-fbcon.html": [
+1,
+"2026-11-28 08:43"
+],
+"bibliography/matrix-spec.html": [
+1,
+"2026-11-25 21:45"
+],
+"bibliography/mdn-indexeddb.html": [
+2,
+"2026-11-26 00:10"
+],
+"bibliography/mdn-web-docs.html": [
+2,
+"2026-11-24 09:04"
+],
+"bibliography/met-origins-writing.html": [
+1,
+"2026-11-28 08:43"
+],
+"bibliography/mongodb-docs.html": [
+2,
+"2026-11-26 00:10"
+],
+"bibliography/mysql-reference.html": [
+2,
+"2026-11-26 00:10"
+],
+"bibliography/nist-800-63b.html": [
+1,
+"2026-11-25 21:45"
+],
+"bibliography/nist-800-88.html": [
+2,
+"2026-11-30 11:21"
+],
+"bibliography/nist-fips-180-4.html": [
+3,
+"2026-11-24 09:04"
+],
+"bibliography/nist-fips-202.html": [
+3,
+"2026-11-24 09:04"
+],
+"bibliography/nist-pqc.html": [
+3,
+"2026-11-24 09:04"
+],
+"bibliography/node-docs.html": [
+2,
+"2026-11-24 09:04"
+],
+"bibliography/oecd-minerals.html": [
+1,
+"2026-11-26 07:19"
+],
+"bibliography/off-iso-iec-14496-22.html": [
+1,
+"2026-11-28 08:43"
+],
+"bibliography/opentype-color.html": [
+1,
+"2026-11-28 08:43"
+],
+"bibliography/opentype-spec.html": [
+1,
+"2026-11-28 08:43"
+],
+"bibliography/osc52.html": [
+1,
+"2026-11-28 11:57"
+],
+"bibliography/pacman.html": [
+3,
+"2026-11-26 00:10"
+],
+"bibliography/pango-docs.html": [
+1,
+"2026-11-28 08:43"
+],
+"bibliography/parquet-docs.html": [
+2,
+"2026-11-26 00:10"
+],
+"bibliography/posix-shell.html": [
+3,
+"2026-11-24 09:04"
+],
+"bibliography/posix-vi.html": [
+3,
+"2026-11-24 09:04"
+],
+"bibliography/postgresql-docs.html": [
+2,
+"2026-11-26 00:10"
+],
+"bibliography/qt-docs.html": [
+1,
+"2026-11-24 18:49"
+],
+"bibliography/r2v3.html": [
+1,
+"2026-11-26 07:19"
+],
+"bibliography/reach-regulation.html": [
+1,
+"2026-11-26 07:19"
+],
+"bibliography/real-time-rendering.html": [
+3,
+"2026-11-24 09:04"
+],
+"bibliography/rfc-1939.html": [
+1,
+"2026-11-25 21:11"
+],
+"bibliography/rfc-2045.html": [
+1,
+"2026-11-25 21:11"
+],
+"bibliography/rfc-2505.html": [
+1,
+"2026-11-25 21:11"
+],
+"bibliography/rfc-3207.html": [
+1,
+"2026-11-25 21:11"
+],
+"bibliography/rfc-5321.html": [
+1,
+"2026-11-25 21:11"
+],
+"bibliography/rfc-5322.html": [
+1,
+"2026-11-25 21:11"
+],
+"bibliography/rfc-5598.html": [
+1,
+"2026-11-25 21:11"
+],
+"bibliography/rfc-5782.html": [
+1,
+"2026-11-25 21:11"
+],
+"bibliography/rfc-6376.html": [
+1,
+"2026-11-25 21:11"
+],
+"bibliography/rfc-6409.html": [
+1,
+"2026-11-25 21:11"
+],
+"bibliography/rfc-6531.html": [
+1,
+"2026-11-25 21:11"
+],
+"bibliography/rfc-6647.html": [
+1,
+"2026-11-25 21:11"
+],
+"bibliography/rfc-6698.html": [
+1,
+"2026-11-25 21:11"
+],
+"bibliography/rfc-7208.html": [
+1,
+"2026-11-25 21:11"
+],
+"bibliography/rfc-7672.html": [
+1,
+"2026-11-25 21:11"
+],
+"bibliography/rfc-8314.html": [
+1,
+"2026-11-25 21:11"
+],
+"bibliography/rfc-8460.html": [
+1,
+"2026-11-25 21:11"
+],
+"bibliography/rfc-8461.html": [
+1,
+"2026-11-25 21:11"
+],
+"bibliography/rfc-8617.html": [
+1,
+"2026-11-25 21:11"
+],
+"bibliography/rfc-8620.html": [
+1,
+"2026-11-25 21:11"
+],
+"bibliography/rfc-8621.html": [
+1,
+"2026-11-25 21:11"
+],
+"bibliography/rfc-9051.html": [
+1,
+"2026-11-25 21:11"
+],
+"bibliography/rfc-9989.html": [
+1,
+"2026-11-25 21:11"
+],
+"bibliography/rfc4251-ssh.html": [
+4,
+"2026-11-26 00:10"
+],
+"bibliography/rfc5280-x509.html": [
+3,
+"2026-11-24 09:04"
+],
+"bibliography/rfc5869-hkdf.html": [
+3,
+"2026-11-24 09:04"
+],
+"bibliography/rfc6120.html": [
+1,
+"2026-11-25 21:45"
+],
+"bibliography/rfc6121.html": [
+1,
+"2026-11-25 21:45"
+],
+"bibliography/rfc6762-mdns.html": [
+4,
+"2026-11-26 00:10"
+],
+"bibliography/rfc6763-dns-sd.html": [
+4,
+"2026-11-26 00:10"
+],
+"bibliography/rfc768.html": [
+4,
+"2026-11-26 00:10"
+],
+"bibliography/rfc791.html": [
+4,
+"2026-11-26 00:10"
+],
+"bibliography/rfc8200.html": [
+4,
+"2026-11-26 00:10"
+],
+"bibliography/rfc8446-tls13.html": [
+4,
+"2026-11-26 00:10"
+],
+"bibliography/rfc9106-argon2.html": [
+4,
+"2026-11-26 00:10"
+],
+"bibliography/rfc9293.html": [
+4,
+"2026-11-26 00:10"
+],
+"bibliography/rfc9420.html": [
+1,
+"2026-11-25 21:45"
+],
+"bibliography/rohs-directive.html": [
+1,
+"2026-11-26 07:19"
+],
+"bibliography/saltzer-schroeder.html": [
+4,
+"2026-11-26 00:10"
+],
+"bibliography/schmandt-besserat-writing.html": [
+1,
+"2026-11-28 08:43"
+],
+"bibliography/setfont-man.html": [
+1,
+"2026-11-28 08:43"
+],
+"bibliography/shredos.html": [
+1,
+"2026-11-30 11:21"
+],
+"bibliography/signal-protocol.html": [
+1,
+"2026-11-25 21:45"
+],
+"bibliography/smpp.html": [
+1,
+"2026-11-25 21:45"
+],
+"bibliography/spark-docs.html": [
+2,
+"2026-11-26 00:10"
+],
+"bibliography/spec-3gpp-23-003.html": [
+1,
+"2026-11-25 21:45"
+],
+"bibliography/spec-3gpp-23-040.html": [
+1,
+"2026-11-25 21:45"
+],
+"bibliography/spec-3gpp-23-041.html": [
+1,
+"2026-11-25 21:45"
+],
+"bibliography/spec-3gpp-23-140.html": [
+1,
+"2026-11-25 21:45"
+],
+"bibliography/spec-3gpp-23-222.html": [
+1,
+"2026-11-25 21:45"
+],
+"bibliography/spec-3gpp-23-228.html": [
+1,
+"2026-11-25 21:45"
+],
+"bibliography/spec-3gpp-23-501.html": [
+1,
+"2026-11-25 21:45"
+],
+"bibliography/spec-3gpp-24-011.html": [
+1,
+"2026-11-25 21:45"
+],
+"bibliography/spec-3gpp-24-229.html": [
+1,
+"2026-11-25 21:45"
+],
+"bibliography/spec-3gpp-29-002.html": [
+1,
+"2026-11-25 21:45"
+],
+"bibliography/spec-3gpp-31-102.html": [
+1,
+"2026-11-25 21:45"
+],
+"bibliography/spec-3gpp-33-501.html": [
+1,
+"2026-11-25 21:45"
+],
+"bibliography/spec-3gpp-36-300.html": [
+1,
+"2026-11-25 21:45"
+],
+"bibliography/spec-3gpp-38-300.html": [
+1,
+"2026-11-25 21:45"
+],
+"bibliography/sqlite-docs.html": [
+2,
+"2026-11-26 00:10"
+],
+"bibliography/stockholm-convention.html": [
+1,
+"2026-11-26 07:19"
+],
+"bibliography/sysadmin-reading-list.html": [
+4,
+"2026-11-26 00:10"
+],
+"bibliography/system-programmer-reading-list.html": [
+4,
+"2026-11-26 00:10"
+],
+"bibliography/tco-certified.html": [
+1,
+"2026-11-26 07:19"
+],
+"bibliography/truetype-spec.html": [
+1,
+"2026-11-28 08:43"
+],
+"bibliography/unep-take-back.html": [
+1,
+"2026-11-26 07:19"
+],
+"bibliography/unicode-standard.html": [
+1,
+"2026-11-28 08:43"
+],
+"bibliography/usgs-minerals.html": [
+1,
+"2026-11-26 07:19"
+],
+"bibliography/vesa-displayport.html": [
+3,
+"2026-11-24 09:04"
+],
+"bibliography/vim.html": [
+2,
+"2026-11-24 09:04"
+],
+"bibliography/wayland-protocol.html": [
+2,
+"2026-11-26 00:10"
+],
+"bibliography/wcag.html": [
+3,
+"2026-11-24 09:04"
+],
+"bibliography/weee-directive.html": [
+1,
+"2026-11-26 07:19"
+],
+"bibliography/whatwg-html.html": [
+2,
+"2026-11-24 09:04"
+],
+"bibliography/windows-docs.html": [
+1,
+"2026-11-24 18:49"
+],
+"bibliography/woff1-spec.html": [
+1,
+"2026-11-28 08:43"
+],
+"bibliography/woff2-spec.html": [
+1,
+"2026-11-28 08:43"
+],
+"bibliography/x11-protocol.html": [
+2,
+"2026-11-26 00:10"
+],
+"desktop/appearance/fonts.html": [
+10,
+"2026-11-28 08:43"
+],
+"desktop/appearance/index.html": [
+5,
+"2026-11-24 09:04"
+],
+"desktop/appearance/themes.html": [
+9,
+"2026-11-26 00:10"
+],
+"desktop/appearance/theming.html": [
+7,
+"2026-11-25 08:45"
+],
+"desktop/apps/browser.html": [
+8,
+"2026-11-26 00:10"
+],
+"desktop/apps/desktop-apps.html": [
+8,
+"2026-11-28 10:36"
+],
+"desktop/apps/documents-and-pdf.html": [
+8,
+"2026-11-26 00:10"
+],
+"desktop/apps/editor.html": [
+9,
+"2026-11-26 00:10"
+],
+"desktop/apps/index.html": [
+7,
+"2026-11-28 10:36"
+],
+"desktop/apps/media.html": [
+7,
+"2026-11-26 00:10"
+],
+"desktop/apps/tam-journal.html": [
+8,
+"2026-11-26 00:10"
+],
+"desktop/apps/web-apps.html": [
+6,
+"2026-11-26 00:10"
+],
+"desktop/clipboards/copy-and-paste.html": [
+1,
+"2026-11-28 11:57"
+],
+"desktop/clipboards/data-types.html": [
+1,
+"2026-11-28 11:57"
+],
+"desktop/clipboards/in-memory.html": [
+1,
+"2026-11-28 11:57"
+],
+"desktop/clipboards/index.html": [
+1,
+"2026-11-28 11:57"
+],
+"desktop/clipboards/rings-and-history.html": [
+1,
+"2026-11-28 11:57"
+],
+"desktop/commands.html": [
+6,
+"2026-11-26 00:10"
+],
+"desktop/displays.html": [
+7,
+"2026-11-25 08:45"
+],
+"desktop/input.html": [
+8,
+"2026-11-26 00:10"
+],
+"desktop/navigation/bar.html": [
+9,
+"2026-11-26 00:10"
+],
+"desktop/navigation/toggles.html": [
+8,
+"2026-11-26 00:10"
+],
+"desktop/navigation/transition.html": [
+8,
+"2026-11-26 00:10"
+],
+"desktop/navigation/voice-commands.html": [
+6,
+"2026-11-26 00:10"
+],
+"desktop/navigation/voice.html": [
+7,
+"2026-11-26 00:10"
+],
+"desktop/navigation/windows.html": [
+6,
+"2026-11-25 08:45"
+],
+"desktop/navigation/workspaces.html": [
+7,
+"2026-11-26 00:10"
+],
+"desktop/recipes/appearance.html": [
+6,
+"2026-11-26 00:10"
+],
+"desktop/recipes/apps.html": [
+4,
+"2026-11-24 09:04"
+],
+"desktop/recipes/external-display.html": [
+5,
+"2026-11-24 09:04"
+],
+"desktop/recipes/index.html": [
+3,
+"2026-11-24 09:04"
+],
+"desktop/recipes/terminal.html": [
+4,
+"2026-11-24 09:04"
+],
+"desktop/recipes/voice.html": [
+5,
+"2026-11-24 09:04"
+],
+"desktop/session/compositors.html": [
+12,
+"2026-11-28 10:36"
+],
+"desktop/session/config.html": [
+8,
+"2026-11-26 00:10"
+],
+"desktop/session/evdev.html": [
+8,
+"2026-11-26 00:10"
+],
+"desktop/session/sddm.html": [
+10,
+"2026-11-28 10:36"
+],
+"desktop/tasks/audio.html": [
+7,
+"2026-11-26 00:10"
+],
+"desktop/tasks/bluetooth.html": [
+7,
+"2026-11-25 08:45"
+],
+"desktop/tasks/clipboard.html": [
+9,
+"2026-11-28 11:57"
+],
+"desktop/tasks/displays.html": [
+7,
+"2026-11-25 08:45"
+],
+"desktop/tasks/faq.html": [
+4,
+"2026-11-24 09:04"
+],
+"desktop/tasks/keyboard-touchpad.html": [
+7,
+"2026-11-26 00:10"
+],
+"desktop/tasks/lock-and-idle.html": [
+8,
+"2026-11-26 00:10"
+],
+"desktop/tasks/night-light.html": [
+7,
+"2026-11-26 00:10"
+],
+"desktop/tasks/notifications.html": [
+8,
+"2026-11-26 00:10"
+],
+"desktop/typography/accessibility.html": [
+1,
+"2026-11-28 08:43"
+],
+"desktop/typography/anatomy-of-type.html": [
+1,
+"2026-11-28 08:43"
+],
+"desktop/typography/font-formats.html": [
+1,
+"2026-11-28 08:43"
+],
+"desktop/typography/foundries.html": [
+1,
+"2026-11-28 08:43"
+],
+"desktop/typography/index.html": [
+1,
+"2026-11-28 08:43"
+],
+"desktop/typography/kernel-fonts.html": [
+1,
+"2026-11-28 08:43"
+],
+"desktop/typography/linux-text-stack.html": [
+1,
+"2026-11-28 08:43"
+],
+"desktop/typography/marks-to-meaning.html": [
+1,
+"2026-11-28 08:43"
+],
+"desktop/typography/opentype-internals.html": [
+1,
+"2026-11-28 08:43"
+],
+"desktop/typography/rasterization.html": [
+1,
+"2026-11-28 08:43"
+],
+"desktop/typography/research-frontiers.html": [
+1,
+"2026-11-28 08:43"
+],
+"desktop/typography/scribes-and-print.html": [
+1,
+"2026-11-28 08:43"
+],
+"desktop/typography/text-shaping.html": [
+1,
+"2026-11-28 08:43"
+],
+"desktop/typography/troubleshooting.html": [
+1,
+"2026-11-28 08:43"
+],
+"desktop/typography/workbench.html": [
+1,
+"2026-11-28 08:43"
+],
+"desktop/typography/writing-systems.html": [
+1,
+"2026-11-28 08:43"
+],
+"desktop/windowing/comparison.html": [
+3,
+"2026-11-26 00:10"
+],
+"desktop/windowing/desktops.html": [
+4,
+"2026-11-28 10:36"
+],
+"desktop/windowing/history.html": [
+4,
+"2026-11-28 10:36"
+],
+"desktop/windowing/index.html": [
+2,
+"2026-11-26 00:10"
+],
+"desktop/windowing/other-systems.html": [
+3,
+"2026-11-26 00:10"
+],
+"desktop/windowing/session-checks.html": [
+3,
+"2026-11-26 00:10"
+],
+"desktop/windowing/toolkits.html": [
+3,
+"2026-11-26 00:10"
+],
+"desktop/windowing/wayland.html": [
+4,
+"2026-11-28 10:36"
+],
+"desktop/windowing/x11.html": [
+3,
+"2026-11-26 00:10"
+],
+"glossary/a/a2p.html": [
+1,
+"2026-11-25 21:45"
+],
+"glossary/a/aad.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/a/abac.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/a/abi.html": [
+7,
+"2026-11-25 23:17"
+],
+"glossary/a/abjad.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/a/abugida.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/a/ac.html": [
+7,
+"2026-11-25 23:17"
+],
+"glossary/a/acid.html": [
+2,
+"2026-11-25 20:08"
+],
+"glossary/a/ack.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/a/acl.html": [
+7,
+"2026-11-25 23:17"
+],
+"glossary/a/acpi.html": [
+7,
+"2026-11-25 23:17"
+],
+"glossary/a/adapter.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/a/addresssanitizer.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/a/adisa.html": [
+1,
+"2026-11-30 11:21"
+],
+"glossary/a/aead.html": [
+7,
+"2026-11-25 23:17"
+],
+"glossary/a/aes-128.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/a/aes-256.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/a/aes-ctr.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/a/aes-gcm-siv.html": [
+3,
+"2026-11-26 00:10"
+],
+"glossary/a/aes-ni.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/a/aes-variants.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/a/aes-xts.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/a/ags.html": [
+7,
+"2026-11-26 00:10"
+],
+"glossary/a/ai.html": [
+7,
+"2026-11-25 23:17"
+],
+"glossary/a/aiee.html": [
+7,
+"2026-11-24 09:04"
+],
+"glossary/a/algorithm.html": [
+2,
+"2026-11-24 09:04"
+],
+"glossary/a/aliasing.html": [
+2,
+"2026-11-24 09:04"
+],
+"glossary/a/allowlist.html": [
+7,
+"2026-11-25 21:11"
+],
+"glossary/a/alphabet.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/a/alpn.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/a/alt-mode.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/a/alu.html": [
+7,
+"2026-11-25 23:17"
+],
+"glossary/a/amd-v.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/a/amd64.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/a/amoled.html": [
+7,
+"2026-11-26 00:10"
+],
+"glossary/a/analog-to-digital-converter.html": [
+2,
+"2026-11-24 09:04"
+],
+"glossary/a/analog-video.html": [
+5,
+"2026-11-24 09:04"
+],
+"glossary/a/ansi.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/a/anti-aliasing.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/a/antialiasing.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/a/anv.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/a/api.html": [
+7,
+"2026-11-25 23:17"
+],
+"glossary/a/apic.html": [
+7,
+"2026-11-25 23:17"
+],
+"glossary/a/apn.html": [
+1,
+"2026-11-25 21:45"
+],
+"glossary/a/apns.html": [
+1,
+"2026-11-25 21:45"
+],
+"glossary/a/appkit.html": [
+1,
+"2026-11-24 18:49"
+],
+"glossary/a/apu.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/a/arbitrary-precision.html": [
+3,
+"2026-11-30 15:39"
+],
+"glossary/a/arc.html": [
+1,
+"2026-11-25 21:11"
+],
+"glossary/a/argument.html": [
+7,
+"2026-11-24 09:04"
+],
+"glossary/a/arm.html": [
+8,
+"2026-11-26 00:10"
+],
+"glossary/a/arm64.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/a/arp.html": [
+4,
+"2026-11-24 09:04"
+],
+"glossary/a/arq.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/a/arx.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/a/ascender.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/a/ascii.html": [
+7,
+"2026-11-25 23:17"
+],
+"glossary/a/asic.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/a/aslr.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/a/asn.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/a/aspm.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/a/assembler.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/a/assembly-tamlinux.html": [
+7,
+"2026-11-24 09:04"
+],
+"glossary/a/asymmetric-encryption.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/a/asymptotic-notation.html": [
+2,
+"2026-11-24 09:04"
+],
+"glossary/a/ata-secure-erase.html": [
+1,
+"2026-11-30 11:21"
+],
+"glossary/a/ata.html": [
+1,
+"2026-11-30 16:46"
+],
+"glossary/a/atkinson-hyperlegible.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/a/atx.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/a/aur.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/a/authentication.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/a/authorization.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/a/av1.html": [
+4,
+"2026-11-24 09:04"
+],
+"glossary/a/avahi.html": [
+4,
+"2026-11-26 00:10"
+],
+"glossary/a/availability.html": [
+1,
+"2026-11-25 18:44"
+],
+"glossary/a/avx.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/a/avx2.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/a/awg.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/a/index.html": [
+19,
+"2026-11-30 16:46"
+],
+"glossary/a/parquet.html": [
+1,
+"2026-11-25 18:44"
+],
+"glossary/b/backlight.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/b/backscatter.html": [
+1,
+"2026-11-25 21:11"
+],
+"glossary/b/bandgap.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/b/bandwidth.html": [
+7,
+"2026-11-26 00:10"
+],
+"glossary/b/baseline.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/b/baud-rate.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/b/bbr.html": [
+2,
+"2026-11-24 09:04"
+],
+"glossary/b/bc.html": [
+1,
+"2026-11-30 15:39"
+],
+"glossary/b/bcd.html": [
+2,
+"2026-11-24 09:04"
+],
+"glossary/b/bdf.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/b/beast.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/b/bel.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/b/ber.html": [
+7,
+"2026-11-25 23:17"
+],
+"glossary/b/bgp.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/b/bht.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/b/big-o-notation.html": [
+2,
+"2026-11-24 09:04"
+],
+"glossary/b/bimi.html": [
+1,
+"2026-11-25 21:11"
+],
+"glossary/b/binary.html": [
+8,
+"2026-11-24 09:04"
+],
+"glossary/b/bios.html": [
+7,
+"2026-11-25 23:17"
+],
+"glossary/b/bit-depth.html": [
+2,
+"2026-11-24 09:04"
+],
+"glossary/b/bit-flip.html": [
+4,
+"2026-11-24 09:04"
+],
+"glossary/b/bit-rate.html": [
+7,
+"2026-11-26 00:10"
+],
+"glossary/b/bit.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/b/bitmap-font.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/b/bkz.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/b/blackletter.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/b/blake2.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/b/blake3.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/b/blas.html": [
+2,
+"2026-11-24 09:04"
+],
+"glossary/b/ble.html": [
+2,
+"2026-11-24 09:04"
+],
+"glossary/b/block-device.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/b/block-printing.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/b/blue-angel.html": [
+1,
+"2026-11-26 07:19"
+],
+"glossary/b/blue-light.html": [
+3,
+"2026-11-24 09:04"
+],
+"glossary/b/bluetooth.html": [
+2,
+"2026-11-24 09:04"
+],
+"glossary/b/bmc.html": [
+7,
+"2026-11-26 00:10"
+],
+"glossary/b/bmi2.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/b/bom.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/b/bonjour.html": [
+3,
+"2026-11-24 09:04"
+],
+"glossary/b/boolean-algebra.html": [
+5,
+"2026-11-24 09:04"
+],
+"glossary/b/boot.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/b/bootloader.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/b/bowl.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/b/bpf.html": [
+7,
+"2026-11-24 09:04"
+],
+"glossary/b/bpu.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/b/bracketed-paste.html": [
+5,
+"2026-11-24 09:04"
+],
+"glossary/b/branch.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/b/breach.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/b/brominated-flame-retardant.html": [
+1,
+"2026-11-26 07:19"
+],
+"glossary/b/browser-api.html": [
+2,
+"2026-11-24 09:04"
+],
+"glossary/b/bs.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/b/bsd.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/b/bt-2020.html": [
+5,
+"2026-11-24 09:04"
+],
+"glossary/b/bt-601.html": [
+5,
+"2026-11-24 09:04"
+],
+"glossary/b/bt-709.html": [
+4,
+"2026-11-24 09:04"
+],
+"glossary/b/btrfs.html": [
+5,
+"2026-11-24 09:04"
+],
+"glossary/b/buffer.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/b/build.html": [
+5,
+"2026-11-24 09:04"
+],
+"glossary/b/bundler.html": [
+2,
+"2026-11-24 09:04"
+],
+"glossary/b/bus.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/b/byte.html": [
+7,
+"2026-11-24 09:04"
+],
+"glossary/c/c-standards.html": [
+7,
+"2026-11-26 13:38"
+],
+"glossary/c/c-state.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/c/c0-control-codes.html": [
+7,
+"2026-11-24 09:04"
+],
+"glossary/c/c1.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/c/c10.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/c/c11.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/c/c17.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/c/c23.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/c/c89.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/c/c90.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/c/c99.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/c/caa.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/c/cache-line.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/c/cache.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/c/can.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/c/canonical-mode.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/c/cap-height.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/c/capability-discovery.html": [
+1,
+"2026-11-26 00:10"
+],
+"glossary/c/capability.html": [
+5,
+"2026-11-24 09:04"
+],
+"glossary/c/carried-patch.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/c/cbc.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/c/cca2.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/c/cdh.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/c/cdm.html": [
+3,
+"2026-11-24 09:04"
+],
+"glossary/c/cdr.html": [
+7,
+"2026-11-26 00:10"
+],
+"glossary/c/cell-broadcast.html": [
+1,
+"2026-11-25 21:45"
+],
+"glossary/c/certificate-authority.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/c/certificate-of-destruction.html": [
+1,
+"2026-11-30 11:21"
+],
+"glossary/c/certificate-of-erasure.html": [
+1,
+"2026-11-30 11:21"
+],
+"glossary/c/cff.html": [
+7,
+"2026-11-28 08:43"
+],
+"glossary/c/cff2.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/c/cfi.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/c/cgroup.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/c/chain-of-custody.html": [
+1,
+"2026-11-26 07:19"
+],
+"glossary/c/character-encoding.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/c/character.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/c/checkpoint-number.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/c/checkpoint.html": [
+7,
+"2026-11-24 09:04"
+],
+"glossary/c/checksum.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/c/cheri.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/c/chipset.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/c/chroma-subsampling.html": [
+5,
+"2026-11-24 09:04"
+],
+"glossary/c/chroma.html": [
+4,
+"2026-11-24 09:04"
+],
+"glossary/c/chromium.html": [
+2,
+"2026-11-24 09:04"
+],
+"glossary/c/cia.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/c/cidr.html": [
+3,
+"2026-11-24 09:04"
+],
+"glossary/c/cipher.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/c/circuit.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/c/cisc.html": [
+7,
+"2026-11-25 23:17"
+],
+"glossary/c/clamshell-mode.html": [
+3,
+"2026-11-24 09:04"
+],
+"glossary/c/clean-room-testing.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/c/clear.html": [
+1,
+"2026-11-30 11:21"
+],
+"glossary/c/cli.html": [
+7,
+"2026-11-25 23:17"
+],
+"glossary/c/clipboard-manager.html": [
+1,
+"2026-11-28 11:57"
+],
+"glossary/c/clipboard-ring.html": [
+1,
+"2026-11-28 11:57"
+],
+"glossary/c/clipboard.html": [
+7,
+"2026-11-28 11:57"
+],
+"glossary/c/clock-signal.html": [
+7,
+"2026-11-24 09:04"
+],
+"glossary/c/clone.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/c/cmos.html": [
+7,
+"2026-11-25 23:17"
+],
+"glossary/c/cname.html": [
+2,
+"2026-11-24 09:04"
+],
+"glossary/c/code-point.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/c/codex.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/c/color-depth.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/c/color-matrix.html": [
+5,
+"2026-11-24 09:04"
+],
+"glossary/c/color-sampling.html": [
+5,
+"2026-11-24 09:04"
+],
+"glossary/c/color-temperature.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/c/colr-cpal.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/c/column-family-database.html": [
+1,
+"2026-11-25 18:44"
+],
+"glossary/c/column.html": [
+1,
+"2026-11-25 18:44"
+],
+"glossary/c/commit.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/c/compiler.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/c/compositor.html": [
+7,
+"2026-11-24 18:49"
+],
+"glossary/c/concatenation.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/c/conflict-minerals.html": [
+1,
+"2026-11-26 07:19"
+],
+"glossary/c/consistency.html": [
+1,
+"2026-11-25 18:44"
+],
+"glossary/c/container.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/c/content-security-policy.html": [
+2,
+"2026-11-24 09:04"
+],
+"glossary/c/context-switch.html": [
+7,
+"2026-11-25 06:57"
+],
+"glossary/c/contextual-alternate.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/c/contrast-ratio.html": [
+7,
+"2026-11-26 00:10"
+],
+"glossary/c/control-character.html": [
+7,
+"2026-11-24 09:04"
+],
+"glossary/c/control-sequence.html": [
+4,
+"2026-11-24 09:04"
+],
+"glossary/c/cookie.html": [
+2,
+"2026-11-24 09:04"
+],
+"glossary/c/copy.html": [
+1,
+"2026-11-28 11:57"
+],
+"glossary/c/core-network.html": [
+1,
+"2026-11-26 00:10"
+],
+"glossary/c/core.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/c/cors.html": [
+2,
+"2026-11-24 09:04"
+],
+"glossary/c/cosmic.html": [
+7,
+"2026-11-26 00:10"
+],
+"glossary/c/counter.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/c/cpa.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/c/cpu-caches.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/c/cpu.html": [
+7,
+"2026-11-25 23:17"
+],
+"glossary/c/cr.html": [
+7,
+"2026-11-25 21:11"
+],
+"glossary/c/crc-32.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/c/crc.html": [
+7,
+"2026-11-25 23:17"
+],
+"glossary/c/crime.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/c/crt.html": [
+7,
+"2026-11-25 23:17"
+],
+"glossary/c/crtc.html": [
+2,
+"2026-11-24 09:04"
+],
+"glossary/c/cryptographic-erase.html": [
+1,
+"2026-11-30 11:21"
+],
+"glossary/c/csi.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/c/csp.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/c/csprng.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/c/csrf.html": [
+2,
+"2026-11-24 09:04"
+],
+"glossary/c/css.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/c/cta-861.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/c/ctap2.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/c/ctle.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/c/ctr.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/c/cts-hmac.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/c/cultivar.html": [
+7,
+"2026-11-24 09:04"
+],
+"glossary/c/cuneiform.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/c/cups.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/c/current.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/c/cut.html": [
+1,
+"2026-11-28 11:57"
+],
+"glossary/c/cxl.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/d/d-bus.html": [
+1,
+"2026-11-26 00:10"
+],
+"glossary/d/dac.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/d/daemon.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/d/dag.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/d/dane.html": [
+1,
+"2026-11-25 21:11"
+],
+"glossary/d/data-lake.html": [
+1,
+"2026-11-25 18:44"
+],
+"glossary/d/data-warehouse.html": [
+1,
+"2026-11-25 18:44"
+],
+"glossary/d/database-index.html": [
+1,
+"2026-11-25 18:44"
+],
+"glossary/d/database-management-system.html": [
+1,
+"2026-11-25 18:44"
+],
+"glossary/d/database.html": [
+2,
+"2026-11-24 09:04"
+],
+"glossary/d/db-9.html": [
+3,
+"2026-11-24 09:04"
+],
+"glossary/d/dc.html": [
+7,
+"2026-11-25 23:17"
+],
+"glossary/d/dc1.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/d/dc2.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/d/dc3.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/d/dc4.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/d/dcs.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/d/ddc.html": [
+7,
+"2026-11-25 23:17"
+],
+"glossary/d/ddh.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/d/ddr4.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/d/ddr5.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/d/decode.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/d/decoupled-versioning.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/d/default-handler.html": [
+4,
+"2026-11-24 09:04"
+],
+"glossary/d/deflate.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/d/delivery-receipt.html": [
+1,
+"2026-11-25 21:45"
+],
+"glossary/d/denylist.html": [
+1,
+"2026-11-25 21:11"
+],
+"glossary/d/dependency.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/d/deploy.html": [
+7,
+"2026-11-24 09:04"
+],
+"glossary/d/deployment.html": [
+2,
+"2026-11-24 09:04"
+],
+"glossary/d/depollution.html": [
+1,
+"2026-11-26 07:19"
+],
+"glossary/d/descender.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/d/desktop-environment.html": [
+7,
+"2026-11-26 00:10"
+],
+"glossary/d/destroy.html": [
+1,
+"2026-11-30 11:21"
+],
+"glossary/d/determinative.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/d/development-prefix.html": [
+7,
+"2026-11-24 09:04"
+],
+"glossary/d/device-file.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/d/device-node.html": [
+4,
+"2026-11-24 09:04"
+],
+"glossary/d/dfe.html": [
+7,
+"2026-11-26 00:10"
+],
+"glossary/d/dfs.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/d/dgpu.html": [
+7,
+"2026-11-25 23:17"
+],
+"glossary/d/dhcp.html": [
+8,
+"2026-11-25 23:17"
+],
+"glossary/d/dhe.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/d/differential-signaling.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/d/diffie-hellman.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/d/digital-signature.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/d/digital-to-analog-converter.html": [
+2,
+"2026-11-24 09:04"
+],
+"glossary/d/dimm.html": [
+7,
+"2026-11-25 23:17"
+],
+"glossary/d/diode.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/d/direct-to-device.html": [
+1,
+"2026-11-26 00:10"
+],
+"glossary/d/disassembler.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/d/discretionary-ligature.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/d/disk-thrashing.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/d/display-manager.html": [
+5,
+"2026-11-26 00:10"
+],
+"glossary/d/display-mirroring.html": [
+4,
+"2026-11-24 09:04"
+],
+"glossary/d/displayport-link-rates.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/d/displayport.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/d/distributed-file-system.html": [
+1,
+"2026-11-25 18:44"
+],
+"glossary/d/distro.html": [
+8,
+"2026-11-24 21:09"
+],
+"glossary/d/dkim.html": [
+1,
+"2026-11-25 21:11"
+],
+"glossary/d/dle.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/d/dlp.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/d/dma-buf.html": [
+1,
+"2026-11-24 18:49"
+],
+"glossary/d/dma.html": [
+7,
+"2026-11-25 23:17"
+],
+"glossary/d/dmarc.html": [
+1,
+"2026-11-25 21:11"
+],
+"glossary/d/dnat.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/d/dns-sd.html": [
+3,
+"2026-11-24 09:04"
+],
+"glossary/d/dns.html": [
+7,
+"2026-11-25 23:17"
+],
+"glossary/d/dnsbl.html": [
+1,
+"2026-11-25 21:11"
+],
+"glossary/d/dnssec.html": [
+7,
+"2026-11-25 21:11"
+],
+"glossary/d/docsis.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/d/document-database.html": [
+1,
+"2026-11-25 18:44"
+],
+"glossary/d/dom.html": [
+2,
+"2026-11-24 09:04"
+],
+"glossary/d/dotfiles.html": [
+4,
+"2026-11-24 09:04"
+],
+"glossary/d/downcycling.html": [
+1,
+"2026-11-26 07:19"
+],
+"glossary/d/downstream.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/d/dpcd.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/d/dpi.html": [
+8,
+"2026-11-28 08:43"
+],
+"glossary/d/dpms.html": [
+7,
+"2026-11-25 23:17"
+],
+"glossary/d/dram.html": [
+7,
+"2026-11-25 23:17"
+],
+"glossary/d/driver.html": [
+7,
+"2026-11-24 09:04"
+],
+"glossary/d/drm.html": [
+7,
+"2026-11-25 23:17"
+],
+"glossary/d/dry-run.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/d/dsc.html": [
+7,
+"2026-11-26 00:10"
+],
+"glossary/d/dsig.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/d/dsn.html": [
+7,
+"2026-11-25 21:11"
+],
+"glossary/d/dso.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/d/dsp.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/d/dvfs.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/d/dvi.html": [
+7,
+"2026-11-25 23:17"
+],
+"glossary/d/dwarf.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/d/dwdm.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/d/dwm.html": [
+1,
+"2026-11-24 18:49"
+],
+"glossary/e/e-164.html": [
+1,
+"2026-11-25 21:45"
+],
+"glossary/e/e-stewards.html": [
+1,
+"2026-11-26 07:19"
+],
+"glossary/e/e2ee.html": [
+1,
+"2026-11-25 21:45"
+],
+"glossary/e/eap.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/e/ecb.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/e/ecc.html": [
+7,
+"2026-11-25 23:17"
+],
+"glossary/e/ecdlp.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/e/ech.html": [
+2,
+"2026-11-24 09:04"
+],
+"glossary/e/ecma-48.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/e/ecmascript.html": [
+2,
+"2026-11-24 09:04"
+],
+"glossary/e/edac.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/e/edid.html": [
+7,
+"2026-11-25 23:17"
+],
+"glossary/e/edns0.html": [
+2,
+"2026-11-24 09:04"
+],
+"glossary/e/eeprom.html": [
+8,
+"2026-11-25 23:17"
+],
+"glossary/e/efi-system-partition.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/e/efi.html": [
+7,
+"2026-11-25 23:17"
+],
+"glossary/e/egl.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/e/eia-232.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/e/eirp.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/e/electromagnetic-wave.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/e/electron-framework.html": [
+2,
+"2026-11-24 09:04"
+],
+"glossary/e/electron.html": [
+5,
+"2026-11-24 09:04"
+],
+"glossary/e/electronic-waste.html": [
+1,
+"2026-11-26 07:19"
+],
+"glossary/e/elf.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/e/elf64.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/e/em.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/e/email-address.html": [
+1,
+"2026-11-25 21:11"
+],
+"glossary/e/email-reputation.html": [
+1,
+"2026-11-25 21:11"
+],
+"glossary/e/embedded-font.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/e/embedded-interpreter.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/e/emi.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/e/en.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/e/encryption.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/e/endianness.html": [
+3,
+"2026-11-24 09:04"
+],
+"glossary/e/energy-star.html": [
+1,
+"2026-11-26 07:19"
+],
+"glossary/e/enq.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/e/enumeration.html": [
+4,
+"2026-11-24 09:04"
+],
+"glossary/e/envelope-smtp.html": [
+1,
+"2026-11-25 21:11"
+],
+"glossary/e/environment-variable.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/e/eof.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/e/eot.html": [
+7,
+"2026-11-28 08:43"
+],
+"glossary/e/epeat.html": [
+1,
+"2026-11-26 07:19"
+],
+"glossary/e/epub.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/e/errexit.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/e/escape-sequence.html": [
+4,
+"2026-11-24 09:04"
+],
+"glossary/e/esd.html": [
+7,
+"2026-11-25 23:17"
+],
+"glossary/e/esim.html": [
+1,
+"2026-11-25 21:45"
+],
+"glossary/e/esmtp.html": [
+1,
+"2026-11-25 21:11"
+],
+"glossary/e/esr.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/e/etb.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/e/ethernet.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/e/etx.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/e/eu-batteries-regulation.html": [
+1,
+"2026-11-26 07:19"
+],
+"glossary/e/eu-ecodesign.html": [
+1,
+"2026-11-26 07:19"
+],
+"glossary/e/euf-cma.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/e/evdev.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/e/event-loop.html": [
+2,
+"2026-11-24 09:04"
+],
+"glossary/e/ewmh.html": [
+1,
+"2026-11-24 18:49"
+],
+"glossary/e/eww.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/e/executable.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/e/execute.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/e/exit-status.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/e/exponent.html": [
+2,
+"2026-11-24 09:04"
+],
+"glossary/e/index.html": [
+15,
+"2026-11-28 08:43"
+],
+"glossary/f/factoring-algorithm.html": [
+2,
+"2026-11-24 09:04"
+],
+"glossary/f/fallback-route.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/f/fast-fourier-transform.html": [
+3,
+"2026-11-24 09:04"
+],
+"glossary/f/fcm.html": [
+1,
+"2026-11-25 21:45"
+],
+"glossary/f/fec.html": [
+7,
+"2026-11-25 23:17"
+],
+"glossary/f/fetch.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/f/ff.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/f/ffmpeg.html": [
+5,
+"2026-11-24 09:04"
+],
+"glossary/f/fiber-optic.html": [
+5,
+"2026-11-24 09:04"
+],
+"glossary/f/fidl.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/f/fido.html": [
+8,
+"2026-11-25 23:17"
+],
+"glossary/f/fifo.html": [
+7,
+"2026-11-25 23:17"
+],
+"glossary/f/file-descriptor.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/f/file-extension.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/f/filesystem-hierarchy.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/f/filesystem.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/f/fingerprint.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/f/fips.html": [
+5,
+"2026-11-26 10:47"
+],
+"glossary/f/firewall.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/f/firmware.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/f/fixed-point.html": [
+2,
+"2026-11-24 09:04"
+],
+"glossary/f/flag.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/f/fleet.html": [
+3,
+"2026-11-24 09:04"
+],
+"glossary/f/flit.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/f/floating-point.html": [
+2,
+"2026-11-24 09:04"
+],
+"glossary/f/flotox.html": [
+2,
+"2026-11-24 09:04"
+],
+"glossary/f/flow-control.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/f/fold.html": [
+3,
+"2026-11-24 09:04"
+],
+"glossary/f/font-axis.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/f/font-cache.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/f/font-face.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/f/font-family.html": [
+5,
+"2026-11-28 08:43"
+],
+"glossary/f/font-style.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/f/font-substitution.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/f/font.html": [
+7,
+"2026-11-28 08:43"
+],
+"glossary/f/fontconfig.html": [
+7,
+"2026-11-28 08:43"
+],
+"glossary/f/foot.html": [
+4,
+"2026-11-24 09:04"
+],
+"glossary/f/foreign-key.html": [
+1,
+"2026-11-25 18:44"
+],
+"glossary/f/fork.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/f/fors.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/f/forward-secrecy.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/f/fourier-transform.html": [
+2,
+"2026-11-24 09:04"
+],
+"glossary/f/fr-4.html": [
+1,
+"2026-11-26 07:19"
+],
+"glossary/f/framebuffer-console.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/f/framebuffer.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/f/framework.html": [
+2,
+"2026-11-24 09:04"
+],
+"glossary/f/framing.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/f/freak.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/f/freetype.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/f/fruit.html": [
+8,
+"2026-11-24 09:04"
+],
+"glossary/f/ftdi.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/f/full-duplex.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/f/fuse.html": [
+7,
+"2026-11-24 09:04"
+],
+"glossary/f/fused-multiply-add.html": [
+2,
+"2026-11-24 09:04"
+],
+"glossary/g/gamma.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/g/gateway.html": [
+8,
+"2026-11-24 09:04"
+],
+"glossary/g/gbm.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/g/gc.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/g/gcalc.html": [
+1,
+"2026-11-30 15:39"
+],
+"glossary/g/gcc.html": [
+7,
+"2026-11-26 13:38"
+],
+"glossary/g/gcm.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/g/gdb.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/g/gem.html": [
+2,
+"2026-11-24 09:04"
+],
+"glossary/g/generation.html": [
+7,
+"2026-11-24 09:04"
+],
+"glossary/g/gf.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/g/ghash.html": [
+7,
+"2026-11-26 06:22"
+],
+"glossary/g/gid.html": [
+7,
+"2026-11-25 23:17"
+],
+"glossary/g/git.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/g/gjs.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/g/glob.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/g/glyf.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/g/glyph.html": [
+7,
+"2026-11-28 08:43"
+],
+"glossary/g/gmp.html": [
+1,
+"2026-11-30 15:39"
+],
+"glossary/g/gnd.html": [
+4,
+"2026-11-24 09:04"
+],
+"glossary/g/gnome.html": [
+7,
+"2026-11-26 00:10"
+],
+"glossary/g/gnu.html": [
+7,
+"2026-11-25 23:17"
+],
+"glossary/g/gpgpu.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/g/gpio.html": [
+7,
+"2026-11-25 23:17"
+],
+"glossary/g/gpl-3.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/g/gpt.html": [
+7,
+"2026-11-25 23:17"
+],
+"glossary/g/gpu.html": [
+7,
+"2026-11-25 23:17"
+],
+"glossary/g/graft.html": [
+3,
+"2026-11-24 09:04"
+],
+"glossary/g/graph-database.html": [
+1,
+"2026-11-25 18:44"
+],
+"glossary/g/grapheme-cluster.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/g/grapheme.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/g/graphql.html": [
+1,
+"2026-11-25 18:44"
+],
+"glossary/g/greylisting.html": [
+1,
+"2026-11-25 21:11"
+],
+"glossary/g/grid-fitting.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/g/gtk.html": [
+8,
+"2026-11-26 00:10"
+],
+"glossary/g/gui.html": [
+7,
+"2026-11-25 23:17"
+],
+"glossary/g/index.html": [
+12,
+"2026-11-30 15:39"
+],
+"glossary/h/h-264.html": [
+4,
+"2026-11-24 09:04"
+],
+"glossary/h/haifa.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/h/half-duplex.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/h/halting-problem.html": [
+3,
+"2026-11-24 09:04"
+],
+"glossary/h/hammer2.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/h/hard-link.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/h/harfbuzz.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/h/hash.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/h/hbm.html": [
+4,
+"2026-11-24 09:04"
+],
+"glossary/h/hbr.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/h/hbr2.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/h/hbr3.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/h/hdd.html": [
+7,
+"2026-11-25 23:17"
+],
+"glossary/h/hdmi.html": [
+7,
+"2026-11-25 23:17"
+],
+"glossary/h/hdr.html": [
+7,
+"2026-11-25 23:17"
+],
+"glossary/h/head.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/h/headroom.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/h/hertz.html": [
+2,
+"2026-11-24 09:04"
+],
+"glossary/h/hexadecimal.html": [
+7,
+"2026-11-24 09:04"
+],
+"glossary/h/hhea.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/h/hibernation.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/h/hid.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/h/hidden-storage-areas.html": [
+1,
+"2026-11-30 11:21"
+],
+"glossary/h/hieratic.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/h/hieroglyph.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/h/high-definition.html": [
+4,
+"2026-11-24 09:04"
+],
+"glossary/h/hinting.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/h/hlr.html": [
+1,
+"2026-11-25 21:45"
+],
+"glossary/h/hmac-sha1.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/h/hmac-sha256.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/h/hmac.html": [
+7,
+"2026-11-25 23:17"
+],
+"glossary/h/hmtx.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/h/home-directory.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/h/home-manager.html": [
+7,
+"2026-11-24 09:04"
+],
+"glossary/h/host.html": [
+5,
+"2026-11-24 09:04"
+],
+"glossary/h/hpd.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/h/hqc.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/h/hru.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/h/hs256.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/h/hsp.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/h/hss.html": [
+1,
+"2026-11-25 21:45"
+],
+"glossary/h/hsts.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/h/ht.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/h/html.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/h/http.html": [
+7,
+"2026-11-25 23:17"
+],
+"glossary/h/https.html": [
+7,
+"2026-11-25 23:17"
+],
+"glossary/h/hue.html": [
+4,
+"2026-11-24 09:04"
+],
+"glossary/h/hydrometallurgy.html": [
+1,
+"2026-11-26 07:19"
+],
+"glossary/h/hypervisor.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/h/hyprland.html": [
+9,
+"2026-11-28 10:36"
+],
+"glossary/h/index.html": [
+13,
+"2026-11-30 11:21"
+],
+"glossary/i/i2c.html": [
+7,
+"2026-11-25 23:17"
+],
+"glossary/i/i420.html": [
+4,
+"2026-11-24 09:04"
+],
+"glossary/i/ibrs.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/i/icccm.html": [
+1,
+"2026-11-24 18:49"
+],
+"glossary/i/icmp.html": [
+9,
+"2026-11-26 00:10"
+],
+"glossary/i/ide.html": [
+8,
+"2026-11-26 00:10"
+],
+"glossary/i/ideogram.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/i/idle.html": [
+7,
+"2026-11-26 00:10"
+],
+"glossary/i/iec-61000-4-2.html": [
+3,
+"2026-11-24 09:04"
+],
+"glossary/i/ieee-754.html": [
+2,
+"2026-11-24 09:04"
+],
+"glossary/i/ieee-802-3an.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/i/ieee.html": [
+2,
+"2026-11-24 09:04"
+],
+"glossary/i/ietf.html": [
+7,
+"2026-11-26 00:10"
+],
+"glossary/i/ifp.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/i/ifs.html": [
+2,
+"2026-11-24 09:04"
+],
+"glossary/i/igpu.html": [
+7,
+"2026-11-25 23:17"
+],
+"glossary/i/illumination.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/i/imap.html": [
+1,
+"2026-11-25 21:11"
+],
+"glossary/i/imc.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/i/imei.html": [
+1,
+"2026-11-25 21:45"
+],
+"glossary/i/immutable.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/i/ims.html": [
+1,
+"2026-11-25 21:45"
+],
+"glossary/i/imsi.html": [
+1,
+"2026-11-25 21:45"
+],
+"glossary/i/incunabulum.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/i/ind-cca2.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/i/ind-cpa.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/i/index.html": [
+22,
+"2026-11-28 08:43"
+],
+"glossary/i/indexeddb.html": [
+1,
+"2026-11-25 18:44"
+],
+"glossary/i/indium-tin-oxide.html": [
+1,
+"2026-11-26 07:19"
+],
+"glossary/i/init.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/i/initramfs.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/i/inode.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/i/instant-messaging.html": [
+1,
+"2026-11-25 21:45"
+],
+"glossary/i/instruction.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/i/int-ctxt.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/i/integrated-circuit.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/i/interoperability.html": [
+1,
+"2026-11-26 00:10"
+],
+"glossary/i/interpreter.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/i/interrupt.html": [
+1,
+"2026-11-25 06:57"
+],
+"glossary/i/iommu.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/i/iops.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/i/ip-address.html": [
+8,
+"2026-11-24 09:04"
+],
+"glossary/i/ip.html": [
+1,
+"2026-11-26 00:10"
+],
+"glossary/i/ipc.html": [
+8,
+"2026-11-26 00:10"
+],
+"glossary/i/ipv4.html": [
+3,
+"2026-11-24 09:04"
+],
+"glossary/i/ipv6.html": [
+3,
+"2026-11-24 09:04"
+],
+"glossary/i/irc.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/i/irq.html": [
+8,
+"2026-11-25 23:17"
+],
+"glossary/i/isa.html": [
+7,
+"2026-11-25 23:17"
+],
+"glossary/i/isi.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/i/iso-14001.html": [
+1,
+"2026-11-26 07:19"
+],
+"glossary/i/iso-14040.html": [
+1,
+"2026-11-26 07:19"
+],
+"glossary/i/iso-14044.html": [
+1,
+"2026-11-26 07:19"
+],
+"glossary/i/iso-8859-1.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/i/iso-iec-21031.html": [
+7,
+"2026-11-26 07:19"
+],
+"glossary/i/iso-iec-9899.html": [
+7,
+"2026-11-26 13:38"
+],
+"glossary/i/iso.html": [
+5,
+"2026-11-24 09:04"
+],
+"glossary/i/italic.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/i/iv.html": [
+5,
+"2026-11-26 10:47"
+],
+"glossary/j/index.html": [
+8,
+"2026-11-30 17:53"
+],
+"glossary/j/javascript.html": [
+2,
+"2026-11-24 09:04"
+],
+"glossary/j/jedec.html": [
+5,
+"2026-11-30 17:53"
+],
+"glossary/j/jit.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/j/jmap.html": [
+1,
+"2026-11-25 21:11"
+],
+"glossary/j/job.html": [
+7,
+"2026-11-24 09:04"
+],
+"glossary/j/journal.html": [
+5,
+"2026-11-24 09:04"
+],
+"glossary/j/json.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/j/jws.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/j/jwt.html": [
+7,
+"2026-11-25 20:23"
+],
+"glossary/k/index.html": [
+13,
+"2026-11-30 15:39"
+],
+"glossary/k/kdc.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/k/kde.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/k/kdf.html": [
+4,
+"2026-11-24 09:04"
+],
+"glossary/k/kem.html": [
+5,
+"2026-11-26 10:47"
+],
+"glossary/k/kerberos.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/k/kern-table.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/k/kernel-module.html": [
+7,
+"2026-11-24 09:04"
+],
+"glossary/k/kernel-space.html": [
+2,
+"2026-11-24 09:04"
+],
+"glossary/k/kernel.html": [
+7,
+"2026-11-24 09:04"
+],
+"glossary/k/kerning.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/k/kex.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/k/kexinit.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/k/key-value-database.html": [
+1,
+"2026-11-25 18:44"
+],
+"glossary/k/keybinding.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/k/keycode.html": [
+7,
+"2026-11-24 09:04"
+],
+"glossary/k/keymap.html": [
+4,
+"2026-11-24 09:04"
+],
+"glossary/k/keysym.html": [
+7,
+"2026-11-24 09:04"
+],
+"glossary/k/kgdb.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/k/kill-ring.html": [
+1,
+"2026-11-28 11:57"
+],
+"glossary/k/kitty-keyboard-protocol.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/k/kmac.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/k/kms.html": [
+7,
+"2026-11-25 23:17"
+],
+"glossary/k/kmscon.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/k/knumber.html": [
+1,
+"2026-11-30 15:39"
+],
+"glossary/k/kpti.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/k/kvm.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/k/kwin.html": [
+1,
+"2026-11-24 18:49"
+],
+"glossary/l/index.html": [
+17,
+"2026-11-30 15:39"
+],
+"glossary/l/l1.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/l/l2.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/l/l3.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/l/l4.html": [
+7,
+"2026-11-24 09:04"
+],
+"glossary/l/lapack.html": [
+2,
+"2026-11-24 09:04"
+],
+"glossary/l/large-language-model.html": [
+2,
+"2026-11-24 09:04"
+],
+"glossary/l/latency.html": [
+7,
+"2026-11-24 09:04"
+],
+"glossary/l/lattice.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/l/lcd.html": [
+7,
+"2026-11-25 23:17"
+],
+"glossary/l/ldpc.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/l/leading.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/l/least-privilege.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/l/lens.html": [
+3,
+"2026-11-24 09:04"
+],
+"glossary/l/lf.html": [
+7,
+"2026-11-25 21:11"
+],
+"glossary/l/libadwaita.html": [
+1,
+"2026-11-24 18:49"
+],
+"glossary/l/libc.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/l/libncursesw.html": [
+7,
+"2026-11-26 00:10"
+],
+"glossary/l/libqalculate.html": [
+1,
+"2026-11-30 15:39"
+],
+"glossary/l/libquadmath.html": [
+1,
+"2026-11-30 15:39"
+],
+"glossary/l/library.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/l/life-cycle-assessment.html": [
+1,
+"2026-11-26 07:19"
+],
+"glossary/l/ligature.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/l/limine.html": [
+7,
+"2026-11-26 00:10"
+],
+"glossary/l/line-discipline.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/l/line-editor.html": [
+4,
+"2026-11-24 09:04"
+],
+"glossary/l/linear-algebra.html": [
+2,
+"2026-11-24 09:04"
+],
+"glossary/l/linker.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/l/linux.html": [
+1,
+"2026-11-24 21:09"
+],
+"glossary/l/lk201.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/l/lll.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/l/llm.html": [
+7,
+"2026-11-24 09:04"
+],
+"glossary/l/llvm.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/l/lmde.html": [
+5,
+"2026-11-24 09:04"
+],
+"glossary/l/lms.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/l/lmtp.html": [
+1,
+"2026-11-25 21:11"
+],
+"glossary/l/loca.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/l/lock-screen.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/l/lockfile.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/l/log.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/l/logic-gate.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/l/logogram.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/l/loopback.html": [
+8,
+"2026-11-26 00:10"
+],
+"glossary/l/lr.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/l/lru.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/l/lsb.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/l/lte.html": [
+1,
+"2026-11-25 21:45"
+],
+"glossary/l/luks.html": [
+7,
+"2026-11-25 23:17"
+],
+"glossary/l/luks2.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/l/luma.html": [
+4,
+"2026-11-24 09:04"
+],
+"glossary/l/luminance.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/l/lz4.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/l/lz77.html": [
+2,
+"2026-11-24 09:04"
+],
+"glossary/m/mac-access-control.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/m/mac-address.html": [
+7,
+"2026-11-24 09:04"
+],
+"glossary/m/mac.html": [
+7,
+"2026-11-25 23:17"
+],
+"glossary/m/mac2.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/m/machine-code.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/m/mail-delivery-agent.html": [
+1,
+"2026-11-25 21:11"
+],
+"glossary/m/mail-exchange.html": [
+1,
+"2026-11-25 21:11"
+],
+"glossary/m/mail-server.html": [
+1,
+"2026-11-25 21:11"
+],
+"glossary/m/mail-submission-agent.html": [
+1,
+"2026-11-25 21:11"
+],
+"glossary/m/mail-transfer-agent.html": [
+1,
+"2026-11-25 21:11"
+],
+"glossary/m/mail-user-agent.html": [
+1,
+"2026-11-25 21:11"
+],
+"glossary/m/mailbox.html": [
+1,
+"2026-11-25 21:11"
+],
+"glossary/m/major-mode.html": [
+4,
+"2026-11-24 09:04"
+],
+"glossary/m/make.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/m/manifest.html": [
+4,
+"2026-11-24 09:04"
+],
+"glossary/m/manuscript.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/m/map.html": [
+1,
+"2026-11-25 21:45"
+],
+"glossary/m/matrix.html": [
+2,
+"2026-11-24 09:04"
+],
+"glossary/m/mbr.html": [
+7,
+"2026-11-25 23:17"
+],
+"glossary/m/md5.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/m/mdns.html": [
+4,
+"2026-11-26 00:10"
+],
+"glossary/m/measure.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/m/measurement.html": [
+1,
+"2026-11-26 00:10"
+],
+"glossary/m/media-sanitisation.html": [
+2,
+"2026-11-30 13:10"
+],
+"glossary/m/merge.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/m/mesi.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/m/message-header.html": [
+1,
+"2026-11-25 21:11"
+],
+"glossary/m/mfa.html": [
+7,
+"2026-11-25 21:45"
+],
+"glossary/m/microsoft-windows.html": [
+1,
+"2026-11-24 18:49"
+],
+"glossary/m/mime.html": [
+1,
+"2026-11-25 21:11"
+],
+"glossary/m/minix.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/m/mise.html": [
+4,
+"2026-11-24 09:04"
+],
+"glossary/m/mitm.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/m/ml-dsa.html": [
+5,
+"2026-11-26 10:47"
+],
+"glossary/m/ml-kem-768.html": [
+2,
+"2026-11-24 09:04"
+],
+"glossary/m/ml-kem.html": [
+5,
+"2026-11-26 10:47"
+],
+"glossary/m/mls.html": [
+1,
+"2026-11-25 21:45"
+],
+"glossary/m/mms.html": [
+1,
+"2026-11-25 21:45"
+],
+"glossary/m/mmsc.html": [
+1,
+"2026-11-25 21:45"
+],
+"glossary/m/mmu.html": [
+7,
+"2026-11-25 23:17"
+],
+"glossary/m/mnemonic.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/m/mobile-paging.html": [
+1,
+"2026-11-26 00:10"
+],
+"glossary/m/modal-editing.html": [
+4,
+"2026-11-24 09:04"
+],
+"glossary/m/modifier-key.html": [
+4,
+"2026-11-24 09:04"
+],
+"glossary/m/modifyotherkeys.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/m/module.html": [
+2,
+"2026-11-24 09:04"
+],
+"glossary/m/monospace.html": [
+7,
+"2026-11-28 08:43"
+],
+"glossary/m/mosfet.html": [
+7,
+"2026-11-25 23:17"
+],
+"glossary/m/motherboard.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/m/motion.html": [
+3,
+"2026-11-24 09:04"
+],
+"glossary/m/mount-point.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/m/mount.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/m/movable-type.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/m/mpc.html": [
+2,
+"2026-11-30 15:58"
+],
+"glossary/m/mpfr.html": [
+2,
+"2026-11-30 15:58"
+],
+"glossary/m/msisdn.html": [
+1,
+"2026-11-25 21:45"
+],
+"glossary/m/mta-sts.html": [
+1,
+"2026-11-25 21:11"
+],
+"glossary/m/mtu.html": [
+8,
+"2026-11-26 00:10"
+],
+"glossary/m/mutter.html": [
+1,
+"2026-11-24 18:49"
+],
+"glossary/m/mx.html": [
+7,
+"2026-11-25 21:11"
+],
+"glossary/m/mysql.html": [
+1,
+"2026-11-25 19:28"
+],
+"glossary/n/index.html": [
+19,
+"2026-11-30 13:10"
+],
+"glossary/n/nak.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/n/named-instance.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/n/namespace.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/n/nan.html": [
+2,
+"2026-11-24 09:04"
+],
+"glossary/n/nand.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/n/nat.html": [
+7,
+"2026-11-25 23:17"
+],
+"glossary/n/natural-scrolling.html": [
+4,
+"2026-11-24 09:04"
+],
+"glossary/n/ncurses.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/n/ndp.html": [
+7,
+"2026-11-24 09:04"
+],
+"glossary/n/nerd-fonts.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/n/network-interface.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/n/nfc.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/n/night-light.html": [
+4,
+"2026-11-24 09:04"
+],
+"glossary/n/nist-800-88.html": [
+1,
+"2026-11-30 13:10"
+],
+"glossary/n/nist-p-256.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/n/nist.html": [
+4,
+"2026-11-30 13:10"
+],
+"glossary/n/nix.html": [
+7,
+"2026-11-24 09:04"
+],
+"glossary/n/node-js.html": [
+2,
+"2026-11-24 09:04"
+],
+"glossary/n/nor.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/n/normalization.html": [
+2,
+"2026-11-28 08:43"
+],
+"glossary/n/nosql.html": [
+1,
+"2026-11-25 18:44"
+],
+"glossary/n/notification.html": [
+7,
+"2026-11-26 00:10"
+],
+"glossary/n/nounset.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/n/nova.html": [
+7,
+"2026-11-24 09:04"
+],
+"glossary/n/npm.html": [
+2,
+"2026-11-24 09:04"
+],
+"glossary/n/nr.html": [
+7,
+"2026-11-25 21:45"
+],
+"glossary/n/nrz.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/n/nrzi.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/n/nsec.html": [
+2,
+"2026-11-24 09:04"
+],
+"glossary/n/nss.html": [
+2,
+"2026-11-24 09:04"
+],
+"glossary/n/nt.html": [
+7,
+"2026-11-24 09:04"
+],
+"glossary/n/ntp.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/n/ntt.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/n/nul.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/n/number-portability.html": [
+1,
+"2026-11-25 21:45"
+],
+"glossary/n/nv12.html": [
+4,
+"2026-11-24 09:04"
+],
+"glossary/n/nvk.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/n/nvme-sanitize.html": [
+1,
+"2026-11-30 11:21"
+],
+"glossary/n/nvme.html": [
+8,
+"2026-11-30 17:13"
+],
+"glossary/n/nx.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/n/nxdomain.html": [
+2,
+"2026-11-24 09:04"
+],
+"glossary/n/nyquist-criterion.html": [
+2,
+"2026-11-24 09:04"
+],
+"glossary/numeric/2fa.html": [
+1,
+"2026-11-25 21:45"
+],
+"glossary/numeric/32-bit.html": [
+2,
+"2026-11-24 09:04"
+],
+"glossary/numeric/64-bit.html": [
+2,
+"2026-11-24 09:04"
+],
+"glossary/numeric/8-bit.html": [
+2,
+"2026-11-24 09:04"
+],
+"glossary/numeric/index.html": [
+3,
+"2026-11-25 21:45"
+],
+"glossary/o/oauth.html": [
+1,
+"2026-11-25 20:23"
+],
+"glossary/o/object-file.html": [
+4,
+"2026-11-24 09:04"
+],
+"glossary/o/object-store.html": [
+1,
+"2026-11-25 18:44"
+],
+"glossary/o/oblique.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/o/ocp.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/o/ocr.html": [
+7,
+"2026-11-26 00:10"
+],
+"glossary/o/ocsp.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/o/ofdm.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/o/oftc.html": [
+7,
+"2026-11-24 09:04"
+],
+"glossary/o/oidc.html": [
+7,
+"2026-11-25 20:23"
+],
+"glossary/o/olap.html": [
+2,
+"2026-11-25 20:35"
+],
+"glossary/o/oldstyle-figures.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/o/oled.html": [
+7,
+"2026-11-25 23:17"
+],
+"glossary/o/oltp.html": [
+2,
+"2026-11-25 20:14"
+],
+"glossary/o/oom.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/o/opa.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/o/opal.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/o/opcode.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/o/opentype.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/o/operating-system.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/o/operator.html": [
+3,
+"2026-11-24 09:04"
+],
+"glossary/o/option.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/o/orchard.html": [
+4,
+"2026-11-24 09:04"
+],
+"glossary/o/osc.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/o/otf.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/o/otp.html": [
+1,
+"2026-11-25 21:45"
+],
+"glossary/o/ott.html": [
+1,
+"2026-11-25 21:45"
+],
+"glossary/o/outline-font.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/o/over-provisioning.html": [
+1,
+"2026-11-30 11:21"
+],
+"glossary/o/overclocking.html": [
+2,
+"2026-11-24 09:04"
+],
+"glossary/o/overflow.html": [
+2,
+"2026-11-24 09:04"
+],
+"glossary/o/ovp.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/p/p2p.html": [
+1,
+"2026-11-25 21:45"
+],
+"glossary/p/package-manager.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/p/package.html": [
+7,
+"2026-11-24 09:04"
+],
+"glossary/p/packed-pixel-format.html": [
+5,
+"2026-11-24 09:04"
+],
+"glossary/p/packet.html": [
+9,
+"2026-11-26 00:10"
+],
+"glossary/p/pacman.html": [
+3,
+"2026-11-24 09:04"
+],
+"glossary/p/paging.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/p/pairing.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/p/pal.html": [
+4,
+"2026-11-24 09:04"
+],
+"glossary/p/palette.html": [
+7,
+"2026-11-26 00:10"
+],
+"glossary/p/pam-2.html": [
+7,
+"2026-11-26 00:10"
+],
+"glossary/p/pam-4.html": [
+7,
+"2026-11-26 00:10"
+],
+"glossary/p/pam-5.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/p/pam-modulation.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/p/pam.html": [
+7,
+"2026-11-25 23:17"
+],
+"glossary/p/pango.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/p/parallel-communication.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/p/parity.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/p/partition.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/p/passphrase.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/p/password.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/p/paste.html": [
+1,
+"2026-11-28 11:57"
+],
+"glossary/p/patch.html": [
+5,
+"2026-11-24 09:04"
+],
+"glossary/p/path-claim.html": [
+4,
+"2026-11-24 09:04"
+],
+"glossary/p/payload.html": [
+5,
+"2026-11-26 00:10"
+],
+"glossary/p/pbkdf2.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/p/pcap.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/p/pcb.html": [
+7,
+"2026-11-25 23:17"
+],
+"glossary/p/pci-sig.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/p/pci.html": [
+7,
+"2026-11-25 23:17"
+],
+"glossary/p/pcie.html": [
+7,
+"2026-11-25 23:17"
+],
+"glossary/p/pcr.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/p/pcs.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/p/pdf.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/p/pdp.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/p/pem.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/p/pfc.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/p/phishing.html": [
+1,
+"2026-11-25 21:11"
+],
+"glossary/p/photon.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/p/pictogram.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/p/pid.html": [
+7,
+"2026-11-25 23:17"
+],
+"glossary/p/pie.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/p/pin.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/p/ping.html": [
+8,
+"2026-11-26 00:10"
+],
+"glossary/p/pipe.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/p/pipewire.html": [
+4,
+"2026-11-24 09:04"
+],
+"glossary/p/pixel-format.html": [
+4,
+"2026-11-24 09:04"
+],
+"glossary/p/pixel.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/p/pkce.html": [
+8,
+"2026-11-26 00:10"
+],
+"glossary/p/pkcs.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/p/pke.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/p/pkgbuild.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/p/planar-pixel-format.html": [
+5,
+"2026-11-24 09:04"
+],
+"glossary/p/pll.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/p/plugin.html": [
+4,
+"2026-11-24 09:04"
+],
+"glossary/p/pn-junction.html": [
+5,
+"2026-11-24 09:04"
+],
+"glossary/p/png.html": [
+8,
+"2026-11-26 00:10"
+],
+"glossary/p/point.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/p/pointer-acceleration.html": [
+4,
+"2026-11-24 09:04"
+],
+"glossary/p/polkit.html": [
+7,
+"2026-11-26 00:10"
+],
+"glossary/p/poodle.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/p/pop.html": [
+1,
+"2026-11-25 21:11"
+],
+"glossary/p/port.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/p/posix.html": [
+7,
+"2026-11-25 23:17"
+],
+"glossary/p/post-quantum.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/p/post-table.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/p/postgresql.html": [
+1,
+"2026-11-25 19:28"
+],
+"glossary/p/postscript.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/p/ppi.html": [
+9,
+"2026-11-28 08:43"
+],
+"glossary/p/ppt.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/p/precision.html": [
+2,
+"2026-11-24 09:04"
+],
+"glossary/p/prefix-key.html": [
+3,
+"2026-11-24 09:04"
+],
+"glossary/p/presence.html": [
+1,
+"2026-11-25 21:45"
+],
+"glossary/p/prf.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/p/primary-key.html": [
+1,
+"2026-11-25 18:44"
+],
+"glossary/p/primary-selection.html": [
+1,
+"2026-11-28 11:57"
+],
+"glossary/p/prime.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/p/printing-press.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/p/privilege.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/p/process.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/p/procfs.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/p/product-carbon-footprint.html": [
+1,
+"2026-11-26 07:19"
+],
+"glossary/p/profile.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/p/program.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/p/promise.html": [
+2,
+"2026-11-24 09:04"
+],
+"glossary/p/proportional-figures.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/p/proportional.html": [
+7,
+"2026-11-28 08:43"
+],
+"glossary/p/protocol.html": [
+7,
+"2026-11-26 00:10"
+],
+"glossary/p/provenance.html": [
+4,
+"2026-11-24 09:04"
+],
+"glossary/p/psf.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/p/psi.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/p/psk.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/p/pty.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/p/pull-request.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/p/pulse-code-modulation.html": [
+2,
+"2026-11-24 09:04"
+],
+"glossary/p/purge.html": [
+1,
+"2026-11-30 11:21"
+],
+"glossary/p/push-notification.html": [
+1,
+"2026-11-25 21:45"
+],
+"glossary/p/pvc.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/p/pwm.html": [
+7,
+"2026-11-25 23:17"
+],
+"glossary/p/pyrometallurgy.html": [
+1,
+"2026-11-26 07:19"
+],
+"glossary/q/index.html": [
+9,
+"2026-11-30 17:35"
+],
+"glossary/q/qam.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/q/qemu.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/q/qft.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/q/qml.html": [
+8,
+"2026-11-26 00:10"
+],
+"glossary/q/qnx.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/q/qr.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/q/qt.html": [
+1,
+"2026-11-24 18:49"
+],
+"glossary/q/quantization.html": [
+4,
+"2026-11-24 09:04"
+],
+"glossary/q/quantum.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/q/quarantine.html": [
+1,
+"2026-11-25 21:11"
+],
+"glossary/q/quartz-crystal.html": [
+1,
+"2026-11-30 17:35"
+],
+"glossary/q/quartz.html": [
+1,
+"2026-11-24 18:49"
+],
+"glossary/q/query-plan.html": [
+1,
+"2026-11-25 18:44"
+],
+"glossary/q/quic.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/q/quickshell.html": [
+7,
+"2026-11-26 00:10"
+],
+"glossary/q/quoting.html": [
+3,
+"2026-11-24 09:04"
+],
+"glossary/q/qwerty.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/r/r2v3.html": [
+1,
+"2026-11-26 07:19"
+],
+"glossary/r/radix.html": [
+2,
+"2026-11-24 09:04"
+],
+"glossary/r/radv.html": [
+7,
+"2026-11-24 09:04"
+],
+"glossary/r/raid.html": [
+7,
+"2026-11-25 23:17"
+],
+"glossary/r/ram.html": [
+7,
+"2026-11-25 23:17"
+],
+"glossary/r/ran.html": [
+1,
+"2026-11-25 21:45"
+],
+"glossary/r/rapl.html": [
+5,
+"2026-11-24 09:04"
+],
+"glossary/r/raster-graphics.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/r/rasterization.html": [
+7,
+"2026-11-28 08:43"
+],
+"glossary/r/raw-mode.html": [
+7,
+"2026-11-26 00:10"
+],
+"glossary/r/rbac.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/r/rbr.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/r/rc4.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/r/rcs-universal-profile.html": [
+1,
+"2026-11-25 21:45"
+],
+"glossary/r/rcs.html": [
+1,
+"2026-11-25 21:45"
+],
+"glossary/r/reach.html": [
+1,
+"2026-11-26 07:19"
+],
+"glossary/r/readline.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/r/redirection.html": [
+7,
+"2026-11-24 09:04"
+],
+"glossary/r/refresh-rate.html": [
+7,
+"2026-11-24 09:04"
+],
+"glossary/r/register.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/r/regular-expression.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/r/reisub.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/r/repl.html": [
+7,
+"2026-11-26 00:10"
+],
+"glossary/r/replication.html": [
+1,
+"2026-11-25 18:44"
+],
+"glossary/r/repository.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/r/rescue-environment.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/r/resolution.html": [
+7,
+"2026-11-26 00:10"
+],
+"glossary/r/rest.html": [
+2,
+"2026-11-24 09:04"
+],
+"glossary/r/retirement.html": [
+5,
+"2026-11-24 09:04"
+],
+"glossary/r/retrieval-practice.html": [
+3,
+"2026-11-24 09:04"
+],
+"glossary/r/rf.html": [
+7,
+"2026-11-25 23:17"
+],
+"glossary/r/rfc-5280.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/r/rfc-5869.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/r/rfc-9106.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/r/rfc.html": [
+7,
+"2026-11-26 00:10"
+],
+"glossary/r/rfid.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/r/rgb.html": [
+7,
+"2026-11-25 23:17"
+],
+"glossary/r/right-to-repair.html": [
+1,
+"2026-11-26 07:19"
+],
+"glossary/r/rip.html": [
+7,
+"2026-11-26 00:10"
+],
+"glossary/r/risc-v.html": [
+7,
+"2026-11-25 23:17"
+],
+"glossary/r/risc.html": [
+7,
+"2026-11-25 23:17"
+],
+"glossary/r/rll.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/r/rng.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/r/rob.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/r/robot.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/r/rohs.html": [
+1,
+"2026-11-26 07:19"
+],
+"glossary/r/rollback-point.html": [
+7,
+"2026-11-24 09:04"
+],
+"glossary/r/rollback.html": [
+5,
+"2026-11-24 09:04"
+],
+"glossary/r/rom.html": [
+7,
+"2026-11-25 23:17"
+],
+"glossary/r/root-directory.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/r/root-filesystem.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/r/root-user.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/r/rounding.html": [
+2,
+"2026-11-24 09:04"
+],
+"glossary/r/router.html": [
+7,
+"2026-11-26 00:10"
+],
+"glossary/r/row.html": [
+1,
+"2026-11-25 18:44"
+],
+"glossary/r/rpki.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/r/rpm.html": [
+5,
+"2026-11-24 09:04"
+],
+"glossary/r/rs-232.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/r/rs-485.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/r/rs256.html": [
+7,
+"2026-11-25 20:23"
+],
+"glossary/r/rsa-3072.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/r/rsa-oaep.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/r/rsa-pss.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/r/rsa.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/r/rss.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/r/rssi.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/r/rtt.html": [
+4,
+"2026-11-24 09:04"
+],
+"glossary/r/runlevel.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/s/same-origin-policy.html": [
+2,
+"2026-11-24 09:04"
+],
+"glossary/s/sampling.html": [
+2,
+"2026-11-24 09:04"
+],
+"glossary/s/san.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/s/sandbox.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/s/sanitizer.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/s/sans-serif.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/s/sata.html": [
+7,
+"2026-11-25 23:17"
+],
+"glossary/s/scaling.html": [
+7,
+"2026-11-26 00:10"
+],
+"glossary/s/scancode.html": [
+7,
+"2026-11-24 09:04"
+],
+"glossary/s/schema.html": [
+1,
+"2026-11-25 18:44"
+],
+"glossary/s/sci.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/s/scientific-notation.html": [
+2,
+"2026-11-24 09:04"
+],
+"glossary/s/scp.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/s/screenshot.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/s/scribe.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/s/script.html": [
+7,
+"2026-11-24 09:04"
+],
+"glossary/s/scriptorium.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/s/sddm.html": [
+7,
+"2026-11-26 00:10"
+],
+"glossary/s/sdp.html": [
+7,
+"2026-11-26 00:10"
+],
+"glossary/s/secded.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/s/secure-boot.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/s/security-freeze-lock.html": [
+1,
+"2026-11-30 11:21"
+],
+"glossary/s/selection.html": [
+1,
+"2026-11-28 11:57"
+],
+"glossary/s/semantic-token.html": [
+7,
+"2026-11-26 00:10"
+],
+"glossary/s/semantic-versioning.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/s/semiconductor.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/s/sender-id.html": [
+1,
+"2026-11-25 21:45"
+],
+"glossary/s/serial-communication.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/s/serif.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/s/server-side-rendering.html": [
+2,
+"2026-11-24 09:04"
+],
+"glossary/s/service.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/s/session.html": [
+4,
+"2026-11-24 09:04"
+],
+"glossary/s/setfont.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/s/sev-snp.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/s/sfnt.html": [
+2,
+"2026-11-28 08:59"
+],
+"glossary/s/sgr.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/s/sha-1.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/s/sha-2.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/s/sha-256.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/s/sha-3.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/s/sha-512.html": [
+2,
+"2026-11-24 09:04"
+],
+"glossary/s/sha-algorithms.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/s/sha3-256.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/s/sha384.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/s/sharding.html": [
+1,
+"2026-11-25 18:44"
+],
+"glossary/s/shared-library.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/s/shared-memory.html": [
+1,
+"2026-11-24 18:49"
+],
+"glossary/s/shebang.html": [
+5,
+"2026-11-24 09:04"
+],
+"glossary/s/short-code.html": [
+1,
+"2026-11-25 21:45"
+],
+"glossary/s/si.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/s/side-channel.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/s/sidh.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/s/sigint.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/s/sigkill.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/s/signal-protocol.html": [
+1,
+"2026-11-25 21:45"
+],
+"glossary/s/signal.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/s/significand.html": [
+2,
+"2026-11-24 09:04"
+],
+"glossary/s/sigpipe.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/s/sigquit.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/s/sigstop.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/s/sigterm.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/s/sigtstp.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/s/sike.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/s/sim-swap.html": [
+1,
+"2026-11-25 21:45"
+],
+"glossary/s/sim.html": [
+1,
+"2026-11-25 21:45"
+],
+"glossary/s/simd.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/s/simt.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/s/single-page-application.html": [
+2,
+"2026-11-24 09:04"
+],
+"glossary/s/slab-serif.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/s/small-caps.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/s/smd.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/s/smishing.html": [
+1,
+"2026-11-25 21:45"
+],
+"glossary/s/smpp.html": [
+1,
+"2026-11-25 21:45"
+],
+"glossary/s/smps.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/s/sms.html": [
+1,
+"2026-11-25 21:45"
+],
+"glossary/s/smsc.html": [
+1,
+"2026-11-25 21:45"
+],
+"glossary/s/smt.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/s/smtp.html": [
+1,
+"2026-11-25 21:11"
+],
+"glossary/s/smtputf8.html": [
+1,
+"2026-11-25 21:11"
+],
+"glossary/s/snapshot.html": [
+7,
+"2026-11-24 09:04"
+],
+"glossary/s/sni.html": [
+7,
+"2026-11-24 09:04"
+],
+"glossary/s/snr.html": [
+7,
+"2026-11-25 23:17"
+],
+"glossary/s/soc.html": [
+8,
+"2026-11-26 00:10"
+],
+"glossary/s/socket.html": [
+7,
+"2026-11-26 00:10"
+],
+"glossary/s/soh.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/s/soname.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/s/sonos.html": [
+2,
+"2026-11-24 09:04"
+],
+"glossary/s/sorting-algorithm.html": [
+2,
+"2026-11-24 09:04"
+],
+"glossary/s/source-code.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/s/space-complexity.html": [
+2,
+"2026-11-24 09:04"
+],
+"glossary/s/spam.html": [
+1,
+"2026-11-25 21:11"
+],
+"glossary/s/spf.html": [
+1,
+"2026-11-25 21:11"
+],
+"glossary/s/sphincs.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/s/spi.html": [
+7,
+"2026-11-25 23:17"
+],
+"glossary/s/spn.html": [
+5,
+"2026-11-24 09:04"
+],
+"glossary/s/sql-injection.html": [
+2,
+"2026-11-24 09:04"
+],
+"glossary/s/sql.html": [
+2,
+"2026-11-24 09:04"
+],
+"glossary/s/sqlite.html": [
+1,
+"2026-11-25 19:28"
+],
+"glossary/s/sram.html": [
+7,
+"2026-11-25 23:17"
+],
+"glossary/s/srcinfo.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/s/srs.html": [
+1,
+"2026-11-25 21:11"
+],
+"glossary/s/ss3.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/s/ss7.html": [
+1,
+"2026-11-25 21:45"
+],
+"glossary/s/ssd.html": [
+7,
+"2026-11-25 23:17"
+],
+"glossary/s/ssh-2.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/s/ssh-key.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/s/ssh.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/s/sshfp.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/s/ssid.html": [
+7,
+"2026-11-25 23:17"
+],
+"glossary/s/stack-trace.html": [
+2,
+"2026-11-24 09:04"
+],
+"glossary/s/standard-definition.html": [
+4,
+"2026-11-24 09:04"
+],
+"glossary/s/standard-streams.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/s/starttls.html": [
+1,
+"2026-11-25 21:11"
+],
+"glossary/s/static-assertion.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/s/static-library.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/s/stem-hint.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/s/stem.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/s/store-path.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/s/strain-relief.html": [
+4,
+"2026-11-24 09:04"
+],
+"glossary/s/stress.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/s/stroke.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/s/stx.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/s/sub.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/s/subnet.html": [
+7,
+"2026-11-24 09:04"
+],
+"glossary/s/subnormal.html": [
+2,
+"2026-11-24 09:04"
+],
+"glossary/s/subsetting.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/s/subvolume.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/s/sudo.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/s/surface-mount-technology.html": [
+1,
+"2026-11-26 07:19"
+],
+"glossary/s/surfaceflinger.html": [
+1,
+"2026-11-24 18:49"
+],
+"glossary/s/suse.html": [
+7,
+"2026-11-26 00:10"
+],
+"glossary/s/suspend.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/s/susv3.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/s/svg-font.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/s/svg.html": [
+7,
+"2026-11-26 00:10"
+],
+"glossary/s/svid.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/s/svm.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/s/swap.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/s/swash.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/s/syllabary.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/s/symbolic-link.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/s/symmetric-encryption.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/s/syn.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/s/sysfs.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/s/system-call.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/s/systemd.html": [
+7,
+"2026-11-26 00:10"
+],
+"glossary/s/sysv-abi.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/t/table.html": [
+1,
+"2026-11-25 18:44"
+],
+"glossary/t/tabular-figures.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/t/tage.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/t/take-back-system.html": [
+1,
+"2026-11-26 07:19"
+],
+"glossary/t/tap-to-click.html": [
+3,
+"2026-11-24 09:04"
+],
+"glossary/t/target.html": [
+7,
+"2026-11-26 00:10"
+],
+"glossary/t/tcb.html": [
+4,
+"2026-11-24 09:04"
+],
+"glossary/t/tcg.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/t/tco-certified.html": [
+1,
+"2026-11-26 07:19"
+],
+"glossary/t/tcp.html": [
+7,
+"2026-11-25 23:17"
+],
+"glossary/t/tdx.html": [
+7,
+"2026-11-24 09:04"
+],
+"glossary/t/teco.html": [
+2,
+"2026-11-24 09:04"
+],
+"glossary/t/teletype.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/t/term.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/t/terminal-emulator.html": [
+4,
+"2026-11-24 09:04"
+],
+"glossary/t/terminfo.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/t/text-shaping.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/t/texting.html": [
+1,
+"2026-11-25 21:45"
+],
+"glossary/t/tgt.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/t/theme.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/t/thread.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/t/threat-model.html": [
+7,
+"2026-11-24 09:04"
+],
+"glossary/t/throughput.html": [
+7,
+"2026-11-26 00:10"
+],
+"glossary/t/time-complexity.html": [
+2,
+"2026-11-24 09:04"
+],
+"glossary/t/tlb.html": [
+7,
+"2026-11-25 23:17"
+],
+"glossary/t/tldr.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/t/tls-rpt.html": [
+1,
+"2026-11-25 21:11"
+],
+"glossary/t/tls.html": [
+8,
+"2026-11-25 23:17"
+],
+"glossary/t/tlsa.html": [
+1,
+"2026-11-25 21:11"
+],
+"glossary/t/tmds.html": [
+7,
+"2026-11-25 23:17"
+],
+"glossary/t/toctou.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/t/tofu.html": [
+7,
+"2026-11-28 08:43"
+],
+"glossary/t/toml.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/t/toolchain.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/t/toolkit.html": [
+7,
+"2026-11-26 00:10"
+],
+"glossary/t/touchpad.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/t/touchscreen.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/t/tpm.html": [
+7,
+"2026-11-25 23:17"
+],
+"glossary/t/tpm2.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/t/transaction.html": [
+1,
+"2026-11-25 18:44"
+],
+"glossary/t/transient.html": [
+3,
+"2026-11-24 09:04"
+],
+"glossary/t/transistor.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/t/truetype.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/t/truth-table.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/t/ttc.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/t/ttl.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/t/ttm.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/t/ttx.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/t/tui.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/t/twisted-pair.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/t/twos-complement.html": [
+2,
+"2026-11-24 09:04"
+],
+"glossary/t/type-1.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/t/type-3.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/u/index.html": [
+16,
+"2026-11-28 11:58"
+],
+"glossary/u/uart.html": [
+7,
+"2026-11-25 23:17"
+],
+"glossary/u/udm.html": [
+1,
+"2026-11-25 21:45"
+],
+"glossary/u/udp.html": [
+9,
+"2026-11-26 00:10"
+],
+"glossary/u/uefi.html": [
+7,
+"2026-11-25 23:17"
+],
+"glossary/u/ufw.html": [
+5,
+"2026-11-26 10:47"
+],
+"glossary/u/uhbr.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/u/ui.html": [
+1,
+"2026-11-26 00:10"
+],
+"glossary/u/uid.html": [
+7,
+"2026-11-25 23:17"
+],
+"glossary/u/uikit.html": [
+1,
+"2026-11-24 18:49"
+],
+"glossary/u/uki.html": [
+7,
+"2026-11-25 23:17"
+],
+"glossary/u/ultra-high-definition.html": [
+5,
+"2026-11-24 09:04"
+],
+"glossary/u/underflow.html": [
+2,
+"2026-11-24 09:04"
+],
+"glossary/u/undo.html": [
+1,
+"2026-11-28 11:57"
+],
+"glossary/u/unicode-normalization.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/u/unicode.html": [
+7,
+"2026-11-28 08:43"
+],
+"glossary/u/unit-interval.html": [
+1,
+"2026-11-26 00:10"
+],
+"glossary/u/unit.html": [
+5,
+"2026-11-24 09:04"
+],
+"glossary/u/units-per-em.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/u/unix-signals.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/u/unix.html": [
+9,
+"2026-11-26 10:47"
+],
+"glossary/u/upi.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/u/upstream.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/u/url.html": [
+7,
+"2026-11-24 09:04"
+],
+"glossary/u/usb-c.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/u/usb-pd.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/u/usb.html": [
+7,
+"2026-11-25 23:17"
+],
+"glossary/u/usb4.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/u/user-space.html": [
+3,
+"2026-11-24 09:04"
+],
+"glossary/u/ussd.html": [
+1,
+"2026-11-25 21:45"
+],
+"glossary/u/utf-8.html": [
+8,
+"2026-11-28 08:43"
+],
+"glossary/u/uv.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/u/uwsm.html": [
+4,
+"2026-11-24 09:04"
+],
+"glossary/v/index.html": [
+10,
+"2026-11-30 11:21"
+],
+"glossary/v/v4l2.html": [
+5,
+"2026-11-24 09:04"
+],
+"glossary/v/va-api.html": [
+5,
+"2026-11-24 09:04"
+],
+"glossary/v/validation-sanitisation.html": [
+1,
+"2026-11-30 11:21"
+],
+"glossary/v/variable-font.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/v/variable.html": [
+7,
+"2026-11-24 09:04"
+],
+"glossary/v/vcsel.html": [
+5,
+"2026-11-24 09:04"
+],
+"glossary/v/vector-graphics.html": [
+8,
+"2026-11-28 08:43"
+],
+"glossary/v/vector.html": [
+2,
+"2026-11-24 09:04"
+],
+"glossary/v/verification-sanitisation.html": [
+1,
+"2026-11-30 11:21"
+],
+"glossary/v/version-control.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/v/vesa.html": [
+7,
+"2026-11-25 23:17"
+],
+"glossary/v/vfio.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/v/vfs.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/v/vga.html": [
+7,
+"2026-11-25 23:17"
+],
+"glossary/v/video-codec.html": [
+4,
+"2026-11-24 09:04"
+],
+"glossary/v/video-color-range.html": [
+4,
+"2026-11-24 09:04"
+],
+"glossary/v/video-compression.html": [
+4,
+"2026-11-24 09:04"
+],
+"glossary/v/video-hardware-decoding.html": [
+4,
+"2026-11-24 09:04"
+],
+"glossary/v/virtual-console.html": [
+7,
+"2026-11-24 09:04"
+],
+"glossary/v/virtual-machine.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/v/vlan.html": [
+3,
+"2026-11-26 00:10"
+],
+"glossary/v/vlr.html": [
+1,
+"2026-11-25 21:45"
+],
+"glossary/v/vlsi.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/v/vmx.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/v/voltage.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/v/volte.html": [
+1,
+"2026-11-25 21:45"
+],
+"glossary/v/vpn.html": [
+8,
+"2026-11-26 00:10"
+],
+"glossary/v/vram.html": [
+7,
+"2026-11-25 23:17"
+],
+"glossary/v/vrm.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/v/vt.html": [
+7,
+"2026-11-24 09:04"
+],
+"glossary/v/vt102.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/v/vt220.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/v/vte.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/w/index.html": [
+10,
+"2026-11-30 11:21"
+],
+"glossary/w/w3c.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/w/wakeup.html": [
+4,
+"2026-11-24 09:04"
+],
+"glossary/w/wallpaper.html": [
+4,
+"2026-11-24 09:04"
+],
+"glossary/w/wasi.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/w/watt.html": [
+4,
+"2026-11-24 09:04"
+],
+"glossary/w/waw.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/w/wayland.html": [
+7,
+"2026-11-24 18:49"
+],
+"glossary/w/wcag.html": [
+8,
+"2026-11-28 08:43"
+],
+"glossary/w/wear-levelling.html": [
+1,
+"2026-11-30 11:21"
+],
+"glossary/w/web-app.html": [
+4,
+"2026-11-24 09:04"
+],
+"glossary/w/web-browser.html": [
+2,
+"2026-11-24 09:04"
+],
+"glossary/w/web-server.html": [
+2,
+"2026-11-24 09:04"
+],
+"glossary/w/websocket.html": [
+2,
+"2026-11-24 09:04"
+],
+"glossary/w/weee.html": [
+1,
+"2026-11-26 07:19"
+],
+"glossary/w/wep.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/w/wi-fi.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/w/widget.html": [
+1,
+"2026-11-24 18:49"
+],
+"glossary/w/width.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/w/wildcard.html": [
+7,
+"2026-11-24 09:04"
+],
+"glossary/w/win32.html": [
+1,
+"2026-11-24 18:49"
+],
+"glossary/w/window-manager.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/w/window.html": [
+1,
+"2026-11-24 18:49"
+],
+"glossary/w/wl-surface.html": [
+1,
+"2026-11-24 18:49"
+],
+"glossary/w/woff.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/w/woff2.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/w/word-splitting.html": [
+2,
+"2026-11-24 09:04"
+],
+"glossary/w/workspace.html": [
+5,
+"2026-11-24 09:04"
+],
+"glossary/w/wots.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/w/writing-script.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/w/writing-system.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/x/index.html": [
+10,
+"2026-11-28 08:43"
+],
+"glossary/x/x-client.html": [
+1,
+"2026-11-24 18:49"
+],
+"glossary/x/x-height.html": [
+1,
+"2026-11-28 08:43"
+],
+"glossary/x/x-open.html": [
+2,
+"2026-11-24 09:04"
+],
+"glossary/x/x-server.html": [
+1,
+"2026-11-24 18:49"
+],
+"glossary/x/x11.html": [
+1,
+"2026-11-24 18:49"
+],
+"glossary/x/x3dh.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/x/x509.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/x/x86.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/x/xbps.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/x/xcb.html": [
+1,
+"2026-11-24 18:49"
+],
+"glossary/x/xdg-desktop-portal.html": [
+1,
+"2026-11-24 18:49"
+],
+"glossary/x/xdg-shell.html": [
+1,
+"2026-11-24 18:49"
+],
+"glossary/x/xdg.html": [
+5,
+"2026-11-26 10:47"
+],
+"glossary/x/xdp.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/x/xlib.html": [
+1,
+"2026-11-24 18:49"
+],
+"glossary/x/xml.html": [
+7,
+"2026-11-26 00:10"
+],
+"glossary/x/xmpp.html": [
+1,
+"2026-11-25 21:45"
+],
+"glossary/x/xmss.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/x/xnu.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/x/xor.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/x/xss.html": [
+2,
+"2026-11-24 09:04"
+],
+"glossary/x/xts.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/x/xwayland.html": [
+4,
+"2026-11-24 09:04"
+],
+"glossary/y/index.html": [
+5,
+"2026-11-24 09:04"
+],
+"glossary/y/ycbcr.html": [
+5,
+"2026-11-24 09:04"
+],
+"glossary/y/yuv.html": [
+7,
+"2026-11-24 09:04"
+],
+"glossary/y/yuv420p.html": [
+5,
+"2026-11-24 09:04"
+],
+"glossary/y/yuyv.html": [
+4,
+"2026-11-24 09:04"
+],
+"glossary/z/index.html": [
+4,
+"2026-11-24 09:04"
+],
+"glossary/z/z80.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/z/zeroconf.html": [
+4,
+"2026-11-24 09:04"
+],
+"glossary/z/zfs.html": [
+6,
+"2026-11-24 09:04"
+],
+"glossary/z/zram.html": [
+6,
+"2026-11-24 09:04"
+],
+"hardware/architecture/computer-architecture.html": [
+8,
+"2026-11-26 00:10"
+],
+"hardware/architecture/gpu-architecture.html": [
+8,
+"2026-11-26 00:10"
+],
+"hardware/architecture/index.html": [
+6,
+"2026-11-26 00:10"
+],
+"hardware/architecture/instruction-cycle.html": [
+9,
+"2026-11-26 00:10"
+],
+"hardware/diagnostics/hardware-diagnostics.html": [
+9,
+"2026-11-26 00:10"
+],
+"hardware/diagnostics/index.html": [
+4,
+"2026-11-24 09:04"
+],
+"hardware/displays/computer-graphics.html": [
+11,
+"2026-11-28 10:36"
+],
+"hardware/displays/display-cables.html": [
+8,
+"2026-11-26 00:10"
+],
+"hardware/displays/display-history.html": [
+9,
+"2026-11-26 00:10"
+],
+"hardware/displays/display-technologies.html": [
+7,
+"2026-11-26 07:19"
+],
+"hardware/displays/flicker-and-eye-comfort.html": [
+6,
+"2026-11-25 08:45"
+],
+"hardware/displays/focus-and-visual-limits.html": [
+6,
+"2026-11-25 08:45"
+],
+"hardware/displays/index.html": [
+6,
+"2026-11-24 09:04"
+],
+"hardware/displays/light-and-eye.html": [
+5,
+"2026-11-25 08:45"
+],
+"hardware/energy/index.html": [
+4,
+"2026-11-24 09:04"
+],
+"hardware/energy/measurement.html": [
+8,
+"2026-11-26 00:10"
+],
+"hardware/energy/sustainability.html": [
+11,
+"2026-11-26 07:19"
+],
+"hardware/foundations/circuits-and-power.html": [
+9,
+"2026-11-26 00:10"
+],
+"hardware/foundations/computer-materials.html": [
+1,
+"2026-11-26 07:19"
+],
+"hardware/foundations/computer-timescales.html": [
+5,
+"2026-11-26 00:10"
+],
+"hardware/foundations/digital-logic.html": [
+8,
+"2026-11-26 00:10"
+],
+"hardware/foundations/earth-timekeeping.html": [
+1,
+"2026-11-30 17:35"
+],
+"hardware/foundations/index.html": [
+7,
+"2026-11-30 17:35"
+],
+"hardware/foundations/matter-and-energy.html": [
+8,
+"2026-11-26 00:10"
+],
+"hardware/foundations/quartz-clock.html": [
+1,
+"2026-11-30 17:35"
+],
+"hardware/index.html": [
+5,
+"2026-11-26 07:19"
+],
+"hardware/lifecycle/boards-displays-and-assembly.html": [
+1,
+"2026-11-26 07:19"
+],
+"hardware/lifecycle/collection-and-depollution.html": [
+1,
+"2026-11-26 07:19"
+],
+"hardware/lifecycle/diagnosing-and-repairing.html": [
+1,
+"2026-11-26 07:19"
+],
+"hardware/lifecycle/index.html": [
+2,
+"2026-11-30 11:21"
+],
+"hardware/lifecycle/life-of-a-computer.html": [
+1,
+"2026-11-26 07:19"
+],
+"hardware/lifecycle/making-chips.html": [
+1,
+"2026-11-26 07:19"
+],
+"hardware/lifecycle/material-recovery.html": [
+1,
+"2026-11-26 07:19"
+],
+"hardware/lifecycle/reuse-and-data.html": [
+2,
+"2026-11-30 11:21"
+],
+"hardware/lifecycle/standards-and-labels.html": [
+1,
+"2026-11-26 07:19"
+],
+"hardware/signals/cables-and-signaling.html": [
+9,
+"2026-11-26 00:10"
+],
+"hardware/signals/error-detection-and-correction.html": [
+9,
+"2026-11-26 00:10"
+],
+"hardware/signals/index.html": [
+5,
+"2026-11-24 09:04"
+],
+"hardware/signals/serial-and-parallel.html": [
+9,
+"2026-11-26 00:10"
+],
+"networking/commands.html": [
+6,
+"2026-11-26 00:10"
+],
+"networking/communication-protocols.html": [
+9,
+"2026-11-26 00:10"
+],
+"networking/connections.html": [
+7,
+"2026-11-26 00:10"
+],
+"networking/email/addresses-and-message-format.html": [
+2,
+"2026-11-26 00:10"
+],
+"networking/email/deliverability-and-troubleshooting.html": [
+2,
+"2026-11-26 00:10"
+],
+"networking/email/dns-and-email.html": [
+2,
+"2026-11-26 00:10"
+],
+"networking/email/how-a-mail-server-works.html": [
+2,
+"2026-11-26 00:10"
+],
+"networking/email/identity-and-transport-security.html": [
+2,
+"2026-11-26 00:10"
+],
+"networking/email/index.html": [
+1,
+"2026-11-25 21:11"
+],
+"networking/email/mail-clients-and-mailboxes.html": [
+2,
+"2026-11-26 00:10"
+],
+"networking/email/retrieval-pop-imap-and-jmap.html": [
+2,
+"2026-11-26 00:10"
+],
+"networking/email/smtp-and-submission.html": [
+2,
+"2026-11-26 00:10"
+],
+"networking/email/spam-and-abuse.html": [
+2,
+"2026-11-26 00:10"
+],
+"networking/email/what-is-email.html": [
+2,
+"2026-11-26 00:10"
+],
+"networking/ietf-and-rfcs.html": [
+8,
+"2026-11-26 00:10"
+],
+"networking/index.html": [
+10,
+"2026-11-25 21:45"
+],
+"networking/quick-check.html": [
+5,
+"2026-11-24 09:04"
+],
+"networking/services/avahi-and-zeroconf.html": [
+6,
+"2026-11-26 00:10"
+],
+"networking/services/index.html": [
+4,
+"2026-11-24 09:04"
+],
+"networking/setup/adding-a-connection.html": [
+7,
+"2026-11-26 00:10"
+],
+"networking/setup/addresses-and-subnets.html": [
+7,
+"2026-11-26 00:10"
+],
+"networking/setup/gateways-and-routing.html": [
+7,
+"2026-11-26 00:10"
+],
+"networking/setup/how-networks-fit-together.html": [
+7,
+"2026-11-26 00:10"
+],
+"networking/setup/index.html": [
+5,
+"2026-11-24 09:04"
+],
+"networking/setup/name-resolution.html": [
+7,
+"2026-11-26 00:10"
+],
+"networking/stack/application-layer.html": [
+6,
+"2026-11-26 00:10"
+],
+"networking/stack/from-packets-to-applications.html": [
+5,
+"2026-11-26 00:10"
+],
+"networking/stack/index.html": [
+6,
+"2026-11-26 00:10"
+],
+"networking/stack/internet-layer.html": [
+4,
+"2026-11-26 00:10"
+],
+"networking/stack/ip-packets-and-forwarding.html": [
+5,
+"2026-11-26 00:10"
+],
+"networking/stack/link-layer.html": [
+5,
+"2026-11-26 00:10"
+],
+"networking/stack/ports-and-sockets.html": [
+5,
+"2026-11-26 00:10"
+],
+"networking/stack/the-internet-protocol-stack.html": [
+6,
+"2026-11-26 00:10"
+],
+"networking/stack/transmission-control-protocol.html": [
+5,
+"2026-11-26 00:10"
+],
+"networking/stack/transport-layer.html": [
+4,
+"2026-11-26 00:10"
+],
+"networking/stack/user-datagram-protocol.html": [
+5,
+"2026-11-26 00:10"
+],
+"paths/algorithm-analysis.html": [
+5,
+"2026-11-26 12:56"
+],
+"paths/algorithms.html": [
+5,
+"2026-11-26 12:56"
+],
+"paths/build-and-contribute.html": [
+8,
+"2026-11-26 12:56"
+],
+"paths/c11-systems.html": [
+10,
+"2026-11-26 12:56"
+],
+"paths/cables-and-protocols.html": [
+9,
+"2026-11-26 12:56"
+],
+"paths/clipboard-fluency.html": [
+1,
+"2026-11-28 11:57"
+],
+"paths/command-line-fluency.html": [
+11,
+"2026-11-26 12:56"
+],
+"paths/cryptography-and-quantum-safety.html": [
+10,
+"2026-11-26 12:56"
+],
+"paths/databases.html": [
+4,
+"2026-11-26 12:56"
+],
+"paths/desktop-basics.html": [
+8,
+"2026-11-26 12:56"
+],
+"paths/diagnose-from-principles.html": [
+8,
+"2026-11-26 12:56"
+],
+"paths/display-and-gpu.html": [
+9,
+"2026-11-26 12:56"
+],
+"paths/email.html": [
+4,
+"2026-11-26 12:56"
+],
+"paths/everyday-desktop.html": [
+10,
+"2026-11-26 12:56"
+],
+"paths/files-and-apps.html": [
+10,
+"2026-11-26 12:56"
+],
+"paths/font-internals.html": [
+1,
+"2026-11-28 08:43"
+],
+"paths/from-atoms-to-bits.html": [
+7,
+"2026-11-26 12:56"
+],
+"paths/from-gates-to-machine.html": [
+8,
+"2026-11-26 12:56"
+],
+"paths/hardware-lifecycle.html": [
+3,
+"2026-11-26 12:56"
+],
+"paths/how-software-runs.html": [
+9,
+"2026-11-26 12:56"
+],
+"paths/internet-protocol-stack.html": [
+8,
+"2026-11-26 12:56"
+],
+"paths/keep-it-healthy.html": [
+12,
+"2026-11-26 12:56"
+],
+"paths/make-it-yours.html": [
+8,
+"2026-11-26 12:56"
+],
+"paths/media-sanitization.html": [
+1,
+"2026-11-30 11:21"
+],
+"paths/network-setup.html": [
+8,
+"2026-11-26 12:56"
+],
+"paths/numeric-systems.html": [
+6,
+"2026-11-26 12:56"
+],
+"paths/people-and-security.html": [
+10,
+"2026-11-26 12:56"
+],
+"paths/rescue.html": [
+10,
+"2026-11-26 12:56"
+],
+"paths/run-lean.html": [
+8,
+"2026-11-26 12:56"
+],
+"paths/security-protocols-and-access-control.html": [
+11,
+"2026-11-26 12:56"
+],
+"paths/session-and-desktop.html": [
+10,
+"2026-11-28 10:36"
+],
+"paths/settle-in.html": [
+7,
+"2026-11-26 12:56"
+],
+"paths/shell-text-and-ifs.html": [
+7,
+"2026-11-26 12:56"
+],
+"paths/terminal-stack.html": [
+10,
+"2026-11-26 12:56"
+],
+"paths/texting.html": [
+3,
+"2026-11-26 12:56"
+],
+"paths/typography-foundations.html": [
+1,
+"2026-11-28 08:43"
+],
+"paths/typography-on-tamlinux.html": [
+1,
+"2026-11-28 08:43"
+],
+"paths/understand-design.html": [
+10,
+"2026-11-26 12:56"
+],
+"paths/web-development.html": [
+5,
+"2026-11-26 12:56"
+],
+"paths/windowing-systems.html": [
+3,
+"2026-11-26 12:56"
+],
+"paths/work-with-ai-locally.html": [
+9,
+"2026-11-26 12:56"
+],
+"programming/ai/index.html": [
+4,
+"2026-11-24 09:04"
+],
+"programming/ai/local-inference.html": [
+8,
+"2026-11-26 00:10"
+],
+"programming/assembly.html": [
+7,
+"2026-11-26 00:10"
+],
+"programming/c/c11.html": [
+11,
+"2026-11-26 13:38"
+],
+"programming/c/index.html": [
+7,
+"2026-11-26 00:10"
+],
+"programming/c/libc.html": [
+6,
+"2026-11-26 00:10"
+],
+"programming/c/object-files.html": [
+6,
+"2026-11-26 00:10"
+],
+"programming/c/pkg-config.html": [
+8,
+"2026-11-26 00:10"
+],
+"programming/c/sanitizers.html": [
+8,
+"2026-11-26 13:38"
+],
+"programming/c/toolchains.html": [
+12,
+"2026-11-26 13:38"
+],
+"programming/databases/graphql.html": [
+2,
+"2026-11-26 00:10"
+],
+"programming/databases/index.html": [
+2,
+"2026-11-26 00:10"
+],
+"programming/databases/indexeddb.html": [
+2,
+"2026-11-26 00:10"
+],
+"programming/databases/indexes-transactions-and-storage.html": [
+2,
+"2026-11-26 00:10"
+],
+"programming/databases/mysql.html": [
+3,
+"2026-11-26 00:10"
+],
+"programming/databases/non-sql-databases.html": [
+2,
+"2026-11-26 00:10"
+],
+"programming/databases/postgresql.html": [
+3,
+"2026-11-26 00:10"
+],
+"programming/databases/relational-model-and-sql.html": [
+2,
+"2026-11-26 00:10"
+],
+"programming/databases/sqlite.html": [
+3,
+"2026-11-26 00:10"
+],
+"programming/databases/very-large-data-sets.html": [
+2,
+"2026-11-26 00:10"
+],
+"programming/databases/why-databases.html": [
+2,
+"2026-11-26 00:10"
+],
+"programming/efficiency.html": [
+7,
+"2026-11-26 00:10"
+],
+"programming/index.html": [
+10,
+"2026-11-26 00:10"
+],
+"programming/interfaces/index.html": [
+6,
+"2026-11-26 00:10"
+],
+"programming/interfaces/ncurses.html": [
+8,
+"2026-11-26 00:10"
+],
+"programming/interfaces/tam-file-select.html": [
+8,
+"2026-11-26 00:10"
+],
+"programming/interfaces/toolkits.html": [
+11,
+"2026-11-26 00:10"
+],
+"programming/lua.html": [
+8,
+"2026-11-26 00:10"
+],
+"programming/numeric/analog-and-digital.html": [
+4,
+"2026-11-26 00:10"
+],
+"programming/numeric/fast-numerical-computing.html": [
+4,
+"2026-11-26 00:10"
+],
+"programming/numeric/fractions-and-floating-point.html": [
+6,
+"2026-11-30 15:39"
+],
+"programming/numeric/index.html": [
+5,
+"2026-11-30 15:39"
+],
+"programming/numeric/integers.html": [
+6,
+"2026-11-26 00:10"
+],
+"programming/numeric/math-libraries.html": [
+1,
+"2026-11-30 15:39"
+],
+"programming/numeric/number-systems.html": [
+5,
+"2026-11-26 00:10"
+],
+"programming/posix.html": [
+6,
+"2026-11-26 00:10"
+],
+"programming/robust-shell-data.html": [
+5,
+"2026-11-26 00:10"
+],
+"programming/scripting.html": [
+9,
+"2026-11-26 00:10"
+],
+"programming/web-development/browser-apis-and-async.html": [
+3,
+"2026-11-25 08:45"
+],
+"programming/web-development/browser-engines-and-dom.html": [
+4,
+"2026-11-26 00:10"
+],
+"programming/web-development/deployment-and-electron.html": [
+4,
+"2026-11-26 00:10"
+],
+"programming/web-development/frameworks-and-tooling.html": [
+4,
+"2026-11-26 00:10"
+],
+"programming/web-development/full-stack-architecture.html": [
+4,
+"2026-11-26 00:10"
+],
+"programming/web-development/html-and-css.html": [
+4,
+"2026-11-26 00:10"
+],
+"programming/web-development/index.html": [
+3,
+"2026-11-26 00:10"
+],
+"programming/web-development/javascript.html": [
+4,
+"2026-11-26 00:10"
+],
+"programming/web-development/node-and-npm.html": [
+4,
+"2026-11-26 00:10"
+],
+"programming/web-development/testing-debugging-performance.html": [
+4,
+"2026-11-26 00:10"
+],
+"programming/web-development/web-security.html": [
+4,
+"2026-11-26 00:10"
+],
+"security/accounts.html": [
+8,
+"2026-11-26 00:10"
+],
+"security/authentication-and-authorization.html": [
+9,
+"2026-11-26 10:47"
+],
+"security/computer-security-principles.html": [
+9,
+"2026-11-26 00:10"
+],
+"security/cryptography/cryptographic-hashes.html": [
+7,
+"2026-11-26 00:10"
+],
+"security/cryptography/cryptography-foundations.html": [
+6,
+"2026-11-26 00:10"
+],
+"security/cryptography/index.html": [
+6,
+"2026-11-26 00:10"
+],
+"security/cryptography/public-key-cryptography.html": [
+6,
+"2026-11-26 00:10"
+],
+"security/cryptography/quantum-safe-cryptography.html": [
+6,
+"2026-11-26 00:10"
+],
+"security/cryptography/symmetric-cryptography.html": [
+6,
+"2026-11-26 00:10"
+],
+"security/hardware-authentication.html": [
+7,
+"2026-11-26 00:10"
+],
+"security/media-sanitization/certificates-of-erasure.html": [
+1,
+"2026-11-30 11:21"
+],
+"security/media-sanitization/erase-or-sanitize-wording.html": [
+1,
+"2026-11-30 11:21"
+],
+"security/media-sanitization/erase-workflow.html": [
+1,
+"2026-11-30 11:21"
+],
+"security/media-sanitization/erasure-tools.html": [
+1,
+"2026-11-30 11:21"
+],
+"security/media-sanitization/erasure-traps.html": [
+1,
+"2026-11-30 11:21"
+],
+"security/media-sanitization/failed-wipe-and-destruction.html": [
+1,
+"2026-11-30 11:21"
+],
+"security/media-sanitization/index.html": [
+1,
+"2026-11-30 11:21"
+],
+"security/media-sanitization/nist-media-sanitization.html": [
+1,
+"2026-11-30 11:21"
+],
+"security/media-sanitization/purge-and-destroy-methods.html": [
+1,
+"2026-11-30 11:21"
+],
+"security/media-sanitization/small-shop-erase-procedure.html": [
+1,
+"2026-11-30 11:21"
+],
+"security/media-sanitization/why-erase-storage.html": [
+1,
+"2026-11-30 11:21"
+],
+"security/practice/disk-encryption.html": [
+8,
+"2026-11-30 11:21"
+],
+"security/practice/fingerprint-and-fido.html": [
+6,
+"2026-11-26 00:10"
+],
+"security/practice/firewall.html": [
+7,
+"2026-11-26 00:10"
+],
+"security/practice/index.html": [
+7,
+"2026-11-30 11:21"
+],
+"security/practice/passwords.html": [
+6,
+"2026-11-26 00:10"
+],
+"security/practice/ssh.html": [
+6,
+"2026-11-26 00:10"
+],
+"security/protocols/index.html": [
+6,
+"2026-11-25 20:23"
+],
+"security/protocols/security-protocols.html": [
+7,
+"2026-11-26 00:10"
+],
+"security/protocols/ssh-protocol.html": [
+6,
+"2026-11-26 00:10"
+],
+"security/protocols/tls-and-https.html": [
+6,
+"2026-11-26 00:10"
+],
+"skills/index.html": [
+10,
+"2026-11-25 21:45"
+],
+"systems/boot/boot-phases.html": [
+6,
+"2026-11-26 00:10"
+],
+"systems/boot/boot-recovery.html": [
+10,
+"2026-11-26 00:10"
+],
+"systems/boot/boot-time.html": [
+8,
+"2026-11-26 00:10"
+],
+"systems/boot/boot.html": [
+10,
+"2026-11-26 00:10"
+],
+"systems/boot/index.html": [
+7,
+"2026-11-26 00:10"
+],
+"systems/init.html": [
+9,
+"2026-11-26 00:10"
+],
+"systems/interrupts/handling-interrupts.html": [
+3,
+"2026-11-26 00:10"
+],
+"systems/interrupts/index.html": [
+2,
+"2026-11-26 00:10"
+],
+"systems/interrupts/what-are-interrupts.html": [
+3,
+"2026-11-26 00:10"
+],
+"systems/kernel-and-processes.html": [
+11,
+"2026-11-26 00:10"
+],
+"systems/maintenance/commands.html": [
+7,
+"2026-11-26 00:10"
+],
+"systems/maintenance/faq.html": [
+5,
+"2026-11-24 09:04"
+],
+"systems/maintenance/index.html": [
+10,
+"2026-11-30 17:35"
+],
+"systems/maintenance/logs.html": [
+7,
+"2026-11-26 00:10"
+],
+"systems/maintenance/resources.html": [
+8,
+"2026-11-25 08:45"
+],
+"systems/maintenance/symptoms/blank-screen.html": [
+6,
+"2026-11-24 09:04"
+],
+"systems/maintenance/symptoms/disk-pressure.html": [
+7,
+"2026-11-26 00:10"
+],
+"systems/maintenance/symptoms/frozen-desktop.html": [
+6,
+"2026-11-24 09:04"
+],
+"systems/maintenance/symptoms/index.html": [
+4,
+"2026-11-24 09:04"
+],
+"systems/maintenance/symptoms/no-desktop.html": [
+5,
+"2026-11-24 09:04"
+],
+"systems/maintenance/symptoms/no-input.html": [
+6,
+"2026-11-24 09:04"
+],
+"systems/maintenance/symptoms/no-network.html": [
+7,
+"2026-11-26 00:10"
+],
+"systems/maintenance/symptoms/will-not-boot.html": [
+6,
+"2026-11-24 09:04"
+],
+"systems/maintenance/symptoms/wrong-version.html": [
+7,
+"2026-11-26 00:10"
+],
+"systems/maintenance/system-time.html": [
+1,
+"2026-11-30 17:35"
+],
+"systems/maintenance/troubleshooting.html": [
+9,
+"2026-11-26 00:10"
+],
+"systems/maintenance/updates.html": [
+9,
+"2026-11-26 00:10"
+],
+"systems/memory-compression.html": [
+8,
+"2026-11-26 00:10"
+],
+"systems/memory/index.html": [
+6,
+"2026-11-26 10:47"
+],
+"systems/memory/magnetic-and-optical.html": [
+6,
+"2026-11-26 00:10"
+],
+"systems/memory/reliability-and-data-integrity.html": [
+6,
+"2026-11-26 00:10"
+],
+"systems/memory/sequential-access.html": [
+6,
+"2026-11-26 00:10"
+],
+"systems/memory/solid-state-storage.html": [
+6,
+"2026-11-26 00:10"
+],
+"systems/memory/volatile-memory-and-caches.html": [
+6,
+"2026-11-26 00:10"
+],
+"systems/mobile-communications/index.html": [
+1,
+"2026-11-25 21:45"
+],
+"systems/mobile-communications/texting/addressing-and-routing.html": [
+2,
+"2026-11-25 23:46"
+],
+"systems/mobile-communications/texting/delivery-and-reliability.html": [
+2,
+"2026-11-25 23:46"
+],
+"systems/mobile-communications/texting/encryption-and-key-management.html": [
+3,
+"2026-11-26 00:10"
+],
+"systems/mobile-communications/texting/how-a-phone-joins-a-cellular-network.html": [
+3,
+"2026-11-26 00:10"
+],
+"systems/mobile-communications/texting/index.html": [
+2,
+"2026-11-25 23:46"
+],
+"systems/mobile-communications/texting/internet-messaging-apps.html": [
+4,
+"2026-11-26 10:47"
+],
+"systems/mobile-communications/texting/mms-and-multimedia.html": [
+2,
+"2026-11-26 00:10"
+],
+"systems/mobile-communications/texting/rcs-and-ims.html": [
+4,
+"2026-11-26 07:42"
+],
+"systems/mobile-communications/texting/sim-and-subscriber-identity.html": [
+3,
+"2026-11-26 00:10"
+],
+"systems/mobile-communications/texting/sms-store-and-forward.html": [
+2,
+"2026-11-25 23:46"
+],
+"systems/mobile-communications/texting/spam-smishing-and-abuse.html": [
+3,
+"2026-11-26 00:10"
+],
+"systems/mobile-communications/texting/texting-research-frontiers.html": [
+3,
+"2026-11-26 00:10"
+],
+"systems/mobile-communications/texting/what-is-texting.html": [
+3,
+"2026-11-26 00:10"
+],
+"systems/operating-systems/arch-family.html": [
+7,
+"2026-11-26 00:10"
+],
+"systems/operating-systems/bsd.html": [
+6,
+"2026-11-26 00:10"
+],
+"systems/operating-systems/debian-family.html": [
+7,
+"2026-11-26 00:10"
+],
+"systems/operating-systems/declarative.html": [
+6,
+"2026-11-24 09:04"
+],
+"systems/operating-systems/environment-minded.html": [
+7,
+"2026-11-26 07:19"
+],
+"systems/operating-systems/fedora-family.html": [
+6,
+"2026-11-26 00:10"
+],
+"systems/operating-systems/illumos.html": [
+6,
+"2026-11-26 00:10"
+],
+"systems/operating-systems/independent-linux.html": [
+7,
+"2026-11-26 00:10"
+],
+"systems/operating-systems/index.html": [
+10,
+"2026-11-26 00:10"
+],
+"systems/operating-systems/kernels.html": [
+9,
+"2026-11-26 00:10"
+],
+"systems/operating-systems/microkernels.html": [
+10,
+"2026-11-26 00:10"
+],
+"systems/operating-systems/opensuse-family.html": [
+6,
+"2026-11-26 00:10"
+],
+"systems/operating-systems/other-systems.html": [
+6,
+"2026-11-26 00:10"
+],
+"systems/packages/commands.html": [
+8,
+"2026-11-26 00:10"
+],
+"systems/packages/index.html": [
+7,
+"2026-11-24 09:04"
+],
+"systems/packages/nix.html": [
+9,
+"2026-11-26 00:10"
+],
+"systems/packages/packaging.html": [
+10,
+"2026-11-26 00:10"
+],
+"systems/packages/tam-bundle.html": [
+9,
+"2026-11-26 00:10"
+],
+"systems/power.html": [
+11,
+"2026-11-26 00:10"
+],
+"systems/recovery/checkpoint.html": [
+9,
+"2026-11-26 00:10"
+],
+"systems/recovery/index.html": [
+7,
+"2026-11-26 00:10"
+],
+"systems/recovery/recovery.html": [
+9,
+"2026-11-26 00:10"
+],
+"systems/recovery/rollback.html": [
+9,
+"2026-11-26 00:10"
+],
+"systems/recovery/snapper.html": [
+10,
+"2026-11-26 00:10"
+],
+"systems/storage/archives.html": [
+7,
+"2026-11-26 00:10"
+],
+"systems/storage/drives.html": [
+9,
+"2026-11-26 00:10"
+],
+"systems/storage/filesystems.html": [
+9,
+"2026-11-26 00:10"
+],
+"systems/storage/finding-files.html": [
+7,
+"2026-11-26 00:10"
+],
+"systems/storage/usb-drives.html": [
+8,
+"2026-11-26 00:10"
+],
+"systems/virtualization.html": [
+8,
+"2026-11-26 00:10"
+],
+"tamlinux/community/index.html": [
+4,
+"2026-11-24 09:04"
+],
+"tamlinux/community/peer-communities.html": [
+6,
+"2026-11-24 09:04"
+],
+"tamlinux/community/peer-projects.html": [
+8,
+"2026-11-28 10:36"
+],
+"tamlinux/components.html": [
+15,
+"2026-11-26 13:38"
+],
+"tamlinux/design/distros.html": [
+10,
+"2026-11-26 00:10"
+],
+"tamlinux/design/goals.html": [
+6,
+"2026-11-26 13:38"
+],
+"tamlinux/design/index.html": [
+9,
+"2026-11-26 13:38"
+],
+"tamlinux/design/language-choices.html": [
+12,
+"2026-11-26 13:38"
+],
+"tamlinux/design/philosophy.html": [
+11,
+"2026-11-26 00:10"
+],
+"tamlinux/design/terminology.html": [
+6,
+"2026-11-26 00:10"
+],
+"tamlinux/development/ai.html": [
+12,
+"2026-11-26 00:10"
+],
+"tamlinux/development/authoring.html": [
+8,
+"2026-11-26 00:10"
+],
+"tamlinux/development/contributing.html": [
+10,
+"2026-11-26 00:10"
+],
+"tamlinux/development/index.html": [
+4,
+"2026-11-24 09:04"
+],
+"tamlinux/development/package-versions.html": [
+11,
+"2026-11-26 00:10"
+],
+"tamlinux/development/patches.html": [
+8,
+"2026-11-26 00:10"
+],
+"tamlinux/development/plugins.html": [
+9,
+"2026-11-26 00:10"
+],
+"tamlinux/development/tam.html": [
+13,
+"2026-11-26 13:38"
+],
+"terminal/configuration.html": [
+8,
+"2026-11-26 00:10"
+],
+"terminal/editors/emacs-vs-vi.html": [
+7,
+"2026-11-26 00:10"
+],
+"terminal/editors/emacs.html": [
+7,
+"2026-11-26 00:10"
+],
+"terminal/editors/ex.html": [
+6,
+"2026-11-26 00:10"
+],
+"terminal/editors/index.html": [
+5,
+"2026-11-26 00:10"
+],
+"terminal/editors/vi.html": [
+7,
+"2026-11-26 00:10"
+],
+"terminal/input/choosing-keys.html": [
+8,
+"2026-11-26 00:10"
+],
+"terminal/input/control-codes.html": [
+7,
+"2026-11-26 00:10"
+],
+"terminal/input/escape-sequences.html": [
+8,
+"2026-11-26 00:10"
+],
+"terminal/input/foot.html": [
+9,
+"2026-11-26 10:47"
+],
+"terminal/input/index.html": [
+5,
+"2026-11-26 00:10"
+],
+"terminal/input/key-press-anatomy.html": [
+7,
+"2026-11-26 00:10"
+],
+"terminal/input/line-discipline.html": [
+9,
+"2026-11-26 00:10"
+],
+"terminal/input/linux-console.html": [
+9,
+"2026-11-26 00:10"
+],
+"terminal/input/other-contexts.html": [
+8,
+"2026-11-26 00:10"
+],
+"terminal/shell/expansion.html": [
+5,
+"2026-11-26 00:10"
+],
+"terminal/shell/field-splitting-reference.html": [
+5,
+"2026-11-26 00:10"
+],
+"terminal/shell/jobs.html": [
+6,
+"2026-11-26 00:10"
+],
+"terminal/shell/quoting.html": [
+5,
+"2026-11-26 00:10"
+],
+"terminal/shell/tools.html": [
+8,
+"2026-11-26 00:10"
+],
+"terminal/shell/word-splitting.html": [
+5,
+"2026-11-26 00:10"
+],
+"terminal/terminfo-and-termcap.html": [
+8,
+"2026-11-26 00:10"
+],
+"terminal/ttys-and-virtual-consoles.html": [
+8,
+"2026-11-26 00:10"
+]
+}

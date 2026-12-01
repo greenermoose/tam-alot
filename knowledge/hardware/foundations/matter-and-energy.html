@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Matter and energy</title>
+<meta name="topic" content="matter-and-energy">
+<meta name="summary" content="Electrons, photons and energy steps that make semiconductors switch">
+<meta name="keywords" content="matter, energy, electron, photon, quantum, bandgap, semiconductor, solid state">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="hardware">
+<meta name="parent" content="hardware/foundations/index.html">
+<meta name="prereqs" content="ecosystem">
+<meta name="kind" content="tutorial">
+<meta name="skills" content="signals.novice, hardware.novice">
+<meta name="paths" content="from-atoms-to-bits:1">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="hardware/index.html">Hardware</a> / <a href="hardware/foundations/index.html">Physical foundations</a> / Matter and energy</p></nav>
+
+
+<p>This page explains the tiny building blocks of electricity and light that make computer chips work.</p>
+<h2>Before this</h2><p><a href="tamlinux/components.html">Understanding the whole system</a></p>
+
+<section data-level="novice">
+<h2>What are matter and energy in computing hardware?</h2>
+<p>At the physical level, computers run on two everyday things from physics: tiny charged particles called <dfn><a href="glossary/e/electron.html">electrons</a></dfn> moving through wires and chips, and tiny packets of light called <dfn><a href="glossary/p/photon.html">photons</a></dfn> shining from your screen or traveling down fiber-optic cables.</p>
+<h3>Why it matters</h3>
+<p>Every wire, transistor, and display on your workstation moves electrons or emits photons. Having plain names for those physical pieces makes later lessons on circuits, cables, and displays feel concrete instead of mysterious.</p>
+<h3>How to think about it</h3>
+<p>Think of electrons as tiny messengers carrying electric charge along metal roads inside the machine, and photons as flashes of light carrying visual information out to your eyes or across glass fibers.</p>
+<h3>New words</h3>
+<dl>
+<dt><a href="glossary/e/electron.html">Electron</a></dt>
+<dd>A tiny negatively charged particle that moves through wires and chips.</dd>
+<dt><a href="glossary/p/photon.html">Photon</a></dt>
+<dd>A tiny packet of light energy emitted by displays or sent through optical fiber.</dd>
+<dt><a href="glossary/q/quantum.html">Quantum</a></dt>
+<dd>The fact that certain physical quantities come in discrete, fixed-size steps rather than smooth continua.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Meet electrons and light packets</h2>
+<p><strong>Goal:</strong> you will be able to say what an <dfn><a href="glossary/e/electron.html">electron</a></dfn> and a <dfn><a href="glossary/p/photon.html">photon</a></dfn> are, and why chips need stepped energy rules.</p>
+<p><strong>Before you start:</strong> no <a href="glossary/c/command.html">commands</a> are required. Read the glossary links if a word is new. This page only explains; it does not change your system.</p>
+<aside class="first-time"><p>You do not need a laboratory. Everyday words are enough: electron = tiny charged bit of matter that can move in metal and chips; photon = tiny packet of light.</p></aside>
+<h3>Mental model</h3>
+<pre>valence band (electrons "at home")
+        |  bandgap (forbidden energies)
+        v
+conduction band (electrons free to flow)
+</pre>
+<p>In a metal, electrons already move easily. In an insulator, the bandgap is so large that almost none reach the conduction band. In a semiconductor the gap is moderate: heat, light, or doping can add carriers, and a gate voltage in a transistor can open or close a channel.</p>
+<h3>Try the idea in a sandbox</h3>
+<tam-sandbox title="Try it: Relate power to energy over time"
+  prompt="alex@tamlinux:~ $ " cwd="/home/alex" lesson="plain"
+  goal="Relate power to energy over time">
+  <tam-cmd match="python3 -c &quot;print(5 * 60)&quot;" goal="true">
+    <out>300 joules</out>
+  </tam-cmd>
+  <tam-init>Try: python3 -c "print(5 * 60)"</tam-init>
+  <tam-hint after="1">Power is energy transferred each second.</tam-hint>
+  <tam-hint after="2">Five watts for sixty seconds transfers 300 joules.</tam-hint>
+  <tam-fallback>Try the command shown above (or type help).</tam-fallback>
+</tam-sandbox>
+<p>The output is fixed teaching data; the sandbox does not inspect or alter your system.</p>
+<h3>What just happened</h3>
+<ol>
+<li>You connected everyday computer parts (wires, screens) to two physical objects.</li>
+<li>You learned that energy in atoms often changes in steps, which is why semiconductors can switch.</li>
+</ol>
+<h3>Try it</h3>
+<p>Name one place on your desk where electrons move (a <a href="glossary/u/usb.html">USB</a> cable) and one place where photons leave a device (the monitor). Write the pair down; no root access needed.</p>
+<h3>If it goes wrong</h3>
+<dl>
+<dt>The words feel abstract</dt>
+<dd>Stay with the novice glossary pages and the three sentences above. Do not jump to formulas yet.</dd>
+</dl>
+<aside class="tamlinux"><p><strong>On Tamlinux:</strong> this page is general solid-state literacy. Later cables and display pages apply it to links and screens; they do not change Tamlinux packaging.</p></aside>
+<section class="quiz">
+<h3>Check yourself</h3>
+<details class="q"><summary><i>What does a photon carry that an electron does not?</i></summary><p>A photon is a packet of light (electromagnetic) energy and has no rest mass. An electron is a particle of matter with negative charge that can sit in atoms or flow in conductors.</p></details>
+<details class="q"><summary><i>Why does "quantum" matter for a computer chip?</i></summary><p>Electrons in solids occupy stepped energy bands. The gap between bands is what lets a semiconductor act like a switch.</p></details>
+</section>
+</section>
+<section data-level="expert">
+<h2>Why this model is enough for troubleshooting</h2>
+<p>Expert workstation diagnosis rarely needs full quantum-field formalism. It needs a correct causal stack: carriers and bandgaps → devices → circuits → signaling → OS → session. Mis-stating the physics (for example treating electrons as continuous fluid without resistance, or treating light as only a wave when photodetection matters) leads to wrong fault classes.</p>
+<p>When a display is dark, ask whether photons are being produced, whether the cable carries the electrical protocol, whether the <a href="glossary/g/gpu.html">GPU</a> and <a href="glossary/d/drm.html">DRM</a> stack <a href="glossary/p/program.html">program</a> the output, and whether the compositor is alive. The photon step is real even when the fix is <code>tam-desktop</code> or a cable reseat.</p>
+<p><strong>Explore:</strong> read the novice and expert definitions of <a href="glossary/b/bandgap.html">bandgap</a> and <a href="glossary/s/semiconductor.html">semiconductor</a> side by side and note what each level adds without contradicting the simpler one.</p>
+<section class="quiz">
+<h3>Check yourself</h3>
+<details class="q open"><summary>A blank screen could be "no photons" or "photons present but wrong signal". How would you separate those classes without opening the panel?</summary><p>Check whether the panel has power/backlight evidence, whether another output or VT shows text, whether the compositor and DRM report a connected sink, and whether a known-good cable or port changes the result. Optical absence and protocol absence are different layers.</p></details>
+</section>
+<p><strong>Sources:</strong> glossary pages on this topic; circuits and semiconductor pages in this corpus; standard solid-state device texts for numeric bandgaps.</p>
+<p><strong>Improve it:</strong> deepen examples only with sourced numbers; do not invent Tamlinux-specific quantum features.</p>
+</section>
+
+<h2>Next</h2><p><a href="hardware/foundations/circuits-and-power.html">Circuits and power</a></p>
+<h2>Related</h2><ul><li><a href="paths/from-atoms-to-bits.html">From atoms to bits</a></li><li><a href="paths/cables-and-protocols.html">Cables and protocols</a></li></ul>
+
+<h2>Sources and further reading</h2>
+<p>See the <a href="bibliography/index.html">bibliography</a> for external sources and background reading.</p>
+</body>
+</html>

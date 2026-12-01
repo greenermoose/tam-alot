@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Text screens and terminal windows</title>
+<meta name="topic" content="ttys-and-vts">
+<meta name="summary" content="Terminal subsystem architecture, Linux virtual consoles (VTs), pseudo-terminals (PTYs), switching hotkeys, and display manager seat handover">
+<meta name="keywords" content="ttys-and-vts, tty, ttys, vt, vts, virtual terminal, virtual terminals, virtual console, virtual consoles, pty, pts, terminal, console, termios, line discipline, chvt, fgconsole, seatd, logind, agetty">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="terminal">
+<meta name="parent" content="terminal/index.html">
+<meta name="prereqs" content="ecosystem, compositors">
+<meta name="kind" content="tutorial">
+<meta name="skills" content="desktop.novice, desktop.learner, desktop.expert">
+<meta name="paths" content="session-and-desktop:1">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="terminal/index.html">Terminals and shells</a> / Text screens and terminal windows</p></nav>
+
+<p>TTYs are terminal device interfaces; virtual consoles provide text sessions on the machine itself before a desktop starts.</p>
+<h2>Before this</h2><p><a href="tamlinux/components.html">Understanding the whole system</a> · <a href="desktop/session/compositors.html">How windows appear on your screen</a></p>
+<p>A virtual console is a text screen you can use outside the desktop. A terminal is a place to type and read text; a terminal window works inside the desktop.</p>
+<section data-level="novice">
+<h2>What are TTYs and virtual consoles?</h2>
+<p>A <dfn><a href="glossary/v/virtual-console.html">virtual console</a></dfn> (often called a <a href="glossary/t/tty.html">TTY</a>) is a full-screen text interface built directly into the Linux <a href="glossary/k/kernel.html">kernel</a>. Even when no graphical desktop is running, your computer provides several independent text consoles you can sign into.</p>
+<h3>Why it matters</h3>
+<p>A text login often remains usable even when a graphical application or desktop freezes, giving you a reliable place to inspect logs, save work, or restart a stuck session.</p>
+<h3>How to think about it</h3>
+<p>Think of virtual consoles as separate side-by-side desks sharing one keyboard and monitor. One desk may be running your graphical desktop while the neighboring desks stay ready as plain text workspaces.</p>
+<h3>New words</h3>
+<dl>
+<dt><a href="glossary/k/kernel.html">Kernel</a></dt>
+<dd>The core of the operating system that manages hardware, processes, and virtual consoles.</dd>
+<dt><a href="glossary/v/virtual-console.html">Virtual console</a></dt>
+<dd>A full-screen text session provided directly by the Linux kernel.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Find the console device</h2>
+<p><strong>Goal:</strong> read a fixed sysfs path for tty0</p>
+<p><strong>Before this:</strong> <a href="tamlinux/components.html">Understanding the whole system</a>.</p>
+<tam-sandbox
+  title="Try it: inspect a tty path"
+  prompt="you@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="paths"
+  goal="Print the sample sysfs tty0 path">
+   <tam-fs>
+    <dir name="/home/alex">
+      <file name="notes.txt" size="20">Practice notes.</file>
+    </dir>
+  </tam-fs>
+   <tam-cmd match="ls -d /sys/class/tty/tty0" goal="true" hint="tty0 points at the active virtual console in the kernel view.">
+    <out>/sys/class/tty/tty0</out>
+  </tam-cmd>
+  <tam-cmd match="cat /sys/class/tty/tty0/active" hint="This sample says tty1 is the active console.">
+    <out>tty1</out>
+  </tam-cmd>
+  <tam-init>A fixed filesystem check names the tty0 directory.</tam-init>
+   <tam-hint after="1">tty0 points at the active virtual console in the kernel view.</tam-hint>
+  <tam-hint after="2">This sample says tty1 is the active console.</tam-hint>
+  <tam-fallback>Type ls -d /sys/class/tty/tty0, or type help.</tam-fallback>
+</tam-sandbox>
+<h3>What just happened</h3>
+<p>The sysfs <a href="glossary/d/directory.html">directory</a> exposes kernel state about tty devices. The output shown in this sandbox is a sample from fixed teaching data, not a reading from your machine. A pseudo-terminal in a graphical terminal app has a different path and lifecycle from a virtual console.</p>
+<h3>Try it</h3>
+<p>Read the active-console rule and name which tty is selected in the sample.</p>
+<h3>If it goes wrong</h3>
+<p>Do not infer a device path from a sample; inspect the real /dev entry before using it.</p>
+<section class="quiz">
+<h3>Check yourself</h3>
+<details class="q"><summary><i>What is a virtual console?</i></summary><p>A kernel-provided text terminal on the local machine, without a desktop.</p></details>
+</section>
+</section>
+<section data-level="expert"><h2><a href="glossary/t/terminal.html">Terminal</a> and display boundaries</h2><p>A PTY is a master/slave pair; programs on the slave use terminal semantics while an emulator drives the master. The line discipline can handle editing and signal characters depending on termios settings: canonical mode ordinarily delivers completed lines, while applications can configure noncanonical input. With signal generation enabled, Ctrl+C requests <a href="glossary/s/sigint.html">SIGINT</a> for the foreground process group. A controlling terminal, foreground process group and session have distinct roles; see <code>pty(7)</code> and <code>termios(3)</code>.</p><p>VT switching may require coordination among the active session, seat manager, display driver and compositor. Failure to display a console is evidence to investigate, not proof of a particular <a href="glossary/d/drm.html">DRM</a> failure. Avoid switching or changing VT modes on a working session merely to diagnose an unrelated fault.</p><p><strong>Further reading in this topic:</strong> <a href="glossary/p/pty.html">PTY</a>.</p>
+</section>
+<h2>Next</h2><p><a href="terminal/terminfo-and-termcap.html">How terminals display text</a>; <a href="programming/interfaces/ncurses.html">ncurses</a>; <a href="desktop/session/sddm.html">Display managers and login</a>; <a href="systems/recovery/recovery.html">recovery</a>; <a href="index.html">Guide</a>.</p>
+<h2>Sources and further reading</h2>
+<p>See the <a href="bibliography/index.html">bibliography</a> for external sources and background reading.</p>
+</body></html>

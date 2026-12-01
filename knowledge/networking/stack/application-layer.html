@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Application layer</title>
+<meta name="topic" content="application-layer">
+<meta name="summary" content="How the application layer defines the meaning of network data for programs like browsers, DNS clients, and mail tools">
+<meta name="keywords" content="application layer, layer 7, http, dns, tls, smtp, ssh, protocol, application, tcp ip model">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="networking">
+<meta name="parent" content="networking/stack/index.html">
+<meta name="kind" content="explanation">
+<meta name="skills" content="networking.novice, networking.learner, networking.expert">
+<meta name="prereqs" content="the-internet-protocol-stack">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="networking/index.html">Networking</a> / <a href="networking/stack/index.html">Internet protocol stack</a> / Application layer</p></nav>
+
+<p>The application layer defines the meaning of network messages: a browser request, a <a href="glossary/d/dns.html">DNS</a> question or an SSH session all use lower layers but speak different application rules.</p>
+
+<section data-level="novice">
+<h2>What the application layer does</h2>
+<p>Lower layers move data to the right machine and the right program. The application layer defines what that data means. A web browser and web server speak <a href="glossary/h/http.html">HTTP</a>. A name lookup uses <a href="glossary/d/dns.html">DNS</a>. A remote shell uses <a href="glossary/s/ssh.html">SSH</a>. The network carries bytes; the application layer explains the conversation.</p>
+<h3>Why it matters</h3>
+<p>The same transport connection can carry very different kinds of messages. Application-layer protocols let programs interoperate because both sides agree on message format and meaning.</p>
+<h3>How to think about it</h3>
+<p>If lower layers deliver an envelope to the right person, the application layer is the language and form of the letter inside.</p>
+</section>
+
+<section data-level="learner">
+<h2>Read a tiny application-layer exchange</h2>
+<p><strong>Goal:</strong> recognise a request, a header and a response in sample HTTP text.</p>
+<p><strong>Before you start:</strong> The sandbox is a local model. <a href="glossary/c/command.html">Command</a> replies here are authored sample output, not readings from your machine. Nothing you type changes your system.</p>
+<h3>Sandbox</h3>
+<tam-sandbox
+  title="Worked example: read HTTP text"
+  prompt="you@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="all"
+  goal="Find the response status in the sample HTTP exchange">
+  <tam-fs>
+    <dir name="/home/alex">
+      <file name="clues.txt">GET /hello HTTP/1.1
+Host: example.test
+HTTP/1.1 200 OK
+Content-Type: text/plain</file>
+    </dir>
+  </tam-fs>
+    <tam-cmd match="grep HTTP clues.txt" goal="true" hint="Try grep HTTP clues.txt to see both protocol lines.">
+      <out>GET /hello HTTP/1.1</out>
+      <out>HTTP/1.1 200 OK</out>
+    </tam-cmd>
+    <tam-cmd match="grep Host clues.txt" hint="The Host header tells a web server which site the client wants.">
+      <out>Host: example.test</out>
+    </tam-cmd>
+    <tam-cmd match="curl -I https://example.test" hint="Sample headers from curl -I; no request was sent anywhere.">
+      <out>HTTP/1.1 200 OK</out>
+      <out>Content-Type: text/plain</out>
+    </tam-cmd>
+  <tam-init>Sample HTTP text: request line, Host header and 200 response.</tam-init>
+  <tam-hint after="1">Try grep HTTP clues.txt to see both protocol lines.</tam-hint>
+  <tam-hint after="2">Now try grep Host clues.txt for the header.</tam-hint>
+  <tam-fallback>Try grep HTTP clues.txt, grep Host clues.txt or cat clues.txt (or type help).</tam-fallback>
+</tam-sandbox>
+<h3>What just happened</h3>
+<p>The request line names a method, path and protocol version. The <code>Host</code> header selects a site, and the response line gives a status code. The <code>curl -I</code> reply is authored sample output, not a live request.</p>
+<h3>Try it</h3>
+<p>Use <code>cat clues.txt</code> to read the whole exchange. Predict what a <code>404</code> response line would mean before moving on. Lower layers deliver bytes; this layer decides what those bytes say.</p>
+<h3>If it goes wrong</h3>
+<dl>
+<dt>The sandbox does not answer a command</dt><dd>Type <code>help</code> to see the simulated commands, or use the command in the goal exactly as written. Press Esc to close the sandbox.</dd>
+<dt>A file looks empty or missing</dt><dd>Use <code>ls</code> to list the prepared files, then <code>cat clues.txt</code> (or the named file above) to see the exact text.</dd>
+</dl>
+<section class="quiz"><h3>Check yourself</h3>
+<details class="q"><summary><i>What does the application layer decide that TCP does not?</i></summary><p>The format and meaning of messages, such as HTTP methods, headers and status codes.</p></details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>Reference</h2>
+<table>
+<tr><th>Property</th><th>Application layer</th></tr>
+<tr><td>Common OSI name</td><td>Application, presentation, and session layers, Layers 7-5 (merged in the internet model)</td></tr>
+<tr><td>Data unit</td><td>Messages, requests/responses, records (protocol-specific)</td></tr>
+<tr><td>Main identifiers</td><td>Names, URLs, message types, protocol headers</td></tr>
+<tr><td>Examples</td><td>DNS, HTTP, <a href="glossary/t/tls.html">TLS</a>, <a href="glossary/s/smtp.html">SMTP</a>, SSH</td></tr>
+<tr><td>Linux tools</td><td><code>curl</code>, <code>dig</code>, <code>ssh</code>, <code>getent</code></td></tr>
+</table>
+
+<h3>How it works</h3>
+<p>The internet model places application semantics at the top and treats presentation/session concerns as part of application protocols or libraries when needed. For example, HTTP defines web semantics, TLS provides cryptographic protection, and DNS defines name-resolution messages. These protocols use transport sockets but define their own message formats, state machines, and error handling.</p>
+
+<h3>Advanced usage</h3>
+
+<p>Verbose tool output exposes application-layer negotiation, headers, and protocol decisions. Use it after confirming lower-layer connectivity.</p>
+
+<h3>Edge cases</h3>
+<ul>
+<li><strong>Encrypted payloads:</strong> TLS hides application data from the network, but the application protocol still exists above the encryption boundary.</li>
+<li><strong>Protocol layering:</strong> Some protocols run over other application protocols or tunnels; the "application layer" label describes role, not a single fixed wire format.</li>
+<li><strong>Same port, different meaning:</strong> Port 443 commonly carries HTTPS, but the actual application behavior depends on the protocol negotiated.</li>
+</ul>
+
+
+
+<h3>Sources</h3>
+<p>RFC 9110 for HTTP semantics, RFC 1034 for DNS concepts, and <a href="man:curl(1)">curl(1)</a>.</p>
+</section>
+
+<h2>Related reading</h2>
+<ul>
+<li><a href="networking/stack/the-internet-protocol-stack.html">The internet protocol stack</a></li>
+<li><a href="networking/email/index.html">Email</a> &mdash; the application-layer service built from SMTP, DNS and mailbox protocols.</li>
+</ul>
+
+
+
+<h2>Where next</h2>
+<ul>
+<li><a href="networking/stack/from-packets-to-applications.html">From packets to applications</a> &mdash; follow one request through all layers.</li>
+<li><a href="networking/stack/transport-layer.html">Transport layer</a> &mdash; the sockets and ports application protocols use.</li>
+</ul>
+
+<h2>Sources and further reading</h2>
+<p>See the <a href="bibliography/index.html">bibliography</a> for external sources and background reading.</p>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Locking the screen and keeping it awake</title>
+<meta name="kind" content="how-to">
+<meta name="skills" content="devices.novice, security.novice">
+<meta name="topic" content="lock-and-idle">
+<meta name="summary" content="Lock the screen, unlock it, prevent idle locking, and suspend the computer">
+<meta name="keywords" content="lock, unlock, lock screen, idle, stay awake, sleep, suspend, password, hyprlock">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="desktop">
+<meta name="parent" content="desktop/tasks/index.html">
+<meta name="paths" content="everyday-desktop:8">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="desktop/index.html">Desktop and applications</a> / <a href="desktop/tasks/index.html">Everyday desktop tasks</a> / Locking the screen and keeping it awake</p></nav>
+
+
+<p>Lock your workstation before stepping away, suspend cleanly, or pause automatic idle locking temporarily.</p>
+
+<section data-level="novice">
+<h2>Screen locking and idle behavior</h2>
+<p>Locking covers your desktop with a password prompt without closing your open programs. <a href="glossary/i/idle.html">Idle</a> controls decide what happens automatically when nobody touches the keyboard or pointer for a while—such as blanking the screen, locking, or putting the computer to sleep.</p>
+<h3>Why it matters</h3>
+<p>Locking protects your <a href="glossary/f/file.html">files</a> and messages when you step away from the computer. Conversely, pausing idle timers prevents the screen from blanking or sleeping during a long download, presentation, or video.</p>
+<h3>How to think about it</h3>
+<p>Think of locking like closing a privacy shade over your desk while leaving all your papers open underneath, and think of stay-awake mode as propping the door open so the automatic timer waits until you are done.</p>
+<h3>New words</h3>
+<dl>
+<dt><a href="glossary/l/lock-screen.html">Lock screen</a></dt>
+<dd>A password prompt that covers your desktop without closing your programs.</dd>
+<dt><a href="glossary/i/idle.html">Idle</a></dt>
+<dd>No keyboard or pointer activity for a period of time.</dd>
+<dt><a href="glossary/s/suspend.html">Suspend</a></dt>
+<dd>Put the computer into a low-power state and keep your work in memory.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Lock, unlock, and stay awake</h2>
+<p><strong>Goal:</strong> you will be able to lock the screen on demand, unlock it with your password, and keep it unlocked while you are nearby.</p>
+<p><strong>Before you start:</strong> you need a graphical session and your login password. Locking does not close your programs; they keep running.</p>
+<aside class="first-time">
+<p>Press <code>Meta + Ctrl + L</code> to lock. The screen is covered by the lock screen. Type your password and press <code>Return</code> to return to your work. To stop the screen locking while you are idle, press <code>Meta + Ctrl + I</code>; the same keys turn normal locking back on. That toggle is silent, so use the status <a href="glossary/c/command.html">command</a> on this page if you are unsure which state it is in.</p>
+</aside>
+
+
+
+<h3>What just happened</h3>
+<ol>
+<li><code>Meta + Ctrl + L</code> started the lock screen and reset the keyboard layout to its first entry.</li>
+<li>Unlocking checked your password against the same account you logged in with.</li>
+<li><code>Meta + Ctrl + I</code> created a marker file that tells the desktop you want to stay awake.</li>
+<li>The marker is remembered, so Stay Awake survives a restart until you turn it off.</li>
+<li>The system menu offers actions that affect the whole computer, not just one window.</li>
+</ol>
+<h3>Try it</h3>
+<p>Ask whether Stay Awake is on:</p>
+<tam-sandbox
+  title="Try lock and idle controls in the sandbox"
+  prompt="alex@tamlinux:~ $ "
+  cwd="/home/alex" lesson="plain"
+  goal="Read Stay Awake state and simulate restoring idle locking">
+  <tam-cmd match="tam-toggle-idle status" hint="Read the simulated state after each action."><out>{"enabled":false,"class":"disabled","tooltip":"Stay Awake"}</out></tam-cmd>
+  <tam-cmd match="tam-toggle-idle stay-awake"><out>Sample: Stay Awake enabled</out></tam-cmd>
+  <tam-cmd match="tam-toggle-idle allow-idle"><out>Sample: normal idle locking restored</out></tam-cmd>
+  <tam-cmd match="tam-system-lock" goal="true"><out>Sample: lock screen requested; the host session is unchanged</out></tam-cmd>
+  <tam-init>Try: tam-toggle-idle status</tam-init>
+  <tam-hint after="1">Read the simulated state shown after the command.</tam-hint>
+  <tam-hint after="2">Compare the state before and after the toggle.</tam-hint>
+  <tam-fallback>Try tam-toggle-idle status (or type help).</tam-fallback>
+</tam-sandbox>
+<p>The sandbox shows fixed sample output; it does not read or change your system.</p>
+<h3>If it goes wrong</h3>
+<dl>
+<dt>The screen does not lock</dt>
+<dd><a href="glossary/m/make.html">Make</a> sure the lock command is available and that you are in a graphical session. Run <code>tam-system-lock</code> in a terminal to see an error message.</dd>
+<dt>The password is rejected</dt>
+<dd>Use your login password, not a password manager's master password. Check the keyboard layout indicator; locking resets the layout to the first one, which may differ from the layout you were typing in.</dd>
+<dt>The screen still locks while a job runs</dt>
+<dd>Turn on Stay Awake with <code>Meta + Ctrl + I</code> before starting the job, and turn it off afterwards.</dd>
+<dt>The screen never locks on its own</dt>
+<dd>Your system may not have an idle lock timer configured. That is normal on some Tamlinux installations. Lock manually with <code>Meta + Ctrl + L</code>.</dd>
+</dl>
+<section class="quiz">
+<h3>Check yourself</h3>
+<p>Decide your answer before you reveal it.</p>
+<details class="q">
+<summary><i>Which keys lock the screen, and which keys toggle Stay Awake?</i></summary>
+<p><code>Meta + Ctrl + L</code> locks. <code>Meta + Ctrl + I</code> turns Stay Awake on or off.</p>
+</details>
+<details class="q">
+<summary><i>Does Stay Awake stop you from choosing Suspend in the system menu?</i></summary>
+<p>No. Stay Awake stops the idle lock cycle. Choosing Suspend is a separate action that you start yourself.</p>
+</details>
+</section>
+</section>
+<section data-level="expert">
+<h2>Reference and system behavior</h2>
+<p>Locking protects the active session without stopping its programs. Suspend reduces power and pauses execution; hibernation writes memory state to storage before powering off.</p>
+<h2>Lock and power actions</h2>
+<table>
+<tr><th>Keys or menu entry</th><th>What it does</th></tr>
+<tr><td><code>Meta + Ctrl + L</code></td><td>Lock the screen now</td></tr>
+<tr><td><code>Meta + Ctrl + I</code></td><td>Turn Stay Awake on or off</td></tr>
+<tr><td><code>Meta + Escape</code></td><td>Open the system menu</td></tr>
+<tr><td>Suspend</td><td>Low-power state; press the power button to wake</td></tr>
+<tr><td>Logout</td><td>End the desktop session; unsaved work may be lost</td></tr>
+<tr><td>Reboot, Shutdown</td><td>Restart or power off the computer</td></tr>
+</table>
+</section>
+<h2>Next</h2><p><a href="desktop/tasks/night-light.html">Making the screen warmer at night</a> &mdash; the last desktop comfort setting.</p>
+<h2>Related</h2><ul><li><a href="desktop/commands.html">Desktop commands</a> &mdash; the commands behind the lock and idle keys.</li></ul>
+
+<h2>Sources and further reading</h2>
+<p>See the <a href="bibliography/index.html">bibliography</a> for external sources and background reading.</p>
+</body>
+</html>

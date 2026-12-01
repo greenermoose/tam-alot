@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Whole numbers in binary memory</title>
+<meta name="kind" content="tutorial">
+<meta name="skills" content="algorithms.novice, algorithms.learner, algorithms.expert">
+<meta name="topic" content="integer-representation">
+<meta name="summary" content="Store whole numbers as unsigned or two's complement values and recognise overflow.">
+<meta name="keywords" content="integer, unsigned, signed, two's complement, overflow, sign bit, arbitrary precision, byte order">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="programming">
+<meta name="parent" content="programming/numeric/index.html">
+<meta name="prereqs" content="number-systems">
+<meta name="paths" content="numeric-systems:2">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="programming/index.html">Programming</a> / <a href="programming/numeric/index.html">Numbers in computers</a> / Whole numbers in binary memory</p></nav>
+
+<p>A fixed group of bits can store a whole number. Whether negative values exist depends on how the bit patterns are interpreted.</p>
+
+<section data-level="novice">
+<h2>Bit patterns as numbers</h2>
+<p>Eight bits give 256 patterns. If one pattern group is reserved for negative values, the range changes. <a href="glossary/t/twos-complement.html">Two's complement</a> is the common way computers represent signed integers.</p>
+<h3>Why it matters</h3>
+<p>Adding one past the largest value wraps around. That is <a href="glossary/o/overflow.html">overflow</a>, and it can produce a valid-looking but wrong answer.</p>
+<h3>How to think about it</h3>
+<p>Think of a car odometer with a fixed number of wheels. Past the last digit it rolls back to zero rather than growing another wheel.</p>
+</section>
+
+<section data-level="learner">
+<h2>Decode two's complement</h2>
+<p><strong>Goal:</strong> read a signed bit pattern and spot an overflow result.</p>
+<tam-sandbox
+  title="Try it: decode a small pattern"
+  prompt="you@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="plain"
+  goal="Show the negative bit pattern">
+  <tam-fs>
+<dir name="/home/alex">
+      <file name="bits.txt" size="72">5 -> 00000101
+-5 -> 11111011
+255+1 -> 00000000 overflow</file>
+    </dir>
+  </tam-fs>
+    <tam-cmd match="cat bits.txt" hint="The top bit of the negative pattern is 1. The last row wraps around.">
+      <out>5 -&gt; 00000101</out>
+      <out>-5 -&gt; 11111011</out>
+      <out>255+1 -&gt; 00000000 overflow</out>
+    </tam-cmd>
+    <tam-cmd match="grep 11111011 bits.txt" goal="true" hint="Correct: in eight-bit two’s complement, 11111011 means -5.">
+      <out>-5 -&gt; 11111011</out>
+    </tam-cmd>
+  <tam-init>Try: grep 11111011 bits.txt</tam-init>
+  <tam-hint after="1">Type cat bits.txt to see all three patterns.</tam-hint>
+  <tam-fallback>Try cat bits.txt, or grep 11111011 bits.txt (or type help).</tam-fallback>
+</tam-sandbox>
+
+<h3>What just happened</h3>
+<p>The pattern <code>11111011</code> represents -5 in eight-bit two's complement. The highest bit acts as a sign weight of -128. Adding one to the largest unsigned eight-bit value gives zero with overflow. The table is sample data, not a live calculation.</p>
+<h3>Try it</h3>
+<p>Run <code>grep overflow bits.txt</code>. Overflow is not an error the bits can record by themselves; the <a href="glossary/p/program.html">program</a> must check for it or use a wider type.</p>
+<h3>If it goes wrong</h3>
+<dl>
+<dt>grep returned nothing.</dt><dd>Type grep 11111011 bits.txt exactly. The pattern is eight ones and zeros.</dd>
+<dt>I expected a calculator.</dt><dd>The sandbox shows decoded sample patterns. It does not perform arithmetic for you.</dd>
+</dl>
+<section class="quiz">
+<h3>Check yourself</h3>
+<p>Decide your answer before you reveal it.</p>
+<details class="q">
+<summary><i>What does the top bit mean in two's complement?</i></summary>
+<p>It acts as a negative weight, so patterns with that bit set represent negative values.</p>
+</details>
+<details class="q">
+<summary><i>What is overflow?</i></summary>
+<p>A result outside the range the fixed bit width can represent, which wraps or is flagged.</p>
+</details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>Reference: widths and interpretation</h2>
+<h3>Reference</h3>
+<table>
+<tr><th>Width</th><th>Unsigned range</th><th>Signed two's-complement range</th></tr>
+<tr><td><a href="glossary/numeric/8-bit.html">8-bit</a></td><td>0 to 255</td><td>-128 to 127</td></tr>
+<tr><td><a href="glossary/numeric/32-bit.html">32-bit</a></td><td>0 to 2&sup3;&sup2;-1</td><td>-2&sup3;&sup1; to 2&sup3;&sup1;-1</td></tr>
+<tr><td><a href="glossary/numeric/64-bit.html">64-bit</a></td><td>0 to 2⁶⁴-1</td><td>-2⁶³ to 2⁶³-1</td></tr>
+</table>
+<h3>How it works</h3>
+<p>The same bit pattern can be read as signed or unsigned; the <a href="glossary/a/abi.html">ABI</a> and type decide which. Two's complement makes addition and subtraction use the same hardware as unsigned values. <a href="glossary/a/arbitrary-precision.html">Arbitrary precision</a> libraries avoid fixed-width overflow at the cost of speed.</p>
+<h3>Edge cases and failure modes</h3>
+<ul>
+<li>Shifting negative signed values has language-defined behaviour.</li>
+<li>Converting between signed and unsigned widths can sign-extend or truncate.</li>
+<li>Sanitizers catch some signed overflow, not every wrap.</li>
+<li>Serialization must agree on width and byte order.</li>
+</ul>
+<h3>Sources</h3>
+<p><a href="programming/numeric/number-systems.html">Number systems and bases</a>; <a href="glossary/a/alu.html">Arithmetic logic unit</a>.</p>
+
+<h3>Related reading</h3>
+<p>Follow these links for definitions, sources and onward steps: <a href="programming/numeric/number-systems.html?level=2">number systems and bases</a>, <a href="programming/numeric/fractions-and-floating-point.html?level=2">fractions and floating point</a>, <a href="glossary/b/byte.html">byte</a>, <a href="bibliography/index.html">bibliography</a>, <a href="programming/numeric/fractions-and-floating-point.html">Fractions, decimals and floating point</a>, <a href="programming/numeric/analog-and-digital.html">Analog values and digital approximations</a>, <a href="paths/numeric-systems.html">Numbers and how computers use them</a>.</p>
+</section>
+
+<h2>Where next</h2>
+<ul>
+<li><a href="programming/numeric/fractions-and-floating-point.html">Fractions, decimals and floating point</a> &mdash; represent values that are not whole numbers.</li>
+<li><a href="programming/numeric/analog-and-digital.html">Analog values and digital approximations</a> &mdash; see where whole-number codes come from in the physical world.</li>
+</ul>
+<h2>See also</h2>
+<ul>
+<li><a href="programming/numeric/number-systems.html">Number systems and bases</a> &mdash; the notation used in these bit patterns.</li>
+<li><a href="paths/numeric-systems.html">Numbers and how computers use them</a> &mdash; the five-stage path.</li>
+</ul>
+</body>
+</html>

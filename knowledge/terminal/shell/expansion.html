@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html><head>
+<title>What changes before a command runs</title>
+<meta name="topic" content="shell-expansion">
+<meta name="summary" content="The order of shell expansions: parameters, commands, arithmetic, field splitting, filename patterns and quote removal">
+<meta name="keywords" content="expansion, word expansion, expansion order, parameter expansion, command substitution, field splitting, pathname expansion, glob, quote removal">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="terminal">
+<meta name="parent" content="terminal/shell/index.html">
+<meta name="prereqs" content="shell, shell-quoting">
+<meta name="kind" content="tutorial">
+<meta name="skills" content="shelltext.novice, shelltext.learner, shelltext.expert">
+<meta name="paths" content="shell-text-and-ifs:3">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="terminal/index.html">Terminals and shells</a> / <a href="terminal/shell/index.html">Giving your computer written instructions</a> / What changes before a command runs</p></nav>
+
+<p>The shell expands a <a href="glossary/c/command.html">command</a> in stages, and quotes decide which characters survive word splitting and globbing.</p>
+<section data-level="novice">
+<h2>An assembly line for words</h2>
+<p>When you type an instruction, the shell does not hand your text straight to a <a href="glossary/p/program.html">program</a>. It works through the text in steps. Some steps replace a name with the value stored in it. One step can turn a single piece of text into several words. A later step looks for filenames that match a pattern. Only after all of that does the shell remove the quote marks and run the command.</p>
+<aside class="first-time"><p>You do not need to type anything on this page. The examples are printed records of commands someone else ran, included so you can see what each step does.</p></aside>
+
+<h3>Why it matters</h3>
+<p>The same text can produce different arguments depending on the order of these steps. Knowing the order tells you why quoting changes the result.</p>
+
+<h3>How to think about it</h3>
+<p>Picture an assembly line with several stations. A parcel goes through each station in turn. A station can only work on what earlier stations left behind, so the order decides the final shape.</p>
+
+<h3>New words</h3>
+<dl>
+<dt>Expansion</dt><dd>The shell replacing a short notation, such as <code>$name</code>, with the value it stands for.</dd>
+<dt><dfn><a href="glossary/w/word-splitting.html">Word splitting</a></dfn></dt><dd>Dividing an expansion result into separate words.</dd>
+<dt><dfn><a href="glossary/g/glob.html">Glob</a></dfn></dt><dd>A pattern such as <code>*.txt</code> that matches filenames.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Keep one expanded value whole</h2>
+<p><strong>Goal:</strong> print a fixed two-word value as one argument</p>
+
+<tam-sandbox
+  title="Try it: quote an expanded value"
+  prompt="you@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="quoting"
+  goal="Print a b inside one pair of brackets">
+   <tam-fs>
+    <dir name="/home/alex">
+      <file name="notes.txt" size="20">Practice notes.</file>
+    </dir>
+  </tam-fs>
+   <tam-cmd match="printf &#x27;[%s]\n&#x27; &#x27;a b&#x27;" goal="true" hint="The quotes keep a and b as one argument.">
+    <out>[a b]</out>
+  </tam-cmd>
+  <tam-cmd match="printf &#x27;[%s]\n&#x27; a b" hint="Without quotes the shell passes two arguments.">
+    <out>[a]
+[b]</out>
+  </tam-cmd>
+  <tam-cmd match="printf &#x27;a b\n&#x27; | wc -w" hint="wc counts words in text; it does not see the shell argument boundary.">
+    <out>2</out>
+  </tam-cmd>
+  <tam-init>Brackets make the number of arguments visible.</tam-init>
+   <tam-hint after="1">The quotes keep a and b as one argument.</tam-hint>
+  <tam-hint after="2">Without quotes the shell passes two arguments.</tam-hint>
+  <tam-fallback>Try printf '[%s]\n' 'a b', or type help.</tam-fallback>
+</tam-sandbox>
+<h3>What just happened</h3>
+<p>Quoting changes the arguments the command receives. The output shown in this sandbox is a sample from fixed teaching data, not a reading from your machine. The bracketed output shows one argument in the goal case and two in the unquoted case.</p>
+<h3>Try it</h3>
+<p>Run the unquoted rule first and predict how many bracketed lines it will print.</p>
+<h3>If it goes wrong</h3>
+<p>If an unquoted expansion is meant to be a list, make that deliberate; otherwise wrap it in double quotes.</p>
+<section class="quiz">
+<h3>Check yourself</h3>
+<details class="q"><summary><i>What do the brackets in the output show?</i></summary><p>One bracketed line per argument the command received.</p></details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>The expansion pipeline</h2>
+
+<h3>Reference</h3>
+<table>
+<tr><th>Stage</th><th>What it does</th></tr>
+<tr><td>Dollar-single-quote processing</td><td>Decodes C-style escapes before word expansion</td></tr>
+<tr><td>Tilde, parameter, command and arithmetic expansion</td><td>Replaces names, commands and expressions with values, working from the start of the word to the end</td></tr>
+<tr><td>Field splitting</td><td>Splits unquoted results using <a href="glossary/i/ifs.html">IFS</a></td></tr>
+<tr><td>Pathname expansion</td><td>Matches unquoted pattern characters against filenames</td></tr>
+<tr><td>Quote removal</td><td>Removes the quote characters that were present in the original word</td></tr>
+</table>
+
+<h3>How it works</h3>
+<p>Each stage sees the output of the previous one. Tilde, parameter, command and arithmetic expansion can be interleaved from left to right, but field splitting always follows them and precedes pathname expansion. Quote removal is last. A quoted expansion result is protected from both splitting and pattern matching because the token still carries its quoting information; removal only deletes the quote characters, not the protection they provided.</p>
+
+<h3>Advanced usage</h3>
+
+
+<h3>Edge cases</h3>
+<ul>
+<li>Alias substitution happens at tokenization, before any expansion described here.</li>
+<li>Brace expansion, where supported, happens before the other expansions and can create entire new fields.</li>
+<li>With <code>set -f</code>, pathname expansion is skipped and an unquoted asterisk stays literal.</li>
+<li>Redirections and assignment words have their own expansion rules, so their values are not always subject to splitting.</li>
+</ul>
+
+<h3>Sources</h3>
+<p><cite data-ref="posix-shell"><a href="bibliography/posix-shell.html">POSIX Shell Command Language</a></cite>, section 2.6; <cite data-ref="bash"><a href="bibliography/bash.html">Bash manual</a></cite>.</p>
+<p><strong>Further reading in this topic:</strong> <a href="paths/shell-text-and-ifs.html?level=2">Start</a> · <a href="terminal/shell/quoting.html?level=2">Back</a> · <a href="terminal/shell/word-splitting.html?level=2">Next</a> · <a href="tamlinux/components.html">Tamlinux components</a>.</p>
+</section>
+
+<h2>Where next</h2>
+<ul>
+<li><a href="terminal/shell/word-splitting.html">IFS and splitting</a> &mdash; study the splitting stage in detail.</li>
+<li><a href="terminal/shell/field-splitting-reference.html">Field splitting rules</a> &mdash; read the precise algorithm.</li>
+</ul>
+</body></html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Internet layer</title>
+<meta name="topic" content="internet-layer">
+<meta name="summary" content="How the internet layer uses IP addresses and routing to deliver packets across networks">
+<meta name="keywords" content="internet layer, network layer, layer 3, ip, ipv4, ipv6, routing, forwarding, packet, hop limit, ttl">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="networking">
+<meta name="parent" content="networking/stack/index.html">
+<meta name="kind" content="explanation">
+<meta name="skills" content="networking.novice, networking.learner, networking.expert">
+<meta name="prereqs" content="the-internet-protocol-stack">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="networking/index.html">Networking</a> / <a href="networking/stack/index.html">Internet protocol stack</a> / Internet layer</p></nav>
+
+<p>The internet layer gives <a href="glossary/p/packet.html">packets</a> source and destination addresses and decides which next hop carries them toward a destination across multiple networks.</p>
+
+<section data-level="novice">
+<h2>What the internet layer does</h2>
+<p>When you send data across the internet, the internet layer puts an address label on each packet, like a postal address on an envelope. Routers read that label and decide where to send the packet next. This layer does not promise that every packet arrives, arrives once, or arrives in order; it focuses on getting packets from one network to another.</p>
+<h3>Why it matters</h3>
+<p>Without the internet layer, devices could only talk on the same local cable or Wi-Fi network. <a href="glossary/i/ip-address.html">IP addresses</a> and routing let packets cross many networks on the way to a distant server.</p>
+<h3>How to think about it</h3>
+<p>Think of the internet layer as the addressing and routing system for parcels. It decides which road or hub comes next, but it does not open the parcel or guarantee the recipient signs for it.</p>
+<h3>New words</h3>
+<dl>
+<dt><dfn><a href="glossary/i/ip-address.html">IP address</a></dfn></dt>
+<dd>A number that identifies a network interface so packets can be routed to it.</dd>
+<dt><dfn><a href="glossary/r/router.html">Router</a></dfn></dt>
+<dd>A device that forwards packets between networks by choosing the next hop.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Read an internet-layer address and route</h2>
+<p><strong>Goal:</strong> find the local address and the next-hop decision in sample records.</p>
+<p><strong>Before you start:</strong> The sandbox is a local model. <a href="glossary/c/command.html">Command</a> replies here are authored sample output, not readings from your machine. Nothing you type changes your system.</p>
+<h3>Sandbox</h3>
+<tam-sandbox
+  title="Worked example: address and next hop"
+  prompt="you@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="flags"
+  goal="Find the route decision in the sample internet-layer records">
+  <tam-fs>
+    <dir name="/home/alex">
+      <file name="clues.txt">interface: enp1s0
+address: 192.0.2.26/24
+next-hop: 192.0.2.1
+destination: 192.0.2.50
+icmp: echo reply from 192.0.2.1</file>
+    </dir>
+  </tam-fs>
+    <tam-cmd match="grep next-hop clues.txt" goal="true" hint="Try grep address clues.txt to find the source.">
+      <out>next-hop: 192.0.2.1</out>
+    </tam-cmd>
+    <tam-cmd match="grep icmp clues.txt" hint="ICMP carries diagnostic messages, not application payload.">
+      <out>icmp: echo reply from 192.0.2.1</out>
+    </tam-cmd>
+    <tam-cmd match="ip route get 192.0.2.50" hint="Sample route decision matching the prepared record.">
+      <out>192.0.2.50 via 192.0.2.1 dev enp1s0 src 192.0.2.26</out>
+    </tam-cmd>
+  <tam-init>Sample internet-layer data: address, next hop and ICMP reply.</tam-init>
+  <tam-hint after="1">Try grep address clues.txt to find the source.</tam-hint>
+  <tam-hint after="2">Now try grep next-hop clues.txt for the forwarding choice.</tam-hint>
+  <tam-fallback>Try grep address clues.txt, grep next-hop clues.txt or grep icmp clues.txt (or type help).</tam-fallback>
+</tam-sandbox>
+<h3>What just happened</h3>
+<p>The address line identifies this interface, the next-hop line names the router, and the ICMP line is a diagnostic reply. The <code>ip route get</code> reply is authored sample output that matches the prepared record.</p>
+<h3>Try it</h3>
+<p>Use <code>cat clues.txt</code> to see all five lines. Predict what would happen if the next-hop router were missing: packets to the destination would have no path out of the local network.</p>
+<h3>If it goes wrong</h3>
+<dl>
+<dt>The sandbox does not answer a command</dt><dd>Type <code>help</code> to see the simulated commands, or use the command in the goal exactly as written. Press Esc to close the sandbox.</dd>
+<dt>A file looks empty or missing</dt><dd>Use <code>ls</code> to list the prepared files, then <code>cat clues.txt</code> (or the named file above) to see the exact text.</dd>
+</dl>
+<section class="quiz"><h3>Check yourself</h3>
+<details class="q"><summary><i>What does a router change when it forwards an IP packet?</i></summary><p>It chooses the next hop and decrements the hop limit; source and destination addresses normally stay the same across routers.</p></details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>Reference</h2>
+<table>
+<tr><th>Property</th><th>Internet layer</th></tr>
+<tr><td>Common OSI name</td><td>Network layer, Layer 3</td></tr>
+<tr><td>Data unit</td><td>Packet or datagram</td></tr>
+<tr><td>Main identifiers</td><td>Source and destination IP addresses</td></tr>
+<tr><td>Main protocols</td><td><a href="glossary/i/ipv4.html">IPv4</a>, <a href="glossary/i/ipv6.html">IPv6</a>, <a href="glossary/i/icmp.html">ICMP</a></td></tr>
+<tr><td>Linux tools</td><td><code>ip addr</code>, <code>ip route</code>, <code>ip route get</code></td></tr>
+</table>
+
+<h3>How it works</h3>
+<p>The internet layer wraps transport data in an <a href="glossary/i/ip.html">IP</a> header containing source and destination addresses, hop limit/<a href="glossary/t/ttl.html">TTL</a>, next-protocol field, and fragmentation or flow-related fields depending on version. Routers perform longest-prefix-match forwarding on the destination address. They do not maintain end-to-end application state; they forward each packet based on routing information. <a href="glossary/i/ipv4.html">IPv4</a> is defined by <cite data-ref="rfc791"><a href="bibliography/rfc791.html">RFC 791</a></cite> and <a href="glossary/i/ipv6.html">IPv6</a> by <cite data-ref="rfc8200"><a href="bibliography/rfc8200.html">RFC 8200</a></cite>.</p>
+
+<h3>Advanced usage</h3>
+
+<p>Use structured output for scripts and inspect IPv6 routing separately, because IPv6 link-local addresses and scope rules affect next-hop selection.</p>
+
+<h3>Edge cases</h3>
+<ul>
+<li><strong>Fragmentation:</strong> IPv4 routers may fragment packets unless DF is set; IPv6 routers do not fragment in flight and send Packet Too Big messages.</li>
+<li><strong>Multiple addresses:</strong> One interface can have several IPv4/IPv6 addresses with different scopes and lifetimes.</li>
+<li><strong>Policy routing:</strong> Linux can choose routes based on rules beyond destination address, such as source address or firewall marks.</li>
+</ul>
+
+
+
+<h3>Sources</h3>
+<p><cite data-ref="rfc791"><a href="bibliography/rfc791.html">RFC 791</a></cite>, <cite data-ref="rfc8200"><a href="bibliography/rfc8200.html">RFC 8200</a></cite>, <a href="man:ip(8)">ip(8)</a>.</p>
+</section>
+
+<h2>Related reading</h2>
+<ul>
+<li><a href="networking/stack/the-internet-protocol-stack.html">The internet protocol stack</a></li>
+<li><a href="glossary/g/gateway.html">gateway</a></li>
+</ul>
+
+
+
+<h2>Where next</h2>
+<ul>
+<li><a href="networking/stack/ip-packets-and-forwarding.html">IP packets and forwarding</a> &mdash; headers, hop limits, and next-hop decisions in detail.</li>
+<li><a href="networking/stack/link-layer.html">Link layer</a> &mdash; how packets are delivered on the local network.</li>
+<li><a href="networking/stack/transport-layer.html">Transport layer</a> &mdash; how ports and TCP/UDP build on IP.</li>
+</ul>
+</body>
+</html>

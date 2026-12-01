@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Foundations of Cryptography</title>
+<meta name="kind" content="explanation">
+<meta name="skills" content="cryptography.novice, cryptography.learner, cryptography.expert">
+<meta name="topic" content="cryptography-foundations">
+<meta name="summary" content="Kerckhoffs's principle, randomness, modular arithmetic, information-theoretic secrecy, and formal computational security games">
+<meta name="keywords" content="cryptography, kerckhoffs, entropy, randomness, modular arithmetic, one-time pad, shannon, ind-cpa, ind-cca2, random oracle">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="security">
+<meta name="parent" content="security/cryptography/index.html">
+<meta name="prereqs" content="digital-logic">
+<meta name="paths" content="cryptography-and-quantum-safety:1">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="security/index.html">Security</a> / <a href="security/cryptography/index.html">Cryptography</a> / Foundations of Cryptography</p></nav>
+
+<p>Cryptography studies how to keep messages secret and detect tampering even when the method is public, so security rests on keys and hard problems rather than hidden rules.</p>
+
+<section data-level="novice">
+<h2>Keeping secrets without hiding the rules</h2>
+<p>Cryptography is the science of protecting information when untrusted people or computers can watch, copy, or tamper with the messages. Instead of hiding how the system works, modern cryptography publishes the rules in the open and relies only on keeping a secret number, called a key, private.</p>
+
+<h3>Why it matters</h3>
+<p>Every time you check your bank balance, install a software update, or unlock an encrypted laptop, strangers' routers and cables carry your bytes. If the security depended on keeping the software secret, one stolen phone or reverse-engineered program would break security for everyone. Putting all secrecy into an easily replaceable key lets billions of people safely share the same open-source tools.</p>
+
+<h3>How to think about it</h3>
+<p>Think of a physical combination padlock sold in hardware stores. Everyone can buy the same padlock, take it apart, and see how its gears work. That openness does not help a thief open your locker, because only you know your 3-number combination—and if someone peeks at your combination, you can spin the dial to a new one without inventing a new padlock.</p>
+<p>To build these locks in software, cryptography uses "clock arithmetic" (also called modular arithmetic): just as 10 o'clock plus 5 hours wraps around to 3 o'clock on a 12-hour clock, computers wrap numbers around a fixed size using remainders. Multiplying or mixing numbers forward is easy, while working backward without the key is astronomically slow.</p>
+
+<h3>New words</h3>
+<dl>
+<dt><dfn><a href="glossary/e/encryption.html">Encryption</a></dfn></dt>
+<dd>Scrambling readable data into ciphertext so only someone with the right key can read it.</dd>
+<dt><dfn><a href="glossary/c/cipher.html">Cipher</a></dfn></dt>
+<dd>The public mathematical recipe used to scramble and unscramble data with a key.</dd>
+<dt><dfn><a href="glossary/h/hash.html">Hash</a></dfn></dt>
+<dd>A fixed-size fingerprint computed from data so any tiny change produces a completely different result.</dd>
+<dt><dfn><a href="glossary/a/authentication.html">Authentication</a></dfn></dt>
+<dd>Proving who sent a message or who is trying to sign in.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Inspect sample random values</h2>
+<p><strong>Goal:</strong> explain why random bytes in a sample output are not reusable secrets.</p>
+<p><strong>Before you start:</strong> The sandbox is a local model. <a href="glossary/c/command.html">Command</a> replies here are authored sample output, not readings from your machine. Nothing you type changes your system.</p>
+<h3>Sandbox</h3>
+<tam-sandbox
+  title="Worked example: read random bytes"
+  prompt="you@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="plain"
+  goal="Generate a sample random hex value">
+  <tam-fs>
+    <dir name="/home/alex">
+    </dir>
+  </tam-fs>
+    <tam-cmd match="openssl rand -hex 16" goal="true" hint="Sixteen bytes appear as 32 hexadecimal characters.">
+      <out>656fe5d8272a1d3b9bd038cd972aeaf0</out>
+    </tam-cmd>
+    <tam-cmd match="openssl rand -hex 16" hint="A second call gives a different sample value.">
+      <out>2d358d280579afa3edc8bd324b668a40</out>
+    </tam-cmd>
+  <tam-init>Sample random output: two different 16-byte hex strings.</tam-init>
+  <tam-hint after="1">Try openssl rand -hex 16 once.</tam-hint>
+  <tam-hint after="2">Run it again to see a different authored sample.</tam-hint>
+  <tam-fallback>Try openssl rand -hex 16 (or type help).</tam-fallback>
+</tam-sandbox>
+<h3>What just happened</h3>
+<p>Sixteen random bytes are written as 32 hexadecimal characters. The two sample calls differ, which is the point: a fresh random value should not be predictable from the previous one. These strings are authored samples, not fresh randomness from your machine.</p>
+<h3>Try it</h3>
+<p>Never reuse a value printed in a lesson as a real key. Randomness is a security resource: a weak generator can make an otherwise sound cipher easy to attack.</p>
+<h3>If it goes wrong</h3>
+<dl>
+<dt>The sandbox does not answer a command</dt><dd>Type <code>help</code> to see the simulated commands, or use the command in the goal exactly as written. Press Esc to close the sandbox.</dd>
+<dt>A file looks empty or missing</dt><dd>Use <code>ls</code> to list the prepared files, then <code>cat clues.txt</code> (or the named file above) to see the exact text.</dd>
+</dl>
+<section class="quiz"><h3>Check yourself</h3>
+<details class="q"><summary><i>What does Kerckhoffs’s principle say about secrecy?</i></summary><p>The system should remain secure even if the method is public; secrecy belongs in the key.</p></details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>Information-theoretic secrecy, reductions, and security games</h2>
+<p><strong>Reference:</strong> let <code>λ</code> denote the security parameter (typically 128 or 256 bits). A function <code>negl(λ)</code> is negligible if for every positive polynomial <code>p(·)</code>, there exists <code>λ_0</code> such that <code>negl(λ) &lt; 1/p(λ)</code> for all <code>λ &gt; λ_0</code>. Adversaries are modeled as probabilistic polynomial-time (<a href="glossary/p/ppt.html">PPT</a>) Turing machines.</p>
+
+<table>
+<tr><th>Security Notion</th><th>Adversary Goal</th><th>Oracle Access</th><th>Typical Primitive</th></tr>
+<tr><td>Perfect Secrecy</td><td>Distinguish <code>Enc(k, m_0)</code> from <code>Enc(k, m_1)</code></td><td>Unbounded computation</td><td>One-Time Pad (<code>|K| ≥ |M|</code>)</td></tr>
+<tr><td><a href="glossary/i/ind-cpa.html">IND-CPA</a></td><td>Distinguish encryptions of chosen <code>m_0, m_1</code></td><td>Encryption oracle</td><td><a href="glossary/a/aes-ctr.html">AES-CTR</a> / randomized symmetric</td></tr>
+<tr><td><a href="glossary/i/ind-cca2.html">IND-CCA2</a></td><td>Distinguish challenge ciphertext</td><td>Encryption + Decryption (except challenge)</td><td><a href="glossary/a/aead.html">AEAD</a> (AES-<a href="glossary/g/gcm.html">GCM</a>), <a href="glossary/r/rsa-oaep.html">RSA-OAEP</a></td></tr>
+<tr><td><a href="glossary/e/euf-cma.html">EUF-CMA</a></td><td>Forge valid tag/sig on fresh message <code>m*</code></td><td><a href="glossary/m/mac.html">MAC</a> / Signing oracle</td><td><a href="glossary/h/hmac-sha256.html">HMAC-SHA256</a>, Ed25519, <a href="glossary/m/ml-dsa.html">ML-DSA</a></td></tr>
+</table>
+
+<h3>How it works: from Shannon to computational reductions</h3>
+<p><strong>Shannon's Perfect Secrecy:</strong> A cipher <code>(Gen, Enc, Dec)</code> achieves perfect secrecy if for all messages <code>m_0, m_1 ∈ M</code> and all ciphertexts <code>c ∈ C</code>, <code>Pr[Enc(K, m_0) = c] = Pr[Enc(K, m_1) = c]</code>. Equivalently, ciphertext reveals zero Shannon mutual information: <code>I(M; C) = 0</code>. Shannon's theorem proves this requires <code>|K| ≥ |M|</code> (entropy <code>H(K) ≥ H(M)</code>), which the One-Time Pad (<code>c = m ⊕ k</code>) saturates. Reusing a pad key <code>k</code> leaks <code>c_1 ⊕ c_2 = m_1 ⊕ m_2</code>, catastrophically breaking secrecy.</p>
+<p><strong>Computational Security &amp; Reductions:</strong> To reuse a short key <code>|k| = λ</code> for gigabytes of data, modern cryptography relaxes unbounded adversaries to PPT adversaries and zero advantage to <code>negl(λ)</code>. Security is proved by <em>reduction</em>: show that if an efficient adversary <code>A</code> breaks scheme <code>Π</code> with non-negligible advantage <code>ε(λ)</code>, we can wrap <code>A</code> inside a PPT <a href="glossary/a/algorithm.html">algorithm</a> <code>B</code> that solves a conjectured hard problem (e.g., <a href="glossary/p/prf.html">PRF</a> indistinguishability, integer factoring, <a href="glossary/c/cdh.html">CDH</a>/<a href="glossary/d/ddh.html">DDH</a>, or Module-LWE) with non-negligible advantage.</p>
+<p><strong>Modular Arithmetic &amp; Algebraic Foundations:</strong> Many asymmetric schemes operate in the multiplicative group <code>(ℤ_p*, ×)</code> of integers modulo a prime <code>p</code>, or <code>ℤ_N*</code> for composite <code>N = p·q</code>. Under division, <code>a ≡ b (mod n)</code> means <code>n | (a - b)</code>. By Fermat's Little Theorem, for prime <code>p</code> and <code>gcd(a, p) = 1</code>, <code>a^(p-1) ≡ 1 (mod p)</code>; Euler's theorem generalizes this to <code>a^φ(N) ≡ 1 (mod N)</code> where <code>φ(N) = (p-1)(q-1)</code>.</p>
+<p><strong>Random Oracle Model (<a href="glossary/r/rom.html">ROM</a>) vs. Standard Model:</strong> In the ROM, a hash function <code>H</code> is idealized as a truly random public function queried via an oracle. ROM proofs are tight and practical (e.g., RSA-OAEP, Schnorr/Ed25519), though Canetti–Goldreich–Halevi (1998) proved artificial schemes exist that are secure in the ROM yet insecure under every concrete hash instantiation.</p>
+
+<h3>Edge cases and failure modes</h3>
+<ul>
+<li><strong>CSPRNG state compromise &amp; VM snapshots:</strong> Cloning a virtual machine or container after boot can duplicate the CSPRNG state if no post-clone reseed (such as VMGenID or kernel <code>getrandom</code> mixing) occurs, causing identical nonces or keys across clones.</li>
+<li><strong>Concrete vs. asymptotic bounds:</strong> A scheme proved secure up to <code>q² / 2^128</code> fails at <code>q = 2^64</code> queries (birthday bound) regardless of asymptotic notation; block-size limits (e.g., 64-bit blocks in legacy 3DES/Blowfish, Sweet32) fail far earlier than key-size limits.</li>
+</ul>
+
+
+
+<h3>Sources</h3>
+<ul>
+<li><cite data-ref="katz-lindell"><a href="bibliography/katz-lindell.html">Introduction to Modern Cryptography</a></cite> (Chapters 1–3: Perfect secrecy, computational security, IND-CPA/CCA2).</li>
+<li><cite data-ref="boneh-shoup"><a href="bibliography/boneh-shoup.html">A Graduate Course in Applied Cryptography</a></cite> (Chapters 2, 5, 9: Shannon secrecy, PRFs, authenticated encryption).</li>
+</ul>
+</section>
+
+<h2>Related reading</h2>
+<ul>
+<li><a href="hardware/foundations/digital-logic.html">Digital logic and binary computation</a></li>
+<li><a href="glossary/h/hexadecimal.html">Hexadecimal</a></li>
+<li><a href="glossary/c/csprng.html">CSPRNG</a></li>
+<li><a href="glossary/c/cpu.html">CPU</a></li>
+<li><a href="glossary/r/rng.html">RNG</a></li>
+<li><a href="glossary/c/cbc.html">CBC</a></li>
+<li><a href="glossary/i/int-ctxt.html">INT-CTXT</a></li>
+</ul>
+
+
+</body>
+</html>

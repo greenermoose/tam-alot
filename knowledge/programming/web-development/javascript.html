@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>JavaScript and its history</title>
+<meta name="kind" content="tutorial">
+<meta name="skills" content="web.novice, web.learner, web.expert">
+<meta name="topic" content="javascript-language">
+<meta name="summary" content="Meet JavaScript: the small scripting language that grew into a standard used in browsers, servers, and desktop apps.">
+<meta name="keywords" content="JavaScript, JS, ECMAScript, history, Brendan Eich, Netscape, V8, scripting language">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="programming">
+<meta name="parent" content="programming/web-development/index.html">
+<meta name="prereqs" content="scripting">
+<meta name="paths" content="web-development:1">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="programming/index.html">Programming</a> / <a href="programming/web-development/index.html">Web development</a> / JavaScript and its history</p></nav>
+
+<p>JavaScript lets a web page respond to what a person does. The same language also runs in servers and desktop <a href="glossary/p/program.html">programs</a>.</p>
+
+<section data-level="novice">
+<h2>A language for action</h2>
+<p>JavaScript is an <a href="glossary/i/interpreter.html">interpreted</a> language whose standard is called <a href="glossary/e/ecmascript.html">ECMAScript</a>. In a browser it can change the <a href="glossary/d/dom.html">DOM</a> after a click or key press.</p>
+<h3>Why it matters</h3>
+<p>Without it, pages would mostly be static documents. With it, they can validate input, animate and fetch new information.</p>
+<h3>How to think about it</h3>
+<p>HTML lays out the stage, CSS costumes the actors, and JavaScript gives them instructions for what to do next.</p>
+</section>
+
+<section data-level="learner">
+<h2>Predict a tiny transformation</h2>
+<p><strong>Goal:</strong> read sample JavaScript output and explain the map operation.</p>
+<tam-sandbox
+  title="Try it: read a map and its result"
+  prompt="you@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="paths"
+  goal="Show the mapped values in the sample result file">
+  <tam-fs>
+<dir name="/home/alex">
+      <file name="snippet.js" size="104">const numbers = [1, 2, 3];
+const squares = numbers.map(n => n * n);
+console.log(squares.join(','));</file>
+      <file name="result.txt" size="8">1,4,9</file>
+    </dir>
+  </tam-fs>
+    <tam-cmd match="cat snippet.js" hint="The map line calls the arrow function once for each number.">
+      <out>const numbers = [1, 2, 3];</out>
+      <out>const squares = numbers.map(n =&gt; n * n);</out>
+      <out>console.log(squares.join(','));</out>
+    </tam-cmd>
+    <tam-cmd match="grep map snippet.js" hint="map returns a new array; it does not change numbers.">
+      <out>const squares = numbers.map(n =&gt; n * n);</out>
+    </tam-cmd>
+    <tam-cmd match="cat result.txt" goal="true" hint="Correct: each input was squared, then join made one string.">
+      <out>1,4,9</out>
+    </tam-cmd>
+  <tam-init>Try: cat snippet.js</tam-init>
+  <tam-hint after="1">Use grep map snippet.js to focus on the transformation.</tam-hint>
+  <tam-hint after="2">Type cat result.txt to see the sample values.</tam-hint>
+  <tam-fallback>Try cat snippet.js, grep map snippet.js, or cat result.txt (or type help).</tam-fallback>
+</tam-sandbox>
+
+<h3>What just happened</h3>
+<p>The sample <a href="glossary/f/file.html">file</a> shows <code>n =&gt; n * n</code> applied to each element. The separate result file holds <code>1,4,9</code>; it is sample data, not a run of your own JavaScript. <code>join</code> turned the new array into one line of text.</p>
+<h3>Try it</h3>
+<p>Predict what <code>[2,4,6].map(n =&gt; n/2)</code> gives: <code>[1,2,3]</code>. The original array is unchanged; map returns a new one.</p>
+<h3>If it goes wrong</h3>
+<dl>
+<dt>The sandbox did not run JavaScript.</dt><dd>The files and result are sample data. Use a real runtime for your own snippets.</dd>
+<dt>I expected the original numbers.</dt><dd>map returns a new array built from each result of the function.</dd>
+</dl>
+<section class="quiz">
+<h3>Check yourself</h3>
+<p>Decide your answer before you reveal it.</p>
+<details class="q">
+<summary><i>What does map do?</i></summary>
+<p>Calls a function for each element and returns a new array of results.</p>
+</details>
+<details class="q">
+<summary><i>Why does JavaScript appear outside browsers?</i></summary>
+<p>The language standard is separate from the browser, so runtimes such as Node can host it.</p>
+</details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>Reference: engines and APIs</h2>
+<h3>Reference</h3>
+<table>
+<tr><th>Item</th><th>Meaning</th><th>Note</th></tr>
+<tr><td><a href="bibliography/ecma-262.html">ECMAScript</a></td><td>Language specification</td><td>Defines syntax and core objects</td></tr>
+<tr><td><a href="glossary/j/jit.html">JIT</a></td><td>Just-in-time compilation</td><td>Speeds up hot code</td></tr>
+<tr><td><a href="glossary/a/api.html">APIs</a></td><td>Host-provided features</td><td>DOM, timers, storage</td></tr>
+<tr><td>Prototypes</td><td>Object inheritance model</td><td>Different from class-based languages</td></tr>
+</table>
+<h3>How it works</h3>
+<p>An engine parses source, compiles it and executes it on an event loop. The language core says little about files or networking; host environments add those APIs. <a href="glossary/b/browser-api.html">Browser APIs</a> differ from Node APIs, even though the syntax is shared.</p>
+<h3>Edge cases and failure modes</h3>
+<ul>
+<li><code>this</code> binding differs between ordinary and arrow functions.</li>
+<li>Equality coercions produce surprising results; prefer strict equality.</li>
+<li>Async errors need explicit rejection handling.</li>
+<li>Numeric precision follows IEEE 754 doubles.</li>
+</ul>
+<h3>Sources</h3>
+<p><a href="bibliography/ecma-262.html">the ECMAScript specification</a>; <a href="bibliography/mdn-web-docs.html">MDN Web Docs</a>; <a href="programming/web-development/node-and-npm.html">Node.js and npm</a>.</p>
+
+<h3>Related reading</h3>
+<p>Follow these links for definitions, sources and onward steps: <a href="glossary/j/javascript.html">JavaScript</a>, <a href="glossary/h/html.html">HTML</a>, <a href="glossary/c/css.html">CSS</a>, <a href="programming/web-development/html-and-css.html">Next: HTML and CSS foundations</a>, <a href="programming/web-development/javascript.html?level=2">JavaScript and its history</a>, <a href="programming/web-development/html-and-css.html?level=2">HTML and CSS foundations</a>, <a href="programming/web-development/html-and-css.html">HTML and CSS foundations</a>, <a href="paths/web-development.html">From first page to full-stack web developer</a>, <a href="programming/scripting.html">Writing instructions your computer can repeat</a>.</p>
+</section>
+
+<h2>Where next</h2>
+<ul>
+<li><a href="programming/web-development/html-and-css.html">HTML and CSS foundations</a> &mdash; give JavaScript a page to work with.</li>
+<li><a href="programming/web-development/node-and-npm.html">Node.js and npm</a> &mdash; run the same language outside the browser.</li>
+</ul>
+<h2>See also</h2>
+<ul>
+<li><a href="paths/web-development.html">From first page to full-stack web developer</a> &mdash; the whole reading path.</li>
+<li><a href="programming/scripting.html">Writing instructions your computer can repeat</a> &mdash; scripting ideas from the shell side.</li>
+</ul>
+</body>
+</html>

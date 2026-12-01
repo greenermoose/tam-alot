@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Full-stack web architecture</title>
+<meta name="kind" content="tutorial">
+<meta name="skills" content="web.novice, web.learner, web.expert">
+<meta name="topic" content="full-stack-web-architecture">
+<meta name="summary" content="Connect a browser client, HTTP interfaces, a Node server, and a database into one working web application.">
+<meta name="keywords" content="full stack, client, server, HTTP, REST, database, SQL, JSON, web application architecture">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="programming">
+<meta name="parent" content="programming/web-development/index.html">
+<meta name="prereqs" content="node-npm">
+<meta name="paths" content="web-development:6">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="programming/index.html">Programming</a> / <a href="programming/web-development/index.html">Web development</a> / Full-stack web architecture</p></nav>
+
+<p>A full-stack application joins the page a person sees, the <a href="glossary/p/program.html">program</a> that answers it, and the place its data is kept.</p>
+
+<section data-level="novice">
+<h2>Client, server and store</h2>
+<p>The browser is the client. A <a href="glossary/w/web-server.html">web server</a> answers its requests, often using <a href="glossary/j/json.html">JSON</a> for data. A <a href="glossary/d/database.html">database</a> keeps information between visits.</p>
+<h3>Why it matters</h3>
+<p>Knowing which layer owns a problem helps you decide where to look: page layout, network request, server logic or stored data.</p>
+<h3>How to think about it</h3>
+<p>It is a shop: the page is the shopfront, the server is the counter, and the database is the storeroom.</p>
+</section>
+
+<section data-level="learner">
+<h2>Read an API answer</h2>
+<p><strong>Goal:</strong> identify the path and data format in a sample response.</p>
+<tam-sandbox
+  title="Try it: read a health response"
+  prompt="you@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="plain"
+  goal="Show the sample API response line">
+  <tam-fs>
+<dir name="/home/alex"></dir>
+  </tam-fs>
+    <tam-cmd match="node server.mjs" goal="true" hint="Correct: status 200, JSON body, and the path that produced it.">
+      <out>200 application/json {"ok":true,"path":"/api/health"}</out>
+    </tam-cmd>
+    <tam-cmd match="grep api/health responses.txt" hint="A saved response log can help compare many requests.">
+      <out>/api/health 200 application/json</out>
+    </tam-cmd>
+  <tam-init>Try: node server.mjs</tam-init>
+  <tam-hint after="1">The second sample command shows a saved log entry.</tam-hint>
+  <tam-fallback>Try one of the two sample commands, or type help.</tam-fallback>
+</tam-sandbox>
+
+<h3>What just happened</h3>
+<p><a href="glossary/h/http.html">HTTP</a> carried a request to <code>/api/health</code> and returned status 200 with a JSON body. Both lines are sample output; the sandbox does not start a server or listen on a port.</p>
+<h3>Try it</h3>
+<p>Imagine a client asking for a user instead of health. The path changes, and the server must decide whether the request is allowed before reading data.</p>
+<h3>If it goes wrong</h3>
+<dl>
+<dt>No server started.</dt><dd>Correct. The response is sample text, not a live service.</dd>
+<dt>I expected a database.</dt><dd>This sample shows one HTTP answer; the storage layer sits behind the server.</dd>
+</dl>
+<section class="quiz">
+<h3>Check yourself</h3>
+<p>Decide your answer before you reveal it.</p>
+<details class="q">
+<summary><i>What does JSON carry here?</i></summary>
+<p>Structured data in the response body: a simple ok flag and the requested path.</p>
+</details>
+<details class="q">
+<summary><i>Why keep client and server separate?</i></summary>
+<p>Each layer can change, scale and enforce rules without rewriting the other.</p>
+</details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>Reference: interfaces and state</h2>
+<h3>Reference</h3>
+<table>
+<tr><th>Item</th><th>Role</th><th>Caveat</th></tr>
+<tr><td><a href="glossary/r/rest.html">REST</a></td><td>Resource-oriented HTTP API</td><td>Conventions vary between teams</td></tr>
+<tr><td><a href="glossary/s/sql.html">SQL</a></td><td>Query language for databases</td><td>Injection risk if values are concatenated</td></tr>
+<tr><td><a href="glossary/j/jwt.html">JWT</a></td><td>Signed token</td><td>Not encrypted by default</td></tr>
+<tr><td><a href="glossary/s/session.html">Sessions</a></td><td>Server-side login state</td><td>Need expiry and rotation</td></tr>
+</table>
+<h3>How it works</h3>
+<p>A client sends an HTTP request with a URL, method and headers. The server validates it, reads or writes data, and returns a status with a body. <a href="glossary/c/cors.html">CORS</a> controls which browser origins may read a response; <a href="glossary/w/websocket.html">WebSocket</a> adds a long-lived channel for push messages.</p>
+<h3>Edge cases and failure modes</h3>
+<ul>
+<li>Retrying non-idempotent requests can duplicate effects.</li>
+<li>Client-side validation is a convenience, not a security boundary.</li>
+<li>Missing pagination can turn a small query into a huge response.</li>
+<li>Clock skew affects token expiry checks.</li>
+</ul>
+<h3>Sources</h3>
+<p><a href="bibliography/node-docs.html">the Node.js documentation</a>; <a href="bibliography/mdn-web-docs.html">MDN Web Docs</a>; <a href="programming/web-development/web-security.html">Web security</a>.</p>
+
+<h3>Related reading</h3>
+<p>Follow these links for definitions, sources and onward steps: <a href="programming/web-development/node-and-npm.html?level=2">Node.js and npm</a>, <a href="programming/web-development/web-security.html?level=2">Web security</a>, <a href="glossary/u/url.html">URL</a>, <a href="programming/web-development/deployment-and-electron.html">Deployment and Electron desktop apps</a>, <a href="programming/web-development/node-and-npm.html">Node.js and npm</a>, <a href="paths/web-development.html">From first page to full-stack web developer</a>.</p>
+</section>
+
+<h2>Where next</h2>
+<ul>
+<li><a href="programming/web-development/web-security.html">Web security</a> &mdash; protect each trust boundary.</li>
+<li><a href="programming/web-development/deployment-and-electron.html">Deployment and Electron desktop apps</a> &mdash; publish the finished application.</li>
+</ul>
+<h2>See also</h2>
+<ul>
+<li><a href="programming/web-development/node-and-npm.html">Node.js and npm</a> &mdash; the server half built earlier.</li>
+<li><a href="paths/web-development.html">From first page to full-stack web developer</a> &mdash; the whole sequence.</li>
+</ul>
+</body>
+</html>

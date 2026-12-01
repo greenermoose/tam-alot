@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>The kernel's line editor</title>
+<meta name="summary" content="How the terminal line discipline turns typed bytes into edited lines, signals and end-of-file, and what changes when a program switches to raw mode">
+<meta name="topic" content="terminal-input-line-discipline">
+<meta name="keywords" content="terminal-input-line-discipline, line discipline, termios, canonical mode, raw mode, stty, erase, kill, werase, eof, sigint, icrnl, onlcr, ixon, icanon, vmin, vtime">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="terminal">
+<meta name="parent" content="terminal/input/index.html">
+<meta name="kind" content="tutorial">
+<meta name="skills" content="shell.novice, shell.learner, processes.novice, processes.learner">
+<meta name="prereqs" content="terminal-input">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="terminal/index.html">Terminals and shells</a> / <a href="terminal/input/index.html">How a key press becomes input</a> / The kernel&#x27;s line editor</p></nav>
+
+<p>The kernel line discipline edits a line before a program reads it, which is why Backspace and Ctrl+U work even in simple programs.</p>
+<h2>Before this</h2><p><a href="terminal/input/index.html">How a key press becomes input</a></p>
+
+<section data-level="novice">
+<h2>The editor you never started</h2>
+
+<p>When you type at a shell prompt, the letters appear as you type and nothing runs until you press Enter. Something is collecting and editing that line, and it is not the shell. It is a part of the kernel called the line discipline, attached to your terminal.</p>
+
+<p>The line discipline is why Backspace works before a <a href="glossary/c/command.html">command</a> runs, why <code>Ctrl + C</code> stops a command, and why <code>Ctrl + D</code> can close a shell. It is a small, quiet editor that sits between the keyboard and every ordinary program.</p>
+
+<h3>Why it matters</h3>
+
+<p>Most confusing terminal behaviour belongs here. A program that "ignores Backspace" may have switched the line discipline off. A prompt that prints two blank lines for every Enter may have the wrong newline translation. Knowing that this layer exists tells you whether to change the program, the terminal, or the terminal settings.</p>
+
+<h3>How to think about it</h3>
+
+<p>Think of a receptionist with a notepad. You dictate letters, the receptionist writes them on the pad, crosses out mistakes when you say so, and only hands the page to the manager when you say "done". Some visitors ask the receptionist to step out of the room, and then they speak to the manager directly. That request is what a full-screen program does when it switches to raw mode.</p>
+
+<h3>New words</h3>
+
+<dl>
+<dt><a href="glossary/l/line-discipline.html">Line discipline</a></dt>
+<dd>The kernel layer that edits terminal input, echoes it, and turns some characters into signals.</dd>
+<dt><a href="glossary/c/canonical-mode.html">Canonical mode</a></dt>
+<dd>The usual line-at-a-time mode. Input is edited and delivered after Enter.</dd>
+<dt><a href="glossary/r/raw-mode.html">Raw mode</a></dt>
+<dd>A mode in which the line discipline passes bytes straight through with no editing, echoes or signals.</dd>
+<dt><a href="glossary/s/signal.html">Signal</a></dt>
+<dd>A short notification the kernel sends to a process, such as <code>SIGINT</code> when you press <code>Ctrl + C</code>.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Read the erase control</h2>
+<p><strong>Goal:</strong> find the erase setting in a fixed stty report</p>
+
+<tam-sandbox
+  title="Try it: inspect a line setting"
+  prompt="you@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="flags"
+  goal="Print the erase line from stty">
+   <tam-fs>
+    <dir name="/home/alex">
+      <file name="notes.txt" size="20">Practice notes.</file>
+    </dir>
+  </tam-fs>
+   <tam-cmd match="stty -a | tr &#x27;;&#x27; &#x27;\n&#x27; | grep erase" goal="true" hint="The line discipline handles erase before the application sees the line.">
+    <out> erase = ^?</out>
+  </tam-cmd>
+  <tam-cmd match="stty -a | tr &quot;;&quot; &quot;\n&quot; | grep -E &quot;intr|kill|eof&quot;" hint="Other control keys have separate line-discipline jobs.">
+    <out> intr = ^C; quit = ^\; kill = ^U; eof = ^D</out>
+  </tam-cmd>
+  <tam-init>A fixed terminal setting maps erase to DEL.</tam-init>
+   <tam-hint after="1">The line discipline handles erase before the application sees the line.</tam-hint>
+  <tam-hint after="2">Other control keys have separate line-discipline jobs.</tam-hint>
+  <tam-fallback>Try stty -a | tr ';' '\n' | grep erase, or type help.</tam-fallback>
+</tam-sandbox>
+<h3>What just happened</h3>
+<p> erase means DEL (0x7f) in this sample. The output shown in this sandbox is a sample from fixed teaching data, not a reading from your machine. The line discipline can erase a character locally, so a program may never see the Backspace byte.</p>
+<h3>Try it</h3>
+<p>Read the second rule and name which control is assigned to kill.</p>
+<h3>If it goes wrong</h3>
+<p>After experimenting with raw modes, restore the terminal with stty sane.</p>
+<section class="quiz">
+<h3>Check yourself</h3>
+<details class="q"><summary><i>Why can Backspace work in a program with no editor?</i></summary><p>The kernel line discipline may process erase before delivering the line.</p></details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>Reference: termios and the N_<a href="glossary/t/tty.html">TTY</a> discipline</h2>
+
+<p>The settings come from a <code>struct termios</code> with four flag words and a table of special characters:</p>
+
+<pre>
+struct termios {
+    tcflag_t c_iflag;    /* input flags: ICRNL, IXON, IUTF8, ... */
+    tcflag_t c_oflag;    /* output flags: OPOST, ONLCR, ... */
+    tcflag_t c_cflag;    /* control flags: CS8, CREAD, CLOCAL, ... */
+    tcflag_t c_lflag;    /* local flags: ICANON, ISIG, ECHO, IEXTEN, ... */
+    cc_t     c_cc[NCCS]; /* VINTR, VQUIT, VERASE, VKILL, VEOF, ... */
+    speed_t  c_ispeed;
+    speed_t  c_ospeed;
+};
+</pre>
+
+<table>
+<tr><th>Flag</th><th>Word</th><th>Effect</th></tr>
+<tr><td><code>ICRNL</code></td><td><code>c_iflag</code></td><td>translate input CR to NL</td></tr>
+<tr><td><code>INLCR</code>, <code>IGNCR</code></td><td><code>c_iflag</code></td><td>translate NL to CR, or drop CR</td></tr>
+<tr><td><code>ISTRIP</code></td><td><code>c_iflag</code></td><td>clear the eighth bit of input bytes</td></tr>
+<tr><td><code>IXON</code>, <code>IXOFF</code>, <code>IXANY</code></td><td><code>c_iflag</code></td><td>software flow control</td></tr>
+<tr><td><code>IUTF8</code></td><td><code>c_iflag</code></td><td>make erase remove a whole <a href="glossary/u/utf-8.html">UTF-8</a> character</td></tr>
+<tr><td><code>OPOST</code>, <code>ONLCR</code></td><td><code>c_oflag</code></td><td>output post-processing, NL to CR NL</td></tr>
+<tr><td><code>ICANON</code></td><td><code>c_lflag</code></td><td>canonical line editing</td></tr>
+<tr><td><code>ISIG</code></td><td><code>c_lflag</code></td><td>enable <code>VINTR</code>, <code>VQUIT</code>, <code>VSUSP</code> signals</td></tr>
+<tr><td><code>IEXTEN</code></td><td><code>c_lflag</code></td><td>enable <code>VLNEXT</code> and <code>VDISCARD</code></td></tr>
+<tr><td><code>ECHO</code>, <code>ECHOE</code>, <code>ECHOK</code>, <code>ECHOCTL</code>, <code>ECHOKE</code></td><td><code>c_lflag</code></td><td>echo the input, and echo editing in a readable way</td></tr>
+<tr><td><code>NOFLSH</code></td><td><code>c_lflag</code></td><td>do not flush queues when a signal character arrives</td></tr>
+<tr><td><code>TOSTOP</code></td><td><code>c_lflag</code></td><td>send <code>SIGTTOU</code> to a background writer</td></tr>
+</table>
+
+<h3>How it works</h3>
+
+<p>The discipline is implemented in the kernel's N_TTY code, reached through the tty layer for a pseudo-terminal or a real console. In canonical mode it keeps a line <a href="glossary/b/buffer.html">buffer</a>, applies erase, word-erase and kill to that buffer, and wakes a reader when a line delimiter arrives. The buffer is bounded; a line longer than the limit is truncated or refused, and the terminal may beep. A reader's <code>read</code> returns at most one line, so a large write by the program does not correspond to one read by the reader.</p>
+
+<p>The special characters are interpreted before the buffer, in this order of precedence:</p>
+
+<ol>
+<li><code>VLNEXT</code> quotes the following byte, so the next character is inserted literally.</li>
+<li><code>VINTR</code>, <code>VQUIT</code> and <code>VSUSP</code> generate signals when <code>ISIG</code> is set. The signal goes to the foreground process group of the terminal, which is why <code>Ctrl + C</code> reaches the running command and not the shell.</li>
+<li><code>VSTOP</code> and <code>VSTART</code> control output when <code>IXON</code> is set.</li>
+<li><code>VERASE</code>, <code>VWERASE</code>, <code>VKILL</code> and <code>VREPRINT</code> edit the current line when <code>ICANON</code> is set.</li>
+<li><code>VEOF</code> ends the current line without adding a delimiter, and returns zero bytes when the line is empty.</li>
+</ol>
+
+<p>Signals flush the input and output queues unless <code>NOFLSH</code> is set. That is why a partially typed line disappears after <code>Ctrl + C</code>. The signal disposition belongs to the program: it may catch <code>SIGINT</code>, ignore it, or die. <code>SIGQUIT</code> additionally asks for a core dump by default, and <code>SIGTSTP</code> stops the process until it is continued.</p>
+
+<h3>Advanced usage</h3>
+
+<p>Full-screen programs commonly build their mode with <code>cfmakeraw</code>, then restore the saved settings on exit:</p>
+
+<pre>
+struct termios saved, raw;
+tcgetattr(fd, &amp;saved);
+raw = saved;
+cfmakeraw(&amp;raw);          /* clears ICANON, ISIG, ECHO, IEXTEN, IXON, ICRNL, OPOST */
+raw.c_cc[VMIN] = 1;       /* return when one byte is available */
+raw.c_cc[VTIME] = 0;      /* no inter-byte timer */
+tcsetattr(fd, TCSAFLUSH, &amp;raw);
+/* ... read bytes, decode keys, draw ... */
+tcsetattr(fd, TCSAFLUSH, &amp;saved);
+</pre>
+
+<p>In non-canonical mode, <code>VMIN</code> and <code>VTIME</code> decide when a read returns: <code>VMIN</code> is the minimum byte count and <code>VTIME</code> is a timeout in tenths of a second. <code>VMIN = 1, VTIME = 0</code> is a blocking single-byte read, which is what most key decoders want. <code>VMIN = 0, VTIME = n</code> is a timed read, useful for deciding that a lone ESC is the Esc key and not the start of a sequence.</p>
+
+<p>Other parts of the tty layer matter to the same programs:</p>
+
+<table>
+<tr><td><strong>Window size</strong></td><td><code>TIOCGWINSZ</code> and <code>TIOCSWINSZ</code> read and set rows and columns; a change raises <code>SIGWINCH</code>, which a full-screen program handles by redrawing.</td></tr>
+<tr><td><strong>Foreground group</strong></td><td><code>tcgetpgrp</code> and <code>tcsetpgrp</code> decide which process group receives the signal characters. A background group that reads from the terminal gets <code>SIGTTIN</code> and stops.</td></tr>
+<tr><td><strong>Flow control</strong></td><td><code>tcflow</code> can pause and resume output, and <code>IXON</code> does the same for the special characters.</td></tr>
+<tr><td><strong>Pending output</strong></td><td><code>TCSAFLUSH</code> discards unread input, while <code>TCSADRAIN</code> waits for output to drain. Choosing wrongly loses typed characters or leaves bytes for the next reader.</td></tr>
+</table>
+
+<h3>Edge cases</h3>
+
+<ul>
+<li><strong>No terminal at all.</strong> Without a controlling terminal, these ioctls fail with <code>ENOTTY</code>. This is normal for a program run from cron, or for a remote command started without a pseudo-terminal such as <code>ssh -T</code>.</li>
+<li><strong>UTF-8 erase without <code>IUTF8</code>.</strong> With the flag off, one erase removes one byte, so erasing a multi-byte character leaves invalid fragments.</li>
+<li><strong><a href="glossary/b/binary.html">Binary</a> data through a terminal.</strong> Canonical mode interprets <code>0x03</code>, <code>0x04</code>, <code>0x11</code> and <code>0x13</code> as commands. Binary transfers need raw mode and usually a different transport.</li>
+<li><strong>Literal CR in input.</strong> With <code>ICRNL</code> on, a program cannot receive <code>0x0D</code> from the keyboard. A protocol that needs it must disable the translation.</li>
+<li><strong>Password prompts.</strong> They clear <code>ECHO</code> and restore it afterwards, which is why an interrupted password prompt can leave typing invisible.</li>
+<li><strong><a href="glossary/t/terminal.html">Terminal</a> injection.</strong> Writing to another terminal's input queue was historically possible through <code>TIOCSTI</code>. Modern kernels restrict it, and a program should not rely on it.</li>
+<li><strong>Detached processes.</strong> A process that keeps a tty open after its session ends can receive <code>SIGHUP</code>. Some programs ignore it; most should exit.</li>
+</ul>
+
+<h3>Sources</h3>
+
+<p><a href="man:termios(3)">termios(3)</a>, <a href="man:stty(1)">stty(1)</a>, <a href="man:tty_ioctl(4)">tty_ioctl(4)</a>, the Linux kernel documentation for the tty layer, and the N_TTY implementation in <code>drivers/tty/n_tty.c</code>.</p>
+</section>
+
+<h2>Next</h2><p><a href="terminal/input/escape-sequences.html">Escape sequences</a> &mdash; what a raw-mode program does with the bytes it now receives.</p>
+<h2>Related</h2><ul><li><a href="terminal/input/control-codes.html">Control characters and the Ctrl key</a> &mdash; where the bytes come from.</li><li><a href="terminal/ttys-and-virtual-consoles.html">TTYs and virtual consoles</a> &mdash; the devices and sessions behind the discipline.</li></ul>
+
+<h2>Sources and further reading</h2>
+<p>See the <a href="bibliography/index.html">bibliography</a> for external sources and background reading.</p>
+</body>
+</html>

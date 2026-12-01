@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Adding a connection</title>
+<meta name="kind" content="how-to">
+<meta name="skills" content="networking.novice, networking.learner, networking.expert">
+<meta name="topic" content="adding-a-connection">
+<meta name="summary" content="Create a saved network profile, choose DHCP or a manual address, connect wired or Wi-Fi, and undo the change">
+<meta name="keywords" content="add network connection, network profile, dhcp, static ip, manual address, nmcli, networkmanager, wifi profile, ethernet profile">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="networking">
+<meta name="parent" content="networking/setup/index.html">
+<meta name="prereqs" content="addresses-and-subnets">
+<meta name="paths" content="network-setup:3">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="networking/index.html">Networking</a> / <a href="networking/setup/index.html">Network setup</a> / Adding a connection</p></nav>
+
+<p>A saved network profile records how a connection should be made, so a wired or Wi-Fi link can be reused instead of configured by hand each time.</p>
+
+<section data-level="novice">
+<h2>A recipe, not a one-time action</h2>
+<p>When you connect to a network, the operating system can either ask a <a href="glossary/d/dhcp.html">DHCP</a> server for settings or use settings you typed in. A saved connection remembers that choice, so the next time the cable is plugged in or the <a href="glossary/w/wi-fi.html">Wi-Fi</a> network is in range, the same settings return without being entered again.</p>
+
+<h3>Why it matters</h3>
+<p>Saving a connection avoids repeating the setup and lets several profiles coexist. A laptop can keep one profile for home and another for work; a desktop can keep a wired profile and a fallback Wi-Fi profile. Editing a profile changes future connections, so knowing how to undo a change matters.</p>
+
+<h3>How to think about it</h3>
+<pre>
+connection profile = { which interface, which SSID, how to get an address,
+                       which DNS servers, whether to connect automatically }
+        |
+        v
+NetworkManager applies it to the kernel when the link appears
+</pre>
+<p>Most home networks use DHCP: the router hands out an address, a prefix, a gateway and <a href="glossary/d/dns.html">DNS</a> servers. A printer, server or lab device often needs a fixed address so its address does not change.</p>
+
+<h3>New words</h3>
+<dl>
+<dt><a href="glossary/d/dhcp.html">DHCP</a></dt>
+<dd>A service that assigns an address and related settings automatically.</dd>
+<dt><a href="glossary/i/ip-address.html">IP address</a></dt>
+<dd>The number assigned to an interface; it may be leased from DHCP or set manually.</dd>
+<dt><a href="glossary/s/ssid.html">SSID</a></dt>
+<dd>The public name of a Wi-Fi network, stored in a Wi-Fi profile.</dd>
+<dt><a href="glossary/n/network-interface.html">Network interface</a></dt>
+<dd>The device a profile is bound to, such as <code>enp1s0</code>.</dd>
+<dt><a href="glossary/g/gateway.html">Gateway</a></dt>
+<dd>The router a profile uses for traffic outside the local network.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Inspect a profile before creating one</h2>
+<p><strong>Goal:</strong> read sample device and profile records, then identify which profile is wired.</p>
+<p><strong>Before you start:</strong> The sandbox is a local model. <a href="glossary/c/command.html">Command</a> replies here are authored sample output, not readings from your machine. Nothing you type changes your system.</p>
+<h3>Sandbox</h3>
+<tam-sandbox
+  title="Worked example: inspect NetworkManager profiles"
+  prompt="you@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="flags"
+  goal="Find the wired profile in the sample device list">
+  <tam-fs>
+    <dir name="/home/alex">
+    </dir>
+  </tam-fs>
+    <tam-cmd match="nmcli device status" goal="true" hint="The TYPE column distinguishes ethernet from bridge and loopback.">
+      <out>DEVICE   TYPE      STATE      CONNECTION</out>
+      <out>enp1s0   ethernet  connected  Wired connection 1</out>
+      <out>docker0  bridge    connected  docker0</out>
+      <out>lo       loopback  connected  lo</out>
+    </tam-cmd>
+    <tam-cmd match="nmcli -t -f NAME,TYPE,DEVICE connection show" hint="The colon-separated list is the same profile data in compact form.">
+      <out>Wired connection 1:802-3-ethernet:enp1s0</out>
+      <out>docker0:bridge:docker0</out>
+      <out>lo:loopback:lo</out>
+    </tam-cmd>
+    <tam-cmd match="nmcli -f IP4.METHOD,IP4.ADDRESS,IP4.GATEWAY connection show &#x27;Wired connection 1&#x27;" hint="auto means the profile asks DHCP for address details.">
+      <out>IP4.METHOD:  auto</out>
+      <out>IP4.ADDRESS: --</out>
+      <out>IP4.GATEWAY: --</out>
+    </tam-cmd>
+  <tam-init>Sample profiles: enp1s0 is ethernet; Wired connection 1 is saved.</tam-init>
+  <tam-hint after="1">Try nmcli device status first.</tam-hint>
+  <tam-hint after="2">Now try nmcli -t -f NAME,TYPE,DEVICE connection show.</tam-hint>
+  <tam-fallback>Try nmcli device status or nmcli -t -f NAME,TYPE,DEVICE connection show (or type help).</tam-fallback>
+</tam-sandbox>
+<h3>What just happened</h3>
+<p>The sample device list shows an ethernet device using <code>Wired connection 1</code>. The compact profile list shows the same name with its type. The IPv4 fields reveal whether the profile asks DHCP or carries a manual address. These are sample replies, not a reading of your machine.</p>
+<h3>Try it</h3>
+<p>Predict what an <code>auto</code> IPv4 method means before creating any profile. On a real machine, inspect first, then make a change with a clear undo step: delete a test profile with <code>nmcli connection delete</code> if you created it.</p>
+<h3>If it goes wrong</h3>
+<dl>
+<dt>The sandbox does not answer a command</dt><dd>Type <code>help</code> to see the simulated commands, or use the command in the goal exactly as written. Press Esc to close the sandbox.</dd>
+<dt>A file looks empty or missing</dt><dd>Use <code>ls</code> to list the prepared files, then <code>cat clues.txt</code> (or the named file above) to see the exact text.</dd>
+</dl>
+<section class="quiz"><h3>Check yourself</h3>
+<details class="q"><summary><i>Why inspect profiles before adding a new one?</i></summary><p>So you do not duplicate an existing connection, overwrite a working profile, or choose the wrong interface for the new settings.</p></details>
+</section>
+</section>
+
+<section data-level="expert">
+<h3>Reference</h3>
+<table>
+<tr><th>Setting</th><th>Typical value</th><th>Meaning</th></tr>
+<tr><td><code>connection.interface-name</code></td><td><code>enp1s0</code></td><td>Binds a wired profile to one device</td></tr>
+<tr><td><code>802-11-wireless.ssid</code></td><td>network name</td><td>Identifies the Wi-Fi network, not the access point</td></tr>
+<tr><td><code>ipv4.method</code></td><td><code>auto</code> / <code>manual</code> / <code>disabled</code></td><td>DHCP, fixed address or no <a href="glossary/i/ipv4.html">IPv4</a> configuration</td></tr>
+<tr><td><code>ipv4.addresses</code></td><td><code>192.168.1.50/24</code></td><td>Fixed address and prefix, used with <code>manual</code></td></tr>
+<tr><td><code>ipv4.gateway</code></td><td><code>192.168.1.1</code></td><td>Default next hop</td></tr>
+<tr><td><code>ipv4.dns</code></td><td><code>1.1.1.1 9.9.9.9</code></td><td>Servers for this connection</td></tr>
+<tr><td><code>ipv4.route-metric</code></td><td><code>100</code></td><td>Preference when several default routes exist</td></tr>
+<tr><td><code>connection.autoconnect</code></td><td><code>yes</code></td><td>Apply the profile when the link appears</td></tr>
+</table>
+
+<h3>How it works</h3>
+<p>NetworkManager stores profiles as keyfiles under <code>/etc/NetworkManager/system-connections/</code> or in its private D-<a href="glossary/d/d-bus.html">Bus</a> state. The settings names above are the same keys a keyfile uses, grouped into sections such as <code>[ipv4]</code> and <code>[802-11-wireless]</code>. <code>nmcli connection add</code> creates a profile; <code>nmcli connection up</code> applies it; <code>nmcli device reapply</code> pushes edited settings into the active connection without a full reconnect.</p>
+<p>A DHCP lease is not a permanent address. It carries a lifetime, and the client renews it before expiry; if renewal fails the address can disappear while the cable stays connected. A manual profile has no such timer, which is why printers and servers use one.</p>
+
+<h3>Advanced usage</h3>
+
+<p>Illustrative sequence for reference, not an exercise on a working machine. The last command is the recorded undo. Activation changes kernel state; deleting the profile does not undo changes made to other systems.</p>
+
+<h3>Edge cases</h3>
+<ul>
+<li>A Wi-Fi profile without a secret can still connect through an enterprise method or a stored system secret; reading it back requires suitable permissions.</li>
+<li>Setting both a manual address and <code>ipv4.method=auto</code> leaves the manual address unused; the method decides which values are applied.</li>
+<li>Two profiles for the same interface can both have <code>autoconnect=yes</code>. The one with the higher autoconnect priority or the most recent activation usually wins, which can look random.</li>
+<li>A <a href="glossary/v/vpn.html">VPN</a> profile is a connection too. It adds a virtual device and its own routes rather than configuring the physical interface.</li>
+<li>Changing DNS in a profile does not immediately change the running resolver; the profile must be reapplied or the connection reactivated.</li>
+</ul>
+
+
+
+<h3>Sources</h3>
+<p><a href="man:nmcli(1)">nmcli(1)</a>, <a href="man:nm-settings(5)">nm-settings(5)</a>, <a href="man:NetworkManager(8)">NetworkManager(8)</a> and <a href="man:dhcpcd(8)">dhcpcd(8)</a> where that client is installed.</p>
+
+<h3>Improve it</h3>
+<p>Add a worked example for enterprise Wi-Fi only when a source can confirm the key-management settings; do not copy a password into a corpus page.</p>
+</section>
+
+<h2>Related reading</h2>
+<ul>
+<li><a href="glossary/d/dns.html">DNS</a></li>
+</ul>
+
+
+
+<h2>Next</h2><p><a href="networking/setup/gateways-and-routing.html">Gateways and routing</a> &mdash; see what the profile's gateway does once it is applied.</p>
+<h2>Related</h2><ul><li><a href="networking/setup/addresses-and-subnets.html">Addresses and subnets</a> &mdash; the numbers used in a manual profile.</li><li><a href="networking/commands.html">Network commands</a> &mdash; the Tamlinux commands that read and share connection details.</li></ul>
+
+<h2>Sources and further reading</h2>
+<p>See the <a href="bibliography/index.html">bibliography</a> for external sources and background reading.</p>
+</body>
+</html>

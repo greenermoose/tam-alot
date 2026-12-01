@@ -1,0 +1,12 @@
+{
+  "upstream_url": "https://github.com/tldr-pages/tldr",
+  "upstream_commit": "423d75ee428ccca83844539d7cd5bedfcb0dde7c",
+  "upstream_commit_date": "2026-11-20T17:19:16+02:00",
+  "license": "CC-BY-4.0",
+  "selection": "AI-curated English pages relevant to Tamlinux (linux and common)",
+  "counts": {
+    "linux": 328,
+    "common": 396,
+    "total": 724
+  }
+}

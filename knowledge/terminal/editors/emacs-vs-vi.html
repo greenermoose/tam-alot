@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>The great Emacs versus vi debate</title>
+<meta name="kind" content="explanation">
+<meta name="skills" content="shell.novice, shell.learner">
+<meta name="topic" content="emacs-vs-vi-debate">
+<meta name="summary" content="The history, jokes, and real technical differences behind the long argument between Emacs and vi">
+<meta name="keywords" content="emacs vs vi, editor war, editor wars, holy war, vi, vim, emacs, bill joy, richard stallman, bram moolenaar, modal editing, extensibility, usenet">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="terminal">
+<meta name="parent" content="terminal/editors/index.html">
+<meta name="prereqs" content="ex-editor, vi-editor, gnu-emacs">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="terminal/index.html">Terminals and shells</a> / <a href="terminal/editors/index.html">Classic text editors</a> / The great Emacs versus vi debate</p></nav>
+
+<p>The Emacs versus vi argument is mostly a debate about two editing models, and the useful question is which trade-off is testable.</p>
+<h2>Before this</h2>
+
+<p><a href="terminal/editors/ex.html">The ex line editor</a>, <a href="terminal/editors/vi.html">The vi screen editor</a>, and <a href="terminal/editors/emacs.html">GNU Emacs</a> describe the programs themselves. This page is about the argument around them.</p>
+
+<section data-level="novice">
+<h2>Two editors, two habits</h2>
+
+<p>vi and Emacs were both written in the 1970s, both edit plain text, and both are still maintained. Their users have argued about them for almost as long. The argument is called the editor war, and it is mostly a cultural argument rather than a technical emergency.</p>
+
+<p>The disagreement starts with a design choice. vi is modal: keys are <a href="glossary/c/command.html">commands</a> until you enter insert mode. Emacs is modeless: typing inserts text, and commands use modifier keys or names. Each choice makes some tasks feel natural and others feel clumsy. From that small difference grew two styles of working, two communities, and a great many jokes.</p>
+
+<h3>Why it matters</h3>
+
+<p>You will meet both editors on real systems, and you will meet advice from people who love one and dislike the other. Knowing the history helps you separate a testable claim ("this starts faster") from a preference ("this feels better"). That distinction is useful well beyond editors.</p>
+
+<h3>How to think about it</h3>
+
+<p>Imagine two workshops. In the first, every tool has a short command: <code>d</code> for delete, <code>w</code> for word, and the tools combine into sentences. In the second, every tool has a name and a labelled hook; you can call a tool by name, read its manual, and build a new tool while you work. Neither workshop is the right one for every job. The argument begins when someone claims that their workshop is the only sensible way to build anything.</p>
+
+<h3>New words</h3>
+
+<dl>
+<dt><a href="glossary/m/modal-editing.html">Modal editing</a></dt>
+<dd>An editing design where the same keys mean different things depending on the current mode.</dd>
+<dt><a href="glossary/m/modal-editing.html">Modeless</a></dt>
+<dd>An editing design where typing inserts text and commands are separate actions.</dd>
+<dt>Editor war</dt>
+<dd>The long-running cultural argument over which editor is better, often conducted with jokes and overstated claims.</dd>
+<dt>Extensibility</dt>
+<dd>The degree to which users can add or change the editor's behaviour, rather than only changing its settings.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Turn a claim into a testable question</h2>
+<p><strong>Goal:</strong> filter a fixed claim list to find claims that can be measured</p>
+
+<tam-sandbox
+  title="Try it: find a testable claim"
+  prompt="you@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="flags"
+  goal="Show only lines marked testable">
+   <tam-fs>
+    <dir name="/home/alex">
+      <file name="claims.txt" size="96">vi starts quickly: testable
+Emacs is more extensible: testable
+modal editing is confusing: preference</file>
+    </dir>
+  </tam-fs>
+   <tam-cmd match="grep testable claims.txt" goal="true" hint="A testable claim needs a measurement or observation.">
+    <out>vi starts quickly: testable
+Emacs is more extensible: testable</out>
+  </tam-cmd>
+  <tam-cmd match="cat claims.txt" hint="A preference can be honestly disagreed about.">
+    <out>vi starts quickly: testable
+Emacs is more extensible: testable
+modal editing is confusing: preference</out>
+  </tam-cmd>
+  <tam-init>A fixed claim list marks each statement as testable or preference.</tam-init>
+   <tam-hint after="1">A testable claim needs a measurement or observation.</tam-hint>
+  <tam-hint after="2">A preference can be honestly disagreed about.</tam-hint>
+  <tam-fallback>Try cat claims.txt, then grep testable claims.txt.</tam-fallback>
+</tam-sandbox>
+<h3>What just happened</h3>
+<p>The filtered lines name claims that can be checked. The output shown in this sandbox is a sample from fixed teaching data, not a reading from your machine. A preference is not false; it simply needs a person and a task before it can be evaluated.</p>
+<h3>Try it</h3>
+<p>Choose one testable line and write the <a href="glossary/m/measurement.html">measurement</a> that would settle it for a named machine.</p>
+<h3>If it goes wrong</h3>
+<p>When someone quotes a joke as evidence, ask which trade-off the joke points to.</p>
+<section class="quiz">
+<h3>Check yourself</h3>
+<details class="q"><summary><i>Why label modal editing as a preference?</i></summary><p>Whether it confuses someone depends on the person and their experience.</p></details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>Design consequences, not team colours</h2>
+
+<h3>Reference</h3>
+
+<table>
+<tr><th>Dimension</th><th>vi tradition</th><th>Emacs tradition</th></tr>
+<tr><td>Editing grammar</td><td>Operators compose with motions and counts: <code>d2w</code>, <code>ci"</code>, <code>3dd</code></td><td>Commands are named functions; keys are bindings into keymaps; <code>M-x</code> reaches any command by name</td></tr>
+<tr><td>State model</td><td>Mode, buffer, cursor, registers, marks, undo state</td><td>Buffer, point, mark, narrowing, major and minor modes, keymaps, hooks</td></tr>
+<tr><td>Extending</td><td>Ex commands, mappings, macros, plugins; Vimscript or Lua in modern implementations</td><td>Emacs Lisp evaluated in the running editor; advice, hooks, keymaps, and packages</td></tr>
+<tr><td>Scripting outside the editor</td><td><code>ex</code> reads commands from standard input; useful in pipelines</td><td><code>emacs --batch --eval</code> or <code>--script</code> runs Lisp from a shell</td></tr>
+<tr><td>Standard</td><td>POSIX defines vi and ex behaviour</td><td>GNU Emacs manuals define behaviour; no POSIX standard</td></tr>
+<tr><td>Failure isolation</td><td>A bad plugin usually breaks a command or a mapping; the core editor still starts</td><td>A bad init form can prevent startup; <code>-Q</code> and <code>--debug-init</code> are the isolation tools</td></tr>
+<tr><td>Configuration</td><td><code>.exrc</code>, <code>EXINIT</code>, <code>.vimrc</code>, plugin managers</td><td><code>init.el</code>, <code>early-init.el</code>, <code>package.el</code>, use-package or another manager</td></tr>
+</table>
+
+<h3>How it works</h3>
+
+<p>The deepest difference is where the program expects change to happen. vi began as a screen interface to a line editor and kept a compact command language. Its extensions arrive as commands, mappings, plugins, and, in Vim and Neovim, a scripting layer around a core that remains recognizably vi. Emacs began as a set of macros in another editor and grew into a Lisp machine for text. Its extension language is not an add-on; it is the substrate. That is why an Emacs configuration can redefine almost anything, and why a broken configuration can break startup before the editor is usable.</p>
+
+<p>Availability follows from history. vi and ex were part of BSD and then POSIX, so a conforming system has a vi-shaped editor even when nothing else is installed. Emacs spread through the GNU project and academic and programmer culture, but it was never the minimal editor guaranteed by a standard. A rescue image is more likely to contain BusyBox vi than Emacs. A developer workstation is likely to have either or both.</p>
+
+<p>Performance comparisons need a stated configuration. A bare vi or Vim with no plugins starts in milliseconds; a heavily configured Vim with many plugins does not. A default Emacs starts in a fraction of a second on modern hardware; a large init <a href="glossary/f/file.html">file</a> with packages and native compilation can take much longer, while an Emacs daemon amortizes startup across many edits. "Emacs is slow" and "Vim is fast" are therefore claims about particular setups, not about the programs in the abstract.</p>
+
+<p>Extensibility is also a matter of kind, not only amount. Emacs Lisp can inspect and change the editor's own behaviour while it runs; Vim's plugin system and Neovim's Lua API expose a great deal, but the core remains a C program with a compatibility contract. Neither is a superset of the other. A user who wants to rewrite the editing model will find Emacs more accommodating; a user who wants vi's grammar with modern language tooling will find Neovim more direct.</p>
+
+<p>Keyboard ergonomics is the least settled axis. Emacs relies on modifier chords, which some users find efficient and others find punishing. vi keeps the hands on the letter keys but requires mode switches and a large command vocabulary. Neither design has a proven health advantage across users; keyboard, posture, technique, and configuration matter more than the editor's legend. Treat strong claims about repetitive strain as anecdotes until they come with evidence about the specific setup.</p>
+
+<h3>Advanced usage</h3>
+
+<p>The same three tasks look different in each tradition. This table is a reference for reading other people's instructions, not a recommendation to memorize all of it.</p>
+
+<table>
+<tr><th>Task</th><th>vi or Vim</th><th>Emacs</th></tr>
+<tr><td>Delete the current line</td><td><code>dd</code></td><td><code>C-a C-k</code> (beginning of line, kill line)</td></tr>
+<tr><td>Save and quit</td><td><code>:wq</code> or <code>ZZ</code></td><td><code>C-x C-s</code> then <code>C-x C-c</code></td></tr>
+<tr><td>Replace every match in the file</td><td><code>:%s/old/new/g</code></td><td><code>M-x replace-string</code> or a Lisp form with <code>save-buffer</code></td></tr>
+<tr><td>Run a shell command</td><td><code>:!command</code></td><td><code>M-!</code> or <code>M-x shell</code></td></tr>
+<tr><td>Add a new behaviour</td><td>Write a function in Vimscript or Lua and map it</td><td>Evaluate a Lisp form or load a package</td></tr>
+</table>
+
+<p>The commands reveal the philosophies. vi's <code>dd</code> is a sentence in a small grammar. Emacs's <code>C-a C-k</code> is two named commands invoked by their default bindings, and either can be replaced or called by name. One design optimizes for terse composition; the other optimizes for discoverability and redefinition.</p>
+
+<h3>Edge cases and trade-offs</h3>
+
+<ul>
+<li><strong>Compatibility is not identity.</strong> Vim in compatible mode is not a 1970s vi, and GNU Emacs is not the MIT TECO macros. Claims about "the original" editor often describe a particular clone or a particular configuration.</li>
+<li><strong>Standards cover less than users assume.</strong> POSIX specifies vi and ex behaviour, but most people use Vim or Neovim extensions without noticing. A script written for Vim may fail in nvi or BusyBox vi.</li>
+<li><strong>Ecosystem gravity.</strong> Most modern language tooling targets Vim, Neovim, and VS Code first. Emacs often has excellent support through packages, but the package may lag or require configuration. The reverse is also true: Org mode, Magit, and Dired have no exact equivalent in the vi world.</li>
+<li><strong>Configuration debt.</strong> A large Emacs init file or a large Vim plugin set becomes a program to maintain. The editor war rarely discusses the maintenance cost of the winning setup.</li>
+<li><strong>Licensing and governance.</strong> GNU Emacs is a GNU project program under the GPL. Vim is charityware with a GPL-compatible license and a single long-time maintainer's legacy; Neovim is a community fork with a different governance model. These differences affect contributions and long-term direction, not daily editing.</li>
+<li><strong>The argument is not zero-sum.</strong> A team can standardize on one editor for shared workflows while individuals use another for their own work. File formats and version control matter more than the editor that produced them.</li>
+</ul>
+
+<h3>Sources</h3>
+
+<ul>
+<li><cite data-ref="jargon-file"><a href="bibliography/jargon-file.html">The Jargon File</a></cite> &mdash; the entries for EMACS, vi, and holy wars, including the quotations above.</li>
+<li><cite data-ref="posix-vi"><a href="bibliography/posix-vi.html">POSIX ex and vi</a></cite> &mdash; the standardized editor and its command language.</li>
+<li><cite data-ref="gnu-emacs"><a href="bibliography/gnu-emacs.html">GNU Emacs manuals</a></cite> &mdash; Emacs Lisp, keymaps, init files, and batch mode.</li>
+<li><cite data-ref="vim"><a href="bibliography/vim.html">Vim documentation</a></cite> &mdash; vi compatibility, extensions, and the charityware license.</li>
+</ul>
+
+<h3>Improve it</h3>
+
+<p>Add a comparison only when it names the implementation, version, and configuration behind the numbers. Keep jokes labelled as jokes, and do not let a memorable quip stand in for a measurement.</p>
+<p><strong>Further reading in this topic:</strong> <a href="glossary/b/bsd.html">BSD</a> · <a href="glossary/a/api.html">API</a> · <a href="glossary/p/posix.html">POSIX</a> · <a href="glossary/g/git.html">Git</a> · <a href="glossary/p/pairing.html">Pairing</a>.</p>
+</section>
+
+<h2>Next</h2>
+
+<p><a href="terminal/editors/ex.html">The ex line editor</a> &mdash; start with the command language at the bottom of the vi tradition.</p>
+
+<h2>Related</h2>
+
+<ul>
+<li><a href="terminal/editors/vi.html">The vi screen editor</a> &mdash; motions, operators, and modes in practice.</li>
+<li><a href="terminal/editors/emacs.html">GNU Emacs</a> &mdash; buffers, keymaps, packages, and Emacs Lisp.</li>
+<li><a href="desktop/apps/editor.html">Opening and editing text files</a> &mdash; the baseline editor on Tamlinux.</li>
+<li><a href="glossary/m/modal-editing.html">Modal editing</a> &mdash; the design choice at the centre of the argument.</li>
+</ul>
+</body>
+</html>

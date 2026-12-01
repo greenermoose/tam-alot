@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<!--
+Ladder template: one section per level. See docs/corpus-pedagogy.md.
+Levels: novice (1), learner (2), expert (3).
+Replace every UPPER-CASE placeholder and delete each comment. Remove a level
+section only by also removing it from the "level" meta. Never type
+"Novice:" or "Learner:" into a heading; the pager generates level labels.
+-->
+<head>
+<title>TITLE</title>
+<meta name="kind" content="tutorial">
+<meta name="skills" content="DOMAIN.novice">
+<meta name="topic" content="TOPIC">
+<meta name="summary" content="ONE-LINE SUMMARY">
+<meta name="keywords" content="KEYWORD, KEYWORD">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="TRACK">
+<meta name="parent" content="SUBJECT/index.html">
+<meta name="prereqs" content="TOPIC">
+<!-- Optional path membership: <meta name="paths" content="PATH-ID:STEP, ..."> -->
+</head>
+<body>
+<nav aria-label="Breadcrumb">
+<p><a href="index.html">Guide</a> / <a href="SUBJECT/index.html">PART TITLE</a> / TITLE</p>
+</nav>
+
+<p>ONE OR TWO PLAIN SENTENCES INTRODUCING THE PAGE FOR A READER WITH NO
+SPECIALIZED KNOWLEDGE. DO NOT REPEAT THE BREADCRUMB TITLE; THE PAGER ALREADY
+SHOWS IT. DEFINE OR LINK UNFAMILIAR TERMS. THIS INTRO APPEARS AT EVERY LEVEL,
+BEFORE THE NOVICE, LEARNER AND EXPERT SECTIONS BELOW.</p>
+
+<section data-level="novice">
+<h2>NOVICE HEADING</h2>
+
+<p>GENTLE EXPLANATION OF WHAT THIS IS, WRITTEN IN PLAIN LANGUAGE FOR SOMEONE WHO KNOWS NOTHING ABOUT THE TOPIC.</p>
+
+<h3>Why it matters</h3>
+
+<p>ONE CONCRETE PARAGRAPH EXPLAINING WHY THIS CONCEPT EXISTS AND WHAT PROBLEM IT SOLVES.</p>
+
+<h3>How to think about it</h3>
+
+<p>AN EVERYDAY MENTAL MODEL OR ANALOGY TO HELP THE READER UNDERSTAND.</p>
+
+<h3>New words</h3>
+
+<dl>
+<dt>TERM</dt>
+<dd>PLAIN-LANGUAGE DEFINITION LINKING TO <a href="learn/glossary/TERM.html">GLOSSARY</a>.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>LEARNER HEADING</h2>
+
+<p><strong>Goal:</strong> you will be able to CAN-DO STATEMENT.</p>
+
+<h3>Worked example</h3>
+
+<pre class="session" data-risk="scratch">
+$ COMMAND
+CAPTURED OUTPUT
+</pre>
+
+<p>Captured on SYSTEM, YYYY-MM-DD. <!-- or: Output is the same on every system. --></p>
+
+<h3>What just happened</h3>
+
+<ol>
+<li>STEP-BY-STEP EXPLANATION.</li>
+</ol>
+
+<h3>Try it</h3>
+
+<p>A HANDS-ON PRACTICE TASK IN A SCRATCH DIRECTORY.</p>
+
+<h3>If it goes wrong</h3>
+
+<dl>
+<dt>MESSAGE OR SYMPTOM</dt>
+<dd>WHAT IT MEANS AND HOW TO RECOVER.</dd>
+</dl>
+
+<aside class="tamlinux">
+<p>WHERE TAMLINUX DIFFERS FROM GENERIC ARCH LINUX (SOURCED).</p>
+</aside>
+
+<section class="quiz">
+<h3>Check yourself</h3>
+<p>Decide your answer before you reveal it.</p>
+<details class="q">
+<summary>RECALL, PREDICT-OUTPUT, OR TROUBLESHOOTING QUESTION</summary>
+<p>ANSWER THAT EXPLAINS WHY, INCLUDING WHY TEMPTING WRONG ANSWERS FAIL.</p>
+</details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>EXPERT HEADING</h2>
+
+<h3>Reference</h3>
+
+<table>
+<tr><th>ITEM</th><th>MEANING</th></tr>
+<tr><td>ITEM</td><td>PRECISE SEMANTICS</td></tr>
+</table>
+
+<h3>How it works</h3>
+
+<p>INTERNALS, AUTHORITATIVE FILES, SYSTEM CALLS, AND SPECIFICATIONS.</p>
+
+<h3>Advanced usage</h3>
+
+<pre class="session">
+$ ADVANCED PIPELINE OR SCRIPT EXAMPLE
+</pre>
+
+<p>ILLUSTRATIVE ADVANCED SEQUENCE (FOR REFERENCE, NOT STUDENT PRACTICE).</p>
+
+<h3>Edge cases</h3>
+
+<ul>
+<li>FAILURE MODE, CONCURRENCY, OR RESOURCE BOUNDARY.</li>
+</ul>
+
+<section class="quiz">
+<h3>Check yourself</h3>
+<details class="q open">
+<summary>DEEP ARCHITECTURAL OR DIAGNOSTIC TRADE-OFF QUESTION</summary>
+<p>ONE SOUND LINE OF REASONING.</p>
+</details>
+</section>
+
+<h3>Sources</h3>
+
+<p><a href="man:PAGE(N)">PAGE(N)</a>, SPECIFICATION.</p>
+</section>
+
+<h2>Where next</h2>
+
+<ul>
+<li><a href="PAGE.html">PAGE</a> &mdash; WHY.</li>
+</ul>
+</body>
+</html>

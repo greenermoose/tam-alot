@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Display Managers: SDDM</title>
+<meta name="topic" content="sddm">
+<meta name="summary" content="Display managers, login greeters, and session management: graphical login with SDDM, text login, and session inspection">
+<meta name="keywords" content="sddm, display manager, display managers, login, greeter, autologin, session, sessions, wayland-sessions, qt6, qml, tam-session">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="desktop">
+<meta name="parent" content="desktop/session/index.html">
+<meta name="prereqs" content="ecosystem, compositors">
+<meta name="kind" content="tutorial">
+<meta name="skills" content="desktop.novice, desktop.learner, desktop.expert">
+<meta name="paths" content="session-and-desktop:2">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="desktop/index.html">Desktop and applications</a> / <a href="desktop/session/index.html">Login, input and sessions</a> / Display Managers: SDDM</p></nav>
+
+
+<p>This page explains graphical sign-in screens and how they differ from text console login.</p>
+<h2>Before this</h2><p><a href="tamlinux/components.html">Understanding the whole system</a> · <a href="desktop/session/compositors.html">How windows appear on your screen</a></p>
+<p>SDDM is a display manager: a program that shows a sign-in screen and starts a desktop. Many systems, including current Tamlinux cultivars, sign in on a text screen instead and start the desktop only when asked.</p>
+<section data-level="novice">
+<h2>What is a display manager?</h2>
+<p>A <dfn><a href="glossary/d/display-manager.html">display manager</a></dfn> is a graphical sign-in screen that asks for your username and password and then starts your desktop session. Systems without a display manager sign you in at a plain text prompt instead, letting you start graphics only when you want them.</p>
+<h3>Why it matters</h3>
+<p>Knowing whether your system uses a graphical display manager or a text-console login tells you where to look first if the desktop does not appear after startup.</p>
+<h3>How to think about it</h3>
+<p>Think of login like entering a workshop: a display manager is a staffed reception desk that turns on the lights and opens the studio doors automatically, whereas a console login hands you the keys at the door so you decide when to turn on the graphical desktop.</p>
+<h3>New words</h3>
+<dl>
+<dt><a href="glossary/p/process.html">Process</a></dt>
+<dd>A running program managed by the operating system.</dd>
+<dt><a href="glossary/s/session.html">Session</a></dt>
+<dd>The working environment started for a logged-in user.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Recognize the login route</h2>
+<p><strong>Goal:</strong> distinguish a graphical sign-in from a text console login.</p>
+<p><strong>Before you start:</strong> read <a href="glossary/v/virtual-console.html">virtual console</a> and <a href="glossary/t/terminal.html">terminal</a>. The examples only read information.</p>
+<aside class="first-time"><p><strong>New to this?</strong> A console is a full-screen text interface. A prompt asks for input; a password normally does not appear as you type. Do not type the leading dollar sign in examples.</p></aside>
+<h3>Mental model</h3>
+<p>A service may start a graphical greeter; authentication opens a user session; a session starts a desktop. A text getty can offer a separate login. None of these observations alone proves the others succeeded.</p>
+<h3>Explore: find the service tool</h3>
+<tam-sandbox
+  title="Try it: find the service tool"
+  prompt="alex@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="plain"
+  goal="Find the service tool">
+  <tam-cmd match="command -v systemctl" goal="true" hint="Look for the value that answers the task.">
+    <out>/usr/bin/systemctl</out>
+  </tam-cmd>
+  <tam-init>Try: command -v systemctl</tam-init>
+  <tam-hint after="1">Read the output and connect it to the task above.</tam-hint>
+  <tam-hint after="2">The output is fixed teaching data; compare it with the command.</tam-hint>
+  <tam-fallback>Try command -v systemctl (or type help).</tam-fallback>
+</tam-sandbox>
+<p>The sandbox shows fixed sample output; it does not read or change your system.</p>
+<h3>Try it</h3>
+<p>Find the tool on your own machine. If it is available, inspect SDDM's status without changing it. If the service is absent, that result is useful evidence, not proof that login is broken.</p>
+<h3>If it goes wrong</h3>
+<p>If the tool is missing or cannot reach the service manager, use the documentation for your system and record the message. A blank screen can have several causes; see <a href="systems/recovery/recovery.html">recovery</a>.</p>
+<aside class="tamlinux"><p><strong>On Tamlinux:</strong> Current cultivars use console-first login: you sign in at a text prompt, then start the graphical desktop with <code>tam-desktop</code> when you want it. SDDM is not packaged on that route. Older installations may still use a graphical greeter; identify the route from evidence before restarting any login service. Do not assume a particular VT or greeter from this guide alone.</p></aside>
+<section class="quiz"><h3>Check yourself</h3><details class="q"><summary><i>Does a missing SDDM service prove a text login cannot work?</i></summary><p>No. Text login and graphical login are separate routes.</p></details><details class="q"><summary><i>Does finding systemctl prove SDDM is active?</i></summary><p>No. It establishes only that the command is available; inspect the service separately.</p></details></section>
+</section>
+<section data-level="expert">
+<h2>Configuration and failure boundaries</h2>
+<p>Where SDDM is installed, it reads vendor drop-ins in <code>/usr/lib/sddm/sddm.conf.d/</code>, administrator drop-ins in <code>/etc/sddm.conf.d/</code>, then <code>/etc/sddm.conf</code>; later settings override earlier ones. Consult the installed <code>sddm.conf(5)</code> and inspect the selected session entry instead of assuming a fixed session command. The native greeter has username, session and password controls; packaged defaults do not choose a local account or enable automatic login. <a href="glossary/a/authentication.html">Authentication</a> uses <a href="glossary/p/pam.html">PAM</a> and session registration may use logind. A greeter, authentication, session launch and compositor are separate failure points.</p>
+<p>Do not restart SDDM as an exploratory check: a restart can end graphical sessions. Capture the relevant status and journal first, keep an independent recovery route, and follow a reviewed procedure for any login change.</p>
+<section class="quiz"><h3>Check yourself</h3><details class="q open"><summary>A greeter accepts credentials but the desktop does not appear. What evidence separates authentication from session launch?</summary><p>Compare authentication and session journal messages, the registered session, and the selected session entry. An accepted password alone does not establish a successful desktop launch.</p></details></section>
+</section>
+<h2>Next</h2><p><a href="desktop/session/compositors.html">Compositors and windowing</a> &mdash; <a href="glossary/w/wayland.html">Wayland</a> compositors: <a href="glossary/h/hyprland.html">Hyprland</a> today and <code>tam-pane</code> in Northern Torch trials.</p>
+<h2>Related</h2><ul><li><a href="terminal/ttys-and-virtual-consoles.html">TTYs and virtual consoles</a> &mdash; <a href="glossary/t/terminal.html">Terminal</a> architecture, virtual terminals (VTs), PTYs, and seat handover.</li><li><a href="programming/interfaces/toolkits.html">Desktop shell and UI toolkits</a> &mdash; <a href="glossary/q/quickshell.html">Quickshell</a>, <a href="glossary/q/qml.html">QML</a>, and the Tamlinux shell.</li><li><a href="systems/recovery/recovery.html">Emergency disaster recovery</a> &mdash; Virtual consoles, Magic SysRq <a href="glossary/r/reisub.html">REISUB</a>, and chroot repair.</li><li><a href="index.html">Guide index</a> &mdash; Return to the overarching Tamlinux User Guide.</li></ul>
+
+<h2>Sources and further reading</h2>
+<p>See the <a href="bibliography/index.html">bibliography</a> for external sources and background reading.</p>
+</body>
+</html>

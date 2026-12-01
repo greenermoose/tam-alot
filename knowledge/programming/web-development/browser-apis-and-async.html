@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Browser APIs and asynchronous JavaScript</title>
+<meta name="kind" content="tutorial">
+<meta name="skills" content="web.novice, web.learner, web.expert">
+<meta name="topic" content="browser-apis-async">
+<meta name="summary" content="Respond to events, fetch data, store state, and keep a browser page responsive with promises and the event loop.">
+<meta name="keywords" content="browser API, event, fetch, promise, async, await, event loop, local storage, CORS">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="programming">
+<meta name="parent" content="programming/web-development/index.html">
+<meta name="prereqs" content="browser-engines-dom">
+<meta name="paths" content="web-development:4">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="programming/index.html">Programming</a> / <a href="programming/web-development/index.html">Web development</a> / Browser APIs and asynchronous JavaScript</p></nav>
+
+<p>Browser APIs let a page react to clicks, fetch data and remember small amounts of state. Asynchronous code keeps the page responsive while it waits.</p>
+
+<section data-level="novice">
+<h2>What the browser offers</h2>
+<p>A <a href="glossary/b/browser-api.html">browser API</a> is a built-in feature a page can use, such as listening for a click or asking for data. A <a href="glossary/p/promise.html">Promise</a> represents a result that will arrive later.</p>
+<h3>Why it matters</h3>
+<p>Network requests take time. If a page waited for them without doing anything else, buttons and scrolling would freeze.</p>
+<h3>How to think about it</h3>
+<p>Imagine ordering at a café. You place the order, then sit at a table while it is prepared. The <a href="glossary/e/event-loop.html">event loop</a> is the person who calls your number when it is ready.</p>
+</section>
+
+<section data-level="learner">
+<h2>Predict the log order</h2>
+<p><strong>Goal:</strong> explain why an awaited delay lets other code run first.</p>
+<tam-sandbox
+  title="Try it: find the line that runs next"
+  prompt="you@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="pipes"
+  goal="Show the work that runs while a function waits">
+  <tam-fs>
+<dir name="/home/alex">
+      <file name="sequence.txt" size="133">start: async function begins
+await: function paused
+other work: runs now
+resume: promise callback continues</file>
+    </dir>
+  </tam-fs>
+    <tam-cmd match="cat sequence.txt" hint="Read the four lines in order. The paused function does not block the rest of the page.">
+      <out>start: async function begins</out>
+      <out>await: function paused</out>
+      <out>other work: runs now</out>
+      <out>resume: promise callback continues</out>
+    </tam-cmd>
+    <tam-cmd match="grep &quot;other work&quot; sequence.txt" goal="true" hint="Correct: other work runs while the async function waits for its timer.">
+      <out>other work: runs now</out>
+    </tam-cmd>
+    <tam-cmd match="grep resume sequence.txt" hint="The continuation returns after the waiting line has had its turn.">
+      <out>resume: promise callback continues</out>
+    </tam-cmd>
+  <tam-init>Try: cat sequence.txt</tam-init>
+  <tam-hint after="1">Type grep "other work" sequence.txt to isolate the line that runs early.</tam-hint>
+  <tam-hint after="2">Use grep resume sequence.txt to see the last step.</tam-hint>
+  <tam-fallback>Try cat sequence.txt, or grep "other work" sequence.txt (or type help).</tam-fallback>
+</tam-sandbox>
+
+<h3>What just happened</h3>
+<p>The sample log shows the point of <code>await</code>: it pauses that async function, not the whole page. The line <code>other work</code> runs before <code>resume</code>, when the timer finishes. These lines are sample data held in the sandbox; it does not run Node or a browser.</p>
+<h3>Try it</h3>
+<p>Run <code>grep resume sequence.txt</code>. If the timer waited longer, that line would move later in time, but <code>other work</code> would still come first.</p>
+<h3>If it goes wrong</h3>
+<dl>
+<dt>The sandbox did not run Node.</dt><dd>The log is scripted sample data. Use a real browser or Node runtime to experiment with timers.</dd>
+<dt>I expected resume second.</dt><dd>await suspends that function. Other code can run before the timer callback resumes it.</dd>
+</dl>
+<section class="quiz">
+<h3>Check yourself</h3>
+<p>Decide your answer before you reveal it.</p>
+<details class="q">
+<summary><i>What does await pause?</i></summary>
+<p>Only the async function containing it, not the entire page or event loop.</p>
+</details>
+<details class="q">
+<summary><i>Why keep long work off the main thread?</i></summary>
+<p>A busy main thread cannot respond to input or redraw the page.</p>
+</details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>Reference: event loop details</h2>
+<h3>Reference</h3>
+<table>
+<tr><th>Concept</th><th>Queue</th><th>Effect</th></tr>
+<tr><td>Microtask</td><td>Promise callbacks</td><td>Runs before the next macrotask</td></tr>
+<tr><td>Macrotask</td><td>Timers, events</td><td>One per event-loop turn</td></tr>
+<tr><td><a href="glossary/c/cors.html">CORS</a></td><td>Fetch policy</td><td>Governs cross-origin reads</td></tr>
+<tr><td><a href="glossary/w/websocket.html">WebSocket</a></td><td>Long-lived channel</td><td>Pushes messages without polling</td></tr>
+</table>
+<h3>How it works</h3>
+<p>The event loop runs a task, drains microtasks, then may render before choosing the next task. Promise continuations are microtasks, so they can starve rendering if chained endlessly. <a href="glossary/s/same-origin-policy.html">Same-origin policy</a> and CORS decide which responses a page may read.</p>
+<h3>Edge cases and failure modes</h3>
+<ul>
+<li>A rejected promise without a handler becomes an unhandled rejection.</li>
+<li>Async functions return promises even when they appear to return plain values.</li>
+<li>Timers are minimum delays, not exact schedules.</li>
+<li>Background tabs may throttle timers heavily.</li>
+</ul>
+<h3>Sources</h3>
+<p><a href="bibliography/mdn-web-docs.html">MDN Web Docs</a>; <a href="bibliography/whatwg-html.html">the WHATWG standards</a>; <a href="programming/web-development/web-security.html">Web security</a>.</p>
+
+<h3>Related reading</h3>
+<p>Follow these links for definitions, sources and onward steps: <a href="programming/web-development/node-and-npm.html">Next: Node.js and npm</a>, <a href="programming/web-development/browser-engines-and-dom.html?level=2">Browser engines and the DOM</a>, <a href="programming/web-development/node-and-npm.html?level=2">Node.js and npm</a>, <a href="programming/web-development/node-and-npm.html">Node.js and npm</a>, <a href="programming/web-development/browser-engines-and-dom.html">Browser engines and the DOM</a>, <a href="paths/web-development.html">From first page to full-stack web developer</a>.</p>
+</section>
+
+<h2>Where next</h2>
+<ul>
+<li><a href="programming/web-development/node-and-npm.html">Node.js and npm</a> &mdash; use the same async ideas on a server.</li>
+<li><a href="programming/web-development/web-security.html">Web security</a> &mdash; learn why a browser blocks some replies.</li>
+</ul>
+<h2>See also</h2>
+<ul>
+<li><a href="programming/web-development/browser-engines-and-dom.html">Browser engines and the DOM</a> &mdash; the tree these APIs act on.</li>
+<li><a href="paths/web-development.html">From first page to full-stack web developer</a> &mdash; the whole sequence.</li>
+</ul>
+</body>
+</html>

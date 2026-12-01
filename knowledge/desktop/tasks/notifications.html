@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Reading and dismissing notifications</title>
+<meta name="kind" content="how-to">
+<meta name="skills" content="desktop.novice, devices.novice, desktop.learner">
+<meta name="topic" content="notifications">
+<meta name="summary" content="Read a pop-up, find an older message, silence notifications, and send one from the terminal">
+<meta name="keywords" content="notification, pop-up, toast, alert, dismiss, do not disturb, silence, notification history, DND, silencing, history">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="desktop">
+<meta name="parent" content="desktop/tasks/index.html">
+<meta name="paths" content="desktop-basics:8, everyday-desktop:3">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="desktop/index.html">Desktop and applications</a> / <a href="desktop/tasks/index.html">Everyday desktop tasks</a> / Reading and dismissing notifications</p></nav>
+
+
+<p>Dismiss desktop alerts, open notification history, silence pop-ups temporarily, and test alerts cleanly.</p>
+
+<section data-level="novice">
+<h2>What desktop notifications do</h2>
+<p>Notifications are brief pop-up banners that <a href="glossary/p/program.html">programs</a> send to tell you something finished, a battery is low, or a message arrived—without stealing your whole screen. Tamlinux keeps a history of recent notifications and lets you silence them temporarily.</p>
+<h3>Why it matters</h3>
+<p>Notifications carry useful alerts, but a steady <a href="glossary/s/stream.html">stream</a> of pop-ups breaks concentration. Silencing them during focused work—and checking the history afterward—lets you stay in control.</p>
+<h3>How to think about it</h3>
+<p>Think of notifications like slips of paper placed in an inbox tray on the edge of your desk. Dismissing a banner files it in the tray so you can still look it up later, and silencing puts a &ldquo;do not disturb&rdquo; sign on the door.</p>
+<h3>New words</h3>
+<dl>
+<dt><a href="glossary/n/notification.html">Notification</a></dt>
+<dd>A short message a program shows without taking over the screen.</dd>
+<dt>Silence</dt>
+<dd>Stop pop-ups from appearing for a while. Also called do not disturb.</dd>
+<dt>History</dt>
+<dd>The list of messages already received.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Read, dismiss, and silence a notification</h2>
+<p><strong>Goal:</strong> you will be able to dismiss a pop-up, open an older one, and turn notifications off and on again.</p>
+<p><strong>Before you start:</strong> you need a graphical session. Notifications are stored for your account only. A notification that offers an action can be clicked while it is showing.</p>
+<aside class="first-time">
+<p>A notification appears at the edge of the screen and fades after a while. To dismiss the newest one, press <code>Meta + N</code>. To dismiss all of them, press <code>Meta + Shift + N</code>. To silence new notifications, press <code>Meta + Ctrl + N</code>; press the same keys again to turn them back on.</p>
+</aside>
+<h3>Try the idea in a sandbox</h3>
+<tam-sandbox title="Try it: Send and then find a notification"
+  prompt="alex@tamlinux:~ $ " cwd="/home/alex" lesson="plain"
+  goal="Send and then find a notification">
+  <tam-cmd match="tam-notification-send &quot;Tea is ready&quot; &quot;Take the kettle off the heat&quot;" goal="true">
+    <out>Sample: notification shown; action stored in history</out>
+  </tam-cmd>
+  <tam-init>Try: tam-notification-send "Tea is ready" "Take the kettle off the heat"</tam-init>
+  <tam-hint after="1">The command sends a headline and description to the session.</tam-hint>
+  <tam-hint after="2">The pop-up is temporary; history keeps the entry.</tam-hint>
+  <tam-fallback>Try the command shown above (or type help).</tam-fallback>
+</tam-sandbox>
+<p>The output is fixed teaching data; the sandbox does not inspect or alter your system.</p>
+<h3>What just happened</h3>
+<ol>
+<li><code>tam-notification-send</code> sent a headline and a description to the session's notification service.</li>
+<li>The service showed a pop-up and recorded the message in your history.</li>
+<li><code>Meta + N</code> removed the newest pop-up.</li>
+<li><code>Meta + Shift + H</code> opened the history, which persists across restarts.</li>
+</ol>
+<h3>Try it</h3>
+<p>Send a notification with an action that opens this guide when clicked. Run <code>tam-notification-send "Guide" "Click to open the guide" --exec tam show desktop/tasks/notifications</code>, then click the pop-up.</p>
+<h3>If it goes wrong</h3>
+<dl>
+<dt>No pop-up appears</dt>
+<dd>Notifications may be silenced. Press <code>Meta + Ctrl + N</code> and look for a message saying notifications are on, then send yours again. You can still find the message in history.</dd>
+<dt>The terminal reports an error</dt>
+<dd><code>tam-notification-send</code> needs a graphical session and the tools <code>busctl</code> and <code>jq</code>. Check that you are in a desktop session, not a text-only console.</dd>
+<dt>A notification disappears too quickly</dt>
+<dd>Open the history with <code>Meta + Shift + H</code>. Pop-ups are temporary; the history is not.</dd>
+</dl>
+<section class="quiz">
+<h3>Check yourself</h3>
+<p>Decide your answer before you reveal it.</p>
+<details class="q">
+<summary><i>Which keys dismiss one notification, and which dismiss all of them?</i></summary>
+<p><code>Meta + N</code> dismisses the newest one. <code>Meta + Shift + N</code> dismisses all of them.</p>
+</details>
+<details class="q">
+<summary><i>If notifications are silenced, is a message lost?</i></summary>
+<p>No. It is recorded in the history, and you can open the history with <code>Meta + Shift + H</code>.</p>
+</details>
+</section>
+</section>
+
+<h2>Notification keys</h2>
+<table>
+<tr><th>Keys</th><th>What they do</th></tr>
+<tr><td><code>Meta + N</code></td><td>Dismiss the newest notification</td></tr>
+<tr><td><code>Meta + Shift + N</code></td><td>Dismiss all notifications</td></tr>
+<tr><td><code>Meta + Ctrl + N</code></td><td>Silence notifications, or turn them back on</td></tr>
+<tr><td><code>Meta + Shift + H</code></td><td>Open the notification history</td></tr>
+<tr><td><code>Ctrl + F11</code></td><td>Invoke the action of the last notification</td></tr>
+</table>
+
+<section data-level="expert">
+<h2>Notification commands</h2>
+<table>
+<tr><th>Command</th><th>Role</th></tr>
+<tr><td><code>tam-notification-send</code></td><td>Send a notification</td></tr>
+<tr><td><code>tam-notification-wait</code></td><td>Wait for notification server and shell <a href="glossary/i/ipc.html">IPC</a> readiness</td></tr>
+<tr><td><code>tam-notification-time</code></td><td>Show current date and time notification toast</td></tr>
+<tr><td><code>tam-notification-battery</code></td><td>Battery notification helper</td></tr>
+<tr><td><code>tam-reminder</code></td><td>Set, list, and clear desktop reminder timers</td></tr>
+<tr><td><code>tam-toggle-notification-silencing</code></td><td>Quiet or restore alerts</td></tr>
+</table>
+<p>Day-to-day chords and practice steps stay on
+<a href="desktop/tasks/notifications.html">Reading and dismissing notifications</a>.</p>
+</section>
+<h2>Next</h2><p><a href="desktop/tasks/clipboard.html">Finding something you copied earlier</a> &mdash; copy a message before dismissing it.</p>
+<h2>Related</h2><ul><li><a href="desktop/commands.html">Desktop commands</a> &mdash; send a notification with a click action.</li></ul>
+
+<h2>Sources and further reading</h2>
+<p>See the <a href="bibliography/index.html">bibliography</a> for external sources and background reading.</p>
+</body>
+</html>

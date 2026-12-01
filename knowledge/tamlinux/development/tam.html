@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>The tam Command: Architecture, Coding, and Lifecycle</title>
+<meta name="topic" content="tam">
+<meta name="summary" content="Architecture, source-stage discovery and switching, transactional development generations, Makefile targets, compiler toolchain, and tam lifecycle">
+<meta name="keywords" content="tam, tam command, upgrade, switch, source build, stage, development, test, run, release, rollback, paired tags, make, makefile, install, compiler, toolchain, libtam, zlib, tamlinux-packages">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="tamlinux">
+<meta name="parent" content="tamlinux/development/index.html">
+<meta name="prereqs" content="improve, toolchains">
+<meta name="kind" content="how-to">
+<meta name="skills" content="contributing.novice, contributing.learner, contributing.expert">
+<meta name="paths" content="build-and-contribute:2">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="tamlinux/index.html">Tamlinux</a> / <a href="tamlinux/development/index.html">Developing Tamlinux</a> / The tam Command: Architecture, Coding, and Lifecycle</p></nav>
+
+<p>This page covers the tam <a href="glossary/c/command.html">command</a>’s C17 architecture, source lanes, build targets and the discipline that moves a candidate toward release.</p>
+<h2>Before this</h2><p><a href="tamlinux/development/index.html">Developing Tamlinux</a> · <a href="programming/c/toolchains.html">Tools for building programs</a></p>
+
+<p><code>tam</code> is the flagship utility for Tamlinux.  <a href="tamlinux/developer.html">Fred</a> chose to write it in the C programming language (specifically, the <a href="glossary/c/c17.html">C17</a> standard) built against the <code>libtam</code> library so it starts quickly, uses little resident memory, and operates completely offline without background daemons. Tam should run reliably on any 64-bit hardware from 2006-era budget laptops up to the latest multi-core, multi-screen desktop workstations.</p>
+
+<section data-level="novice">
+<h2>The tam command architecture</h2>
+<p><code>tam</code> is Tamlinux&apos;s native, offline knowledge reader and diagnostic tool. Written in C and compiled into a small binary, it opens documentation, manuals, and glossary pages directly in your terminal without needing a web browser or network connection.</p>
+<h3>Why it matters</h3>
+<p>Because <code>tam</code> compiles cleanly from source and separates its binary version from its documentation corpus version, contributors can test either a code fix or a documentation edit independently in a user-local <a href="glossary/d/directory.html">directory</a> without touching system files.</p>
+<h3>How to think about it</h3>
+<p>Think of <code>tam</code> as a pocket field-guide reader made of two replaceable halves: the binding and lens (the C command) and the pages inside (the <a href="glossary/h/html.html">HTML</a> knowledge corpus). Either half can be updated on its own schedule.</p>
+<h3>New words</h3>
+<dl>
+<dt><a href="glossary/c/c17.html">C17 standard</a></dt>
+<dd>The <a href="glossary/i/iso.html">ISO</a>/IEC 9899:2018 standard for the C programming language.</dd>
+<dt><a href="glossary/d/decoupled-versioning.html">Decoupled versioning</a></dt>
+<dd>A design where the binary executable version and documentation corpus version advance on independent schedules.</dd>
+<dt><a href="glossary/d/development-prefix.html">Development prefix</a></dt>
+<dd>A user-owned directory hierarchy (such as <code>~/.local</code>) used to install and test software without administrator permissions.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Read decoupled version output</h2>
+<p><strong>Goal:</strong> match a fixed version report to the command and corpus lanes</p>
+<p><strong>Before you start:</strong> <a href="programming/c/toolchains.html">Toolchains</a> and <a href="terminal/configuration.html">Terminal ergonomics</a>.</p>
+<tam-sandbox
+  title="Try it: inspect the built command"
+  prompt="you@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="all"
+  goal="Print a fixed build version report">
+   <tam-fs>
+    <dir name="/home/alex">
+      <file name="notes.txt" size="20">Practice notes.</file>
+    </dir>
+  </tam-fs>
+   <tam-cmd match="./build/tam --version" goal="true" hint="The command lane and corpus lane can move independently.">
+    <out>tam command 0.55.0
+knowledge corpus 0.81.0
+libtam 0.7.0
+Tamlinux cultivar 0.6.22</out>
+  </tam-cmd>
+  <tam-cmd match="make command" hint="make command builds only the C executable, not the knowledge index.">
+    <out>cc -std=c17 -Wall -Wextra -Wpedantic src/tam.c ... -o build/tam</out>
+  </tam-cmd>
+  <tam-init>A fixed report shows command, corpus, library and cultivar versions.</tam-init>
+   <tam-hint after="1">The command lane and corpus lane can move independently.</tam-hint>
+  <tam-hint after="2">make command builds only the C executable, not the knowledge index.</tam-hint>
+  <tam-fallback>Type ./build/tam --version, or type help.</tam-fallback>
+</tam-sandbox>
+<h3>What just happened</h3>
+<p>The four identifiers belong to separate layers. The output shown in this sandbox is a sample from fixed teaching data, not a reading from your machine. Building the command lane leaves the corpus index untouched, which is why two agents can work in parallel.</p>
+<h3>Try it</h3>
+<p>Predict which target would rebuild the corpus index, then compare with make command.</p>
+<h3>If it goes wrong</h3>
+<p>A missing libtam header means the configured prefix is wrong; a missing zlib header needs the native development package.</p>
+<section class="quiz">
+<h3>Check yourself</h3>
+<details class="q"><summary><i>Which Make target compiles only the C command?</i></summary><p>make command.</p></details>
+</section>
+</section>
+<section data-level="expert">
+<h2>C17 architecture, transactional generations, and 4-stage lifecycle</h2>
+
+<h3>Reference</h3>
+
+<table>
+<tr><th>Component / Flag</th><th>Value or Path</th><th>Mechanism</th><th>Function</th></tr>
+<tr><td>Compiler dialect</td><td><code>-std=c17</code></td><td>ISO C17 standard</td><td>Enforces portable C semantics without <a href="glossary/g/gnu.html">GNU</a> extensions</td></tr>
+<tr><td>Warning policy</td><td><code>-Wall -Wextra -Wpedantic</code></td><td>Strict compiler warnings</td><td>Treats questionable constructs and portability violations as errors</td></tr>
+<tr><td>Baked-in datadir</td><td><code>-DTAM_DATADIR=\"$(DATADIR)\"</code></td><td>Preprocessor macro</td><td>Fallback path to installed documentation corpus when unconfigured</td></tr>
+<tr><td><a href="glossary/b/build.html">Build</a> identifier</td><td><code>-DTAM_BUILD=\"$(TAM_BUILD_ID)\"</code></td><td>Git describe hash</td><td>Embeds exact commit revision into binary version strings</td></tr>
+<tr><td>libtam linkage</td><td>Static <code>libtam.a</code></td><td>Foundational C library</td><td>Provides dynamic strings, safe filesystem I/O, terminal dimensions, and portal helpers</td></tr>
+<tr><td>zlib linkage</td><td><code>-lz</code></td><td>Shared compression library</td><td>Decompresses GNU Info <code>.info.gz</code> documents in memory</td></tr>
+<tr><td>ncurses linkage</td><td><code>-lncursesw</code></td><td>Wide-character terminal library</td><td>Underlying terminal I/O and capability management; see <a href="programming/interfaces/ncurses.html">ncurses</a></td></tr>
+<tr><td>Active generation</td><td><code>~/.local/opt/tam/current</code></td><td>Atomic symlink</td><td>Points to active transactional build generation without downtime</td></tr>
+</table>
+
+<h3>The tam subcommands inventory</h3>
+
+<table>
+<tr><th>Subcommand</th><th>Purpose</th><th>Description</th></tr>
+<tr><td><code>tam hi</code></td><td>Orientation</td><td>First-run onboarding guide; records welcome state upon completion (also available as <code>tam hello</code>).</td></tr>
+<tr><td><code>tam show [PAGE]</code></td><td>Guide Reader</td><td>Opens the offline guide or specific page in the built-in pager (or clean text with <code>--pipe</code>); supports <code>--level</code>, <code>tam:paths</code>, and <code>tam:path?id=...</code>.</td></tr>
+<tr><td><code>tam search TERM...</code></td><td>Search</td><td>Ranked keyword search across guide topics, summaries, and tags; supports <code>--json</code>.</td></tr>
+<tr><td><code>tam explain [TOPIC]</code></td><td>Topic Guides</td><td>Dynamic topic guides matching keywords, or bare <code>tam explain</code> to browse all topic keywords in the pager.</td></tr>
+<tr><td><code>tam where PATH</code></td><td>Ownership Lookup</td><td>Checks active Tamlinux cultivar paths and manifests first, otherwise queries the native package manager (<code>pacman -Qo</code> or <code>xbps-query -o</code>).</td></tr>
+<tr><td><code>tam man [SEC] PAGE</code></td><td>Manual Pages</td><td>Interactive roff manual page reader with active hyperlinked cross-references.</td></tr>
+<tr><td><code>tam info [MAN [NODE]]</code></td><td>GNU Info</td><td>Native Texinfo documentation browser with hyperlinked node menus and key navigation.</td></tr>
+<tr><td><code>tam tldr [CMD]</code></td><td>tldr Pages</td><td>Curated offline command-example pages from <code>tldr-pages</code> with hyperlinked references and index browsing.</td></tr>
+<tr><td><code>tam inspect</code></td><td>Host Inspection</td><td>Read-only inspection of host hardware, <a href="glossary/c/cpu.html">CPU</a>, <a href="glossary/r/ram.html">RAM</a>, storage mounts, <a href="glossary/d/drm.html">DRM</a> graphics, and packages.</td></tr>
+<tr><td><code>tam check [ID]</code></td><td>Health Assessment</td><td>Evaluates workstation health findings against the versioned offline Check Contract.</td></tr>
+<tr><td><code>tam ask QUESTION</code></td><td>Grounded AI</td><td>Grounded query interface to local <a href="glossary/l/llm.html">LLM</a> servers (e.g. Ollama) with mandatory citations.</td></tr>
+<tr><td><code>tam install</code></td><td>Installation</td><td>Installation framework overview; <code>plan</code>, <code>apply</code> and <code>verify</code> are planned. Inspection is <code>tam inspect</code>.</td></tr>
+<tr><td><code>tam upgrade</code></td><td>Source discovery</td><td>Checks Development, Test, Run and paired Release versions. GitHub checks use bounded <a href="glossary/h/https.html">HTTPS</a> only when explicitly requested.</td></tr>
+<tr><td><code>tam switch STAGE</code></td><td>Source selection</td><td>Builds an exact source and pinned libtam pair under the user development prefix after an interactive preview; permits explicit stage downgrades.</td></tr>
+<tr><td><code>tam switch --rollback</code></td><td>Recovery</td><td>Restores the prior local source generation or verified packaged fallback without network access.</td></tr>
+</table>
+
+<h3>How it works</h3>
+
+<ol>
+<li><strong>C17 Architecture and the Tamlinux Five target:</strong>
+<code>tam</code> is written entirely in ISO C17. It avoids heavy runtimes, <a href="glossary/j/jit.html">JIT</a> compilation pauses, and dynamic module loading. At launch, the binary initializes terminal state via <code>libtam</code>, parses command-line arguments using a single-pass scanner, loads index structures via zero-copy memory mapping or sequential TSV streaming, and draws the first screenful of formatted text. As a <code>tam-*</code> utility program, <code>tam</code> follows the <strong>Tamlinux Five</strong> performance target: it starts and exits in 5 milliseconds and uses under 5 megabytes of memory.</li>
+
+<li><strong>Decoupled Versioning and Dynamic Runtime Resolution:</strong>
+The binary version (<code>src/version.h</code>) is decoupled from the corpus version (<code>knowledge/version</code>). When invoked, <code>src/tam.c</code> discovers the corpus root by checking <code>$TAM_KNOWLEDGE_DIR</code>, followed by the user prefix <code>~/.local/share/tamlinux/knowledge</code>, and finally the compiled datadir <code>/usr/share/tamlinux/knowledge</code>. It reads <code>knowledge/version</code> dynamically at runtime. This allows documentation fixes and new lessons to land without recompiling the C executable, and guarantees multi-agent concurrency across command and corpus lanes.</li>
+
+<li><strong>Transactional Development Generations and Atomic Switching:</strong>
+<code>tam switch STAGE</code> compiles candidates into isolated, timestamped directories:
+Each successful generation writes a local receipt recording source pins, versions, checks, and previous targets. Once verified, the command switches the <code>current</code> symlink atomically. If a candidate fails verification, the active generation is untouched. <code>tam switch --rollback</code> restores the prior generation from local receipts without requiring network connectivity.</li>
+
+<li><strong>The Develop -&gt; Test -&gt; Run -&gt; Release Lifecycle:</strong>
+In Tamlinux, software moves across four disciplined stages governed by the <dfn><a href="glossary/g/generation.html">generation</a></dfn> and packaging model:
+<pre>
+Develop (tam.git @ dev)
+   │
+   ▼  Fast-forward promotion
+Test (tam.git @ test ──► pinned in candidate source lock)
+   │
+   ▼  Workstation acceptance &amp; verification
+Run (tam.git @ main ──► promoted verified stage)
+   │
+   ▼  Cultivar release tag &amp; generation snapshot
+Release (Tamlinux release)
+</pre>
+<table>
+<tr><td><strong>Develop</strong></td><td>Engineers and AI coding agents work in one shared clone on <code>dev</code>, claiming paths with <code>tam-work</code> and verifying changes with <code>make check</code>.</td></tr>
+<tr><td><strong>Test</strong></td><td>Candidate commits are fast-forward promoted to <code>test</code>, pinned in the component lock, and staged with <code>make</code> to produce a digest-verified source stage.</td></tr>
+<tr><td><strong>Run</strong></td><td>After daily-driver acceptance, the tested commit promotes to <code>main</code>. Crucially, package outputs are <strong>not rebuilt</strong>: the identical byte-for-byte artifacts verified in Test are deployed to Run.</td></tr>
+<tr><td><strong>Release</strong></td><td>On explicit developer instruction, accepted commits on <code>main</code> receive paired release tags (e.g. <code>tam-0.31.0-corpus-0.32.1</code>). If defects occur, <dfn><a href="glossary/r/rollback.html">rollback</a></dfn> to the prior recorded source-install stage restores the earlier working state.</td></tr>
+</table>
+</li>
+</ol>
+
+<h3>Why Fred chose this</h3>
+
+<p>A flagship system utility must remain available when the workstation is in distress. By compiling to a standalone C17 binary linked against <code>libtam</code> with zero background daemons, <code>tam</code> operates reliably in single-user recovery consoles even if <a href="glossary/w/wayland.html">Wayland</a> compositors, graphics drivers, or package managers are broken. Decoupling command and corpus versioning allows documentation to evolve rapidly without recompilation churn, and the 4-stage lifecycle guarantees byte-for-byte reproducibility from development to release.</p>
+
+<h3>Edge cases and failure modes</h3>
+
+<dl>
+<dt>Dirty working tree during install</dt>
+<dd><code>make install</code> refuses to proceed if any command or corpus path has uncommitted changes. This prevents partial, untracked development state from polluting installed prefixes.</dd>
+<dt>Forward-compatible metadata parsing</dt>
+<dd>The HTML tag scanner and index generators parse metadata additively. If an older command binary encounters newly added meta attributes (such as <code>kind</code> or <code>skills</code>), it ignores unrecognized fields gracefully without crashing or failing to display page content.</dd>
+<dt>Dynamic library <a href="glossary/a/abi.html">ABI</a> shifts</dt>
+<dd>Because Arch Linux is currently used as the rootstock (which is a rolling-release distribution), system libraries (such as <code>libncursesw</code> or <code>libz</code>) occasionally receive soname updates. Static linkage of <code>libtam.a</code> and clean Make rebuilds against the rootstock&apos;s native libraries keep <code>tam</code> small, fast, and aligned with the host system.</dd>
+</dl>
+
+<h3>Explore</h3>
+
+<p>Measure the execution time and startup latency of the standalone command using <code>time</code> to verify that it meets the <strong>Tamlinux Five</strong> performance target for <code>tam-*</code> utility programs: starts and exits in 5 milliseconds and uses under 5 megabytes of memory:</p>
+
+<p><strong>Further reading in this topic:</strong> <a href="help/tam.html">Using the tam command</a> · <a href="glossary/m/make.html">Make</a> · <a href="glossary/g/gcc.html">GCC</a> · <a href="glossary/c/cultivar.html">cultivar</a> · <a href="glossary/s/scion.html">scion</a> · <a href="glossary/r/rootstock.html">rootstock</a> · <a href="glossary/e/execute.html">Execute</a> · <a href="glossary/c/cli.html">CLI</a> · <a href="glossary/g/git.html">Git</a>.</p>
+</section>
+
+<h2>Sources and further reading</h2><ul><li><a href="bibliography/deployment.html">Tamlinux package deployment contract</a></li></ul>
+</body>
+</html>

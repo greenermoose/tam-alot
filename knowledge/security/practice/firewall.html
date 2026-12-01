@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Checking and managing the host firewall</title>
+<meta name="kind" content="how-to">
+<meta name="skills" content="security.learner, security.expert">
+<meta name="topic" content="host-firewall">
+<meta name="summary" content="Inspect whether the Tamlinux nftables host firewall or transitional UFW rules are active and understand safe rule changes">
+<meta name="keywords" content="firewall, nftables, ufw, ports, ssh, security, subnet, incoming">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="security">
+<meta name="parent" content="security/practice/index.html">
+<meta name="paths" content="people-and-security:5">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="security/index.html">Security</a> / <a href="security/practice/index.html">Protect your computer</a> / Checking and managing the host firewall</p></nav>
+
+<p>A host firewall decides which network traffic may reach services on your machine, so unused doors stay closed while needed connections continue to work.</p>
+
+<section data-level="novice">
+<h2>Closing unused doors on the network</h2>
+<p>Whenever your computer joins a <a href="glossary/w/wi-fi.html">Wi-Fi</a> or wired network, other devices on that network can probe your machine's numbered network ports. A host firewall drops unexpected incoming traffic while still letting your web browser and updates connect outward.</p>
+
+<h3>Why it matters</h3>
+<p>Default-drop incoming rules protect local services and shared workspaces from accidental exposure on untrusted networks.</p>
+
+<h3>How to think about it</h3>
+<p>Think of outgoing connections as requests you initiated yourself—replies to your requests are allowed back in automatically, while unsolicited knocks on closed ports are ignored.</p>
+
+<h3>New words</h3>
+<dl>
+<dt><dfn><a href="glossary/f/firewall.html">Firewall</a></dfn></dt>
+<dd>A kernel filter that inspects packets and drops or allows traffic according to policy rules.</dd>
+<dt><dfn><a href="glossary/p/port.html">Port</a></dfn></dt>
+<dd>A numbered endpoint (such as 22 for SSH or 443 for <a href="glossary/h/https.html">HTTPS</a>) identifying a network service on a host.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Read a sample firewall state check</h2>
+<p><strong>Goal:</strong> tell whether the sample nftables and UFW states describe the same active firewall.</p>
+<p><strong>Before you start:</strong> The sandbox is a local model. <a href="glossary/c/command.html">Command</a> replies here are authored sample output, not readings from your machine. Nothing you type changes your system.</p>
+<h3>Sandbox</h3>
+<tam-sandbox
+  title="Worked example: read firewall state"
+  prompt="you@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="flags"
+  goal="Find the active firewall in the sample service state">
+  <tam-fs>
+    <dir name="/home/alex">
+    </dir>
+  </tam-fs>
+    <tam-cmd match="systemctl is-active nftables.service" goal="true" hint="This is a sample service state, not a reading from your system.">
+      <out>active</out>
+    </tam-cmd>
+    <tam-cmd match="sudo nft list table inet tamlinux-filter" hint="The sample policy drops new traffic except allowed cases such as SSH.">
+      <out>table inet tamlinux-filter {</out>
+      <out>  chain input {</out>
+      <out>    type filter hook input priority filter; policy drop;</out>
+      <out>    ct state established,related accept</out>
+      <out>    tcp dport 22 accept</out>
+      <out>  }</out>
+      <out>}</out>
+    </tam-cmd>
+    <tam-cmd match="sudo ufw status" hint="A transitional machine may show UFW inactive while nftables is authoritative.">
+      <out>Status: inactive</out>
+    </tam-cmd>
+  <tam-init>Sample: nftables active, UFW inactive, SSH allowed.</tam-init>
+  <tam-hint after="1">Try systemctl is-active nftables.service first.</tam-hint>
+  <tam-hint after="2">Now try sudo nft list table inet tamlinux-filter.</tam-hint>
+  <tam-fallback>Try systemctl is-active nftables.service, sudo nft list table inet tamlinux-filter or sudo ufw status (or type help).</tam-fallback>
+</tam-sandbox>
+<h3>What just happened</h3>
+<p>The sample shows nftables active and UFW inactive. The rules accept traffic that belongs to an existing connection and allow new SSH on port 22, with a drop policy for the rest. These lines are authored sample output.</p>
+<h3>Try it</h3>
+<p>Predict why SSH is allowed before a broad web rule: remote administration needs a path in, while web services may be closed by default. Changing firewall rules needs a recorded rollback point.</p>
+<h3>If it goes wrong</h3>
+<dl>
+<dt>The sandbox does not answer a command</dt><dd>Type <code>help</code> to see the simulated commands, or use the command in the goal exactly as written. Press Esc to close the sandbox.</dd>
+<dt>A file looks empty or missing</dt><dd>Use <code>ls</code> to list the prepared files, then <code>cat clues.txt</code> (or the named file above) to see the exact text.</dd>
+</dl>
+<section class="quiz"><h3>Check yourself</h3>
+<details class="q"><summary><i>Why check which firewall manages the host before adding a rule?</i></summary><p>Two managers can give misleading states; a rule written in the inactive one will not take effect.</p></details>
+</section>
+</section>
+
+<section data-level="expert">
+<h3>Reference</h3>
+<p>Linux packet filtering executes inside <a href="glossary/k/kernel.html">kernel</a> <strong>Netfilter</strong> hooks (<code>ingress</code>, <code>prerouting</code>, <code>input</code>, <code>forward</code>, <code>output</code>, <code>postrouting</code>). <code>nftables</code> compiles human-readable rulesets in <code>/etc/nftables.conf</code> into register-based <code>nf_tables</code> VM expressions evaluated atomically in the kernel without full table-lock reloads.</p>
+<h3>How it works</h3>
+<p>Stateful rules rely on <code>nf_conntrack</code>, which tracks 5-tuple flows (<code>src, dst, proto, sport, dport</code>) and classifies packets as <code>new</code>, <code>established</code>, <code>related</code> (such as ICMP errors tied to an active flow), or <code>invalid</code>. Dropping <code>ct state invalid</code> early and accepting <code>established,related</code> before per-port checks keeps hot-path packet latency bounded.</p>
+<h3>Edge cases</h3>
+<dl>
+<dt>Docker and the <code>forward</code> hook</dt>
+<dd>Published container ports traverse the <code>prerouting</code> <a href="glossary/d/dnat.html">DNAT</a> and <code>forward</code> hooks rather than host <code>input</code>. A host <code>policy drop</code> on <code>input</code> does not block container-exposed ports unless <code>forward</code> rules or <code>127.0.0.1</code> port bindings constrain them.</dd>
+<dt>ICMPv6 Neighbor Discovery</dt>
+<dd>Blocking all ICMPv6 breaks <a href="glossary/i/ipv6.html">IPv6</a> <a href="glossary/n/ndp.html">NDP</a> (<code>nd-neighbor-solicit</code>, <code>nd-router-advert</code>) and Path <a href="glossary/m/mtu.html">MTU</a> Discovery, so <code>inet</code> family tables must permit essential ICMPv6 types explicitly.</dd>
+</dl>
+<details class="q open">
+<summary>Research frontier: How does <a href="glossary/x/xdp.html">XDP</a> / eBPF packet filtering complement <code>nftables</code> at line rate?</summary>
+<p>XDP (eXpress Data Path) executes verified eBPF programs in the NIC driver before <code>sk_buff</code> allocation, enabling multi-million-pps DDoS drops and stateless mitigation ahead of the Netfilter stack.</p>
+</details>
+<h3>Sources</h3>
+<ul>
+<li><cite data-ref="linux-api"><a href="bibliography/linux-api.html">Linux man-pages</a></cite> &mdash; <code>nft(8)</code>.</li>
+</ul>
+</section>
+
+<h2>Related reading</h2>
+<ul>
+<li><a href="glossary/s/ssh.html">SSH</a></li>
+<li><a href="glossary/i/icmp.html">ICMP</a></li>
+</ul>
+
+
+
+<h2>Next</h2><p><a href="security/practice/ssh.html">SSH keys and remote access</a> &mdash; how incoming SSH checks firewall ownership.</p>
+<h2>Related</h2><ul><li><a href="networking/commands.html">Network commands</a> &mdash; read-only network diagnostics.</li></ul>
+</body>
+</html>

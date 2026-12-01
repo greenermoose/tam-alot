@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>How networks fit together</title>
+<meta name="kind" content="tutorial">
+<meta name="skills" content="networking.novice, networking.learner, networking.expert">
+<meta name="topic" content="network-foundations">
+<meta name="summary" content="A first mental model of a network: link, address, route and name, and how each is configured">
+<meta name="keywords" content="network foundations, how networks work, link, interface, ip address, gateway, dns, dhcp, packet, beginner network">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="networking">
+<meta name="parent" content="networking/setup/index.html">
+<meta name="prereqs" content="shell">
+<meta name="paths" content="network-setup:1">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="networking/index.html">Networking</a> / <a href="networking/setup/index.html">Network setup</a> / How networks fit together</p></nav>
+
+<p>Every network connection answers four questions: which link is up, which address is used, which route leaves the local network, and which resolver turns names into addresses.</p>
+
+<section data-level="novice">
+<h2>The four questions of every connection</h2>
+<p>Imagine sending a letter. You need a way to hand it to the postal service, a street address for the recipient, knowledge of which sorting office handles other towns, and a way to look up an address from a person's name. A computer asks the same four questions.</p>
+
+<h3>Why it matters</h3>
+<p>When something breaks, these four layers fail independently. A cable can be unplugged while the address is still assigned; an address can be correct while the <a href="glossary/r/router.html">router</a> is wrong; the router can work while a name lookup fails. Answering the questions in order turns a vague "the internet is down" into a specific fault.</p>
+
+<h3>How to think about it</h3>
+<pre>
+1. LINK     which door does traffic leave?        a network interface
+2. ADDRESS  what number identifies this machine?  an IP address
+3. ROUTE    where do other networks live?         a gateway and a routing table
+4. NAME     what number belongs to this name?     a DNS resolver
+</pre>
+<p>The <dfn><a href="glossary/k/kernel.html">kernel</a></dfn> owns the first three. A service such as NetworkManager tells the kernel what to put there. The <a href="glossary/d/dns.html">DNS</a> resolver answers the fourth question by asking other machines.</p>
+
+<h3>New words</h3>
+<dl>
+<dt><a href="glossary/n/network-interface.html">Network interface</a></dt>
+<dd>The named doorway a computer uses to send and receive traffic, such as <code>enp1s0</code> for wired <a href="glossary/e/ethernet.html">Ethernet</a> or <code>wlp3s0</code> for <a href="glossary/w/wi-fi.html">Wi-Fi</a>.</dd>
+<dt><a href="glossary/i/ip-address.html">IP address</a></dt>
+<dd>A number that identifies a machine on a network, much as a street address identifies a house.</dd>
+<dt><a href="glossary/g/gateway.html">Gateway</a></dt>
+<dd>The router that carries traffic leaving your local network for other networks.</dd>
+<dt><a href="glossary/d/dns.html">DNS</a></dt>
+<dd>The Domain Name System, which turns a name such as <code>example.com</code> into an IP address.</dd>
+<dt><a href="glossary/d/dhcp.html">DHCP</a></dt>
+<dd>A service that hands out addresses and other settings automatically when a device joins a network.</dd>
+<dt><a href="glossary/p/packet.html">Packet</a></dt>
+<dd>A small block of data sent across the network, carrying part of a message and the addresses needed to deliver it.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Find the four answers in sample records</h2>
+<p><strong>Goal:</strong> match a sample interface, route and resolver line to the question each one answers.</p>
+<p><strong>Before you start:</strong> The sandbox is a local model. <a href="glossary/c/command.html">Command</a> replies here are authored sample output, not readings from your machine. Nothing you type changes your system.</p>
+<h3>Sandbox</h3>
+<tam-sandbox
+  title="Worked example: four questions, four records"
+  prompt="you@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="all"
+  goal="Find the route line in the sample network records">
+  <tam-fs>
+    <dir name="/home/alex">
+      <file name="clues.txt">link: enp1s0 UP
+address: 192.0.2.26/24
+route: default via 192.0.2.1
+resolver: example.test -&gt; 192.0.2.20</file>
+    </dir>
+  </tam-fs>
+    <tam-cmd match="grep route clues.txt" goal="true" hint="Try grep route clues.txt to see the path out.">
+      <out>route: default via 192.0.2.1</out>
+    </tam-cmd>
+    <tam-cmd match="grep link clues.txt" hint="Link is the local hardware or wireless connection.">
+      <out>link: enp1s0 UP</out>
+    </tam-cmd>
+    <tam-cmd match="grep address clues.txt" hint="Address is the interface’s IP and prefix.">
+      <out>address: 192.0.2.26/24</out>
+    </tam-cmd>
+    <tam-cmd match="grep resolver clues.txt" hint="Resolver turns a name into an address.">
+      <out>resolver: example.test -&gt; 192.0.2.20</out>
+    </tam-cmd>
+  <tam-init>Four sample records: link, address, route and resolver.</tam-init>
+  <tam-hint after="1">Try grep route clues.txt to see the path out.</tam-hint>
+  <tam-hint after="2">Now try grep resolver clues.txt for the name answer.</tam-hint>
+  <tam-fallback>Try grep link clues.txt, grep address clues.txt, grep route clues.txt or grep resolver clues.txt (or type help).</tam-fallback>
+</tam-sandbox>
+<h3>What just happened</h3>
+<p>Each prepared line answers one question. The link line names an active interface, the address line gives its <a href="glossary/i/ip-address.html">IP</a> and prefix, the route line names the next router, and the resolver line maps a name to an address. This is sample text, not a scan of your machine.</p>
+<h3>Try it</h3>
+<p>Use <code>cat clues.txt</code> to read all four records at once. Then hide the answer and try to say which record you would check first if a browser failed but a numeric address replied.</p>
+<h3>If it goes wrong</h3>
+<dl>
+<dt>The sandbox does not answer a command</dt><dd>Type <code>help</code> to see the simulated commands, or use the command in the goal exactly as written. Press Esc to close the sandbox.</dd>
+<dt>A file looks empty or missing</dt><dd>Use <code>ls</code> to list the prepared files, then <code>cat clues.txt</code> (or the named file above) to see the exact text.</dd>
+</dl>
+<section class="quiz"><h3>Check yourself</h3>
+<details class="q"><summary><i>Why check the link before DNS?</i></summary><p>A name lookup cannot succeed if the machine has no working local path to send the question.</p></details>
+</section>
+</section>
+
+<section data-level="expert">
+<h3>Reference</h3>
+<table>
+<tr><th>Layer</th><th>Kernel object</th><th>Read it with</th><th>Usual owner</th></tr>
+<tr><td>Link</td><td><code>net_device</code>, carrier state under <code>/sys/class/net/</code></td><td><code>ip link</code>, <code>nmcli device status</code></td><td>Driver plus NetworkManager</td></tr>
+<tr><td>Address</td><td>Address list and <code>ifaddr</code> entries</td><td><code>ip addr</code>, <code>ip neigh</code></td><td>DHCP client or static profile</td></tr>
+<tr><td>Route</td><td>FIB entries in the main routing table</td><td><code>ip route</code>, <code>ip route get</code></td><td>DHCP client, router advertisements or static profile</td></tr>
+<tr><td>Name</td><td>NSS configuration and a resolver cache</td><td><code>getent</code>, <code>resolvectl status</code></td><td>systemd-resolved and <code>/etc/nsswitch.conf</code></td></tr>
+</table>
+
+<h3>How it works</h3>
+<p>Outgoing data is wrapped as it descends. An application writes bytes to a <dfn><a href="glossary/s/socket.html">socket</a></dfn>; <a href="glossary/t/tcp.html">TCP</a> or <a href="glossary/u/udp.html">UDP</a> adds a header with <a href="glossary/p/port.html">port</a> numbers; IP adds source and destination addresses; the link layer adds a frame header with neighbor addresses. The routing table decides which interface carries each <a href="glossary/p/packet.html">packet</a>, and the neighbor table turns the next-hop IP address into a hardware address. On receive, the reverse happens.</p>
+<p>NetworkManager does not implement the stack. It computes a desired configuration from saved profiles and pushes it into the kernel through netlink, then monitors the interface for changes. systemd-resolved listens on a local stub address and answers <code>getent</code> queries through the Name Service Switch, forwarding to the servers listed per link or globally. Keeping the authorities separate is why a broken resolver does not corrupt routes, and why a link flap does not erase saved profiles.</p>
+
+<h3>Advanced usage</h3>
+
+<p>The <a href="glossary/j/json.html">JSON</a> form is the machine-readable version of the same decision. It is useful when a script must check which interface would carry a destination without sending traffic.</p>
+
+<h3>Edge cases</h3>
+<ul>
+<li><a href="glossary/l/loopback.html">Loopback</a> is a real interface with its own address. Traffic to <code>127.0.0.1</code> never leaves the machine, which makes it a safe place to test a service.</li>
+<li>A link-local <a href="glossary/i/ipv6.html">IPv6</a> address (<code>fe80::/10</code>) needs a scope identifier, written <code>fe80::…%enp1s0</code>, because the same prefix can exist on several interfaces.</li>
+<li>A virtual interface such as <code>docker0</code> or a <a href="glossary/v/vpn.html">VPN</a> tunnel appears in the same lists as hardware. It may carry a route without any physical cable.</li>
+<li>An address can be present while its route is marked <code>linkdown</code>. The kernel keeps the configuration, but no carrier means nothing can be delivered.</li>
+<li>Name resolution is not a single service: <code>/etc/hosts</code>, NSS modules, mDNS and DNS each answer some names. The order is set in <code>/etc/nsswitch.conf</code>.</li>
+</ul>
+
+
+
+<h3>Sources</h3>
+<p><a href="man:ip(8)">ip(8)</a>, <a href="man:nmcli(1)">nmcli(1)</a>, <a href="man:getent(5)">getent(5)</a>, <a href="man:nsswitch.conf(5)">nsswitch.conf(5)</a> and <a href="man:resolvectl(1)">resolvectl(1)</a>. The Tamlinux command behavior is in the public <code>tamlinux</code> repository under <code>commands/tam-network-status</code> and <code>desktop/shell/panels/network/</code>.</p>
+
+<h3>Improve it</h3>
+<p>Corrections to the Tamlinux-specific descriptions belong in the public <code>tamlinux</code> repository. Corrections to this explanation belong in the knowledge corpus.</p>
+</section>
+
+<h2>Related reading</h2>
+<ul>
+<li><a href="terminal/shell/index.html">Giving your computer written instructions</a></li>
+<li><a href="glossary/t/terminal.html">terminal</a></li>
+<li><a href="glossary/i/ipv4.html">IPv4</a></li>
+</ul>
+
+
+
+<h2>Next</h2><p><a href="networking/setup/addresses-and-subnets.html">Addresses and subnets</a> &mdash; understand the numbers that the address and route layers use.</p>
+<h2>Related</h2><ul><li><a href="networking/connections.html">Network connections and DNS</a> &mdash; the short diagnostic guide for a connection that is already configured.</li><li><a href="paths/network-setup.html">Set up a network connection</a> &mdash; the full reading order.</li></ul>
+
+<h2>Sources and further reading</h2>
+<p>See the <a href="bibliography/index.html">bibliography</a> for external sources and background reading.</p>
+</body>
+</html>

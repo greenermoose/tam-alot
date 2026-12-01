@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Node.js and npm</title>
+<meta name="kind" content="tutorial">
+<meta name="skills" content="web.novice, web.learner, web.expert">
+<meta name="topic" content="node-npm">
+<meta name="summary" content="Run JavaScript outside a browser with Node.js and manage reusable packages with npm.">
+<meta name="keywords" content="Node.js, npm, runtime, package, module, CommonJS, ES module, lockfile, event loop">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="programming">
+<meta name="parent" content="programming/web-development/index.html">
+<meta name="prereqs" content="browser-apis-async">
+<meta name="paths" content="web-development:5">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="programming/index.html">Programming</a> / <a href="programming/web-development/index.html">Web development</a> / Node.js and npm</p></nav>
+
+<p>Node.js runs JavaScript on a computer without a browser, and npm helps you find and manage reusable code.</p>
+
+<section data-level="novice">
+<h2>JavaScript beyond the page</h2>
+<p><a href="glossary/n/node-js.html">Node.js</a> is a <a href="glossary/i/interpreter.html">runtime</a> that runs JavaScript outside a browser. <a href="glossary/n/npm.html">npm</a> is a <a href="glossary/p/package-manager.html">package manager</a> that installs reusable <a href="glossary/p/package.html">packages</a>.</p>
+<h3>Why it matters</h3>
+<p>The same language can serve web pages, run <a href="glossary/c/command.html">command</a>-line tools and build desktop apps. npm records which versions a project uses.</p>
+<h3>How to think about it</h3>
+<p>Node is the engine in a car without a windscreen; npm is the parts catalogue and invoice <a href="glossary/f/file.html">file</a>.</p>
+</section>
+
+<section data-level="learner">
+<h2>Read a package manifest</h2>
+<p><strong>Goal:</strong> find the command that <code>npm start</code> runs.</p>
+<tam-sandbox
+  title="Try it: inspect a sample package.json"
+  prompt="you@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="paths"
+  goal="Show the start script from the manifest">
+  <tam-fs>
+<dir name="/home/alex">
+      <file name="package.json" size="121">{
+  "name": "demo-web-app",
+  "version": "0.1.0",
+  "scripts": { "start": "node app.mjs" }
+}</file>
+    </dir>
+  </tam-fs>
+    <tam-cmd match="cat package.json" hint="The scripts object maps a short name to a command.">
+      <out>{</out>
+      <out>  "name": "demo-web-app",</out>
+      <out>  "version": "0.1.0",</out>
+      <out>  "scripts": { "start": "node app.mjs" }</out>
+      <out>}</out>
+    </tam-cmd>
+    <tam-cmd match="grep start package.json" goal="true" hint="Correct: npm start runs node app.mjs.">
+      <out>  "scripts": { "start": "node app.mjs" }</out>
+    </tam-cmd>
+  <tam-init>Try: grep start package.json</tam-init>
+  <tam-hint after="1">Type cat package.json to see all fields.</tam-hint>
+  <tam-fallback>Try cat package.json, or grep start package.json (or type help).</tam-fallback>
+</tam-sandbox>
+
+<h3>What just happened</h3>
+<p>The manifest is sample data in the sandbox. Its <code>scripts</code> object gives <code>start</code> a command; npm runs that command when asked. The version is data, not permission to publish anything.</p>
+<h3>Try it</h3>
+<p>Run <code>grep version package.json</code>. A version helps identify a build, but a release still needs an explicit decision by the project owner.</p>
+<h3>If it goes wrong</h3>
+<dl>
+<dt>grep returned a whole object line.</dt><dd>The sample manifest keeps scripts on one line, so grep prints that line.</dd>
+<dt>I expected a running server.</dt><dd>The sandbox only shows the manifest. A real npm start runs the command in your project.</dd>
+</dl>
+<section class="quiz">
+<h3>Check yourself</h3>
+<p>Decide your answer before you reveal it.</p>
+<details class="q">
+<summary><i>What does npm start do?</i></summary>
+<p>Runs the command stored under the start key in package.json.</p>
+</details>
+<details class="q">
+<summary><i>Why keep dependencies in a manifest?</i></summary>
+<p>So another machine can install the same set of packages rather than guessing.</p>
+</details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>Reference: packages and execution</h2>
+<h3>Reference</h3>
+<table>
+<tr><th>Item</th><th>Role</th><th>Note</th></tr>
+<tr><td><code>package.json</code></td><td>Manifest</td><td>Name, version, scripts, dependencies</td></tr>
+<tr><td>Lockfile</td><td>Pinned dependency graph</td><td>Reproducible installs</td></tr>
+<tr><td><a href="glossary/m/module.html">Module</a></td><td>Reusable code unit</td><td>ESM and CommonJS coexist</td></tr>
+<tr><td><a href="glossary/e/event-loop.html">Event loop</a></td><td>Scheduling model</td><td>Shares ideas with the browser</td></tr>
+</table>
+<h3>How it works</h3>
+<p>npm resolves dependency ranges, records exact answers in a lockfile, and links packages into <code>node_modules</code>. Node loads modules through its resolver and executes them on an event loop. The <a href="bibliography/node-docs.html">Node.js documentation</a> is authoritative for flags and APIs.</p>
+<h3>Edge cases and failure modes</h3>
+<ul>
+<li>Semver ranges can pull different versions without a lockfile.</li>
+<li>Lifecycle scripts can run code during install; review dependencies.</li>
+<li>Mixing module systems needs careful interop.</li>
+<li>Global and local installs resolve modules from different places.</li>
+</ul>
+<h3>Sources</h3>
+<p><a href="bibliography/ecma-262.html">the ECMAScript specification</a>; <a href="programming/web-development/frameworks-and-tooling.html">Frameworks and tooling</a>; <a href="glossary/e/event-loop.html">Event loop glossary entry</a>.</p>
+
+<h3>Related reading</h3>
+<p>Follow these links for definitions, sources and onward steps: <a href="programming/web-development/full-stack-architecture.html">Next: full-stack web architecture</a>, <a href="programming/web-development/browser-apis-and-async.html?level=2">Browser APIs and asynchronous JavaScript</a>, <a href="programming/web-development/full-stack-architecture.html?level=2">Full-stack web architecture</a>, <a href="programming/web-development/full-stack-architecture.html">Full-stack web architecture</a>, <a href="paths/web-development.html">From first page to full-stack web developer</a>.</p>
+</section>
+
+<h2>Where next</h2>
+<ul>
+<li><a href="programming/web-development/full-stack-architecture.html">Full-stack web architecture</a> &mdash; connect this server to a browser.</li>
+<li><a href="programming/web-development/frameworks-and-tooling.html">Frameworks and tooling</a> &mdash; manage larger projects.</li>
+</ul>
+<h2>See also</h2>
+<ul>
+<li><a href="glossary/e/event-loop.html">Event loop glossary entry</a> &mdash; shared by browsers and Node.</li>
+<li><a href="paths/web-development.html">From first page to full-stack web developer</a> &mdash; the whole sequence.</li>
+</ul>
+</body>
+</html>

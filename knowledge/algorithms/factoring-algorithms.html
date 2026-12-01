@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Factoring algorithms</title>
+<meta name="kind" content="explanation">
+<meta name="skills" content="algorithms.novice, algorithms.learner, algorithms.expert">
+<meta name="topic" content="factoring-algorithms">
+<meta name="summary" content="Learn how integer factoring algorithms work, why factoring large numbers is hard, and why that hardness matters for cryptography.">
+<meta name="keywords" content="factoring, integer factorization, rsa, pollard rho, quadratic sieve, gnfs, cryptography">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="systems">
+<meta name="parent" content="algorithms/index.html">
+<meta name="paths" content="algorithms:5">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="systems/index.html">Systems and computing</a> / <a href="algorithms/index.html">Important algorithms for modern computing</a> / Factoring algorithms</p></nav>
+
+<p>Factoring breaks a number into smaller numbers that multiply back to it. Small cases are easy, but huge numbers make the task slow enough to protect messages.</p>
+
+<section data-level="novice">
+<h2>What factoring means</h2>
+<p>A factor divides a number exactly. Factoring finds the factors, so <code>21 = 3 &times; 7</code> and <code>8051 = 83 &times; 97</code>. Each side multiplies back to the original value.</p>
+<h3>Why it matters</h3>
+<p>Some security systems rely on a lopsided task: multiplying two large primes is quick, but recovering them from the product is slow. That difference is the basis of <a href="glossary/r/rsa.html">RSA</a>.</p>
+<h3>How to think about it</h3>
+<p>Think of arranging tiles into equal rows. With twelve tiles you can try two rows of six, three of four, and so on. With a huge pile, trying every possible row count takes a long time.</p>
+<h3>New words</h3>
+<dl>
+<dt><dfn><a href="glossary/f/factoring-algorithm.html">Factoring algorithm</a></dfn></dt><dd>A method for finding factors of an integer.</dd>
+<dt>Prime</dt><dd>A whole number greater than one with no factors except one and itself.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Try division and see the search grow</h2>
+<p><strong>Goal:</strong> find the hidden factor pair in a sample search table and explain why large numbers are harder.</p>
+<tam-sandbox
+  title="Try it: uncover a factor pair"
+  prompt="you@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="pipes"
+  goal="Show the factor pair for 8051">
+  <tam-fs>
+<dir name="/home/alex">
+      <file name="trial.txt" size="96">3 x 7 = 21
+83 x 97 = 8051
+73 x 137 = 10001</file>
+    </dir>
+  </tam-fs>
+    <tam-cmd match="cat trial.txt" hint="Each row is a result from a trial-division search. Narrow to 8051.">
+      <out>3 x 7 = 21</out>
+      <out>83 x 97 = 8051</out>
+      <out>73 x 137 = 10001</out>
+    </tam-cmd>
+    <tam-cmd match="grep 8051 trial.txt" goal="true" hint="Correct: trial division had to reach 83 before finding a divisor.">
+      <out>83 x 97 = 8051</out>
+    </tam-cmd>
+  <tam-init>Try: cat trial.txt, then grep 8051 trial.txt</tam-init>
+  <tam-hint after="1">Type grep 8051 trial.txt to isolate one product.</tam-hint>
+  <tam-fallback>Try cat trial.txt, or grep 8051 trial.txt (or type help).</tam-fallback>
+</tam-sandbox>
+
+<h3>What just happened</h3>
+<p>Simple trial division tests candidate divisors up to the square root of the target. For 8051 it reaches 83; for a number with hundreds of digits, the list of candidates is far too long. The table is sample output from a factor search, not a live calculation on your machine.</p>
+<h3>Try it</h3>
+<p>Run <code>grep 21 trial.txt</code>. The first pair appears almost immediately. Compare that with the number of checks needed before 83 appears.</p>
+<h3>If it goes wrong</h3>
+<dl>
+<dt>grep returns nothing.</dt><dd>Check the exact spelling: grep 8051 trial.txt. The file contains short sample rows, not computed factors.</dd>
+<dt>I expected a calculator.</dt><dd>The sandbox is exploring a search table. Real factoring tools are not simulated here.</dd>
+</dl>
+<section class="quiz">
+<h3>Check yourself</h3>
+<p>Decide your answer before you reveal it.</p>
+<details class="q">
+<summary><i>Why is multiplying factors easier than factoring their product?</i></summary>
+<p>Multiplication follows a direct procedure. Factoring may require testing many candidates before one divides exactly, and that search grows quickly.</p>
+</details>
+<details class="q">
+<summary><i>Does a fast factorisation of 8051 make RSA unsafe?</i></summary>
+<p>No. RSA security relies on numbers far larger than this example. Small factors are easy to find; the hard cases are enormous.</p>
+</details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>Reference: methods and growth</h2>
+<h3>Reference</h3>
+<table>
+<tr><th>Method</th><th>Idea</th><th>Typical use</th></tr>
+<tr><td>Trial division</td><td>Test divisors up to sqrt(n)</td><td>Small integers, teaching</td></tr>
+<tr><td>Pollard rho</td><td>Find collisions modulo n</td><td>Medium factors</td></tr>
+<tr><td>Quadratic sieve</td><td>Build congruences of squares</td><td>Larger general integers</td></tr>
+<tr><td><a href="https://en.wikipedia.org/wiki/General_number_field_sieve">General number field sieve</a></td><td>Work in number fields</td><td>Best known general method for very large n</td></tr>
+</table>
+<h3>How it works</h3>
+<p>Trial division is roughly O(sqrt(n)) divisions. Modern methods exploit structure: smoothness, congruences and lattice-like relations rather than brute force. Their runtimes use specialized notation such as L-notation, not simple polynomials.</p>
+<h3>Edge cases and failure modes</h3>
+<ul>
+<li>Even numbers and small primes should be stripped before heavier methods.</li>
+<li>Perfect powers and repeated factors change the search strategy.</li>
+<li>Probabilistic methods need confirmation that reported factors multiply back to n.</li>
+<li>Constant factors and implementation quality matter more here than in small examples.</li>
+</ul>
+<h3>Sources</h3>
+<p><a href="https://en.wikipedia.org/wiki/Integer_factorization">Integer factorization</a>; <a href="https://en.wikipedia.org/wiki/RSA_(cryptosystem)">RSA</a>.</p>
+
+<h3>Related reading</h3>
+<p>Follow these links for definitions, sources and onward steps: <a href="algorithms/llm-algorithms.html">Algorithms behind large language models</a>, <a href="security/cryptography/index.html">Cryptography</a>, <a href="paths/algorithms.html">Important algorithms for modern computing</a>.</p>
+</section>
+
+<h2>Where next</h2>
+<ul>
+<li><a href="algorithms/llm-algorithms.html">Algorithms behind large language models</a> &mdash; continue to the algorithms behind modern AI systems.</li>
+<li><a href="security/cryptography/index.html">Cryptography</a> &mdash; see how hard problems become security building blocks.</li>
+<li><a href="paths/algorithms.html">Important algorithms for modern computing</a> &mdash; follow the full series.</li>
+</ul>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Fast numerical computing</title>
+<meta name="kind" content="tutorial">
+<meta name="skills" content="algorithms.novice, algorithms.learner, algorithms.expert">
+<meta name="topic" content="fast-numerical-computing">
+<meta name="summary" content="Do linear algebra quickly with vectors, matrices, BLAS, LAPACK, SIMD and careful memory layout.">
+<meta name="keywords" content="linear algebra, vector, matrix, BLAS, LAPACK, SIMD, fused multiply-add, cache, GPU, numerical computing">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="programming">
+<meta name="parent" content="programming/numeric/index.html">
+<meta name="prereqs" content="analog-and-digital">
+<meta name="paths" content="numeric-systems:5">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="programming/index.html">Programming</a> / <a href="programming/numeric/index.html">Numbers in computers</a> / Fast numerical computing</p></nav>
+
+<p>Numerical code gets fast when data is arranged for the processor and the same small operation is repeated without wasted work.</p>
+
+<section data-level="novice">
+<h2>Lots of small sums</h2>
+<p>A <a href="glossary/v/vector.html">vector</a> is a list of numbers; a <a href="glossary/m/matrix.html">matrix</a> is a grid. <a href="glossary/l/linear-algebra.html">Linear algebra</a> describes operations on them, and libraries such as <a href="glossary/b/blas.html">BLAS</a> and <a href="glossary/l/lapack.html">LAPACK</a> implement those operations efficiently.</p>
+<h3>Why it matters</h3>
+<p>The same mathematical result can take very different time depending on memory layout and how much work is repeated.</p>
+<h3>How to think about it</h3>
+<p>Imagine workers reading a row of numbered cards. Reading neighbours in order is quick; jumping around the table wastes time.</p>
+</section>
+
+<section data-level="learner">
+<h2>Compare two work patterns</h2>
+<p><strong>Goal:</strong> explain why a dot product is cheaper than all matrix pairs.</p>
+<tam-sandbox
+  title="Try it: read a work table"
+  prompt="you@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="pipes"
+  goal="Show the matrix-pair multiplication count">
+  <tam-fs>
+<dir name="/home/alex">
+      <file name="work.txt" size="108">dot 4 elements multiplies 4 adds 3
+matrix pairs 4x4 by 4x4 multiplies 64
+contiguous stride 1 beats stride 4</file>
+    </dir>
+  </tam-fs>
+    <tam-cmd match="cat work.txt" hint="Compare a four-element dot product with all pairs of two 4x4 matrices.">
+      <out>dot 4 elements multiplies 4 adds 3</out>
+      <out>matrix pairs 4x4 by 4x4 multiplies 64</out>
+      <out>contiguous stride 1 beats stride 4</out>
+    </tam-cmd>
+    <tam-cmd match="grep 64 work.txt" goal="true" hint="Correct: 4 x 4 x 4 multiply-add chains.">
+      <out>matrix pairs 4x4 by 4x4 multiplies 64</out>
+    </tam-cmd>
+  <tam-init>Try: grep 64 work.txt</tam-init>
+  <tam-hint after="1">Type cat work.txt to see all three observations.</tam-hint>
+  <tam-fallback>Try cat work.txt, or grep 64 work.txt (or type help).</tam-fallback>
+</tam-sandbox>
+
+<h3>What just happened</h3>
+<p>A dot product of four values needs four multiplications; multiplying two 4&times;4 matrices needs sixty-four. The stride line reminds you that neighbouring memory is faster to read. These are sample counts and qualitative notes, not timings from your machine.</p>
+<h3>Try it</h3>
+<p>Run <code>grep stride work.txt</code>. Then imagine storing a matrix by rows instead of columns: a row-wise scan becomes the friendly stride-1 case.</p>
+<h3>If it goes wrong</h3>
+<dl>
+<dt>grep returned nothing.</dt><dd>Type grep 64 work.txt. The number appears in the matrix row.</dd>
+<dt>I expected a benchmark.</dt><dd>The sandbox shows sample work counts and a memory-layout rule, not measured timings.</dd>
+</dl>
+<section class="quiz">
+<h3>Check yourself</h3>
+<p>Decide your answer before you reveal it.</p>
+<details class="q">
+<summary><i>Why do BLAS libraries matter?</i></summary>
+<p>They encode tuned kernels for common vector and matrix operations instead of leaving every program to reinvent them.</p>
+</details>
+<details class="q">
+<summary><i>What is a stride?</i></summary>
+<p>The distance in memory between successive elements of a vector or row.</p>
+</details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>Reference: kernels and memory</h2>
+<h3>Reference</h3>
+<table>
+<tr><th>Concept</th><th>Means</th><th>Benefit</th></tr>
+<tr><td><a href="glossary/s/simd.html">SIMD</a></td><td>One instruction, many data lanes</td><td>Parallel arithmetic</td></tr>
+<tr><td><a href="glossary/s/simt.html">SIMT</a></td><td>Many threads on a GPU</td><td>Mass throughput</td></tr>
+<tr><td><a href="glossary/f/fused-multiply-add.html">FMA</a></td><td>Multiply and add in one operation</td><td>Fewer roundings and instructions</td></tr>
+<tr><td>Cache blocking</td><td>Work on tiles that fit in cache</td><td>Fewer memory stalls</td></tr>
+</table>
+<h3>How it works</h3>
+<p>BLAS_level routines reuse small <a href="glossary/k/kernel.html">kernels</a> tuned for a <a href="glossary/c/cpu.html">CPU</a>'s registers and cache. LAPACK builds higher-level factorisations on BLAS. <a href="glossary/p/precision.html">Precision</a> choices change both storage and arithmetic cost; mixed-precision methods exploit that carefully.</p>
+<h3>Edge cases and failure modes</h3>
+<ul>
+<li>Alignment and aliasing can defeat vectorisation.</li>
+<li>Transposed layouts change which loop has stride 1.</li>
+<li>Reduction order changes floating-point results.</li>
+<li>GPU transfers can cost more than the computation they enable.</li>
+</ul>
+<h3>Sources</h3>
+<p><a href="algorithms/fast-fourier-transform.html">Fast Fourier Transform</a>; <a href="glossary/g/gpu.html">GPU</a>; <a href="paths/numeric-systems.html">Numbers and how computers use them</a>.</p>
+
+<h3>Related reading</h3>
+<p>Follow these links for definitions, sources and onward steps: <a href="programming/numeric/analog-and-digital.html?level=2">analog values and digital approximations</a>, <a href="paths/numeric-systems.html?level=2">whole path</a>, <a href="bibliography/index.html">bibliography</a>, <a href="paths/algorithms.html">Important algorithms for modern computing</a>, <a href="programming/numeric/fractions-and-floating-point.html">Fractions, decimals and floating point</a>.</p>
+</section>
+
+<h2>Where next</h2>
+<ul>
+<li><a href="algorithms/fast-fourier-transform.html">Fast Fourier Transform</a> &mdash; another case where reorganizing arithmetic changes the cost.</li>
+<li><a href="paths/algorithms.html">Important algorithms for modern computing</a> &mdash; see where these kernels appear in larger systems.</li>
+</ul>
+<h2>See also</h2>
+<ul>
+<li><a href="paths/numeric-systems.html">Numbers and how computers use them</a> &mdash; the five-stage path.</li>
+<li><a href="programming/numeric/fractions-and-floating-point.html">Fractions, decimals and floating point</a> &mdash; the arithmetic being accelerated.</li>
+</ul>
+</body>
+</html>

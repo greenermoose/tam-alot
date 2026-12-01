@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html><head>
+<title>Fontconfig</title>
+<meta name="topic" content="glossary-fontconfig">
+<meta name="summary" content="Fontconfig: The Linux library that finds and configures fonts.">
+<meta name="keywords" content="glossary-fontconfig, Fontconfig, font configuration">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="glossary">
+<meta name="parent" content="glossary/f/index.html">
+<meta name="kind" content="glossary">
+<meta name="skills" content="">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A–Z</a> / <a href="glossary/f/index.html">Terms beginning with F</a> / Fontconfig</p></nav>
+
+<p>The Linux library and configuration system that discovers installed fonts and chooses the best match for applications.</p>
+<section data-level="novice"><p>You might have hundreds of fonts installed, and a program might ask for something general like 'a clean sans-serif font' or a specific name you do not have. Fontconfig is the behind-the-scenes librarian that scans font folders and picks the closest match—or a fallback—so text still appears.</p></section>
+<section data-level="learner"><p>Toolkits, browsers and terminals query Fontconfig rather than opening font files directly. <code>fc-match</code> shows which face resolves for a request, <code>fc-list</code> lists installed families and <code>fc-cache</code> rebuilds the <a href="glossary/f/font-cache.html">cache</a>. XML rules in <code>/etc/fonts/conf.d/</code> and <code>~/.config/fontconfig/fonts.conf</code> set generic aliases such as sans-serif and monospace, emoji preference and hinting.</p><details class="q"><summary><i>If an application asks for a font that is not installed, why does text usually still render?</i></summary><p>Fontconfig scores installed faces against the pattern and returns the closest match, with per-character fallback when the primary face lacks a code point.</p></details></section>
+<section data-level="expert"><p>Fontconfig implements a pattern-matching and property-rewriting pipeline (<code>FcPattern</code>, <code>FcConfigSubstitute</code>, <code>FcFontSort</code>) driven by prioritized XML rules numbered from 00 to 99. It serializes per-directory caches with charset bitmaps of covered code points and language coverage. Stale caches after manual file copies, rule-order conflicts and per-character fallback with mismatched metrics are common sources of surprising typography.</p></section>
+<p><a href="glossary/index.html">All glossary terms</a>; <a href="bibliography/index.html">reference sources</a>.</p>
+<h2>Learn more</h2><ul><li><a href="desktop/typography/index.html">Typography</a></li></ul>
+</body></html>

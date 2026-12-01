@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Fast Fourier Transform</title>
+<meta name="kind" content="explanation">
+<meta name="skills" content="algorithms.novice, algorithms.learner, algorithms.expert">
+<meta name="topic" content="fast-fourier-transform">
+<meta name="summary" content="Learn what the Fast Fourier Transform does, why it is much faster than a direct DFT, and why it became one of the most important algorithms in modern computing.">
+<meta name="keywords" content="fft, fast fourier transform, dft, cooley-tukey, signal processing, convolution, spectrum">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="systems">
+<meta name="parent" content="algorithms/index.html">
+<meta name="prereqs" content="fourier-transforms">
+<meta name="paths" content="algorithms:2">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="systems/index.html">Systems and computing</a> / <a href="algorithms/index.html">Important algorithms for modern computing</a> / Fast Fourier Transform</p></nav>
+
+<p>A Fast Fourier Transform finds the same frequency information as a direct transform, but reuses repeated work. That reuse makes long signals practical to analyse.</p>
+
+<section data-level="novice">
+<h2>What the FFT changes</h2>
+<p>The <a href="algorithms/fourier-transforms.html">Discrete Fourier Transform</a> asks how much of each frequency is in a signal. A direct answer checks every sample against every frequency. The <a href="glossary/f/fast-fourier-transform.html">Fast Fourier Transform</a>, or FFT, gets the same answer by sharing work between those checks.</p>
+<h3>Why it matters</h3>
+<p>Audio, images and radio all contain frequencies. Without the FFT, analysing a long recording would take far longer than it needs to.</p>
+<h3>How to think about it</h3>
+<p>Imagine adding a long column of numbers. Pairing neighbours first, then pairs of pairs, saves repeated additions. The FFT uses the same idea with wave calculations.</p>
+<h3>New words</h3>
+<dl>
+<dt><dfn><a href="glossary/a/algorithm.html">Algorithm</a></dfn></dt><dd>A finite set of steps that produces an answer.</dd>
+<dt><a href="algorithms/time-complexity.html">Time complexity</a></dt><dd>How the amount of work grows with input size.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Compare the work counts</h2>
+<p><strong>Goal:</strong> use a sample table to explain why the FFT wins as the signal grows.</p>
+<tam-sandbox
+  title="Try it: spot the growth gap"
+  prompt="you@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="pipes"
+  goal="Show the work counts for the largest sample">
+  <tam-fs>
+<dir name="/home/alex">
+      <file name="sizes.txt" size="105">N=8 direct=64 fft=24
+N=256 direct=65536 fft=2048
+N=4096 direct=16777216 fft=49152</file>
+    </dir>
+  </tam-fs>
+    <tam-cmd match="cat sizes.txt" hint="Each row uses the same length N. Compare how the two counts grow.">
+      <out>N=8 direct=64 fft=24</out>
+      <out>N=256 direct=65536 fft=2048</out>
+      <out>N=4096 direct=16777216 fft=49152</out>
+    </tam-cmd>
+    <tam-cmd match="grep 4096 sizes.txt" goal="true" hint="Correct: direct work grows like N x N; the FFT grows like N x log2(N).">
+      <out>N=4096 direct=16777216 fft=49152</out>
+    </tam-cmd>
+  <tam-init>Try: cat sizes.txt, then grep 4096 sizes.txt</tam-init>
+  <tam-hint after="1">Type grep 4096 sizes.txt to see the largest case.</tam-hint>
+  <tam-fallback>Try cat sizes.txt, or grep 4096 sizes.txt (or type help).</tam-fallback>
+</tam-sandbox>
+
+<h3>What just happened</h3>
+<p>For eight samples the two counts are close. By 4096 samples the direct method needs over sixteen million combinations, while the FFT needs about forty-nine thousand stages. These are sample work counts for a power-of-two input, not timings from your machine.</p>
+<h3>Try it</h3>
+<p>Run <code>grep 256 sizes.txt</code>. Then imagine doubling N again: the direct count would roughly quadruple, while the FFT count would gain another stage.</p>
+<h3>If it goes wrong</h3>
+<dl>
+<dt>The numbers look like timings.</dt><dd>They are counts of work units. The sandbox does not run a transform or time your computer.</dd>
+<dt>grep found no row.</dt><dd>Type grep 4096 sizes.txt exactly. The leading N= is part of the line.</dd>
+</dl>
+<section class="quiz">
+<h3>Check yourself</h3>
+<p>Decide your answer before you reveal it.</p>
+<details class="q">
+<summary><i>Which column grows faster as N doubles?</i></summary>
+<p>The direct column. It is proportional to N squared; the FFT column is proportional to N times log2(N).</p>
+</details>
+<details class="q">
+<summary><i>Why do the examples use powers of two?</i></summary>
+<p>The classic Cooley-Tukey FFT splits the input neatly when N is a power of two. Other sizes need padding or more general decompositions.</p>
+</details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>Reference: complexity and numerical detail</h2>
+<h3>Reference</h3>
+<table>
+<tr><th>Aspect</th><th>Direct DFT</th><th>Classic FFT</th></tr>
+<tr><td>Work</td><td>O(N&sup2;)</td><td>O(N log N)</td></tr>
+<tr><td>Memory</td><td>O(N) output</td><td>O(N) working storage</td></tr>
+<tr><td>Input size</td><td>Any N</td><td>Simplest when N is a power of two</td></tr>
+</table>
+<h3>How it works</h3>
+<p>The <a href="https://en.wikipedia.org/wiki/Cooley%E2%80%93Tukey_FFT_algorithm">Cooley-Tukey algorithm</a> recursively splits a transform into even and odd samples, reusing the fact that twiddle factors repeat. In-place variants store each butterfly's result where its inputs were, reducing memory traffic.</p>
+<h3>Edge cases and failure modes</h3>
+<ul>
+<li>Floating-point roundoff accumulates differently from the direct sum.</li>
+<li>Real-valued inputs produce conjugate symmetry across bins.</li>
+<li>Non-power-of-two sizes need mixed-radix or Bluestein methods.</li>
+<li>Bad memory layout can cost more than the saved arithmetic.</li>
+</ul>
+<h3>Sources</h3>
+<p><a href="https://en.wikipedia.org/wiki/Fast_Fourier_transform">Fast Fourier transform</a>; <a href="algorithms/ffmpeg.html">FFmpeg and media processing</a>; <a href="algorithms/sorting-algorithms.html">Sorting algorithms</a>.</p>
+
+<h3>Related reading</h3>
+<p>Follow these links for definitions, sources and onward steps: <a href="paths/algorithms.html">Important algorithms for modern computing</a>.</p>
+</section>
+
+<h2>Where next</h2>
+<ul>
+<li><a href="algorithms/ffmpeg.html">FFmpeg and media processing</a> &mdash; see a practical media tool that lives in the same signal-processing world.</li>
+<li><a href="algorithms/sorting-algorithms.html">Sorting algorithms</a> &mdash; compare another family of fundamental algorithms.</li>
+<li><a href="paths/algorithms.html">Important algorithms for modern computing</a> &mdash; follow the full series.</li>
+</ul>
+</body>
+</html>

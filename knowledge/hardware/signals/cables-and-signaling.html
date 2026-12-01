@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Transmission media: electrical cables, optical fiber, and wireless waves</title>
+<meta name="topic" content="cables-and-signaling">
+<meta name="summary" content="Copper cables, optical fiber waveguides, total internal reflection, wireless electromagnetic waves, and signaling">
+<meta name="keywords" content="cables-and-signaling, cables, connectors, copper, fiber-optic, optics, total-internal-reflection, radio-waves, electromagnetic, wifi, cellular, antenna, differential-signaling, impedance">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="hardware">
+<meta name="parent" content="hardware/signals/index.html">
+<meta name="prereqs" content="circuits-and-power, serial-and-parallel">
+<meta name="kind" content="explanation">
+<meta name="skills" content="hardware.novice, hardware.learner, hardware.expert, signals.novice, signals.learner, signals.expert, networking.novice, networking.learner, networking.expert">
+<meta name="paths" content="cables-and-protocols:3">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="hardware/index.html">Hardware</a> / <a href="hardware/signals/index.html">Signals and cables</a> / Transmission media: electrical cables, optical fiber, and wireless waves</p></nav>
+
+
+<p>This page explains the physical transmission media that carry computer data &mdash; electrical copper cables, glass optical fibers, and radiating wireless electromagnetic waves.</p>
+<h2>Before this</h2><p><a href="hardware/foundations/circuits-and-power.html">Electrical circuits, semiconductors, and power delivery</a> · <a href="hardware/signals/serial-and-parallel.html">Serial and parallel communication channels</a></p>
+<p>All digital communications depend on manipulating physical energy across space. Whether transmitting voltage pulses across copper wires, flashing laser beams through strands of purified glass, or radiating high-frequency electromagnetic waves across the atmosphere, each medium is governed by precise physical laws. Understanding how conductors, optical waveguides, and radio antennas operate, how electrical signals become light or radio waves, and how noise and reflections degrade signal integrity allows you to design, deploy, and troubleshoot computer communication systems.</p>
+
+<section data-level="novice">
+<h2>What carries a signal?</h2>
+<p>A physical signal medium is the material—such as copper wire, glass optical fiber, or radio waves in the air—that carries bits from one device to another.</p>
+<h3>Why it matters</h3>
+<p>Picking the wrong medium makes links fail: unshielded copper picks up electrical noise near motors, long copper runs between buildings risk surge damage, and high-speed video drops out over cables that are too long. Understanding media helps you pick reliable cables.</p>
+<h3>How to think about it</h3>
+<p>Think of cables as physical roads for signals: copper wires carry electrical pulses that fade or pick up interference over long distances, while fiber-optic cables guide pulses of light cleanly across much greater spans.</p>
+<h3>New words</h3>
+<dl>
+<dt><a href="glossary/f/fiber-optic.html">Fiber optic</a></dt>
+<dd>A cable that guides pulses of light through thin glass or plastic strands.</dd>
+<dt><a href="glossary/e/electromagnetic-wave.html">Electromagnetic wave</a></dt>
+<dd>Waves of electric and magnetic fields—including light and radio—that carry energy and signals through space.</dd>
+<dt><a href="glossary/t/twisted-pair.html">Twisted pair</a></dt>
+<dd>A copper cable where paired wires are twisted together to cancel out outside electrical noise.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>The three media: copper wire, light in glass, and radio waves</h2>
+<p><strong>Goal:</strong> you will be able to describe the three physical media used to carry computer signals &mdash; copper cables, optical fiber, and radio waves &mdash; and explain how signals travel through each.</p>
+<p><strong>Before you start:</strong> open a terminal window (<a href="terminal/shell/index.html">The Shell and Streams</a>). The <a href="glossary/c/command.html">commands</a> in this section query physical network link parameters without altering network connections.</p>
+<aside class="first-time">
+<p><strong>New to this?</strong> Cables are the physical highways of computing. A cable contains one or more insulated conductors surrounded by protective outer jackets. The terminal commands below show how Linux identifies whether an interface is using a physical cable or wireless radio.</p>
+</aside>
+<h3>Mental model</h3>
+<pre>
+Differential Electrical Signaling:
+  Wire A (+):  ___/---\___/---\___   (V_plus)
+  Wire B (-):  ---\___/---\___/---   (V_minus = -V_plus)
+  External Noise Spike (N) hits BOTH wires identically:
+  Receiver subtracts: (V_plus + N) - (V_minus + N) = V_plus - V_minus  (NOISE ELIMINATED!)
+
+Fiber Optic Total Internal Reflection (TIR):
+       Cladding (Lower Refractive Index, n2)
+  -------------------------------------------------- Boundary
+       Core (Higher Refractive Index, n1)  \  / Light ray trapped!
+       Light Ray ========&gt; Angle &gt; Theta_c  \/ (Reflects indefinitely)
+  -------------------------------------------------- Boundary
+       Cladding (n2)
+
+Antenna Radiation (Electrical Current to Radio Waves):
+  RF Oscillator ===&gt; Accelerating Electrons in Metal Rod
+                     ---&gt; Radiating Oscillating Electric Field (E)
+                     ---&gt; Radiating Oscillating Magnetic Field (B)
+                     ===&gt; Self-Propagating Electromagnetic Wave in Free Space
+</pre>
+<h3>Explore: query physical network link types</h3>
+<tam-sandbox
+  title="Try it: query physical network link types"
+  prompt="alex@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="plain"
+  goal="Query physical network link types">
+  <tam-cmd match="ip -br link" hint="Look for the value that answers the task.">
+    <out>lo               UNKNOWN        00:00:00:00:00:00 &lt;LOOPBACK,UP,LOWER_UP&gt;
+enp1s0           UP             54:05:db:4b:21:aa &lt;BROADCAST,MULTICAST,UP,LOWER_UP&gt;
+wlp3s0           UP             e8:2a:44:89:12:ef &lt;BROADCAST,MULTICAST,UP,LOWER_UP&gt;</out>
+  </tam-cmd>
+  <tam-cmd match="ethtool enp1s0 | grep -E &quot;Speed|Duplex|Port&quot;" goal="true">
+    <out>	Speed: 1000Mb/s
+	Duplex: Full
+	Port: Twisted Pair</out>
+  </tam-cmd>
+  <tam-init>Try: ip -br link</tam-init>
+  <tam-hint after="1">Read the output and connect it to the task above.</tam-hint>
+  <tam-hint after="2">The output is fixed teaching data; compare it with the command.</tam-hint>
+  <tam-fallback>Try ip -br link (or type help).</tam-fallback>
+</tam-sandbox>
+<p>The sandbox shows fixed sample output; it does not read or change your system.</p>
+
+<h3>What just happened</h3>
+<ol>
+<li><code>ip -br link</code> lists kernel network devices: <code>enp1s0</code> is a physical wired Ethernet card; <code>wlp3s0</code> is a wireless <a href="glossary/w/wi-fi.html">Wi-Fi</a> radio adapter.</li>
+<li><code>ethtool</code> queries the physical layer transceiver of the wired card, reporting that it is connected via a <code>Twisted Pair</code> copper cable operating at 1,000 megabits per second (1 Gbps) in full duplex.</li>
+</ol>
+<h3>Try it</h3>
+<p>Inspect your active connection using <code>tam-network-status</code>. If you are on Wi-Fi, view your wireless link quality and frequency band using <code>iw dev $(ip -br link | grep -E "^wl" | awk '{print $1}') link</code>.</p>
+<h3>If it goes wrong</h3>
+<dl>
+<dt><code>ethtool: command not found</code></dt>
+<dd>The <code>ethtool</code> package is missing. Inspect basic carrier detection directly through the kernel sysfs interface: <code>cat /sys/class/net/enp1s0/carrier</code> (1 means cable is plugged in; 0 means disconnected).</dd>
+<dt><code>Cannot get device settings: Operation not supported</code></dt>
+<dd>The network interface is a virtual container adapter or wireless interface. <code>ethtool</code> link queries apply strictly to physical wired network interface controllers (NICs).</dd>
+</dl>
+<aside class="tamlinux">
+<p><strong>On Tamlinux:</strong> wireless regulatory domains are configured through the <a href="glossary/k/kernel.html">kernel</a> wireless subsystem (`crda` / `wireless-regdb`). Tamlinux automatically aligns Wi-Fi channels and maximum allowable transmit power (<a href="glossary/e/eirp.html">EIRP</a>) with local radio spectrum laws, preventing interference with aircraft radar frequencies on Dynamic Frequency Selection (<a href="glossary/d/dfs.html">DFS</a>) channels.</p>
+</aside>
+<section class="quiz">
+<h3>Check yourself</h3>
+<p>Decide your answer before you reveal it.</p>
+<details class="q">
+<summary><i>Why is a fiber optic cable completely immune to electromagnetic interference (<a href="glossary/e/emi.html">EMI</a>) from nearby power lines or electric motors?</i></summary>
+<p>Because fiber optic cables carry data using pulses of light (photons) traveling through non-conductive glass, rather than electric current (electrons) traveling through metal. Magnetic fields from power lines only induce noise in electrical conductors, having zero effect on light beams in glass.</p>
+</details>
+<details class="q">
+<summary><i>What is the difference between how data travels through copper wire versus how it travels through an optical fiber?</i></summary>
+<p>In copper wire, data travels as electrical voltage and current pulses (moving electrons) pushing against physical resistance. In optical fiber, data travels as flashes of light (photons) reflecting inside a transparent glass core.</p>
+</details>
+</section>
+
+<h3>Explore this with a sandbox</h3>
+<tam-sandbox
+  title="Try it: Read one wireless link sample"
+  prompt="alex@tamlinux:~ $ "
+  cwd="/home/alex" lesson="plain"
+  goal="Read one wireless link sample">
+<tam-cmd match="cat /proc/net/wireless" goal="true" hint="Read the labels and connect each value to the task.">
+    <out>wlan0  0000   70.  0.  0.  0.  0.  0.  0.  0.</out>
+  </tam-cmd>
+  <tam-init>Try: cat /proc/net/wireless</tam-init>
+  <tam-hint after="1">Read the output labels before comparing values.</tam-hint>
+  <tam-hint after="2">The sandbox uses fixed sample data, not your machine.</tam-hint>
+  <tam-fallback>Try cat /proc/net/wireless (or type help).</tam-fallback>
+</tam-sandbox>
+<p>The output is fixed sample data; the sandbox does not inspect or change your system.</p>
+</section>
+<section data-level="expert">
+<h2>Transmission line theory, optical link budgets, and eye diagrams</h2>
+
+<h3>Reference</h3>
+
+<table>
+<tr><th>Transmission Standard</th><th>Medium Specification</th><th>Impedance (Z_0)</th><th>Signal Type</th><th>Typical Voltage Swing (V_pp)</th><th>Max Loss Budget</th></tr>
+<tr><td>1000BASE-T Ethernet</td><td>Cat5e/Cat6 UTP (4 pairs)</td><td>100 ohms +/- 15%</td><td>Differential <a href="glossary/p/pam-5.html">PAM-5</a></td><td>+/- 1.0 V</td><td>21 dB at 100 MHz (100 m)</td></tr>
+<tr><td>10GBASE-LR Optical</td><td>Single-Mode OS2 (1310 nm)</td><td>Dielectric Waveguide</td><td>Optical 10.3 Gbps</td><td>Laser Launch: -8 to +0.5 dBm</td><td>6.2 dB optical budget (10 km)</td></tr>
+<tr><td><a href="glossary/r/rs-485.html">RS-485</a> Industrial</td><td>Shielded Twisted Pair (1 pair)</td><td>120 ohms +/- 10%</td><td>Differential Bipolar</td><td>+/- 1.5 V to +/- 5.0 V</td><td>+/- 200 mV receiver sensitivity</td></tr>
+<tr><td><a href="glossary/u/usb.html">USB</a> 3.2 Gen 2</td><td>Shielded Differential Pair (<a href="glossary/s/sdp.html">SDP</a>)</td><td>90 ohms +/- 5 ohms</td><td>Differential High-Speed</td><td>+/- 400 mV - 600 mV</td><td>-8.5 dB at 5 GHz (1 m)</td></tr>
+<tr><td>Wi-Fi 6 (802.11ax)</td><td>Free Space RF (5 GHz)</td><td>377 ohms (Air) / 50 ohms (Antenna)</td><td>1024-<a href="glossary/q/qam.html">QAM</a> / <a href="glossary/o/ofdm.html">OFDM</a></td><td>EIRP limit: +20 to +30 dBm</td><td>Receiver Sensitivity: -65 to -90 dBm</td></tr>
+</table>
+
+<h3>How it works: Transmission Line Theory and Impedance</h3>
+
+<p>When the transit time of an electrical signal across a cable exceeds roughly one-tenth of its rise time (<code>t_transit &gt; 0.1 * t_rise</code>), wires can no longer be modeled as simple lumped zero-resistance connections. They behave as <strong>transmission lines</strong> with distributed capacitance (C) and distributed inductance (L) per unit length:</p>
+
+<ol>
+<li><strong>Characteristic Impedance (Z_0):</strong> The ratio of voltage to current for a wave propagating along the line:
+<pre data-risk="read-only">
+Z_0 = sqrt( L / C )
+</pre>
+Characteristic impedance depends solely on conductor geometry, spacing, and the dielectric constant of the insulating material &mdash; not on cable length.</li>
+<li><strong>The Reflection Coefficient (<a href="glossary/g/gamma.html">Gamma</a>):</strong> When a propagating wave encounters a load impedance (<code>Z_L</code>) at the end of the cable, the fraction of voltage reflected back toward the transmitter is:
+<pre data-risk="read-only">
+Gamma = (Z_L - Z_0) / (Z_L + Z_0)
+</pre>
+If the line end is open (<code>Z_L = infinity</code>), <code>Gamma = +1</code> (a wave of equal amplitude reflects back in phase). If the line is shorted to ground (<code>Z_L = 0</code>), <code>Gamma = -1</code> (the wave reflects back inverted). Only when the terminating resistor exactly matches the cable impedance (<code>Z_L = Z_0</code>) does <code>Gamma = 0</code>, absorbing 100% of the energy without reflections.</li>
+</ol>
+
+<h3>Optical link budgets and dispersion</h3>
+
+<p>Engineers calculate whether an optical signal can traverse a fiber link using the <strong>optical power budget equation</strong>:</p>
+
+<pre data-risk="read-only">
+P_rx = P_tx - (alpha * Length + N_connectors * Loss_connector + N_splices * Loss_splice + Margin)
+</pre>
+
+<p>Where <code>P_tx</code> is minimum laser transmitter output power (in dBm), <code>P_rx</code> is receiver sensitivity, and <code>alpha</code> is fiber attenuation (typically 0.35 dB/km at 1310 nm, or 0.20 dB/km at 1550 nm). If calculated <code>P_rx</code> is lower than the receiver's minimum sensitivity threshold, photons cannot reliably trigger electron transitions in the photodiode, producing high bit error rates. At high gigabit speeds, pulse width expands due to <strong>chromatic dispersion</strong> (different wavelengths of laser light traveling at slightly different speeds in silica glass), setting an upper limit on modulation symbol rate.</p>
+
+<h3>Signal integrity and eye diagrams</h3>
+
+<p>To evaluate transmission quality across physical media, engineers probe differential pairs with high-speed digital oscilloscopes to generate an <strong>eye diagram</strong> (overlaying thousands of consecutive bit transitions triggered on the clock):</p>
+
+<table>
+<tr><td><strong>Eye Height</strong></td><td>The vertical opening between high and low voltage levels. Represents the channel's <strong>noise margin</strong>. A collapsed eye height indicates severe line attenuation or high contact resistance.</td></tr>
+<tr><td><strong>Eye Width</strong></td><td>The horizontal time opening between rising and falling edges. Represents <strong>timing jitter</strong>. A narrow eye indicates clock instability, Phase-Locked Loop phase noise, or inter-symbol interference (<a href="glossary/i/isi.html">ISI</a>).</td></tr>
+<tr><td><strong>Eye Mask Violations</strong></td><td>Standards define a geometric diamond mask in the center of the eye. If signal ringing, overshoot, or impedance reflections cross into the mask, bit decoding errors are guaranteed.</td></tr>
+</table>
+
+<h3>Why Tamlinux chose this</h3>
+
+<p>Understanding transmission line impedance and optical physical layers directly impacts Tamlinux system deployment. From selecting low-loss twinaxial Direct Attach Copper (DAC) cables for 10GbE server interlinks to diagnosing Wi-Fi beacon losses on congested RF channels, hardware maintenance requires knowing the physical constraints of signals. Tamlinux tools expose physical link metrics through unified sysfs interfaces, giving engineers instant access to real-time transceiver health data.</p>
+
+<h3>Edge cases and failure modes</h3>
+
+<ul>
+<li><strong>Optical Receiver Saturation:</strong> Connecting a high-power long-range optical transceiver (e.g. 40 km optics with +3 dBm output) directly into a receiver with a short 1-meter patch cord without an inline optical attenuator will overpower the photodiode, causing optical saturation distortion or permanently destroying the receiver semiconductor.</li>
+<li><strong>Skin Effect at High Frequencies:</strong> At gigahertz frequencies, alternating current flows exclusively on the microscopic outer perimeter of a copper conductor (the skin depth is less than 2 micrometers at 1 GHz). This exponentially increases effective AC resistance, causing sharp high-frequency signal attenuation that rounds off square-wave digital edges.</li>
+<li><strong>Dielectric Absorption and Inter-Symbol Interference (ISI):</strong> High-frequency energy absorbed by cheap <a href="glossary/p/pcb.html">PCB</a> laminate materials or cable <a href="glossary/p/pvc.html">PVC</a> insulation delays discharging, causing residual energy from a previous bit to smear into the next bit period.</li>
+</ul>
+
+<h3>Explore</h3>
+
+<p>Inspect raw kernel Wi-Fi link statistics and signal attenuation (<a href="glossary/r/rssi.html">RSSI</a> in dBm) in real time:</p>
+
+
+
+<section class="quiz">
+<h3>Check yourself</h3>
+<p>Decide your answer before you reveal it.</p>
+<details class="q open">
+<summary>What causes signal reflections at the end of an electrical cable, and how does proper termination prevent them?</summary>
+<p>Signal reflections are caused by an impedance discontinuity &mdash; an abrupt change between the cable's characteristic impedance (<code>Z_0</code>) and the load impedance (<code>Z_L</code>) at the connector. When the propagating electromagnetic wave hits a mismatch, boundary conditions dictate that excess energy must reflect back toward the source (<code>Gamma != 0</code>). Placing a terminating resistor equal to <code>Z_0</code> across the line allows the wave to deposit 100% of its energy as heat in the resistor, completely absorbing the pulse with zero reflected wave.</p>
+</details>
+</section>
+
+<h3>Sources</h3>
+
+<ul>
+<li>Bogatin, E. <em>Signal and Power Integrity &mdash; Simplified</em> (3rd ed.). Prentice Hall.</li>
+<li>IEEE Standards Association. <em>IEEE 802.3 Standard for Ethernet</em>.</li>
+<li>Agrawal, G. P. <em>Fiber-Optic Communication Systems</em> (4th ed.). Wiley.</li>
+</ul>
+
+<h3>Improve it</h3>
+
+<p>Contribute physical layer link diagnostics and optical monitoring additions in the public <a href="tamlinux/development/tam.html">tam</a> command repository.</p>
+</section>
+
+<h2>Next</h2><p><a href="networking/communication-protocols.html">Communication protocols, framing, and data rates</a> &mdash; baud rate, <a href="glossary/u/uart.html">UART</a> framing, and flow control.</p>
+<h2>Related</h2><ul><li><a href="hardware/signals/error-detection-and-correction.html">Error detection, correction, and channel reliability</a> &mdash; parity, CRCs, and forward error correction.</li><li><a href="hardware/foundations/circuits-and-power.html">Electrical circuits, semiconductors, and power delivery</a> &mdash; voltage, current loops, and power cables.</li><li><a href="hardware/signals/serial-and-parallel.html">Serial and parallel communication channels</a> &mdash; simplex, half-duplex, and full-duplex architectures.</li><li><a href="tamlinux/components.html">The Tamlinux Ecosystem</a> &mdash; return to the ecosystem overview.</li></ul>
+
+<h2>Sources and further reading</h2>
+<p>See the <a href="bibliography/index.html">bibliography</a> for external sources and background reading.</p>
+</body>
+</html>

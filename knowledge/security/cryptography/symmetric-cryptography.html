@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Symmetric Cryptography and Authenticated Encryption</title>
+<meta name="kind" content="explanation">
+<meta name="skills" content="cryptography.novice, cryptography.learner, cryptography.expert">
+<meta name="topic" content="symmetric-cryptography">
+<meta name="summary" content="Block and stream ciphers, AES and ChaCha20 internals, modes of operation, Galois fields, and AEAD security">
+<meta name="keywords" content="symmetric, aes, chacha20, gcm, poly1305, aead, block cipher, stream cipher, nonce, luks">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="security">
+<meta name="parent" content="security/cryptography/index.html">
+<meta name="prereqs" content="cryptography-foundations">
+<meta name="paths" content="cryptography-and-quantum-safety:2">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="security/index.html">Security</a> / <a href="security/cryptography/index.html">Cryptography</a> / Symmetric Cryptography and Authenticated Encryption</p></nav>
+
+<p>Symmetric cryptography uses one shared key to encrypt and decrypt data, and authenticated modes also prove that the ciphertext was not changed in transit.</p>
+
+<section data-level="novice">
+<h2>Locking and sealing data with one shared key</h2>
+<p><dfn><a href="glossary/s/symmetric-encryption.html">Symmetric encryption</a></dfn> uses the exact same secret key to scramble (encrypt) and unscramble (decrypt) information. Because it relies on fast bitwise operations—shifting, mixing, and adding—it can encrypt gigabytes per second, making it the workhorse behind full-disk encryption, <a href="glossary/w/wi-fi.html">Wi-Fi</a>, and web traffic.</p>
+
+<h3>Why it matters</h3>
+<p>Confidentiality alone is not enough: if an attacker flips a few bits in an encrypted message without being noticed, they could change a bank transfer amount or corrupt a program. Modern symmetric systems therefore pair encryption with a tamper-evident seal so any modification is caught before the data is trusted.</p>
+
+<h3>How to think about it</h3>
+<p>Imagine putting a letter inside a locked steel box (encryption) and wrapping a numbered tamper-evident wax seal around the latch (<a href="glossary/a/authentication.html">authentication</a>). Even if someone shakes or dents the box in transit, the broken seal warns you immediately not to trust what is inside.</p>
+<p>Also, if you encrypt two identical paragraphs with the same key, you must never produce identical scrambled text—otherwise an eavesdropper sees repeating patterns. Adding a fresh one-time starting number called a <strong>nonce</strong> (number used once) ensures that encrypting the same message twice yields completely different ciphertext.</p>
+
+<h3>New words</h3>
+<dl>
+<dt><dfn><a href="glossary/s/symmetric-encryption.html">Symmetric encryption</a></dfn></dt>
+<dd>Scrambling and unscrambling data with the same shared secret key.</dd>
+<dt><dfn><a href="glossary/a/aead.html">AEAD</a></dfn></dt>
+<dd>Authenticated Encryption with Associated Data: locking data and sealing it against tampering in one step.</dd>
+<dt><dfn><a href="glossary/m/mac.html">MAC</a></dfn></dt>
+<dd>Message <a href="glossary/a/authentication.html">Authentication</a> Code: a short tag made with a secret key to prove a message was not altered.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Recognise a key-derivation header</h2>
+<p><strong>Goal:</strong> explain the Salted__ prefix and why encryption alone is not authentication.</p>
+<p><strong>Before you start:</strong> The sandbox is a local model. Command replies here are authored sample output, not readings from your machine. Nothing you type changes your system.</p>
+<h3>Sandbox</h3>
+<tam-sandbox
+  title="Worked example: inspect ciphertext bytes"
+  prompt="you@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="plain"
+  goal="Find the salt marker in sample ciphertext bytes">
+  <tam-fs>
+    <dir name="/home/alex">
+      <file name="clues.txt">0000000 53 61 6c 74 65 64 5f 5f c5 76 5e 0c 91 95 09 3d
+0000020 38 0c 0c 2d 44 97 a2 cc 98 9a 7e ee 7f 62 19 40</file>
+    </dir>
+  </tam-fs>
+    <tam-cmd match="grep Salted clues.txt" goal="true" hint="Try cat clues.txt to see the byte dump.">
+
+    </tam-cmd>
+    <tam-cmd match="od -tx1 -N 32 msg.enc" hint="Sample byte dump; 53 61 6c 74 65 64 5f 5f spells Salted__.">
+      <out>0000000 53 61 6c 74 65 64 5f 5f c5 76 5e 0c 91 95 09 3d</out>
+      <out>0000020 38 0c 0c 2d 44 97 a2 cc 98 9a 7e ee 7f 62 19 40</out>
+    </tam-cmd>
+  <tam-init>Sample ciphertext begins with the ASCII marker Salted__.</tam-init>
+  <tam-hint after="1">Try cat clues.txt to see the byte dump.</tam-hint>
+  <tam-hint after="2">Now try grep 53 clues.txt to find the first byte of S.</tam-hint>
+  <tam-fallback>Try cat clues.txt or grep Salted clues.txt (or type help).</tam-fallback>
+</tam-sandbox>
+<h3>What just happened</h3>
+<p>The first eight bytes spell <code>Salted__</code>, a marker used by the OpenSSL legacy format. The salt andpassphrase feed a key-derivation function; the rest is ciphertext. This byte dump is sample data, not output from your machine.</p>
+<h3>Try it</h3>
+<p>Predict what an attacker can change in unauthenticated CBC ciphertext without knowing the key: some bits may alter plaintext in controlled ways. AEAD modes add a tag so tampering is detected.</p>
+<h3>If it goes wrong</h3>
+<dl>
+<dt>The sandbox does not answer a command</dt><dd>Type <code>help</code> to see the simulated commands, or use the command in the goal exactly as written. Press Esc to close the sandbox.</dd>
+<dt>A file looks empty or missing</dt><dd>Use <code>ls</code> to list the prepared files, then <code>cat clues.txt</code> (or the named file above) to see the exact text.</dd>
+</dl>
+<section class="quiz"><h3>Check yourself</h3>
+<details class="q"><summary><i>What does authenticated encryption add?</i></summary><p>A tag that fails verification if ciphertext or associated data was changed, so confidentiality and integrity travel together.</p></details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2><a href="glossary/c/cipher.html">Cipher</a> constructions, Galois fields, AEAD, and cryptanalysis</h2>
+<p><strong>Reference:</strong> a block cipher <code>E: {0,1}^k × {0,1}^n → {0,1}^n</code> is modeled as a Pseudorandom Permutation (PRP). Security requires that no <a href="glossary/p/ppt.html">PPT</a> adversary can distinguish <code>E_K(·)</code> from a uniform random permutation over <code>{0,1}^n</code>.</p>
+
+<table>
+<tr><th>Primitive</th><th>Structure</th><th>Key / Block / Nonce</th><th>Core Operations</th></tr>
+<tr><td><a href="glossary/a/aes-128.html">AES-128</a> / 256</td><td><a href="glossary/s/spn.html">SPN</a> (10 / 14 rounds)</td><td>128 or 256 / 128 / mode</td><td><code>SubBytes</code> (<code>GF(2^8)</code>), <code>ShiftRows</code>, <code>MixColumns</code>, <code>AddRoundKey</code></td></tr>
+<tr><td>ChaCha20</td><td><a href="glossary/a/arx.html">ARX</a> stream (20 rounds)</td><td>256 / 512 state / 96</td><td>32-bit Modular Add, Rotate, <a href="glossary/x/xor.html">XOR</a> quarter-round</td></tr>
+<tr><td>AES-<a href="glossary/g/gcm.html">GCM</a></td><td>AEAD (<a href="glossary/c/ctr.html">CTR</a> + <a href="glossary/g/ghash.html">GHASH</a>)</td><td>128 or 256 / 128 / 96</td><td>CTR encryption + polynomial MAC in <code>GF(2^128)</code></td></tr>
+<tr><td>ChaCha20-Poly1305</td><td>AEAD (Encrypt-then-MAC)</td><td>256 / stream / 96</td><td>ChaCha20 keystream + Poly1305 mod <code>2^130 - 5</code></td></tr>
+</table>
+
+<h3>How it works: AES, ChaCha20, and AEAD</h3>
+<p><strong>AES (Rijndael) Internals:</strong> AES operates on a 4×4 byte state matrix in the finite field <code>GF(2^8) = 𝔽_2[x] / (x^8 + x^4 + x^3 + x + 1)</code>. Each round applies four layers: (1) <code>SubBytes</code>, the only nonlinear step, computes the multiplicative inverse in <code>GF(2^8)</code> (mapping 0 to 0) followed by an affine map over <code>𝔽_2</code>; (2) <code>ShiftRows</code> cyclically shifts row <code>i</code> left by <code>i</code> bytes; (3) <code>MixColumns</code> multiplies each column by a fixed Maximum Distance Separable (MDS) circulant matrix over <code>GF(2^8)</code> (branch number 5, maximizing diffusion); (4) <code>AddRoundKey</code> XORs the round subkey.</p>
+<p><strong>ChaCha20 ARX Design:</strong> Rather than S-boxes (which risk cache-timing side channels in software without <a href="glossary/a/aes-ni.html">AES-NI</a>), ChaCha20 initializes a 4×4 matrix of 32-bit words (constants <code>"expand 32-byte k"</code>, 256-bit key, 32-bit block counter, 96-bit nonce) and applies 20 rounds (10 column + 10 diagonal) of quarter-rounds using only <code>a += b; d ^= a; d &lt;&lt;&lt;= 16</code> and similar Add-Rotate-XOR steps. Every operation runs in constant time on general-purpose <a href="glossary/c/cpu.html">CPUs</a>.</p>
+<p><strong>GCM and Poly1305 Authentication:</strong> AES-GCM encrypts plaintext with <a href="glossary/a/aes-ctr.html">AES-CTR</a> starting at counter 2, then computes <code>GHASH(H, AAD, C)</code> where <code>H = E_K(0^128)</code> by evaluating a polynomial <code>∑ X_i · H^i</code> in <code>GF(2^128)</code> (irreducible polynomial <code>x^128 + x^7 + x^2 + x + 1</code>) and XORing <code>E_K(nonce || 1)</code>. ChaCha20-Poly1305 derives a one-time Poly1305 key from ChaCha20 block 0 and evaluates a polynomial modulo the prime <code>2^130 - 5</code> over blocks of AAD and ciphertext.</p>
+<p><strong>Cryptanalysis Foundations:</strong> <em>Differential cryptanalysis</em> (Biham–Shamir) tracks how input XOR differences <code>ΔX</code> propagate to output differences <code>ΔY</code> with high probability across rounds; <em>linear cryptanalysis</em> (Matsui) finds high-bias linear approximations <code>(α · P) ⊕ (β · C) = (γ · K)</code>. Wide-trail design in AES bounds the minimum number of active S-boxes across any 4-round trail to 25, defeating both attacks.</p>
+
+<h3>Edge cases and failure modes</h3>
+<ul>
+<li><strong>Nonce reuse in CTR/GCM/ChaCha20:</strong> Encrypting two messages under the same <code>(Key, Nonce)</code> immediately leaks <code>C_1 ⊕ C_2 = P_1 ⊕ P_2</code>. Worse, in AES-GCM, nonce reuse lets an attacker recover the GHASH authentication key <code>H</code> via polynomial root-finding in <code>GF(2^128)</code> (Joux's Forbidden Attack), forging arbitrary future tags. Use random 192-bit nonces (XChaCha20) or AES-GCM-SIV when nonce uniqueness cannot be guaranteed.</li>
+<li><strong>Cache-timing attacks on table-based AES:</strong> Software T-table implementations index <a href="glossary/r/ram.html">RAM</a> by secret-dependent bytes, leaking AES keys across shared <a href="glossary/c/cpu.html">CPU</a> caches (Bernstein 2005). Production systems must use hardware instructions (AES-NI / ARMv8 Crypto) or constant-time bit-sliced / ARX designs.</li>
+</ul>
+
+
+
+<h3>Sources</h3>
+<ul>
+<li><cite data-ref="katz-lindell"><a href="bibliography/katz-lindell.html">Introduction to Modern Cryptography</a></cite> (Chapters 4–6: Block ciphers, modes, AEAD).</li>
+<li><cite data-ref="boneh-shoup"><a href="bibliography/boneh-shoup.html">A Graduate Course in Applied Cryptography</a></cite> (Chapters 3–4, 8–9: AES, ChaCha20, GHASH, Poly1305).</li>
+</ul>
+</section>
+
+<h2>Related reading</h2>
+<ul>
+<li><a href="security/cryptography/cryptography-foundations.html">Foundations of Cryptography</a></li>
+<li><a href="glossary/a/aes-256.html">AES-256</a></li>
+<li><a href="glossary/p/pbkdf2.html">PBKDF2</a></li>
+<li><a href="glossary/c/cbc.html">CBC</a></li>
+<li><a href="glossary/a/ascii.html">ASCII</a></li>
+<li><a href="glossary/l/luks2.html">LUKS2</a></li>
+<li><a href="glossary/e/ecb.html">ECB</a></li>
+<li><a href="security/practice/disk-encryption.html">LUKS2</a></li>
+<li><a href="glossary/t/tls.html">TLS</a></li>
+<li><a href="glossary/a/aad.html">AAD</a></li>
+</ul>
+
+
+</body>
+</html>

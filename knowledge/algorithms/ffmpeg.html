@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>FFmpeg and media processing</title>
+<meta name="kind" content="explanation">
+<meta name="skills" content="algorithms.novice, algorithms.learner, algorithms.expert">
+<meta name="topic" content="ffmpeg-and-media-processing">
+<meta name="summary" content="Learn what FFmpeg is, how it processes audio and video through codecs and filters, and where signal-processing algorithms fit in.">
+<meta name="keywords" content="ffmpeg, ffprobe, codec, container, filter, transcode, audio, video, media processing">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="systems">
+<meta name="parent" content="algorithms/index.html">
+<meta name="prereqs" content="fast-fourier-transform">
+<meta name="paths" content="algorithms:3">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="systems/index.html">Systems and computing</a> / <a href="algorithms/index.html">Important algorithms for modern computing</a> / FFmpeg and media processing</p></nav>
+
+<p>FFmpeg is a toolkit for audio and video files. It can inspect a file, change its codecs, filter a picture, or send media onward.</p>
+
+<section data-level="novice">
+<h2>What FFmpeg works with</h2>
+<p><a href="glossary/f/ffmpeg.html">FFmpeg</a> reads and writes media files. A container such as MP4 holds streams; a codec such as H.264 or MP3 encodes those streams; a filter changes them on the way.</p>
+<h3>Why it matters</h3>
+<p>One tool can answer basic questions about a file, extract its audio, shrink its picture, or prepare a stream for playback. Knowing which job you want helps you pick the right option.</p>
+<h3>How to think about it</h3>
+<p>Think of a packed lunch. The container is the box, the codecs are the recipes used for each item, and filters are the small changes you make before packing it again.</p>
+</section>
+
+<section data-level="learner">
+<h2>Inspect, then choose an operation</h2>
+<p><strong>Goal:</strong> read a sample probe report and predict what two common FFmpeg options do.</p>
+<tam-sandbox
+  title="Try it: read a media report"
+  prompt="you@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="flags"
+  goal="Extract audio from the sample video">
+  <tam-fs>
+<dir name="/home/alex"></dir>
+  </tam-fs>
+    <tam-cmd match="ffprobe -hide_banner -i input.mp4" hint="Two streams: one video, one audio. -vn will drop the video stream.">
+      <out>Input #0, mov,mp4 from input.mp4</out>
+      <out>Duration: 00:00:10.00, bitrate: 1200 kb/s</out>
+      <out>Stream 0:0 Video: h264, 1280x720, 30 fps</out>
+      <out>Stream 0:1 Audio: aac, 48000 Hz, stereo</out>
+    </tam-cmd>
+    <tam-cmd match="ffmpeg -hide_banner -i input.mp4 -vn -c:a mp3 output.mp3" goal="true" hint="Correct: -vn means no video, and -c:a mp3 chooses the audio codec.">
+      <out>Sample: decoded the AAC stream and wrote output.mp3 as MP3</out>
+    </tam-cmd>
+    <tam-cmd match="ffmpeg -hide_banner -i input.mp4 -vf &quot;scale=640:-1&quot; -c:a copy output-small.mp4" hint="A filter changes the picture; copy passes the audio bytes through.">
+      <out>Sample: scaled video to 640 px wide</out>
+      <out>Sample: copied audio without re-encoding</out>
+    </tam-cmd>
+  <tam-init>Try: ffprobe -hide_banner -i input.mp4</tam-init>
+  <tam-hint after="1">Next: ffmpeg -hide_banner -i input.mp4 -vn -c:a mp3 output.mp3</tam-hint>
+  <tam-hint after="2">The -vf flag applies a video filter; -c:a copy avoids audio work.</tam-hint>
+  <tam-fallback>Try ffprobe -hide_banner -i input.mp4 (or type help).</tam-fallback>
+</tam-sandbox>
+
+<h3>What just happened</h3>
+<p>The probe report lists streams inside one container. <code>-vn</code> drops video, <code>-c:a mp3</code> re-encodes audio, and <code>-c:a copy</code> keeps the original audio stream. Every line shown here is authored sample output: the sandbox cannot inspect your media files.</p>
+<h3>Try it</h3>
+<p>Before running the third <a href="glossary/c/command.html">command</a>, predict which part changes: the picture size or the audio codec. The sample output shows that only the video is scaled.</p>
+<h3>If it goes wrong</h3>
+<dl>
+<dt>The sandbox says the command is unavailable.</dt><dd>Only the exact sample commands above are scripted. Type help, or repeat one of the printed commands.</dd>
+<dt>I expected a real file to appear.</dt><dd>No media is written. The output is a short sample so you can reason about the flags.</dd>
+</dl>
+<section class="quiz">
+<h3>Check yourself</h3>
+<p>Decide your answer before you reveal it.</p>
+<details class="q">
+<summary><i>What does -vn do?</i></summary>
+<p>It disables video output, leaving the audio stream for the next step.</p>
+</details>
+<details class="q">
+<summary><i>Why use -c:a copy when scaling video?</i></summary>
+<p>The audio stream is already usable, so copying avoids a second lossy encode and saves work.</p>
+</details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>Reference: streams, filters and cost</h2>
+<h3>Reference</h3>
+<table>
+<tr><th>Option</th><th>Meaning</th><th>Effect</th></tr>
+<tr><td><code>-i</code></td><td>Input file or URL</td><td>Adds a source stream set</td></tr>
+<tr><td><code>-map</code></td><td>Stream selection</td><td>Chooses which streams reach the output</td></tr>
+<tr><td><code>-c:v</code> / <code>-c:a</code></td><td>Video/audio codec</td><td>Selects an encoder or decoder</td></tr>
+<tr><td><code>-vf</code> / <code>-af</code></td><td>Filter graph</td><td>Transforms video or audio frames</td></tr>
+</table>
+<h3>How it works</h3>
+<p>FFmpeg builds a pipeline of demuxer, decoders, filters, encoders and muxer. Re-encoding costs <a href="glossary/c/cpu.html">CPU</a> time and may lose quality; stream copy preserves compressed bytes but only works when the target container accepts them.</p>
+<h3>Edge cases and failure modes</h3>
+<ul>
+<li>Filter graphs change frame timing; timestamps may need repair.</li>
+<li>Some codecs cannot be copied into every container.</li>
+<li>Hardware encoders vary by machine and driver.</li>
+<li>Spectrum and statistics filters depend on windowing and colour settings.</li>
+</ul>
+<h3>Sources</h3>
+<p><a href="https://ffmpeg.org/ffmpeg.html">ffmpeg documentation</a>; <a href="https://ffmpeg.org/ffprobe.html">ffprobe documentation</a>; <a href="https://ffmpeg.org/documentation.html">FFmpeg documentation index</a>.</p>
+
+<h3>Related reading</h3>
+<p>Follow these links for definitions, sources and onward steps: <a href="algorithms/fast-fourier-transform.html">Fast Fourier Transform</a>, <a href="algorithms/sorting-algorithms.html">Sorting algorithms</a>, <a href="paths/algorithms.html">Important algorithms for modern computing</a>.</p>
+</section>
+
+<h2>Where next</h2>
+<ul>
+<li><a href="algorithms/fast-fourier-transform.html">Fast Fourier Transform</a> &mdash; revisit the transform behind many signal-processing ideas.</li>
+<li><a href="algorithms/sorting-algorithms.html">Sorting algorithms</a> &mdash; continue the series with ordering data.</li>
+<li><a href="paths/algorithms.html">Important algorithms for modern computing</a> &mdash; follow the full series.</li>
+</ul>
+</body>
+</html>

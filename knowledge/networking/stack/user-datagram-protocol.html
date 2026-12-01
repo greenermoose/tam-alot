@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>User Datagram Protocol</title>
+<meta name="kind" content="explanation">
+<meta name="skills" content="networking.novice, networking.learner, networking.expert">
+<meta name="topic" content="user-datagram-protocol">
+<meta name="summary" content="Understand how UDP sends independent messages without a connection, and why applications such as DNS and mDNS choose it">
+<meta name="keywords" content="udp, user datagram protocol, datagram, connectionless, port 53, 5353, dns, mdns, checksum, ss -uln">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="networking">
+<meta name="parent" content="networking/stack/index.html">
+<meta name="prereqs" content="ports-and-sockets, the-internet-protocol-stack">
+<meta name="paths" content="internet-protocol-stack:5">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="networking/index.html">Networking</a> / <a href="networking/stack/index.html">Internet protocol stack</a> / User Datagram Protocol</p></nav>
+
+<p>UDP sends independent datagrams without setting up a connection, which suits small questions and live media where a fresh message matters more than a delayed one.</p>
+
+<section data-level="novice">
+<h2>What is UDP?</h2>
+<p>UDP is a set of rules for sending a single message to another program. Each message carries its own destination, so nothing has to be set up beforehand. UDP does not check that the message arrived and does not resend it; the program using UDP decides what to do if a reply never comes.</p>
+<h3>Why it matters</h3>
+<p>Some jobs are short enough that setting up a reliable conversation would cost more than simply asking again. Looking up a name is like that: you send one question and usually get one answer. Skipping the setup makes the exchange faster and uses less network traffic.</p>
+<h3>How to think about it</h3>
+<p>Think of a postcard compared with a phone call. A postcard is quick to write and send, but it can be lost, and you do not know it arrived unless someone writes back. A phone call takes time to set up, but both people know the other is there. UDP is the postcard; <a href="glossary/t/tcp.html">TCP</a> is the phone call.</p>
+<h3>New words</h3>
+<dl>
+<dt><a href="glossary/u/udp.html">UDP (User Datagram Protocol)</a></dt>
+<dd>A transport protocol that sends independent messages without a connection.</dd>
+<dt><a href="glossary/p/packet.html">Datagram</a></dt>
+<dd>A self-contained message that carries its own addressing information.</dd>
+<dt><a href="glossary/p/port.html">Port</a></dt>
+<dd>A number that picks the program that should receive a message.</dd>
+<dt><a href="glossary/c/checksum.html">Checksum</a></dt>
+<dd>A short value that lets the receiver notice damaged data.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Find a datagram service in sample output</h2>
+<p><strong>Goal:</strong> identify the mDNS and DNS ports in sample UDP socket records.</p>
+<p><strong>Before you start:</strong> The sandbox is a local model. <a href="glossary/c/command.html">Command</a> replies here are authored sample output, not readings from your machine. Nothing you type changes your system.</p>
+<h3>Sandbox</h3>
+<tam-sandbox
+  title="Worked example: read UDP sockets"
+  prompt="you@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="flags"
+  goal="Find port 5353 in sample UDP output">
+  <tam-fs>
+    <dir name="/home/alex">
+    </dir>
+  </tam-fs>
+    <tam-cmd match="ss -uln" goal="true" hint="Port 53 is DNS and 5353 is mDNS in this sample.">
+      <out>State  Recv-Q Send-Q Local Address:Port  Peer Address:Port</out>
+      <out>UNCONN 0      0      127.0.0.53:53     0.0.0.0:*</out>
+      <out>UNCONN 0      0      0.0.0.0:5353     0.0.0.0:*</out>
+      <out>UNCONN 0      0      [::]:5353        [::]:*</out>
+    </tam-cmd>
+    <tam-cmd match="ss -ulnp" hint="The p form would also show the process when permissions allow it.">
+      <out>State  Recv-Q Send-Q Local Address:Port  Peer Address:Port Process</out>
+      <out>UNCONN 0      0      127.0.0.53:53     0.0.0.0:*</out>
+      <out>UNCONN 0      0      0.0.0.0:5353     0.0.0.0:*</out>
+    </tam-cmd>
+  <tam-init>Sample UDP sockets: DNS on 53, mDNS on 5353.</tam-init>
+  <tam-hint after="1">Try ss -uln to see the datagram sockets.</tam-hint>
+  <tam-hint after="2">Now try ss -ulnp for the process-aware form.</tam-hint>
+  <tam-fallback>Try ss -uln or ss -ulnp (or type help).</tam-fallback>
+</tam-sandbox>
+<h3>What just happened</h3>
+<p>The sample shows UDP sockets for DNS on port 53 and multicast DNS on port 5353. <code>UNCONN</code> reflects that UDP does not establish a connection first. Both replies are authored sample output.</p>
+<h3>Try it</h3>
+<p>Predict what a dropped UDP datagram looks like to the sender: without an acknowledgement, the sender does not know from UDP alone. On a real machine the same command lists current sockets.</p>
+<h3>If it goes wrong</h3>
+<dl>
+<dt>The sandbox does not answer a command</dt><dd>Type <code>help</code> to see the simulated commands, or use the command in the goal exactly as written. Press Esc to close the sandbox.</dd>
+<dt>A file looks empty or missing</dt><dd>Use <code>ls</code> to list the prepared files, then <code>cat clues.txt</code> (or the named file above) to see the exact text.</dd>
+</dl>
+<section class="quiz"><h3>Check yourself</h3>
+<details class="q"><summary><i>Why do DNS and mDNS often use UDP?</i></summary><p>A small question and answer fit in one datagram, avoiding the setup cost of a TCP connection.</p></details>
+</section>
+</section>
+
+<section data-level="expert">
+<h3>Reference</h3>
+<table>
+<tr><th>Field</th><th>Size</th><th>Meaning</th></tr>
+<tr><td>Source port</td><td>16 bits</td><td>Endpoint that sent the datagram, used for replies</td></tr>
+<tr><td>Destination port</td><td>16 bits</td><td>Endpoint that should receive it</td></tr>
+<tr><td>Length</td><td>16 bits</td><td>Length of the UDP header and data in bytes</td></tr>
+<tr><td>Checksum</td><td>16 bits</td><td>Covers a pseudo-header, the UDP header and the data; optional in <a href="glossary/i/ipv4.html">IPv4</a>, required in <a href="glossary/i/ipv6.html">IPv6</a></td></tr>
+</table>
+<p>The eight-byte header is the entire transport overhead. There are no sequence numbers, acknowledgements, window fields or connection states.</p>
+<h3>How it works</h3>
+<p>UDP is specified in <a href="glossary/r/rfc.html">RFC</a> 768. A program creates a socket, binds an address and port if it expects replies, and sends each datagram with <code>sendto(2)</code>. The kernel adds the UDP header and hands the result to the internet layer. On receipt, the kernel looks up the destination address and port, verifies the checksum when it is present, and places the datagram in the socket's queue. Message boundaries survive: one send produces one datagram, and one receive returns one whole datagram, provided the <a href="glossary/b/buffer.html">buffer</a> is large enough.</p>
+<p>Because there is no handshake, a UDP sender can transmit immediately. Because there is no retransmission, correctness belongs to the application: DNS retries a question and falls back to TCP when an answer is too large; multicast DNS repeats announcements; real-time media simply accepts some loss; <a href="glossary/q/quic.html">QUIC</a> builds its own reliability over UDP.</p>
+<h3>Advanced usage</h3>
+
+
+<h3>Edge cases</h3>
+<ul>
+<li>A receive buffer that is smaller than the datagram truncates it. The application must notice the truncation flag and use a larger buffer.</li>
+<li>A large UDP datagram is fragmented at the internet layer. Losing one fragment loses the whole datagram, so applications keep datagrams small.</li>
+<li>A service that answers a small request with a much larger reply can be used for reflection attacks. Good implementations rate-limit or verify the source.</li>
+<li>An unconnected UDP socket accepts datagrams from any source. An application that cares who sent a message must authenticate it at its own layer.</li>
+<li>A path that drops UDP entirely breaks name lookup and local discovery even though TCP connections still work; test with <code>dig</code> rather than a browser.</li>
+</ul>
+
+<h3>Sources</h3>
+<p><cite data-ref="rfc768"><a href="bibliography/rfc768.html">RFC 768</a></cite>, <a href="man:ss(8)">ss(8)</a>, <a href="man:udp(7)">udp(7)</a> and <a href="man:sendto(2)">sendto(2)</a>.</p>
+</section>
+
+<h2>Related reading</h2>
+<ul>
+<li><a href="glossary/d/dns.html">DNS</a></li>
+<li><a href="glossary/a/avahi.html">Avahi</a></li>
+<li><a href="networking/setup/name-resolution.html">Name resolution</a></li>
+<li><a href="networking/services/avahi-and-zeroconf.html">Avahi and Zeroconf</a></li>
+</ul>
+
+
+
+<h2>Where next</h2>
+<ul>
+<li><a href="networking/stack/from-packets-to-applications.html">From packets to applications</a> &mdash; follow one web request through every layer.</li>
+<li><a href="networking/stack/transmission-control-protocol.html">Transmission Control Protocol</a> &mdash; compare the connection-oriented alternative.</li>
+</ul>
+</body>
+</html>

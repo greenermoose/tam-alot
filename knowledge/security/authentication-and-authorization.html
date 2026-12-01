@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Authentication, Authorization, and Linux Access Control</title>
+<meta name="kind" content="explanation">
+<meta name="skills" content="security.novice, security.learner, security.expert">
+<meta name="topic" content="authentication-and-authorization">
+<meta name="summary" content="How systems verify identity (passwords, Argon2id, FIDO2, PAM) and enforce access with DAC, MAC, RBAC, ABAC, ReBAC, UIDs, capabilities, seccomp and namespaces.">
+<meta name="keywords" content="authentication, authorization, authn, authz, pam, argon2id, dac, mac, rbac, abac, rebac, capabilities, seccomp, user namespaces, polkit">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="security">
+<meta name="parent" content="security/index.html">
+<meta name="paths" content="security-protocols-and-access-control:3">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="security/index.html">Security</a> / Authentication, Authorization, and Linux Access Control</p></nav>
+
+<p>Authentication answers who you are; authorization answers what you may do. Linux combines account records, PAM, capabilities and policy checks to enforce both.</p>
+
+<section data-level="novice">
+<h2>Who you are vs. what you are allowed to do</h2>
+<p>Every security check has two separate halves that are easy to mix up:</p>
+<table>
+<tr><td><strong>Authentication (AuthN)</strong></td><td>proving who you are—like showing a photo ID or tapping a badge at a building entrance.</td></tr>
+<tr><td><strong>Authorization (AuthZ)</strong></td><td>checking what that proven identity is allowed to do—like whether your badge opens only your office floor or also the server room.</td></tr>
+</table>
+<p>Computers usually check your identity using one or more of three kinds of proof, often called <strong>factors</strong>:</p>
+<ol>
+<li><strong>Something you know:</strong> a password or PIN.</li>
+<li><strong>Something you have:</strong> a physical <a href="glossary/u/usb.html">USB</a> security key or a phone holding a secret key.</li>
+<li><strong>Something you are:</strong> a fingerprint or face scan.</li>
+</ol>
+<p>Using two different kinds together—such as a password plus a USB key—is called multi-factor <a href="glossary/a/authentication.html">authentication</a> (<a href="glossary/m/mfa.html">MFA</a>), because stealing just one factor is no longer enough to impersonate you.</p>
+
+<h3>Why it matters</h3>
+<p>If an app checks who you are but forgets to check what you are allowed to do, any logged-in user can read someone else's private files. Both halves must work together on every request.</p>
+
+<h3>How to think about it</h3>
+<p>Even inside your own laptop, programs run as different workers with different badges. Your web browser does not need the master key to overwrite system files; keeping authentication and authorization distinct lets the operating system confine each program to its own workspace.</p>
+
+<h3>New words</h3>
+<dl>
+<dt><dfn><a href="glossary/a/authorization.html">Authorization</a></dfn></dt>
+<dd>Deciding whether an authenticated user or program is permitted to perform an action on a resource.</dd>
+<dt><dfn><a href="glossary/p/pam.html">PAM</a></dfn></dt>
+<dd>Pluggable Authentication Modules, the Linux framework that lets login, <code>sudo</code>, and lock screens share password, fingerprint, and hardware-key checks.</dd>
+<dt><dfn><a href="glossary/d/dac.html">Discretionary Access Control (DAC)</a></dfn></dt>
+<dd>An access model where the owner of a file decides who may read, change, or run it.</dd>
+<dt><dfn><a href="glossary/m/mac-access-control.html">Mandatory Access Control (MAC)</a></dfn></dt>
+<dd>System-wide rules enforced by the operating system that even a file's owner cannot override.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Read a sample credential record</h2>
+<p><strong>Goal:</strong> name the UID, effective capabilities and no-new-privileges flag in sample process data.</p>
+<p><strong>Before you start:</strong> The sandbox is a local model. <a href="glossary/c/command.html">Command</a> replies here are authored sample output, not readings from your machine. Nothing you type changes your system.</p>
+<h3>Sandbox</h3>
+<tam-sandbox
+  title="Worked example: inspect process credentials"
+  prompt="you@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="flags"
+  goal="Find NoNewPrivs in the sample process status">
+  <tam-fs>
+    <dir name="/home/alex">
+    </dir>
+  </tam-fs>
+    <tam-cmd match="grep -E &#x27;^(Uid|Gid|NoNewPrivs|Seccomp|CapEff):&#x27; /proc/self/status" goal="true" hint="These fields describe one process’s identity and restrictions.">
+      <out>Uid:    1000  1000  1000  1000</out>
+      <out>Gid:    1000  1000  1000  1000</out>
+      <out>CapEff: 0000000000000000</out>
+      <out>NoNewPrivs: 1</out>
+      <out>Seccomp: 2</out>
+    </tam-cmd>
+    <tam-cmd match="ls -la /etc/pam.d" hint="PAM stacks live in /etc/pam.d; this is a shortened sample listing.">
+      <out>total 8</out>
+      <out>drwxr-xr-x 2 root root 4096 .</out>
+      <out>-rw-r--r-- 1 root root  234 login</out>
+      <out>-rw-r--r-- 1 root root  222 sudo</out>
+    </tam-cmd>
+    <tam-cmd match="capsh --print" hint="Sample capability summary; it is not a reading from your machine.">
+      <out>Current: =</out>
+      <out>Bounding set =</out>
+      <out>Securebits: 00/0x0/1'b0 (no-new-privs=1)</out>
+    </tam-cmd>
+  <tam-init>Sample credentials: UID 1000, CapEff 0, NoNewPrivs 1.</tam-init>
+  <tam-hint after="1">Try the grep command on /proc/self/status first.</tam-hint>
+  <tam-hint after="2">Now try capsh --print for the capability view.</tam-hint>
+  <tam-fallback>Try grep -E ... /proc/self/status, capsh --print or ls -la /etc/pam.d (or type help).</tam-fallback>
+</tam-sandbox>
+<h3>What just happened</h3>
+<p>The sample status shows four UID values: real, effective, saved and filesystem. <code>NoNewPrivs</code> and <code>Seccomp</code> restrict what the process may do even if code tries to gain privileges. These are authored sample values.</p>
+<h3>Try it</h3>
+<p>Use the expert section to connect these fields to PAM and Polkit. On a real machine capabilities vary by process, and a root process can have a non-empty effective set.</p>
+<h3>If it goes wrong</h3>
+<dl>
+<dt>The sandbox does not answer a command</dt><dd>Type <code>help</code> to see the simulated commands, or use the command in the goal exactly as written. Press Esc to close the sandbox.</dd>
+<dt>A file looks empty or missing</dt><dd>Use <code>ls</code> to list the prepared files, then <code>cat clues.txt</code> (or the named file above) to see the exact text.</dd>
+</dl>
+<section class="quiz"><h3>Check yourself</h3>
+<details class="q"><summary><i>What is the difference between authentication and authorization?</i></summary><p>Authentication establishes an identity; authorization decides which actions that identity may perform.</p></details>
+</section>
+</section>
+
+<section data-level="expert">
+<h3>Reference: credential storage and password KDFs</h3>
+<p>Local password authentication never stores plaintext passwords. Modern Linux <code>/etc/shadow</code> entries use memory-hard key derivation functions—principally <strong>Argon2id</strong> (<a href="glossary/r/rfc.html">RFC</a> 9106, winner of the Password Hashing Competition) or <strong>yescrypt</strong>—parameterized by memory cost <code>m</code>, time cost <code>t</code>, and parallelism <code>p</code> alongside a per-user 128-bit random salt. Memory hardness forces <a href="glossary/g/gpu.html">GPU</a>/<a href="glossary/a/asic.html">ASIC</a> brute-force crackers to pay <a href="glossary/d/dram.html">DRAM</a> bandwidth and area costs rather than only <a href="glossary/a/alu.html">ALU</a> cycles. Verification must compare derived digests in constant time to avoid timing side channels.</p>
+
+<h3>How it works: PAM, Polkit, Linux UIDs, capabilities, seccomp-bpf, and user namespaces</h3>
+<p><strong>PAM state machine:</strong> <code>libpam</code> evaluates four independent stacks per service—<code>auth</code> (verify identity and set credentials), <code>account</code> (expiry, time, host restrictions), <code>session</code> (audit, keyring, mount setup/teardown), and <code>password</code> (token updates). Control flags (<code>required</code>, <code>requisite</code>, <code>sufficient</code>, <code>optional</code>, or bracketed jump syntax <code>[success=1 default=ignore]</code>) compose short-circuiting boolean pipelines. Note that a <code>sufficient</code> hardware module (<code>pam_fprintd</code> or <code>pam_u2f</code>) placed before <code>pam_unix</code> lets hardware touch satisfy <code>auth</code> while preserving password fallback.</p>
+<p><strong>Polkit:</strong> unprivileged desktop clients talk over <a href="glossary/d/d-bus.html">D-Bus</a> to privileged system daemons (<code>systemd-logind</code>, <code>NetworkManager</code>, <code>udisks2</code>). Rather than running the <a href="glossary/u/ui.html">UI</a> as root, the daemon queries <code>polkitd</code> with an action ID and subject <a href="glossary/p/pid.html">PID</a>/UID; <code>polkitd</code> evaluates JavaScript/rule policies (<code>/etc/polkit-1/rules.d/</code>) and, when interactive authorization is required, delegates credential verification to a local Polkit authentication agent via PAM.</p>
+<p><strong>Linux kernel credential model (<code>struct cred</code>):</strong> every task carries four UID/<a href="glossary/g/gid.html">GID</a> tuples: real (<code>uid</code>, who owns the process), effective (<code>euid</code>, checked by most permission checks), saved set-user-ID (<code>suid</code>, allowing temporary privilege drop and re-acquire), and filesystem (<code>fsuid</code>, used for <a href="glossary/v/vfs.html">VFS</a> checks by file servers). On <code>execve()</code> of a setuid binary or file with filesystem capabilities (<code>security.capability</code> xattr), the kernel computes new capability sets <code>P'</code> from permitted, inheritable, effective, bounding, and ambient bitmasks unless <code>PR_SET_NO_NEW_PRIVS</code> is set (which irreversibly blocks privilege gain across <code>execve()</code>, enabling unprivileged sandboxes).</p>
+<p><strong>Syscall filtering and namespaces:</strong> <code>seccomp-bpf</code> attaches a classic BPF bytecode filter to a task that inspects <code>seccomp_data</code> (syscall number, architecture, scalar arguments—never dereferenced pointers, avoiding <a href="glossary/t/toctou.html">TOCTOU</a> in the filter) and returns <code>SECCOMP_RET_ALLOW</code>, <code>ERRNO</code>, <code>TRAP</code>, or <code>KILL_PROCESS</code>. <strong>User namespaces</strong> (<code>CLONE_NEWUSER</code>) map an unprivileged outer UID to UID 0 inside a namespace so containers can hold namespaced capabilities without gaining host privileges—though exposing new kernel attack surface (<code>ioctl</code>, netfilter, overlayfs) inside user namespaces remains a major privilege-escalation vector.</p>
+
+<h3>Edge cases and open research problems</h3>
+<dl>
+<dt><a href="glossary/o/oauth.html">OAuth</a> 2.0 / <a href="glossary/o/oidc.html">OIDC</a> and ReBAC vs. confused deputies</dt>
+<dd>Distributed authorization separates Identity Providers (IdP) issuing signed JWTs/OIDC tokens from Policy Decision Points (<a href="glossary/o/opa.html">OPA</a>/Rego, Cedar, Zanzibar ReBAC). Subtle failure modes include token-audience confusion, algorithm confusion (<code>alg=none</code> or <a href="glossary/h/hs256.html">HS256</a>/<a href="glossary/r/rs256.html">RS256</a> key confusion), and stale revocation caches violating complete mediation.</dd>
+<dt><a href="glossary/c/capability.html">Capability</a>-based vs. ambient-authority OS designs</dt>
+<dd>POSIX ambient authority ties rights to a global UID namespace, making fine-grained sandboxing awkward. Object-capability systems (Capsicum, seL4, <a href="glossary/w/wasi.html">WASI</a> preview 2) bind rights to unforgeable handles, eliminating whole classes of path-traversal and confused-deputy bugs.</dd>
+<dt>Kernel attack surface in unprivileged sandboxes</dt>
+<dd>Features designed to harden apps (user namespaces, eBPF, io_uring) repeatedly introduce kernel memory-corruption bugs reachable by unprivileged processes, driving research into Rust-in-Linux, syscall-surface minimization, and formal verification of access-control hooks (LSMs).</dd>
+</dl>
+
+<details class="q open">
+<summary>Research frontier: How can distributed authorization systems (Zanzibar/ReBAC, Cedar) guarantee low-latency complete mediation without stale-cache privilege escalation?</summary>
+<p>Global replication introduces consistency windows where a revoked permission remains cached at a regional <a href="glossary/p/pdp.html">PDP</a>. Zanzibar's "zookie" causality tokens bound staleness to at-least-as-fresh-as-write timestamps, while ongoing research explores formal policy verification (<a href="glossary/s/smt.html">SMT</a>-backed analysis in Cedar) and cryptographic capability tokens (Macaroons, Biscuits) that support offline attenuation.</p>
+</details>
+
+<h3>Sources</h3>
+<ul>
+<li><cite data-ref="linux-api"><a href="bibliography/linux-api.html">Linux man-pages</a></cite> &mdash; <code>credentials(7)</code>, <code>capabilities(7)</code>, <code>user_namespaces(7)</code>, <code>seccomp(2)</code>, and <code>pam(8)</code>.</li>
+<li><cite data-ref="saltzer-schroeder"><a href="bibliography/saltzer-schroeder.html">Saltzer &amp; Schroeder (1975)</a></cite> &mdash; The Protection of Information in Computer Systems.</li>
+</ul>
+</section>
+
+<h2>Related reading</h2>
+<ul>
+<li><a href="glossary/b/bus.html">Bus</a></li>
+<li><a href="glossary/p/polkit.html">Polkit</a></li>
+<li><a href="glossary/p/posix.html">POSIX</a></li>
+<li><a href="glossary/r/rbac.html">RBAC</a></li>
+<li><a href="glossary/a/abac.html">ABAC</a></li>
+<li><a href="glossary/u/uid.html">UID</a></li>
+</ul>
+
+
+
+<h2>Next</h2><p><a href="security/permissions.html">Understanding file permissions</a> &mdash; Step 4 on the Security Protocols and Access Control path.</p>
+<h2>Related</h2><ul><li><a href="security/hardware-authentication.html">Hardware Security and Privilege Management</a> &mdash; Step 5 on the path.</li><li><a href="paths/security-protocols-and-access-control.html?level=1">Security Protocols and Access Control path</a> &mdash; full learning sequence.</li></ul>
+</body>
+</html>

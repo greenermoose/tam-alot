@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Object files, static libraries, and compilation stages</title>
+<meta name="kind" content="tutorial">
+<meta name="skills" content="contributing.novice, contributing.learner, contributing.expert">
+<meta name="topic" content="object-files">
+<meta name="summary" content="Understanding C source files, compiled object files (.o), and static library archives (.a)">
+<meta name="keywords" content="object files, static libraries, archives, compilation, gcc, ar, nm, libtam, linking, c">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="programming">
+<meta name="parent" content="programming/c/index.html">
+<meta name="prereqs" content="c11">
+<meta name="paths" content="c11-systems:2">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="programming/index.html">Programming</a> / <a href="programming/c/index.html">C and native toolchains</a> / Object files, static libraries, and compilation stages</p></nav>
+
+<p>A compiler does not turn source straight into a finished program. It first makes object <a href="glossary/f/file.html">files</a>, then a linker combines them with libraries.</p>
+
+<section data-level="novice">
+<h2>From pages to a bound book</h2>
+<p>A <a href="glossary/c/compiler.html">compiler</a> translates each C source file into an object file. A <a href="glossary/l/linker.html">linker</a> joins object files and libraries into one runnable program.</p>
+<h3>Why it matters</h3>
+<p>Stages let a large project rebuild only what changed. They also let one compiled object be reused in a <a href="glossary/s/static-library.html">static library</a>.</p>
+<h3>How to think about it</h3>
+<p>Each source file is a chapter. Object files are the printed chapters; the linker binds them into a book and fills in references between chapters.</p>
+</section>
+
+<section data-level="learner">
+<h2>Follow the build stages</h2>
+<p><strong>Goal:</strong> name what the compiler, archiver and linker each produce.</p>
+<tam-sandbox
+  title="Try it: trace a two-file build"
+  prompt="you@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="plain"
+  goal="Show the final runnable program output">
+  <tam-fs>
+<dir name="/home/alex"></dir>
+  </tam-fs>
+    <tam-cmd match="gcc -c greet.c -o greet.o" hint="The object holds machine code and a symbol table, but no entry point yet.">
+      <out>Sample: wrote greet.o as an ELF relocatable object</out>
+    </tam-cmd>
+    <tam-cmd match="ar rcs libgreet.a greet.o" hint="An archive is a bundle of object files. Now link it into a program.">
+      <out>Sample: libgreet.a now contains greet.o</out>
+    </tam-cmd>
+    <tam-cmd match="gcc main.c -L. -lgreet -o demo &amp;&amp; ./demo" goal="true" hint="Correct: the linker resolved greet from the archive and produced a runnable file.">
+      <out>Hello, Tamlinux</out>
+    </tam-cmd>
+  <tam-init>Try: gcc -c greet.c -o greet.o</tam-init>
+  <tam-hint after="1">Next: ar rcs libgreet.a greet.o</tam-hint>
+  <tam-hint after="2">Finally: gcc main.c -L. -lgreet -o demo &amp;&amp; ./demo</tam-hint>
+  <tam-fallback>Try the three sample commands in order, or type help.</tam-fallback>
+</tam-sandbox>
+
+<h3>What just happened</h3>
+<p>Compiling produced a relocatable object. Archiving bundled it for reuse. Linking resolved the call from <code>main.c</code> and produced an executable. The short lines are sample output: no files are really compiled or written in the sandbox.</p>
+<h3>Try it</h3>
+<p>Predict what happens if <code>libgreet.a</code> is left out of the link <a href="glossary/c/command.html">command</a>. The linker cannot find <code>greet</code>, so no program is produced.</p>
+<h3>If it goes wrong</h3>
+<dl>
+<dt>The sandbox does not create files.</dt><dd>It scripts the visible output of the stages. A real build needs a native toolchain.</dd>
+<dt>I expected symbol names.</dt><dd>This sample keeps output short. A real nm or readelf run shows the symbol table and sections.</dd>
+</dl>
+<section class="quiz">
+<h3>Check yourself</h3>
+<p>Decide your answer before you reveal it.</p>
+<details class="q">
+<summary><i>What lives in an object file?</i></summary>
+<p>Machine code, data, symbols and relocation information for one translation unit.</p>
+</details>
+<details class="q">
+<summary><i>Why link a static archive?</i></summary>
+<p>It supplies object files that define symbols used by the program, without shipping them as separate source.</p>
+</details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>Reference: sections, symbols and archives</h2>
+<h3>Reference</h3>
+<table>
+<tr><th>Item</th><th>Tool</th><th>Meaning</th></tr>
+<tr><td><code>.text</code></td><td><code>readelf -S</code></td><td>Executable instructions</td></tr>
+<tr><td><code>.rodata</code></td><td><code>readelf -S</code></td><td>Read-only constants and strings</td></tr>
+<tr><td><code>.symtab</code></td><td><code>nm</code></td><td>Defined and undefined symbols</td></tr>
+<tr><td><code>.rela.text</code></td><td><code>readelf -r</code></td><td>Relocations to apply at link time</td></tr>
+</table>
+<h3>How it works</h3>
+<p>The compiler emits <a href="glossary/e/elf.html">ELF</a> relocatable objects with placeholders for external references. The linker resolves symbols, applies relocations, assigns addresses and chooses a layout. An <code>ar</code> archive is an index of member objects; the linker pulls in only members that satisfy a needed symbol.</p>
+<h3>Edge cases and failure modes</h3>
+<ul>
+<li>Order matters for static libraries: a library must follow the object that needs it.</li>
+<li>Duplicate strong symbols cause link errors; weak symbols allow overrides.</li>
+<li>Mixing object files built for different ABIs produces subtle failures.</li>
+<li>Strip removes symbols needed for later debugging, not just size.</li>
+</ul>
+<h3>Sources</h3>
+<p><a href="man:gcc(1)">gcc(1)</a>; <a href="man:ar(1)">ar(1)</a>; <a href="bibliography/linux-api.html">Linux man-pages</a>.</p>
+
+<h3>Related reading</h3>
+<p>Follow these links for definitions, sources and onward steps: <a href="programming/c/c11.html">The C11 programming language and portable systems code</a>, <a href="glossary/m/machine-code.html">machine code</a>, <a href="glossary/c/cpu.html">CPU</a>, <a href="glossary/g/gcc.html">GCC</a>, <a href="terminal/shell/index.html">The Shell and Streams</a>, <a href="glossary/g/gnu.html">GNU</a>, <a href="glossary/m/make.html">Make</a>, <a href="glossary/a/ascii.html">ASCII</a>, <a href="glossary/u/utf-8.html">UTF-8</a>, <a href="glossary/u/unix.html">Unix</a>, <a href="programming/c/c11.html">The C11 programming language</a>, <a href="programming/c/toolchains.html">Tools for building programs</a>, <a href="programming/assembly.html">Assembly language programming</a>, <a href="programming/c/libc.html">C standard libraries</a>.</p>
+</section>
+
+<h2>Next</h2><p><a href="programming/c/c11.html">The C11 programming language</a> &mdash; explore standard C11 language features and static assertions.</p>
+<h2>Related</h2><ul><li><a href="programming/c/toolchains.html">Tools for building programs</a> &mdash; learn how Make builds native tools and how contributors reserve paths with <code>tam-work</code>.</li><li><a href="programming/assembly.html">Assembly language programming</a> &mdash; inspect low-level CPU registers, instruction encoding, and machine code.</li><li><a href="programming/c/libc.html">C standard libraries</a> &mdash; compare glibc and musl across workstation workloads.</li></ul>
+</body>
+</html>

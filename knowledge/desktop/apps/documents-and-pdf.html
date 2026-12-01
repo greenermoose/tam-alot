@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Reading PDFs, documents, and printing</title>
+<meta name="kind" content="how-to">
+<meta name="skills" content="desktop.novice, files.novice">
+<meta name="topic" content="documents-and-pdf">
+<meta name="summary" content="Open PDF documents with Tamlinux viewers and check local printer setup before printing">
+<meta name="keywords" content="pdf, documents, zathura, evince, tam-open, print, cups, printing">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="desktop">
+<meta name="parent" content="desktop/apps/index.html">
+<meta name="paths" content="files-and-apps:6">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="desktop/index.html">Desktop and applications</a> / <a href="desktop/apps/index.html">Applications</a> / Reading PDFs, documents, and printing</p></nav>
+
+
+<p>This page explains how to open <a href="glossary/p/pdf.html">PDF</a> and office documents on Tamlinux and how to check available document viewers and <a href="glossary/c/cups.html">CUPS</a> printing safely before changing printer settings.</p>
+
+<section data-level="novice">
+<h2>Opening a PDF or document file</h2>
+<p>Documents such as PDF manuals, forms, and reports are designed to look the same on every screen and printer. Tamlinux opens them in a dedicated viewer so you can read, scroll, and search without accidentally editing the <a href="glossary/f/file.html">file</a>.</p>
+<h3>Why it matters</h3>
+<p>Opening a read-only viewer lets you read pages, search text, and check layout without altering the original file.</p>
+<h3>How to think about it</h3>
+<p>Think of a document viewer like a reading glass over a printed page: it inspects what kind of file you handed it, picks an installed viewer that understands that format, and shows the pages safely without changing the ink.</p>
+<h3>New words</h3>
+<dl>
+<dt><dfn><a href="glossary/f/file.html">File</a></dfn></dt>
+<dd>A stored document such as a PDF, text note, or spreadsheet on disk.</dd>
+<dt><dfn><a href="glossary/e/executable.html">Executable</a></dfn></dt>
+<dd>An installed viewer or tool program the system can run.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Verify viewers and printer availability read-only</h2>
+<p><strong>Goal:</strong> check which PDF viewer and print queues are active on your machine read-only before opening or printing documents.</p>
+<p><strong>Before you start:</strong> checking installed <a href="glossary/c/command.html">commands</a> and print queue status is read-only and prints nothing to paper.</p>
+
+
+<p>Check which PDF viewers are currently on your <code>PATH</code> and whether CUPS (Common <a href="glossary/u/unix.html">Unix</a> Printing System) has configured queues:</p>
+<tam-sandbox
+  title="Try it: Explore command output"
+  prompt="alex@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="plain"
+  goal="Explore command output">
+  <tam-cmd match="command -v zathura evince chromium" hint="Look for the value that answers the task."></tam-cmd>
+  <tam-cmd match="lpstat -p 2&gt;/dev/null || echo &quot;No printer queues configured&quot;" goal="true">
+    <out>Sample: the simulated command completed.</out>
+  </tam-cmd>
+  <tam-init>Try: command -v zathura evince chromium</tam-init>
+  <tam-hint after="1">Read the output and connect it to the task above.</tam-hint>
+  <tam-hint after="2">The output is fixed teaching data; compare it with the command.</tam-hint>
+  <tam-fallback>Try command -v zathura evince chromium (or type help).</tam-fallback>
+</tam-sandbox>
+<p>The sandbox shows fixed sample output; it does not read or change your system.</p>
+<p>When a PDF viewer such as <code>zathura</code> or <code>evince</code> is installed, <code>tam-open report.pdf</code> launches it directly in a graphical session; if neither dedicated viewer is installed, <code>tam-open</code> falls back to Chromium to display the PDF.</p>
+
+<h3>Try it</h3>
+<p>Run <code>command -v zathura evince chromium</code> in your terminal to see which PDF viewer your system would pick first.</p>
+
+<h3>If it goes wrong</h3>
+<dl>
+<dt>A PDF opens in the browser instead of a dedicated viewer</dt>
+<dd>No dedicated viewer (<code>zathura</code> or <code>evince</code>) was found in <code>PATH</code>. Install one with <code>tam-pkg-install</code> if you prefer a keyboard-driven viewer.</dd>
+<dt>Printing fails or prints nothing</dt>
+<dd>Check <code>systemctl status cups</code> read-only and inspect <code>lpstat -t</code> before re-sending a print job multiple times.</dd>
+</dl>
+
+<aside class="tamlinux">
+<p>Tamlinux hardens CUPS system-group ownership defaults in native system configuration; inspect printer status with <code>lpstat</code> before reaching for administrator privileges.</p>
+</aside>
+
+<section class="quiz">
+<h3>Check yourself</h3>
+<p>Answer before revealing the explanation.</p>
+<details class="q">
+<summary><i>In what order does <code>tam-open</code> look for a graphical PDF viewer?</i></summary>
+<p>It checks for <code>zathura</code>, then <code>evince</code>, then falls back to <code>chromium</code> if installed.</p>
+</details>
+<details class="q">
+<summary><i>How can you check whether any printers are ready without printing a test page?</i></summary>
+<p>Run <code>lpstat -p</code> read-only.</p>
+</details>
+</section>
+</section>
+<section data-level="expert">
+<h2>Reference and system behavior</h2>
+<p>PDF preserves page layout, while text documents can reflow or carry editable structure. Treat downloaded documents as untrusted input and keep the reader updated.</p>
+</section>
+<h2>Next</h2><p><a href="desktop/apps/media.html">Viewing photos, playing audio/video, and converting media</a> &mdash; images, video playback, and transcoding.</p>
+<h2>Related</h2><ul><li><a href="desktop/apps/browser.html">Opening the web browser</a> &mdash; handling links and web-based forms.</li></ul>
+
+<h2>Sources and further reading</h2>
+<p>See the <a href="bibliography/index.html">bibliography</a> for external sources and background reading.</p>
+</body>
+</html>

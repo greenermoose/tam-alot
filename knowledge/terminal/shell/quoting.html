@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html><head>
+<title>Keeping words together</title>
+<meta name="topic" content="shell-quoting">
+<meta name="summary" content="Use single quotes, double quotes and backslashes to keep typed text as one word">
+<meta name="keywords" content="quoting, quotes, single quotes, double quotes, backslash, escaping, shell words, arguments, IFS">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="terminal">
+<meta name="parent" content="terminal/shell/index.html">
+<meta name="prereqs" content="shell">
+<meta name="kind" content="tutorial">
+<meta name="skills" content="shelltext.novice, shelltext.learner, shelltext.expert">
+<meta name="paths" content="shell-text-and-ifs:2">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="terminal/index.html">Terminals and shells</a> / <a href="terminal/shell/index.html">Giving your computer written instructions</a> / Keeping words together</p></nav>
+
+<p>Quoting decides whether a shell value becomes one argument or several, and whether a dollar sign starts an expansion.</p>
+<section data-level="novice">
+<h2>One word, not many</h2>
+<p>A shell reads what you type and uses spaces to decide where one word ends and the next begins. Sometimes you want a space to stay inside a word, for example in the name <code>My notes.txt</code>. <a href="glossary/q/quoting.html">Quoting</a> is the way to say that several characters belong together.</p>
+<aside class="first-time"><p>Type after the terminal prompt; do not type the dollar sign shown in examples. A missing closing quote leaves the shell waiting for more input. Ctrl+C cancels that unfinished line and returns you to a fresh prompt.</p></aside>
+
+<h3>Why it matters</h3>
+<p>A filename with a space is one <a href="glossary/f/file.html">file</a>. If the shell treats it as two words, the <a href="glossary/c/command.html">command</a> looks for two files and fails.</p>
+
+<h3>How to think about it</h3>
+<p>Picture a parcel tied with string. The string is the quote: everything inside travels as one package, even when it contains spaces.</p>
+
+<h3>New words</h3>
+<dl>
+<dt><dfn><a href="glossary/q/quoting.html">Quoting</a></dfn></dt><dd>Marking text so the shell keeps it together and does not give special meaning to its characters.</dd>
+<dt><dfn><a href="glossary/w/word-splitting.html">Word splitting</a></dfn></dt><dd>The shell step that divides expansion results into separate words.</dd>
+<dt><dfn><a href="glossary/a/argument.html">Argument</a></dfn></dt><dd>One piece of information passed to a command.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Keep a filename with spaces whole</h2>
+<p><strong>Goal:</strong> print a spaced value as one bracketed argument</p>
+<p><strong>Learning path:</strong> <a href="paths/shell-text-and-ifs.html?level=2">Start</a> · <a href="terminal/shell/index.html?level=2">Back</a> · <a href="terminal/shell/expansion.html?level=2">Next</a></p>
+<tam-sandbox
+  title="Try it: quote a value"
+  prompt="you@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="quoting"
+  goal="Print Quarterly Report.pdf as one argument">
+   <tam-fs>
+    <dir name="/home/alex">
+      <file name="notes.txt" size="20">Practice notes.</file>
+    </dir>
+  </tam-fs>
+   <tam-cmd match="printf &#x27;[%s]\n&#x27; &#x27;Quarterly Report.pdf&#x27;" goal="true" hint="Single quotes keep the spaces and prevent expansion.">
+    <out>[Quarterly Report.pdf]</out>
+  </tam-cmd>
+  <tam-cmd match="printf &#x27;[%s]\n&#x27; Quarterly Report.pdf" hint="Unquoted spaces split the value into two arguments.">
+    <out>[Quarterly]
+[Report.pdf]</out>
+  </tam-cmd>
+  <tam-cmd match="printf &#x27;[%s]\n&#x27; &quot;Quarterly Report.pdf&quot;" hint="Double quotes also keep one argument when no expansion is needed.">
+    <out>[Quarterly Report.pdf]</out>
+  </tam-cmd>
+  <tam-init>Brackets reveal how many arguments the command received.</tam-init>
+   <tam-hint after="1">Single quotes keep the spaces and prevent expansion.</tam-hint>
+  <tam-hint after="2">Unquoted spaces split the value into two arguments.</tam-hint>
+  <tam-fallback>Try printf '[%s]\n' 'Quarterly Report.pdf', or type help.</tam-fallback>
+</tam-sandbox>
+<h3>What just happened</h3>
+<p>The quoted forms produce one bracketed line. The output shown in this sandbox is a sample from fixed teaching data, not a reading from your machine. Double quotes allow variable expansion while still protecting the result from splitting.</p>
+<h3>Try it</h3>
+<p>Run the unquoted form first, predict the number of lines, then fix it with quotes.</p>
+<h3>If it goes wrong</h3>
+<p>If a command reports two missing files, a value with spaces was probably left unquoted.</p>
+<section class="quiz">
+<h3>Check yourself</h3>
+<details class="q"><summary><i>Which form keeps $name literal?</i></summary><p>Single quotes: '$name'.</p></details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>Quoting is decided before expansion</h2>
+
+<h3>Reference</h3>
+<table>
+<tr><th>Form</th><th>What it protects</th><th>Still special inside</th></tr>
+<tr><td><code>'text'</code></td><td>Every character is literal</td><td>Nothing; a single quote cannot appear inside single quotes</td></tr>
+<tr><td><code>"text"</code></td><td>Spaces and other separators stay literal</td><td><code>$</code>, backquote and backslash</td></tr>
+<tr><td><code>\c</code></td><td>The single character after the backslash</td><td>A newline after a backslash becomes line continuation</td></tr>
+<tr><td><code>$'text'</code></td><td>Literal text with C-style escape sequences decoded</td><td>Backslash escapes such as <code>\t</code> and <code>\n</code></td></tr>
+</table>
+
+<h3>How it works</h3>
+<p>The shell recognizes quotes while it turns input into tokens. Quote characters remain part of the token during that stage, which is what tells later stages which characters came from literal text. Field splitting looks only at unquoted expansion results, and pathname expansion leaves quoted pattern characters alone. In the final quote-removal step the shell drops the quote characters themselves; what was quoted stays marked so the shell still knows it was literal.</p>
+
+<h3>Advanced usage</h3>
+
+
+<h3>Edge cases</h3>
+<ul>
+<li>A newline after an unquoted backslash is removed before tokenization, so it cannot separate words.</li>
+<li>Inside double quotes, a backslash is special only before dollar sign, backquote, backslash, newline or a double quote.</li>
+<li>A quoted empty string still produces one empty argument; an unquoted empty expansion can disappear entirely.</li>
+<li>A here-document with an unquoted delimiter performs expansions, while a quoted delimiter keeps the body literal.</li>
+</ul>
+
+<h3>Sources</h3>
+<p><cite data-ref="posix-shell"><a href="bibliography/posix-shell.html">POSIX Shell Command Language</a></cite>, sections 2.2, 2.5.2 and 2.6; <cite data-ref="bash"><a href="bibliography/bash.html">Bash manual</a></cite>.</p>
+<p><strong>Further reading in this topic:</strong> <a href="tamlinux/components.html">Tamlinux components</a> · <a href="glossary/i/ifs.html">IFS</a>.</p>
+</section>
+
+<h2>Where next</h2>
+<ul>
+<li><a href="terminal/shell/expansion.html">What changes before a command runs</a> &mdash; place quoting in the expansion order.</li>
+<li><a href="programming/robust-shell-data.html">Handling real data safely</a> &mdash; apply quoting to filenames and input lines.</li>
+</ul>
+</body></html>

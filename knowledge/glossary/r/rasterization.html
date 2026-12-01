@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html><head>
+<title>Rasterization</title>
+<meta name="topic" content="glossary-rasterization">
+<meta name="summary" content="Rasterization: Converting vector outlines or shapes into a grid of pixels for display.">
+<meta name="keywords" content="glossary-rasterization, Rasterization, render, pixels, vectors">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="glossary">
+<meta name="parent" content="glossary/r/index.html">
+<meta name="kind" content="glossary">
+<meta name="skills" content="">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A–Z</a> / <a href="glossary/r/index.html">Terms beginning with R</a> / Rasterization</p></nav>
+
+<p>Rasterization is the process of converting mathematical shapes, curves or models into a two-dimensional grid of pixels for display.</p>
+<section data-level="novice"><p>Imagine drawing a smooth circle on graph paper and coloring whole squares to match it. Screens cannot display infinitely smooth curves; they use tiny colored dots called pixels. Rasterization decides which dots to light and what shade each should have so fonts and icons look clear.</p></section>
+<section data-level="learner"><p>In text rendering, FreeType turns <a href="glossary/o/outline-font.html">outline</a> glyphs into bitmaps at a chosen size, applying hinting and antialiasing; the same idea appears when drawing vector icons or three-dimensional scenes. Because pixels are discrete squares, diagonals look stair-stepped unless edge pixels are blended with the background.</p><details class="q"><summary><i>Why does zooming into a rasterized image look blocky while zooming into a vector graphic stays sharp?</i></summary><p>A raster stores fixed squares that only enlarge; a vector stores curves that the renderer can rasterize again at the new size.</p></details></section>
+<section data-level="expert"><p>Font rasterizers compute coverage for each pixel from the outline, optionally snap stems to the grid, and blend coverage with the background using gamma-aware arithmetic. Subpixel color rendering treats the red, green and blue emitters as offset samples for sharper horizontal detail, at the cost of color fringes and sensitivity to panel layout. A rasterized bitmap is size-specific; <a href="glossary/v/vector-graphics.html">vector</a> source data can be rasterized again at a new size.</p></section>
+<p><a href="glossary/index.html">All glossary terms</a>; <a href="bibliography/index.html">reference sources</a>.</p>
+<h2>Learn more</h2><ul><li><a href="desktop/typography/index.html">Typography</a></li></ul>
+</body></html>

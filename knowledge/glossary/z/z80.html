@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html><head>
+<title>Z80 (Zilog Z80)</title>
+<meta name="topic" content="glossary-z80">
+<meta name="summary" content="Z80: Classic 1976 8-bit microprocessor widely used in early personal computers, CP/M, and embedded systems.">
+<meta name="keywords" content="glossary-z80, z80, zilog z80">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="glossary">
+<meta name="parent" content="glossary/z/index.html">
+<meta name="kind" content="glossary">
+<meta name="skills" content="">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A–Z</a> / <a href="glossary/z/index.html">Terms beginning with Z</a> / Z80 (Zilog Z80)</p></nav>
+
+<p>An influential 1976 8-bit microprocessor that powered early personal computers, arcade cabinets, and decades of embedded systems.</p>
+<section data-level="novice"><p>In the late 1970s and 1980s, before modern multi-gigabyte PCs existed, the Z80 was one of the most popular brains inside home computers, video game consoles, and calculators. Its simple design was cheap to build and easy to program directly, and derivatives of it are still used today inside small controllers and retro-computing projects.</p></section>
+<section data-level="learner"><p>The Z80 powered machines running CP/M (such as the Osborne 1 and Kaypro), the ZX Spectrum, the Sega Master System, and—via a close custom cousin—the original Nintendo Game Boy. Studying Z80 assembly or running an emulator shows how software worked when a <a href="glossary/c/cpu.html">CPU</a> had only a few kilobytes of <a href="glossary/r/ram.html">RAM</a>, no memory protection, and an 8-bit data bus.</p>
+<details class="q"><summary><i>Why did CP/M software written for the older Intel 8080 usually run on a Z80 without modification?</i></summary><p>Zilog designed the Z80 to be binary-compatible with Intel 8080 machine code, using the same core opcodes while adding extra instructions and registers on top.</p></details></section>
+<section data-level="expert"><p>An 8-bit <a href="glossary/c/cisc.html">CISC</a> processor running on a single +5 V supply with built-in <a href="glossary/d/dram.html">DRAM</a> refresh circuitry, the Z80 features an 8-bit data bus, a 16-bit address bus (64 KiB directly addressable, often bank-switched), and separate 16-bit I/O port addressing (<code>IN</code>/<code>OUT</code>). It extends the Intel 8080 <a href="glossary/i/isa.html">ISA</a> with a full duplicate shadow register bank (<code>AF′</code>, <code>BC′</code>, <code>DE′</code>, <code>HL′</code> via <code>EX</code>/<code>EXX</code> for fast interrupt context switching), two 16-bit index registers (<code>IX</code>, <code>IY</code>), block-move/search instructions (<code>LDIR</code>, <code>CPIR</code>), bit-manipulation opcodes, and three maskable interrupt modes (IM 0/1/2) plus NMI.</p></section>
+<p><a href="glossary/index.html">All glossary terms</a>; <a href="bibliography/index.html">reference sources</a>.</p>
+</body></html>

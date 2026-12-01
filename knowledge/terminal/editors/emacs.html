@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>GNU Emacs</title>
+<meta name="kind" content="tutorial">
+<meta name="skills" content="shell.novice, shell.learner, files.novice">
+<meta name="topic" content="gnu-emacs">
+<meta name="summary" content="Learn GNU Emacs: buffers, key chords, modes, Emacs Lisp, packages, and batch editing from the terminal">
+<meta name="keywords" content="emacs, gnu emacs, emacs-nox, emacs-wayland, buffer, keybinding, chord, meta key, emacs lisp, init.el, package.el, org-mode, emacsclient, batch">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="terminal">
+<meta name="parent" content="terminal/editors/index.html">
+<meta name="prereqs" content="shell">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="terminal/index.html">Terminals and shells</a> / <a href="terminal/editors/index.html">Classic text editors</a> / GNU Emacs</p></nav>
+
+<p>Emacs is a modeless editor whose named <a href="glossary/c/command.html">commands</a> and key chords can be looked up, changed and extended while it runs.</p>
+<section data-level="novice">
+<h2>One editor, many named commands</h2>
+
+<p>Emacs does not have an insert mode. Ordinary typing inserts text, and a key combination such as <code>Ctrl + X</code> followed by <code>Ctrl + S</code> runs a command. That command is not a secret code: it has a name, <code>save-buffer</code>, and you can run any command by typing its name instead of its shortcut.</p>
+
+<p>The design is called modeless editing. vi asks which mode you are in; Emacs asks which command you want. Commands are ordinary functions written in Emacs Lisp, the programming language built into the editor. That is why Emacs can be a <a href="glossary/f/file.html">file</a> editor, a <a href="glossary/g/git.html">Git</a> interface, a mail client, a calendar, and a document authoring system without becoming several programs.</p>
+
+<h3>Why it matters</h3>
+
+<p>Emacs is a long-lived, self-documenting environment. It can tell you what a key does, show the documentation for a command, and let you change the behaviour while it runs. It is available on most operating systems, works in a terminal or a graphical window, and keeps the same editing model across them. For a reader who spends hours in text, that consistency is valuable.</p>
+
+<h3>How to think about it</h3>
+
+<p>Think of a workshop where every tool has a name and a labelled hook on the wall. You can learn the hook for the tools you use often, or ask for a tool by name. The workshop also contains a manual and a workshop for building new tools. The cost is that the wall is large: there are hundreds of commands, and no one knows them all. You do not have to.</p>
+
+<h3>New words</h3>
+
+<dl>
+<dt><a href="glossary/m/modal-editing.html">Modeless</a></dt>
+<dd>An editor design in which typing inserts text and commands are separate actions, so there is no separate insert mode.</dd>
+<dt><a href="glossary/b/buffer.html">Buffer</a></dt>
+<dd>The in-memory text Emacs is editing. A buffer may visit a file, or may exist only inside Emacs.</dd>
+<dt><a href="glossary/k/keybinding.html">Keybinding</a></dt>
+<dd>The association between a key or key sequence and a command. <code>C-x C-s</code> is the default binding for saving a buffer.</dd>
+<dt>Meta key</dt>
+<dd>The modifier written <code>M-</code> in Emacs documentation. On most keyboards it is Alt; on a terminal without a working Meta key, press Esc and then the next key.</dd>
+<dt><a href="glossary/m/major-mode.html">Major mode</a></dt>
+<dd>The mode that defines the main behaviour of a buffer, such as text mode, programming mode, or a specific language mode.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Look up an Emacs command by name</h2>
+<p><strong>Goal:</strong> find the save command in a fixed key reference</p>
+
+<tam-sandbox
+  title="Try it: read a key reference"
+  prompt="you@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="flags"
+  goal="Find the save line in keys.txt">
+   <tam-fs>
+    <dir name="/home/alex">
+      <file name="keys.txt" size="74">C-x C-s save-buffer
+C-x C-f find-file
+C-x C-c save-buffers-kill-terminal</file>
+    </dir>
+  </tam-fs>
+   <tam-cmd match="grep save keys.txt" goal="true" hint="M-x lets you run the named command even if a chord is hard to send.">
+    <out>C-x C-s save-buffer</out>
+  </tam-cmd>
+  <tam-cmd match="cat keys.txt" hint="Named commands make help and remapping possible.">
+    <out>C-x C-s save-buffer
+C-x C-f find-file
+C-x C-c save-buffers-kill-terminal</out>
+  </tam-cmd>
+  <tam-init>A fixed reference maps key chords to named Emacs commands.</tam-init>
+   <tam-hint after="1">M-x lets you run the named command even if a chord is hard to send.</tam-hint>
+  <tam-hint after="2">Named commands make help and remapping possible.</tam-hint>
+  <tam-fallback>Try cat keys.txt, then grep save keys.txt.</tam-fallback>
+</tam-sandbox>
+<h3>What just happened</h3>
+<p>C-x C-s runs save-buffer. The output shown in this sandbox is a sample from fixed teaching data, not a reading from your machine. Emacs Lisp can redefine commands, so a real installation may differ from a default reference.</p>
+<h3>Try it</h3>
+<p>Find the line for opening a file and explain how M-x find-file avoids memorising the chord.</p>
+<h3>If it goes wrong</h3>
+<p>If Meta is not delivered by your terminal, use Esc followed by the key, or run the command by name.</p>
+<section class="quiz">
+<h3>Check yourself</h3>
+<details class="q"><summary><i>What does C-x C-s do in the default reference?</i></summary><p>It runs save-buffer, writing the current buffer to disk.</p></details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>An editor as a Lisp environment</h2>
+
+<h3>Reference</h3>
+
+<table>
+<tr><th>Area</th><th>Key or command</th><th>Notes</th></tr>
+<tr><td>Evaluate Lisp</td><td><code>C-x C-e</code>, <code>M-:</code>, <code>--eval</code></td><td>Evaluate the form before point, the minibuffer, or a command-line form.</td></tr>
+<tr><td>Describe</td><td><code>C-h k</code>, <code>C-h f</code>, <code>C-h v</code></td><td>Describe a key, a function, or a variable, including its documentation and source location.</td></tr>
+<tr><td>Buffers and windows</td><td><code>C-x b</code>, <code>C-x k</code>, <code>C-x 2</code>, <code>C-x o</code></td><td>Switch, kill, split, and move between windows. A window is a view; a buffer is the text.</td></tr>
+<tr><td>Files</td><td><code>C-x C-f</code>, <code>C-x C-w</code>, <code>C-x C-s</code></td><td>Visit, write as another name, and save.</td></tr>
+<tr><td>Processes</td><td><code>M-x shell</code>, <code>M-x compile</code>, <code>M-x proced</code></td><td>Run a shell, a build, or inspect processes from inside Emacs.</td></tr>
+<tr><td>Packages</td><td><code>M-x list-packages</code>, <code>package-install</code></td><td>Browse and install from configured archives with <code>package.el</code>.</td></tr>
+<tr><td>Server</td><td><code>M-x server-start</code>, <code>emacsclient</code></td><td>Let other processes hand files to one running Emacs.</td></tr>
+</table>
+
+<h3>How it works</h3>
+
+<p>Emacs is a Lisp interpreter with an editor attached. A buffer holds text and has a major mode plus any number of minor modes. A key sequence is looked up in active keymaps, and the resulting binding names an interactive function. <code>M-x</code> bypasses the keymap and calls a function by name. Because the same mechanism is available to your own code, a configuration is a program, not a list of settings.</p>
+
+<p><a href="glossary/i/init.html">Init</a> files are read in a documented order. Emacs looks for <code>~/.emacs.el</code>, <code>~/.emacs</code>, or <code>~/.emacs.d/init.el</code>, in that order. It can also use the <a href="glossary/x/xdg.html">XDG</a> location <code>~/.config/emacs/init.el</code>, but the older locations win if they exist, so you must remove or rename them to move to the XDG path. <code>early-init.el</code> runs before the package system and the initial frame, which makes it the place for settings that must take effect before packages load. <code>-q</code> skips the init file; <code>-Q</code> adds no site file, no site Lisp, no X resources, and no splash screen. <code>--batch</code> implies <code>-q</code> but still loads <code>site-start.el</code>.</p>
+
+<p>The package system is built in. <code>package-archives</code> names the archives; <code>M-x list-packages</code> shows what they offer; <code>package-install</code> installs into <code>user-emacs-directory</code>, usually <code>~/.emacs.d/elpa</code>. The 31.1 package bundled <code>use-package</code>, which groups a package's configuration with its installation. Native compilation turns Emacs Lisp into <code>.eln</code> machine code; the load path for those files is derived from <code>user-emacs-directory</code>, and compilation can happen asynchronously in the background. A first start after a package change can therefore be slower than later starts.</p>
+
+<p>For repeated use, a daemon keeps one Emacs process alive and <code>emacsclient</code> asks it to open a file. <code>emacsclient -c</code> creates a graphical frame, <code>emacsclient -t</code> creates a terminal frame, and <code>emacsclient -n</code> returns without waiting. The daemon calls <code>server-start</code> after initialization and opens no initial frame. This is the usual way to make Emacs feel as fast as a small editor while keeping one Lisp environment loaded.</p>
+
+<h3>Advanced usage</h3>
+
+<p>This batch script reads every file named on the command line and prints its line count. It is illustrative, not an exercise. Save it as <code>count-lines.el</code> and run it with <code>emacs --script count-lines.el FILE...</code>.</p>
+
+<p><code>--script</code> runs in batch mode and ignores file-local variables in the script, which is a safety property: a downloaded script cannot change Emacs settings before its code runs. <code>command-line-args-left</code> holds the remaining arguments after Emacs has consumed its own options. <code>with-temp-buffer</code> keeps the work out of your visible buffers.</p>
+
+<h3>Edge cases</h3>
+
+<ul>
+<li><strong>File-local variables can execute code.</strong> A file can end with a local-variables block that sets variables or evaluates an expression. Emacs asks before applying unsafe values, but the prompt is a security boundary. Read it; do not approve a block you do not understand. In batch mode there is no one to ask, so Emacs assumes "no".</li>
+<li><strong>A daemon outlives the terminal.</strong> If the daemon was started with an old environment, <code>emacsclient</code> inherits that environment rather than your current shell's. Restart the daemon after changing <code>PATH</code> or language settings, or start clients with the environment they need.</li>
+<li><strong><code>emacsclient</code> without a server.</strong> The client waits by default. <code>-a ""</code> starts a new Emacs when no server exists; <code>-n</code> returns immediately. In a script, an unconditional wait can hang a job.</li>
+<li><strong>Native compilation and stale <code>.eln</code> files.</strong> A package upgrade can leave compiled files that no longer match their source. Emacs usually recompiles in the background, but startup warnings about a missing or outdated <code>.eln</code> mean the cache needs attention. Do not delete the whole cache as a first step; read the warning.</li>
+<li><strong>Huge buffers and long lines.</strong> Emacs is fast on ordinary source files but slow on a single multi-megabyte line, especially with font locking and syntax highlighting enabled. <code>so-long-mode</code> exists for this case. A terminal editor has the same problem for a different reason: the display must redraw the line.</li>
+<li><strong>Batch failures and exit status.</strong> A Lisp error in batch mode prints a backtrace and exits nonzero. Check the status in the calling script; a successful exit means the forms completed, not that they did what you intended.</li>
+<li><strong>Killing Emacs does not save buffers.</strong> <code>C-x C-c</code> asks; <code>kill-emacs</code> from Lisp and a signal do not. Auto-save and recovery files are a safety net, not a substitute for saving or version control.</li>
+</ul>
+
+<h3>Sources</h3>
+
+<ul>
+<li><cite data-ref="gnu-emacs"><a href="bibliography/gnu-emacs.html">GNU Emacs manuals</a></cite> &mdash; init files, keymaps, packages, daemon mode, batch mode, native compilation, and file-local variables.</li>
+</ul>
+
+<h3>Improve it</h3>
+
+<p>Add a configuration only with the Emacs version that ran it and the result you observed. Prefer built-in facilities over third-party packages unless the page explains what the package adds and how to remove it.</p>
+<p><strong>Further reading in this topic:</strong> <a href="glossary/g/gui.html">GUI</a> · <a href="glossary/w/wayland.html">Wayland</a> · <a href="systems/packages/index.html">Packages and updates</a>.</p>
+</section>
+
+<h2>Next</h2>
+
+<p><a href="terminal/editors/emacs-vs-vi.html">The great Emacs versus vi debate</a> &mdash; the history and the arguments behind the two designs.</p>
+
+<h2>Related</h2>
+
+<ul>
+<li><a href="terminal/editors/vi.html">The vi screen editor</a> &mdash; modal editing and the ex command line.</li>
+<li><a href="terminal/editors/ex.html">The ex line editor</a> &mdash; the command language Emacs competes with in scripts.</li>
+<li><a href="desktop/apps/editor.html">Opening and editing text files</a> &mdash; Tamlinux's baseline editor and launcher tools.</li>
+</ul>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rootstocks: Arch, Void, and antiX</title>
+<meta name="topic" content="distros">
+<meta name="summary" content="Choosing the rootstock: Arch Linux today, Void Linux next, antiX Core as fallback">
+<meta name="keywords" content="distro, distros, distribution, arch, void, antix, debian, alpine, gentoo, base os, rootstock">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="tamlinux">
+<meta name="parent" content="tamlinux/design/index.html">
+<meta name="kind" content="explanation">
+<meta name="paths" content="understand-design:3">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="tamlinux/index.html">Tamlinux</a> / <a href="tamlinux/design/index.html">Design and philosophy</a> / Rootstocks: Arch, Void, and antiX</p></nav>
+
+<p>A rootstock is the base operating system beneath Tamlinux; this page separates today’s working choice from the planned pilot and fallback.</p>
+<section data-level="novice">
+<h2>What is a rootstock?</h2>
+<p>A <a href="glossary/l/linux.html">Linux</a> distribution provides the <a href="glossary/k/kernel.html">kernel</a>, system libraries, and core package manager that make a computer boot and run. Tamlinux builds its own desktop and tools on top of an underlying base distribution, which Tamlinux calls the <dfn><a href="glossary/r/rootstock.html">rootstock</a></dfn>.</p>
+<h3>Why it matters</h3>
+<p>Knowing which rootstock is current, planned, or kept as a fallback ensures that package, update, and recovery instructions always aim at the right underlying system.</p>
+<h3>How to think about it</h3>
+<p>Think of the rootstock as the roots and trunk of a fruit tree, and the Tamlinux cultivar as the grafted branches on top. Keeping the two layers distinct makes it possible to change the base deliberately without redesigning the entire workstation.</p>
+<h3>New words</h3>
+<dl>
+<dt><a href="glossary/r/rootstock.html">Rootstock</a></dt>
+<dd>The underlying base operating system that Tamlinux builds upon (currently Arch Linux).</dd>
+<dt><a href="glossary/c/cultivar.html">Cultivar</a></dt>
+<dd>A named Tamlinux workstation release built on top of a rootstock.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Separate current, pilot and fallback</h2>
+<p><strong>Goal:</strong> filter a fixed rootstock list to find the working choice</p>
+
+<tam-sandbox
+  title="Try it: read the rootstock roles"
+  prompt="you@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="paths"
+  goal="Show only the current rootstock line">
+   <tam-fs>
+    <dir name="/home/alex">
+      <file name="choices.txt" size="76">current  Arch Linux  pacman
+pilot    Void Linux  xbps
+fallback antiX Core  runit</file>
+    </dir>
+  </tam-fs>
+   <tam-cmd match="grep &#x27;^current&#x27; choices.txt" goal="true" hint="The plan and fallback are separate lines; do not merge them into current state.">
+    <out>current  Arch Linux  pacman</out>
+  </tam-cmd>
+  <tam-cmd match="cat choices.txt" hint="Read all three roles before filtering.">
+    <out>current  Arch Linux  pacman
+pilot    Void Linux  xbps
+fallback antiX Core  runit</out>
+  </tam-cmd>
+  <tam-init>Three fixed lines name a current base, a pilot target and a fallback.</tam-init>
+   <tam-hint after="1">The plan and fallback are separate lines; do not merge them into current state.</tam-hint>
+  <tam-hint after="2">Read all three roles before filtering.</tam-hint>
+  <tam-fallback>Try cat choices.txt, then grep ^current choices.txt.</tam-fallback>
+</tam-sandbox>
+<h3>What just happened</h3>
+<p>The current line names Arch Linux, while Void is the pilot and antiX Core the fallback. The output shown in this sandbox is a sample from fixed teaching data, not a reading from your machine. Selecting a pilot in a plan is not evidence that it is running on a host.</p>
+<h3>Try it</h3>
+<p>Read all three lines, then filter for pilot and explain why the result is not the current rootstock.</p>
+<h3>If it goes wrong</h3>
+<p>If a design page and an installed report disagree, inspect the host; the report describes the machine.</p>
+<section class="quiz">
+<h3>Check yourself</h3>
+<details class="q"><summary><i>Does a planned pilot prove it is installed?</i></summary><p>No. A plan proposes a direction; host inspection supplies current evidence.</p></details>
+</section>
+</section>
+
+
+<section data-level="expert">
+<h2>Engineering trade-offs behind the choices</h2>
+
+<p>Arch supplies current kernels, Mesa, Qt and Wayland protocols through pacman, but its systemd-centred design conflicts with the long-term minimal-rootstock goal. Void offers independent packaging with xbps and runit; antiX Core is the systemd-free fallback for low-resource hardware. A microkernel base remains research, not a delivered target.</p>
+
+<p><strong>Further reading in this topic:</strong> <a href="glossary/s/scion.html">scion</a> · <a href="glossary/h/host.html">host</a> · <a href="glossary/w/wayland.html">Wayland</a> · <a href="tamlinux/development/patches.html">Carried patches</a> · <a href="systems/init.html">Init and service supervision</a> · <a href="glossary/x/xbps.html">XBPS</a> · <a href="glossary/n/nix.html">Nix</a> · <a href="programming/c/libc.html">C standard libraries</a> · <a href="glossary/r/ram.html">RAM</a> · <a href="systems/operating-systems/index.html">Operating systems reference</a>.</p>
+</section>
+
+<h2>Sources and further reading</h2>
+<p>See the <a href="bibliography/index.html">bibliography</a> for external sources and background reading.</p>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html><head>
+<title>TOFU (Trust On First Use)</title>
+<meta name="topic" content="glossary-tofu">
+<meta name="summary" content="TOFU: Security model that accepts an unverified key on first connection and alerts if it ever changes later.">
+<meta name="keywords" content="glossary-tofu, TOFU, trust on first use, known_hosts, missing glyph box">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="glossary">
+<meta name="parent" content="glossary/t/index.html">
+<meta name="kind" content="glossary">
+<meta name="skills" content="">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A–Z</a> / <a href="glossary/t/index.html">Terms beginning with T</a> / TOFU (Trust On First Use)</p></nav>
+
+<p>TOFU (Trust On First Use) is a security model that accepts an unverified key on first connection and warns if it changes later. In typography, 'tofu' also names the empty box drawn for a missing glyph.</p>
+<section data-level="novice"><p>For keys, think of recognizing a neighbor's voice the first time they call and remembering it afterwards: a different voice later is a warning. For text, tofu is the hollow square you sometimes see instead of a character—a sign that the computer could not draw the symbol it was given.</p></section>
+<section data-level="learner"><p>OpenSSH uses key TOFU: the first connection saves a host key fingerprint, and later mismatches trigger a loud warning. Separately, when a font lacks a code point, the text system tries other installed fonts and finally draws the font's <code>notdef</code> box, called tofu in typography. Both meanings describe a visible signal that something should be checked.</p><details class="q"><summary><i>What does a remote host identification changed warning tell you?</i></summary><p>The server's current host key differs from the one saved on an earlier connection; either it was legitimately rebuilt or the connection is being intercepted.</p></details></section>
+<section data-level="expert"><p>In key TOFU, <code>StrictHostKeyChecking=ask</code> pins on first contact and <code>accept-new</code> pins only unseen hosts; SSH certificates anchor trust to a CA instead. In typography, tofu is the <code>.notdef</code> glyph reached through <code>cmap</code> fallback: HarfBuzz maps the missing code point, FreeType rasterizes the replacement outline, and cluster maps still point at the original text so copy and search work. Font coverage, not the encoding, usually causes the box.</p></section>
+<p><a href="glossary/index.html">All glossary terms</a>; <a href="bibliography/index.html">reference sources</a>.</p>
+<h2>Learn more</h2><ul><li><a href="security/protocols/ssh-protocol.html">The SSH protocol</a></li></ul>
+</body></html>

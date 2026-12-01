@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>How your computer uses its resources</title>
+<meta name="topic" content="resources">
+<meta name="summary" content="Check available memory and disk headroom, diagnose CPU load, and explore kernel virtual memory metrics">
+<meta name="keywords" content="resources, resource, hardware, memory, ram, cpu, load, top, swap, zram, disk, df, free, performance, disk space, space, cpu load">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="systems">
+<meta name="parent" content="systems/maintenance/index.html">
+<meta name="prereqs" content="filesystem">
+<meta name="kind" content="how-to">
+<meta name="skills" content="hardware.novice, hardware.learner, hardware.expert">
+<meta name="paths" content="diagnose-from-principles:2, run-lean:1, work-with-ai-locally:2">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="systems/index.html">Systems and administration</a> / <a href="systems/maintenance/index.html">System Maintenance and Reliability</a> / How your computer uses its resources</p></nav>
+
+
+<p>This page explains how to understand the work your computer is doing and the resources it uses.</p>
+<h2>Before this</h2><p><a href="systems/storage/hierarchy.html">Files and folders</a></p>
+<p>You can use the examples to learn what your computer is doing and investigate its performance.</p>
+
+<section data-level="novice">
+<h2>What do memory and disk numbers mean?</h2>
+<p>Your computer tracks how much memory (<dfn><a href="glossary/r/ram.html">RAM</a></dfn>) and disk space are in use, how much is temporarily borrowed to speed up file reads, and how much headroom remains for new work.</p>
+<h3>Why it matters</h3>
+<p>Linux intentionally uses idle RAM as a fast disk cache, so seeing a small &ldquo;free&rdquo; memory number is completely normal. Reading the wrong column leads people to close healthy programs or worry about memory exhaustion that is not actually happening.</p>
+<h3>How to think about it</h3>
+<p>Think of RAM like a workbench: Linux keeps recently used tools laid out on empty bench space (cache) so you can grab them faster, and instantly sweeps them aside the moment a new project needs that space.</p>
+<h3>New words</h3>
+<dl>
+<dt><a href="glossary/r/ram.html">RAM</a></dt>
+<dd>Random Access Memory; fast temporary storage holding active programs and data.</dd>
+<dt><a href="glossary/b/buffer.html">Buffer and cache</a></dt>
+<dd>Memory temporarily borrowed by the kernel to speed up disk access and freed automatically when apps need it.</dd>
+<dt><a href="glossary/h/headroom.html">Headroom</a></dt>
+<dd>Remaining capacity before performance degrades or allocations fail.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Check memory headroom and disk capacity</h2>
+<p><strong>Goal:</strong> you will be able to check available memory and storage headroom without confusing cache with memory exhaustion.</p>
+<p><strong>Before you start:</strong> open a terminal. These commands only read system memory and disk metrics; they do not kill processes or alter storage. See <a href="paths/first-steps.html?level=1">First steps</a> if you are new to the command line.</p>
+<aside class="first-time">
+<p>A terminal is where you type commands. The prompt <code>$</code> means the shell is waiting for input; do not type the <code>$</code>. <code>free</code> reports RAM, and <code>df</code> reports disk space. Silence or plain tables mean the query succeeded.</p>
+</aside>
+<h3>Mental model</h3>
+<pre>
+load average > logical cores  --> processes queuing for CPU or disk I/O
+load average <= logical cores --> system has compute headroom
+</pre>
+
+<p>A load average is an exponential moving average of processes in runnable or uninterruptible sleep state (waiting for <a href="glossary/c/cpu.html">CPU</a> or disk). Compare load to <code>nproc</code>: on a 16-core machine, a load of 1.4 means substantial spare headroom; on a 2-core machine, a load of 4.0 means tasks are actively queuing.</p>
+<h3>Explore: Check available memory</h3>
+<tam-sandbox
+  title="Try it: Check available memory"
+  prompt="alex@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="plain"
+  goal="Check available memory">
+  <tam-cmd match="free -h" goal="true" hint="Look for the value that answers the task.">
+    <out>               total        used        free      shared  buff/cache   available
+Mem:            28Gi       6.0Gi        16Gi        97Mi       7.2Gi        22Gi
+Swap:           56Gi       3.0Gi        53Gi</out>
+  </tam-cmd>
+  <tam-init>Try: free -h</tam-init>
+  <tam-hint after="1">Read the output and connect it to the task above.</tam-hint>
+  <tam-hint after="2">The output is fixed teaching data; compare it with the command.</tam-hint>
+  <tam-fallback>Try free -h (or type help).</tam-fallback>
+</tam-sandbox>
+<p>The sandbox shows fixed sample output; it does not read or change your system.</p>
+
+<ol>
+<li><code>free -h</code> prints memory metrics in human-readable units (GiB, MiB).</li>
+<li><code>total</code> shows physical RAM installed (28Gi).</li>
+<li><code>free</code> is completely unallocated memory (16Gi).</li>
+<li><code>buff/cache</code> (7.2Gi) is memory holding temporary filesystem buffers and cached disk blocks.</li>
+<li><code>available</code> (22Gi) is the crucial metric: memory that can be allocated immediately to new applications by reclaiming buffer and cache space without swapping.</li>
+</ol>
+<h3>Try it</h3>
+<p>Check disk capacity and headroom on your root filesystem using <code>df -h /</code>:</p>
+
+<tam-sandbox
+  title="Try it: Explore df output"
+  prompt="alex@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="plain"
+  goal="Explore df output">
+  <tam-cmd match="df -h /" goal="true" hint="Look for the value that answers the task.">
+    <out>Filesystem                Size  Used Avail Use% Mounted on
+/dev/mapper/omarchy_root  650G  145G  504G  23% /</out>
+  </tam-cmd>
+  <tam-init>Try: df -h /</tam-init>
+  <tam-hint after="1">Read the output and connect it to the task above.</tam-hint>
+  <tam-hint after="2">The output is fixed teaching data; compare it with the command.</tam-hint>
+  <tam-fallback>Try df -h / (or type help).</tam-fallback>
+</tam-sandbox>
+
+
+<p>Check the <code>Avail</code> column and the <code>Use%</code>. No changes are made to your files. You can also run <code>tam inspect</code> to audit host CPU architecture, RAM, storage mounts, and graphics adapters in a single read-only view.</p>
+<h3>If it goes wrong</h3>
+<dl>
+<dt>Low "free" memory with high "available"</dt>
+<dd>This is healthy behavior. The Linux kernel uses otherwise idle memory to cache disk blocks. It frees cache instantly when applications request RAM.</dd>
+<dt>Low "available" memory</dt>
+<dd>Applications are consuming most physical RAM. Check running tasks before starting heavy workloads. Nothing needs undo.</dd>
+</dl>
+<aside class="tamlinux">
+<p>Tamlinux configures compressed in-RAM swap via <a href="glossary/z/zram.html">ZRAM</a> by default rather than slow disk swap partitions, maximizing responsiveness on systems with modest RAM. In addition, <code>tam inspect</code> audits host CPU, memory, and mount headroom in one read-only command, and <code>tam check storage_root_space</code> validates root filesystem headroom against the Check Contract.</p>
+</aside>
+<section class="quiz">
+<h3>Check yourself</h3>
+<p>Decide your answer before you reveal it.</p>
+<details class="q">
+<summary><i>If free memory is 200Mi but available memory is 8Gi, is the system running out of RAM?</i></summary>
+<p>No. Linux caches disk data in buff/cache, which is reclaimed instantly when an application asks for memory. Always check available memory.</p>
+</details>
+<details class="q">
+<summary><i>Does running <code>free -h</code> or <code>df -h</code> modify anything on disk?</i></summary>
+<p>No. Both commands are strictly read-only diagnostics.</p>
+</details>
+</section>
+
+<h3>Explore this with a sandbox</h3>
+<tam-sandbox
+  title="Try it: Inspect the sample for cat /proc/pressure/memory"
+  prompt="alex@tamlinux:~ $ "
+  cwd="/home/alex" lesson="plain"
+  goal="Inspect the sample for cat /proc/pressure/memory">
+<tam-cmd match="cat /proc/pressure/memory" goal="true" hint="Read the labels and connect each value to the task."></tam-cmd>
+  <tam-init>Try: cat /proc/pressure/memory</tam-init>
+  <tam-hint after="1">Read the output labels before comparing values.</tam-hint>
+  <tam-hint after="2">The sandbox uses fixed sample data, not your machine.</tam-hint>
+  <tam-fallback>Try cat /proc/pressure/memory (or type help).</tam-fallback>
+</tam-sandbox>
+<p>The output is fixed sample data; the sandbox does not inspect or change your system.</p>
+</section>
+<section data-level="expert">
+<h2>Virtual memory internals, ZRAM, and kernel metrics</h2>
+
+<h3>Reference</h3>
+
+<table>
+<tr><th>Metric</th><th>Kernel Source</th><th>Significance</th></tr>
+<tr><td><code>MemAvailable</code></td><td>/proc/meminfo</td><td>Kernel estimate of RAM available for allocation without swapping</td></tr>
+<tr><td><code>Active(anon)</code></td><td>/proc/meminfo</td><td>Program heap and stack pages accessed recently</td></tr>
+<tr><td><code>Inactive(file)</code></td><td>/proc/meminfo</td><td>Clean page cache pages eligible for immediate reclamation</td></tr>
+<tr><td><code>Dirty</code></td><td>/proc/meminfo</td><td>Modified pages awaiting writeback flush to underlying storage</td></tr>
+<tr><td><code>ZramCompRatio</code></td><td>/sys/block/zram0/mm_stat</td><td>Effective compression ratio (uncompressed / compressed size)</td></tr>
+<tr><td><code>some / full</code></td><td>/proc/pressure/{cpu,memory,io}</td><td>Pressure Stall Information: percentage of time tasks are stalled on resources</td></tr>
+</table>
+
+<h3>How it works</h3>
+
+<p>Linux virtual memory architecture separates anonymous memory (application heap and stack) from file-backed memory (page cache, mmap files). When memory pressure mounts, the kernel's <code>kswapd</code> daemon reclaims clean file pages and compresses anonymous pages into ZRAM swap devices backed by lz4 or zstd algorithms. Dirty page flushing is governed by <code>vm.dirty_ratio</code> and <code>vm.dirty_background_ratio</code> in <code>sysctl(8)</code>. Pressure Stall Information (<a href="glossary/p/psi.html">PSI</a>) in <code>/proc/pressure/memory</code> provides leading indicators of memory stalls before thrashing occurs.</p>
+
+<h3>Why Tamlinux chose this</h3>
+
+<p>Tamlinux avoids persistent disk swap files on flash storage to prevent <a href="glossary/s/ssd.html">SSD</a> write wear and eliminate the catastrophic latency spikes associated with reading swapped pages from disk. In-RAM compression with ZRAM delivers near-memory speeds while effectively doubling usable RAM on memory-constrained systems, with zero background telemetry daemons.</p>
+
+<h3>Edge cases</h3>
+
+<ul>
+<li><strong>Direct reclaim stalls:</strong> when allocation rate exceeds <code>kswapd</code> reclaim speed, allocating processes block in direct reclaim, causing perceptible micro-stutters.</li>
+<li><strong>ZRAM incompressible payload:</strong> data that cannot be compressed (e.g. encrypted files or already-compressed media) yields a 1:1 ratio, consuming physical RAM without space savings.</li>
+<li><strong><a href="glossary/o/oom.html">OOM</a> killer latency:</strong> without user-space memory monitors, the kernel OOM killer may trigger only after prolonged swap thrashing has degraded desktop interactivity.</li>
+</ul>
+
+<h3>Explore</h3>
+
+<p>Inspect real-time memory pressure stalls without third-party monitoring daemons:</p>
+
+
+
+<p>Read the <code>some</code> and <code>full</code> metrics. <code>full=0.00</code> means no processes have stalled completely waiting for memory.</p>
+
+<section class="quiz">
+<h3>Check yourself</h3>
+<details class="q open">
+<summary>What is the trade-off of compressing swap in RAM via ZRAM?</summary>
+<p>ZRAM trades CPU cycles (for compression and decompression) to gain extreme I/O speed and eliminate disk latency. On CPU-bound systems under severe memory pressure, compression CPU overhead can compete with running workloads.</p>
+</details>
+</section>
+
+<h3>Sources</h3>
+
+<p>Consult kernel documentation: <a href="man:vmstat(8)">vmstat(8)</a>,
+<a href="man:free(1)">free(1)</a>, <a href="man:top(1)">top(1)</a>,
+<a href="man:sysctl(8)">sysctl(8)</a>, <a href="man:zramctl(8)">zramctl(8)</a>.</p>
+
+<h3>Improve it</h3>
+
+<p>Contribute resource inspection improvements in the public <a href="tamlinux/development/tam.html">tam</a> repository.</p>
+</section>
+
+<h2>Next</h2><p><a href="terminal/shell/jobs.html">Processes and signals</a> &mdash; manage and signal running processes.</p>
+<h2>Related</h2><ul><li><a href="systems/power.html">Progressive power ladder</a> &mdash; manage display blanking, suspend, and hibernation.</li><li><a href="systems/maintenance/index.html">System Maintenance and Reliability</a> &mdash; return to the maintenance hub.</li></ul>
+
+<h2>Sources and further reading</h2>
+<p>See the <a href="bibliography/index.html">bibliography</a> for external sources and background reading.</p>
+</body>
+</html>

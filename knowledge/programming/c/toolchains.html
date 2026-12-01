@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Tools for building programs</title>
+<meta name="topic" content="toolchains">
+<meta name="summary" content="Native C compilation with GCC/Clang, libtam linking, and several AI agents sharing one clone with path claims">
+<meta name="keywords" content="toolchains, compilation, gcc, clang, native, make, libtam, git, worktree, worktrees, tam-work, claims, multi-agent, concurrency, tam">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="programming">
+<meta name="parent" content="programming/c/index.html">
+<meta name="prereqs" content="improve, terminal">
+<meta name="kind" content="how-to">
+<meta name="skills" content="contributing.novice, contributing.learner, contributing.expert">
+<meta name="paths" content="build-and-contribute:4">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="programming/index.html">Programming</a> / <a href="programming/c/index.html">C and native toolchains</a> / Tools for building programs</p></nav>
+
+<p>A toolchain is the set of programs that turns source code into a running program. On Tamlinux the native chain builds from Git clones with make and pacman supplies ecosystem tools.</p>
+
+<section data-level="novice">
+<h2>A workshop for building programs</h2>
+<p>A <a href="glossary/t/toolchain.html">toolchain</a> includes the compiler, assembler, linker and build driver. <a href="glossary/m/make.html">Make</a> reads a recipe <a href="glossary/f/file.html">file</a> and runs only the steps whose inputs changed.</p>
+<h3>Why it matters</h3>
+<p>Knowing the chain helps you read a build log, understand a version report, and avoid mixing tools from different phases.</p>
+<h3>How to think about it</h3>
+<p>Imagine a workshop with a saw, a glue station and a painter. A foreman checks which pieces need work and sends each piece to the right station.</p>
+</section>
+
+<section data-level="learner">
+<h2>Read a dry run and a version report</h2>
+<p><strong>Goal:</strong> find the compile step in a sample <code>make -n</code> run.</p>
+<tam-sandbox
+  title="Try it: inspect a build plan"
+  prompt="you@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="flags"
+  goal="Show the compile command from a make dry run">
+  <tam-fs>
+<dir name="/home/alex"></dir>
+  </tam-fs>
+    <tam-cmd match="make -n command" goal="true" hint="Correct: -n prints commands without running them.">
+      <out>printf '%s\n' 'cc ... -std=c17 ...'</out>
+      <out>cc -std=c17 -O2 -Wall -Wextra -c src/tam.c -o build/tam.o</out>
+    </tam-cmd>
+    <tam-cmd match="build/tam --version" hint="A version report ties the command, corpus and library together.">
+      <out>tam command 0.48.1 (dev 4788787)</out>
+      <out>knowledge corpus 0.59.0 (dev 4788787)</out>
+      <out>libtam 0.4.0</out>
+    </tam-cmd>
+    <tam-cmd match="readelf -d build/tam | grep NEEDED" hint="Shared libraries named in the dynamic section.">
+      <out>NEEDED libz.so.1</out>
+      <out>NEEDED libncursesw.so.6</out>
+      <out>NEEDED libc.so.6</out>
+    </tam-cmd>
+  <tam-init>Try: make -n command</tam-init>
+  <tam-hint after="1">Type build/tam --version to see linked component versions.</tam-hint>
+  <tam-hint after="2">The readelf sample lists dynamic library dependencies.</tam-hint>
+  <tam-fallback>Try make -n command, or type help.</tam-fallback>
+</tam-sandbox>
+
+<h3>What just happened</h3>
+<p>A <a href="glossary/d/dry-run.html">dry run</a> shows <a href="glossary/c/command.html">commands</a> without executing them. The version report and shared-library list are sample output, not facts about your checkout. The build recipe's dependency graph decides which command runs first.</p>
+<h3>Try it</h3>
+<p>Look for the <code>-c</code> flag in the dry-run sample. It means compile one source file to an object without linking the final program yet.</p>
+<aside class="tamlinux"><p><strong>On Tamlinux:</strong> bespoke software builds with <code>make</code> and installs with <code>make install</code>; package managers supply ecosystem dependencies. Agents share the checkout and claim paths before editing.</p></aside>
+<h3>If it goes wrong</h3>
+<dl>
+<dt>The version numbers differ from mine.</dt><dd>They are sample values. Your build reports the versions pinned in your checkout.</dd>
+<dt>make -n did not change files.</dt><dd>That is the point of a dry run: it prints the plan only.</dd>
+</dl>
+<section class="quiz">
+<h3>Check yourself</h3>
+<p>Decide your answer before you reveal it.</p>
+<details class="q">
+<summary><i>What does a dry run help you check?</i></summary>
+<p>The commands and order a build would use, without changing outputs.</p>
+</details>
+<details class="q">
+<summary><i>Why name versions in a report?</i></summary>
+<p>So a failure can be tied to the exact command, corpus and library that produced it.</p>
+</details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>Reference: dependencies and shared state</h2>
+<h3>Reference</h3>
+<table>
+<tr><th>Concept</th><th>Tool or file</th><th>Role</th></tr>
+<tr><td>Dependency graph</td><td><code>Makefile</code></td><td>Decides rebuild order</td></tr>
+<tr><td>Dry run</td><td><code>make -n</code></td><td>Prints planned commands</td></tr>
+<tr><td>Dynamic dependencies</td><td><code>readelf -d</code></td><td>Lists shared libraries</td></tr>
+<tr><td>Path claims</td><td><code>tam-work</code></td><td>Prevents agents editing the same files</td></tr>
+</table>
+<h3>How it works</h3>
+<p>Make compares timestamps, then runs recipes for targets whose prerequisites are newer. A <a href="glossary/d/dag.html">DAG</a> prevents cycles. In a shared checkout, each agent claims only the paths it edits, commits only those paths, and leaves branch switching and stage moves to the developer.</p>
+<h3>Edge cases and failure modes</h3>
+<ul>
+<li>Phony targets without files can run on every invocation.</li>
+<li>Header dependencies must be declared or changes are missed.</li>
+<li>RPATH and RUNPATH decide where a binary finds its libraries at runtime.</li>
+<li>A dry run can still run recursive make invocations if the recipe uses <code>$(MAKE)</code>.</li>
+</ul>
+<h3>Sources</h3>
+<p><a href="man:make(1)">make(1)</a>; <a href="man:gcc(1)">gcc(1)</a>; <a href="tamlinux/development/index.html">Extending and improving</a>.</p>
+
+<h3>Related reading</h3>
+<p>Follow these links for definitions, sources and onward steps: <a href="terminal/configuration.html">A comfortable place to type and edit text</a>, <a href="terminal/shell/index.html">The Shell and Streams</a>, <a href="terminal/configuration.html">Terminal and Editor Ergonomics</a>, <a href="glossary/b/build.html">Build</a>, <a href="glossary/g/git.html">Git</a>, <a href="glossary/c/c11.html">C11</a>, <a href="glossary/c/cpu.html">CPU</a>, <a href="glossary/a/avx2.html">AVX2</a>, <a href="glossary/b/bmi2.html">BMI2</a>, <a href="glossary/a/aes-ni.html">AES-NI</a>, <a href="glossary/e/elf.html">ELF</a>, <a href="programming/interfaces/ncurses.html">ncurses</a>, <a href="bibliography/linux-api.html">Linux man-pages</a>, <a href="bibliography/bash.html">GNU Bash manual</a>, <a href="programming/c/sanitizers.html">Compiler sanitizers</a>, <a href="glossary/a/addresssanitizer.html">AddressSanitizer</a>, <a href="programming/c/pkg-config.html">pkg-config</a>, <a href="programming/ai/local-inference.html">Physics of local AI generation</a>, <a href="programming/scripting.html">Shell scripting and tool conventions</a>, <a href="systems/memory-compression.html">Memory compression with ZRAM</a>, <a href="glossary/r/ram.html">RAM</a>.</p>
+</section>
+
+<h2>Next</h2><p><a href="programming/c/sanitizers.html">Compiler sanitizers</a> &mdash; verify memory safety with <a href="glossary/a/addresssanitizer.html">AddressSanitizer</a> and UndefinedBehaviorSanitizer.</p>
+<h2>Related</h2><ul><li><a href="programming/c/pkg-config.html">pkg-config</a> &mdash; ask installed libraries for their compiler and linker flags.</li><li><a href="programming/interfaces/ncurses.html">ncurses</a> &mdash; terminal capability library behind <code>libncursesw</code>.</li><li><a href="programming/ai/local-inference.html">Physics of local AI generation</a> &mdash; explore memory bandwidth constraints and model quantization.</li><li><a href="programming/scripting.html">Shell scripting and tool conventions</a> &mdash; write robust Bash utilities with strict headers.</li><li><a href="systems/memory-compression.html">Memory compression with ZRAM</a> &mdash; configure compressed <a href="glossary/r/ram.html">RAM</a> swap to prevent disk thrashing.</li><li><a href="tamlinux/development/index.html">Extending and improving</a> &mdash; return to the improve track overview.</li></ul>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Transmission Control Protocol</title>
+<meta name="kind" content="explanation">
+<meta name="skills" content="networking.novice, networking.learner, networking.expert">
+<meta name="topic" content="transmission-control-protocol">
+<meta name="summary" content="Understand how TCP turns an unreliable stream of packets into a reliable, ordered byte stream with flow and congestion control">
+<meta name="keywords" content="tcp, transmission control protocol, handshake, sequence number, acknowledgement, retransmission, flow control, congestion control, cubic, ss -ti">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="networking">
+<meta name="parent" content="networking/stack/index.html">
+<meta name="prereqs" content="ports-and-sockets, ip-packets-and-forwarding">
+<meta name="paths" content="internet-protocol-stack:4">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="networking/index.html">Networking</a> / <a href="networking/stack/index.html">Internet protocol stack</a> / Transmission Control Protocol</p></nav>
+
+<p>TCP turns an unreliable stream of packets into a reliable, ordered byte stream by numbering data, acknowledging it and retransmitting what was lost.</p>
+
+<section data-level="novice">
+<h2>What is TCP?</h2>
+<p>TCP is a set of rules for sending data in a way that recovers from loss. The sender numbers every piece, and the receiver confirms what arrived. Missing pieces are sent again, and the receiver puts the pieces back in order before giving them to the program.</p>
+<h3>Why it matters</h3>
+<p>Networks lose, delay and reorder messages. A web page or a file would be damaged if pieces went missing or arrived in the wrong order. TCP hides those problems so a program can read a steady stream, much as you read a book without caring how the pages were printed and delivered.</p>
+<h3>How to think about it</h3>
+<p>Imagine reading a long message to a friend over a noisy phone line. You number each sentence. Your friend says which sentences arrived. When one is missed, you say it again. Your friend waits before showing you a gap, so the story always appears in the right order, even though the words travelled one by one.</p>
+<h3>New words</h3>
+<dl>
+<dt><a href="glossary/t/tcp.html">TCP (Transmission Control Protocol)</a></dt>
+<dd>A transport protocol that keeps a reliable, ordered conversation.</dd>
+<dt><a href="glossary/s/syn.html">SYN</a></dt>
+<dd>The first message that starts a TCP conversation.</dd>
+<dt><a href="glossary/f/flow-control.html">Flow control</a></dt>
+<dd>A way for the receiver to tell the sender how much it can accept.</dd>
+<dt><a href="glossary/p/packet.html">Packet</a></dt>
+<dd>A small piece of data sent across a network.</dd>
+<dt><a href="glossary/c/checksum.html">Checksum</a></dt>
+<dd>A short value used to detect data that arrived damaged.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Read a sample TCP control record</h2>
+<p><strong>Goal:</strong> name the state, congestion <a href="glossary/a/algorithm.html">algorithm</a> and round-trip fields in a sample TCP record.</p>
+<p><strong>Before you start:</strong> The sandbox is a local model. <a href="glossary/c/command.html">Command</a> replies here are authored sample output, not readings from your machine. Nothing you type changes your system.</p>
+<h3>Sandbox</h3>
+<tam-sandbox
+  title="Worked example: read TCP state"
+  prompt="you@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="flags"
+  goal="Find the round-trip time in the sample TCP record">
+  <tam-fs>
+    <dir name="/home/alex">
+      <file name="clues.txt">state: ESTABLISHED
+local: 192.0.2.26:37764
+peer: 192.0.2.20:443
+congestion: cubic
+rtt: 13.1/0.8 ms
+cwnd: 10</file>
+    </dir>
+  </tam-fs>
+    <tam-cmd match="grep rtt clues.txt" goal="true" hint="Try grep state clues.txt to find the connection state.">
+      <out>rtt: 13.1/0.8 ms</out>
+    </tam-cmd>
+    <tam-cmd match="grep cwnd clues.txt" hint="The congestion window limits how much data may be in flight.">
+      <out>cwnd: 10</out>
+    </tam-cmd>
+    <tam-cmd match="sysctl net.ipv4.tcp_congestion_control" hint="Sample sysctl output matching the prepared record.">
+      <out>net.ipv4.tcp_congestion_control = cubic</out>
+    </tam-cmd>
+  <tam-init>Sample TCP record: ESTABLISHED, cubic, rtt 13.1/0.8 ms.</tam-init>
+  <tam-hint after="1">Try grep state clues.txt to find the connection state.</tam-hint>
+  <tam-hint after="2">Now try grep rtt clues.txt for the timing sample.</tam-hint>
+  <tam-fallback>Try grep state clues.txt, grep congestion clues.txt, grep rtt clues.txt or grep cwnd clues.txt (or type help).</tam-fallback>
+</tam-sandbox>
+<h3>What just happened</h3>
+<p>The sample connection is established, uses the cubic congestion algorithm and reports a smoothed round-trip time with variation. The <code>sysctl</code> reply is authored sample output, not a setting read from your machine.</p>
+<h3>Try it</h3>
+<p>Use <code>cat clues.txt</code> to read all six lines. Predict why a larger <code>cwnd</code> can increase throughput: more data may be in flight before an acknowledgement is required.</p>
+<h3>If it goes wrong</h3>
+<dl>
+<dt>The sandbox does not answer a command</dt><dd>Type <code>help</code> to see the simulated commands, or use the command in the goal exactly as written. Press Esc to close the sandbox.</dd>
+<dt>A file looks empty or missing</dt><dd>Use <code>ls</code> to list the prepared files, then <code>cat clues.txt</code> (or the named file above) to see the exact text.</dd>
+</dl>
+<section class="quiz"><h3>Check yourself</h3>
+<details class="q"><summary><i>What does TCP retransmit?</i></summary><p>Bytes that were not acknowledged within the expected time, so the receiver still gets an ordered stream.</p></details>
+</section>
+</section>
+
+<section data-level="expert">
+<h3>Reference</h3>
+<table>
+<tr><th>Field or state</th><th>Meaning</th></tr>
+<tr><td>Sequence number</td><td>Byte offset of the first byte carried in this segment; gives ordering and loss detection</td></tr>
+<tr><td>Acknowledgement number</td><td>Next byte the receiver expects; cumulative, so it also confirms everything before it</td></tr>
+<tr><td>SYN / FIN</td><td>Open a connection and close a direction of data flow</td></tr>
+<tr><td>Window</td><td>Bytes the receiver currently accepts, scaled by the negotiated window scale</td></tr>
+<tr><td>Checksum</td><td>One's-complement sum over a pseudo-header, the TCP header and the data</td></tr>
+<tr><td>LISTEN / SYN-SENT / ESTABLISHED</td><td>Waiting for a peer, waiting for a reply, carrying data</td></tr>
+<tr><td>FIN-WAIT / TIME-WAIT</td><td>Closing states that let both directions finish safely</td></tr>
+<tr><td>cwnd / ssthresh</td><td>Sender's congestion window and the threshold between slow start and congestion avoidance</td></tr>
+</table>
+<h3>How it works</h3>
+<p>TCP is specified in <a href="glossary/r/rfc.html">RFC</a> 9293. A connection begins with a three-way exchange: the client sends SYN with an initial sequence number, the server replies SYN-<a href="glossary/a/ack.html">ACK</a> with its own number, and the client acknowledges it. Data then flows in both directions. Each acknowledgement names the next byte expected, so loss is inferred from a gap or from several duplicate acknowledgements.</p>
+<p>The sender keeps a retransmission timer whose value is computed from the smoothed round-trip time and its variance; <code>rto:214</code> in the example is that timer in milliseconds. Flow control protects the receiver: its advertised window limits how much unacknowledged data the sender may keep in flight. Congestion control protects the network: the sender grows <code>cwnd</code> as acknowledgements arrive and reduces it when loss or delay signals a bottleneck. Linux uses cubic by default; other algorithms such as BBR estimate bandwidth and delay instead of treating loss as the main signal.</p>
+<h3>Advanced usage</h3>
+
+
+<h3>Edge cases</h3>
+<ul>
+<li>A connection in <code>TIME_WAIT</code> deliberately keeps its four-tuple for a while so delayed duplicate segments cannot join a new connection with the same endpoints.</li>
+<li>Head-of-line blocking: if one segment is lost, the receiver withholds later bytes from the application even though they arrived, because the stream must stay ordered.</li>
+<li>A notification based only on packet loss mistakes wireless interference for congestion; delay-based algorithms and explicit congestion notification try to separate the two.</li>
+<li>Offloaded segmentation can hide the real segment count from a packet capture: the NIC splits a large write after the capture point.</li>
+<li>A black-holed path <a href="glossary/m/mtu.html">MTU</a> makes large transfers stall while small requests succeed, because <a href="glossary/i/icmp.html">ICMP</a> \"Fragmentation Needed\" messages are dropped by an overzealous firewall.</li>
+</ul>
+
+<h3>Sources</h3>
+<p><cite data-ref="rfc9293"><a href="bibliography/rfc9293.html">RFC 9293</a></cite>, <a href="man:ss(8)">ss(8)</a>, <a href="man:tcp(7)">tcp(7)</a> and <a href="man:sysctl(8)">sysctl(8)</a>.</p>
+</section>
+
+<h2>Related reading</h2>
+<ul>
+<li><a href="glossary/h/https.html">HTTPS</a></li>
+<li><a href="glossary/h/http.html">HTTP</a></li>
+</ul>
+
+
+
+<h2>Where next</h2>
+<ul>
+<li><a href="networking/stack/user-datagram-protocol.html">User Datagram Protocol</a> &mdash; see what changes when a program does not need a reliable stream.</li>
+<li><a href="paths/internet-protocol-stack.html">Internet protocol and the stack</a> &mdash; continue the guided series.</li>
+</ul>
+</body>
+</html>
