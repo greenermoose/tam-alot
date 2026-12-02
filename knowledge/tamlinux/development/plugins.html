@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>Shell and Bar Plugins</title>
+<title>Dock Widgets and Layout</title>
 <meta name="kind" content="tutorial">
 <meta name="skills" content="desktop.learner, desktop.expert">
 <meta name="topic" content="plugins">
-<meta name="summary" content="Authoring, testing, and managing Tamlinux shell and bar plugins">
-<meta name="keywords" content="plugins, quickshell, qml, fred.*, tam-plugin, desktop bar, extension, manifests">
+<meta name="summary" content="Inspecting and developing native tam-dock widgets">
+<meta name="keywords" content="tam-dock, widgets, fred.*, desktop bar, layout, position">
 <meta name="level" content="novice, learner, expert">
 <meta name="track" content="tamlinux">
 <meta name="parent" content="tamlinux/development/index.html">
@@ -14,95 +14,48 @@
 <meta name="paths" content="make-it-yours:8">
 </head>
 <body>
-<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="tamlinux/index.html">Tamlinux</a> / <a href="tamlinux/development/index.html">Developing Tamlinux</a> / Shell and Bar Plugins</p></nav>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="tamlinux/index.html">Tamlinux</a> / <a href="tamlinux/development/index.html">Developing Tamlinux</a> / Dock Widgets and Layout</p></nav>
 
-<p>Tamlinux plugins are Quickshell desktop components that can be listed, inspected and linked to a checkout for development testing.</p>
+<p>On a session using <code>tam-dock</code>, the dock draws the bar and its widgets. Widget IDs such as <code>fred.clock</code> identify controls in the bar layout and their entries in the shell settings.</p>
 <h2>Before this</h2><p><a href="desktop/navigation/index.html">The Tamlinux Desktop</a></p>
 
 <section data-level="novice">
-<h2>What is a Tamlinux plugin?</h2>
-<p>A plugin is an extension module that adds items to the top status bar or opens specialized desktop panels. Plugins can display a clock, battery metrics, workspace status, or system resource meters.</p>
-
-<h3>Why it matters</h3>
-<p>Plugins let you customize what information is visible on your screen at a glance without modifying the compositor or rewriting the main desktop shell.</p>
-
-<h3>How to think about it</h3>
-<p>Tamlinux desktop plugins (named in the <code>fred.*</code> namespace) run inside <a href="glossary/q/quickshell.html">Quickshell</a>. Each plugin lives in its own <a href="glossary/d/directory.html">directory</a> with a declarative manifest and <a href="glossary/q/qml.html">QML</a> interface <a href="glossary/f/file.html">files</a>. Plugins interact with the system through bounded helpers rather than arbitrary root access.</p>
-
-<h3>New words</h3>
-<dl>
-<dt><a href="glossary/q/qml.html">QML</a></dt>
-<dd>Qt Modeling Language; a declarative language used to define user interface components and layouts.</dd>
-<dt><a href="glossary/m/manifest.html">Manifest</a></dt>
-<dd>A <a href="glossary/j/json.html">JSON</a> description file (<code>manifest.json</code>) declaring a plugin's identifier, version, title, entry points, and permissions.</dd>
-<dt><a href="glossary/q/quickshell.html">Quickshell</a></dt>
-<dd>The flexible <a href="glossary/w/wayland.html">Wayland</a> desktop shell engine powering Tamlinux panels, bars, and overlays.</dd>
-</dl>
+<h2>What does the layout control?</h2>
+<p>The layout sets the bar position and places widgets in the left, center, and right sections. Widget-specific settings live in a separate file, so moving the clock can leave its time format as it was.</p>
 </section>
 
 <section data-level="learner">
-<h2>Inspect a plugin entry</h2>
-<p><strong>Goal:</strong> read a fixed plugin list row and identify its fields</p>
+<h2>Read a bar layout</h2>
+<p>The dock reads <code>$XDG_CONFIG_HOME/tamlinux/shell/layout.json</code>, usually under <code>~/.config</code>. A session can select a different file with <code>TAMLINUX_BAR_LAYOUT</code>. Start by identifying which file the session uses.</p>
 
 <tam-sandbox
-  title="Try it: read a plugin list sample"
+  title="Inspect a sample dock layout"
   prompt="you@tamlinux:~ $ "
   cwd="/home/alex"
   lesson="all"
-  goal="Print two fixed plugin rows">
-   <tam-fs>
+  goal="Read the sample layout">
+  <tam-fs>
     <dir name="/home/alex">
-      <file name="notes.txt" size="20">Practice notes.</file>
+      <file name="layout.json" size="56">{"position":"bottom","layout":{"center":["fred.clock"]}}</file>
     </dir>
   </tam-fs>
-   <tam-cmd match="tam-plugin list" goal="true" hint="The state column reports validation, not permission to run privileged commands.">
-    <out>ID                 INSTALLED  STATE      SOURCE                 SOURCE STATUS
-fred.clock         2.0.4      validated  Tamlinux               0.5-44-g206d3d5
-fred.monitor       2.0.6      validated  Tamlinux               0.5-44-g206d3d5</out>
+  <tam-cmd match="cat layout.json" goal="true" hint="Look at position and the center section.">
+    <out>{"position":"bottom","layout":{"center":["fred.clock"]}}</out>
   </tam-cmd>
-  <tam-cmd match="tam-plugin info fred.clock" hint="Detailed metadata separates the plugin ID from its installed location.">
-    <out>Plugin:      fred.clock
-Version:     2.0.4
-Installed:   Yes (~/.config/tamlinux/plugins/fred.clock)</out>
-  </tam-cmd>
-  <tam-init>A fixed list shows ID, installed version, state, source and source status.</tam-init>
-   <tam-hint after="1">The state column reports validation, not permission to run privileged commands.</tam-hint>
-  <tam-hint after="2">Detailed metadata separates the plugin ID from its installed location.</tam-hint>
-  <tam-fallback>Type tam-plugin list, or type help.</tam-fallback>
+  <tam-fallback>Type cat layout.json, or type help.</tam-fallback>
 </tam-sandbox>
-<h3>What just happened</h3>
-<p>The list separates identity, installed version, validation state and source. The output shown in this sandbox is a sample from fixed teaching data, not a reading from your machine. A development override points the shell at a checkout; it is not a release.</p>
-<h3>Try it</h3>
-<p>Read the detail rule and name which line identifies the installed location.</p>
-<h3>If it goes wrong</h3>
-<p>A plugin that fails to appear on the bar needs journal evidence, not a lucky configuration change.</p>
 <section class="quiz">
 <h3>Check yourself</h3>
-<details class="q"><summary><i>What does validated describe in the sample?</i></summary><p>The plugin’s recorded state in the listing, not a claim about privileges.</p></details>
+<details class="q"><summary><i>Where does this layout put the clock?</i></summary><p>In the center section of the bottom bar.</p></details>
 </section>
 </section>
 
 <section data-level="expert">
-<h2>Plugin architecture and development</h2>
-<p>Tamlinux product plugins are developed in the core repository under <code>desktop/plugins/fred.&lt;id&gt;/</code>. Each plugin directory contains:</p>
-<table>
-<tr><td><code>manifest.json</code></td><td>declares id, name, version, author, and QML entry point.</td></tr>
-<tr><td><code>Bar.qml</code></td><td>or <code>Panel.qml</code>: top-level interface component.</td></tr>
-<tr><td><code>assets/</code></td><td>icons and static graphic resources.</td></tr>
-</table>
-<table>
-<tr><th>Command / Tool</th><th>Role</th></tr>
-<tr><td><code>tam-plugin</code></td><td>Inspect, search, and manage shell plugin state and development overrides</td></tr>
-<tr><td><code>tam-plugin dev</code></td><td>Toggle development overrides pointing the live shell to source checkouts</td></tr>
-<tr><td><code>tam-plugin verify</code></td><td>Compare installed plugin digests against maintained source to detect drift</td></tr>
-<tr><td><code>tam-restart-shell</code></td><td>Purge QML cache and restart the shell service after code edits</td></tr>
-</table>
-<p>All plugins run within the unprivileged user session. Any persistent settings should be stored under descriptor-relative cache paths or standard <a href="glossary/x/xdg.html">XDG</a> state directories.</p>
-<p><strong>Further reading in this topic:</strong> <a href="glossary/p/plugin.html">Plugin</a>.</p>
+<h2>Develop a widget</h2>
+<p>Native widget code and tests live in <code>tam-dock</code>. The dock reads the <code>fred.*</code> layout IDs directly. Shared calendar and monitor helpers and keyboard layout data live in <code>tam-stem</code>. Run the relevant dock tests and use an isolated development layout to check rendering and interaction.</p>
 </section>
 
-<h2>Next</h2><p><a href="desktop/navigation/bar.html">The top bar</a> — bar layout and status plugins.</p>
-<h2>Related</h2><ul><li><a href="programming/scripting.html">Shell scripting</a> — writing helper scripts for plugins.</li><li><a href="programming/efficiency.html">Efficiency and event handling</a> — zero-polling design.</li></ul>
+<h2>Next</h2><p><a href="desktop/navigation/bar.html">The top bar</a></p>
 
 <h2>Sources and further reading</h2>
 <p>See the <a href="bibliography/index.html">bibliography</a> for external sources and background reading.</p>

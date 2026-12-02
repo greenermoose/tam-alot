@@ -1,0 +1,24 @@
+W2 DOCK WIDGETS
+
+Date: 2026-12-02
+AI harness: Codex CLI 0.173.0
+AI model: gpt-6.2-sol
+Transcript: Retained privately by the author.
+
+GUIDANCE
+
+  Fred: "Implement the plan."
+
+DONE
+
+  - Replaced the old plugin exercise with a native dock layout lesson.
+  - Checked against: tam-dock README and tests/control-routing.sh.
+  - The merged Guide rendered all 2010 pages and passed its checks.
+
+FAILED
+
+  Nothing.
+
+HANDOFF
+
+  Continue Guide maintenance with the matching tam-bud corpus.
