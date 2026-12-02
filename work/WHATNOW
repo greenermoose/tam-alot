@@ -4,7 +4,11 @@ STATE
 
   Volume 1 describes the native dock layout in the former plugin
   lesson (W2). The page keeps its existing Guide address.
+  `make update` lands corpus edits in one command (W3).
 
 NEXT
 
-  1. Continue Guide maintenance with the matching tam-bud corpus.
+  1. Land the d-bus.html edit with `make update` from either
+     checkout; it versions, checks, commits and installs both
+     Guide volumes.
+  2. Continue Guide maintenance with the matching tam-bud corpus.

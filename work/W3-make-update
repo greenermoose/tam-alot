@@ -1,0 +1,32 @@
+W3 MAKE UPDATE DELEGATION
+
+Date: 2026-12-02
+AI harness: Muse Code 1.4.25
+AI model: Muse Spark (Meta)
+Transcript: Retained privately by the author.
+
+GUIDANCE
+
+  Fred: "Update the make file so all I have to do is edit a file
+  under the knowledge/ folder hierarchy, and then run a single
+  make command in tam-alot or tam-bud."
+
+DONE
+
+  - New Makefile with `make update` delegating to the sibling
+    tam-bud checkout, which versions, checks, commits and
+    installs both Guide volumes in one run.
+  - Checked against: `make update DRY_RUN=1` from this
+    checkout (finds the d-bus.html edit, proposes Volume 1
+    0.147.2 -> 0.147.3, changes nothing).
+
+FAILED
+
+  Nothing.
+
+HANDOFF
+
+  - The d-bus.html edit is still uncommitted; run `make
+    update` from either checkout to land it.
+  - Continue Guide maintenance with the matching tam-bud
+    corpus.
