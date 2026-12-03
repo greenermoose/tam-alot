@@ -76,7 +76,7 @@ Linux: compositor chosen by the session</out>
 <tr><td>macOS</td><td><a href="glossary/q/quartz.html">Quartz</a>/Core Graphics with Core Animation and Metal-backed layers.</td><td><a href="glossary/a/appkit.html">AppKit</a>, <code>NSWindow</code> and the responder chain; SwiftUI builds on the same graphics stack.</td></tr>
 <tr><td>iOS</td><td>Core Animation composites layers into the display.</td><td><a href="glossary/u/uikit.html">UIKit</a> view controllers and touch events; SwiftUI offers a declarative layer.</td></tr>
 <tr><td>Android</td><td><a href="glossary/s/surfaceflinger.html">SurfaceFlinger</a> with BufferQueue and Hardware Composer.</td><td>View hierarchy or Jetpack Compose, with window and input services mediated by Binder.</td></tr>
-<tr><td>X11 on Linux</td><td>X server plus optional compositing window manager.</td><td>Xlib/XCB clients and toolkits such as GTK and Qt.</td></tr>
+<tr><td>X11 on Linux</td><td>X server plus optional compositing window manager.</td><td>Xlib/<a href="glossary/x/xcb.html">XCB</a> clients and toolkits such as GTK and Qt.</td></tr>
 <tr><td>Wayland on Linux</td><td>Compositor owns outputs, input and presentation.</td><td>Wayland protocol clients using xdg-shell and toolkit backends.</td></tr>
 </table>
 <h3>How it works</h3>

@@ -1,0 +1,61 @@
+W4 - finish the glossary audit fixes (takeover from opencode)
+
+Fred asked:
+
+  "opencode ran out of tokens working on the tam knowledge corpus. Take a
+  look at its session record, take over its work claims, and finish what
+  it started. We were auditing and fixing the tam knowledge corpus, with
+  a focus on technical terms for the glossary."
+
+The opencode session (ses_dc6b24fd7ffej6NECEAM2KAW3G, dead, out of tokens)
+left two tam-work claims and uncommitted work in both checkouts. Its local
+session record was on another machine, so the record here is its claims,
+its commits and its working tree:
+
+  - tam-alot: 25 retitled glossary pages (S1), deleted
+    glossary/c/content-security-policy.html (merged into csp.html),
+    7 new glossary pages (3gpp, gsma, irtf, itu-t, lan, osi, whatwg),
+    letter-index updates, first-mention link fixes started,
+    tools/audit-glossary.sh classify fix.
+  - tam-bud: GLOSSARY-TITLE and FIRST-MENTION wired into
+    tools/lint-corpus.py but the two check methods missing (every lint
+    test errored), plus tools/glossary-title-allowlist.tsv,
+    tools/first-mention-terms.tsv and letter-index updates.
+
+What this session did:
+
+  - Released the dead opencode claims (Fred's takeover order stands as
+    the handoff) and claimed the same paths as muse.
+  - Implemented Page.check_glossary_title and Page.check_first_mentions
+    in tam-bud tools/lint-corpus.py, mirroring
+    tools/audit-glossary.sh prose rules (skip navigation, code, sample
+    output, head; first whole-word match; link must name the term page).
+  - Added unit tests for both rules (tests/test_lint_corpus.py, cases
+    J and K) and fixed the test_glossary_index.py YUV fixture, which
+    the new title rule rightly flags.
+  - Fixed the last bare whole-acronym title: AES-GCM-SIV.
+  - Added the 32 missing curated first-mention links (3GPP, GSMA, ITU-T,
+    IRTF, LAN, OSI, WHATWG, TTY, XCB, DMA-BUF). Inside citations the
+    term links to its glossary page and the spec number keeps the exact
+    bibliography entry link.
+  - Documented GLOSSARY-TITLE and FIRST-MENTION in
+    docs/corpus-authoring.md.
+  - Validation: 117 tooling unit tests pass; lint probes over both
+    volumes report 0 title and 0 first-mention findings; audit reports
+    0 broken links over 18356 instances; make corpus-check with
+    TAM_ALOT_SRC assembles 2016 pages, checks passed; make check-repo
+    clean.
+
+Checked against: tools/lint-corpus.py, tools/audit-glossary.sh,
+docs/corpus-authoring.md, the assembled Guide (make corpus-check
+TAM_ALOT_SRC=../tam-alot), tests/test_lint_corpus.py,
+tests/test_glossary_index.py.
+
+Left for Fred (WAITING): whether every glossary term must carry a
+bibliography source (S3, 1195 pages unsourced; policy still exempts
+general Linux knowledge). The S2 remainder (AI, VT, X11, operating
+system, ...) was never in scope; the checker enforces only the curated
+list. New measurable acronym GSM (from the GSMA title) is a candidate
+for a later curated-list addition, as are the mixed-case bare titles
+the title rule intentionally skips (ATA Secure Erase, EFI System
+Partition, IP address, SSH key and similar).

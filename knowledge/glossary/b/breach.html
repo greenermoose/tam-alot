@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html><head>
-<title>BREACH</title>
+<title>BREACH (Browser Reconnaissance and Exfiltration via Adaptive Compression of Hypertext)</title>
 <meta name="topic" content="glossary-breach">
 <meta name="summary" content="BREACH: Side-channel attack recovering secrets from compressed HTTPS HTTP responses.">
 <meta name="keywords" content="glossary-breach, breach, http compression attack">
@@ -10,7 +10,7 @@
 <meta name="kind" content="glossary">
 <meta name="skills" content="">
 </head><body>
-<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A–Z</a> / <a href="glossary/b/index.html">Terms beginning with B</a> / BREACH</p></nav>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A–Z</a> / <a href="glossary/b/index.html">Terms beginning with B</a> / BREACH (Browser Reconnaissance and Exfiltration via Adaptive Compression of Hypertext)</p></nav>
 
 <p>A side-channel attack that recovers secrets from encrypted <a href="glossary/h/https.html">HTTPS</a> traffic by exploiting <a href="glossary/h/http.html">HTTP</a> response compression.</p>
 <section data-level="novice"><p>Even when a website uses HTTPS encryption to scramble its messages, the encrypted package still has roughly the same size as the original page. Compression shrinks repeated text—so if an attacker can trick a page into echoing a word they guessed right next to a hidden secret (like a security token), the compressed page becomes slightly smaller when their guess matches part of the secret. By sending many guesses and measuring tiny size differences, BREACH can uncover the secret one character at a time without breaking the encryption.</p></section>

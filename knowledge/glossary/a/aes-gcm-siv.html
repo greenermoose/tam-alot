@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html><head>
-<title>AES-GCM-SIV</title>
+<title>AES-GCM-SIV (AES Galois/Counter Mode, Synthetic Initialization Vector)</title>
 <meta name="topic" content="glossary-aes-gcm-siv">
 <meta name="summary" content="AES-GCM-SIV: nonce-misuse-resistant AEAD construction that combines AES-GCM-like performance with synthetic IV derivation.">
 <meta name="keywords" content="glossary-aes-gcm-siv, aes-gcm-siv, aes, gcm, siv, aead, nonce misuse, rfc 8452">
@@ -10,7 +10,7 @@
 <meta name="kind" content="glossary">
 <meta name="skills" content="">
 </head><body>
-<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A–Z</a> / <a href="glossary/a/index.html">Terms beginning with A</a> / AES-GCM-SIV</p></nav>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A–Z</a> / <a href="glossary/a/index.html">Terms beginning with A</a> / AES-GCM-SIV (AES Galois/Counter Mode, Synthetic Initialization Vector)</p></nav>
 
 <p>A nonce-misuse-resistant authenticated encryption mode based on <a href="glossary/a/aes-variants.html">AES</a> and <a href="glossary/g/gcm.html">GCM</a>-style building blocks.</p>
 <section data-level="novice"><p>Many encryption modes become dangerous if the same nonce is accidentally reused with the same key. AES-GCM-SIV is designed to fail more safely in that situation. It still encrypts and checks for tampering, but it reduces the chance that one nonce mistake exposes plaintext or lets attackers forge messages.</p></section>

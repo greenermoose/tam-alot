@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html><head>
+<title>LAN (Local Area Network)</title>
+<meta name="topic" content="glossary-lan">
+<meta name="summary" content="LAN: A network confined to one site, usually Ethernet or Wi-Fi, where hosts share a link and address each other directly.">
+<meta name="keywords" content="glossary-lan, lan, local area network, ethernet, wi-fi, switch, subnet">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="glossary">
+<meta name="parent" content="glossary/l/index.html">
+<meta name="kind" content="glossary">
+<meta name="skills" content="">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A–Z</a> / <a href="glossary/l/index.html">Terms beginning with L</a> / LAN (Local Area Network)</p></nav>
+
+<p>A Local Area Network (LAN) is a network confined to one site, usually built from Ethernet or Wi-Fi, in which hosts share a link and can address each other directly.</p>
+<section data-level="novice"><p>Your home or office network is a LAN: the computers, phones, printer, and router are close enough to be cabled or reached by Wi-Fi, and they can talk to each other without crossing the public internet. The internet connection is the doorway out of the LAN, not part of it.</p></section>
+<section data-level="learner"><p>A typical wired LAN uses <a href="glossary/e/ethernet.html">Ethernet</a> and one or more switches. A switch learns which <a href="glossary/m/mac-address.html">MAC address</a> is on each port and forwards frames only where they need to go, while <a href="glossary/a/arp.html">ARP</a> maps local <a href="glossary/i/ip.html">IP</a> addresses to those hardware addresses. Wi-Fi serves the same role over radio. A LAN usually corresponds to one <a href="glossary/s/subnet.html">subnet</a> or <a href="glossary/c/cidr.html">CIDR</a> block, and VLANs can divide one physical switch into several logical LANs.</p><details class="q"><summary><i>Why can two computers on the same LAN often reach each other even when the internet is down?</i></summary><p>Their traffic never needs the internet. The switch forwards frames directly between them, and ARP resolves local addresses without a router, so local file sharing and printing keep working.</p></details></section>
+<section data-level="expert"><p>A LAN is defined by a shared broadcast domain rather than by geography, so a single site may contain many VLANs and a single VLAN may span sites over a carrier service. Layer 2 forwarding uses the MAC address table; broadcast and unknown unicast frames are flooded within the VLAN. Spanning Tree Protocol prevents loops in redundant switch topologies, while link aggregation increases bandwidth and resilience. At layer 3, each VLAN typically has its own prefix and default gateway, and inter-VLAN routing is done by a router or a layer 3 switch. Contrast with a WAN, which connects sites across a provider network.</p></section>
+<p><a href="glossary/index.html">All glossary terms</a>; <a href="bibliography/index.html">reference sources</a>.</p>
+</body></html>

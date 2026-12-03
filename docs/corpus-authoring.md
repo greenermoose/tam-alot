@@ -177,8 +177,26 @@ topic slug.
 
 Mark a term's first use with a glossary link, optionally inside `<dfn>`.
 Every `<dfn>` must contain a working link under `glossary/`; definitions
-themselves can use ordinary headings and paragraphs. A citation uses a stable
-bibliography ID and its exact entry link:
+themselves can use ordinary headings and paragraphs. `lint-corpus.py` rule
+`FIRST-MENTION` enforces this for the curated terms in the tam-bud
+checker's `tools/first-mention-terms.tsv`: each term's first prose mention
+on a content page must link to its glossary page. Index, glossary and
+bibliography pages are not content pages. Keep the curated list short: add
+a term only when every page that uses it can meet the rule. When the first
+mention sits inside a citation, link the term to its glossary page and keep
+the exact entry link on the spec number:
+
+```html
+<cite data-ref="spec-3gpp-23-040"><a href="glossary/numeric/3gpp.html">3GPP</a> <a href="bibliography/spec-3gpp-23-040.html">TS 23.040</a></cite>
+```
+
+A glossary page whose title is only an acronym must read
+`ACRONYM (Meaning)`, unless the tam-bud checker's
+`tools/glossary-title-allowlist.tsv` records it as a product, format or
+standard name. `lint-corpus.py` rule `GLOSSARY-TITLE` enforces this; the
+audit script `tools/audit-glossary.sh` reports the same gap read-only
+across the assembled Guide. A citation uses a stable bibliography ID and
+its exact entry link:
 
 ```html
 <dfn><a href="glossary/s/stream.html">stream</a></dfn>

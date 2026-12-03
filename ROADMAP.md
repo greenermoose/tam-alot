@@ -2,7 +2,7 @@
 
 Tam-alot owns Volume 1 of the offline Tamlinux Guide.
 
-- **Current version:** `0.147.3` (branch `dev`)
+- **Current version:** `0.147.4` (branch `dev`)
 - **Progress:** The initial split is in development.
 - **Versioning:** VERSION continues the corpus version series.
 
@@ -10,15 +10,15 @@ Tam-alot owns Volume 1 of the offline Tamlinux Guide.
 
 | Phase | Versions | Goal | Plan | Status |
 | --- | --- | --- | --- | --- |
-| PH01 | 0.147.3 | Establish Volume 1 | [P01-volume-one.md](plans/P01-volume-one.md) | In progress |
+| PH01 | 0.147.4 | Establish Volume 1 | [P01-volume-one.md](plans/P01-volume-one.md) | In progress |
 
 ## Phases and milestones
 
-### Phase PH01: Establish Volume 1 (0.147.3) — [P01-volume-one.md](plans/P01-volume-one.md)
+### Phase PH01: Establish Volume 1 (0.147.4) — [P01-volume-one.md](plans/P01-volume-one.md)
 
 | Version | Milestone | Status |
 | --- | --- | --- |
-| 0.147.3 | Move extended Guide and reference data into tam-alot | In progress |
+| 0.147.4 | Move extended Guide and reference data into tam-alot | In progress |
 
 ## How a milestone is done
 

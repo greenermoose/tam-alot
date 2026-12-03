@@ -301,8 +301,12 @@ function parse(txt,   i, n, lt, gt, tag, tname, closing, selfc, href) {
 }
 
 function in_span(pos, len,   s) {
+    span_at = 0
     for (s = 1; s <= sp; s++)
-        if (spstart[s] <= pos && pos + len - 1 <= spend[s]) return sphref[s]
+        if (spstart[s] <= pos && pos + len - 1 <= spend[s]) {
+            span_at = s
+            return sphref[s]
+        }
     return ""
 }
 
@@ -318,10 +322,17 @@ function first(text, term,   start, p, before, after) {
     return 0
 }
 
-function classify(pos, len, termpages,   href) {
+function classify(pos, len, termpages,   href, linked) {
     if (substr(G, pos, len) == substr(F, pos, len)) {
         href = in_span(pos, len)
         if (href != "" && index(" " termpages " ", " " href " ") > 0) return "ok"
+        # An acronym inside a longer linked term ("Mandatory Access Control
+        # (MAC)") belongs to that term, not a wrong target for the acronym.
+        if (span_at > 0) {
+            linked = substr(F, spstart[span_at], spend[span_at] - spstart[span_at] + 1)
+            gsub(/^[ \t]+|[ \t]+$/, "", linked)
+            if (linked != substr(F, pos, len)) return "other"
+        }
         return "wrong"
     }
     if (substr(P, pos, len) == substr(F, pos, len)) return "plain"

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html><head>
+<title>OSI (Open Systems Interconnection)</title>
+<meta name="topic" content="glossary-osi">
+<meta name="summary" content="OSI: Seven-layer reference model from ISO that describes how network protocols divide the work of moving data between hosts.">
+<meta name="keywords" content="glossary-osi, osi, open systems interconnection, osi model, seven layers, iso">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="glossary">
+<meta name="parent" content="glossary/o/index.html">
+<meta name="kind" content="glossary">
+<meta name="skills" content="">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A–Z</a> / <a href="glossary/o/index.html">Terms beginning with O</a> / OSI (Open Systems Interconnection)</p></nav>
+
+<p>Open Systems Interconnection (OSI) is a seven-layer reference model from ISO that describes how network protocols divide the work of moving data between hosts.</p>
+<section data-level="novice"><p>Sending a file across a network involves many separate jobs: turning bits into signals, addressing the right machine, recovering lost data, and presenting it to an application. The OSI model sorts those jobs into seven layers so engineers can describe one part without re-describing the others.</p></section>
+<section data-level="learner"><p>The seven layers, from the wire upward, are physical, data link, network, transport, session, presentation, and application. The internet's own model is usually drawn with four layers, merging the top three OSI layers into one application layer and the bottom two into a link layer. OSI is a reference model, not a protocol suite: <a href="glossary/i/ip.html">IP</a> and <a href="glossary/t/tcp.html">TCP</a> belong to the internet model, and their functions map onto OSI's network and transport layers.</p><details class="q"><summary><i>Is the OSI model the same thing as TCP/IP?</i></summary><p>No. OSI is a descriptive framework of seven layers; TCP/IP is a working protocol suite. TCP/IP is commonly explained by mapping its protocols onto the OSI layers, but the two are not interchangeable.</p></details></section>
+<section data-level="expert"><p>OSI was developed by ISO and ITU-T as a complete architecture, standardised as ISO/IEC 7498-1, with protocol suites such as X.25, X.400, and X.500. Those suites largely lost to the internet's simpler stack, but the layer vocabulary survived because it gives engineers a stable way to name responsibilities: framing and media access at layer 2, routing at layer 3, end-to-end reliability at layer 4, and application semantics above. Reading a modern protocol through an OSI lens is useful, but the boundaries are not hard; TLS, for example, sits between transport and application concerns.</p></section>
+<p><a href="glossary/index.html">All glossary terms</a>; <a href="bibliography/index.html">reference sources</a>.</p>
+</body></html>
