@@ -12,7 +12,9 @@ package.path = lib_dir .. "/?.lua;" .. package.path
 local posix = require("posix")
 local gzip = require("gzip")
 local json = require("json")
-local T = require("test")
+local vendor = script_dir .. "/vendor"
+package.path = vendor .. "/?/init.lua;" .. vendor .. "/?.lua;" .. package.path
+local T = require("tam_test")
 
 local SCRIPT_PATH = posix.realpath(script_source) or posix.abspath(script_source)
 local ROOT = posix.dirname(posix.dirname(SCRIPT_PATH))

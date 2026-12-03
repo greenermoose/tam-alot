@@ -18,3 +18,6 @@ describes:
   `AI-Model:` trailers, so `git log` and `git blame` show which AI wrote
   each line.
 - Transcripts are kept privately by the author.
+
+Codex 0.173.0 with gpt-6.2-sol assisted with the
+[LuaJIT test migration](work/W7-luajit-tests).

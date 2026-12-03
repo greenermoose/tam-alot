@@ -1,0 +1,26 @@
+W7 LUAJIT TESTS
+
+Date: 2026-12-03
+AI harness: Codex 0.173.0
+AI model: gpt-6.2-sol
+Transcript: Retained privately by the author.
+
+GUIDANCE
+
+  Fred: "Port our testing scripts for libtam, tam-bud, tam-alot, tam-stem,
+  and tam-twig to lua from python or shell or whatever other languages have
+  been used. Make them modular and runnable using LuaJIT. The goal is to
+  have a consistent testing framework so we don't have to keep rewriting
+  tests. We have determined that LuaJIT is overall the most efficient way to
+  run tests, so standardize on that."
+  Fred: "Implement the plan."
+
+DONE
+
+  The ArchWiki preprocessing suite uses the shared LuaJIT runner.
+  The preprocessing tool continues to use tam-bud's content libraries.
+  make test passed.
+
+FAILED OR PENDING
+
+  Nothing.

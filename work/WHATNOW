@@ -2,6 +2,8 @@ WHATNOW
 
 STATE
 
+  W7 records the test migration. The ArchWiki preprocessing suite uses the shared LuaJIT runner.
+
   W6 records northern Torch desktop text.
 
   W5 rewrote tam-alot's Python tools and tests (build-tldr-index.lua,

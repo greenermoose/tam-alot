@@ -13,4 +13,4 @@ update:
 	@$(MAKE) -C ../tam-bud update $(if $(MINOR),MINOR=$(MINOR)) $(if $(SUMMARY),SUMMARY=$(SUMMARY)) $(if $(PREFIX),PREFIX=$(PREFIX)) $(if $(NO_PUSH),NO_PUSH=$(NO_PUSH)) $(if $(DRY_RUN),DRY_RUN=$(DRY_RUN)) $(if $(TAM_ALOT_SRC),TAM_ALOT_SRC=$(TAM_ALOT_SRC))
 
 test:
-	@$(LUAJIT) tests/test_archwiki_preprocess.lua
+	@$(LUAJIT) tests/vendor/tam_test/run.lua tests/test_archwiki_preprocess.lua
