@@ -2,6 +2,8 @@ WHATNOW
 
 STATE
 
+  W6 records northern Torch desktop text.
+
   W5 rewrote tam-alot's Python tools and tests (build-tldr-index.lua,
   build-archwiki-tam.lua, test_archwiki_preprocess.lua) into pure LuaJIT
   2.1 with byte-for-byte parity against Python, updated Makefile, and

@@ -1,0 +1,19 @@
+NORTHERN TORCH DESKTOP TEXT
+
+Date: 2026-12-03
+AI harness: Codex 0.173.0
+AI model: gpt-6.2-sol
+
+GUIDANCE
+
+  Fred: "Do an audit for any leftover hyprland or Quickshell code or mentions in docs. Tamlinux is now running on tam-pane. We should have no dependencies left on hyprland or Quickshell."
+  Fred: "Implement the plan."
+
+DONE
+
+  Update the peer-projects page to describe the current tam-pane and tam-dock
+  desktop. Preserve the descriptions of peer compositors and shells.
+
+HANDOFF
+
+  Include the page in the next Guide build.
