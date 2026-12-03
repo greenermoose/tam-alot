@@ -2,26 +2,20 @@ WHATNOW
 
 STATE
 
-  The glossary audit fixes are finished and landed (W4). Opencode's
-  session ran out of tokens mid-implementation; muse took over its
-  claims, implemented the GLOSSARY-TITLE and FIRST-MENTION checks in
-  the tam-bud checker with unit tests, expanded the last bare acronym
-  title, added 7 glossary pages (3GPP, GSMA, IRTF, ITU-T, LAN, OSI,
-  WHATWG), linked 32 curated first mentions, and documented both rules
-  in docs/corpus-authoring.md. The assembled Guide builds clean:
-  2016 pages, 0 broken links, both lint probes at 0 findings.
-  Volume 1 describes the native dock layout in the former plugin
-  lesson (W2). `tools/audit-glossary.sh` stays the read-only audit;
-  its 2026-12-02 report is in `work/history/`.
+  W5 rewrote tam-alot's Python tools and tests (build-tldr-index.lua,
+  build-archwiki-tam.lua, test_archwiki_preprocess.lua) into pure LuaJIT
+  2.1 with byte-for-byte parity against Python, updated Makefile, and
+  removed the replaced .py files. tools/audit-glossary.sh remains as-is.
+
+  The glossary audit fixes are finished and landed (W4). The assembled
+  Guide builds clean: 2016 pages, 0 broken links, both lint probes at 0
+  findings.
 
 NEXT
 
-  1. Decide whether to adopt per-term bibliography sourcing (S3,
+  1. Review and commit the W5 LuaJIT rewrite on dev.
+  2. Decide whether to adopt per-term bibliography sourcing (S3,
      1195 pages unsourced; current policy exempts general Linux
      knowledge). WAITING FOR FRED.
-  2. Continue Guide maintenance with the matching tam-bud corpus;
+  3. Continue Guide maintenance with the matching tam-bud corpus;
      land each batch with `make update` from either checkout.
-  3. Later curated-list candidates: the newly measurable acronym GSM
-     (from the GSMA title) and the mixed-case bare titles the title
-     rule intentionally skips (ATA Secure Erase, EFI System
-     Partition, IP address, SSH key and similar).
