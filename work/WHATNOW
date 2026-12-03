@@ -5,6 +5,9 @@ STATE
   Volume 1 describes the native dock layout in the former plugin
   lesson (W2). The page keeps its existing Guide address.
   `make update` lands corpus edits in one command (W3).
+  `tools/audit-glossary.sh` measures glossary title format,
+  first-mention links, sourcing and acronym coverage; its
+  2026-12-02 report is in `work/history/`.
 
 NEXT
 
@@ -12,3 +15,6 @@ NEXT
      checkout; it versions, checks, commits and installs both
      Guide volumes.
   2. Continue Guide maintenance with the matching tam-bud corpus.
+  3. Decide whether to adopt per-term bibliography sourcing, then
+     add the title-format and curated first-mention checks to the
+     corpus checker.
