@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html><head><title>Color temperature in kelvin</title>
+<meta name="topic" content="display-color-temperature">
+<meta name="summary" content="Color temperature measures how warm or cool white light looks, in kelvin; lower numbers are warmer and redder, higher numbers cooler and bluer.">
+<meta name="keywords" content="color temperature, kelvin, warm light, cool light, white point, candlelight, daylight">
+<meta name="level" content="novice, learner, expert">
+<meta name="kind" content="explanation">
+<meta name="track" content="hardware">
+<meta name="parent" content="hardware/displays/index.html">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="hardware/index.html">Hardware</a> / <a href="hardware/displays/index.html">Graphics and display hardware</a> / Color temperature in kelvin</p></nav>
+<p>Color temperature describes whether white light looks warm and yellowish or cool and bluish. It is measured in kelvin (K): lower numbers are warmer and redder, higher numbers are cooler and bluer.</p>
+
+<section data-level="novice"><h2>A scale from candlelight to daylight</h2>
+<p>Imagine heating a piece of metal: at first it glows warm red-orange, then bright white, then bluish-white as it gets hotter. Color temperature uses that idea in reverse for light: lower kelvin numbers look warm and cozy, like candlelight, while higher numbers look crisp and cool, like an overcast sky.</p>
+<p>Every screen has a color temperature. During the day most monitors sit near 6500 K, which matches daylight and looks white. At night a warmer screen looks more like an incandescent bulb or candlelight, which is gentler in a dark room.</p>
+<h3>Reference points</h3>
+<table>
+<tr><th>Source</th><th>Color temperature</th><th>What it looks like</th></tr>
+<tr><td>Candlelight</td><td>About 1900 K</td><td>Deep orange, very warm</td></tr>
+<tr><td>Sunset</td><td>About 2200 K to 2500 K</td><td>Strongly warm orange</td></tr>
+<tr><td>Incandescent bulb</td><td>About 2700 K</td><td>Warm white, soft yellow</td></tr>
+<tr><td>Warm white</td><td>About 3000 K to 3400 K</td><td>Gentle warm white, still usable for reading</td></tr>
+<tr><td>Daylight</td><td>About 6500 K</td><td>Cool white, like noon daylight</td></tr>
+</table>
+<h3>New words</h3>
+<dl>
+<dt><a href="glossary/c/color-temperature.html">Color temperature</a></dt>
+<dd>How warm or cool white light looks, measured in kelvin. Lower numbers look warmer.</dd>
+<dt><a href="glossary/b/blue-light.html">Blue light</a></dt>
+<dd>The cooler part of white light. Reducing it makes a screen look warmer.</dd>
+</dl>
+</section>
+
+<section data-level="learner"><h2>Reading the numbers on a screen</h2>
+<p><strong>Goal:</strong> you will be able to read a screen's color temperature in kelvin and pick a sensible one for the time of day.</p>
+<p>A screen's color temperature is just a number. Warmer settings move toward 2700 K and below; cooler settings move toward 6500 K. A desktop night-light control usually shows the current temperature as it changes.</p>
+<h3>Try it</h3>
+<tam-sandbox
+  title="Try it: read a screen's color temperature"
+  prompt="alex@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="plain"
+  goal="Read the current night-light temperature">
+  <tam-cmd match="tam-toggle-nightlight --status" hint="Look for the temperature value.">
+    <out>{"enabled":false,"temperature":null}</out>
+  </tam-cmd>
+  <tam-init>Try: tam-toggle-nightlight --status</tam-init>
+  <tam-hint after="1">Read the output and connect it to the task above.</tam-hint>
+  <tam-hint after="2">The output is fixed teaching data; compare it with the command.</tam-hint>
+  <tam-fallback>Try tam-toggle-nightlight --status (or type help).</tam-fallback>
+</tam-sandbox>
+<p>The sandbox shows fixed sample output; it does not read or change your system.</p>
+<h3>If it goes wrong</h3>
+<dl>
+<dt>The number does not move</dt>
+<dd>Make sure night light is enabled first. Some desktops only show the temperature while the filter is on.</dd>
+<dt>2700 K feels too orange to work with</dt>
+<dd>Use 3400 K instead; it is still warmer than daytime and easier on the eyes.</dd>
+</dl>
+<section class="quiz"><h3>Check yourself</h3>
+<p>Decide your answer before you reveal it.</p>
+<details class="q"><summary><i>Should you raise or lower the kelvin number to make a screen look warmer?</i></summary>
+<p>Lower it. Warm, amber-red light corresponds to lower kelvin values, while higher values look cooler and bluer.</p></details>
+<details class="q"><summary><i>Which temperature is closest to ordinary daylight?</i></summary>
+<p>About 6500 K. That is the typical daytime monitor setting and matches noon daylight.</p></details>
+</section>
+</section>
+
+<section data-level="expert"><h2>The physics behind the number</h2>
+<p>Color temperature is defined by the Planckian blackbody locus in CIE chromaticity space. Non-Planckian sources such as LEDs use correlated color temperature, projecting their coordinates onto the nearest point on the locus, often with a green–magenta offset.</p>
+<p>The CIE daylight standard illuminant anchors at about x = 0.3127, y = 0.3290 (color temperature about 6504 K), which underlies sRGB and Rec. 709. Compositors shift the white point through gamma lookup tables or chromatic adaptation, at the cost of reduced peak luminance.</p>
+</section>
+
+<h2>Where next</h2>
+<p><a href="hardware/displays/night-light-schedule.html">Night light: color temperature through the day</a> &mdash; when to use each temperature; <a href="hardware/displays/light-and-eye.html">Light and the living eye</a> &mdash; how the eye turns light into signals; <a href="glossary/c/color-temperature.html">Color temperature</a> &mdash; glossary term.</p>
+
+<h2>Sources and further reading</h2>
+<p>See the <a href="bibliography/index.html">bibliography</a> for external sources and background reading.</p>
+</body></html>

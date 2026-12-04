@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html><head><title>Night light: color temperature through the day</title>
+<meta name="topic" content="night-light-schedule">
+<meta name="summary" content="A warm screen in the evening helps sleep: 6500 K by day, 3400 K in the evening, 2700 K or lower near bedtime, with brightness and timing caveats.">
+<meta name="keywords" content="night light, color temperature, kelvin, evening, bedtime, brightness, timing, sleep, blue light, warm screen">
+<meta name="level" content="novice, learner, expert">
+<meta name="kind" content="explanation">
+<meta name="track" content="hardware">
+<meta name="parent" content="hardware/displays/index.html">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="hardware/index.html">Hardware</a> / <a href="hardware/displays/index.html">Graphics and display hardware</a> / Night light: color temperature through the day</p></nav>
+<p>Night light makes your screen warmer in the evening by shifting its color temperature toward amber. The right temperature depends on the time of day &mdash; cooler by day, warmer as bedtime nears &mdash; but brightness and timing matter more than the filter alone.</p>
+
+<section data-level="novice"><h2>A warm screen as bedtime approaches</h2>
+<p>During the day, keep the screen near 6500 K, which looks like daylight and helps you stay alert. About one to two hours before bed, shift to around 3400 K, a gentle warm white. In the last hour before bed, go lower still: around 2700 K, or even 2200 K to 2500 K (sunset) or 1900 K (candlelight) if you do not mind the orange.</p>
+<h3>Why it matters</h3>
+<p>A cool, bright screen late at night can keep you alert and make it harder to fall asleep. A warmer screen reduces blue light and is gentler on the eyes in a dark room.</p>
+<h3>New words</h3>
+<dl>
+<dt><a href="glossary/n/night-light.html">Night light</a></dt>
+<dd>A display color-temperature filter that reduces blue light in the evening to make the screen warmer and easier on the eyes.</dd>
+<dt><a href="glossary/c/color-temperature.html">Color temperature</a></dt>
+<dd>How warm or cool white light looks, measured in kelvin. Lower numbers look warmer.</dd>
+<dt><a href="glossary/b/blue-light.html">Blue light</a></dt>
+<dd>The cooler part of white light. A night filter reduces it.</dd>
+</dl>
+</section>
+
+<section data-level="learner"><h2>Set the temperature by time of day</h2>
+<p><strong>Goal:</strong> you will be able to choose a color temperature for each part of the evening and explain why.</p>
+<table>
+<tr><th>Time</th><th>Color temperature</th><th>What it feels like</th></tr>
+<tr><td>Daytime</td><td>About 6500 K</td><td>Daylight; white, colors accurate, helps you stay alert</td></tr>
+<tr><td>1 to 2 hours before bed</td><td>About 3400 K</td><td>Gentle warm white; still usable for reading and work</td></tr>
+<tr><td>Last hour before bed</td><td>2700 K or lower</td><td>Very warm, like a bulb or sunset; cuts the most blue</td></tr>
+</table>
+<h3>Try it</h3>
+<tam-sandbox
+  title="Try it: set an evening color temperature"
+  prompt="alex@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="plain"
+  goal="Set the screen to an evening-warm temperature">
+  <tam-cmd match="tam-toggle-nightlight" hint="The warm filter switches on.">
+    <out>{"enabled":true,"temperature":4000}</out>
+  </tam-cmd>
+  <tam-init>Try: tam-toggle-nightlight</tam-init>
+  <tam-hint after="1">Read the output and connect it to the task above.</tam-hint>
+  <tam-hint after="2">The output is fixed teaching data; compare it with the command.</tam-hint>
+  <tam-fallback>Try tam-toggle-nightlight (or type help).</tam-fallback>
+</tam-sandbox>
+<p>The sandbox shows fixed sample output; it does not read or change your system.</p>
+<h3>If it goes wrong</h3>
+<dl>
+<dt>The screen looks too orange</dt>
+<dd>Raise the temperature toward 3400 K. It is still warmer than daytime and easier on the eyes.</dd>
+<dt>You need accurate colors for photos or video</dt>
+<dd>Turn the filter off; everything will look yellow while it is on.</dd>
+</dl>
+<section class="quiz"><h3>Check yourself</h3>
+<p>Decide your answer before you reveal it.</p>
+<details class="q"><summary><i>Is the filter alone enough for good sleep?</i></summary>
+<p>No. Brightness and timing matter more than color temperature: a dim warm screen at 11 pm is still worse for sleep than no screen, and a very bright warm screen still wakes you up.</p></details>
+<details class="q"><summary><i>What is a good compromise if 2700 K feels too orange?</i></summary>
+<p>3400 K. It is warmer than daytime but less orange than 2700 K.</p></details>
+</section>
+</section>
+
+<section data-level="expert"><h2>Brightness, timing, and the limits of a filter</h2>
+<p>The filter helps, but it is not magic. Brightness and timing matter more than color temperature alone: a dim warm screen at 11 pm is still worse for sleep than no screen, and a very bright warm screen still wakes you up.</p>
+<p>For the best effect, dim the screen as well as warm it, and stop using screens before bed rather than relying on the filter. Turn night light off for color-accurate work such as photos or video, because everything will look yellow.</p>
+</section>
+
+<h2>Where next</h2>
+<p><a href="desktop/tasks/night-light.html">Making the screen warmer at night</a> &mdash; how to toggle the filter on and off; <a href="hardware/displays/color-temperature.html">Color temperature in kelvin</a> &mdash; the kelvin scale and reference points; <a href="hardware/displays/flicker-and-eye-comfort.html">Flicker, persistence and eye comfort</a> &mdash; light modulation and comfort.</p>
+
+<h2>Sources and further reading</h2>
+<p>See the <a href="bibliography/index.html">bibliography</a> for external sources and background reading.</p>
+</body></html>

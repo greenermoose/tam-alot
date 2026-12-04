@@ -26,6 +26,7 @@
 
 <section data-level="learner">
 <h2>Read a bar layout</h2>
+<p><strong>Goal:</strong> you will be able to read a dock bar layout file and tell where each widget sits.</p>
 <p>The dock reads <code>$XDG_CONFIG_HOME/tamlinux/shell/layout.json</code>, usually under <code>~/.config</code>. A session can select a different file with <code>TAMLINUX_BAR_LAYOUT</code>. Start by identifying which file the session uses.</p>
 
 <tam-sandbox
@@ -44,6 +45,14 @@
   </tam-cmd>
   <tam-fallback>Type cat layout.json, or type help.</tam-fallback>
 </tam-sandbox>
+<p>The sandbox shows fixed sample output; it does not read or change your system.</p>
+<h3>Try it</h3>
+<p>Open your own layout file with <code>cat</code> and name the position and each section's widgets.</p>
+<h3>If it goes wrong</h3>
+<dl>
+<dt>The file is missing</dt>
+<dd>The session uses the default layout; create the file only when you want to customize.</dd>
+</dl>
 <section class="quiz">
 <h3>Check yourself</h3>
 <details class="q"><summary><i>Where does this layout put the clock?</i></summary><p>In the center section of the bottom bar.</p></details>

@@ -67,6 +67,8 @@
 </tam-sandbox>
 <p>The sandbox shows fixed sample output; it does not read or change your system.</p>
 <p>On real hardware the current source is usually <code>tsc</code>, the processor's own cycle counter, disciplined against steadier references. The kernel picks the best source the machine offers and falls back if that source misbehaves. A virtual machine may show a different source, which is normal.</p>
+<h3>Try it</h3>
+<p>Read <code>/sys/devices/system/clocksource/clocksource0/available_clocksource</code> too and note which sources your machine offers.</p>
 <h3>If it goes wrong</h3>
 <dl>
 <dt>The file does not exist</dt>
