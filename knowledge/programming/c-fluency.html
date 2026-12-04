@@ -4,7 +4,7 @@
 <title>C fluency</title>
 <meta name="topic" content="c-fluency">
 <meta name="summary" content="Types, pointers and lifetime in C">
-<meta name="keywords" content="C, types, pointers, lifetime, C11">
+<meta name="keywords" content="C, types, pointers, lifetime, C17">
 <meta name="level" content="novice, learner, expert">
 <meta name="track" content="programming">
 <meta name="parent" content="programming/index.html">
@@ -55,7 +55,7 @@ cc p.c -o p &amp;&amp; ./p</pre>
 </section>
 
 <h2>On Tamlinux</h2>
-<p>Tamlinux targets C11 with <code>-std=c11 -pedantic</code> by default. The toolchain is <code>gcc</code> (primary) and <code>clang</code> (optional). Projects use <code>meson</code> for builds; standalone files compile with <code>cc</code>. Sanitizers (<code>-fsanitize=address,undefined</code>) are recommended for development.</p>
+<p>Tamlinux targets C17 with <code>-std=c17 -pedantic</code> by default. The toolchain is <code>gcc</code> (primary) and <code>clang</code> (optional). Projects use <code>meson</code> for builds; standalone files compile with <code>cc</code>. Sanitizers (<code>-fsanitize=address,undefined</code>) are recommended for development.</p>
 </section>
 
 <section data-level="expert">
@@ -74,7 +74,7 @@ cc p.c -o p &amp;&amp; ./p</pre>
 </tbody>
 </table>
 <h3>How it works</h3>
-<p>C11 <code>_Alignas</code>, <code>_Alignof</code>, <code>alignas</code>, <code>alignof</code> control alignment. <code>_Generic</code> enables type-generic expressions. <code>_Atomic</code> and <code>&lt;stdatomic.h&gt;</code> provide lock-free atomics with memory order semantics (<code>memory_order_relaxed</code>, <code>acquire</code>, <code>release</code>, <code>acq_rel</code>, <code>seq_cst</code>). Pointer provenance (C23) tracks allocation origin; <code>byte*</code> access via <code>unsigned char*</code> is defined for object representation inspection. Strict aliasing: accessing an object through an incompatible pointer type is UB (except <code>char*</code>).</p>
+<p>C17 <code>_Alignas</code>, <code>_Alignof</code>, <code>alignas</code>, <code>alignof</code> control alignment. <code>_Generic</code> enables type-generic expressions. <code>_Atomic</code> and <code>&lt;stdatomic.h&gt;</code> provide lock-free atomics with memory order semantics (<code>memory_order_relaxed</code>, <code>acquire</code>, <code>release</code>, <code>acq_rel</code>, <code>seq_cst</code>). Pointer provenance (C23) tracks allocation origin; <code>byte*</code> access via <code>unsigned char*</code> is defined for object representation inspection. Strict aliasing: accessing an object through an incompatible pointer type is UB (except <code>char*</code>).</p>
 <h3>Advanced usage</h3>
 <p>Flexible array member: <code>struct { size_t len; int data[]; }</code>. Container-of macro: <code>container_of(ptr, type, member)</code> (Linux kernel style). <code>restrict</code> qualifier for aliasing hints. <code>__builtin_expect</code>, <code>__builtin_assume_aligned</code> for compiler hints. Variadic functions with <code>va_list</code>. Function pointers for callbacks and vtables. <code>mmap</code> with <code>MAP_ANONYMOUS</code> for executable memory (JIT).</p>
 <h3>Edge cases and failure modes</h3>
@@ -93,7 +93,7 @@ cc p.c -o p &amp;&amp; ./p</pre>
 </section>
 <h3>Sources &amp; Improve it</h3>
 <ul>
-<li>C11 standard: ISO/IEC 9899:2011 (N1570 draft)</li>
+<li>C17 standard: ISO/IEC 9899:2018</li>
 <li>The C Programming Language (Kernighan &amp; Ritchie), 2nd ed.</li>
 <li>Modern C (Gustedt)</li>
 <li>Linux kernel: <code>Documentation/core-api/</code>, <code>include/linux/</code> for container_of, RCU, atomics</li>
