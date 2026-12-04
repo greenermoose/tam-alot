@@ -49,9 +49,48 @@
 </section>
 </section>
 
+<h2>On Tamlinux</h2>
+<p>Tamlinux uses <code>systemd-resolved</code> for DNS resolution with <code>/etc/resolv.conf</code> as a symlink to <code>/run/systemd/resolve/stub-resolv.conf</code>. The default DNS servers come from DHCP or <code>systemd-networkd</code> configuration. <code>nftables</code> manages the firewall; <code>nft list ruleset</code> shows the active ruleset.</p>
+</section>
+
 <section data-level="expert">
 <h2>Expert reference</h2>
-<p>Precise semantics, internals and edge cases for this topic.</p>
+<h3>Reference: <code>ip</code> command cheatsheet</h3>
+<table>
+<thead><tr><th>Task</th><th>Command</th></tr></thead>
+<tbody>
+<tr><td>Show addresses</td><td><code>ip -br addr</code></td></tr>
+<tr><td>Show routes</td><td><code>ip route</code></td></tr>
+<tr><td>Show default route only</td><td><code>ip route show default</code></td></tr>
+<tr><td>Add static route</td><td><code>ip route add 10.0.0.0/8 via 192.168.1.1</code></td></tr>
+<tr><td>Delete route</td><td><code>ip route del 10.0.0.0/8</code></td></tr>
+<tr><td>Show neighbor table (ARP/NDP)</td><td><code>ip neigh</code></td></tr>
+<tr><td>Flush neighbor entry</td><td><code>ip neigh flush 192.168.1.5</code></td></tr>
+</tbody>
+</table>
+<h3>How it works</h3>
+<p>IP routing uses the Longest Prefix Match (LPM) on the routing table (FIB). The kernel maintains a separate FIB per namespace; <code>ip route</code> shows the main table. Policy routing (<code>ip rule</code>) selects tables by source address, fwmark, or interface. The neighbor subsystem (ARP for IPv4, NDP for IPv6) resolves link-layer addresses; entries transition <code>REACHABLE</code> → <code>STALE</code> → <code>DELAY</code> → <code>PROBE</code> → <code>FAILED</code>. DNS resolution flows through <code>getaddrinfo()</code> → NSS → <code>systemd-resolved</code> (or <code>libnss_dns</code>) → upstream servers. <code>systemd-resolved</code> caches, validates DNSSEC, and supports split DNS per interface.</p>
+<h3>Advanced usage</h3>
+<p>Multiple routing tables: <code>ip rule add from 10.0.0.0/8 table 10</code>, <code>ip route add default via 10.0.0.1 table 10</code>. Source-based routing for VPN split tunnel. <code>nftables</code> DNAT/SNAT: <code>nft add rule ip nat prerouting ip daddr 203.0.113.10 dnat to 10.0.0.5</code>. DNS over TLS/HTTPS: configure <code>DNSOverTLS=yes</code> in <code>resolved.conf</code>. <code>systemd-resolved</code> per-interface domains: <code>systemd-resolve --interface=eth0 --set-domain=~corp.example.com</code>.</p>
+<h3>Edge cases and failure modes</h3>
+<ul>
+<li>Asymmetric routing: reply path differs from request path; stateful firewalls drop replies. Fix with policy routing or <code>rp_filter=2</code> (loose mode).</li>
+<li>IPv6 privacy addresses: kernel generates temporary addresses (<code>net.ipv6.conf.all.use_tempaddr=2</code>); outbound connections use them, stable address used for inbound.</li>
+<li>DNSSEC validation failure: <code>systemd-resolve example.com</code> shows <code>DNSSEC: insecure</code> or <code>bogus</code>. Check <code>resolvectl query</code> and upstream trust anchors.</li>
+<li>MTU black hole: Path MTU Discovery blocked by ICMP filtering. Symptoms: large packets stall, small ones work. Test with <code>ping -s 1472 -M do example.com</code>.</li>
+</ul>
+<h3>Check yourself</h3>
+<section class="quiz">
+<details class="q open"><summary><i>What happens when <code>systemd-resolved</code> receives a query for a single-label name (no dots)?</i></summary><p>It appends the search domains from <code>Domains=</code> in <code>resolved.conf</code> or per-interface <code>Domains=</code> from <code>systemd-networkd</code>, trying each until one resolves. Disable with <code>SingleLabel=resolve</code> or <code>SingleLabel=drop</code>.</p></details>
+<details class="q open"><summary><i>Why does <code>ip route get 8.8.8.8</code> show a different source than <code>ip route</code>?</i></summary><p><code>ip route get</code> performs a FIB lookup for that specific destination and shows the selected route, source address, and outgoing interface. <code>ip route</code> lists all routes without destination context.</p></details>
+</section>
+<h3>Sources &amp; Improve it</h3>
+<ul>
+<li>Kernel docs: <code>Documentation/networking/ip-sysctl.txt</code>, <code>ip-sysctl.rst</code></li>
+<li>Linux Kernel Development (Love), Ch. 11</li>
+<li>systemd-resolved documentation</li>
+<li>Tamlinux: <code>networking/commands.html</code>, <code>tamlinux/development/network-setup.html</code></li>
+</ul>
 </section>
 </body>
 </html>

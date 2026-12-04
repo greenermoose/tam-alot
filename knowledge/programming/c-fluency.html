@@ -52,10 +52,53 @@ cc p.c -o p &amp;&amp; ./p</pre>
 </details>
 </section>
 </section>
+</section>
+
+<h2>On Tamlinux</h2>
+<p>Tamlinux targets C11 with <code>-std=c11 -pedantic</code> by default. The toolchain is <code>gcc</code> (primary) and <code>clang</code> (optional). Projects use <code>meson</code> for builds; standalone files compile with <code>cc</code>. Sanitizers (<code>-fsanitize=address,undefined</code>) are recommended for development.</p>
+</section>
 
 <section data-level="expert">
 <h2>Expert reference</h2>
-<p>Precise semantics, internals and edge cases for this topic.</p>
+<h3>Reference: pointer types and conversions</h3>
+<table>
+<thead><tr><th>Expression</th><th>Type</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td><code>int *p</code></td><td><code>int *</code></td><td>Pointer to int</td></tr>
+<tr><td><code>const int *p</code></td><td><code>const int *</code></td><td>Pointer to const int (data immutable)</td></tr>
+<tr><td><code>int *const p</code></td><td><code>int *const</code></td><td>Const pointer to int (address immutable)</td></tr>
+<tr><td><code>const int *const p</code></td><td><code>const int *const</code></td><td>Both immutable</td></tr>
+<tr><td><code>void *p</code></td><td><code>void *</code></td><td>Generic pointer; implicit conversion to/from any object pointer</td></tr>
+<tr><td><code>int (*p)[N]</code></td><td><code>int (*)[N]</code></td><td>Pointer to array of N ints</td></tr>
+<tr><td><code>int (*f)(int)</code></td><td><code>int (*)(int)</code></td><td>Pointer to function</td></tr>
+</tbody>
+</table>
+<h3>How it works</h3>
+<p>C11 <code>_Alignas</code>, <code>_Alignof</code>, <code>alignas</code>, <code>alignof</code> control alignment. <code>_Generic</code> enables type-generic expressions. <code>_Atomic</code> and <code>&lt;stdatomic.h&gt;</code> provide lock-free atomics with memory order semantics (<code>memory_order_relaxed</code>, <code>acquire</code>, <code>release</code>, <code>acq_rel</code>, <code>seq_cst</code>). Pointer provenance (C23) tracks allocation origin; <code>byte*</code> access via <code>unsigned char*</code> is defined for object representation inspection. Strict aliasing: accessing an object through an incompatible pointer type is UB (except <code>char*</code>).</p>
+<h3>Advanced usage</h3>
+<p>Flexible array member: <code>struct { size_t len; int data[]; }</code>. Container-of macro: <code>container_of(ptr, type, member)</code> (Linux kernel style). <code>restrict</code> qualifier for aliasing hints. <code>__builtin_expect</code>, <code>__builtin_assume_aligned</code> for compiler hints. Variadic functions with <code>va_list</code>. Function pointers for callbacks and vtables. <code>mmap</code> with <code>MAP_ANONYMOUS</code> for executable memory (JIT).</p>
+<h3>Edge cases and failure modes</h3>
+<ul>
+<li>Dangling pointer: use after <code>free()</code> or scope exit. Enable <code>-fsanitize=address</code> to detect.</li>
+<li>Double free: <code>free()</code> same pointer twice. Corrupts allocator metadata.</li>
+<li>Buffer overflow: write past allocation. <code>-fstack-protector-strong</code>, <code>-D_FORTIFY_SOURCE=2</code> mitigate.</li>
+<li>Integer overflow in pointer arithmetic: <code>ptr + n</code> where <code>n * sizeof(*ptr)</code> wraps. Use <code>size_t</code> and check bounds.</li>
+<li>Strict aliasing violation: <code>float f; int *p = (int*)&amp;f;</code> is UB. Use <code>memcpy</code> or union for type punning.</li>
+<li>Uninitialized pointer: indeterminate value; dereference is UB. Static/thread-local pointers zero-initialized; automatic not.</li>
+</ul>
+<h3>Check yourself</h3>
+<section class="quiz">
+<details class="q open"><summary><i>What is the difference between <code>const int *p</code> and <code>int *const p</code>?</i></summary><p><code>const int *p</code> (or <code>int const *p</code>): pointer to constant int — you cannot modify <code>*p</code>. <code>int *const p</code>: constant pointer to int — you cannot modify <code>p</code> (the address), but can modify <code>*p</code>.</p></details>
+<details class="q open"><summary><i>Why is <code>int *p = malloc(sizeof(int) * n);</code> without a cast preferred in C?</i></summary><p><code>void*</code> converts implicitly to any object pointer type. A cast hides the <code>stdlib.h</code> include omission (which would otherwise warn on implicit function declaration for <code>malloc</code>). In C++ a cast is required; in C it is optional and discouraged.</p></details>
+</section>
+<h3>Sources &amp; Improve it</h3>
+<ul>
+<li>C11 standard: ISO/IEC 9899:2011 (N1570 draft)</li>
+<li>The C Programming Language (Kernighan &amp; Ritchie), 2nd ed.</li>
+<li>Modern C (Gustedt)</li>
+<li>Linux kernel: <code>Documentation/core-api/</code>, <code>include/linux/</code> for container_of, RCU, atomics</li>
+<li>Tamlinux: <code>programming/c11-systems.html</code>, <code>tamlinux/development/build-system.html</code></li>
+</ul>
 </section>
 </body>
 </html>

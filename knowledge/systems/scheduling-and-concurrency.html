@@ -38,4 +38,50 @@
 <pre data-risk="read-only">ps -eo pid,stat,comm | head</pre>
 <p>This shows process state and command.</p>
 <h3>Try it</h3>
-<pre data-risk="scratch">mkdir -p /tmp/scratchpad && cd /tmp/scratchpad && (sleep 1 &amp; sleep 1 &amp; wait)
+<pre data-risk="scratch">mkdir -p /tmp/scratchpad && cd /tmp/scratchpad && (sleep 1 &amp; sleep 1 &amp; wait)</pre>
+<h3>If it goes wrong</h3>
+<p>If the prompt returns immediately, one of the background jobs may have failed to start. Run <code>jobs</code> to list them and <code>wait</code> to collect exit status. If a process stays in <code>T</code> (stopped) state, it may be waiting for terminal input it cannot receive.</p>
+<section class="quiz">
+<h3>Check yourself</h3>
+<details class="q"><summary><i>What does <code>ps -eo pid,stat,comm</code> show for a running sleep process?</i></summary><p><code>S</code> (sleeping, interruptible) in the STAT column. A stopped process would show <code>T</code>.</p></details>
+</section>
+<h2>On Tamlinux</h2>
+<p>Tamlinux uses the kernel's CFS (Completely Fair Scheduler). The default time slice is variable; run <code>sysctl kernel.sched_latency_ns</code> to inspect it. Real-time scheduling classes (<code>SCHED_FIFO</code>, <code>SCHED_RR</code>) require the <code>CAP_SYS_NICE</code> capability.</p>
+</section>
+
+<section data-level="expert">
+<h2>Expert reference</h2>
+<h3>Reference: scheduling classes and policies</h3>
+<table>
+<thead><tr><th>Class</th><th>Policy constant</th><th>Typical use</th></tr></thead>
+<tbody>
+<tr><td>Normal</td><td><code>SCHED_OTHER</code> (CFS)</td><td>Default for all user processes</td></tr>
+<tr><td>Batch</td><td><code>SCHED_BATCH</code></td><td>CPU-intensive, non-interactive</td></tr>
+<tr><td>Idle</td><td><code>SCHED_IDLE</code></td><td>Run only when CPU would be idle</td></tr>
+<tr><td>Real-time FIFO</td><td><code>SCHED_FIFO</code></td><td>Fixed priority, runs until blocks</td></tr>
+<tr><td>Real-time RR</td><td><code>SCHED_RR</code></td><td>Fixed priority, round-robin time slice</td></tr>
+<tr><td>Deadline</td><td><code>SCHED_DEADLINE</code></td><td>Guaranteed runtime within period</td></tr>
+</tbody>
+</table>
+<h3>How it works</h3>
+<p>The kernel's scheduler (<code>kernel/sched/</code>) maintains per-CPU runqueues. CFS uses a red-black tree keyed by virtual runtime (<code>vruntime</code>) to approximate ideal multitasking fairness. Context switches occur on timer interrupts, explicit <code>sched_yield()</code>, blocking syscalls, or preemption when a higher-priority task becomes runnable. The <code>sched_latency_ns</code> and <code>sched_min_granularity_ns</code> sysctls tune the target latency and minimum slice.</p>
+<h3>Advanced usage</h3>
+<p>Pin a process to a CPU: <code>taskset -c 2 ./compute</code>. Raise static priority (needs <code>CAP_SYS_NICE</code>): <code>chrt -f 50 ./realtime</code>. Inspect scheduling stats: <code>cat /proc/<span class="math">PID</span>/sched</code>. Use <code>perf sched record</code> to trace context switches and wakeups.</p>
+<h3>Edge cases and failure modes</h3>
+<ul>
+<li>Priority inversion: a low-priority task holds a lock needed by a high-priority task. The kernel's PI-futexes (priority inheritance) mitigate this for pthread mutexes.</li>
+<li>Runaway real-time task: a <code>SCHED_FIFO</code> process that never blocks can starve the system. The <code>RLIMIT_RTTIME</code> limit and <code>kernel.sched_rt_runtime_us</code> (default 95%) provide guards.</li>
+<li>Lock contention on hot paths: false sharing on per-CPU data or contended spinlocks shows as high <code>sched_yield</code> or <code>futex</code> wait times in <code>perf</code>.</li>
+</ul>
+<h3>Check yourself</h3>
+<section class="quiz">
+<details class="q open"><summary><i>What breaks if a <code>SCHED_FIFO</code> task enters an infinite loop without blocking?</i></summary><p>That CPU becomes unresponsive to normal tasks. The kernel reserves 5% of CPU time (<code>sched_rt_runtime_us</code>) for non-real-time work, but if the real-time task is the only one on that CPU, even interrupts may be delayed. Mitigation: always design real-time loops with a blocking point or watchdog.</p></details>
+<details class="q open"><summary><i>Why does <code>SCHED_DEADLINE</code> need both runtime and period?</i></summary><p>It implements Constant Bandwidth Server semantics: the task receives <code>runtime</code> nanoseconds every <code>period</code> nanoseconds. The kernel enforces this budget independently of priority, providing temporal isolation that fixed-priority classes cannot.</p></details>
+</section>
+<h3>Sources &amp; Improve it</h3>
+<ul>
+<li>Kernel docs: <code>Documentation/scheduler/sched-design-CFS.rst</code>, <code>sched-deadline.txt</code></li>
+<li>Linux Kernel Development (Love), Ch. 4</li>
+<li>Tamlinux scheduling tuning: <code>sysctl.d/99-tamlinux-sched.conf</code> (planned)</li>
+</ul>
+</section>

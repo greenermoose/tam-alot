@@ -38,4 +38,48 @@
 <pre data-risk="read-only">cat /proc/self/maps | head</pre>
 <p>This lists mapped regions for the current process.</p>
 <h3>Try it</h3>
-<pre data-risk="scratch">mkdir -p /tmp/scratchpad && cd /tmp/scratchpad && python3 -c "a=[0]*1000000; print(len(a))"
+<pre data-risk="scratch">mkdir -p /tmp/scratchpad && cd /tmp/scratchpad && python3 -c "a=[0]*1000000; print(len(a))"</pre>
+<h3>If it goes wrong</h3>
+<p>If the output seems unexpectedly large, the list may be allocated in a memory-mapped region rather than the heap. Compare with <code>cat /proc/self/maps</code> before and after to see new anonymous mappings. If the process is killed by the OOM killer, check <code>dmesg | grep -i oom</code> and consider <code>ulimit -v</code> for testing.</p>
+<section class="quiz">
+<h3>Check yourself</h3>
+<details class="q"><summary><i>What does the <code>rwxp</code> flag mean in <code>/proc/self/maps</code>?</i></summary><p>Read, write, execute, private (copy-on-write). The <code>p</code> means changes are not shared with other processes mapping the same file.</p></details>
+</section>
+<h2>On Tamlinux</h2>
+<p>Tamlinux runs on x86_64 with 4 KiB pages by default. Huge pages (2 MiB, 1 GiB) are available via <code>hugetlbfs</code> or transparent huge pages (<code>/sys/kernel/mm/transparent_hugepage/enabled</code>). The swap configuration follows the Arch default: a swap file or partition with <code>swappiness=60</code>. Zswap is enabled by default for compressed swap in RAM.</p>
+</section>
+
+<section data-level="expert">
+<h2>Expert reference</h3>
+<h3>Reference: <code>/proc/self/maps</code> fields</h3>
+<pre data-risk="read-only">address           perms offset  dev   inode  pathname
+7f8a4c000000-7f8a4c021000 r-xp  000000 08:02 123456 /usr/lib/libc.so.6
+7f8a4c021000-7f8a4c220000 ---p  00021000 08:02 123456 /usr/lib/libc.so.6
+7f8a4c220000-7f8a4c224000 r--p  00020000 08:02 123456 /usr/lib/libc.so.6
+7f8a4c224000-7f8a4c226000 rw-p  00024000 08:02 123456 /usr/lib/libc.so.6
+</pre>
+<p>Permissions: <code>r</code>=read, <code>w</code>=write, <code>x</code>=execute, <code>s</code>=shared, <code>p</code>=private (COW).</p>
+<h3>How it works</h3>
+<p>The MMU walks the page table (4-level on x86_64: PML4 → PDP → PD → PT) on each virtual address translation. A TLB (Translation Lookaside Buffer) caches recent translations. A page fault (<code>#PF</code>) triggers <code>do_page_fault()</code> which handles demand paging, COW, swap-in, or signals <code>SIGSEGV</code>/<code>SIGBUS</code> for invalid accesses. The kernel's <code>mm_struct</code> tracks VMAs (Virtual Memory Areas) with <code>vm_start</code>, <code>vm_end</code>, <code>vm_flags</code>, and <code>vm_ops</code>.</p>
+<h3>Advanced usage</h3>
+<p>Map a file with <code>mmap()</code> for zero-copy I/O: <code>mmap(NULL, size, PROT_READ, MAP_PRIVATE, fd, 0)</code>. Lock pages in RAM: <code>mlockall(MCL_CURRENT|MCL_FUTURE)</code> (needs <code>CAP_IPC_LOCK</code>). Allocate huge pages: <code>mmap(..., MAP_HUGETLB)</code> or <code>shmget(..., SHM_HUGETLB)</code>. Inspect page tables: <code>cat /proc/<span class="math">PID</span>/pagemap</code> (root). Use <code>perf stat -e page-faults,minor-faults,major-faults</code> to profile faults.</p>
+<h3>Edge cases and failure modes</h3>
+<ul>
+<li>Page table overflow: deeply nested mappings or excessive <code>mmap</code> calls can exhaust kernel page table memory (tracked in <code>/proc/meminfo</code> as <code>PageTables</code>).</li>
+<li>Swap thrashing: working set exceeds RAM; major fault rate spikes. Check <code>si</code>/<code>so</code> in <code>vmstat 1</code> and <code>pgmajfault</code> in <code>/proc/vmstat</code>.</li>
+<li>Transparent huge page latency: THP compaction can stall allocation. Disable per-process: <code>prctl(PR_SET_THP_DISABLE, 1)</code> or system-wide via sysfs.</li>
+<li>Use-after-free / double-free: corrupts allocator metadata; enable <code>CONFIG_DEBUG_SLAB</code> and <code>CONFIG_KASAN</code> for detection.</li>
+</ul>
+<h3>Check yourself</h3>
+<section class="quiz">
+<details class="q open"><summary><i>Why does a private <code>mmap</code> of a file show <code>r--p</code> and <code>rw-p</code> regions for the same file?</i></summary><p>The <code>r--p</code> region is the clean file-backed mapping (read-only). The <code>rw-p</code> region is a COW copy created when the process writes; modifications stay private and are not written back to the file.</p></details>
+<details class="q open"><summary><i>What is the difference between a minor and major page fault?</i></summary><p>Minor fault: the page is in RAM but not mapped (e.g., COW, demand-zero, or in the page cache). Major fault: the page must be read from disk (swap or file-backed). <code>perf</code> and <code>/proc/<span class="math">PID</span>/stat</code> (fields 10/11) count them separately.</p></details>
+</section>
+<h3>Sources &amp; Improve it</h3>
+<ul>
+<li>Kernel docs: <code>Documentation/admin-guide/mm/</code>, <code>Documentation/vm/</code></li>
+<li>Linux Kernel Development (Love), Ch. 15</li>
+<li>Understanding the Linux Virtual Memory Manager (Gorman)</li>
+<li>Tamlinux swap config: <code>systemd-swap</code> (planned), <code>zram-generator</code></li>
+</ul>
+</section>

@@ -48,5 +48,42 @@
 </details>
 </section>
 </section>
+
+<section data-level="expert">
+<h2>Expert reference</h2>
+<h3>Reference: durability guarantees by filesystem</h3>
+<table>
+<thead><tr><th>Filesystem</th><th>Data=ordered</th><th>Data=journal</th><th>Data=writeback</th></tr></thead>
+<tbody>
+<tr><td>ext4</td><td>Metadata journal; data before metadata</td><td>Full data journal</td><td>Metadata journal; data after metadata</td></tr>
+<tr><td>XFS</td><td>Metadata journal; delayed allocation</td><td>N/A</td><td>Metadata journal; delayed allocation</td></tr>
+<tr><td>Btrfs</td><td>COW; fsync flushes tree</td><td>N/A</td><td>N/A</td></tr>
+<tr><td>F2FS</td><td>Metadata journal; COW for data</td><td>N/A</td><td>N/A</td></tr>
+</tbody>
+</table>
+<h3>How it works</h3>
+<p>POSIX <code>fsync()</code> and <code>fdatasync()</code> request that all dirty pages for a file (or file data only) reach stable storage. The VFS calls the filesystem's <code>sync_fs</code> and <code>write_inode</code> operations. Journaling filesystems commit the journal; COW filesystems (Btrfs, ZFS) flush the tree to a new root. <code>sync()</code> and <code>syncfs()</code> extend this to all filesystems. The <code>O_SYNC</code> and <code>O_DSYNC</code> open flags make each write synchronous; <code>O_DIRECT</code> bypasses page cache but does not guarantee metadata durability.</p>
+<h3>Advanced usage</h3>
+<p>Atomic replace pattern (portable): write to <code>file.tmp</code>, <code>fsync()</code>, <code>rename()</code>, <code>fsync(dir)</code>. Use <code>sync_file_range()</code> for partial flushes (advisory, not a <code>fsync</code> substitute). On Linux, <code>fallocate(FALLOC_FL_ZERO_RANGE)</code> and <code>FICLONE</code> (reflink) affect persistence semantics. <code>io_uring</code> with <code>IORING_FSYNC_DATASYNC</code> batches syncs.</p>
+<h3>Edge cases and failure modes</h3>
+<ul>
+<li>Power loss during <code>rename()</code>: on ext4/XFS with <code>data=ordered</code>, the new name either appears with all data or not at all. On <code>data=writeback</code>, the name may appear with stale data.</li>
+<li>Disk write cache: consumer drives may reorder or lose writes on power loss. Use <code>hdparm -W0</code> or NVMe <code>Flush</code> commands; check <code>/sys/block/<span class="math">dev</span>/device/scsi_disk/<span class="math">id</span>/cache_type</code>.</li>
+<li>Filesystem corruption: run <code>fsck</code> (ext4/XFS) or <code>btrfs check --repair</code> from a live medium. Btrfs snapshots are the primary recovery mechanism on Tamlinux.</li>
+<li>NFS: <code>fsync</code> semantics depend on server export options (<code>sync</code> vs <code>async</code>) and client mount options.</li>
+</ul>
+<h3>Check yourself</h3>
+<section class="quiz">
+<details class="q open"><summary><i>What does <code>fsync()</code> on a directory achieve that <code>fsync()</code> on the file does not?</i></summary><p><code>fsync(dir)</code> persists the directory entry (the name-to-inode link). Without it, a crash after <code>rename()</code> may leave the new name missing even though the file data is on disk.</p></details>
+<details class="q open"><summary><i>Why is <code>O_DIRECT</code> not a substitute for <code>fsync()</code>?</i></summary><p><code>O_DIRECT</code> bypasses the page cache for data transfers but does not force metadata updates (inode size, timestamps, directory entries) to stable storage. A crash can leave the file with the old size or missing directory entry.</p></details>
+</section>
+<h3>Sources &amp; Improve it</h3>
+<ul>
+<li>Kernel docs: <code>Documentation/filesystems/</code>, <code>Documentation/admin-guide/blockdev/</code></li>
+<li>Linux Kernel Development (Love), Ch. 16</li>
+<li>Btrfs documentation</li>
+<li>Tamlinux: <code>systems/recovery/rollback.html</code>, <code>systems/recovery/snapper.html</code></li>
+</ul>
+</section>
 </body>
 </html>
