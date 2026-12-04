@@ -1,0 +1,123 @@
+# P02 · Improve Volume 1 Quality and Coverage
+
+Build on the established Volume 1 (0.151.0) by fixing the corpus audit findings, hardening the checker, and extending tutorial coverage so the Guide carries a complete novice to expert mastery.
+
+## Background
+
+Volume 1 was established in P01 (0.151.0). The 2026-12-02 corpus audit (work/history/2026-12-02-tam-corpus-audit.md) found four mechanical gaps across the assembled 2010-page Guide:
+
+| ID | Finding | Scale |
+|---|---|---|
+| S1 | 65 acronym glossary titles lack an expansion (bare initialisms) | 65 pages |
+| S2 | 769 acronym + 581 multiword first mentions don't link to their glossary page | 370 pages affected |
+| S3 | 1193 term pages have no specific bibliography source; policy exempts general Linux knowledge | Decision needed |
+| S4 | 359 unresolved acronym tokens; standard-designator tokens are actionable | 904 occurrences |
+
+The audit also recommended adding the title-format check and a curated first-mention check to the corpus checker so rules stop drifting.
+
+## Scope
+
+This plan addresses:
+1. **Fix S1** — Expand the 65 bare acronym titles to `ACRONYM (Meaning)` format, except product/format/standard names already allowlisted.
+2. **Fix S2** — Add first-mention glossary links for the curated terms across 370 affected pages.
+3. **Resolve S3** — Get a developer ruling on per-term bibliography sourcing; then either add sources or document the exemption.
+4. **Fix S4 (actionable tail)** — Add glossary pages for standard-designator acronyms (3GPP, GSMA, ITU-T, NIST SP, OSI, LAN, etc.).
+5. **Harden the checker** — Verify the `GLOSSARY-TITLE` and `FIRST-MENTION` rules in `tools/lint-corpus.lua` are complete and enforced by `make corpus-and-test` so future pages can't regress.
+6. **Extend tutorial coverage** — Finish any remaining incomplete tutorial pages; ensure every `kind="tutorial"` page has all three level sections with proper anatomy.
+
+## Deliverables
+
+| Milestone | Version | Acceptance |
+|---|---|---|
+| M1 | 0.152.0 | S1 fixed; all 65 titles expanded or explicitly allowlisted |
+| M2 | 0.153.0 | S2 fixed; curated first-mention links present on all 370 pages |
+| M3 | 0.154.0 | S3 decision recorded; if sourced, pages updated; if exempt, policy amended in corpus-authoring.md |
+| M4 | 0.155.0 | S4 actionable tail resolved; new glossary pages for standard-designator acronyms added |
+| M5 | 0.156.0 | Checker hardened: `GLOSSARY-TITLE` and `FIRST-MENTION` rules enforced in `make corpus-and-test` |
+| M6 | 0.157.0 | Tutorial coverage complete; every tutorial page has novice/learner/expert sections with proper anatomy (Goals, Sandbox, Check yourself, etc.) |
+
+## Work breakdown
+
+### M1: Fix glossary title expansions (S1)
+- For each of the 65 bare titles in the audit list:
+  - If it's an initialism (RSA, SHA-256, EWMH, etc.), rename the page to `ACRONYM (Meaning)` and update all links.
+  - If it's a product/format/standard name (BLAKE2, QUIC, QWERTY, etc.), add it to `tools/glossary-title-allowlist.tsv` in tam-bud.
+- Run `make corpus-and-test` to verify zero `GLOSSARY-TITLE` findings.
+
+### M2: Fix first-mention glossary links (S2)
+- Use the audit's "Most common plain first mentions" lists as priority order.
+- For each curated term in `tools/first-mention-terms.tsv`, ensure its first prose occurrence on every content page links to its glossary page.
+- Where the first mention sits inside another link, wrap the term in its own glossary link and keep the original link on the spec number (see corpus-authoring.md example).
+- Run `make corpus-and-test` to verify zero `FIRST-MENTION` findings.
+
+### M3: Resolve bibliography sourcing (S3)
+- **Decision point for Fred:** Does every glossary term need a specific bibliography source, or does the "general Linux knowledge" exemption stand?
+- If sourced: add a `<section class="reference">` linking a bibliography entry (other than the index) to each of the 1193 unsourced term pages.
+- If exempt: amend `docs/corpus-authoring.md` "Where facts live" table and the sourcing rule to make the exemption explicit and testable.
+- Update the audit script's criterion to match the decision.
+
+### M4: Add glossary pages for unresolved standard-designator acronyms (S4)
+- Priority tokens from the audit: 3GPP, GSMA, ITU-T, NIST SP, OSI, LAN, RCC, TS, I/O, SP, MB, GB, etc.
+- For each, create a glossary page in `glossary/<initial>/` with novice/learner/expert sections.
+- Link them from the pages where they appear unresolved.
+- Run `tools/audit-glossary.sh` to verify the unresolved count drops.
+
+### M5: Harden the corpus checker
+- The `GLOSSARY-TITLE` rule (lines 717–733) and `FIRST-MENTION` rule (lines 735–773) already exist in `tools/lint-corpus.lua` in tam-bud.
+- Verify both rules run on all pages and fail the build on violations.
+- Ensure `make corpus-and-test` exercises both rules (they are already called from `Page:check()` at lines 538–539).
+- Document the rules in `docs/corpus-authoring.md` and `docs/corpus-audit.md`.
+- If any gaps are found (e.g., missing allowlist entries, incomplete first-mention term list), fix them in the same milestone.
+
+### M6: Complete tutorial coverage
+- Inventory all pages with `kind="tutorial"` (or `how-to` used as tutorial).
+- For each, verify it has:
+  - Novice section: What this is, Why it matters, How to think about it, New words (no Goals, no sandboxes, no quizzes)
+  - Learner section: Goal, Learning path links, Sandbox with goal/hints/fallback, Try it, If it goes wrong, On Tamlinux, Check yourself quiz
+  - Expert section: Reference tables, How it works, Advanced usage, Edge cases, Check yourself (open prompts), Sources & Improve it
+- Fill any missing blocks. Use `docs/templates/ladder.html` as the pattern.
+- Ensure every tutorial page declares `<meta name="skills">` mapping to the skills registry.
+- Run `make corpus-and-test`; verify `coverage.json` shows no anatomy/quiz gaps for tutorial pages.
+
+## Dependencies
+
+- Requires tam-bud `tools/glossary-title-allowlist.tsv` and `tools/first-mention-terms.tsv` updates (shared lane).
+- Checker verification in tam-bud `tools/lint-corpus.lua` (corpus lane).
+- Bibliography entries for S3 (if sourced) go in tam-alot `knowledge/bibliography/`.
+- Tutorial pages may need new sandbox commands; coordinate with command lane if new `tam-*` verbs are needed.
+
+## Risks and mitigations
+
+| Risk | Mitigation |
+|---|---|
+| Mass edits across 370 pages introduce regressions | Do M1–M4 in small batches (20–30 pages per commit); run `make corpus-check` after each batch. |
+| First-mention matching misses inflected forms | The curated list in `first-mention-terms.tsv` is the authority; only those exact terms are checked. |
+| Bibliography sourcing decision blocks M3 | Time-box the decision: if Fred doesn't rule in 3 days, default to "exempt" and amend policy explicitly. |
+| New glossary pages for S4 create maintenance burden | Only add pages for standard-designator tokens (specs, standards bodies); skip console output/key names. |
+
+## Verification
+
+Each milestone passes when:
+- `make corpus-and-test` reports zero findings for the relevant rules.
+- `tools/audit-glossary.sh` shows the target metric at zero (or decision recorded for S3).
+- `coverage.json` shows no anatomy/quiz gaps for tutorial pages (M6).
+- Fred accepts the build.
+
+## Versioning
+
+- Minor bump (0.15x.0) for each milestone that adds pages or changes checker rules.
+- Patch bump (0.15x.y) for pure corrections (title expansions, link fixes).
+- Update `VERSION`, `knowledge/version`, and `ROADMAP.md` in the same commit as each milestone.
+
+## Follow-through
+
+- The next corpus audit (per corpus-audit.md cadence) re-checks S1–S4 findings marked fixed.
+- Checker rules prevent regression; no manual re-audit needed for title format or first-mention links.
+- Tutorial anatomy becomes a hard requirement once `skills.json` `enforce_tracks` includes the relevant domains.
+
+## Out of scope
+
+- Rewriting page prose for style (covered by corpus-style.md, not a plan gate).
+- Adding new subject areas beyond current tracks.
+- Changing the learning level model (three levels fixed by D226).
+- Volume 0 (tam-bud) content; this plan is tam-alot only.

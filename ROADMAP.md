@@ -12,6 +12,7 @@ Tam-alot owns Volume 1 of the offline Tamlinux Guide.
 | --- | --- | --- | --- | --- |
 | PH01 | 0.151.0 | Establish Volume 1 | [P01-volume-one.md](plans/P01-volume-one.md) | **Done** |
 | PH02 | 0.149.x–0.150.x | Complete tutorial pages | (this phase) | In progress |
+| PH03 | 0.152.x–0.157.x | Improve Volume 1 quality and coverage | [P02-volume-one-improvement.md](plans/P02-volume-one-improvement.md) | Not started |
 
 ## Phases and milestones
 
@@ -28,6 +29,17 @@ Tam-alot owns Volume 1 of the offline Tamlinux Guide.
 | 0.149.0 | Finish 5 incomplete tutorial pages (scheduling, virtual-memory, persistence, ip-dns, c-fluency) | **Done** |
 | 0.150.0 | Fix C11→C17 references in c-fluency page | In progress |
 | 0.150.x | Address corpus audit findings (glossary titles, first-mention links, bibliography sourcing, unresolved acronyms) | Planned |
+
+### Phase PH03: Improve Volume 1 quality and coverage (0.152.x–0.157.x) — [P02-volume-one-improvement.md](plans/P02-volume-one-improvement.md)
+
+| Version | Milestone | Status |
+| --- | --- | --- |
+| 0.152.0 | Fix S1: expand 65 bare acronym glossary titles | Not started |
+| 0.153.0 | Fix S2: add first-mention glossary links across 370 pages | Not started |
+| 0.154.0 | Resolve S3: bibliography sourcing decision and implementation | Not started |
+| 0.155.0 | Fix S4 actionable tail: add glossary pages for standard-designator acronyms | Not started |
+| 0.156.0 | Harden checker: promote title-format and first-mention checks to lint-corpus.py | Not started |
+| 0.157.0 | Complete tutorial coverage: all tutorial pages have full novice/learner/expert anatomy | Not started |
 
 ## How a milestone is done
 
