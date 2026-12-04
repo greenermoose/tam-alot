@@ -8,10 +8,10 @@
 <meta name="level" content="novice, learner, expert">
 <meta name="track" content="programming">
 <meta name="parent" content="programming/c/index.html">
-<meta name="prereqs" content="c11, toolchains">
+<meta name="prereqs" content="c17, toolchains">
 <meta name="kind" content="how-to">
 <meta name="skills" content="contributing.novice, contributing.learner, contributing.expert">
-<meta name="paths" content="c11-systems:3">
+<meta name="paths" content="c17-systems:3">
 </head>
 <body>
 <nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="programming/index.html">Programming</a> / <a href="programming/c/index.html">C and native toolchains</a> / Compiler sanitizers, AddressSanitizer, and memory safety in C</p></nav>
@@ -39,7 +39,7 @@
   <tam-fs>
 <dir name="/home/alex"></dir>
   </tam-fs>
-    <tam-cmd match="gcc -std=c11 -fsanitize=address -g -O1 overflow.c -o overflow" hint="The -g flag keeps source line numbers in the report.">
+    <tam-cmd match="gcc -std=c17 -fsanitize=address -g -O1 overflow.c -o overflow" hint="The -g flag keeps source line numbers in the report.">
       <out>Sample: built overflow with AddressSanitizer and debug symbols</out>
     </tam-cmd>
     <tam-cmd match="./overflow" goal="true" hint="Correct: line 8 writes past the allocated region.">
@@ -47,10 +47,10 @@
       <out>WRITE of size 4</out>
       <out>SUMMARY: heap-buffer-overflow at overflow.c:8</out>
     </tam-cmd>
-    <tam-cmd match="gcc -std=c11 -fsanitize=address,undefined -g -O1 main.c -o my_tool" hint="ASan watches addresses; UBSan watches undefined operations.">
+    <tam-cmd match="gcc -std=c17 -fsanitize=address,undefined -g -O1 main.c -o my_tool" hint="ASan watches addresses; UBSan watches undefined operations.">
       <out>Sample: built my_tool with ASan and UBSan checks</out>
     </tam-cmd>
-  <tam-init>Try: gcc -std=c11 -fsanitize=address -g -O1 overflow.c -o overflow</tam-init>
+  <tam-init>Try: gcc -std=c17 -fsanitize=address -g -O1 overflow.c -o overflow</tam-init>
   <tam-hint after="1">Next: ./overflow</tam-hint>
   <tam-hint after="2">The final sample command adds undefined-behaviour checks too.</tam-hint>
   <tam-fallback>Try the three sample commands, or type help.</tam-fallback>
@@ -99,13 +99,13 @@
 <li>Leak detection can be disabled when third-party libraries retain allocations.</li>
 </ul>
 <h3>Sources</h3>
-<p><a href="programming/c/c11.html">The C11 programming language</a>; <a href="programming/c/toolchains.html">Tools for building programs</a>; <a href="glossary/g/gdb.html">GDB</a>.</p>
+<p><a href="programming/c/c17.html">The C17 programming language</a>; <a href="programming/c/toolchains.html">Tools for building programs</a>; <a href="glossary/g/gdb.html">GDB</a>.</p>
 
 <h3>Related reading</h3>
 <p>Follow these links for definitions, sources and onward steps: <a href="glossary/c/cpu.html">CPU</a>, <a href="glossary/g/gcc.html">GCC</a>, <a href="glossary/c/compiler.html">Compiler flag</a>, <a href="terminal/shell/index.html">The Shell and Streams</a>, <a href="glossary/h/html.html">HTML</a>, <a href="glossary/p/pty.html">PTY</a>, <a href="glossary/r/ram.html">RAM</a>, <a href="glossary/l/llvm.html">LLVM</a>, <a href="glossary/g/gnu.html">GNU</a>, <a href="tamlinux/development/tam.html">tam</a>, <a href="glossary/i/iso.html">ISO</a>, <a href="tamlinux/design/language-choices.html">Systems programming philosophy and language choices</a>, <a href="glossary/m/make.html">Make</a>, <a href="programming/c/object-files.html">Object files and linking</a>, <a href="programming/c/libc.html">C standard libraries</a>, <a href="tamlinux/development/tam.html">The tam command architecture</a>, <a href="tamlinux/components.html">The Tamlinux Ecosystem</a>, <a href="bibliography/index.html">bibliography</a>.</p>
 </section>
 
-<h2>Next</h2><p><a href="programming/c/c11.html">The C11 programming language</a> &mdash; <a href="glossary/i/iso.html">ISO</a> C11 standard, compiler flags, and static assertions.</p>
+<h2>Next</h2><p><a href="programming/c/c17.html">The C17 programming language</a> &mdash; <a href="glossary/i/iso.html">ISO</a> C17 standard, compiler flags, and static assertions.</p>
 <h2>Related</h2><ul><li><a href="tamlinux/design/language-choices.html">Systems programming philosophy and language choices</a> &mdash; why Tamlinux chooses C17 over Rust, Go, or C++, and AI synthesis.</li><li><a href="programming/c/toolchains.html">Toolchains and compilation</a> &mdash; native compilation, <a href="glossary/m/make.html">Make</a> recipes, and multi-agent workflows.</li><li><a href="programming/c/object-files.html">Object files and linking</a> &mdash; C source files, object files, and static libraries.</li><li><a href="programming/c/libc.html">C standard libraries</a> &mdash; comparing glibc and musl.</li><li><a href="tamlinux/development/tam.html">The tam command architecture</a> &mdash; native C17 implementation and development verification.</li><li><a href="tamlinux/components.html">The Tamlinux Ecosystem</a> &mdash; return to the ecosystem overview.</li></ul>
 
 <h2>Sources and further reading</h2>

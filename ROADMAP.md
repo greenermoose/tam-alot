@@ -2,7 +2,7 @@
 
 Tam-alot owns Volume 1 of the offline Tamlinux Guide.
 
-- **Current version:** `0.150.0` (branch `dev`)
+- **Current version:** `0.151.0` (branch `dev`)
 - **Progress:** Volume 1 established; tutorial page completion in development; C17 correction in progress.
 - **Versioning:** VERSION continues the corpus version series.
 
@@ -10,16 +10,16 @@ Tam-alot owns Volume 1 of the offline Tamlinux Guide.
 
 | Phase | Versions | Goal | Plan | Status |
 | --- | --- | --- | --- | --- |
-| PH01 | 0.150.0 | Establish Volume 1 | [P01-volume-one.md](plans/P01-volume-one.md) | **Done** |
+| PH01 | 0.151.0 | Establish Volume 1 | [P01-volume-one.md](plans/P01-volume-one.md) | **Done** |
 | PH02 | 0.149.x–0.150.x | Complete tutorial pages | (this phase) | In progress |
 
 ## Phases and milestones
 
-### Phase PH01: Establish Volume 1 (0.150.0) — [P01-volume-one.md](plans/P01-volume-one.md)
+### Phase PH01: Establish Volume 1 (0.151.0) — [P01-volume-one.md](plans/P01-volume-one.md)
 
 | Version | Milestone | Status |
 | --- | --- | --- |
-| 0.150.0 | Move extended Guide and reference data into tam-alot | **Done** |
+| 0.151.0 | Move extended Guide and reference data into tam-alot | **Done** |
 
 ### Phase PH02: Complete tutorial pages (0.149.x–0.150.x)
 
