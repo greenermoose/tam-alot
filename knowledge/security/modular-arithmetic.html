@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Modular arithmetic</title>
+<meta name="topic" content="modular-arithmetic">
+<meta name="summary" content="Modular arithmetic and finite fields for cryptography">
+<meta name="keywords" content="modular arithmetic, finite field, cryptography, crypto">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="security">
+<meta name="parent" content="security/index.html">
+<meta name="prereqs" content="command-line-fluency">
+<meta name="kind" content="tutorial">
+<meta name="skills" content="networking.learner, networking.expert">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="security/index.html">Security</a> / Modular arithmetic</p></nav>
+
+<p>Modular arithmetic wraps numbers around a modulus; finite fields add inverses.</p>
+
+<section data-level="novice">
+<h2>What is a modulus?</h2>
+<p>After reaching the modulus, counting wraps to zero.</p>
+<h3>Why it matters</h3>
+<p>It underlies hashes, ciphers and checksums.</p>
+<h3>How to think about it</h3>
+<p>Like a clock with 12 hours.</p>
+<h3>New words</h3>
+<dl>
+<dt>Modulus</dt><dd>The number at which values wrap.</dd>
+<dt>Inverse</dt><dd>A value that undoes multiplication modulo n.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Compute modulo</h2>
+<p><strong>Goal:</strong> you will be able to compute (a+b) mod n and find an inverse.</p>
+<h3>Worked example</h3>
+<pre data-risk="scratch">mkdir -p /tmp/scratchpad && cd /tmp/scratchpad && python3 -c "print((7+8)%12)"</pre>
+</section>
+</body>
+</html>
