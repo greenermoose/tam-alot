@@ -36,6 +36,17 @@
 <p><strong>Goal:</strong> you will be able to compute (a+b) mod n and find an inverse.</p>
 <h3>Worked example</h3>
 <pre data-risk="scratch">mkdir -p /tmp/scratchpad && cd /tmp/scratchpad && python3 -c "print((7+8)%12)"</pre>
+<h3>Try it</h3>
+<p>Find the remainder of 7 + 8 modulo 12, then find a number whose product with 5 has remainder 1 modulo 12.</p>
+<h3>If it goes wrong</h3>
+<p>If your candidate inverse fails, check the remainder of the product. If the number and modulus share a factor greater than 1, no inverse exists.</p>
+<section class="quiz">
+<h3>Check yourself</h3>
+<details class="q">
+<summary>Why does 6 have no multiplicative inverse modulo 12?</summary>
+<p>Every product of 6 and an integer leaves a remainder of 0 or 6 modulo 12. An inverse would have to leave a remainder of 1.</p>
+</details>
+</section>
 </section>
 
 <section data-level="expert">

@@ -36,6 +36,17 @@
 <p><strong>Goal:</strong> you will be able to show your IP, route and DNS resolution.</p>
 <h3>Worked example</h3>
 <pre data-risk="read-only">ip addr show; ip route; getent hosts example.com</pre>
+<h3>Try it</h3>
+<p>Find an address on your active interface and the default route in the output. Resolve a host name and identify which command supplied each piece of evidence.</p>
+<h3>If it goes wrong</h3>
+<p>If name resolution returns nothing, check the interface and default route first. If they look right, inspect the configured name service and test a second name.</p>
+<section class="quiz">
+<h3>Check yourself</h3>
+<details class="q">
+<summary>Which command tells you the next hop for traffic outside your local subnet?</summary>
+<p>Look at the default route in <code>ip route</code>. The address after <code>via</code> names the next hop.</p>
+</details>
+</section>
 </section>
 
 <section data-level="expert">

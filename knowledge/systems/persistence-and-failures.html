@@ -36,6 +36,17 @@
 <p><strong>Goal:</strong> you will be able to explain fsync and name one recovery step.</p>
 <h3>Worked example</h3>
 <pre data-risk="read-only">sync && echo flushed</pre>
+<h3>Try it</h3>
+<p>Trace a save that writes a temporary file, syncs it, renames it over the old file, and syncs the directory. Mark the step that makes the name change durable.</p>
+<h3>If it goes wrong</h3>
+<p>If the file is missing after a crash, check whether the application synced the directory and whether it left a temporary file or recovery copy. Preserve any surviving copy before retrying.</p>
+<section class="quiz">
+<h3>Check yourself</h3>
+<details class="q">
+<summary>Why sync the parent directory after renaming a synced file?</summary>
+<p>The file sync covers the file data and metadata. Syncing the directory requests durability for the directory entry that points to the file.</p>
+</details>
+</section>
 </section>
 </body>
 </html>

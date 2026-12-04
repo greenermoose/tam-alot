@@ -36,6 +36,17 @@
 <p><strong>Goal:</strong> you will be able to describe how voltage controls current.</p>
 <h3>Worked example</h3>
 <pre data-risk="read-only">echo "Vgs>Vth -> channel on"</pre>
+<h3>Try it</h3>
+<p>Draw a low-side switch with its source at ground and an LED in series with a resistor and the supply. Change the gate-to-source voltage and mark when the channel conducts.</p>
+<h3>If it goes wrong</h3>
+<p>If the LED would stay dark, check its polarity and measure the gate voltage relative to the source. Use the datasheet’s on-resistance conditions when choosing a gate voltage for a load.</p>
+<section class="quiz">
+<h3>Check yourself</h3>
+<details class="q">
+<summary>What does the gate threshold tell you?</summary>
+<p>It marks the start of measurable channel conduction under the datasheet’s test conditions. Check the specified on-resistance at your gate voltage to judge whether the device can drive the load.</p>
+</details>
+</section>
 </section>
 
 <section data-level="expert">
