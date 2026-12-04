@@ -2,8 +2,8 @@
 
 Tam-alot owns Volume 1 of the offline Tamlinux Guide.
 
-- **Current version:** `0.151.0` (branch `dev`)
-- **Progress:** Volume 1 established; tutorial page completion in development; C17 correction in progress.
+- **Current version:** `0.152.0` (branch `dev`)
+- **Progress:** Volume 1 established; tutorial page completion in development; C17 correction in progress; S1 glossary titles fixed.
 - **Versioning:** VERSION continues the corpus version series.
 
 ## Phase summary
@@ -34,7 +34,7 @@ Tam-alot owns Volume 1 of the offline Tamlinux Guide.
 
 | Version | Milestone | Status |
 | --- | --- | --- |
-| 0.152.0 | Fix S1: expand 65 bare acronym glossary titles | Not started |
+| 0.152.0 | Fix S1: expand 65 bare acronym glossary titles | **Done** |
 | 0.153.0 | Fix S2: add first-mention glossary links across 370 pages | Not started |
 | 0.154.0 | Resolve S3: bibliography sourcing decision and implementation | Not started |
 | 0.155.0 | Fix S4 actionable tail: add glossary pages for standard-designator acronyms | Not started |
