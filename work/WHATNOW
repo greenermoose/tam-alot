@@ -2,25 +2,20 @@ WHATNOW
 
 STATE
 
+  W9 Tutorial completion (Phase 2): finished 5 incomplete tutorial pages (scheduling-and-concurrency, virtual-memory, persistence-and-failures, ip-and-dns, c-fluency). Corpus 0.149.0 built, committed, pushed, installed.
+
   W8 Fill the six Learner sections reported by Grow coverage.
+
   W7 records the test migration. The ArchWiki preprocessing suite uses the shared LuaJIT runner.
 
   W6 records northern Torch desktop text.
 
-  W5 rewrote tam-alot's Python tools and tests (build-tldr-index.lua,
-  build-archwiki-tam.lua, test_archwiki_preprocess.lua) into pure LuaJIT
-  2.1 with byte-for-byte parity against Python, updated Makefile, and
-  removed the replaced .py files. tools/audit-glossary.sh remains as-is.
+  W5 rewrote tam-alot's Python tools and tests (build-tldr-index.lua, build-archwiki-tam.lua, test_archwiki_preprocess.lua) into pure LuaJIT 2.1 with byte-for-byte parity against Python, updated Makefile, and removed the replaced .py files. tools/audit-glossary.sh remains as-is.
 
-  The glossary audit fixes are finished and landed (W4). The assembled
-  Guide builds clean: 2016 pages, 0 broken links, both lint probes at 0
-  findings.
+  The glossary audit fixes are finished and landed (W4). The assembled Guide builds clean: 2016 pages, 0 broken links, both lint probes at 0 findings.
 
 NEXT
 
-  1. Review and commit the W5 LuaJIT rewrite on dev.
-  2. Decide whether to adopt per-term bibliography sourcing (S3,
-     1195 pages unsourced; current policy exempts general Linux
-     knowledge). WAITING FOR FRED.
-  3. Continue Guide maintenance with the matching tam-bud corpus;
-     land each batch with `make update` from either checkout.
+  1. Phase 2 continued: address corpus audit findings from 2026-12-02 (glossary title expansions S1, first-mention links S2, bibliography sourcing S3 decision, unresolved acronyms S4).
+  2. Decide whether to adopt per-term bibliography sourcing (S3, 1195 pages unsourced; current policy exempts general Linux knowledge). WAITING FOR FRED.
+  3. Continue Guide maintenance with the matching tam-bud corpus; land each batch with `make update` from either checkout.
