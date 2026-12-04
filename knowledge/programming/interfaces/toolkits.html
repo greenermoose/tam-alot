@@ -3,7 +3,7 @@
 <head>
 <title>The bar and menus around your windows</title>
 <meta name="topic" content="toolkits">
-<meta name="summary" content="Desktop shell and UI: Quickshell, Qt Quick, QML, and the Tamlinux shell">
+<meta name="summary" content="Desktop shell and UI: tam-twig, Ta, QML, and the Tamlinux shell">
 <meta name="keywords" content="toolkit, toolkits, quickshell, qt, qml, gtk, tamlinux shell, omarchy, waybar, ags, astal, eww, layer shell, bar, panel">
 <meta name="level" content="novice, learner, expert">
 <meta name="track" content="programming">
@@ -18,7 +18,7 @@
 
 <section data-level="novice">
 <h2>What draws the desktop</h2>
-<p>A <a href="glossary/c/compositor.html">compositor</a> places windows on the screen. A desktop shell draws extras such as a bar and menus, often with <a href="glossary/q/quickshell.html">Quickshell</a> and <a href="glossary/q/qml.html">QML</a>.</p>
+<p>A <a href="glossary/c/compositor.html">compositor</a> places windows on the screen. A desktop shell draws extras such as a bar and menus, often with <a href="glossary/q/quickshell.html">tam-twig</a> and <a href="glossary/q/qml.html">QML</a>.</p>
 <h3>Why it matters</h3>
 <p>Separating the shell from applications means the desktop can change without rewriting every program.</p>
 <h3>How to think about it</h3>
@@ -26,7 +26,7 @@
 <h3>New words</h3>
 <dl>
 <dt><dfn><a href="glossary/w/wayland.html">Wayland</a></dfn></dt><dd>The protocol applications use to talk to the compositor.</dd>
-<dt><dfn><a href="glossary/h/hyprland.html">Hyprland</a></dfn></dt><dd>The compositor that manages windows on Tamlinux.</dd>
+<dt><dfn><a href="glossary/h/hyprland.html">tam-pane</a></dfn></dt><dd>The compositor that manages windows on Tamlinux.</dd>
 </dl>
 </section>
 
@@ -42,35 +42,35 @@
   <tam-fs>
 <dir name="/home/alex">
       <file name="stack.txt" size="70">client application
-toolkit Qt Quick
-shell Quickshell
-compositor Hyprland
+toolkit Ta
+shell tam-twig
+compositor tam-pane
 protocol Wayland</file>
     </dir>
   </tam-fs>
     <tam-cmd match="cat stack.txt" hint="Read from the application down to the protocol.">
       <out>client application</out>
-      <out>toolkit Qt Quick</out>
-      <out>shell Quickshell</out>
-      <out>compositor Hyprland</out>
+      <out>toolkit Ta</out>
+      <out>shell tam-twig</out>
+      <out>compositor tam-pane</out>
       <out>protocol Wayland</out>
     </tam-cmd>
-    <tam-cmd match="grep Quickshell stack.txt" goal="true" hint="Correct: the shell draws the bar and menus above the compositor.">
-      <out>shell Quickshell</out>
+    <tam-cmd match="grep tam-twig stack.txt" goal="true" hint="Correct: the shell draws the bar and menus above the compositor.">
+      <out>shell tam-twig</out>
     </tam-cmd>
-  <tam-init>Try: grep Quickshell stack.txt</tam-init>
+  <tam-init>Try: grep tam-twig stack.txt</tam-init>
   <tam-hint after="1">Type cat stack.txt to see all five layers.</tam-hint>
-  <tam-fallback>Try cat stack.txt, or grep Quickshell stack.txt (or type help).</tam-fallback>
+  <tam-fallback>Try cat stack.txt, or grep tam-twig stack.txt (or type help).</tam-fallback>
 </tam-sandbox>
 
 <h3>What just happened</h3>
 <p>The sample stack puts the application at the top, a toolkit below it for widgets, the shell for desktop chrome, the compositor for windows, and Wayland as the <a href="glossary/p/protocol.html">protocol</a> underneath. This is a simplified map, not a live reading from your session.</p>
 <h3>Try it</h3>
-<p>Run <code>grep Hyprland stack.txt</code>. The compositor sits below the shell because the shell needs its surfaces and input events.</p>
-<aside class="tamlinux"><p><strong>On Tamlinux:</strong> the shell is built with Quickshell and Qt Quick; the compositor is Hyprland.</p></aside>
+<p>Run <code>grep tam-pane stack.txt</code>. The compositor sits below the shell because the shell needs its surfaces and input events.</p>
+<aside class="tamlinux"><p><strong>On Tamlinux:</strong> the shell is built with tam-twig and Ta; the compositor is tam-pane.</p></aside>
 <h3>If it goes wrong</h3>
 <dl>
-<dt>grep returned nothing.</dt><dd>Type grep Quickshell stack.txt with that spelling.</dd>
+<dt>grep returned nothing.</dt><dd>Type grep tam-twig stack.txt with that spelling.</dd>
 <dt>I expected a running process list.</dt><dd>The sandbox shows a layered model, not a process listing.</dd>
 </dl>
 <section class="quiz">
@@ -92,13 +92,13 @@ protocol Wayland</file>
 <h3>Reference</h3>
 <table>
 <tr><th>Name</th><th>Role</th><th>Language</th></tr>
-<tr><td>Quickshell</td><td>Tamlinux desktop shell</td><td>QML / Qt Quick</td></tr>
-<tr><td>Hyprland</td><td>Wayland compositor</td><td>C++ / plugins</td></tr>
+<tr><td>tam-twig</td><td>Tamlinux desktop shell</td><td>QML / Ta</td></tr>
+<tr><td>tam-pane</td><td>Wayland compositor</td><td>C++ / plugins</td></tr>
 <tr><td><a href="glossary/a/ags.html">AGS</a></td><td>Alternative shell toolkit</td><td>GJS</td></tr>
 <tr><td><a href="glossary/e/eww.html">EWW</a></td><td>Alternative widget system</td><td>Configuration language</td></tr>
 </table>
 <h3>How it works</h3>
-<p>QML describes visual objects and bindings; Qt Quick renders them. The shell creates surfaces that the compositor places alongside ordinary application windows. <a href="glossary/g/gtk.html">GTK</a> and <a href="glossary/g/gjs.html">GJS</a> are other toolkit routes, with different licensing and integration trade-offs.</p>
+<p>QML describes visual objects and bindings; Ta renders them. The shell creates surfaces that the compositor places alongside ordinary application windows. <a href="glossary/g/gtk.html">GTK</a> and <a href="glossary/g/gjs.html">GJS</a> are other toolkit routes, with different licensing and integration trade-offs.</p>
 <h3>Edge cases and failure modes</h3>
 <ul>
 <li>Compositor plugin ABI changes can break shell plugins after an update.</li>

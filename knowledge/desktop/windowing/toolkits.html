@@ -29,7 +29,7 @@
 <dl>
 <dt><a href="glossary/g/gtk.html">GTK</a></dt><dd>A toolkit widely used by GNOME and many other Linux applications.</dd>
 <dt><a href="glossary/q/qt.html">Qt</a></dt><dd>A toolkit used by KDE Plasma, Tamlinux's shell, and many cross-platform applications.</dd>
-<dt><a href="glossary/q/qml.html">QML</a></dt><dd>A declarative language for describing Qt Quick interfaces.</dd>
+<dt><a href="glossary/q/qml.html">QML</a></dt><dd>A declarative language for describing Ta interfaces.</dd>
 <dt><a href="glossary/e/electron.html">Electron</a></dt><dd>A framework that uses web technology to build desktop applications.</dd>
 </dl>
 <p><a href="desktop/windowing/session-checks.html">Next: Check your graphical session</a></p>
@@ -59,7 +59,7 @@
 <dt>A button looks wrong but the window is placed correctly</dt><dd>Look at the toolkit version, theme or stylesheet before the compositor.</dd>
 <dt>A window appears with no control at all</dt><dd>Look at the application and its toolkit backend; a missing display backend means it may not have drawn a surface.</dd>
 </dl>
-<aside class="tamlinux"><p><strong>On Tamlinux:</strong> the shell uses <a href="glossary/q/quickshell.html">Quickshell</a> and Qt Quick, with QML describing its panels and controls. Many applications use GTK or Qt; web-based applications use <a href="glossary/e/electron.html">Electron</a> or a browser engine.</p></aside>
+<aside class="tamlinux"><p><strong>On Tamlinux:</strong> the shell uses <a href="glossary/q/quickshell.html">tam-twig</a> and Ta, with QML describing its panels and controls. Many applications use GTK or Qt; web-based applications use <a href="glossary/e/electron.html">Electron</a> or a browser engine.</p></aside>
 <section class="quiz"><h3>Check yourself</h3><p>Decide your answer before you reveal it.</p>
 <details class="q"><summary>A KDE application and a GTK application show different buttons on the same Wayland session. Is the compositor responsible?</summary><p>No. Each toolkit draws its own widgets inside the application's surface. The compositor places those surfaces, combines them and routes input. Different widget appearance is a toolkit and theme matter.</p></details>
 </section>
@@ -72,14 +72,14 @@
 <tr><th>Family</th><th>Interface style</th><th>Where it appears</th></tr>
 <tr><td><a href="glossary/g/gtk.html">GTK</a> and <a href="glossary/l/libadwaita.html">libadwaita</a></td><td>C-based widgets with CSS styling; libadwaita adds GNOME patterns.</td><td>GNOME applications and many independent Linux programs.</td></tr>
 <tr><td><a href="glossary/q/qt.html">Qt</a> Widgets</td><td>C++ widget classes with signals and slots.</td><td>KDE Plasma, Qt applications and cross-platform desktop tools.</td></tr>
-<tr><td>Qt Quick and <a href="glossary/q/qml.html">QML</a></td><td>Declarative scene graph with JavaScript expressions.</td><td>Plasma Shell, Quickshell, embedded interfaces and animated controls.</td></tr>
+<tr><td>Ta and <a href="glossary/q/qml.html">QML</a></td><td>Declarative scene graph with JavaScript expressions.</td><td>Plasma Shell, tam-twig, embedded interfaces and animated controls.</td></tr>
 <tr><td>Web technology and <a href="glossary/e/electron.html">Electron</a></td><td>HTML, CSS and JavaScript in a browser engine.</td><td>Cross-platform applications and web apps packaged for the desktop.</td></tr>
 <tr><td>FLTK, wxWidgets, Tk and others</td><td>Smaller native or portable widget sets.</td><td>Utilities, scientific tools and older applications.</td></tr>
 </table>
 <h3>How it works</h3>
 <p>A toolkit supplies an event loop, a widget tree, layout, styles, accessibility bridges and backend integration. On Wayland, a toolkit backend connects to protocol globals, creates surfaces, handles configure events and sends <a href="glossary/b/buffer.html">buffer</a> releases. On X11, the same toolkit uses an X11 backend. Applications normally see a stable widget API even when the display protocol changes underneath.</p>
 <h3>Advanced usage examples</h3>
-<p>A Qt Quick shell can describe a panel declaratively in QML and bind its width to an output geometry exposed by the compositor. A GTK application can use a CSS stylesheet to restyle widgets without changing application logic. Both ultimately commit finished buffers; neither sends raw drawing <a href="glossary/c/command.html">commands</a> to the display server in the X11 sense.</p>
+<p>A Ta shell can describe a panel declaratively in QML and bind its width to an output geometry exposed by the compositor. A GTK application can use a CSS stylesheet to restyle widgets without changing application logic. Both ultimately commit finished buffers; neither sends raw drawing <a href="glossary/c/command.html">commands</a> to the display server in the X11 sense.</p>
 <h3>Edge cases and failure modes</h3>
 <ul>
 <li>Toolkit backends differ in feature support, so global shortcuts, screen capture and translation may need portal negotiation.</li>
