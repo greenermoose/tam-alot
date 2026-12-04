@@ -316,7 +316,6 @@ Phases 0–2 landed on 2026-11-13.
 ```
 make corpus-and-test
 make test
-python3 tools/report-coverage.py --warnings
 python3 tools/report-component-coverage.py --check --quiet
 python3 tools/check-repo.py
 tests/guide.sh build/tam

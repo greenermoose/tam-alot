@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>IP, routing and DNS</title>
+<meta name="topic" content="ip-routing-dns">
+<meta name="summary" content="Connected view of IP addressing, routing, DNS and transport reliability">
+<meta name="keywords" content="IP, routing, DNS, TCP, UDP, networking">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="networking">
+<meta name="parent" content="networking/index.html">
+<meta name="prereqs" content="command-line-fluency">
+<meta name="kind" content="tutorial">
+<meta name="skills" content="networking.learner, networking.expert">
+<meta name="paths" content="internet-protocol-stack:1">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="networking/index.html">Networking</a> / IP, routing and DNS</p></nav>
+
+<p>IP addresses name hosts, routing chooses paths, and DNS maps names to addresses.</p>
+
+<section data-level="novice">
+<h2>What is an IP address?</h2>
+<p>A number that identifies a machine on a network.</p>
+<h3>Why it matters</h3>
+<p>Without it, packets cannot be delivered.</p>
+<h3>How to think about it</h3>
+<p>Like a street address for a house.</p>
+<h3>New words</h3>
+<dl>
+<dt>DNS</dt><dd>Service that turns names into IP addresses.</dd>
+<dt>Router</dt><dd>Device that forwards packets toward their destination.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Inspect network state</h2>
+<p><strong>Goal:</strong> you will be able to show your IP, route and DNS resolution.</p>
+<h3>Worked example</h3>
+<pre data-risk="read-only">ip addr show; ip route; getent hosts example.com</pre>
+</section>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Persistence and failure models</title>
+<meta name="topic" content="persistence-and-failures">
+<meta name="summary" content="How data survives crashes and how systems fail">
+<meta name="keywords" content="persistence, crash, recovery, fsync, failure, durability">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="systems">
+<meta name="parent" content="systems/index.html">
+<meta name="prereqs" content="kernel-and-processes">
+<meta name="kind" content="tutorial">
+<meta name="skills" content="processes.learner, processes.expert">
+<meta name="paths" content="how-software-runs:4">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="systems/index.html">Systems and administration</a> / Persistence and failure models</p></nav>
+
+<p>Persistence is how data outlives a process; failure models describe what breaks and how to recover.</p>
+
+<section data-level="novice">
+<h2>What survives a crash?</h2>
+<p>Data on disk can survive power loss; data only in RAM usually does not.</p>
+<h3>Why it matters</h3>
+<p>It tells you what to back up and what to fsync.</p>
+<h3>How to think about it</h3>
+<p>Like writing in a notebook versus keeping a thought in your head.</p>
+<h3>New words</h3>
+<dl>
+<dt>fsync</dt><dd>Ask the OS to flush data to storage.</dd>
+<dt>Crash consistency</dt><dd>State that makes sense after an abrupt stop.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Observe persistence</h2>
+<p><strong>Goal:</strong> you will be able to explain fsync and name one recovery step.</p>
+<h3>Worked example</h3>
+<pre data-risk="read-only">sync && echo flushed</pre>
+</section>
+</body>
+</html>

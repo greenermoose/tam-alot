@@ -25,6 +25,15 @@ list built-in help with <code>tam help</code>, or search this guide with
 <h2>Stage 1: Kernel and process</h2>
 <p><a href="systems/kernel-and-processes.html?level=2">Kernel and processes</a>: syscalls, drivers and PIDs.</p>
 <section class="quiz"><h3>Check yourself</h3><details class="q"><summary><i>What sits between a normal program and a hardware device?</i></summary><p>Usually a syscall into the kernel and then a driver path.</p><p><strong>Expected sandbox state:</strong> No sandbox in this stage; no simulated files or output are expected.</p></details></section>
+<h2>Stage 1b: Virtual memory</h2>
+<p><a href="systems/virtual-memory.html?level=2">Virtual memory</a>: address spaces, pages and swap.</p>
+<section class="quiz"><h3>Check yourself</h3><details class="q"><summary><i>What maps virtual pages to physical RAM?</i></summary><p>The kernel's page tables, consulted by the MMU.</p><p><strong>Expected sandbox state:</strong> No sandbox in this stage; no simulated files or output are expected.</p></details></section>
+<h2>Stage 1c: Scheduling and concurrency</h2>
+<p><a href="systems/scheduling-and-concurrency.html?level=2">Scheduling and concurrency</a>: CPU sharing, threads and races.</p>
+<section class="quiz"><h3>Check yourself</h3><details class="q"><summary><i>What is a race condition?</i></summary><p>Unpredictable outcome from unsynchronized shared access.</p><p><strong>Expected sandbox state:</strong> No sandbox in this stage; no simulated files or output are expected.</p></details></section>
+<h2>Stage 1d: Persistence and failures</h2>
+<p><a href="systems/persistence-and-failures.html?level=2">Persistence and failure models</a>: durability, crashes and recovery.</p>
+<section class="quiz"><h3>Check yourself</h3><details class="q"><summary><i>What does fsync do?</i></summary><p>Asks the OS to flush buffered data to storage.</p><p><strong>Expected sandbox state:</strong> No sandbox in this stage; no simulated files or output are expected.</p></details></section>
 <h2>Stage 2: Filesystems</h2>
 <p><a href="systems/storage/filesystems.html?level=2">Filesystems that keep state</a>: disks, <a href="glossary/b/btrfs.html">Btrfs</a> and recovery domains.</p>
 <section class="quiz"><h3>Check yourself</h3><details class="q"><summary><i>Name two recovery domains that are not the same.</i></summary><p><a href="glossary/f/filesystem.html">Filesystem</a> snapshots and Tamlinux source-install stages are different; mutable documents may be a third.</p><p><strong>Expected sandbox state:</strong> No sandbox in this stage; no simulated files or output are expected.</p></details></section>

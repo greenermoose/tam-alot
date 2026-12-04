@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Scheduling and concurrency</title>
+<meta name="topic" content="scheduling-and-concurrency">
+<meta name="summary" content="How the kernel shares CPU time and coordinates concurrent work">
+<meta name="keywords" content="scheduling, concurrency, threads, processes, context switch, race">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="systems">
+<meta name="parent" content="systems/index.html">
+<meta name="prereqs" content="kernel-and-processes, virtual-memory">
+<meta name="kind" content="tutorial">
+<meta name="skills" content="processes.learner, processes.expert">
+<meta name="paths" content="how-software-runs:3">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="systems/index.html">Systems and administration</a> / Scheduling and concurrency</p></nav>
+
+<p>Scheduling decides which process runs now; concurrency is what happens when several run together.</p>
+
+<section data-level="novice">
+<h2>What is scheduling?</h2>
+<p>The kernel switches the CPU among runnable processes so each gets a turn.</p>
+<h3>Why it matters</h3>
+<p>It keeps the desktop responsive and background work progressing.</p>
+<h3>How to think about it</h3>
+<p>Like a teacher calling on students in turn.</p>
+<h3>New words</h3>
+<dl>
+<dt>Thread</dt><dd>A unit of execution inside a process.</dd>
+<dt>Race</dt><dd>Unpredictable result from unsynchronized shared access.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Observe scheduling</h2>
+<p><strong>Goal:</strong> you will be able to list runnable processes and explain a context switch.</p>
+<h3>Worked example</h3>
+<pre data-risk="read-only">ps -eo pid,stat,comm | head</pre>
+<h3>Try it</h3>
+<pre data-risk="scratch">mkdir -p /tmp/scratchpad && cd /tmp/scratchpad && (sleep 1 &amp; sleep 1 &amp; wait)</pre>
+</section>
+</body>
+</html>

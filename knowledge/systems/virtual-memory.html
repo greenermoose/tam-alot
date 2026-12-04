@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Virtual memory</title>
+<meta name="topic" content="virtual-memory">
+<meta name="summary" content="How processes get their own address space, pages, and swap">
+<meta name="keywords" content="virtual memory, paging, page fault, swap, mmu, address space">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="systems">
+<meta name="parent" content="systems/index.html">
+<meta name="prereqs" content="kernel-and-processes">
+<meta name="kind" content="tutorial">
+<meta name="skills" content="processes.learner, processes.expert">
+<meta name="paths" content="how-software-runs:2">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="systems/index.html">Systems and administration</a> / Virtual memory</p></nav>
+
+<p>Virtual memory gives every process its own address space so programs do not overwrite each other.</p>
+
+<section data-level="novice">
+<h2>What is virtual memory?</h2>
+<p>The kernel maps each process's memory to physical RAM through a table. A program sees one continuous space; the kernel handles where bytes really live.</p>
+<h3>Why it matters</h3>
+<p>It isolates programs and allows more memory use than physical RAM via swap.</p>
+<h3>How to think about it</h3>
+<p>Like numbered PO boxes that map to real shelves in a warehouse.</p>
+<h3>New words</h3>
+<dl>
+<dt>Page</dt><dd>A fixed-size block of memory, usually 4 KiB.</dd>
+<dt>Swap</dt><dd>Disk space used as overflow for inactive pages.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Work with virtual memory</h2>
+<p><strong>Goal:</strong> you will be able to inspect a process's memory map and explain a page fault.</p>
+<h3>Worked example</h3>
+<pre data-risk="read-only">cat /proc/self/maps | head</pre>
+<p>This lists mapped regions for the current process.</p>
+<h3>Try it</h3>
+<pre data-risk="scratch">mkdir -p /tmp/scratchpad && cd /tmp/scratchpad && python3 -c "a=[0]*1000000; print(len(a))"

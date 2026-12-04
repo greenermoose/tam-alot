@@ -236,7 +236,7 @@ These optional sidecars omit pages with no supplied kind/skills/paths; absence m
 unclassified/unmapped, as the JSON and coverage report also show.
 `coverage.json` reports every skill cell's page/path coverage, explicit gaps,
 unclassified/unmapped pages and anatomy warnings. Read it with
-`python3 tools/report-coverage.py --warnings` after `make corpus`. A mapped
+`coverage.json` after `make corpus`. A mapped
 page is a coverage claim, not learner validation or proof of mastery.
 
 `component-coverage.json` maps each product component

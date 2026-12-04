@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>C fluency</title>
+<meta name="topic" content="c-fluency">
+<meta name="summary" content="Types, pointers and lifetime in C">
+<meta name="keywords" content="C, types, pointers, lifetime, C11">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="programming">
+<meta name="parent" content="programming/index.html">
+<meta name="prereqs" content="command-line-fluency">
+<meta name="kind" content="tutorial">
+<meta name="skills" content="software.learner, software.expert">
+<meta name="paths" content="c11-systems:1">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="programming/index.html">Programming</a> / C fluency</p></nav>
+
+<p>C gives direct control over memory; fluency means reading and writing it safely.</p>
+
+<section data-level="novice">
+<h2>What is a pointer?</h2>
+<p>A pointer stores an address, not the value itself.</p>
+<h3>Why it matters</h3>
+<p>It lets functions share and modify data without copying.</p>
+<h3>How to think about it</h3>
+<p>Like a house address instead of the house.</p>
+<h3>New words</h3>
+<dl>
+<dt>Lifetime</dt><dd>How long an object's storage exists.</dd>
+<dt>Dereference</dt><dd>Read the value at a pointer's address.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Practice pointers</h2>
+<p><strong>Goal:</strong> you will be able to declare, assign and dereference a pointer.</p>
+<h3>Worked example</h3>
+<pre data-risk="scratch">mkdir -p /tmp/scratchpad && cd /tmp/scratchpad && cat > p.c <<'C'
+#include <stdio.h>
+int main(){ int x=42; int *p=&amp;x; printf("%d\n", *p); return 0; }
+C
+cc p.c -o p &amp;&amp; ./p</pre>
+</section>
+</body>
+</html>
