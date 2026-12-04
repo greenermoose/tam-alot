@@ -36,13 +36,6 @@
 <p><strong>Goal:</strong> you will be able to list runnable processes and explain a context switch.</p>
 <h3>Worked example</h3>
 <pre data-risk="read-only">ps -eo pid,stat,comm | head</pre>
+<p>This shows process state and command.</p>
 <h3>Try it</h3>
-<pre data-risk="scratch">mkdir -p /tmp/scratchpad && cd /tmp/scratchpad && (sleep 1 &amp; sleep 1 &amp; wait)</pre>
-</section>
-
-<section data-level="expert">
-<h2>Expert reference</h2>
-<p>Precise semantics, internals and edge cases for this topic.</p>
-</section>
-</body>
-</html>
+<pre data-risk="scratch">mkdir -p /tmp/scratchpad && cd /tmp/scratchpad && (sleep 1 &amp; sleep 1 &amp; wait)
