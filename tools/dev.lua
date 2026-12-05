@@ -1343,16 +1343,20 @@ function M.step_build_and_test(root, changes, bud_path)
         M.dev_error("corpus build failed")
     end
 
-    -- 2. Validate links using corpus_pipeline's link checker (no C source linting)
-    local link_check_cmd = { "luajit", "-e", [[
+    -- Run corpus checks (lightweight - no C source linting)
+    -- The build was already done above, just validate links
+    -- Write link validation script to a temp file to avoid heredoc issues
+    local link_script = [[
         package.path = 'tools/?.lua;tools/lib/?.lua;' .. package.path
         local corpus_pipeline = require('corpus_pipeline')
+        local json = require('json')
+        local posix = require('posix')
         local coverage_mod = corpus_pipeline.load_module('report-component-coverage')
         local snap = corpus_pipeline.snapshot(root, coverage_mod)
         local builder = corpus_pipeline.load_module('build-index')
         local entries = json.decode(posix.read_file(posix.join(build_dir, 'index.json')))
         local available = {}
-        for _, f in ipairs(corpus_pipeline.walk_files(build_dir)) do available[f.rel] = true end
+        for _, f in ipairs(posix.walk_files(build_dir)) do available[f.rel] = true end
         for _, entry in ipairs(entries) do
             local available_check = {}
             for k, v in pairs(available) do available_check[k] = v end
@@ -1367,10 +1371,22 @@ function M.step_build_and_test(root, changes, bud_path)
             end
         end
         print('Link validation passed.')
-    ]] }
-    local link_res = proc.run(link_check_cmd, { cwd = root, inherit_env = true })
+    ]]
+    local link_script_path = posix.join(root, "build", "link_check.lua")
+    assert(posix.write_file(link_script_path, link_script))
+    local link_check_cmd = { "luajit", link_script_path }
+    local env = posix.environ()
+    if bud_path then
+        env.TAM_BUILD_REPOS = posix.dirname(bud_path)
+    end
+    local check_cwd = bud_path or root
+    local link_res = proc.run(link_check_cmd, { cwd = check_cwd, inherit_env = true, env = env })
+    os.remove(link_script_path)
     if link_res.code ~= 0 then
-        M.dev_error('Link validation failed')
+        io.stderr:write("Link validation failed:\n")
+        io.stderr:write(link_res.stdout)
+        io.stderr:write(link_res.stderr)
+        M.dev_error("Link validation failed")
     end
 
     print("Corpus build and checks passed.")
