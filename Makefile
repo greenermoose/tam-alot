@@ -16,17 +16,23 @@
 #   8. Install corpus to ~/.local/share/tamlinux/knowledge/
 #   9. Push to origin/dev
 #  10. Finish
+#
+# `make check-repo` validates version sync and repository consistency.
+# `make update` syncs corpus version with tam-bud (standalone, no tam-bud checkout needed).
 # Use DRY_RUN=1 to preview, PREFIX= to override install prefix, BUD= to specify tam-bud path.
 
 LUAJIT ?= luajit
 
-.PHONY: update test dev
+.PHONY: update test dev check-repo
 
 update:
-	@$(MAKE) -C ../tam-bud update $(if $(MINOR),MINOR=$(MINOR)) $(if $(SUMMARY),SUMMARY=$(SUMMARY)) $(if $(PREFIX),PREFIX=$(PREFIX)) $(if $(NO_PUSH),NO_PUSH=$(NO_PUSH)) $(if $(DRY_RUN),DRY_RUN=$(DRY_RUN)) $(if $(TAM_ALOT_SRC),TAM_ALOT_SRC=$(TAM_ALOT_SRC))
+	@$(LUAJIT) tools/update.lua $(if $(DRY_RUN),--dry-run) $(if $(PUSH),--push) $(if $(NO_PUSH),--no-push) $(if $(PREFIX),--prefix $(PREFIX)) $(if $(BUD),--bud $(BUD)) $(if $(MINOR),--minor) $(if $(MAJOR),--major) $(if $(SUMMARY),--summary $(SUMMARY))
 
 test:
 	@$(LUAJIT) tests/vendor/tam_test/run.lua tests/test_archwiki_preprocess.lua
 
 dev:
 	@$(LUAJIT) tools/dev.lua $(if $(DRY_RUN),--dry-run) $(if $(PREFIX),--prefix $(PREFIX)) $(if $(BUD),--bud $(BUD))
+
+check-repo:
+	@$(LUAJIT) tools/check-repo.lua
