@@ -1012,15 +1012,10 @@ function M.apply_corpus_version_edits(root, old_ver, new_ver, summary, today, te
     M.replace_once(
         texts,
         roadmap,
-        string.format("- **Current version:** `s` (branch `dev`)", old_ver),
-        string.format("- **Current version:** `s` (branch `dev`)", new_ver)
+        string.format("- **Current version:** `%s` (branch `dev`)", old_ver),
+        string.format("- **Current version:** `%s` (branch `dev`)", new_ver)
     )
-    M.replace_once(
-        texts,
-        roadmap,
-        string.format("| `dev` | %s / %s |", M.read_command_version(root, false), old_ver),
-        string.format("| `dev` | %s / %s |", M.read_command_version(root, false), new_ver)
-    )
+
     M.insert_history_row(texts, roadmap, new_ver, "corpus", summary, today)
     if owned then
         M.write_staged(texts)
