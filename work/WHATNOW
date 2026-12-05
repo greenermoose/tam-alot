@@ -2,6 +2,8 @@ WHATNOW
 
 STATE
 
+  W10 corrects the Northern Torch desktop guidance in 0.152.1.
+
   W9 Tutorial completion (Phase 2): finished 5 incomplete tutorial pages (scheduling-and-concurrency, virtual-memory, persistence-and-failures, ip-and-dns, c-fluency). Corpus 0.149.0 built, committed, pushed, installed.
 
   W8 Fill the six Learner sections reported by Grow coverage.

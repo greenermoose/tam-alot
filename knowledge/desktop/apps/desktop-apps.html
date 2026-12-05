@@ -3,7 +3,7 @@
 <head>
 <title>Desktop Application Suites: KDE and GNOME</title>
 <meta name="topic" content="desktop-apps">
-<meta name="summary" content="A survey of KDE Gear and GNOME Core applications for the Northern Torch tam-pane and Quickshell desktop">
+<meta name="summary" content="A survey of KDE Gear and GNOME Core applications for the Northern Torch tam-pane and tam-dock desktop">
 <meta name="keywords" content="desktop applications, applications, apps, kde, gnome, kde gear, gnome core, dolphin, kate, okular, kcalc, filelight, libadwaita, qt6, kf6, baloo, tracker">
 <meta name="level" content="learner">
 <meta name="track" content="desktop">
@@ -20,11 +20,11 @@
 <h2>What the applications must fit</h2>
 
 <p>The survey judged applications against the planned platform, not the current
-Arch and <a href="glossary/h/hyprland.html">Hyprland</a> desktop:</p>
+Arch desktop:</p>
 
 <table>
 <tr><td><strong>The planned base</strong></td><td>the target Void base runs runit and seatd without systemd, so applications must work without systemd user sessions or logind.</td></tr>
-<tr><td><strong>The planned desktop</strong></td><td>Tamlinux's own compositor, <code>tam-pane</code>, now in Northern Torch trials, with the <a href="glossary/q/quickshell.html">Quickshell</a>-based Tamlinux shell, keyboard-driven and tiling. Applications should accept server-side decorations and avoid background polling. Sway and wlroots are not planned.</td></tr>
+<tr><td><strong>The Northern Torch desktop</strong></td><td><code>tam-pane</code> handles window placement and keyboard input. <code>tam-dock</code> supplies the bar and panels. Applications should accept server-side decorations and avoid background polling.</td></tr>
 </table>
 
 <h2>Key findings</h2>
