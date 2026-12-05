@@ -181,6 +181,64 @@ local function which(name, path_str)
     return nil
 end
 
+-- Minimum required tam command version for corpus checks
+local MIN_TAM_VERSION = { 0, 79, 0 }
+
+-- Parse version string X.Y.Z into {major, minor, patch}
+local function parse_version(ver_str)
+    local m, n, p = ver_str:match("^(%d+)%.(%d+)%.(%d+)")
+    if not m then return nil end
+    return { tonumber(m), tonumber(n), tonumber(p) }
+end
+
+-- Compare version tuples: returns 1 if a > b, 0 if equal, -1 if a < b
+local function compare_version(a, b)
+    for i = 1, 3 do
+        if a[i] ~= b[i] then
+            return a[i] > b[i] and 1 or -1
+        end
+    end
+    return 0
+end
+
+-- Find tam binary and validate its version
+local function find_tam_binary(min_version)
+    min_version = min_version or MIN_TAM_VERSION
+    
+    -- Search locations in order of preference
+    local candidates = {
+        which("tam"),  -- PATH
+        posix.join(os.getenv("HOME") or "", ".local/bin/tam"),
+        "/usr/bin/tam",
+        "/usr/local/bin/tam",
+    }
+    
+    for _, path in ipairs(candidates) do
+        if path and posix.is_file(path) and C.access(path, 1) == 0 then
+            -- Get version
+            local proc = require("proc")
+            local res = proc.run({ path, "--version" }, { capture = true })
+            if res.code == 0 then
+                local ver_str = res.stdout:match("tam command (%d+%.%d+%.%d+)")
+                           or res.stdout:match("tam version (%d+%.%d+%.%d+)")
+                           or res.stdout:match("(%d+%.%d+%.%d+)")
+                if ver_str then
+                    local ver = parse_version(ver_str)
+                    if ver and compare_version(ver, min_version) >= 0 then
+                        return path, ver
+                    else
+                        print(string.format("Found tam at %s version %d.%d.%d, but need >= %d.%d.%d",
+                            path, ver[1], ver[2], ver[3], min_version[1], min_version[2], min_version[3]))
+                    end
+                end
+            end
+        end
+    end
+    return nil, nil
+end
+
+
+
 local function is_list_member(list, val)
     for i = 1, #list do
         if list[i] == val then return true end
@@ -1272,15 +1330,58 @@ function M.step_build_and_test(root, changes, bud_path)
         io.stderr:write(res.stderr)
         M.dev_error("corpus build failed")
     end
-
     -- Run corpus checks
-    local check_cmd = { "luajit", assemble_script, "--check", "--reader", posix.join(root, "build", "guide", "..", "..", "build", "tam") }
+    local tam_binary
+    if bud_path then
+        -- Build tam in tam-bud first, then use that binary
+        print("Building tam in tam-bud...")
+        local make_res = M.run_make(bud_path, "command", { stream = true })
+        if make_res.code ~= 0 then
+            M.dev_error("Failed to build tam in tam-bud")
+        end
+        tam_binary = posix.join(bud_path, "build", "tam")
+        print("Using tam binary from tam-bud: " .. tam_binary)
+    else
+        -- No tam-bud: try to find a tam binary with source access
+        local min_version = MIN_TAM_VERSION
+        local candidates = {
+            which("tam"),
+            posix.join(os.getenv("HOME") or "", ".local/bin/tam"),
+            "/usr/bin/tam",
+            "/usr/local/bin/tam",
+        }
+        local found = false
+        for _, path in ipairs(candidates) do
+            if path and posix.is_file(path) and C.access(path, 1) == 0 then
+                local proc = require("proc")
+                local res = proc.run({ path, "--version" }, { capture = true })
+                if res.code == 0 then
+                    local ver_str = res.stdout:match("tam command (%d+%.%d+%.%d+)")
+                               or res.stdout:match("tam version (%d+%.%d+%.%d+)")
+                               or res.stdout:match("(%d+%.%d+%.%d+)")
+                    if ver_str then
+                        local ver = parse_version(ver_str)
+                        if ver and compare_version(ver, min_version) >= 0 then
+                            tam_binary = path
+                            break
+                        end
+                    end
+                end
+            end
+        end
+        if not tam_binary then
+            M.dev_error("Cannot find suitable tam command for corpus checks. " ..
+                "Need tam >= 0.79.0 with source access (run from tam-bud with 'make command' first)")
+        end
+    end
+
+    local check_cmd = { "luajit", assemble_script, "--check", "--reader", tam_binary }
     if bud_path then
         check_cmd[#check_cmd + 1] = "--bud"
         check_cmd[#check_cmd + 1] = bud_path
     end
     for i = 1, #extra_args do
-        table.insert(check_cmd, 3, extra_args[i]) -- insert after luajit script
+        table.insert(check_cmd, 3, extra_args[i])
     end
 
     print("Running corpus checks...")
