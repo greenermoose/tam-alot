@@ -1012,8 +1012,8 @@ function M.apply_corpus_version_edits(root, old_ver, new_ver, summary, today, te
     M.replace_once(
         texts,
         roadmap,
-        string.format("**Current Corpus Version:** `%s`.", old_ver),
-        string.format("**Current Corpus Version:** `%s`.", new_ver)
+        string.format("- **Current version:** `s` (branch `dev`)", old_ver),
+        string.format("- **Current version:** `s` (branch `dev`)", new_ver)
     )
     M.replace_once(
         texts,
