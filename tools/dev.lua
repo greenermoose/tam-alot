@@ -17,9 +17,12 @@ local script_path = debug.getinfo(1, "S").source:match("^@(.*)$") or (arg and ar
 local script_dir = script_path:match("^(.*)/[^/]+$") or "."
 package.path = script_dir .. "/lib/?.lua;" .. script_dir .. "/?.lua;" .. package.path
 
+local posix = require("posix")
+script_path = posix.realpath(script_path) or posix.abspath(script_path)
+script_dir = script_path:match("^(.*)/[^/]+$") or "."
+
 local ffi = require("ffi")
 local bit = require("bit")
-local posix = require("posix")
 local proc = require("proc")
 local re = require("re")
 local json = require("json")
@@ -1314,15 +1317,18 @@ function M.step_build_and_test(root, changes, bud_path)
     end
 
     local assemble_script
-    if bud_path then
+    local use_bud_as_primary = bud_path ~= nil
+    if use_bud_as_primary then
         assemble_script = posix.join(bud_path, "tools", "assemble-corpus.lua")
     else
         assemble_script = posix.join(root, "tools", "assemble-corpus.lua")
     end
-    local assemble_script = posix.join(root, "tools", "assemble-corpus.lua")
     local build_dir = posix.join(root, "build", "guide")
     local cmd = { "luajit", assemble_script, "--output", build_dir }
-    if bud_path then
+    if use_bud_as_primary then
+        cmd[#cmd + 1] = "--alot"
+        cmd[#cmd + 1] = root
+    else
         cmd[#cmd + 1] = "--bud"
         cmd[#cmd + 1] = bud_path
     end
@@ -1337,8 +1343,15 @@ function M.step_build_and_test(root, changes, bud_path)
     end
     -- Run corpus checks (lightweight - no C source linting)
     -- 1. Build corpus (validates version, hierarchy, links)
-    local build_res = proc.run({ "luajit", assemble_script, "--output", build_dir },
-        { cwd = root, inherit_env = true })
+    local build_cmd = { "luajit", assemble_script, "--output", build_dir }
+    if use_bud_as_primary then
+        build_cmd[#build_cmd + 1] = "--alot"
+        build_cmd[#build_cmd + 1] = root
+    else
+        build_cmd[#build_cmd + 1] = "--bud"
+        build_cmd[#build_cmd + 1] = bud_path
+    end
+    local build_res = proc.run(build_cmd, { cwd = root, inherit_env = true })
     if build_res.code ~= 0 then
         M.dev_error("corpus build failed")
     end
@@ -1460,10 +1473,19 @@ end
 
 function M.step_index_followup(root, main_sha, claim_state, committed, bud_path)
     print("== 7. Index follow-up ==")
-    local assemble_script = posix.join(root, "tools", "assemble-corpus.lua")
+    local use_bud_as_primary = bud_path ~= nil
+    local assemble_script
+    if use_bud_as_primary then
+        assemble_script = posix.join(bud_path, "tools", "assemble-corpus.lua")
+    else
+        assemble_script = posix.join(root, "tools", "assemble-corpus.lua")
+    end
     local build_dir = posix.join(root, "build", "guide")
     local cmd = { "luajit", assemble_script, "--output", build_dir }
-    if bud_path then
+    if use_bud_as_primary then
+        cmd[#cmd + 1] = "--alot"
+        cmd[#cmd + 1] = root
+    else
         cmd[#cmd + 1] = "--bud"
         cmd[#cmd + 1] = bud_path
     end
@@ -1521,7 +1543,13 @@ end
 
 function M.step_install(root, changes, bud_path)
     print("== 8. Install ==")
-    local assemble_script = posix.join(root, "tools", "assemble-corpus.lua")
+    local use_bud_as_primary = bud_path ~= nil
+    local assemble_script
+    if use_bud_as_primary then
+        assemble_script = posix.join(bud_path, "tools", "assemble-corpus.lua")
+    else
+        assemble_script = posix.join(root, "tools", "assemble-corpus.lua")
+    end
 
     local default_raw = "~/.local"
     local default_expanded = expanduser(default_raw)
@@ -1538,7 +1566,10 @@ function M.step_install(root, changes, bud_path)
     print(string.format("Installing corpus to %s", output_dir))
 
     local cmd = { "luajit", assemble_script, "--output", output_dir }
-    if bud_path then
+    if use_bud_as_primary then
+        cmd[#cmd + 1] = "--alot"
+        cmd[#cmd + 1] = root
+    else
         cmd[#cmd + 1] = "--bud"
         cmd[#cmd + 1] = bud_path
     end
