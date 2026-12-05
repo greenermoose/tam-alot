@@ -5,8 +5,17 @@
 # one command, and tools/update.lua versions, checks, commits and installs
 # both volumes. MINOR=1, SUMMARY=, NO_PUSH=1 and DRY_RUN=1 pass through.
 #
-# `make dev` builds and installs the corpus locally to ~/.local/share/tamlinux/knowledge/
-# for development testing. It auto-detects tam-bud as a sibling or installed copy.
+# `make dev` runs the interactive developer loop (tools/dev.lua):
+#   1. Preflight
+#   2. Claim paths with tam-work
+#   3. Collect changes
+#   4. Versions (bump knowledge/version, update ROADMAP.md)
+#   5. Build and test (corpus-check via assemble-corpus.lua)
+#   6. Commit
+#   7. Index follow-up
+#   8. Install corpus to ~/.local/share/tamlinux/knowledge/
+#   9. Push to origin/dev
+#  10. Finish
 # Use DRY_RUN=1 to preview, PREFIX= to override install prefix, BUD= to specify tam-bud path.
 
 LUAJIT ?= luajit
@@ -20,4 +29,4 @@ test:
 	@$(LUAJIT) tests/vendor/tam_test/run.lua tests/test_archwiki_preprocess.lua
 
 dev:
-	@$(LUAJIT) tools/dev-build.lua $(if $(DRY_RUN),--dry-run) $(if $(PREFIX),--prefix $(PREFIX)) $(if $(BUD),--bud $(BUD))
+	@$(LUAJIT) tools/dev.lua $(if $(DRY_RUN),--dry-run) $(if $(PREFIX),--prefix $(PREFIX)) $(if $(BUD),--bud $(BUD))
