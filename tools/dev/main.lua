@@ -42,7 +42,8 @@ function M.main(arg, script_dir)
     local claim_state = { owner = owner, session = session, active = false }
     local committed = {}
 
-    local ok, err = pcall(function()
+    local traceback
+    local ok, err = xpcall(function()
         steps.step_preflight(root, dry_run)
 
         local changes = collect.step_collect_changes(root, claim_state, dry_run)
@@ -66,7 +67,13 @@ function M.main(arg, script_dir)
 
         print("== 10. Finish ==")
         claim.release_claim(root, claim_state, "make dev completed")
+        print(string.format(
+            "Time: git/make %.1fs, network %.1fs, prompts %.1fs",
+            utils.WORK_SECONDS, utils.NETWORK_SECONDS, utils.PROMPT_SECONDS))
         print("Done.")
+    end, function(e)
+        traceback = debug.traceback(tostring(e), 2)
+        return e
     end)
 
     if not ok then
@@ -77,7 +84,8 @@ function M.main(arg, script_dir)
             io.stderr:write(tostring(err) .. "\n")
             os.exit(1)
         else
-            error(err)
+            io.stderr:write(tostring(traceback or err) .. "\n")
+            os.exit(1)
         end
     end
 end

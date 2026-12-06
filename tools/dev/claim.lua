@@ -48,7 +48,13 @@ function M.release_claim(root, claim_state, note)
     claim_state.active = false
     C.setenv("TAM_WORK_OWNER", claim_state.owner, 1)
     C.setenv("TAM_WORK_SESSION", claim_state.session, 1)
-    proc.run({ "tam-work", "finish", "--note", note }, { cwd = tostring(root), capture = true })
+    local ok = pcall(proc.run,
+        { "tam-work", "finish", "--note", note },
+        { cwd = tostring(root), capture = true })
+    if not ok then
+        io.stderr:write("warning: tam-work finish failed for session "
+            .. tostring(claim_state.session) .. "\n")
+    end
 end
 
 return M
