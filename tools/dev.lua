@@ -3,8 +3,8 @@
 --
 -- Runs the corpus-lane workflow:
 --   1. Preflight
---   2. Claim
---   3. Collect changes
+--   2. Collect changes
+--   3. Claim
 --   4. Versions (corpus only)
 --   5. Build and test (corpus-check)
 --   6. Commit
