@@ -129,8 +129,12 @@ function M.step_build_and_test(root, changes, bud_path)
     -- Run corpus checks (lightweight - no C source linting)
     -- The build was already done above, just validate links
     -- Write link validation script to a temp file to avoid heredoc issues
+    local check_cwd = bud_path or root
+    local tools_dir = posix.join(check_cwd, "tools")
     local link_script = [[
-        package.path = 'tools/?.lua;tools/lib/?.lua;' .. package.path
+        local root = __ROOT__
+        local build_dir = __BUILD_DIR__
+        package.path = __TOOLS_DIR__ .. '/?.lua;' .. __TOOLS_DIR__ .. '/lib/?.lua;' .. package.path
         local corpus_pipeline = require('corpus_pipeline')
         local json = require('json')
         local posix = require('posix')
@@ -155,6 +159,10 @@ function M.step_build_and_test(root, changes, bud_path)
         end
         print('Link validation passed.')
     ]]
+    link_script = link_script
+        :gsub("__ROOT__", function() return string.format("%q", root) end)
+        :gsub("__BUILD_DIR__", function() return string.format("%q", build_dir) end)
+        :gsub("__TOOLS_DIR__", function() return string.format("%q", tools_dir) end)
     local link_script_path = posix.join(root, "build", "link_check.lua")
     assert(posix.write_file(link_script_path, link_script))
     local link_check_cmd = { "luajit", link_script_path }
@@ -162,7 +170,6 @@ function M.step_build_and_test(root, changes, bud_path)
     if bud_path then
         env.TAM_BUILD_REPOS = posix.dirname(bud_path)
     end
-    local check_cwd = bud_path or root
     local link_res = proc.run(link_check_cmd, { cwd = check_cwd, inherit_env = true, env = env })
     os.remove(link_script_path)
     if link_res.code ~= 0 then
