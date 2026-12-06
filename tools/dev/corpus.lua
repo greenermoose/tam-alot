@@ -111,24 +111,8 @@ function M.step_build_and_test(root, changes, bud_path)
         io.stderr:write(res.stderr)
         utils.dev_error("corpus build failed")
     end
-    -- Run corpus checks (lightweight - no C source linting)
-    -- 1. Build corpus (validates version, hierarchy, links)
-    local build_cmd = { "luajit", assemble_script, "--output", build_dir }
-    if use_bud_as_primary then
-        build_cmd[#build_cmd + 1] = "--alot"
-        build_cmd[#build_cmd + 1] = root
-    else
-        build_cmd[#build_cmd + 1] = "--bud"
-        build_cmd[#build_cmd + 1] = bud_path
-    end
-    local build_res = proc.run(build_cmd, { cwd = root, inherit_env = true })
-    if build_res.code ~= 0 then
-        utils.dev_error("corpus build failed")
-    end
 
-    -- Run corpus checks (lightweight - no C source linting)
-    -- The build was already done above, just validate links
-    -- Write link validation script to a temp file to avoid heredoc issues
+    -- Validate links in the assembled corpus
     local check_cwd = bud_path or root
     local tools_dir = posix.join(check_cwd, "tools")
     local link_script = [[
