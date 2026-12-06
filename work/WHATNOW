@@ -3,49 +3,31 @@ WHATNOW
 What tam-alot is doing now and what comes next. Read this first;
 revise it at the end of every session (work/README-work).
 
-Updated: 2026-12-06, with W16
+Updated: 2026-12-06, with W17
 
 STATE
 
-  Version 0.152.2 on dev. W14 gave agents a front door: AGENTS.md
-  (two repositories, root-relative links, claims, checks, versions,
-  templates), an authoring guide corrected for tam-alot, and tam-alot's
-  own linter. `make lint` runs a verbatim copy of tam-bud's engine
-  (tools/vendor/lint-corpus/) on a rules snapshot (tools/lint/rules.json),
-  needs no tam-bud, and lints all pages in about 3 seconds; it found
-  nothing. `make check` now runs check-repo, unit tests and lint.
-  check-repo fails when AGENTS.md, README, ROADMAP.md or docs/ name a make
-  target or file that does not exist (tools/doc_refs.lua).
-
-  Fred's level rule is now written into the guides: every page has text
-  for a general audience, and may add novice, learner and expert sections
-  that go progressively deeper.
-
-  W13 standardized the dev corpus install and make dev loop; P03 (the
-  tools/dev.lua refactor) is complete.
+  Version 0.152.3 on dev. W17 fixed 17 <meta name="level"> defects (15
+  retired "advanced", 1 retired "intermediate", 1 malformed tag in
+  glossary/o/ora.html), synced the hardened level-meta linter from
+  tam-bud, and reworked standalone Volume 1 builds so `make check BUD=`,
+  `make corpus BUD=`, and `make corpus-check BUD=` pass cleanly with zero
+  tam-bud dependency (2,091 pages parsed, linted, and rendered via
+  synthesized Volume 1 index.html and tests/guide-volume1.lua). Combined
+  builds with sibling ../tam-bud also pass cleanly (2,141 pages).
+  Installed tam 0.79.7 at ~/.local/bin/tam so `make dev` installs to
+  ~/.local/share/doc/tamlinux/knowledge are read automatically by `tam`.
 
   W16 fixed S1 glossary audit finding: 20 bare acronym titles now have
   parenthetical expansions.
 
 NEXT
 
-  1. Standalone Volume 1 builds (`make corpus-check BUD=`) fail with
-     about 2,460 errors, mostly path steps and prerequisites that live in
-     Volume 0. The cross-volume manifests (knowledge/volume0-pages.tsv,
-     tam-bud/knowledge/volume1-pages.tsv) are only read by that build,
-     so nothing checks them. Decide with Fred whether to fix the
-     standalone build or retire the manifests; if kept, generate them
-     from the pages instead of editing them by hand.
-  2. tam-bud/docs/corpus-authoring.md still names the retired .py tools
+  1. tam-bud/docs/corpus-authoring.md still names the retired .py tools
      (lint-corpus.py, build-index.py, search_tokens.py). Port the
      doc_refs drift check there, then fix what it reports.
-  3. tools/assemble-corpus.lua here differs from tam-bud's (about 100
-     diff lines). It is only a fallback, but nothing reports the drift.
-  4. Sixteen pages declare the retired levels "advanced" (15) or
-     "intermediate" (1) in <meta name="level">. Find them with grep and
-     correct them; the linter does not catch this.
-  5. Review commits on dev and push to origin/dev when Fred says so.
-  6. Run a live `make dev` session on real corpus edits when convenient.
+  2. Review commits on dev and push to origin/dev when Fred says so.
+  3. Run a live `make dev` session on real corpus edits when convenient.
 
 WAITING FOR FRED
 

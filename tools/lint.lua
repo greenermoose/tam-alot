@@ -96,7 +96,25 @@ function M.entity_source(_root)
 end
 
 function M.load_rules(root, source)
-    return M.from_data(json.decode(source or M.entity_source(root)))
+    local rules = M.from_data(json.decode(source or M.entity_source(root)))
+    -- In a projected standalone Volume 1 build (synthesized knowledge/index.html
+    -- alongside volume0-pages.tsv), assemble-corpus.lua strips links to Volume 0
+    -- targets. Skip first-mention rules whose target page lives in Volume 0;
+    -- raw `make lint` and combined builds still check every rule.
+    if root
+        and posix.is_file(posix.join(root, "knowledge", "index.html"))
+        and posix.is_file(posix.join(root, "knowledge", "volume0-pages.tsv"))
+        and not posix.is_file(posix.join(root, "knowledge", "volume1-pages.tsv"))
+    then
+        local filtered = {}
+        for term, page in pairs(rules.first_mentions or {}) do
+            if posix.is_file(posix.join(root, "knowledge", page)) then
+                filtered[term] = page
+            end
+        end
+        rules.first_mentions = filtered
+    end
+    return rules
 end
 
 function M.check_page(rel, text, rules)

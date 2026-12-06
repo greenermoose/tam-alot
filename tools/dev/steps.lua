@@ -286,8 +286,8 @@ function M.step_install(root, changes, bud_path, default_prefix, tam_path)
             local plain_res = proc.run({ tam_bin, "--version" }, { capture = true })
             if plain_res.code == 0 and not (plain_res.stdout or ""):find(bid, 1, true) then
                 print(string.format(
-                    "Note: active %s reads a different corpus; to use this dev corpus run:\n  export TAM_KNOWLEDGE_DIR=%q",
-                    tam_bin, output_dir
+                    "Note: active %s reads a different corpus; install tam >= 0.79.7 (which prefers %s automatically) or run:\n  export TAM_KNOWLEDGE_DIR=%q",
+                    tam_bin, output_dir, output_dir
                 ))
             end
         end

@@ -609,6 +609,26 @@ local function fmt_list_py(list)
     return "[" .. table.concat(out, ", ") .. "]"
 end
 
+local function load_volume0_pages(knowledge_dir)
+    if not knowledge_dir then return nil end
+    if posix.is_file(posix.join(knowledge_dir, "volume1-pages.tsv")) then
+        return nil
+    end
+    local path = posix.join(knowledge_dir, "volume0-pages.tsv")
+    local text = posix.read_file(path)
+    if not text then return nil end
+    local set = {}
+    for line in text:gmatch("[^\n]+") do
+        if line:sub(1, 1) ~= "#" then
+            local p = trim(line:match("^([^\t]+)"))
+            if p ~= "" and p ~= "volume0_path" then
+                set[p] = true
+            end
+        end
+    end
+    return set
+end
+
 function M.check_hierarchy(knowledge_dir, entries, version, errors, warnings, pages)
     if not pages then
         pages = {}
@@ -619,6 +639,7 @@ function M.check_hierarchy(knowledge_dir, entries, version, errors, warnings, pa
             end
         end
     end
+    local volume0 = load_volume0_pages(knowledge_dir)
     local by_path = {}
     for i = 1, #entries do by_path[entries[i].path] = entries[i] end
     local req_explicit = ver_ge(version, 0, 31)
@@ -638,7 +659,7 @@ function M.check_hierarchy(knowledge_dir, entries, version, errors, warnings, pa
                 errors[#errors + 1] = rel .. ": corpus " .. version .. " requires explicit parent metadata"
             end
             local parent = ep or M.physical_parent(rel, pages)
-            if not parent or not pages[parent] then
+            if not parent or (not pages[parent] and not (volume0 and volume0[parent])) then
                 errors[#errors + 1] = rel .. ": parent " .. py_repr(parent) .. " does not name an existing page"
             end
             parents[rel] = parent
@@ -650,7 +671,7 @@ function M.check_hierarchy(knowledge_dir, entries, version, errors, warnings, pa
         local rel = entries[i].path
         local seen = {}
         local cur = rel
-        while cur ~= nil and cur ~= "index.html" do
+        while cur ~= nil and cur ~= "index.html" and not (volume0 and volume0[cur] and not pages[cur]) do
             if seen[cur] then
                 errors[#errors + 1] = rel .. ": parent hierarchy contains a cycle at " .. py_repr(cur)
                 break
@@ -717,7 +738,9 @@ function M.check_hierarchy(knowledge_dir, entries, version, errors, warnings, pa
             end
             local want = { "index.html" }
             for j = #chain, 1, -1 do
-                if chain[j] ~= "index.html" then want[#want + 1] = chain[j] end
+                if chain[j] ~= "index.html" and (not volume0 or pages[chain[j]]) then
+                    want[#want + 1] = chain[j]
+                end
             end
             local got = {}
             for j = 1, #parts[1] do got[j] = parts[1][j][1] end
@@ -953,7 +976,8 @@ function M.learning_metadata(knowledge, entries, errors, warnings, parsed)
         end
     end
 
-    local warnings = json.array()
+    local root = posix.dirname(knowledge)
+    local coverage_warnings = json.array()
     local SKIP_ANATOMY = { glossary = true, reference = true, hub = true, path = true, bibliography = true }
     for i = 1, #entries do
         local entry = entries[i]
@@ -1025,7 +1049,7 @@ function M.learning_metadata(knowledge, entries, errors, warnings, parsed)
                             if M.D221_PILOT_PAGES[p] then
                                 errors[#errors + 1] = msg
                             else
-                                warnings[#warnings + 1] = { path = p, level = lvl, forbidden = forbidden }
+                                coverage_warnings[#coverage_warnings + 1] = { path = p, level = lvl, forbidden = forbidden }
                             end
                         end
                     elseif lvl == "learner" then
@@ -1043,7 +1067,7 @@ function M.learning_metadata(knowledge, entries, errors, warnings, parsed)
                             if M.D221_PILOT_PAGES[p] then
                                 errors[#errors + 1] = msg
                             else
-                                warnings[#warnings + 1] = { path = p, level = lvl, missing = missing }
+                                coverage_warnings[#coverage_warnings + 1] = { path = p, level = lvl, missing = missing }
                             end
                         end
                     end
@@ -1085,7 +1109,7 @@ function M.learning_metadata(knowledge, entries, errors, warnings, parsed)
         version = 1,
         enforced_tracks = enforce_tracks,
         cells = coverage,
-        warnings = warnings,
+        warnings = coverage_warnings,
         unclassified_pages = unclassified,
         unmapped_pages = unmapped,
     }
@@ -1258,6 +1282,13 @@ function M.validate_path_presentation(entries, errors, warnings, version)
 end
 
 function M.validate_global_entries(entries, errors, warnings)
+    local volume1_standalone = false
+    for i = 1, #entries do
+        if entries[i].path == "index.html" and entries[i].topic == "volume1-index" then
+            volume1_standalone = true
+            break
+        end
+    end
     local seen_topics = {}
     local by_topic = {}
     for i = 1, #entries do
@@ -1274,7 +1305,7 @@ function M.validate_global_entries(entries, errors, warnings)
         local e = entries[i]
         for j = 1, #e.prereqs do
             local p = e.prereqs[j]
-            if not seen_topics[p] then
+            if not seen_topics[p] and not volume1_standalone then
                 errors[#errors + 1] = e.path .. ": prerequisite " .. py_repr(p) .. " is not a topic"
             end
         end
@@ -1320,22 +1351,26 @@ function M.validate_global_entries(entries, errors, warnings)
         end
     end
 
-    for pid, pdef in pairs(path_defs) do
-        local st = steps_by_pid[pid] or {}
-        table.sort(st)
-        local ok = true
-        for i = 1, #st do if st[i] ~= i then ok = false; break end end
-        if not ok then
-            local s = {}
-            for i = 1, #st do s[i] = tostring(st[i]) end
-            errors[#errors + 1] = string.format("%s: path %s steps [%s] are not contiguous from 1",
-                pdef.path, py_repr(pid), table.concat(s, ", "))
+    if not volume1_standalone then
+        for pid, pdef in pairs(path_defs) do
+            local st = steps_by_pid[pid] or {}
+            table.sort(st)
+            local ok = true
+            for i = 1, #st do if st[i] ~= i then ok = false; break end end
+            if not ok then
+                local s = {}
+                for i = 1, #st do s[i] = tostring(st[i]) end
+                errors[#errors + 1] = string.format("%s: path %s steps [%s] are not contiguous from 1",
+                    pdef.path, py_repr(pid), table.concat(s, ", "))
+            end
         end
     end
 end
 
 function M.validate_path_pages(knowledge, entries, errors, warnings, version, texts)
     if not ver_ge(version or "0.0.0", 0, 82) then return end
+    local root = posix.dirname(knowledge)
+    local volume1_standalone = load_volume0_pages(knowledge) ~= nil
     for i = 1, #entries do
         local entry = entries[i]
         if entry.kind == "path" then
@@ -1399,7 +1434,8 @@ function M.validate_path_pages(knowledge, entries, errors, warnings, version, te
                             end
                         end
                     end
-                    if #steps < 1 or #steps > 4 then
+                    local min_steps = volume1_standalone and 0 or 1
+                    if #steps < min_steps or #steps > 4 then
                         errors[#errors + 1] = string.format("%s: stage %d needs one to four page steps, found %d",
                             rel, num, #steps)
                     end

@@ -99,9 +99,14 @@ function M.step_build_and_test(root, changes, bud_path, tam_path)
         M.validate_links(build_dir)
     end
 
+    local repo_cmd = { "luajit", posix.join(root, "tools", "check-repo.lua") }
+    if bud_path and bud_path ~= "" then
+        repo_cmd[#repo_cmd + 1] = "--bud"
+        repo_cmd[#repo_cmd + 1] = bud_path
+    end
     local repo_start = posix.monotonic()
     local repo_res = proc.run(
-        { "luajit", posix.join(root, "tools", "check-repo.lua") },
+        repo_cmd,
         { cwd = root, capture = true, merge_stderr = true, inherit_env = true }
     )
     utils.WORK_SECONDS = utils.WORK_SECONDS + (posix.monotonic() - repo_start)

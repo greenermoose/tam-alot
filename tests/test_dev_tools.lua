@@ -130,6 +130,49 @@ S.test("check-repo catches VERSION mismatch against knowledge/version", function
     end)
 end)
 
+S.test("assemble-corpus standalone Volume 1 synthesizes index.html and preserves Guide breadcrumbs", function()
+    local assemble = require("assemble-corpus")
+    T.with_tempdir(function(base)
+        local alot = posix.join(base, "tam-alot")
+        local out = posix.join(base, "out")
+        posix.makedirs(posix.join(alot, "knowledge", "desktop", "graphics"))
+        assert(posix.write_file(posix.join(alot, "knowledge", "version"), "0.152.3\n"))
+        assert(posix.write_file(posix.join(alot, "knowledge", "volume0-pages.tsv"),
+            "volume0_path\tvolume1_source_page\tclassification\tnotes\n"
+            .. "index.html\tdesktop/graphics/index.html\tneutral-keep\t\n"
+            .. "desktop/index.html\tdesktop/graphics/index.html\tneutral-keep\t\n"))
+        assert(posix.write_file(posix.join(alot, "knowledge", "desktop", "graphics", "index.html"),
+            '<!DOCTYPE html><html><head><title>Graphics</title>'
+            .. '<meta name="topic" content="desktop-graphics">'
+            .. '<meta name="summary" content="Graphics hub.">'
+            .. '<meta name="parent" content="desktop/index.html">'
+            .. '<meta name="track" content="use">'
+            .. '<meta name="kind" content="hub">'
+            .. '</head><body>'
+            .. '<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="desktop/index.html">Desktop</a> / Graphics</p></nav>'
+            .. '<p>Hello.</p></body></html>\n'))
+
+        local knowledge = assemble.materialize(out, { alot }, false, true)
+        local idx_text = posix.read_file(posix.join(knowledge, "index.html"))
+        T.ok(idx_text and idx_text:find('content="volume1-index"', 1, true), "synthesized index.html has volume1-index topic")
+        T.ok(idx_text:find('href="desktop/graphics/index.html"', 1, true), "synthesized index.html links present Volume 1 hub")
+
+        local gfx_text = posix.read_file(posix.join(knowledge, "desktop", "graphics", "index.html"))
+        T.ok(gfx_text:find('href="index.html"', 1, true), "Guide breadcrumb link preserved")
+        T.ok(not gfx_text:find('href="desktop/index.html"', 1, true), "Volume 0 parent link stripped")
+
+        local build_index = require("build-index")
+        local errors = {}
+        local entries = {
+            build_index.parse_page(out, posix.join(knowledge, "index.html"), "index.html", errors, {}),
+            build_index.parse_page(out, posix.join(knowledge, "desktop", "graphics", "index.html"), "desktop/graphics/index.html", errors, {}),
+        }
+        build_index.check_hierarchy(knowledge, entries, "0.152.3", errors, {})
+        build_index.validate_global_entries(entries, errors, {})
+        T.eq(#errors, 0, "standalone Volume 1 hierarchy/global validation should pass: " .. table.concat(errors, "; "))
+    end)
+end)
+
 local is_main = false
 if arg and arg[0] then
     local a0 = posix.realpath(arg[0]) or posix.abspath(arg[0])
