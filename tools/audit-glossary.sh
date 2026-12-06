@@ -41,7 +41,7 @@ top=40
 report=
 
 usage() {
-    sed -n '2,35p' "$self/$(basename "${BASH_SOURCE[0]}")" | sed 's/^# \{0,1\}//'
+    sed -n '2,32p' "$self/$(basename "${BASH_SOURCE[0]}")" | sed 's/^# \{0,1\}//'
 }
 
 while (($#)); do
@@ -137,7 +137,10 @@ ENDFILE {
 AWK
 
 build_index() { # knowledge root, file list
-    awk -v ROOT="$1/" -f "$tmp/index.awk" $(cat "$2")
+    local files=()
+    mapfile -t files < "$2"
+    ((${#files[@]})) || return 0
+    awk -v ROOT="$1/" -f "$tmp/index.awk" "${files[@]}"
 }
 build_index "$bud_k" "$tmp/glossary.bud" > "$tmp/index.bud"
 build_index "$alot_k" "$tmp/glossary.alot" > "$tmp/index.alot"

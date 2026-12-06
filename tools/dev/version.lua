@@ -4,7 +4,6 @@ local git = require("dev.git")
 local claim = require("dev.claim")
 local roadmap = require("dev.roadmap")
 local posix = require("posix")
-local re = require("re")
 
 local M = {}
 
@@ -58,50 +57,6 @@ function M.prompt_bump_choice(lane_label, current_ver, patch_ver, minor_ver)
         end
         print("Please answer 'p' (patch) or 'm' (minor).")
     end
-end
-
-function M.prompt_coverage_gap_check()
-    while true do
-        local ans = utils.trim(utils.read_answer("Run the component coverage gap check? [y/N]: ")):lower()
-        if ans == "" or ans == "n" or ans == "no" then
-            return false
-        end
-        if ans == "y" or ans == "yes" then
-            return true
-        end
-        print("Please answer 'y' (yes) or 'n' (no).")
-    end
-end
-
-function M.prompt_unit_tests()
-    while true do
-        local ans = utils.trim(utils.read_answer("Run tooling unit tests (test_build_index, etc.)? [y/N]: ")):lower()
-        if ans == "" or ans == "n" or ans == "no" then
-            return false
-        end
-        if ans == "y" or ans == "yes" then
-            return true
-        end
-        print("Please answer 'y' (yes) or 'n' (no).")
-    end
-end
-
-function M.read_command_version(root, from_head)
-    if from_head then
-        local res = git.run_git(root, "show", "HEAD:src/version.h", { check = false })
-        if res.code ~= 0 then return "0.0.0" end
-        local m = re.search('^#define\\s+TAM_COMMAND_VERSION\\s+"([^"]+)"', res.stdout, re.M)
-        if not m then return "0.0.0" end
-        return utils.trim(m:group(1))
-    end
-    local path = posix.join(tostring(root), "src", "version.h")
-    if not posix.is_file(path) then
-        return "0.0.0"
-    end
-    local text = posix.read_file(path)
-    local m = re.search('^#define\\s+TAM_COMMAND_VERSION\\s+"([^"]+)"', text, re.M)
-    if not m then return "0.0.0" end
-    return utils.trim(m:group(1))
 end
 
 function M.step_versions(root, changes, claim_state, dry_run, today)
@@ -180,6 +135,9 @@ function M.step_versions(root, changes, claim_state, dry_run, today)
     local texts = {}
     if need_corpus_bump then
         local targets = { "knowledge/version", "ROADMAP.md" }
+        if posix.is_file(posix.join(tostring(root), "VERSION")) then
+            targets[#targets + 1] = "VERSION"
+        end
         claim.step_claim(root, targets, claim_state, false)
         local touched = roadmap.apply_corpus_version_edits(root, corpus_old, corpus_choice_ver, result.summary, today, texts)
         for i = 1, #touched do edited_files[#edited_files + 1] = touched[i] end

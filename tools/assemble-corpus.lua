@@ -128,6 +128,20 @@ function M.materialize(tree, sources, has_bud, has_alot)
     local files = {}
     local rel_list = {}
 
+    -- Identify bud and alot source roots up front so version selection and
+    -- cross-volume manifests work regardless of source order.
+    local bud_root = nil
+    local alot_root = nil
+    for i = 1, #sources do
+        local src = sources[i]
+        if posix.is_file(posix.join(src, "knowledge", "volume1-pages.tsv")) then
+            bud_root = src
+        end
+        if posix.is_file(posix.join(src, "knowledge", "volume0-pages.tsv")) then
+            alot_root = src
+        end
+    end
+
     for i = 1, #sources do
         local content = posix.join(sources[i], "knowledge")
         local seed = posix.join(content, "revisions.json")
@@ -144,7 +158,6 @@ function M.materialize(tree, sources, has_bud, has_alot)
                 if rel == "version" and has_bud and has_alot then
                     local src_bud = posix.join(bud_root or sources[1], "knowledge", "version")
                     if posix.is_file(src_bud) and f.path ~= src_bud then
-                        -- Skip this version file, bud's version will be used
                         goto continue_walk
                     end
                 end
@@ -165,20 +178,6 @@ function M.materialize(tree, sources, has_bud, has_alot)
         if rel:sub(1, 6) == "paths/" and rel:sub(-5) == ".html" then
             local tm = TOPIC_RE:search(posix.read_file(files[rel]) or "")
             if tm then path_ids[tm:group(1)] = true end
-        end
-    end
-
-    -- Load manifests based on what sources are present
-    -- Find the bud and alot source roots
-    local bud_root = nil
-    local alot_root = nil
-    for i = 1, #sources do
-        local src = sources[i]
-        if posix.is_file(posix.join(src, "knowledge", "volume1-pages.tsv")) then
-            bud_root = src
-        end
-        if posix.is_file(posix.join(src, "knowledge", "volume0-pages.tsv")) then
-            alot_root = src
         end
     end
 
@@ -216,19 +215,22 @@ function M.materialize(tree, sources, has_bud, has_alot)
 
     assert(posix.write_file(posix.join(knowledge, "revisions.json"), json.encode(revisions, { sort_keys = true })))
     for _, name in ipairs({ "src", "tools" }) do
-        assert(posix.symlink(posix.join(ROOT, name), posix.join(tree, name)))
+        local target = posix.join(ROOT, name)
+        if posix.exists(target) then
+            assert(posix.symlink(target, posix.join(tree, name)))
+        end
     end
     assert(posix.makedirs(posix.join(tree, "tests")))
     if #sources > 1 then
         if posix.is_file(posix.join(ROOT, "tests/guide.lua")) then
             assert(posix.symlink(posix.join(ROOT, "tests/guide.lua"), posix.join(tree, "tests/guide.lua")))
-        else
+        elseif posix.is_file(posix.join(ROOT, "tests/guide.sh")) then
             assert(posix.symlink(posix.join(ROOT, "tests/guide.sh"), posix.join(tree, "tests/guide.sh")))
         end
     else
         if posix.is_file(posix.join(ROOT, "tests/guide-essential.lua")) then
             assert(posix.symlink(posix.join(ROOT, "tests/guide-essential.lua"), posix.join(tree, "tests/guide.lua")))
-        else
+        elseif posix.is_file(posix.join(ROOT, "tests/guide-essential.sh")) then
             assert(posix.symlink(posix.join(ROOT, "tests/guide-essential.sh"), posix.join(tree, "tests/guide.sh")))
         end
     end
@@ -244,9 +246,14 @@ end
 
 local function main()
     local opts = cli.parse(arg, {
-        flags = { check = true },
+        flags = { check = true, help = true },
         options = { alot = true, bud = true, output = true, reader = true },
+        shorts = { h = "help" },
     })
+    if opts.help then
+        io.stdout:write("Usage: assemble-corpus.lua [--output DIR] [--alot DIR] [--bud DIR] [--reader BIN] [--check] [-h|--help]\n")
+        os.exit(0)
+    end
     -- Determine primary source based on REPO
     local sources = {}
     local has_bud = false

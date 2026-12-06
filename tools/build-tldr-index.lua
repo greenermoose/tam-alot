@@ -14,10 +14,10 @@
 local script_source = debug.getinfo(1, "S").source:match("^@(.*)$") or (arg and arg[0]) or "."
 local script_dir = script_source:match("^(.*)/[^/]+$") or "."
 local tam_bud_src = os.getenv("TAM_BUD_SRC")
-local lib_dir = (tam_bud_src and tam_bud_src ~= "")
+local fallback_lib = (tam_bud_src and tam_bud_src ~= "")
     and (tam_bud_src .. "/tools/lib")
     or (script_dir .. "/../../tam-bud/tools/lib")
-package.path = lib_dir .. "/?.lua;" .. package.path
+package.path = script_dir .. "/lib/?.lua;" .. fallback_lib .. "/?.lua;" .. package.path
 
 local posix = require("posix")
 local re = require("re")

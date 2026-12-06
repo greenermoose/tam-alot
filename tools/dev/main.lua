@@ -10,29 +10,41 @@ local posix = require("posix")
 
 local M = {}
 
+local USAGE = [[
+Usage: dev.lua [options]
+
+Interactive developer loop for committing, testing, and installing
+tam-alot corpus edits.
+
+Options:
+  --dry-run       Preview steps without claiming, writing, or committing
+  --prefix PATH   Default install prefix (default: ~/.local)
+  --bud PATH      Path to sibling tam-bud checkout
+  -h, --help      Show this help message
+]]
+
 function M.main(arg, script_dir)
     local opts = cli.parse(arg, {
-        flags = { ["dry-run"] = true },
+        flags = { ["dry-run"] = true, help = true },
         options = { prefix = true, bud = true },
+        shorts = { h = "help" },
     })
+
+    if opts.help then
+        io.stdout:write(USAGE)
+        return
+    end
 
     local dry_run = opts["dry-run"] or false
     local prefix_raw = opts.prefix or "~/.local"
-    local prefix = utils.expanduser(prefix_raw)
     local bud_path = opts.bud and (posix.realpath(opts.bud) or posix.abspath(opts.bud)) or nil
 
-    -- Auto-detect tam-bud if not provided
+    -- Auto-detect sibling tam-bud checkout if not provided
     if not bud_path then
-        local candidates = {
-            posix.join(script_dir, "..", "..", "tam-bud"),  -- sibling
-            posix.join(prefix, "share", "tamlinux", "knowledge"),  -- installed
-        }
-        for _, c in ipairs(candidates) do
-            local abs = posix.realpath(c) or posix.abspath(c)
-            if posix.is_dir(posix.join(abs, "knowledge")) then
-                bud_path = abs
-                break
-            end
+        local cand = posix.join(script_dir, "..", "..", "tam-bud")
+        local abs = posix.realpath(cand) or posix.abspath(cand)
+        if posix.is_dir(posix.join(abs, "knowledge")) then
+            bud_path = abs
         end
     end
 

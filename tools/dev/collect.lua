@@ -157,11 +157,11 @@ function M.scan_working_tree(root, owner, session)
 end
 
 -- ---------------------------------------------------------------------------
--- 3. Collect changes
+-- 2. Collect changes
 -- ---------------------------------------------------------------------------
 
 function M.step_collect_changes(root, claim_state, dry_run, changes)
-    print("== 3. Collect changes ==")
+    print("== 2. Collect changes ==")
     if not changes then
         changes = M.scan_working_tree(root, claim_state.owner, claim_state.session)
     end

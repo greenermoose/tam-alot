@@ -63,8 +63,6 @@ function M.split_nul(s)
     local len = #s
     while pos <= len do
         local nul = s:find("\0", pos, true)
-        -- DEBUG
-        -- print(string.format("DEBUG split_nul: pos=%d, len=%d, nul=%s", pos, len, tostring(nul)))
         if not nul then
             out[#out + 1] = s:sub(pos)
             break
@@ -128,21 +126,6 @@ function M.is_list_member(list, val)
         if list[i] == val then return true end
     end
     return false
-end
-
-function M.clean_make_env(extra)
-    local env = posix.environ()
-    env.MAKEFLAGS = nil
-    env.MFLAGS = nil
-    env.MAKELEVEL = nil
-    env.SKIP_COVERAGE_CHECK = nil
-    env.SKIP_UNIT_TESTS = nil
-    if extra then
-        for k, v in pairs(extra) do
-            env[k] = v
-        end
-    end
-    return env
 end
 
 function M.read_answer(message)

@@ -1,127 +1,102 @@
 #!/usr/bin/env luajit
 -- check-repo.lua: Repository consistency checks for tam-alot.
--- Validates version sync, ROADMAP.md format, and corpus integrity.
+-- Validates VERSION, knowledge/version, ROADMAP.md sync, and knowledge/ layout.
 
 local script_dir = (debug.getinfo(1, "S").source:match("^@?(.*)/[^/]+$") or ".")
 package.path = script_dir .. "/?.lua;" .. script_dir .. "/lib/?.lua;" .. package.path
 
 local posix = require("posix")
-local re = require("re")
-local json = require("json")
+local cli = require("cli")
 local version_sync = require("version_sync")
 
 local M = {}
 
-function M.error(msg)
-    io.stderr:write("check-repo: " .. msg .. "\n")
-    os.exit(1)
+local USAGE = [[
+Usage: check-repo.lua [--root PATH] [-h|--help]
+
+Validate tam-alot version sync (VERSION, knowledge/version, ROADMAP.md)
+and required knowledge/ directory structure.
+]]
+
+function M.fail(msg)
+    error("check-repo: " .. msg, 0)
 end
 
-function M.validate_version_format(root)
+function M.validate_versions(root)
     local ver = version_sync.read_version(root)
     if not ver then
-        M.error("knowledge/version: missing or invalid (expected X.Y.Z)")
+        M.fail("knowledge/version: missing or invalid format (expected X.Y.Z)")
     end
     local ver_str = version_sync.format(ver)
-    print("Corpus version: " .. ver_str)
+    print("knowledge/version: " .. ver_str .. " OK")
+
+    local root_ver = version_sync.read_root_version(root)
+    if not root_ver then
+        M.fail("VERSION: missing or invalid format (expected X.Y.Z)")
+    end
+    local root_ver_str = version_sync.format(root_ver)
+    if root_ver_str ~= ver_str then
+        M.fail(string.format("VERSION (%s) does not match knowledge/version (%s)", root_ver_str, ver_str))
+    end
+    print("VERSION: " .. root_ver_str .. " matches knowledge/version OK")
     return ver
 end
 
-function M.validate_roadmap_sync(root, ver)
-    local ver_str = version_sync.format(ver)
-    local roadmap = posix.join(root, "ROADMAP.md")
-    
-    if not posix.is_file(roadmap) then
-        M.error("ROADMAP.md: missing")
+function M.validate_roadmap_sync(root)
+    local ok, err = version_sync.validate_roadmap_sync(root)
+    if not ok then
+        M.fail(err)
     end
-    
-    local text = posix.read_file(roadmap) or ""
-    
-    -- Check for current version header (tam-alot format)
-    local header_pattern = "- %*%*Current version:%*%* `" .. ver[1] .. "%." .. ver[2] .. "%." .. ver[3] .. "`"
-    if not text:match(header_pattern) then
-        M.error("ROADMAP.md: missing '- **Current version:** `" .. version_sync.format({ver[1], ver[2], ver[3]}) .. "` (branch `dev`)'")
-    end
-    print("ROADMAP.md: current version header OK")
-    
-    -- Check for version in phase tables (tam-alot format)
-    -- Tam-alot uses phase tables like:
-    -- | Version | Milestone | Status |
-    -- | 0.152.1 | Correct the Northern Torch desktop and recovery guidance | **Done** |
-    local version_found = false
-    for line in text:gmatch("[^\n]+") do
-        -- Match table rows with the version
-        if line:match("|%s*" .. ver[1] .. "%." .. ver[2] .. "%." .. ver[3] .. "%s*|") then
-            version_found = true
-            break
-        end
-    end
-    if not version_found then
-        M.error("ROADMAP.md: version " .. ver_str .. " not found in phase tables")
-    end
-    print("ROADMAP.md: version found in phase tables OK")
-    
     print("ROADMAP.md: sync validation OK")
 end
 
 function M.validate_knowledge_structure(root)
     local knowledge = posix.join(root, "knowledge")
     if not posix.is_dir(knowledge) then
-        M.error("knowledge/ directory missing")
+        M.fail("knowledge/ directory missing")
     end
-    
-    -- Check for required subdirectories (tam-alot specific)
+
     local required = { "glossary", "paths" }
     for _, req in ipairs(required) do
         if not posix.exists(posix.join(knowledge, req)) then
-            M.error("knowledge/" .. req .. ": missing")
+            M.fail("knowledge/" .. req .. ": missing")
         end
     end
     print("Knowledge structure: OK")
 end
 
-function M.validate_git_clean(root)
-    local proc = require("proc")
-    local res = proc.run({ "git", "-C", root, "status", "--porcelain" }, { capture = true })
-    if res.code ~= 0 then
-        M.error("git status failed")
-    end
-    -- Just report, don't fail on dirty
-    if res.stdout and res.stdout ~= "" then
-        print("Working tree has uncommitted changes:")
-        for line in res.stdout:gmatch("[^\n]+") do
-            print("  " .. line)
-        end
-    else
-        print("Working tree: clean")
-    end
-end
-
-function M.validate_corpus_version(root)
-    local ver = version_sync.read_version(root)
-    if not ver then
-        M.error("knowledge/version: missing or invalid format")
-    end
-    local ver_str = ver[1] .. "." .. ver[2] .. "." .. ver[3]
-    print("Version format: " .. ver_str .. " OK")
-    return ver
-end
-
-function M.main()
-    local root = posix.realpath(script_dir .. "/..") or posix.abspath(script_dir .. "/..")
+function M.check(root)
     print("Checking repository: " .. root)
-    
-    local ver = M.validate_corpus_version(root)
-    M.validate_roadmap_sync(root, ver)
+    M.validate_versions(root)
+    M.validate_roadmap_sync(root)
     M.validate_knowledge_structure(root)
-    -- M.validate_git_clean(root)  -- Commented out to not fail on dirty
-    
     print("\nAll checks passed.")
     return 0
 end
 
+function M.main(argv)
+    local opts = cli.parse(argv or arg, {
+        flags = { help = true },
+        options = { root = true },
+        shorts = { h = "help" },
+    })
+    if opts.help then
+        io.stdout:write(USAGE)
+        return 0
+    end
+    local root = opts.root
+        and (posix.realpath(opts.root) or posix.abspath(opts.root))
+        or (posix.realpath(script_dir .. "/..") or posix.abspath(script_dir .. "/.."))
+    return M.check(root)
+end
+
 if debug.getinfo(3) == nil then
-    os.exit(M.main())
+    local ok, res = pcall(M.main, arg)
+    if not ok then
+        io.stderr:write(tostring(res) .. "\n")
+        os.exit(1)
+    end
+    os.exit(res or 0)
 end
 
 return M

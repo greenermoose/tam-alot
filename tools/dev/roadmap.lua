@@ -118,13 +118,23 @@ function M.write_staged(texts)
 end
 
 M.HISTORY_HEADING_RE = re.compile("^## (?:[0-9]+\\. Delivered history|Phases and milestones)$", re.M)
-M.VERSION_ROW_RE = re.compile("^\\|\\s*\\*\\*\\d+\\.\\d+\\.\\d+[^\\n]*\\|[ \\t]*$", re.M)
+M.VERSION_ROW_RE = re.compile("^\\|\\s*(?:\\*\\*)?\\d+\\.\\d+\\.\\d+[^\\n]*\\|[ \\t]*$", re.M)
 local NEXT_HEADING_RE = re.compile("^## ", re.M)
 local ANY_TABLE_ROW_RE = re.compile("^\\|[^\\n]*\\|[ \\t]*$", re.M)
 
 function M.history_row_present(text, ver_str, kind)
-    local pattern = "^\\|\\s*\\*\\*" .. re.escape(ver_str) .. "\\s+" .. re.escape(kind) .. "\\*\\*\\s*\\|"
-    return re.search(pattern, text, re.M) ~= nil
+    local esc = re.escape(ver_str)
+    local pattern_4col = "^\\|\\s*\\*\\*" .. esc .. "\\s+" .. re.escape(kind) .. "\\*\\*\\s*\\|"
+    local pattern_3col = "^\\|\\s*" .. esc .. "\\s*\\|"
+    return re.search(pattern_4col, text, re.M) ~= nil or re.search(pattern_3col, text, re.M) ~= nil
+end
+
+local function count_columns(row_line)
+    local pipes = 0
+    for _ in row_line:gmatch("|") do
+        pipes = pipes + 1
+    end
+    return pipes >= 2 and (pipes - 1) or 0
 end
 
 function M.insert_history_row(texts, roadmap, ver_str, kind, summary, today)
@@ -161,7 +171,13 @@ function M.insert_history_row(texts, roadmap, ver_str, kind, summary, today)
         ))
     end
     local at = (section_start - 1) + last_row:finish()
-    local row = string.format("| **%s %s** | %s | Done (%s) | %s |", ver_str, kind, summary, today, summary)
+    local cols = count_columns(last_row:group(0))
+    local row
+    if cols >= 4 then
+        row = string.format("| **%s %s** | %s | Done (%s) | %s |", ver_str, kind, summary, today, summary)
+    else
+        row = string.format("| %s | %s | **Done** (%s) |", ver_str, summary, today)
+    end
     texts[key] = text:sub(1, at) .. "\n" .. row .. text:sub(at + 1)
     return true
 end
@@ -172,16 +188,29 @@ function M.recover_existing_summary(root, ver_str, kind)
         return nil
     end
     local text = posix.read_file(roadmap) or ""
-    local pattern = "^\\|\\s*\\*\\*" .. re.escape(ver_str) .. "\\s+" .. re.escape(kind) .. "\\*\\*\\s*\\|\\s*([^|]+?)\\s*\\|"
-    local m = re.search(pattern, text, re.M)
+    local esc = re.escape(ver_str)
+    local pattern_4col = "^\\|\\s*\\*\\*" .. esc .. "\\s+" .. re.escape(kind) .. "\\*\\*\\s*\\|\\s*([^|]+?)\\s*\\|"
+    local m = re.search(pattern_4col, text, re.M)
+    if m then return utils.trim(m:group(1)) end
+    local pattern_3col = "^\\|\\s*" .. esc .. "\\s*\\|\\s*([^|]+?)\\s*\\|"
+    m = re.search(pattern_3col, text, re.M)
     return m and utils.trim(m:group(1)) or nil
 end
 
 function M.apply_corpus_version_edits(root, old_ver, new_ver, summary, today, texts)
     local owned = texts == nil
     texts = owned and {} or texts
+    local touched = {}
+
     local version_file = posix.join(tostring(root), "knowledge", "version")
     M.replace_once(texts, version_file, old_ver, new_ver)
+    touched[#touched + 1] = "knowledge/version"
+
+    local root_version_file = posix.join(tostring(root), "VERSION")
+    if posix.is_file(root_version_file) then
+        M.replace_once(texts, root_version_file, old_ver, new_ver)
+        touched[#touched + 1] = "VERSION"
+    end
 
     local roadmap = posix.join(tostring(root), "ROADMAP.md")
     M.replace_once(
@@ -192,10 +221,12 @@ function M.apply_corpus_version_edits(root, old_ver, new_ver, summary, today, te
     )
 
     M.insert_history_row(texts, roadmap, new_ver, "corpus", summary, today)
+    touched[#touched + 1] = "ROADMAP.md"
+
     if owned then
         M.write_staged(texts)
     end
-    return { "knowledge/version", "ROADMAP.md" }
+    return touched
 end
 
 return M

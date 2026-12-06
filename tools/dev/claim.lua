@@ -7,13 +7,13 @@ local C = posix.C
 local M = {}
 
 -- ---------------------------------------------------------------------------
--- 2. Claim
+-- 3. Claim
 -- ---------------------------------------------------------------------------
 
 function M.step_claim(root, paths, claim_state, print_heading)
     if print_heading == nil then print_heading = true end
     if print_heading then
-        print("== 2. Claim ==")
+        print("== 3. Claim ==")
     end
     C.setenv("TAM_WORK_OWNER", claim_state.owner, 1)
     C.setenv("TAM_WORK_SESSION", claim_state.session, 1)

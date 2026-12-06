@@ -1,5 +1,4 @@
--- dev/constants.lua: Data tables and compiled regexes shared by dev modules
-local re = require("re")
+-- dev/constants.lua: Data tables shared by dev modules
 
 local M = {}
 
@@ -42,22 +41,5 @@ M.MIN_TAM_VERSION = { 0, 79, 0 }
 
 -- Git commands that count as network operations
 M.NETWORK_GIT_CMDS = { push = true, fetch = true, ["ls-remote"] = true }
-
-M.PAGE_CHECKS = {
-    "tools/corpus_pipeline.lua check",
-    "tools/corpus_pipeline.py check",
-    "tools/build-index.lua",
-    "tools/build-index.py",
-    "tools/lint-corpus.lua",
-    "tools/lint-corpus.py",
-    "tests/test_lint_corpus.lua",
-    "tests/test_lint_corpus.py",
-    "tests/test_build_index.lua",
-    "tests/test_build_index.py",
-    "tests/guide.sh",
-}
-M.RECIPE_RE = re.compile("^(tests/\\S+|luajit |python3 |TAM_TEST_SKIP_OLLAMA=)")
-M.TIMED_RECIPE_RE = re.compile("^==> \\[start\\] [^:]+: (.+)$")
-M.PAGE_ONLY_OTHER = { ["ROADMAP.md"] = true }
 
 return M

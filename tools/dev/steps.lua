@@ -1,23 +1,21 @@
--- dev/steps.lua: Preflight, make, commit, index follow-up, install, and push steps
+-- dev/steps.lua: Preflight, commit, index follow-up, install, and push steps
 local utils = require("dev.utils")
 local constants = require("dev.constants")
 local git = require("dev.git")
 local claim = require("dev.claim")
-local exec = require("dev.exec")
+local corpus = require("dev.corpus")
 local posix = require("posix")
 local proc = require("proc")
 local C = posix.C
 
 local M = {}
 
--- Parse version string X.Y.Z into {major, minor, patch}
 local function parse_version(ver_str)
     local m, n, p = ver_str:match("^(%d+)%.(%d+)%.(%d+)")
     if not m then return nil end
     return { tonumber(m), tonumber(n), tonumber(p) }
 end
 
--- Compare version tuples: returns 1 if a > b, 0 if equal, -1 if a < b
 local function compare_version(a, b)
     for i = 1, 3 do
         if a[i] ~= b[i] then
@@ -27,13 +25,11 @@ local function compare_version(a, b)
     return 0
 end
 
--- Find tam binary and validate its version
 local function find_tam_binary(min_version)
     min_version = min_version or constants.MIN_TAM_VERSION
 
-    -- Search locations in order of preference
     local candidates = {
-        utils.which("tam"),  -- PATH
+        utils.which("tam"),
         posix.join(os.getenv("HOME") or "", ".local/bin/tam"),
         "/usr/bin/tam",
         "/usr/local/bin/tam",
@@ -41,13 +37,11 @@ local function find_tam_binary(min_version)
 
     for _, path in ipairs(candidates) do
         if path and posix.is_file(path) and C.access(path, 1) == 0 then
-            -- Get version
-            local proc = require("proc")
             local res = proc.run({ path, "--version" }, { capture = true })
             if res.code == 0 then
-                local ver_str = res.stdout:match("tam command (%d+%.%d+%.%d+)")
-                           or res.stdout:match("tam version (%d+%.%d+%.%d+)")
-                           or res.stdout:match("(%d+%.%d+%.%d+)")
+                local ver_str = (res.stdout or ""):match("tam command (%d+%.%d+%.%d+)")
+                    or (res.stdout or ""):match("tam version (%d+%.%d+%.%d+)")
+                    or (res.stdout or ""):match("(%d+%.%d+%.%d+)")
                 if ver_str then
                     local ver = parse_version(ver_str)
                     if ver and compare_version(ver, min_version) >= 0 then
@@ -61,28 +55,6 @@ local function find_tam_binary(min_version)
         end
     end
     return nil, nil
-end
-
-function M.run_make(root, ...)
-    local raw_args = { ... }
-    local stream = false
-    if #raw_args > 0 and type(raw_args[#raw_args]) == "table" then
-        local opts = table.remove(raw_args)
-        if opts.stream ~= nil then stream = opts.stream end
-    end
-    local cmd = { "make", "-C", tostring(root), "--no-print-directory" }
-    for i = 1, #raw_args do cmd[#cmd + 1] = tostring(raw_args[i]) end
-    local env = utils.clean_make_env()
-    local start = posix.monotonic()
-    local res
-    if not stream then
-        res = proc.run(cmd, { capture = true, merge_stderr = true, env = env })
-        res.returncode = res.code
-    else
-        res = exec.run_streaming(cmd, env)
-    end
-    utils.WORK_SECONDS = utils.WORK_SECONDS + (posix.monotonic() - start)
-    return res
 end
 
 -- ---------------------------------------------------------------------------
@@ -141,12 +113,8 @@ end
 -- ---------------------------------------------------------------------------
 
 function M.build_default_subject(summary, corpus_version)
-    local suffixes = {}
     if corpus_version then
-        suffixes[#suffixes + 1] = "corpus " .. corpus_version
-    end
-    if #suffixes > 0 then
-        return string.format("%s; %s", summary, table.concat(suffixes, ", "))
+        return string.format("%s; corpus %s", summary, corpus_version)
     end
     return summary or ""
 end
@@ -204,25 +172,13 @@ end
 
 function M.step_index_followup(root, main_sha, claim_state, committed, bud_path)
     print("== 7. Index follow-up ==")
-    local use_bud_as_primary = bud_path ~= nil
-    local assemble_script
-    if use_bud_as_primary then
-        assemble_script = posix.join(bud_path, "tools", "assemble-corpus.lua")
-    else
-        assemble_script = posix.join(root, "tools", "assemble-corpus.lua")
-    end
     local build_dir = posix.join(root, "build", "guide")
-    local cmd = { "luajit", assemble_script, "--output", build_dir }
-    if use_bud_as_primary then
-        cmd[#cmd + 1] = "--alot"
-        cmd[#cmd + 1] = root
-    elseif bud_path then
-        cmd[#cmd + 1] = "--bud"
-        cmd[#cmd + 1] = bud_path
-    end
-    local res = proc.run(cmd, { cwd = root, inherit_env = true })
+    local cmd = corpus.build_assemble_cmd(root, bud_path, build_dir)
+    local start = posix.monotonic()
+    local res = proc.run(cmd, { cwd = root, capture = true, merge_stderr = true, inherit_env = true })
+    utils.WORK_SECONDS = utils.WORK_SECONDS + (posix.monotonic() - start)
     if res.code ~= 0 then
-        utils.dev_error("make corpus failed:\n" .. utils.trim(res.stdout))
+        utils.dev_error("corpus build failed:\n" .. utils.trim(res.stdout or ""))
     end
 
     local st_args = { "status", "--porcelain=v1", "-z", "--" }
@@ -259,12 +215,13 @@ function M.step_index_followup(root, main_sha, claim_state, committed, bud_path)
         local idx_sha = utils.trim(git.run_git(root, "rev-parse", "--short", "HEAD").stdout)
         committed[#committed + 1] = { idx_sha, idx_subject }
         print(string.format("Committed %s: %s", idx_sha, idx_subject))
-    end
 
-    -- Second build to verify
-    local res2 = proc.run(cmd, { cwd = root, inherit_env = true })
-    if res2.code ~= 0 then
-        utils.dev_error("second make corpus failed:\n" .. utils.trim(res2.stdout))
+        local start2 = posix.monotonic()
+        local res2 = proc.run(cmd, { cwd = root, capture = true, merge_stderr = true, inherit_env = true })
+        utils.WORK_SECONDS = utils.WORK_SECONDS + (posix.monotonic() - start2)
+        if res2.code ~= 0 then
+            utils.dev_error("second corpus build failed:\n" .. utils.trim(res2.stdout or ""))
+        end
     end
 end
 
@@ -274,16 +231,7 @@ end
 
 function M.step_install(root, changes, bud_path, default_prefix)
     print("== 8. Install ==")
-    local use_bud_as_primary = bud_path ~= nil
-    local assemble_script
-    if use_bud_as_primary then
-        assemble_script = posix.join(bud_path, "tools", "assemble-corpus.lua")
-    else
-        assemble_script = posix.join(root, "tools", "assemble-corpus.lua")
-    end
-
     local default_raw = default_prefix or "~/.local"
-    local default_expanded = utils.expanduser(default_raw)
     local ans = utils.trim(utils.read_answer(string.format("Install prefix [%s]: ", default_raw)))
     local raw_prefix = ans ~= "" and ans or default_raw
     local expanded_prefix = utils.expanduser(raw_prefix)
@@ -296,17 +244,12 @@ function M.step_install(root, changes, bud_path, default_prefix)
     local output_dir = posix.join(resolved_prefix, "share", "tamlinux", "knowledge")
     print(string.format("Installing corpus to %s", output_dir))
 
-    local cmd = { "luajit", assemble_script, "--output", output_dir }
-    if use_bud_as_primary then
-        cmd[#cmd + 1] = "--alot"
-        cmd[#cmd + 1] = root
-    elseif bud_path then
-        cmd[#cmd + 1] = "--bud"
-        cmd[#cmd + 1] = bud_path
-    end
-    local res = proc.run(cmd, { cwd = root, inherit_env = true })
+    local cmd = corpus.build_assemble_cmd(root, bud_path, output_dir)
+    local start = posix.monotonic()
+    local res = proc.run(cmd, { cwd = root, capture = true, merge_stderr = true, inherit_env = true })
+    utils.WORK_SECONDS = utils.WORK_SECONDS + (posix.monotonic() - start)
     if res.code ~= 0 then
-        utils.dev_error("corpus install failed:\n" .. utils.trim(res.stdout))
+        utils.dev_error("corpus install failed:\n" .. utils.trim(res.stdout or ""))
     end
 
     print("Corpus installed successfully.")

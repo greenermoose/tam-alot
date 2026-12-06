@@ -40,9 +40,10 @@ function M.fingerprint(val)
 end
 
 local loaded_mods = {}
-function M.load_module(name)
+function M.load_module(name, optional)
     local path = (name == "build-tldr-index") and M.TLDR_BUILDER or posix.join(script_dir, name .. ".lua")
     if loaded_mods[path] then return loaded_mods[path] end
+    if optional and not posix.is_file(path) then return nil end
     local mod = dofile(path)
     loaded_mods[path] = mod
     return mod
@@ -175,8 +176,8 @@ function M.snapshot(root, coverage)
         local p = posix.join(root, rel)
         deps[rel] = posix.is_file(p) and M.digest(posix.read_file(p)) or json.null
     end
-    local product = coverage.resolve_tamlinux(root, nil)
-    local components = product and coverage.inventory(product) or json.array()
+    local product = coverage and coverage.resolve_tamlinux(root, nil) or nil
+    local components = (coverage and product) and coverage.inventory(product) or json.array()
     local head = git(root, "rev-parse", "HEAD")
     return {
         signatures = before,
@@ -201,9 +202,9 @@ local function stable(root, snap, coverage)
         local cur = posix.is_file(p) and M.digest(posix.read_file(p)) or json.null
         if cur ~= expected then return false end
     end
-    local product = coverage.resolve_tamlinux(root, nil)
+    local product = coverage and coverage.resolve_tamlinux(root, nil) or nil
     if product ~= snap.product then return false end
-    local cur_comp = product and coverage.inventory(product) or json.array()
+    local cur_comp = (coverage and product) and coverage.inventory(product) or json.array()
     return M.fingerprint(cur_comp) == M.fingerprint(snap.components)
 end
 
@@ -342,11 +343,13 @@ end
 
 function M.process(root, mode, state, snap, reader)
     local builder = M.load_module("build-index")
-    local coverage_tool = M.load_module("report-component-coverage")
+    local coverage_tool = M.load_module("report-component-coverage", true)
     local linter, entity_source
     if mode == "check" then
-        linter = M.load_module("lint-corpus")
-        entity_source = linter.entity_source(root)
+        linter = M.load_module("lint-corpus", true)
+        if linter then
+            entity_source = linter.entity_source(root)
+        end
     end
     local tool_key = M.fingerprint({
         M.SCHEMA, "luajit", snap.dependencies, entity_source and M.digest(entity_source),
@@ -441,7 +444,7 @@ function M.process(root, mode, state, snap, reader)
 
     -- Component coverage
     local inventory_key = M.fingerprint({ tostring(snap.product or ""), snap.components })
-    if mode ~= "index" then
+    if mode ~= "index" and coverage_tool then
         local components = snap.components
         local ids = {}
         for i = 1, #components do ids[i] = components[i].id end
@@ -524,7 +527,7 @@ function M.process(root, mode, state, snap, reader)
     end
 
     if mode == "check" then
-        local rules = linter.load_rules(root, entity_source)
+        local rules = linter and linter.load_rules(root, entity_source) or nil
         local findings = {}
         local available = {}
         for rel in pairs(snap.signatures) do available[rel] = true end
@@ -533,10 +536,12 @@ function M.process(root, mode, state, snap, reader)
             if posix.is_file(posix.join(root, "knowledge", rel)) then available[rel] = true end
         end
         for rel, row in pairs(pages) do
-            if not row.lint then
-                row.lint = linter.check_page("knowledge/" .. rel, snap.texts[rel], rules)
+            if linter then
+                if not row.lint then
+                    row.lint = linter.check_page("knowledge/" .. rel, snap.texts[rel], rules)
+                end
+                for i = 1, #row.lint do findings[#findings + 1] = row.lint[i] end
             end
-            for i = 1, #row.lint do findings[#findings + 1] = row.lint[i] end
             local anchors = row.derived and row.derived.anchors or {}
             local broken = M.broken_internal_links(row.links, available, anchors)
             for i = 1, #broken do
@@ -692,7 +697,7 @@ function M.run(root, mode, reader, fix_glossary)
         return posix.with_flock(lock_path, function()
             local enabled = (os.getenv("CORPUS_CACHE") or "1") ~= "0"
             local state = enabled and read_cache(state_path) or {}
-            local coverage = M.load_module("report-component-coverage")
+            local coverage = M.load_module("report-component-coverage", true)
             for attempt = 1, 2 do
                 local pok, next_state = pcall(function()
                     local snap = M.snapshot(root, coverage)
@@ -724,9 +729,14 @@ end
 
 local function main()
     local opts = cli.parse(arg, {
-        flags = { ["fix-glossary"] = true },
+        flags = { ["fix-glossary"] = true, help = true },
         options = { root = true, reader = true, page = true },
+        shorts = { h = "help" },
     })
+    if opts.help then
+        io.stdout:write("Usage: corpus_pipeline.lua <build|check|preview|identity> [--root DIR] [--reader BIN] [--page PAGE] [--fix-glossary] [-h|--help]\n")
+        os.exit(0)
+    end
     local mode = opts.positional[1]
     if not mode or not ({ build = true, check = true, preview = true, identity = true })[mode] then
         io.stderr:write("Usage: corpus_pipeline.lua <build|check|preview|identity> [--root DIR] [--reader BIN] [--page PAGE] [--fix-glossary]\n")
