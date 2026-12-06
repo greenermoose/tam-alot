@@ -105,81 +105,8 @@ M.step_index_followup = steps.step_index_followup
 M.step_install = steps.step_install
 M.step_push = steps.step_push
 
--- ---------------------------------------------------------------------------
--- Main
--- ---------------------------------------------------------------------------
-
-local function main()
-    local opts = cli.parse(arg, {
-        flags = { ["dry-run"] = true },
-        options = { prefix = true, bud = true },
-    })
-
-    local dry_run = opts["dry-run"] or false
-    local prefix = expanduser(opts.prefix or "~/.local")
-    local bud_path = opts.bud and (posix.realpath(opts.bud) or posix.abspath(opts.bud)) or nil
-
-    -- Auto-detect tam-bud if not provided
-    if not bud_path then
-        local candidates = {
-            posix.join(script_dir, "..", "..", "tam-bud"),  -- sibling
-            posix.join(prefix, "share", "tamlinux", "knowledge"),  -- installed
-        }
-        for _, c in ipairs(candidates) do
-            local abs = posix.realpath(c) or posix.abspath(c)
-            if posix.is_dir(posix.join(abs, "knowledge")) then
-                bud_path = abs
-                break
-            end
-        end
-    end
-
-    local root = posix.realpath(posix.join(script_dir, "..")) or posix.abspath(posix.join(script_dir, ".."))
-    local owner = os.getenv("TAM_WORK_OWNER") or "opencode"
-    local session = os.getenv("TAM_WORK_SESSION") or "dev-loop-" .. tostring(os.time())
-    local claim_state = { owner = owner, session = session, active = false }
-    local committed = {}
-
-    local ok, err = pcall(function()
-        M.step_preflight(root, dry_run)
-
-        local changes = M.step_collect_changes(root, claim_state, dry_run)
-        if not changes then
-            print("No changes to commit. Exiting.")
-            return
-        end
-
-        M.step_claim(root, changes.paths, claim_state)
-
-        local version_info = M.step_versions(root, changes, claim_state, dry_run, os.date("%Y-%m-%d"))
-        if dry_run then return end
-
-        M.step_build_and_test(root, changes, bud_path)
-        local main_sha = M.step_commit(root, changes, version_info, committed)
-        M.step_index_followup(root, main_sha, claim_state, committed, bud_path)
-        M.step_install(root, changes, bud_path)
-        M.step_push(root, committed)
-
-        print("== 10. Finish ==")
-        M.release_claim(root, claim_state, "make dev completed")
-        print("Done.")
-    end)
-
-    if not ok then
-        if claim_state.active then
-            M.release_claim(root, claim_state, "make dev failed: " .. tostring(err))
-        end
-        if M.is_dev_error(err) then
-            io.stderr:write(tostring(err) .. "\n")
-            os.exit(1)
-        else
-            error(err)
-        end
-    end
-end
-
 if debug.getinfo(3) == nil and arg and arg[0] and arg[0]:match("[^/]+$") == "dev.lua" then
-    main()
+    require("dev.main").main(arg, script_dir)
 end
 
 return M
