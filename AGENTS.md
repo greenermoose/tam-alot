@@ -1,15 +1,11 @@
 # Working on tam-alot with an AI agent
 
 tam-alot holds Volume 1 of the offline Tamlinux Guide: the extended pages
-and the curated tldr pages. Read this file first. It answers the questions
-agents otherwise spend their first hour guessing at. The rules for how a
-page reads and teaches are in `docs/corpus-authoring.md`,
+and the curated tldr pages. Read this file first.
+
+Rules for how a page reads and teaches are in `docs/corpus-authoring.md`,
 `docs/corpus-style.md` and `docs/corpus-pedagogy.md`; read the first
 before you write a page.
-
-Fred Horch, the developer, directs the work. Concurrency rules for every
-Tamlinux checkout are in `../AGENTS.md`; this file adds what is particular
-to tam-alot.
 
 ## Two repositories, one Guide
 
@@ -22,12 +18,7 @@ The Guide is assembled from two sibling checkouts:
 
 A page path such as `desktop/index.html` exists in exactly one of them. The
 assembler stops with `duplicate corpus path` if both have it. Before you
-create or edit a page, find its owner:
-
-```sh
-ls ../tam-bud/knowledge/desktop/index.html knowledge/desktop/index.html
-ls ../tam-bud/knowledge/glossary/p/ knowledge/glossary/p/   # glossary terms live in both
-```
+create or edit a page, find its owner.
 
 Editing a page or registry that lives in tam-bud (a parent hub, a new skill
 ID in `skills.json`) is tam-bud work: claim it in the tam-bud clone too.
@@ -56,13 +47,11 @@ export TAM_WORK_OWNER=<tool> TAM_WORK_SESSION=<session id>
 tam-work begin --scope knowledge/desktop/graphics --note 'what and why'
 ```
 
-`<tool>` is your harness name: `claude`, `codex`, `opencode` or `agy`.
-`<session id>` is the id your runtime exposes (Claude Code sets
-`$CLAUDE_CODE_SESSION_ID`); without one, use a unique label and keep it for
-the whole session. Claim the pages, their hub, any manifest rows, the
-version files and your `work/` record. Commit only your paths with
-`git commit -m '...' -- <paths>`. Never `git add -A` or `git commit -a`.
-Finish with `tam-work finish --note 'outcome'`.
+`<tool>` is your harness name. `<session id>` is the id your runtime exposes
+(Claude Code sets `$CLAUDE_CODE_SESSION_ID`); without one, use a unique label
+and keep it for the whole session. Claim the pages, their hub, any manifest
+rows, the version files and your `work/` record. Commit only your paths with
+`git commit -m '...' -- <paths>`. Finish with `tam-work finish --note 'outcome'`.
 
 ## Check your work, from here
 
@@ -80,9 +69,6 @@ The linter is a verbatim copy of tam-bud's engine in
 Do not edit either. A rule term (a glossary-title allowlist row or a
 first-mention term) is changed in tam-bud's `tools/*.tsv`; then run
 `make lint-sync` here. `make check-repo` warns when the copy is behind.
-
-Do not run `make dev`, `make update`, `make install` or
-`make install-corpus-dev` unless Fred asks. They commit, push or install.
 
 ## Versions
 
@@ -126,6 +112,3 @@ Follow `work/README-work`: read `work/WHATNOW` first, write one
 AI help carry `Co-authored-by`, `AI-Tool` and `AI-Model` trailers. Public
 files never contain session ids, home-directory paths or private
 repository names.
-
-Only Fred's word moves `test` or `main`, tags or releases. Push only `dev`,
-and only when your task says so.
