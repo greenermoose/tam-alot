@@ -2,7 +2,7 @@
 
 Tam-alot owns Volume 1 of the offline Tamlinux Guide.
 
-- **Current version:** `0.152.3` (branch `dev`)
+- **Current version:** `0.152.4` (branch `dev`)
 - **Progress:** Volume 1 established; tutorial page completion in development; C17 correction in progress; S1 glossary titles fixed.
 - **Versioning:** VERSION continues the corpus version series.
 
@@ -43,6 +43,7 @@ Tam-alot owns Volume 1 of the offline Tamlinux Guide.
 | 0.155.0 | Fix S4 actionable tail: add glossary pages for standard-designator acronyms | Not started |
 | 0.156.0 | Harden checker: promote title-format and first-mention checks to lint-corpus.py | Not started |
 | 0.157.0 | Complete tutorial coverage: all tutorial pages have full novice/learner/expert anatomy | Not started |
+| 0.152.4 | GNOME  (GNU Network Object Model Environment) | **Done** (2026-12-06) |
 
 ## How a milestone is done
 
