@@ -17,7 +17,8 @@ function M.main(arg, script_dir)
     })
 
     local dry_run = opts["dry-run"] or false
-    local prefix = utils.expanduser(opts.prefix or "~/.local")
+    local prefix_raw = opts.prefix or "~/.local"
+    local prefix = utils.expanduser(prefix_raw)
     local bud_path = opts.bud and (posix.realpath(opts.bud) or posix.abspath(opts.bud)) or nil
 
     -- Auto-detect tam-bud if not provided
@@ -60,7 +61,7 @@ function M.main(arg, script_dir)
         corpus.step_build_and_test(root, changes, bud_path)
         local main_sha = steps.step_commit(root, changes, version_info, committed)
         steps.step_index_followup(root, main_sha, claim_state, committed, bud_path)
-        steps.step_install(root, changes, bud_path)
+        steps.step_install(root, changes, bud_path, prefix_raw)
         steps.step_push(root, committed)
 
         print("== 10. Finish ==")

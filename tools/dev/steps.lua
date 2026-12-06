@@ -265,7 +265,7 @@ end
 -- 8. Install (corpus to DATADIR)
 -- ---------------------------------------------------------------------------
 
-function M.step_install(root, changes, bud_path)
+function M.step_install(root, changes, bud_path, default_prefix)
     print("== 8. Install ==")
     local use_bud_as_primary = bud_path ~= nil
     local assemble_script
@@ -275,7 +275,7 @@ function M.step_install(root, changes, bud_path)
         assemble_script = posix.join(root, "tools", "assemble-corpus.lua")
     end
 
-    local default_raw = "~/.local"
+    local default_raw = default_prefix or "~/.local"
     local default_expanded = utils.expanduser(default_raw)
     local ans = utils.trim(utils.read_answer(string.format("Install prefix [%s]: ", default_raw)))
     local raw_prefix = ans ~= "" and ans or default_raw
