@@ -4,7 +4,7 @@ Adopted 2026-10-20.
 
 ## Purpose
 
-The corpus checker (`make corpus-and-test` / `tools/lint-corpus.py`) catches mechanical issues (entities, links, metadata). A **style audit** catches presentation and pattern issues that affect readability and teaching effectiveness:
+The corpus checks (`make lint` and `make corpus-check`) catch mechanical issues (entities, links, metadata). A **style audit** catches presentation and pattern issues that affect readability and teaching effectiveness:
 
 - **Anti-patterns**: sections that lead with prohibitions instead of positive guidance
 - **Naming consistency**: heading names that don't match the intended tone/pattern
@@ -27,8 +27,8 @@ The corpus checker (`make corpus-and-test` / `tools/lint-corpus.py`) catches mec
 
 ## Before you start
 
-- Claim only your report file under `work/history/`.
-- Note corpus version (`knowledge/version`) and command version (`src/version.h`) if relevant.
+- Claim only your report file, a `work/W<n>-<name>` record.
+- Note corpus version (`knowledge/version`) and command version (`tam-bud/src/version.h`) if relevant.
 - Understand the target pattern from the style guide/request.
 
 ## Procedure
@@ -41,7 +41,7 @@ The corpus checker (`make corpus-and-test` / `tools/lint-corpus.py`) catches mec
 
 ## Report format
 
-Follow `work/history/TEMPLATE.md`. Include:
+Follow the record format in `work/README-work`. Include:
 
 - **Summary**: count, pattern found, desired pattern, note if SOP exists/needed
 - **Findings table**: ID, page, current state, structure notes
@@ -58,4 +58,4 @@ Follow `work/history/TEMPLATE.md`. Include:
 
 ## Example
 
-The 2026-10-20 audit for `Common pitfall` → `Best practice` (leading with positive guidance) is recorded in `work/history/2026-10-20-common-pitfall-to-best-practice-audit.md`.
+The 2026-10-20 audit for `Common pitfall` → `Best practice` (leading with positive guidance) is recorded in tam-bud's `tam-bud/work/history/2026-10-20-common-pitfall-to-best-practice-audit.md`.

@@ -1,9 +1,12 @@
 # Writing the tam knowledge corpus
 
 Read this before you add or change a page under `knowledge/`. It supplements
-`AGENTS.md`, which covers claims, lanes, versions and provenance.
+tam-alot's `AGENTS.md`, which covers the two repositories, claims, checks
+and versions. This is tam-alot's own copy of the authoring guide: the
+policy matches tam-bud's, and the procedures are written for this checkout.
 
-The subject library is defined by [the current organization plan](plans/subject-library.md).
+The subject library is defined by tam-bud's organization plan,
+`tam-bud/docs/plans/subject-library.md`.
 Canonical subject tracks are `hardware`, `systems`, `terminal`, `networking`,
 `security`, `programming`, `desktop`, and `tamlinux`. Shared tracks are `paths`,
 `glossary`, `bibliography`, `skills`, and `help`. The root has an empty track.
@@ -53,9 +56,9 @@ to confirm it quickly.
 
 | Claim | Authority | Not |
 | --- | --- | --- |
-| `tam` subcommands, options, aliases | `tam --help` from the dev build; `src/tam.c` | older pages, the README |
-| Planned or stub `tam` verbs, `check` IDs | `src/install.c` and its help text | |
-| Command and corpus versions | `src/version.h` (`TAM_COMMAND_VERSION`); `knowledge/version` | remembered numbers |
+| `tam` subcommands, options, aliases | `tam --help` from the dev build; `tam-bud/src/tam.c` | older pages, the README |
+| Planned or stub `tam` verbs, `check` IDs | `tam-bud/src/install.c` and its help text | |
+| Command and corpus versions | `tam-bud/src/version.h` (`TAM_COMMAND_VERSION`); `knowledge/version` in either repository | remembered numbers |
 | Make targets, compiler flags | `Makefile` | |
 | Example output | run the command and paste what it prints | output written from memory |
 | Keybindings | `tamlinux` repository: `keys/keybindings.md` and `src/desktop/session/hypr/tamlinux/bindings/*.lua`; readers can open `tam-menu-keybindings` | the live desktop (personal overrides), Omarchy or Hyprland defaults |
@@ -68,7 +71,7 @@ to confirm it quickly.
 | Base-system and compositor direction | `tamlinux` repository: `plans/P03-base-operating-system.md`, `plans/P30-theme-system.md` and `plans/P33-northern-torch.md`; the released desktop is Arch/Hyprland, `tam-pane` is in Northern Torch trials and is the planned replacement, and Sway/wlroots are not planned | the old `P3-base-operating-system.md` path |
 | Which other operating systems Tamlinux watches, their roles, and Tam 2.0 microkernel research | `tamlinux` repository: `plans/P17-operating-system-horizons.md`; always written as research or planned | a project's own claims about Tamlinux, remembered roles |
 | Third-party tool flags | the tool's `--help` or manual page; if the tool is not installed, say it is optional and name its package | |
-| How agents work on Tamlinux | the repository's `AGENTS.md`; `tam-work --help` | |
+| How agents work on Tamlinux | each repository's `AGENTS.md`; `tam-work --help` | |
 
 If a claim you need is not in this table, find its source the same way and
 add a row here in the same change.
@@ -100,9 +103,10 @@ Naming the developer:
 - A **level** is Novice (1), Learner (2) or Expert (3); All (0) shows
   every level. The reader's chosen level is their lens. Do not call levels
   "depths" or "routes", and do not use the superseded terms "beginner" or
-  "intermediate". Every content page must provide `novice`, `learner`, and
-  `expert` sections so a reader can progress from zero prior technical
-  knowledge to expert mastery.
+  "intermediate". Every page has text for a general audience, shown at
+  every level. A page may then add `novice`, `learner` and `expert`
+  sections that give progressively more difficult and detailed
+  explanations of the same material; add the ones the topic needs.
 - A **path** is a topic-centered reading order defined by a hub page in
   `paths/<id>.html` (`kind="path"`) and `<meta name="paths" content="<id>:<step>, ...">`
   on its step pages. The pager builds path navigation dynamically from `index.paths.tsv`
@@ -127,8 +131,8 @@ Before you write or restructure a page, read
 [`corpus-pedagogy.md`](corpus-pedagogy.md) (level definitions, personas, the
 novice on-ramp, page patterns, section anatomy, quizzes and paths). Start a
 new page from the matching file in [`templates/`](templates/). The
-authoritative plan is
-[learning levels, goal paths and self-quizzes](plans/learning-levels.md).
+authoritative plan is tam-bud's learning levels, goal paths and self-quizzes
+plan, `tam-bud/docs/plans/learning-levels.md`.
 
 ### Learning metadata and references
 
@@ -136,8 +140,9 @@ Pages may declare `<meta name="kind">` as `tutorial`, `how-to`, `reference`,
 `explanation`, `path`, `hub`, `glossary` or `bibliography`. Missing metadata
 remains valid during migration. Supplied kinds must be valid. Declare skills
 as comma-separated IDs in `<meta name="skills">`, for example
-`shell.novice, shell.learner`. IDs come from
-`knowledge/skills/skills.json`; a skill's level must be offered by the page.
+`shell.novice, shell.learner`. IDs come from the skills registry in
+tam-bud, `tam-bud/knowledge/skills/skills.json`; a skill's level must be
+offered by the page. A new skill ID is a tam-bud edit.
 Topic paths may name skills at the levels they visit; their level metadata
 states the starting level. Declare path membership on step pages with
 `<meta name="paths" content="<id>:<step>, ...">`, where `<id>` is the `topic`
@@ -177,9 +182,9 @@ topic slug.
 
 Mark a term's first use with a glossary link, optionally inside `<dfn>`.
 Every `<dfn>` must contain a working link under `glossary/`; definitions
-themselves can use ordinary headings and paragraphs. `lint-corpus.py` rule
-`FIRST-MENTION` enforces this for the curated terms in the tam-bud
-checker's `tools/first-mention-terms.tsv`: each term's first prose mention
+themselves can use ordinary headings and paragraphs. The linter's
+`FIRST-MENTION` rule (`make lint`) enforces this for the curated terms in
+`tam-bud/tools/first-mention-terms.tsv`: each term's first prose mention
 on a content page must link to its glossary page. Index, glossary and
 bibliography pages are not content pages. Keep the curated list short: add
 a term only when every page that uses it can meet the rule. When the first
@@ -191,9 +196,9 @@ the exact entry link on the spec number:
 ```
 
 A glossary page whose title is only an acronym must read
-`ACRONYM (Meaning)`, unless the tam-bud checker's
-`tools/glossary-title-allowlist.tsv` records it as a product, format or
-standard name. `lint-corpus.py` rule `GLOSSARY-TITLE` enforces this; the
+`ACRONYM (Meaning)`, unless
+`tam-bud/tools/glossary-title-allowlist.tsv` records it as a product, format
+or standard name. The linter's `GLOSSARY-TITLE` rule enforces this; the
 audit script `tools/audit-glossary.sh` reports the same gap read-only
 across the assembled Guide. A citation uses a stable bibliography ID and
 its exact entry link:
@@ -205,10 +210,20 @@ its exact entry link:
 
 Bibliography entries use `<section class="reference" id="bash">` and annotate
 level, availability, cost and license. The builder rejects missing glossary
-targets, unknown citation IDs and absent bibliography links. Root-relative
-corpus addresses retain the existing guide-link convention. Give each entry
-its own page: current readers support same-page anchors but do not resolve
+targets, unknown citation IDs and absent bibliography links.
+
+Every `href` is read from the Guide root, whatever folder the page sits in:
+no leading `/` and no `../`. A page at `desktop/graphics/png.html` links
+`glossary/p/png.html`, not `../../glossary/p/png.html`. Give each entry its
+own page: current readers support same-page anchors but do not resolve
 cross-page fragments. Glossary links likewise name a complete term page.
+
+A page path lives in exactly one repository; the assembler rejects a
+duplicate. Check both `knowledge/` trees before creating a page, and
+glossary terms especially, which are spread over both. Record a new link
+between the volumes in `knowledge/volume0-pages.tsv` (Volume 0 pages that
+tam-alot links to) or `tam-bud/knowledge/volume1-pages.tsv` (the reverse),
+classification `neutral-keep`.
 
 Search and navigation are derived from the pages at build time. The builder
 reads body text, headings and explicit `id` / `name` anchors from each page's
@@ -216,8 +231,8 @@ HTML sections. `index.search.tsv` holds weighted single terms for the reader;
 `index.anchors.tsv` holds the validated anchor graph. Term tokenisation is
 CLI-aware: ordinary words are stemmed, while flags (`--pipe`, `-h`), dotted
 IDs (`shell.novice`), versions (`0.71.0`), paths and hyphenated IDs keep their
-punctuation. `tools/search_tokens.py` defines the rules that `src/index.c`
-mirrors; change both together.
+punctuation. `tam-bud/tools/search_tokens.lua` defines the rules that
+`tam-bud/src/index.c` mirrors; change both together, in tam-bud.
 
 Use `<meta name="search-boost" content="...">` and
 `<meta name="search-exclude" content="...">` with comma-separated single
@@ -235,17 +250,17 @@ ten-column `index.tsv`.
 These optional sidecars omit pages with no supplied kind/skills/paths; absence means
 unclassified/unmapped, as the JSON and coverage report also show.
 `coverage.json` reports every skill cell's page/path coverage, explicit gaps,
-unclassified/unmapped pages and anatomy warnings. Read it with
-`coverage.json` after `make corpus`. A mapped
+unclassified/unmapped pages and anatomy warnings. These files are generated
+into `build/guide/` by `make corpus` and are not committed. A mapped
 page is a coverage claim, not learner validation or proof of mastery.
 
 `component-coverage.json` maps each product component
 (`tamlinux/src/commands/*`, `tamlinux/src/desktop/plugins/fred.*`, Hyprland
 binding `.lua` files, and `tamlinux-tools/src/*` tools) to corpus
 pages that mention its exact name, or to an exemption in
-`tools/component-coverage-exemptions.tsv`. Read or refresh with
-`python3 tools/report-component-coverage.py` (and `--json` / `--check`).
-`make corpus-and-test` runs `--check --quiet` automatically via `corpus-check`.
+`tam-bud/tools/component-coverage-exemptions.tsv`. tam-bud's
+`tam-bud/tools/report-component-coverage.lua` produces it, and
+`make corpus-check` here runs it as part of the full check.
 Style and teaching quality remain under [`corpus-style.md`](corpus-style.md).
 The unmapped list includes navigation and reference pages that may not need
 skill mappings; the per-cell page/path gaps identify missing teaching coverage.
@@ -259,21 +274,25 @@ section anatomy/quiz gaps to errors for completed parts. It currently includes
 
 Readers see the text that `tam show` renders, not the HTML.
 
-- Use only the named entities in `html_entities[]` in `src/html_entities.inc`
-  (included by `src/render.c`). For anything else, write the character in UTF-8
-  or use plain words.
+- Use only the named HTML entities the reader decodes: the table in
+  `libtam/src/render/html_entities.inc`, pinned by tam-bud. `make lint` reports any
+  other entity (rule `ENTITY`). For anything else, write the character in
+  UTF-8 or use plain words.
 - No LaTeX or `$...$` math. The renderer has no math support.
 - Read your page as a reader will:
 
   ```sh
-  make command
-  env TAM_KNOWLEDGE_DIR=knowledge build/tam show --pipe ecosystem/sddm
+  make preview PAGE=desktop/graphics/png
   ```
 
-- Start a new page from a template in `docs/templates/`. `tools/build-index.py`
-  requires a unique stable `topic` and a one-line `summary` of at most 160
-  characters, and validates the `keywords`, `level`, `track` and `prereqs`
-  metadata, the `data-level` sections and blocks, and the breadcrumb.
+  For plain text without the pager, run `make corpus` and then
+  `env TAM_KNOWLEDGE_DIR=build/guide tam show --pipe <page>`.
+
+- Start a new page from a template in `docs/templates/`. The index builder
+  (`tam-bud/tools/build-index.lua`, run by `make corpus-check`) requires a
+  unique stable `topic` and a one-line `summary` of at most 160 characters,
+  and validates the `keywords`, `level`, `track` and `prereqs` metadata, the
+  `data-level` sections and blocks, and the breadcrumb.
 - In the All view the first heading of each tagged section receives its level
   label automatically. Do not hand-type `Novice:`, `Learner:`, `Beginner:`,
   `Intermediate:` or `Expert:` prefixes; the linter rejects them.
@@ -289,52 +308,39 @@ Readers see the text that `tam show` renders, not the HTML.
 
 ## Adding a page
 
-1. Claim the page, its section `index.html`, `knowledge/index.html`,
-   `knowledge/index.json`, `knowledge/index.tsv`, `knowledge/index.parents.tsv`,
-   `knowledge/index.kinds.tsv`, `knowledge/index.skills.tsv`, `knowledge/index.paths.tsv`,
-   `knowledge/index.search.tsv`, `knowledge/index.anchors.tsv`,
-   `knowledge/coverage.json`, `knowledge/version`,
-   your `work/history/` record, and `AI_PROVENANCE.md` while
-   you edit it.
+1. Find which repository owns each path you will touch (`AGENTS.md`, "Two
+   repositories, one Guide"). Claim the page, its section `index.html` (in
+   tam-bud if it lives there), any `volume0-pages.tsv` rows, `VERSION`,
+   `knowledge/version`, `ROADMAP.md`, `work/WHATNOW` and your `work/` record.
 2. Write the page from its sources. Keep a list of what you checked.
 3. Link it from its canonical subject hub and appropriate learning/task routes.
-   The Guide root offers Browse subjects, Learn step by step, Search, and Sources; it does not list every chapter. Keep cross-links contextual without changing a page's home.
-4. Run `make corpus` to regenerate the indexes and coverage report.
+   The Guide root offers Browse subjects, Learn step by step, Search, and
+   Sources; it does not list every chapter. Keep cross-links contextual
+   without changing a page's home.
+4. Run `make lint` and fix every line it prints. Read the page with
+   `make preview PAGE=<topic>`.
 5. If a note in `docs/plans/corpus/` asked for the page, confirm each query it
    records now finds the intended page (`tam explain <query>`), and close the
-   note with version/commit and verification evidence. Update the plan index,
-   roadmap and development contract under the maintenance procedure.
-6. Bump `knowledge/version` in the same commit: minor for a new page, patch
-   for a correction.
-7. Run `make corpus-and-test`. It rebuilds the corpus before running the corpus
-   checker, `tools/lint-corpus.py`; fix every line it prints. Corpus pages
-   have no snapshots: read your page with `tam show --pipe` instead.
-8. Write the session record and its `AI_PROVENANCE.md` row and commit only your
-   paths. Installation is a separately instructed workflow under `AGENTS.md`;
-   a content change or closed plan does not authorize a session deployment.
+   note with version/commit and verification evidence.
+6. Set the version in the same commit: minor for a new page, patch for a
+   correction (`AGENTS.md`, "Versions").
+7. Run `make corpus-check`. It assembles the whole Guide with tam-bud and
+   checks links, indexes, paths, coverage and rendering; fix every line it
+   prints. Corpus pages have no snapshots.
+8. Write the session record under `work/README-work` and commit only your
+   paths. Installation is a separately instructed workflow; a content change
+   or closed plan does not authorize a deployment.
 
 ## Rebuilding after commits
 
-`make corpus` always checks every HTML page recursively and refreshes the
-Git-derived page revisions, timestamps and ignored `knowledge/.build_id`.
-It catches additions, deletions and renames, including changes whose file
-timestamps did not advance. Unchanged outputs keep their contents and mtimes.
+tam-alot commits no indexes. `make corpus` writes the assembled Guide, its
+indexes (`index.tsv`, `index.json` and the sidecars), `coverage.json` and
+`.build_id` into `build/guide/`, which Git ignores. It reads every page on
+each run and keeps unchanged outputs, so there is no follow-up index commit.
 
-After committing page changes, run `make corpus` again and review and commit
-any changes to `knowledge/index.tsv`, `knowledge/index.json`,
-`knowledge/index.parents.tsv`, `knowledge/index.kinds.tsv`,
-`knowledge/index.skills.tsv`, `knowledge/index.paths.tsv`,
-`knowledge/index.search.tsv`, `knowledge/index.anchors.tsv` and
-`knowledge/coverage.json`.
-Rerun `make corpus` after that index commit to
-refresh the build marker; a clean corpus/tooling tree reports no `-dirty`.
-No separate Python invocation is needed. Version bumps remain manual.
-
-Use `make corpus-and-test` to rebuild and test in one command. It also builds
-the reader when necessary, so it needs an installed `libtam`; set
-`LIBTAM_PREFIX` to its installation prefix if needed. Neither target installs
-software or promotes a stage. Preview the checkout with
-`TAM_KNOWLEDGE_DIR=knowledge build/tam show --pipe <page>`.
+`make corpus-check` rebuilds and checks in one command. It uses the installed
+`tam` as the reader and needs the sibling `../tam-bud` checkout. Neither
+target installs software or promotes a stage.
 
 ## Notes about missing pages
 
@@ -342,8 +348,9 @@ When the developer asks for a note rather than a page, copy
 `docs/plans/corpus/TEMPLATE.md` to `docs/plans/corpus/<topic>.md` and fill it
 in, in about twenty lines. Do not draft the page itself; the author outlines it
 when writing it.
-Add the note to `docs/plans/README`, with the status and next action the
-developer's request supports. Do not leave an implemented note labeled Open.
+tam-alot keeps no separate index of notes; the folder is the index. Keep
+each note's status line true to the developer's request, and do not leave an
+implemented note labeled Open.
 
 ## Audits
 

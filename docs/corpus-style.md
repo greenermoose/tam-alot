@@ -19,7 +19,7 @@ builds skill and relevant knowledge.
 ## One page, three difficulty levels (D226)
 
 Do **not** make separate novice, learner, and expert files for the same
-topic. Put all three difficulty texts in **one** page file. The reader
+topic. Put a topic's level texts in **one** page file. The reader
 chooses what to display: **all**, **novice**, **learner**, or **expert**.
 The pager shows or hides the matching `data-level` sections.
 

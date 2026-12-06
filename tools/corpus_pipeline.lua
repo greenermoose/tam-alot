@@ -346,10 +346,10 @@ function M.process(root, mode, state, snap, reader)
     local coverage_tool = M.load_module("report-component-coverage", true)
     local linter, entity_source
     if mode == "check" then
-        linter = M.load_module("lint-corpus", true)
-        if linter then
-            entity_source = linter.entity_source(root)
-        end
+        -- tools/lint.lua: tam-alot's own linter (vendored engine + rules
+        -- snapshot). Required: a check without lint would pass silently.
+        linter = M.load_module("lint")
+        entity_source = linter.entity_source(root)
     end
     local tool_key = M.fingerprint({
         M.SCHEMA, "luajit", snap.dependencies, entity_source and M.digest(entity_source),

@@ -1,6 +1,9 @@
 #!/usr/bin/env luajit
 -- check-repo.lua: Repository consistency checks for tam-alot.
--- Validates VERSION, knowledge/version, ROADMAP.md sync, and knowledge/ layout.
+-- Validates VERSION, knowledge/version, ROADMAP.md sync, knowledge/ layout,
+-- and that the guidance docs name only make targets and files that exist.
+-- With --bud it also warns (without failing) when the vendored linter is
+-- behind tam-bud.
 
 local script_dir = (debug.getinfo(1, "S").source:match("^@?(.*)/[^/]+$") or ".")
 package.path = script_dir .. "/?.lua;" .. script_dir .. "/lib/?.lua;" .. package.path
@@ -8,14 +11,17 @@ package.path = script_dir .. "/?.lua;" .. script_dir .. "/lib/?.lua;" .. package
 local posix = require("posix")
 local cli = require("cli")
 local version_sync = require("version_sync")
+local doc_refs = require("doc_refs")
 
 local M = {}
 
 local USAGE = [[
-Usage: check-repo.lua [--root PATH] [-h|--help]
+Usage: check-repo.lua [--root PATH] [--bud PATH] [-h|--help]
 
-Validate tam-alot version sync (VERSION, knowledge/version, ROADMAP.md)
-and required knowledge/ directory structure.
+Validate tam-alot version sync (VERSION, knowledge/version, ROADMAP.md),
+required knowledge/ directory structure, and references in AGENTS.md,
+README, ROADMAP.md and docs/. With --bud, also check references to tam-bud
+and warn when the vendored linter is behind that checkout.
 ]]
 
 function M.fail(msg)
@@ -65,11 +71,44 @@ function M.validate_knowledge_structure(root)
     print("Knowledge structure: OK")
 end
 
-function M.check(root)
+function M.validate_doc_refs(root, bud)
+    local findings = doc_refs.check(root, bud)
+    if #findings > 0 then
+        M.fail("references to nothing in the guidance docs:\n  "
+            .. table.concat(findings, "\n  "))
+    end
+    print("Doc references: OK" .. (bud and "" or " (tam-bud references not checked)"))
+end
+
+-- A neighbour's tam-bud commit must not block an author, so this only warns.
+function M.warn_lint_freshness(bud)
+    if not bud then return end
+    local ok, sync = pcall(require, "lint.sync")
+    if not ok then
+        print("Lint copy: WARNING cannot load tools/lint/sync.lua: " .. tostring(sync))
+        return
+    end
+    local gen_ok, want = pcall(sync.generate, bud)
+    if not gen_ok then
+        print("Lint copy: WARNING cannot read tam-bud rules: " .. tostring(want))
+        return
+    end
+    local stale = sync.compare(want)
+    if #stale == 0 then
+        print("Lint copy: current with tam-bud")
+    else
+        for _, line in ipairs(stale) do print("Lint copy: WARNING " .. line) end
+        print("Lint copy: WARNING run make lint-sync")
+    end
+end
+
+function M.check(root, bud)
     print("Checking repository: " .. root)
     M.validate_versions(root)
     M.validate_roadmap_sync(root)
     M.validate_knowledge_structure(root)
+    M.validate_doc_refs(root, bud)
+    M.warn_lint_freshness(bud)
     print("\nAll checks passed.")
     return 0
 end
@@ -77,7 +116,7 @@ end
 function M.main(argv)
     local opts = cli.parse(argv or arg, {
         flags = { help = true },
-        options = { root = true },
+        options = { root = true, bud = true },
         shorts = { h = "help" },
     })
     if opts.help then
@@ -87,7 +126,8 @@ function M.main(argv)
     local root = opts.root
         and (posix.realpath(opts.root) or posix.abspath(opts.root))
         or (posix.realpath(script_dir .. "/..") or posix.abspath(script_dir .. "/.."))
-    return M.check(root)
+    local bud = opts.bud and posix.realpath(opts.bud) or nil
+    return M.check(root, bud)
 end
 
 if debug.getinfo(3) == nil then

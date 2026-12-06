@@ -1,13 +1,13 @@
 # Auditing the tam knowledge corpus
 
-Adopted by the developer on 2026-10-16, narrowed from the proposal in
-`work/history/2026-10-16-tam-corpus-audit-sop.md`, which also records the first
-audit.
+Adopted by the developer on 2026-10-16, narrowed from a proposal recorded in
+tam-bud's work history. The most recent audit of the assembled Guide is
+`work/history/2026-12-02-tam-corpus-audit.md`.
 
 ## Purpose
 
 Mechanical drift, such as unrendered markup, private strings and nonexistent
-subcommands, belongs to the corpus checker that `make corpus-and-test` runs. An
+subcommands, belongs to the checks that `make lint` and `make corpus-check` run. An
 audit finds what the checker cannot:
 
 - **behaviour drift:** a page describes bindings, commands, names or paths the
@@ -39,14 +39,13 @@ audit finds what the checker cannot:
 
 - Claim only your report file.
 - Record the corpus version (`knowledge/version`), the command version
-  (`src/version.h`), and the product repository commit you used as the
+  (`tam-bud/src/version.h`), and the product repository commit you used as the
   authority.
 
 ## Passes
 
-1. **Checker.** Run `make corpus-and-test` and record the result. Do not repeat
-   its checks by hand; until the checker exists, check entities against
-   `entities[]` in `src/render.c` and search for LaTeX.
+1. **Checker.** Run `make lint` and `make corpus-check` and record the
+   results. Do not repeat their checks by hand; also search for LaTeX.
 2. **Behaviour and status.** Check each page's descriptions of commands,
    bindings, login, packaging and paths against "Where facts live" in
    `docs/corpus-authoring.md`. Check keybindings against the product
@@ -72,8 +71,8 @@ audit finds what the checker cannot:
 
 ## Report
 
-- One record, `work/history/<date>-tam-corpus-audit.md`, with the usual
-  provenance fields from `work/history/TEMPLATE.md`.
+- One record, `work/W<n>-corpus-audit`, in the format of `work/README-work`
+  (`work/history/` is read-only history).
 - A findings table: ID, severity, page, one line.
 - For each finding: the page's claim at `file:line`, the authority at
   `file:line`, and a fix direction. Do not restate the page.

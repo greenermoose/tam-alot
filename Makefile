@@ -8,6 +8,10 @@
 # together via tam-bud's assemble-corpus.lua. Without tam-bud, standalone
 # targets fall back to tam-alot/tools/assemble-corpus.lua.
 #
+# `make lint` checks tam-alot's pages with tam-alot's own linter
+# (tools/lint.lua: a vendored copy of tam-bud's engine plus a rules snapshot);
+# it needs no tam-bud checkout. `make lint-sync` refreshes the copy from BUD.
+#
 # `make update` bumps and commits tam-alot's corpus version (reading
 # tam-bud/knowledge/version read-only when present).
 #
@@ -38,15 +42,19 @@ ASSEMBLE_CMD = $(if $(and $(BUD),$(wildcard $(BUD)/tools/assemble-corpus.lua)),\
 .DEFAULT_GOAL := help
 
 .PHONY: help check test check-repo corpus build corpus-check preview tldr-index \
-        audit-glossary install install-corpus-dev uninstall-corpus clean dev update
+        audit-glossary install install-corpus-dev uninstall-corpus clean dev update \
+        lint lint-sync lint-sync-check
 
 help:
 	@printf 'tam-alot - Tamlinux Guide Volume 1\n\n'
 	@printf 'Targets:\n'
 	@printf '  help            Show this help (default)\n'
-	@printf '  check           Run check-repo and all automated tests\n'
+	@printf '  check           Run check-repo, unit tests and lint\n'
 	@printf '  test            Run unit tests (tests/ and tools/lib/)\n'
-	@printf '  check-repo      Validate VERSION, knowledge/version, ROADMAP.md, layout\n'
+	@printf '  check-repo      Validate versions, layout and doc references\n'
+	@printf '  lint            Lint tam-alot pages (PAGES=<page> ... to limit)\n'
+	@printf '  lint-sync       Refresh the vendored linter and rules from $$(BUD)\n'
+	@printf '  lint-sync-check Report whether the vendored linter matches $$(BUD)\n'
 	@printf '  corpus              Assemble Guide into $(BUILD)/guide (alias: build)\n'
 	@printf '  corpus-check        Assemble Guide and run corpus/link checks\n'
 	@printf '  preview             Open a corpus page (PAGE=<path-or-topic>)\n'
@@ -62,17 +70,28 @@ help:
 	@printf '  PREFIX=$(PREFIX)   BUD=$(or $(BUD),(none))   BUILD=$(BUILD)\n'
 	@printf '  DRY_RUN=1  MINOR=1  MAJOR=1  SUMMARY="..."  PUSH=1  NO_PUSH=1\n'
 
-check: check-repo test
+check: check-repo test lint
 
 test:
 	@$(LUAJIT) tests/vendor/tam_test/run.lua \
 		tests/test_archwiki_preprocess.lua \
 		tests/test_version_sync.lua \
-		tests/test_dev_tools.lua
+		tests/test_dev_tools.lua \
+		tests/test_lint.lua \
+		tests/test_doc_refs.lua
 	@$(LUAJIT) tools/lib/test_lib.lua
 
 check-repo:
-	@$(LUAJIT) tools/check-repo.lua
+	@$(LUAJIT) tools/check-repo.lua $(if $(BUD),--bud "$(BUD)")
+
+lint:
+	@$(LUAJIT) tools/lint.lua $(PAGES)
+
+lint-sync:
+	@$(LUAJIT) tools/lint/sync.lua --bud "$(BUD)"
+
+lint-sync-check:
+	@$(LUAJIT) tools/lint/sync.lua --check --bud "$(BUD)"
 
 corpus build:
 	@$(ASSEMBLE_CMD) --output "$(BUILD)/guide"

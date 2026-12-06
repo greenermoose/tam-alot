@@ -1,0 +1,5 @@
+Vendored from tam-bud by tools/lint/sync.lua (make lint-sync).
+Do not edit lint-corpus.lua here; change it in tam-bud and resync.
+
+tam-bud 2b4d6129db595627b8fe7fb2ca199ac2664930ce
+libtam  170fe126f00e0c3075865b6b31270e7484c62e5f

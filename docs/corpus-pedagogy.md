@@ -2,8 +2,9 @@
 
 Read this with [`corpus-authoring.md`](corpus-authoring.md) before you write or
 restructure a page. That guide says what must be true and where facts come from.
-This one says how a page teaches. The authoritative plan is
-[learning levels, goal paths and self-quizzes](plans/learning-levels.md). It
+This one says how a page teaches. The authoritative plan is tam-bud's
+learning levels, goal paths and self-quizzes plan,
+`tam-bud/docs/plans/learning-levels.md`. It
 records which parts the pager renders today and which arrive in later slices.
 
 The goal is mastery. A reader should leave a page able to do something, and
@@ -17,7 +18,7 @@ Authors do not cite these on pages; they are here so the rules make sense.
 | Rule | Basis |
 | --- | --- |
 | Filter by level. Guidance that helps a newcomer slows an expert down. | Expertise reversal effect (Kalyuga et al. 2003) |
-| Teach a beginner with a complete worked example, then fade the support: partial example, then blank task. | Worked-example and fading research (Sweller; Renkl; Atkinson) |
+| Teach a novice with a complete worked example, then fade the support: partial example, then blank task. | Worked-example and fading research (Sweller; Renkl; Atkinson) |
 | Start from real tasks, act early, and help readers recognize and recover from errors. | Minimalism (Carroll, *The Nurnberg Funnel*, 1990) |
 | Know which job a page does: tutorial, how-to, reference or explanation. That is separate from its level. | Diátaxis (Procida) |
 | Define levels by what the reader can do. | Dreyfus model of skill acquisition (1980); CEFR can-do descriptors |
@@ -27,11 +28,11 @@ Authors do not cite these on pages; they are here so the rules make sense.
 | Let experts watch an expert think: diagnosis narrated step by step. | Cognitive apprenticeship (Collins, Brown and Newman 1989) |
 | Build paths around one whole, real task. | Four-component instructional design (van Merrienboer and Kirschner, *Ten Steps to Complex Learning*) |
 | Give the hardest, most transforming ideas the deepest ladders. | Threshold concepts (Meyer and Land 2003) |
-| Write beginner text in plain language: short sentences, every term defined at first use. | ISO 24495-1:2023; *Teaching Tech Together* (Wilson 2019) |
+| Write novice text in plain language: short sentences, every term defined at first use. | ISO 24495-1:2023; *Teaching Tech Together* (Wilson 2019) |
 
 Two rules are Tamlinux's own:
 
-- **Simplify, never misstate.** A beginner section may leave things out. It
+- **Simplify, never misstate.** A novice section may leave things out. It
   may not say anything false. The sourcing rule applies at every level.
   Where a simplification hides something important, add a "Peek under the
   hood" aside that links to the expert section.
@@ -78,7 +79,7 @@ Write each section for one of these readers. Example accounts in commands
 remain `alex`.
 
 - **Sam** has come from macOS or Windows and has never used a terminal. Sam
-  wants to get work done without breaking anything. Write beginner sections
+  wants to get work done without breaking anything. Write novice sections
   and First steps for Sam.
 - **Priya** uses Linux servers at work and is new to Wayland, tiling and Nix.
   Priya wants to understand what is running. Write Learner sections for
@@ -95,17 +96,17 @@ lets readers place themselves domain by domain.
 There are three levels, not four. Readers who have never used a terminal get
 help in three places:
 
-1. **The First steps goal path** starts before the beginner level. It covers
+1. **The First steps goal path** starts before the novice level. It covers
    opening a terminal, typing and pasting, Enter and Ctrl+C, reading a
    prompt, and getting back to the Guide.
-2. **A folded "New to this?" aside** in each beginner section
+2. **A folded "New to this?" aside** in each novice section
    (`<aside class="first-time">`). It covers the steps a novice cannot
    infer: where to type, what `$` means, that silence often means success.
    Advanced beginners can leave it closed.
-3. **Glossary links** on the first use of each term, to its beginner
+3. **Glossary links** on the first use of each term, to its novice
    definition.
 
-If learner tests show novices still failing beginner sections with all
+If learner tests show novices still failing novice sections with all
 three in place, the developer reconsiders a fourth level. Record the
 evidence. Do not add one on your own.
 
@@ -133,8 +134,8 @@ ladder.
 | Pattern | Use for | Markup | Template |
 | --- | --- | --- | --- |
 | Ladder | Threshold concepts and core skills: streams, processes, permissions, ownership layers, the boot chain, compositor and client | One `<section data-level>` per declared level | [`ladder.html`](templates/ladder.html) |
-| Layered | Mostly shared pages that need a beginner hint or an expert note | Untagged body; `data-level` on an `aside`, `p`, `li`, `pre`, `details`, `div` or `table` | [`layered.html`](templates/layered.html) |
-| Single | Orientation (beginner), reference tables (expert), hubs and paths | `<meta name="level">` only | [`single.html`](templates/single.html) |
+| Layered | Mostly shared pages that need a novice hint or an expert note | Untagged body; `data-level` on an `aside`, `p`, `li`, `pre`, `details`, `div` or `table` | [`layered.html`](templates/layered.html) |
+| Single | Orientation (novice), reference tables (expert), hubs and paths | `<meta name="level">` only | [`single.html`](templates/single.html) |
 | Path | Level paths and goal paths | Single pattern with the path format below | [`path.html`](templates/path.html) |
 
 Untagged content shows at every lens. Content is shared by every level only
@@ -210,8 +211,9 @@ instead of reading a captured transcript. Full rules live in
 ## Paths, prerequisites, and the junior-high baseline
 
 Our goal for every topic is to take a reader with **no prior technical knowledge**
-all the way to **world-expert, PhD-research mastery**. Every content page
-provides `novice`, `learner`, and `expert` text, and paths (`<meta name="paths"
+all the way to **world-expert, PhD-research mastery**. Every page has text
+for a general audience and may add `novice`, `learner`, and `expert` sections
+that are progressively more difficult and detailed; paths (`<meta name="paths"
 content="<id>:<step>">`) sequence pages into a logical dependency order:
 
 - **Junior-high baseline:** Assume only a junior-high school understanding of
@@ -296,7 +298,7 @@ Every path page uses [`templates/path.html`](templates/path.html):
 Use only pages that exist. Mark a stage without a page as planned.
 
 From corpus 0.82.0 the build enforces this contract: `validate_path_pages` in
-`tools/build-index.py` fails a path page that lacks three to six numbered
+`tam-bud/tools/build-index.lua` fails a path page that lacks three to six numbered
 stages, a levelled step link, a checkpoint, one capstone solution, or next
 paths. From corpus 0.138.0 it also checks the opening fields, prerequisite
 links, time, the single failure branch, and an expected sandbox state in
@@ -307,7 +309,7 @@ page and the missing part.
 
 | Path | Gain | Levels |
 | --- | --- | --- |
-| First steps | Use the desktop and terminal with confidence from the first day | before beginner, then 1 |
+| First steps | Use the desktop and terminal with confidence from the first day | before novice, then 1 |
 | Settle in from macOS or Windows | Do everyday work here and know where things moved | 1 |
 | Command-line fluency | Read, combine and adapt commands, then write small scripts | 1 to 3 |
 | Make it yours | Customize keybindings, appearance and workflow safely | 1 to 2 |
