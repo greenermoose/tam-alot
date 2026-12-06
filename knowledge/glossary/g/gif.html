@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html><head>
+<title>GIF (Graphics Interchange Format)</title>
+<meta name="topic" content="glossary-gif">
+<meta name="summary" content="GIF (Graphics Interchange Format): A palette-based lossless raster format known for simple animation and transparency.">
+<meta name="keywords" content="glossary-gif, GIF, Graphics Interchange Format, LZW, palette, animation, transparency">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="glossary">
+<meta name="parent" content="glossary/g/index.html">
+<meta name="kind" content="glossary">
+<meta name="skills" content="">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A–Z</a> / <a href="glossary/g/index.html">Terms beginning with G</a> / GIF (Graphics Interchange Format)</p></nav>
+
+<p>GIF is an old lossless raster format that stores a small palette of colors and can animate a sequence of frames.</p>
+<section data-level="novice"><p>A GIF does not store millions of colors. It stores a numbered palette of at most 256 colors and gives each pixel a number from that list. That makes it good for simple logos, diagrams and short animations, and bad for photographs with smooth gradients. GIF also supports one fully transparent color, which produces hard edges rather than soft transparency.</p></section>
+<section data-level="learner"><p>The two common versions are GIF87a and GIF89a; the later one added animation, transparency and text comments. Frames can be stored with disposal methods that decide what remains on screen before the next frame. A GIF can loop forever or a fixed number of times. Because the palette is small, converting a photo to GIF requires quantization and often dithering, and the result is usually larger and less accurate than PNG or WebP.</p><details class="q"><summary><i>Why does a photographic GIF look speckled?</i></summary><p>It has only 256 palette entries for millions of colors. The encoder approximates missing colors by dithering, mixing available colors in a pattern that the eye blends at a distance.</p></details></section>
+<section data-level="expert"><p>A GIF begins with a header and logical screen descriptor, then optional global color table, then blocks: image descriptors, local color tables, extension blocks and a trailer. Image data uses variable-width LZW codes, with a clear code and an end code. The 89a extensions include graphic control, comment, plain text and application blocks. Interlacing stores rows in four passes. Animation is a sequence of images plus control extensions; disposal methods 0 to 3 control the canvas between frames. LZW patents expired long ago, but decoders still need strict bounds checks.</p></section>
+<p><a href="glossary/index.html">All glossary terms</a>; <a href="bibliography/index.html">reference sources</a>.</p>
+</body></html>

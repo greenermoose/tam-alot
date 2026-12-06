@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html><head>
+<title>Lossless compression</title>
+<meta name="topic" content="glossary-lossless-compression">
+<meta name="summary" content="Lossless compression: Reducing file size so the original data can be reconstructed exactly.">
+<meta name="keywords" content="glossary-lossless-compression, lossless compression, PNG, FLAC, DEFLATE">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="glossary">
+<meta name="parent" content="glossary/l/index.html">
+<meta name="kind" content="glossary">
+<meta name="skills" content="">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A–Z</a> / <a href="glossary/l/index.html">Terms beginning with L</a> / Lossless compression</p></nav>
+
+<p>Lossless compression reduces file size while preserving every original byte of data.</p>
+<section data-level="novice"><p>Lossless compression is like rewriting a long shopping list in shorthand that you can expand back word for word. Nothing is lost. PNG, GIF and FLAC are lossless, so opening and saving them does not change the picture or sound, as long as the editor does not alter the content.</p></section>
+<section data-level="learner"><p>Lossless image compressors exploit repeated patterns, predictable neighboring pixels and efficient symbol codes. PNG filters each row, then compresses the result with <a href="glossary/d/deflate.html">DEFLATE</a>. Tools such as <code>optipng</code> and <code>oxipng</code> try different filters and compression settings to make the file smaller without changing a single pixel. Lossless does not mean uncompressed, and it does not mean small: a noisy photograph can remain large.</p><details class="q"><summary><i>Is a lossless PNG always larger than a JPEG of the same photo?</i></summary><p>Usually, because photographic detail has high entropy and JPEG discards some of it. For flat diagrams or screenshots, a well-compressed PNG can be smaller and sharper than JPEG.</p></details></section>
+<section data-level="expert"><p>Lossless coders rely on invertible transforms and entropy coding. PNG's five row filters are exactly invertible; DEFLATE is a prefix code over LZ77 matches; WebP lossless uses spatial prediction, color transforms and a entropy-coded prefix stream. Recompression changes the representation, not the sample array, so a byte-for-byte comparison of decoded pixels is the acceptance test. Metadata and chunk order may still change unless the tool preserves them.</p></section>
+<p><a href="glossary/index.html">All glossary terms</a>; <a href="bibliography/index.html">reference sources</a>.</p>
+</body></html>

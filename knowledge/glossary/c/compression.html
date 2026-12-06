@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html><head>
+<title>Compression</title>
+<meta name="topic" content="glossary-compression">
+<meta name="summary" content="Compression: Encoding data in fewer bytes by removing redundancy, with or without discarding detail.">
+<meta name="keywords" content="glossary-compression, compression, lossless, lossy, DEFLATE, LZW">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="glossary">
+<meta name="parent" content="glossary/c/index.html">
+<meta name="kind" content="glossary">
+<meta name="skills" content="">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A–Z</a> / <a href="glossary/c/index.html">Terms beginning with C</a> / Compression</p></nav>
+
+<p>Compression stores the same information in fewer bytes by finding repetition or by discarding detail that is hard to notice.</p>
+<section data-level="novice"><p>Think of packing a suitcase. Folding clothes is lossless compression: everything arrives intact, just smaller. Leaving out a bulky pair of boots is lossy: the suitcase is much smaller, but something is gone. Image formats use both tricks, and the choice changes quality, file size and editing headroom.</p></section>
+<section data-level="learner"><p><a href="glossary/l/lossless-compression.html">Lossless compression</a> finds redundancy and can reconstruct every original byte. <a href="glossary/l/lossy-compression.html">Lossy compression</a> accepts some error in exchange for a much smaller file. PNG and GIF are lossless; JPEG is usually lossy; WebP, AVIF and JPEG XL can operate in either mode. Repeatedly saving a lossy file re-encodes the errors, which is why generations of edits soften a picture.</p><details class="q"><summary><i>Why does zipping a JPEG usually save almost nothing?</i></summary><p>The JPEG codec has already removed most of the redundancy a general-purpose compressor would find. ZIP can only compress what remains, which is often a small fraction of the file.</p></details></section>
+<section data-level="expert"><p>Compression ratio depends on the source's entropy and the model used to predict it. Dictionary methods such as LZW replace repeated strings with codes. DEFLATE combines LZ77 back-references with Huffman coding. JPEG uses block transforms, quantization and entropy coding. Modern image codecs add context modelling, arithmetic coding and learned predictors. Lossless recompression tools search filter and parameter choices without changing decoded samples; lossy encoders trade rate, distortion and perceptual quality against a chosen metric.</p></section>
+<p><a href="glossary/index.html">All glossary terms</a>; <a href="bibliography/index.html">reference sources</a>.</p>
+</body></html>

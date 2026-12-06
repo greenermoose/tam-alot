@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html><head>
+<title>JPEG (Joint Photographic Experts Group)</title>
+<meta name="topic" content="glossary-jpeg">
+<meta name="summary" content="JPEG (Joint Photographic Experts Group): A family of lossy image codecs based on block transforms, widely used for photographs.">
+<meta name="keywords" content="glossary-jpeg, JPEG, JPG, JFIF, DCT, lossy, chroma subsampling, EXIF">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="glossary">
+<meta name="parent" content="glossary/j/index.html">
+<meta name="kind" content="glossary">
+<meta name="skills" content="">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A–Z</a> / <a href="glossary/j/index.html">Terms beginning with J</a> / JPEG (Joint Photographic Experts Group)</p></nav>
+
+<p>JPEG is a family of image codecs designed for photographs, usually lossy and based on an 8 by 8 block transform.</p>
+<section data-level="novice"><p>JPEG is the format most cameras and phones use for photos because it makes large pictures much smaller. It does this by throwing away fine detail that people are less likely to notice. That works well for faces and landscapes, but it blurs sharp text and can leave faint blocks or rings around hard edges. A JPEG is not a good choice for a screenshot or a logo.</p></section>
+<section data-level="learner"><p>Most <code>.jpg</code> files are JFIF, a small wrapper around the JPEG bitstream that declares the color space and resolution. The quality setting controls how much detail is discarded; it does not set an absolute standard, so the same number can mean different things in different programs. JPEG usually stores full brightness and reduced color detail (chroma subsampling), and it can be baseline or progressive. EXIF metadata often travels in the same file.</p><details class="q"><summary><i>Why does rotating a JPEG in a simple editor sometimes reduce quality?</i></summary><p>The editor decodes the image, rotates the pixels and re-encodes it, which adds another generation of loss. A lossless transform tool rotates the compressed blocks without re-encoding the picture.</p></details></section>
+<section data-level="expert"><p>Baseline JPEG splits the image into 8 by 8 blocks, converts RGB to YCbCr, applies a discrete cosine transform, quantizes the coefficients with tables scaled by quality and entropy-codes them with Huffman or arithmetic coding. Progressive mode spreads the data across scans. Restart markers limit error propagation. Chroma subsampling reduces Cb and Cr resolution. JFIF adds APP0; EXIF adds APP1. Lossless rotation is possible only at block boundaries and for multiples of 90 degrees. Decoders should use a maintained library such as libjpeg-turbo.</p></section>
+<p><a href="glossary/index.html">All glossary terms</a>; <a href="bibliography/index.html">reference sources</a>.</p>
+</body></html>

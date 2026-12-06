@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html><head>
+<title>File container</title>
+<meta name="topic" content="glossary-file-container">
+<meta name="summary" content="File container: An outer file structure that holds encoded media plus the metadata needed to read it.">
+<meta name="keywords" content="glossary-file-container, file container, container format, RIFF, ISO BMFF, Matroska">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="glossary">
+<meta name="parent" content="glossary/f/index.html">
+<meta name="kind" content="glossary">
+<meta name="skills" content="">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A–Z</a> / <a href="glossary/f/index.html">Terms beginning with F</a> / File container</p></nav>
+
+<p>A file container is the outer structure that holds encoded image, audio or video data together with the information needed to decode and present it.</p>
+<section data-level="novice"><p>Think of a shipping box with compartments. The box is the container; the goods inside are the encoded picture or sound. The box also carries a label that says which compartment holds what. Changing the box does not change the goods, and putting different goods in the same kind of box is normal.</p></section>
+<section data-level="learner"><p>WebP uses the RIFF container. HEIF and AVIF use the ISO Base Media File Format, built from boxes. Matroska and Ogg are containers for video and audio. A container is not a <a href="glossary/c/codec.html">codec</a>: RIFF can hold VP8, VP8L or AV1 image data, and ISO BMFF can hold HEVC, AV1 or JPEG XL. The extension often names the container, so it may not tell you which codec is inside.</p><details class="q"><summary><i>Why can a file have the right extension and still fail to open?</i></summary><p>Because the container may hold a codec the program does not support, or the container may be damaged. The extension names the box, not the goods or their condition.</p></details></section>
+<section data-level="expert"><p>Containers define box, chunk or atom layout, byte order, alignment and metadata placement. ISO BMFF uses length-prefixed boxes with a four-character type, supporting nested boxes, item locations and multiple images. RIFF uses four-character chunk identifiers and little-endian lengths. A parser must validate lengths against the remaining file, handle unknown boxes by skipping them, and avoid recursive structures that exhaust memory. Container-level metadata such as EXIF, XMP and ICC profiles is separate from the coded bitstream.</p></section>
+<p><a href="glossary/index.html">All glossary terms</a>; <a href="bibliography/index.html">reference sources</a>.</p>
+</body></html>

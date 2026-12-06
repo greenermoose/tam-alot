@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html><head>
+<title>CMYK (Cyan, Magenta, Yellow, Key)</title>
+<meta name="topic" content="glossary-cmyk">
+<meta name="summary" content="CMYK (Cyan, Magenta, Yellow, Key): A subtractive color model used for printing inks.">
+<meta name="keywords" content="glossary-cmyk, CMYK, cyan, magenta, yellow, key, black, printing, ink">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="glossary">
+<meta name="parent" content="glossary/c/index.html">
+<meta name="kind" content="glossary">
+<meta name="skills" content="">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A–Z</a> / <a href="glossary/c/index.html">Terms beginning with C</a> / CMYK (Cyan, Magenta, Yellow, Key)</p></nav>
+
+<p>CMYK is a subtractive color model that describes how much cyan, magenta, yellow and black ink a printer places on paper.</p>
+<section data-level="novice"><p>A screen makes colors by adding light, but paper starts white and ink removes light. Cyan ink absorbs red, magenta absorbs green and yellow absorbs blue, so mixing them can build many colors. The K stands for key, the black plate that adds depth and sharp detail. This is why a bright screen green may not be printable.</p></section>
+<section data-level="learner"><p>A CMYK image is device-dependent: the same percentages produce different colors on different presses and papers. A conversion from <a href="glossary/r/rgb.html">RGB</a> needs a profile for the target printer, not just a formula. Many image formats can carry CMYK data, but web browsers and simple viewers usually expect RGB, so CMYK files can display with strange colors outside a print workflow.</p><details class="q"><summary><i>Why is K needed if cyan, magenta and yellow can make black?</i></summary><p>Mixing all three inks in practice gives a muddy dark brown and uses a lot of ink. A separate black plate gives a denser, more neutral black and sharper text.</p></details></section>
+<section data-level="expert"><p>CMYK is a four-channel device space. The conversion from RGB is underdetermined: many ink combinations can produce a similar color, and black generation, total ink coverage, dot gain and paper absorption all matter. ICC output profiles encode the press, ink and substrate behavior, and rendering intents control gamut mapping. The "K" channel is not simply min(C,M,Y); GCR and UCR strategies choose how much black replaces chromatic ink. Soft proofing simulates the press on a calibrated display.</p></section>
+<p><a href="glossary/index.html">All glossary terms</a>; <a href="bibliography/index.html">reference sources</a>.</p>
+</body></html>

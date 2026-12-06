@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html><head>
+<title>Color profile</title>
+<meta name="topic" content="glossary-color-profile">
+<meta name="summary" content="Color profile: A data file or embedded block that maps device color values into a standard color space.">
+<meta name="keywords" content="glossary-color-profile, color profile, ICC profile, color management, sRGB, gamut">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="glossary">
+<meta name="parent" content="glossary/c/index.html">
+<meta name="kind" content="glossary">
+<meta name="skills" content="">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A–Z</a> / <a href="glossary/c/index.html">Terms beginning with C</a> / Color profile</p></nav>
+
+<p>A color profile describes how a device's color values should be converted into a standard, measurable color space.</p>
+<section data-level="novice"><p>A color profile is like a tuning note for an instrument. Two cameras can record the same red as different numbers, and two screens can show the same numbers as different reds. The profile says how this particular device's numbers relate to a common standard, so other devices can reproduce the intended color.</p></section>
+<section data-level="learner"><p>Most web images use sRGB, either tagged with an ICC profile or assumed to be sRGB when no profile is present. A camera or monitor may use a wider gamut such as Display P3 or Adobe RGB. Converting between profiles is not the same as assigning a profile: assignment relabels the same numbers, while conversion changes the numbers so the color stays the same. ImageMagick, LittleCMS and GIMP can do both, and the distinction matters.</p><details class="q"><summary><i>What is the difference between assigning and converting a profile?</i></summary><p>Assigning says "interpret these existing numbers as this space", which changes the apparent colors. Converting recalculates the numbers so the colors look the same in the new space.</p></details></section>
+<section data-level="expert"><p>An ICC profile contains a header, a tag table and tagged data. Matrix/TRC profiles use a 3 by 3 matrix and per-channel tone curves; LUT profiles use multidimensional tables for complex devices. The profile connection space is usually XYZ or CIELAB. Rendering intents control gamut mapping: perceptual, relative colorimetric, absolute colorimetric and saturation. Profiles can be embedded in PNG <code>iCCP</code>, JPEG APP2, TIFF tag 34675 and ISO BMFF items. A missing profile forces an assumption; a wrong profile silently distorts color.</p></section>
+<p><a href="glossary/index.html">All glossary terms</a>; <a href="bibliography/index.html">reference sources</a>.</p>
+</body></html>

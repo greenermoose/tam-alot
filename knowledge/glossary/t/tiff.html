@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html><head>
+<title>TIFF (Tagged Image File Format)</title>
+<meta name="topic" content="glossary-tiff">
+<meta name="summary" content="TIFF (Tagged Image File Format): A flexible tagged raster format used for scans, print, photography and archival masters.">
+<meta name="keywords" content="glossary-tiff, TIFF, TIF, tags, IFD, BigTIFF, LZW, DNG, GeoTIFF">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="glossary">
+<meta name="parent" content="glossary/t/index.html">
+<meta name="kind" content="glossary">
+<meta name="skills" content="">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A–Z</a> / <a href="glossary/t/index.html">Terms beginning with T</a> / TIFF (Tagged Image File Format)</p></nav>
+
+<p>TIFF is a flexible raster format that describes an image with named tags, allowing many color types and compression methods.</p>
+<section data-level="novice"><p>TIFF is the format of choice when quality and flexibility matter more than a small file. Scanners, printers and photo archives use it because it can store high bit depths, several pages and lossless compression. A TIFF file can also be enormous, since its flexibility means it is often saved uncompressed or with only mild compression.</p></section>
+<section data-level="learner"><p>A TIFF begins with a header that declares byte order and points to an Image File Directory. Each directory entry is a tag with a type, a count and a value or offset. Tags describe width, height, compression, color, resolution and much more. Common compressions include LZW, Deflate, JPEG, CCITT fax and JBIG. BigTIFF extends offsets for files larger than 4 GB. DNG and GeoTIFF are TIFF-based formats for camera raw and geographic data.</p><details class="q"><summary><i>Why do two programs sometimes disagree about a TIFF file?</i></summary><p>TIFF has many optional tags and compression methods, and some writers produce unusual combinations. A program that supports only a subset may refuse the file or ignore tags it does not understand.</p></details></section>
+<section data-level="expert"><p>TIFF uses little- or big-endian byte order, a 42 magic number, and a chain of IFDs linked by offsets. Image data can be organized in strips or tiles, interleaved or planar, with predictors for LZW and Deflate. Compression schemes include 5 (LZW), 8 and 32946 (Deflate), 6 and 7 (JPEG), 2 and 3 (CCITT), and 34712 (JPEG 2000). ExtraSamples describes alpha and other channels. Robust parsers must guard against offset loops, integer overflow and decompression bombs. Multi-page and pyramidal TIFFs are common in imaging and GIS.</p></section>
+<p><a href="glossary/index.html">All glossary terms</a>; <a href="bibliography/index.html">reference sources</a>.</p>
+</body></html>

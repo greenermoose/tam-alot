@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html><head>
+<title>EXIF (Exchangeable Image File Format)</title>
+<meta name="topic" content="glossary-exif">
+<meta name="summary" content="EXIF (Exchangeable Image File Format): A metadata standard for camera settings, orientation, time and location.">
+<meta name="keywords" content="glossary-exif, EXIF, metadata, camera, orientation, GPS">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="glossary">
+<meta name="parent" content="glossary/e/index.html">
+<meta name="kind" content="glossary">
+<meta name="skills" content="">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A–Z</a> / <a href="glossary/e/index.html">Terms beginning with E</a> / EXIF (Exchangeable Image File Format)</p></nav>
+
+<p>EXIF is a metadata standard that records how and when a camera captured an image.</p>
+<section data-level="novice"><p>EXIF is the camera's notebook. It can record the date and time, the camera model, exposure time, aperture, whether the flash fired and which way the camera was turned. It can also record a location if the device has GPS. Viewers use the orientation field to turn a photo the right way up.</p></section>
+<section data-level="learner"><p>EXIF is stored in a structured block, usually in a JPEG APP1 segment or a PNG <code>eXIf</code> chunk, and uses a TIFF-style directory of tags. It can also contain a small embedded thumbnail. Because it may include GPS coordinates and device serial numbers, check it before publishing a photo. <code>exiftool</code> can read and remove it without touching the pixels.</p><details class="q"><summary><i>Why does a photo sometimes appear sideways in one program and upright in another?</i></summary><p>The camera may store the pixels in sensor order and record the intended rotation in EXIF. A program that honors the orientation tag rotates the display; one that ignores it shows the raw orientation.</p></details></section>
+<section data-level="expert"><p>EXIF uses IFD0, ExifIFD, GPSIFD and interoperability IFDs with typed tags and offsets. Values are little- or big-endian as declared by the TIFF header. The orientation tag uses values 1 to 8 for rotations and mirrors. EXIF is not self-describing about color: it may carry a <code>ColorSpace</code> tag, but an ICC profile is the authoritative transform. EXIF can conflict with XMP and with container-level metadata, so a reader needs a defined precedence policy.</p></section>
+<p><a href="glossary/index.html">All glossary terms</a>; <a href="bibliography/index.html">reference sources</a>.</p>
+</body></html>

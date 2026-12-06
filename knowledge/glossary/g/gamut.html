@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html><head>
+<title>Gamut</title>
+<meta name="topic" content="glossary-gamut">
+<meta name="summary" content="Gamut: The range of colors that a device, color space or process can reproduce.">
+<meta name="keywords" content="glossary-gamut, gamut, color gamut, wide gamut, clipping, gamut mapping">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="glossary">
+<meta name="parent" content="glossary/g/index.html">
+<meta name="kind" content="glossary">
+<meta name="skills" content="">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A–Z</a> / <a href="glossary/g/index.html">Terms beginning with G</a> / Gamut</p></nav>
+
+<p>A gamut is the set of colors a device, color space or printing process can actually produce.</p>
+<section data-level="novice"><p>Think of a box of crayons. It can draw many colors, but not every color imaginable. A screen, a printer and a camera each have their own box. A very saturated flower may be inside a camera's box and outside a printer's box, so the printed version has to substitute a nearby color.</p></section>
+<section data-level="learner"><p>sRGB covers a smaller gamut than Display P3, which covers a smaller gamut than some cinema spaces. A CMYK press may cover vivid cyans that sRGB cannot, while sRGB covers bright greens that the press cannot. Converting into a smaller gamut requires clipping or mapping. A "wide gamut" display only helps when the image, the application and the profile all agree on the wider space.</p><details class="q"><summary><i>Why can a wide-gamut monitor make ordinary sRGB images look oversaturated?</i></summary><p>If the application ignores the sRGB profile and sends the same numbers straight to a wider display, each value maps to a more saturated primary. Correct color management converts sRGB into the display space first.</p></details></section>
+<section data-level="expert"><p>Gamut is a volume in a color appearance or device-independent space, bounded by the most saturated reproducible colors. For displays it is often plotted in CIE xy or CIELAB; for printers it depends on ink, substrate and halftoning. Gamut mapping algorithms compress lightness and chroma, preserve hue, or clip at the boundary, and the choice interacts with rendering intent. Out-of-gamut detection is a separate operation from mapping, and neither is reversible without the original values.</p></section>
+<p><a href="glossary/index.html">All glossary terms</a>; <a href="bibliography/index.html">reference sources</a>.</p>
+</body></html>

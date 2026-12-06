@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html><head>
+<title>XMP (Extensible Metadata Platform)</title>
+<meta name="topic" content="glossary-xmp">
+<meta name="summary" content="XMP (Extensible Metadata Platform): An XML-based metadata model for descriptive, rights and editing information.">
+<meta name="keywords" content="glossary-xmp, XMP, metadata, RDF, XML, Adobe, provenance">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="glossary">
+<meta name="parent" content="glossary/x/index.html">
+<meta name="kind" content="glossary">
+<meta name="skills" content="">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A–Z</a> / <a href="glossary/x/index.html">Terms beginning with X</a> / XMP (Extensible Metadata Platform)</p></nav>
+
+<p>XMP is an XML-based metadata model for titles, descriptions, rights, ratings and editing history.</p>
+<section data-level="novice"><p>If EXIF is the camera's notebook, XMP is the editor's label. It can hold a caption, keywords, a copyright notice, a star rating and a record of which program changed the file. Because it is text-based XML, it can describe almost any property, not just camera settings.</p></section>
+<section data-level="learner"><p>XMP is often stored in a JPEG APP1 segment, a PNG <code>iTXt</code> chunk or a sidecar <code>.xmp</code> file. It uses RDF/XML, so a property can be a simple value or a structured list. XMP can duplicate EXIF fields such as date or orientation, and the two can disagree after an edit. Tools such as <code>exiftool</code>, Adobe applications and darktable read and write it.</p><details class="q"><summary><i>Why can a file have two different creation dates?</i></summary><p>One may be the EXIF capture time from the camera and the other an XMP property updated by an editor. They record different events unless the software synchronizes them.</p></details></section>
+<section data-level="expert"><p>XMP packets are RDF graphs serialized as XML, with namespaces for Dublin Core, IPTC, Photoshop and camera raw properties. The packet can be embedded in the host file or stored in a sidecar; embedded packets may be padded so later edits can rewrite them in place. XMP supports historical versions and structured values. Because it is XML, parsers must handle namespaces, entities and untrusted input carefully. C2PA manifests can reference or coexist with XMP, but they are a separate signed provenance layer.</p></section>
+<p><a href="glossary/index.html">All glossary terms</a>; <a href="bibliography/index.html">reference sources</a>.</p>
+</body></html>

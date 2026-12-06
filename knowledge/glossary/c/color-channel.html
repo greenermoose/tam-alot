@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html><head>
+<title>Color channel</title>
+<meta name="topic" content="glossary-color-channel">
+<meta name="summary" content="Color channel: One component of a pixel, such as red, green, blue or alpha.">
+<meta name="keywords" content="glossary-color-channel, color channel, component, RGB, alpha">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="glossary">
+<meta name="parent" content="glossary/c/index.html">
+<meta name="kind" content="glossary">
+<meta name="skills" content="">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A–Z</a> / <a href="glossary/c/index.html">Terms beginning with C</a> / Color channel</p></nav>
+
+<p>A color channel is one of the separate values that together describe a pixel's color or transparency.</p>
+<section data-level="novice"><p>Think of a pixel as a small recipe with three ingredient amounts: red, green and blue. Each amount is a channel. A fourth channel, alpha, says how transparent the pixel is. Mixing different amounts of the color channels produces every color on the screen.</p></section>
+<section data-level="learner"><p>A file's channel layout is part of its format. PNG can store grayscale, grayscale plus alpha, RGB, RGBA, indexed color and indexed color plus alpha. JPEG usually stores one luma channel and two chroma channels, which is why its channels are not simply red, green and blue. The channel count and <a href="glossary/b/bit-depth.html">bit depth</a> together decide how many bytes each pixel occupies before compression.</p><details class="q"><summary><i>Does a four-channel image always mean RGBA?</i></summary><p>No. It can be CMYK, or a luma/chroma layout with an alpha channel. The file's color type and profile say what the channels mean.</p></details></section>
+<section data-level="expert"><p>Channel semantics are defined by the color model and sample layout, not by the count alone. PNG declares a color type from 0 to 6; JPEG uses component identifiers and sampling factors; TIFF uses <code>SamplesPerPixel</code>, <code>PhotometricInterpretation</code>, <code>PlanarConfiguration</code> and <code>ExtraSamples</code>. Interleaved layouts store channels together, while planar layouts store each channel as a separate plane. Alpha may be straight or premultiplied, and associated alpha changes the meaning of the color samples.</p></section>
+<p><a href="glossary/index.html">All glossary terms</a>; <a href="bibliography/index.html">reference sources</a>.</p>
+</body></html>

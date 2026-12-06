@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html><head>
+<title>Codec (Coder-decoder)</title>
+<meta name="topic" content="glossary-codec">
+<meta name="summary" content="Codec: The algorithm that encodes and decodes a media stream, such as VP8, AV1 or JPEG.">
+<meta name="keywords" content="glossary-codec, codec, encoder, decoder, VP8, AV1, JPEG, compression">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="glossary">
+<meta name="parent" content="glossary/c/index.html">
+<meta name="kind" content="glossary">
+<meta name="skills" content="">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A–Z</a> / <a href="glossary/c/index.html">Terms beginning with C</a> / Codec (Coder-decoder)</p></nav>
+
+<p>A codec is the algorithm that turns media into a compressed stream and turns that stream back into samples.</p>
+<section data-level="novice"><p>A codec is a pair of instructions: one for packing a picture or sound into fewer bytes, and one for unpacking it. The word is short for coder-decoder. JPEG, PNG's DEFLATE stream, WebP's VP8 and AVIF's AV1 are all codecs used inside image files.</p></section>
+<section data-level="learner"><p>The codec and the <a href="glossary/f/file-container.html">container</a> are separate choices. A WebP file is a RIFF container holding VP8, VP8L or AV1 data. An AVIF file is an ISO BMFF container holding AV1 data. Some codecs are lossy and some are lossless, and some support both modes. A decoder must implement the exact codec profile used by the encoder, which is why a new format can fail in an older program.</p><details class="q"><summary><i>Does opening a .webp file tell you whether the image is lossy or lossless?</i></summary><p>Not from the extension. WebP can carry lossy VP8, lossless VP8L or AV1 data, and the container records which. A tool must inspect the chunk or bitstream to know.</p></details></section>
+<section data-level="expert"><p>A codec specification defines bitstream syntax, entropy coding, transforms, prediction, quantization and conformance tests. Encoders have wide freedom in rate control, block partitioning, transform size and psychovisual modelling, so two encoders can produce very different files that decode to similar pictures. Decoders are more constrained: they must reproduce the specified reconstruction exactly, including rounding and clamping. Security work usually concentrates on decoders, because they parse untrusted bitstreams.</p></section>
+<p><a href="glossary/index.html">All glossary terms</a>; <a href="bibliography/index.html">reference sources</a>.</p>
+</body></html>

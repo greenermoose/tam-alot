@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html><head>
+<title>What is inside an image file</title>
+<meta name="kind" content="tutorial">
+<meta name="skills" content="graphics.novice,graphics.learner,graphics.expert">
+<meta name="topic" content="image-file-anatomy">
+<meta name="summary" content="Open an image file and see its parts: signature, header, pixel data, metadata, compression and the difference between a container and a codec.">
+<meta name="keywords" content="image file, signature, magic number, header, pixel data, metadata, container, codec, raster, vector">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="desktop">
+<meta name="parent" content="desktop/graphics/index.html">
+<meta name="prereqs" content="computer-graphics">
+<meta name="paths" content="graphics-foundations:1">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="desktop/index.html">Desktop and applications</a> / <a href="desktop/graphics/index.html">Graphics and image files</a> / What is inside an image file</p></nav>
+
+<p>An image file is a structured package, not a loose pile of pixels. The package begins with bytes that name the format, continues with a description of the image and ends with the stored picture. Once you can see those parts, every other format page becomes a variation on the same idea.</p>
+
+<section data-level="novice">
+<h2>A picture in a parcel</h2>
+
+<h3>What this is</h3>
+<p>When you open a photo, a screenshot or an icon, the program does not guess what the file means from its name. It reads the first few bytes, called the <dfn><a href="glossary/m/magic-number.html">signature</a></dfn>, and uses that to choose a reader. The reader then parses a <a href="glossary/h/header.html">header</a> that says how wide and tall the image is, how many bits each color uses and whether the image is compressed.</p>
+<p>After the header comes the image data. A <a href="glossary/r/raster-graphics.html">raster image</a> stores a grid of colored dots called <a href="glossary/p/pixel.html">pixels</a>. A <a href="glossary/v/vector-graphics.html">vector image</a> stores shapes described by numbers instead. Many files also carry <dfn><a href="glossary/m/metadata.html">metadata</a></dfn>: camera settings, a creation date, a color profile or a thumbnail.</p>
+
+<h3>Why it matters</h3>
+<p>Knowing the parts explains problems that otherwise look mysterious. Renaming <code>photo.jpg</code> to <code>photo.png</code> does not convert anything; the signature still says JPEG. A file can be large because its pixels are uncompressed, not because it is high quality. A picture can look wrong because a color profile is missing, even though every pixel value is intact.</p>
+
+<h3>How to think about it</h3>
+<p>Think of a shipped parcel. The <em>signature</em> is the label on the outside. The <em>header</em> is the packing list. The <em>pixel data</em> is the goods inside. The <em>metadata</em> is the stack of sticky notes attached to the goods, and <em>compression</em> is the vacuum bag that makes the parcel smaller. A <em>container</em> is the box; a <em>codec</em> is the method used to pack the goods into it.</p>
+
+<h3>New words</h3>
+<dl>
+<dt><a href="glossary/m/magic-number.html">Signature</a></dt>
+<dd>The first bytes of a file that identify its format.</dd>
+<dt><a href="glossary/h/header.html">Header</a></dt>
+<dd>The part of a file that describes image size, color and layout.</dd>
+<dt><a href="glossary/f/file-container.html">File container</a></dt>
+<dd>The outer structure that holds image data and metadata.</dd>
+<dt><a href="glossary/c/codec.html">Codec</a></dt>
+<dd>The algorithm that encodes and decodes image data.</dd>
+<dt><a href="glossary/c/compression.html">Compression</a></dt>
+<dd>Storing the same picture in fewer bytes.</dd>
+<dt><a href="glossary/m/metadata.html">Metadata</a></dt>
+<dd>Information about the image rather than its pixels.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Read the first bytes of a picture</h2>
+<p><strong>Goal:</strong> you will identify a file format from its signature, explain what its header contributes, and tell the difference between a container and a codec.</p>
+
+<h3>Worked example</h3>
+<tam-sandbox
+  title="Try it: read a PNG signature"
+  prompt="alex@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="plain"
+  goal="Identify the format from the first eight bytes">
+  <tam-fs>
+<dir name="/home/alex">
+  <file name="sample.png" size="48213">PNG image data, 640 x 480, 8-bit/color RGBA</file>
+  <file name="notes.txt" size="96">A PNG starts with the bytes 89 50 4E 47 0D 0A 1A 0A.</file>
+</dir>
+  </tam-fs>
+  <tam-cmd match="xxd -l 8 sample.png" hint="Group the bytes in pairs. The first pair is 89, then 50 4E 47."><out>00000000: 8950 4e47 0d0a 1a0a  ...PNG....</out></tam-cmd>
+  <tam-cmd match="file sample.png" goal="true" hint="The file command repeats what the signature already told you."><out>sample.png: PNG image data, 640 x 480, 8-bit/color RGBA, non-interlaced</out></tam-cmd>
+  <tam-cmd match="cat notes.txt" hint="The note spells out the same signature in hexadecimal."><out>A PNG starts with the bytes 89 50 4E 47 0D 0A 1A 0A.</out></tam-cmd>
+  <tam-init>Try: xxd -l 8 sample.png, then file sample.png, then cat notes.txt</tam-init>
+  <tam-hint after="1">The ASCII column on the right spells PNG when the bytes are printable.</tam-hint>
+  <tam-hint after="2">The header inside the file explains the 640 x 480 size and the RGBA color type.</tam-hint>
+  <tam-fallback>Try xxd -l 8 sample.png (or type help).</tam-fallback>
+</tam-sandbox>
+<p>The sandbox shows fixed teaching data. It does not read your real files or change anything.</p>
+
+<h3>What happened</h3>
+<ol>
+<li>The first eight bytes matched the PNG signature. That is why <code>file</code> could name the format without looking at the extension.</li>
+<li>The header reported a width and height and an RGBA color type. RGBA means red, green, blue and an alpha channel for transparency.</li>
+<li><code>file</code> also reported that the PNG is not interlaced. That detail lives in the header and changes the order in which scanlines are stored.</li>
+</ol>
+
+<h3>Try it</h3>
+<p>Take any image in your home directory and run <code>xxd -l 8 <var>file</var></code>. If <code>xxd</code> is not installed, use <code>od -An -tx1 -N8 <var>file</var></code>. Compare the first bytes with the table in the Expert section below. Then run <code>file <var>file</var></code> and decide which part of the answer came from the signature and which came from the header.</p>
+
+<h3>If it goes wrong</h3>
+<dl>
+<dt><code>xxd: command not found</code></dt>
+<dd>Use <code>od -An -tx1 -N8 <var>file</var></code>; it prints the same bytes in hexadecimal.</dd>
+<dt><code>file</code> says only <code>data</code></dt>
+<dd>The signature is missing or the file is truncated. Check the size with <code>ls -l</code> and try another copy before assuming the picture is lost.</dd>
+<dt>The extension and the signature disagree</dt>
+<dd>The extension is only a label. Trust the signature, and use a converter rather than renaming the file.</dd>
+</dl>
+
+<aside class="tamlinux">
+<p>On Tamlinux, <code>tam-open</code> asks libmagic for the file's MIME type before choosing a handler, so an image with the wrong extension can still open in the image viewer. The <a href="desktop/apps/media.html">media page</a> covers viewing, inspecting and converting files.</p>
+</aside>
+
+<section class="quiz"><h3>Check yourself</h3>
+<p>Decide your answer before you reveal it.</p>
+<details class="q"><summary><i>Why does renaming a JPEG to end in .png not make it a PNG?</i></summary><p>The name is only a label stored by the filesystem. A PNG reader checks for the PNG signature and chunk structure; neither is present in a JPEG. The bytes, not the extension, define the format.</p></details>
+<details class="q"><summary><i>A file has a valid signature but no image appears. What should you suspect first?</i></summary><p>A truncated or corrupt body. The signature can survive while the header, the compressed data or the final end marker is missing. A validator for that format will say which part failed.</p></details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>The package, byte by byte</h2>
+
+<h3>Reference</h3>
+<table>
+<tr><th>Format</th><th>Signature bytes</th><th>Outer structure</th></tr>
+<tr><td><a href="glossary/p/png.html">PNG</a></td><td><code>89 50 4E 47 0D 0A 1A 0A</code></td><td>Length-prefixed chunks, each with a CRC-32</td></tr>
+<tr><td><a href="glossary/j/jpeg.html">JPEG</a></td><td><code>FF D8 FF</code></td><td>Marker segments ending at <code>FF D9</code></td></tr>
+<tr><td><a href="glossary/g/gif.html">GIF</a></td><td><code>47 49 46 38</code> ("GIF8")</td><td>Header, logical screen descriptor, blocks</td></tr>
+<tr><td><a href="glossary/t/tiff.html">TIFF</a></td><td><code>49 49 2A 00</code> or <code>4D 4D 00 2A</code></td><td>Image File Directory chain with tags</td></tr>
+<tr><td><a href="glossary/b/bmp.html">BMP</a></td><td><code>42 4D</code> ("BM")</td><td>File header, DIB header, pixel array</td></tr>
+<tr><td><a href="glossary/w/webp.html">WebP</a></td><td><code>52 49 46 46</code>, then <code>57 45 42 50</code> at offset 8</td><td>RIFF chunks</td></tr>
+<tr><td>HEIF and AVIF</td><td><code>66 74 79 70</code> ("ftyp") at offset 4</td><td>ISO base media file format boxes</td></tr>
+<tr><td>JPEG XL</td><td><code>FF 0A</code> or the container box <code>00 00 00 0C 4A 58 4C 20</code></td><td>Codestream or ISO BMFF box</td></tr>
+<tr><td>OpenEXR</td><td><code>76 2F 31 01</code></td><td>Attributes followed by scanline or tile data</td></tr>
+<tr><td>QOI</td><td><code>71 6F 69 66</code> ("qoif")</td><td>Header, opcodes, end marker</td></tr>
+<tr><td><a href="glossary/s/svg.html">SVG</a></td><td><code>&lt;?xml</code> or <code>&lt;svg</code></td><td>XML document</td></tr>
+<tr><td>PDF</td><td><code>25 50 44 46 2D</code> ("%PDF-")</td><td>Objects, cross-reference table and trailer</td></tr>
+</table>
+
+<h3>How it works</h3>
+<p>A parser reads the signature, then a header that fixes the dimensions and the interpretation of the samples. In PNG the header is the <code>IHDR</code> chunk and the image data is a sequence of <code>IDAT</code> chunks <cite data-ref="png-spec"><a href="bibliography/png-spec.html">W3C PNG Specification</a></cite>. The bytes inside <code>IDAT</code> are a zlib stream, which is a DEFLATE stream with a small wrapper <cite data-ref="deflate-rfc1951"><a href="bibliography/deflate-rfc1951.html">RFC 1951</a></cite>. Before compression, each row is transformed by one of five filters, so the decoder must reverse the filter before it has pixels.</p>
+<p>JPEG is not a chunk container in the same sense. It is a sequence of marker segments: quantization tables, Huffman tables, frame and scan headers, then entropy-coded data <cite data-ref="jpeg-t81"><a href="glossary/i/itu-t.html">ITU-T</a> <a href="bibliography/jpeg-t81.html">T.81</a></cite>. The JPEG File Interchange Format adds a small application marker so a file can declare its color space and resolution <cite data-ref="jfif"><a href="bibliography/jfif.html">JFIF</a></cite>. TIFF takes a third approach: a header points to an Image File Directory, and each entry is a tag with a type, a count and a value or offset <cite data-ref="tiff-6"><a href="bibliography/tiff-6.html">TIFF 6.0</a></cite>.</p>
+<p>A <a href="glossary/f/file-container.html">container</a> and a <a href="glossary/c/codec.html">codec</a> answer different questions. RIFF is a container used by WebP. VP8, VP8L and AV1 are codecs that can sit inside it. ISO BMFF is a container used by HEIF and AVIF. The same container can hold different codecs, and the same codec can be carried by more than one container. This is why a file's extension can be less informative than its box or chunk structure.</p>
+<p>Metadata sits in its own structures. EXIF records camera and capture details, XMP carries RDF/XML properties, and ICC profiles describe how sample values should be turned into light <cite data-ref="exif-spec"><a href="bibliography/exif-spec.html">Exif 3.0</a></cite> <cite data-ref="icc-spec"><a href="bibliography/icc-spec.html">ICC.1:2022</a></cite>. Provenance systems such as C2PA add signed statements about origin and edits <cite data-ref="c2pa-spec"><a href="bibliography/c2pa-spec.html">C2PA specification</a></cite>.</p>
+
+<h3>Programs</h3>
+<table>
+<tr><th>Job</th><th>Programs</th><th>What to use them for</th></tr>
+<tr><td>Identify</td><td><code>file</code>, <code>xxd</code>, <code>hexdump</code>, <code>od</code></td><td>Read the signature and inspect the first bytes.</td></tr>
+<tr><td>Describe</td><td><code>identify</code>, <code>magick identify</code>, <code>exiftool</code>, <code>mediainfo</code></td><td>Print dimensions, color type, depth, profiles and metadata.</td></tr>
+<tr><td>Validate</td><td><code>pngcheck</code>, <code>jpeginfo</code>, <code>tiffinfo</code>, <code>gifsicle --info</code></td><td>Check structure, chunk order and truncation.</td></tr>
+<tr><td>Decode and convert</td><td>ImageMagick, <code>libvips</code>, <code>ffmpeg</code>, <code>dwebp</code>, <code>avifdec</code>, <code>djxl</code></td><td>Read one format and write another.</td></tr>
+<tr><td>Libraries</td><td>libpng, libjpeg-turbo, libtiff, libwebp, libavif, libjxl, gdk-pixbuf</td><td>Give applications a format-specific parser and decoder.</td></tr>
+</table>
+
+<h3>Algorithms</h3>
+<ul>
+<li><strong>Signature matching.</strong> Compare a short byte pattern, sometimes at a fixed offset rather than the start. WebP needs bytes 8 to 11 as well as the RIFF signature.</li>
+<li><strong>Container parsing.</strong> Read length-prefixed chunks, boxes or directory entries and reject impossible lengths before allocating memory.</li>
+<li><strong>Predictive filtering.</strong> PNG's None, Sub, Up, Average and Paeth filters turn a row into differences from nearby bytes, which makes DEFLATE more effective.</li>
+<li><strong>Entropy coding.</strong> Huffman coding and arithmetic coding turn likely symbols into short bit patterns; LZW builds a dictionary of repeated strings.</li>
+<li><strong>Transform coding.</strong> JPEG converts 8 by 8 blocks into frequencies with the discrete cosine transform, quantizes the coefficients and entropy-codes the result.</li>
+<li><strong>Color transformation.</strong> ICC profiles map device values into a profile connection space through matrices, tone curves or lookup tables.</li>
+<li><strong>Integrity checks.</strong> PNG uses CRC-32 per chunk; other formats use checksums or rely on the decoder to detect impossible lengths.</li>
+</ul>
+
+<h3>Advanced usage</h3>
+<pre data-risk="read-only">file --mime-type photo.bin
+xxd -l 32 photo.bin
+identify -verbose photo.bin | sed -n '1,40p'
+exiftool -G1 -s photo.bin | sed -n '1,40p'</pre>
+<p>These commands only read the file. The first two establish the real format; the third reports what the image library sees; the fourth groups metadata by its source block. A disagreement between the signature and the extension is a conversion problem, not a rename problem.</p>
+
+<h3>Edge cases</h3>
+<ul>
+<li>A file can have a valid signature and a corrupt body. Structural validators catch this better than a viewer, which may show a partial image.</li>
+<li>Some formats allow leading bytes before the signature, and some allow several signatures. Trust the parser, not a single hard-coded offset.</li>
+<li>ISO BMFF files begin with a box length, so the brand appears at offset 4 rather than offset 0. Searching for the word <code>ftyp</code> is not enough if the length is malformed.</li>
+<li>Metadata can be larger than the picture, and it can survive conversion. Stripping it changes privacy and provenance, not pixels.</li>
+<li>A container can hold several images, thumbnails or frames. The first image is not always the one a viewer displays.</li>
+</ul>
+
+<section class="quiz"><h3>Check yourself</h3>
+<details class="q open"><summary><i>Why is "container versus codec" the more useful distinction than "file extension versus MIME type"?</i></summary><p>An extension is a naming convention and a MIME type is a label chosen by a detector. Container and codec describe the actual layers a decoder must handle: one says where the data sits, the other says how it is encoded. Two files with the same container can need different decoders, and two files with different extensions can share a codec.</p></details>
+<details class="q open"><summary><i>A PNG has a valid signature, valid chunk lengths and a correct CRC on every chunk, yet the image is wrong. What classes of fault remain?</i></summary><p>Faults inside the decoded stream: a wrong filter type, a corrupted zlib stream whose checksum was also recomputed, incorrect color type or bit depth in the header, or a bad color profile. Structural checks prove the package is intact, not that the picture is semantically correct.</p></details>
+</section>
+
+<h3>Sources</h3>
+<p><cite data-ref="png-spec"><a href="bibliography/png-spec.html">W3C, PNG Specification</a></cite>; <cite data-ref="jpeg-t81"><a href="bibliography/jpeg-t81.html">ITU-T T.81</a></cite>; <cite data-ref="jfif"><a href="bibliography/jfif.html">JFIF</a></cite>; <cite data-ref="tiff-6"><a href="bibliography/tiff-6.html">Adobe, TIFF 6.0</a></cite>; <cite data-ref="deflate-rfc1951"><a href="bibliography/deflate-rfc1951.html">RFC 1951</a></cite>; <cite data-ref="icc-spec"><a href="bibliography/icc-spec.html">ICC.1:2022</a></cite>; <cite data-ref="exif-spec"><a href="bibliography/exif-spec.html">CIPA, Exif 3.0</a></cite>; <cite data-ref="c2pa-spec"><a href="bibliography/c2pa-spec.html">C2PA specification</a></cite>.</p>
+</section>
+
+<h2>Where next</h2>
+<ul>
+<li><a href="desktop/graphics/color-alpha-and-profiles.html">Color, alpha and color profiles</a> — see what the header's color description actually means.</li>
+<li><a href="hardware/displays/computer-graphics.html">Computer graphics and the rendering pipeline</a> — follow the pixels from memory to the screen.</li>
+<li><a href="paths/graphics-foundations.html">From pixels to picture files</a> — read the foundations in order.</li>
+</ul>
+</body></html>

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html><head>
+<title>Header</title>
+<meta name="topic" content="glossary-header">
+<meta name="summary" content="Header: The structured beginning of a file that describes how the rest of its data must be read.">
+<meta name="keywords" content="glossary-header, header, file format, metadata, image dimensions">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="glossary">
+<meta name="parent" content="glossary/h/index.html">
+<meta name="kind" content="glossary">
+<meta name="skills" content="">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A–Z</a> / <a href="glossary/h/index.html">Terms beginning with H</a> / Header</p></nav>
+
+<p>A header is the structured beginning of a file that tells a reader what the remaining bytes mean.</p>
+<section data-level="novice"><p>A header is like the label on a box of flat-pack furniture. Before you unpack anything, it tells you how many parts there are and what they are for. In an image file, the header usually records the width, height, color type and compression method, so the decoder knows how to group the bytes that follow.</p></section>
+<section data-level="learner"><p>A header is not the same as the format's <a href="glossary/m/magic-number.html">signature</a>. The signature identifies the format; the header describes this particular image. A PNG header is the <code>IHDR</code> chunk, a JPEG header is a group of marker segments, and a TIFF header points to the first image directory. Changing a header value without changing the data usually produces a corrupt or misread image.</p><details class="q"><summary><i>Why can a decoder reject a file before it reads any pixels?</i></summary><p>Because the header can declare an impossible width, an unsupported color type or a compression method the decoder does not implement. Rejecting early avoids allocating memory or interpreting bytes under the wrong assumptions.</p></details></section>
+<section data-level="expert"><p>A header is a serialized data structure with fixed and variable fields. PNG's <code>IHDR</code> is exactly 13 bytes: width and height as unsigned 32-bit big-endian integers, bit depth, color type, compression method, filter method and interlace method. JPEG distributes equivalent information across <code>SOF</code> and other marker segments, while TIFF stores offsets to an Image File Directory. Robust parsers validate lengths, counts and offsets against the remaining file size before using them.</p></section>
+<p><a href="glossary/index.html">All glossary terms</a>; <a href="bibliography/index.html">reference sources</a>.</p>
+</body></html>

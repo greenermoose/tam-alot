@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html><head>
+<title>WebP</title>
+<meta name="topic" content="glossary-webp">
+<meta name="summary" content="WebP: A RIFF-based image format that supports lossy, lossless, alpha and animated images.">
+<meta name="keywords" content="glossary-webp, WebP, VP8, VP8L, RIFF, alpha, animation">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="glossary">
+<meta name="parent" content="glossary/w/index.html">
+<meta name="kind" content="glossary">
+<meta name="skills" content="">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A–Z</a> / <a href="glossary/w/index.html">Terms beginning with W</a> / WebP</p></nav>
+
+<p>WebP is an image format built on RIFF that can store lossy, lossless, transparent and animated images.</p>
+<section data-level="novice"><p>WebP was designed for the web, where small files matter. It can make a photo smaller than JPEG at similar quality, or store a diagram losslessly like PNG, and it supports transparency and simple animation. Not every older program can open it, so it is best used where the destination is known to support it.</p></section>
+<section data-level="learner"><p>A WebP file starts with a RIFF header and a <code>WEBP</code> four-character code. The main chunk can be <code>VP8 </code> for lossy data, <code>VP8L</code> for lossless data or <code>VP8X</code> for an extended file with alpha or animation. Alpha can be stored in a separate <code>ALPH</code> chunk. The format does not use JFIF or EXIF as its primary structure, though metadata chunks can be present.</p><details class="q"><summary><i>Is a .webp file always lossy?</i></summary><p>No. WebP supports both modes, and the chunk type records which one is used. A file can also carry alpha and multiple frames.</p></details></section>
+<section data-level="expert"><p>WebP uses the RIFF container with little-endian chunk sizes and even-byte padding. Lossy WebP wraps a VP8 key frame; lossless WebP uses VP8L with spatial prediction, color transforms and a prefix-coded entropy layer. VP8X signals extended features and points to alpha, animation and metadata chunks. Animation uses <code>ANIM</code> and <code>ANMF</code> chunks with frame rectangles, durations and disposal. Metadata is stored in <code>EXIF</code>, <code>XMP </code> and <code>ICCP</code> chunks. libwebp is the reference implementation.</p></section>
+<p><a href="glossary/index.html">All glossary terms</a>; <a href="bibliography/index.html">reference sources</a>.</p>
+</body></html>

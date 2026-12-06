@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html><head>
+<title>BMP (Bitmap)</title>
+<meta name="topic" content="glossary-bmp">
+<meta name="summary" content="BMP (Bitmap): A simple Windows raster format that usually stores pixels with little or no compression.">
+<meta name="keywords" content="glossary-bmp, BMP, bitmap, DIB, uncompressed, Windows">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="glossary">
+<meta name="parent" content="glossary/b/index.html">
+<meta name="kind" content="glossary">
+<meta name="skills" content="">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A–Z</a> / <a href="glossary/b/index.html">Terms beginning with B</a> / BMP (Bitmap)</p></nav>
+
+<p>BMP is a straightforward Windows raster format that typically stores uncompressed pixel rows.</p>
+<section data-level="novice"><p>BMP is one of the simplest ways to store a picture: a short header, a description of the pixels and then the pixel values themselves. Because it usually does not compress, a BMP file is often much larger than a PNG or JPEG of the same image. It is useful for quick screenshots, icons and simple graphics on Windows, but it is rarely the best choice for sharing.</p></section>
+<section data-level="learner"><p>A BMP has a file header and a DIB header. The DIB header version determines which fields follow and how pixels are described. Pixels can be 1, 4, 8, 16, 24 or 32 bits, with palette or bitfield masks, and rows are padded to a four-byte boundary. RLE compression exists for 4- and 8-bit images but is uncommon. Top-down BMPs use a negative height.</p><details class="q"><summary><i>Why is a 24-bit BMP often about three bytes per pixel plus header?</i></summary><p>It stores red, green and blue directly with no compression, then pads each row to a four-byte boundary. The file size is therefore close to width times height times three.</p></details></section>
+<section data-level="expert"><p>BMP begins with "BM", a 14-byte file header and a DIB header whose size identifies the version (BITMAPCOREHEADER, BITMAPINFOHEADER, V4, V5). Pixel data may be indexed, direct RGB, or bitfield-encoded, and can carry alpha and ICC profiles in V4/V5 headers. Row order is bottom-up unless height is negative. OS/2 variants use different header sizes. Parsers must validate palette counts, row padding and offset fields, because a malformed BMP can make a naive decoder read outside the buffer.</p></section>
+<p><a href="glossary/index.html">All glossary terms</a>; <a href="bibliography/index.html">reference sources</a>.</p>
+</body></html>

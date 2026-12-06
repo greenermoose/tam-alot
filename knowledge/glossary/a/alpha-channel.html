@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html><head>
+<title>Alpha channel</title>
+<meta name="topic" content="glossary-alpha-channel">
+<meta name="summary" content="Alpha channel: Per-pixel values that record opacity or coverage so an image can blend with what is behind it.">
+<meta name="keywords" content="glossary-alpha-channel, alpha channel, transparency, opacity, premultiplied alpha, compositing">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="glossary">
+<meta name="parent" content="glossary/a/index.html">
+<meta name="kind" content="glossary">
+<meta name="skills" content="">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A–Z</a> / <a href="glossary/a/index.html">Terms beginning with A</a> / Alpha channel</p></nav>
+
+<p>An alpha channel stores how opaque each pixel is, so the image can be placed over another background.</p>
+<section data-level="novice"><p>Alpha is the glassiness of a pixel. An alpha of zero means fully transparent, so the background shows through. An alpha of maximum means fully opaque, so only the image shows. Values in between create soft edges, shadows and translucent glass. A logo with a transparent background uses alpha to avoid a white box around its shape.</p></section>
+<section data-level="learner"><p>Formats differ in how they store alpha. PNG uses a full alpha channel in color types 4 and 6, and a single transparent color in palette images. GIF supports only one transparent palette index, which gives hard edges. WebP, AVIF and JPEG XL support alpha, while baseline JPEG does not. Editors may store alpha as straight coverage or as premultiplied color; mixing the two conventions produces dark or pale fringes.</p><details class="q"><summary><i>Why does a transparent PNG sometimes show a white or black fringe on a web page?</i></summary><p>The edge pixels were composited against a background during editing, or straight and premultiplied alpha were mixed. The color stored in partially transparent pixels then no longer matches the new background.</p></details></section>
+<section data-level="expert"><p>Alpha participates in Porter-Duff compositing. With straight alpha, the source color is independent of coverage and is divided by alpha during compositing; with premultiplied alpha, color samples already include coverage. The <em>over</em> operator is associative but not commutative, so layer order matters. Alpha can also represent coverage for antialiasing or masks rather than optical transparency. In color-managed pipelines, compositing should happen in a defined linear space to avoid edge artifacts.</p></section>
+<p><a href="glossary/index.html">All glossary terms</a>; <a href="bibliography/index.html">reference sources</a>.</p>
+</body></html>

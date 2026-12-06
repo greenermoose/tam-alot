@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html><head>
+<title>From pixels to picture files</title>
+<meta name="kind" content="path">
+<meta name="skills" content="graphics.novice, graphics.learner, graphics.expert">
+<meta name="topic" content="graphics-foundations">
+<meta name="summary" content="Start with no background and learn what an image file contains, how color and transparency are stored, and how a screen turns the result into light.">
+<meta name="keywords" content="path, graphics, image files, pixels, color, alpha, profiles, rendering">
+<meta name="level" content="novice">
+<meta name="track" content="paths">
+<meta name="parent" content="paths/index.html">
+<meta name="path-category" content="understand-computer">
+<meta name="path-order" content="13">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="paths/index.html">Learn step by step</a> / From pixels to picture files</p></nav>
+
+<p>This path opens the image files you already have. It starts with the bytes at the front of a file, explains how those bytes describe color and transparency, and ends with the rendering pipeline that puts the result on a screen. Each stage tells you which lens to read with: Novice for the idea, Learner for a short inspection task, and Expert for precise detail.</p>
+<p>Every example is a labelled teaching sample. Nothing here installs software or changes a system setting.</p>
+
+<p><strong>Outcome:</strong> You can identify an image format from its signature, explain what its header and metadata contribute, read a file's channel layout and color profile, and describe how stored samples become light on a display.</p>
+<p><strong>Prerequisites:</strong> none beyond reading</p>
+<p><strong>Time:</strong> About 30 minutes, including checkpoints and the capstone.</p>
+<aside class="note"><p><strong>If you're stuck:</strong> read the
+<a href="help/manuals.html">program manuals</a> with <code>tam man &lt;command&gt;</code>,
+list built-in help with <code>tam help</code>, or search this guide with
+<code>tam search -- &lt;term&gt;</code>.</p></aside>
+
+<h2>Stage 1: The parts of an image file</h2>
+<ol>
+<li><a href="desktop/graphics/image-file-anatomy.html?level=2">What is inside an image file</a> — read a signature, a header and the pixel data, and separate a container from a codec.</li>
+</ol>
+<section class="quiz"><h3>Checkpoint</h3><p>Answer before you go on.</p>
+<details class="q"><summary><i>Why is the file extension a weaker guide than the first bytes?</i></summary><p>The extension is a name the filesystem stores, and anyone can change it. The signature is part of the file's structure and is what a parser checks before choosing a decoder. Reread <a href="desktop/graphics/image-file-anatomy.html?level=1">What is inside an image file</a> if the difference is unclear.</p><p><strong>Expected sandbox state:</strong> The sample PNG and its note are unchanged; after <code>xxd -l 8 sample.png</code> the reader sees the PNG signature. No real files are read or written.</p></details>
+</section>
+
+<h2>Stage 2: Color and transparency</h2>
+<ol>
+<li><a href="desktop/graphics/color-alpha-and-profiles.html?level=2">Color, alpha and color profiles</a> — read channel count, bit depth and profile information, and explain a transparency fringe.</li>
+</ol>
+<section class="quiz"><h3>Checkpoint</h3><p>Answer before you go on.</p>
+<details class="q"><summary><i>What does an embedded ICC profile add that the pixel values do not contain?</i></summary><p>It says how the stored values should be turned into light, including the primaries, white point and transfer curve. Without it, a program must assume a space, usually sRGB. Reread <a href="desktop/graphics/color-alpha-and-profiles.html?level=1">Color, alpha and color profiles</a>.</p><p><strong>Expected sandbox state:</strong> The sample PNG metadata is unchanged; the goal command prints channel, color space, depth and profile fields. No profile is installed or applied.</p></details>
+</section>
+
+<h2>Stage 3: From file to screen</h2>
+<ol>
+<li><a href="hardware/displays/computer-graphics.html?level=2">Computer graphics and the rendering pipeline</a> — follow pixels from storage through a framebuffer to the display.</li>
+</ol>
+<section class="quiz"><h3>Checkpoint</h3><p>Answer before you go on.</p>
+<details class="q"><summary><i>Where does an image file stop and the rendering pipeline begin?</i></summary><p>The file supplies samples and a description of them. The application decodes those samples, the compositor places the result in a framebuffer, and the display scans the framebuffer out as light. Color management can sit between decoding and display. Reread <a href="hardware/displays/computer-graphics.html?level=1">Computer graphics and the rendering pipeline</a>.</p><p><strong>Expected sandbox state:</strong> No sandbox in this stage; the page explains the pipeline with diagrams and text.</p></details>
+</section>
+
+<h2>Capstone</h2>
+<p>Choose three images you own: a screenshot, a photograph and an icon or logo. For each, record the format from its signature, the dimensions and color type from its header, whether it carries transparency and a color profile, and one program that could validate it. Then explain which of the three would lose the most if converted to JPEG, and why. State which claims you verified with a command and which remain assumptions.</p>
+<details class="solution"><p>A sound answer separates structure from appearance. The screenshot is usually flat-color and text-heavy, so JPEG would blur edges; the photograph may convert well but lose dynamic range; the icon or logo may depend on alpha and a small palette, so JPEG would destroy both. Verified claims cite a signature, an <code>identify</code> field or an <code>exiftool</code> tag. Assumptions are labelled, especially about the intended viewer or printer.</p></details>
+
+<h2>Next paths</h2>
+<ul>
+<li><a href="paths/display-and-gpu.html">Displays and the GPU</a> — continue into the hardware that draws the framebuffer.</li>
+<li><a href="paths/typography-foundations.html">From marks to typefoundries</a> — compare how font files package shapes rather than pixels.</li>
+</ul>
+</body></html>

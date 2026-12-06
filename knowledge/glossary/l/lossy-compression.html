@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html><head>
+<title>Lossy compression</title>
+<meta name="topic" content="glossary-lossy-compression">
+<meta name="summary" content="Lossy compression: Shrinking a file by discarding detail that the encoder predicts people will not notice.">
+<meta name="keywords" content="glossary-lossy-compression, lossy compression, JPEG, quantization, quality">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="glossary">
+<meta name="parent" content="glossary/l/index.html">
+<meta name="kind" content="glossary">
+<meta name="skills" content="">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A–Z</a> / <a href="glossary/l/index.html">Terms beginning with L</a> / Lossy compression</p></nav>
+
+<p>Lossy compression reduces file size by discarding detail and accepting a small, controlled difference from the original.</p>
+<section data-level="novice"><p>Lossy compression is like describing a photograph over the phone instead of mailing the print. You keep the important shapes and colors, but fine texture is gone. JPEG, lossy WebP and AVIF do this deliberately so a photo can travel in far fewer bytes. The picture still looks good, but it is no longer an exact copy.</p></section>
+<section data-level="learner"><p>Most lossy image codecs transform blocks of pixels into frequency coefficients, divide them by <a href="glossary/q/quantization.html">quantization</a> steps and discard small values. A quality setting usually controls those steps. Higher quality keeps more coefficients and makes a larger file. Because the discarded detail cannot be recovered, editing and re-saving a lossy file compounds the loss; keep an original or a lossless intermediate.</p><details class="q"><summary><i>Why does saving the same JPEG ten times look worse than saving it once at the same quality?</i></summary><p>Each save decodes the previous lossy result and quantizes it again, so new errors are added on top of old ones. The losses accumulate even if the quality setting is unchanged.</p></details></section>
+<section data-level="expert"><p>Rate-distortion optimization chooses coding decisions that minimize distortion for a bit budget. Distortion may be measured by mean squared error, structural similarity or a perceptual model. Quantization is the main lossy step in transform codecs; chroma subsampling and prediction can add further loss. Some formats support lossless and lossy modes in one container, and some allow a lossless recompression of the entropy layer without touching the transform coefficients. Decoders must treat all bitstreams as untrusted input.</p></section>
+<p><a href="glossary/index.html">All glossary terms</a>; <a href="bibliography/index.html">reference sources</a>.</p>
+</body></html>

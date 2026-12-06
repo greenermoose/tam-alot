@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html><head>
+<title>Metadata</title>
+<meta name="topic" content="glossary-metadata">
+<meta name="summary" content="Metadata: Information about a file and its content, stored alongside the data rather than inside the pixels.">
+<meta name="keywords" content="glossary-metadata, metadata, EXIF, XMP, IPTC, ICC, provenance">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="glossary">
+<meta name="parent" content="glossary/m/index.html">
+<meta name="kind" content="glossary">
+<meta name="skills" content="">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A–Z</a> / <a href="glossary/m/index.html">Terms beginning with M</a> / Metadata</p></nav>
+
+<p>Metadata is information about a file: how it was made, what it depicts, who owns it and how it should be displayed.</p>
+<section data-level="novice"><p>Metadata is the writing on the back of a photograph. The picture is on the front, but the back can record the date, the camera, the place and a caption. In a computer file, metadata can include the image size, camera settings, a color profile, a thumbnail and the software that last saved it.</p></section>
+<section data-level="learner"><p>Common image metadata families are <a href="glossary/e/exif.html">EXIF</a> for capture details, <a href="glossary/x/xmp.html">XMP</a> for editable properties, IPTC for captions and rights, and ICC profiles for color. Metadata can be useful or sensitive: a photo may reveal a GPS location, a device serial number or an editing history. Copying or converting a file does not automatically preserve or remove it, so check before publishing.</p><details class="q"><summary><i>Why can two viewers show different metadata for the same file?</i></summary><p>They may read different blocks, prefer one family over another, or ignore fields they do not understand. A file can contain EXIF, XMP and IPTC values that disagree.</p></details></section>
+<section data-level="expert"><p>Metadata is stored in container-specific blocks: JPEG APP1 for EXIF and XMP, PNG <code>eXIf</code>, <code>iTXt</code> and <code>iCCP</code> chunks, TIFF tags, and ISO BMFF items. EXIF uses a TIFF-style IFD with typed tags; XMP is RDF/XML or a compact packet; ICC profiles are binary transforms. Provenance formats such as C2PA add signed manifests and assertions. Stripping metadata changes privacy and reproducibility, while preserving it can leak location or identity; tools should make the choice explicit.</p></section>
+<p><a href="glossary/index.html">All glossary terms</a>; <a href="bibliography/index.html">reference sources</a>.</p>
+</body></html>
