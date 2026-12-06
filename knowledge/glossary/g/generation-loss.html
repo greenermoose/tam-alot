@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html><head>
+<title>Generation loss</title>
+<meta name="topic" content="glossary-generation-loss">
+<meta name="summary" content="Generation loss: The cumulative damage caused by decoding and re-encoding a lossy file repeatedly.">
+<meta name="keywords" content="glossary-generation-loss, generation loss, recompression, lossy, JPEG artifacts, editing">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="glossary">
+<meta name="parent" content="glossary/g/index.html">
+<meta name="kind" content="glossary">
+<meta name="skills" content="">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A–Z</a> / <a href="glossary/g/index.html">Terms beginning with G</a> / Generation loss</p></nav>
+
+<p>Generation loss is the worsening of quality that happens each time a lossy file is decoded, edited and encoded again.</p>
+<section data-level="novice"><p>Generation loss is like photocopying a photocopy. The first copy looks close to the original, but each further copy sharpens the errors and softens the detail. Saving a JPEG, opening it and saving it again does the same thing: the second save cannot recover what the first one threw away, and it adds a little more damage.</p></section>
+<section data-level="learner"><p>Lossy codecs such as JPEG, WebP and AVIF discard detail during encoding, and the decoder can only reconstruct an approximation. A second encode quantizes that approximation again, so the errors compound. The effect is strongest with large edits, repeated saves, or low quality settings. Keeping a lossless master such as PNG, TIFF or a raw file, and exporting a fresh JPEG only for delivery, avoids the chain.</p><details class="q"><summary><i>Does saving a JPEG at maximum quality stop generation loss?</i></summary><p>No. It reduces the added error, but the file is still re-encoded from a lossy reconstruction. Only re-encoding from a lossless source avoids compounding.</p></details></section>
+<section data-level="expert"><p>Generation loss is a property of the encode-decode-encode cycle, not of a single file. Its severity depends on the quantization step, the transform and prediction choices, and how the first encode's errors interact with the second encode's decisions. Some codecs allow lossless recompression of the entropy layer, which preserves the transform coefficients exactly; others support a lossless mode that removes the cycle entirely. Repeated chroma subsampling and resampling can also blur color edges. Measuring loss across generations with SSIM or a perceptual metric shows a characteristic flattening of high frequencies and rising block or ringing artifacts.</p></section>
+<p><a href="glossary/index.html">All glossary terms</a>; <a href="bibliography/index.html">reference sources</a>.</p>
+</body></html>

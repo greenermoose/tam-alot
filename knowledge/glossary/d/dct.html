@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html><head>
+<title>DCT (Discrete Cosine Transform)</title>
+<meta name="topic" content="glossary-dct">
+<meta name="summary" content="DCT (Discrete Cosine Transform): A transform that turns a block of pixels into frequency coefficients, the core of JPEG and many video codecs.">
+<meta name="keywords" content="glossary-dct, DCT, discrete cosine transform, JPEG, transform coding, frequency domain">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="glossary">
+<meta name="parent" content="glossary/d/index.html">
+<meta name="kind" content="glossary">
+<meta name="skills" content="">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A–Z</a> / <a href="glossary/d/index.html">Terms beginning with D</a> / DCT (Discrete Cosine Transform)</p></nav>
+
+<p>The discrete cosine transform turns a small block of samples into a set of frequency coefficients, so an encoder can treat coarse and fine detail differently.</p>
+<section data-level="novice"><p>The DCT is a way of describing a patch of picture by how much of each repeating pattern it contains. A smooth area needs only a few patterns and can be described briefly. A busy, detailed area needs many. JPEG uses this trick to spend fewer bits on detail that people notice less, which is why a photograph can shrink so much.</p></section>
+<section data-level="learner"><p>JPEG divides an image into 8 by 8 blocks and applies a two-dimensional DCT to each block <cite data-ref="jpeg-t81"><a href="bibliography/jpeg-t81.html">ITU-T T.81</a></cite>. The result is 64 coefficients: one low-frequency term (the average brightness) and many higher-frequency terms for finer patterns. <a href="glossary/q/quantization.html">Quantization</a> then shrinks or zeroes the high-frequency terms, and entropy coding stores what remains. Restoring the picture uses the inverse DCT, which cannot recover what quantization removed.</p><details class="q"><summary><i>Why does JPEG test 8 by 8 blocks rather than the whole image at once?</i></summary><p>Small blocks let the encoder adapt to local content and keep the transform cheap, and they limit how far an error spreads. The cost is visible block boundaries at strong compression.</p></details></section>
+<section data-level="expert"><p>The 2D DCT-II is separable: a row transform followed by a column transform. JPEG uses an 8-point integer-friendly approximation of the ideal cosine basis, defined precisely in T.81 so decoders match. Coefficient (0,0) is the DC term, proportional to block mean; the rest are AC terms. Quantization divides each coefficient by a table entry, and the encoder zigzags the block to group low frequencies first. Blocking artifacts arise because neighboring blocks are quantized independently; overlapping transforms and deblocking filters in later codecs reduce them. Variants include the integer DCT in H.264/HEVC/AV1 and the wavelet transform in JPEG 2000.</p></section>
+<p><a href="glossary/index.html">All glossary terms</a>; <a href="bibliography/index.html">reference sources</a>.</p>
+</body></html>

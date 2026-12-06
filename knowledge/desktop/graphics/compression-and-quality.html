@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html><head>
+<title>Compression and quality</title>
+<meta name="kind" content="tutorial">
+<meta name="skills" content="graphics.novice,graphics.learner,graphics.expert">
+<meta name="topic" content="compression-and-quality">
+<meta name="summary" content="How lossless and lossy image compression trade size against detail, what a quality setting really controls, and how repeated saves accumulate damage.">
+<meta name="keywords" content="compression, quality, lossy, lossless, JPEG artifacts, quantization, SSIM, PSNR, generation loss, dithering">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="desktop">
+<meta name="parent" content="desktop/graphics/index.html">
+<meta name="prereqs" content="color-alpha-profiles">
+<meta name="paths" content="graphics-foundations:3">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="desktop/index.html">Desktop and applications</a> / <a href="desktop/graphics/index.html">Graphics and image files</a> / Compression and quality</p></nav>
+
+<p>Every image format makes a bargain between file size and fidelity. Some bargains are reversible and some are not. This page explains what is lost, what a quality slider controls and how to measure the result instead of trusting a label.</p>
+
+<section data-level="novice">
+<h2>Smaller files, different bargains</h2>
+
+<h3>What this is</h3>
+<p><dfn><a href="glossary/l/lossless-compression.html">Lossless compression</a></dfn> finds repetition and stores it more efficiently. Nothing is thrown away, so the decoded picture is exactly the original. <dfn><a href="glossary/l/lossy-compression.html">Lossy compression</a></dfn> discards detail the encoder expects you not to notice, which makes the file much smaller but changes the picture permanently.</p>
+<p>A quality setting is not a universal score. In JPEG it usually scales a table of <a href="glossary/q/quantization.html">quantization</a> steps; in WebP or AVIF it controls a different rate-distortion trade. The same number can produce different results in two programs.</p>
+
+<h3>Why it matters</h3>
+<p>Choosing a format and quality badly produces files that are either needlessly huge or visibly damaged. Sharp text and line art suffer badly from lossy compression, while photographs often look fine at a small fraction of their original size. Repeatedly opening and saving a lossy file adds a new round of damage each time, so the history of a file matters as much as its current settings.</p>
+
+<h3>How to think about it</h3>
+<p>Think of a photocopier. A lossless copy is a perfect duplicate, even if the machine has to work hard to compress the paper stack. A lossy copy is a hand-drawn summary: it keeps the important shapes and throws away tiny texture. Copying the summary again loses a little more each time.</p>
+
+<h3>New words</h3>
+<dl>
+<dt><a href="glossary/q/quantization.html">Quantization</a></dt>
+<dd>Rounding values to a coarser set of levels, usually the main lossy step.</dd>
+<dt><a href="glossary/d/dct.html">DCT (Discrete Cosine Transform)</a></dt>
+<dd>A transform that turns small blocks of pixels into frequency coefficients.</dd>
+<dt><a href="glossary/l/lzw.html">LZW (Lempel-Ziv-Welch)</a></dt>
+<dd>A dictionary-based lossless compression method used by GIF and TIFF.</dd>
+<dt><a href="glossary/h/huffman-coding.html">Huffman coding</a></dt>
+<dd>A lossless code that gives common symbols shorter bit patterns.</dd>
+<dt><a href="glossary/g/generation-loss.html">Generation loss</a></dt>
+<dd>The damage that accumulates when a lossy file is decoded and saved again.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Measure a quality trade</h2>
+<p><strong>Goal:</strong> you will create two lossy copies of one image, compare their sizes and visible error, and choose a setting with evidence rather than a guess.</p>
+
+<h3>Worked example</h3>
+<tam-sandbox
+  title="Try it: compare two JPEG qualities"
+  prompt="alex@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="plain"
+  goal="See how quality changes size and measured similarity">
+  <tam-fs>
+<dir name="/home/alex">
+  <file name="photo.png" size="1843200">A 1600 x 1200 photograph, lossless PNG</file>
+</dir>
+  </tam-fs>
+  <tam-cmd match="magick photo.png -quality 95 photo-q95.jpg" hint="This writes a new file; the original PNG is untouched."><out></out></tam-cmd>
+  <tam-cmd match="magick photo.png -quality 60 photo-q60.jpg" hint="The lower number asks for a smaller file."><out></out></tam-cmd>
+  <tam-cmd match="ls -l photo-q95.jpg photo-q60.jpg" hint="Compare the fifth column, the byte size."><out>-rw-r--r-- 1 alex alex 412733 photo-q60.jpg
+-rw-r--r-- 1 alex alex 983144 photo-q95.jpg</out></tam-cmd>
+  <tam-cmd match="magick compare -metric SSIM photo.png photo-q95.jpg null:" goal="true" hint="SSIM near 1 means the copies look very similar."><out>0.98731</out></tam-cmd>
+  <tam-cmd match="magick compare -metric SSIM photo.png photo-q60.jpg null:" hint="A lower SSIM means more visible difference."><out>0.94108</out></tam-cmd>
+  <tam-init>Try: magick photo.png -quality 95 photo-q95.jpg, then the same with -quality 60, then ls -l and the two compare commands.</tam-init>
+  <tam-hint after="2">Quality 95 keeps more data and produces the larger file here.</tam-hint>
+  <tam-hint after="4">SSIM is a similarity score, not a promise that every viewer will agree.</tam-hint>
+  <tam-fallback>Try magick photo.png -quality 95 photo-q95.jpg (or type help).</tam-fallback>
+</tam-sandbox>
+<p>The sandbox shows fixed teaching data. It does not read or change your real files.</p>
+
+<h3>What happened</h3>
+<ol>
+<li>Both commands encoded the same source at different quality settings. The lower setting produced a file less than half the size.</li>
+<li>The size difference came from coarser quantization and, in many encoders, more aggressive chroma handling and block decisions.</li>
+<li>SSIM fell from about 0.987 to about 0.941. The number is evidence, not a verdict; sharp text and flat color can look worse than a photograph at the same score.</li>
+</ol>
+
+<h3>Try it</h3>
+<p>Make a scratch copy of one of your images and encode it at quality 90 and quality 50 with the same tool. Record the byte size and run <code>magick compare -metric SSIM <var>original</var> <var>copy</var> null:</code>. Then zoom to 100 percent on a hard edge. Decide which setting you would use for a photograph and which for a screenshot, and explain the difference.</p>
+
+<h3>If it goes wrong</h3>
+<dl>
+<dt>The quality 100 file is larger than the original</dt>
+<dd>Lossy formats can spend more bits than the source needs, especially on flat images. Keep the lossless original instead of assuming maximum quality is best.</dd>
+<dt><code>compare: command not found</code></dt>
+<dd>Use <code>magick compare</code> or another tool such as <code>ffmpeg</code> with the <code>ssim</code> filter. The principle is the same: compare a decoded copy with the source.</dd>
+<dt>The copy looks worse than the score suggests</dt>
+<dd>Aggregate metrics hide local damage. Inspect text, thin lines and smooth gradients at normal viewing size before trusting a single number.</dd>
+</dl>
+
+<aside class="tamlinux">
+<p>On Tamlinux, the <a href="desktop/apps/media.html">media page</a> covers making a smaller copy with <code>tam-transcode</code> or <code>ffmpeg</code>. Always convert a copy and keep the original; the conversion is a new file, not an edit in place.</p>
+</aside>
+
+<section class="quiz"><h3>Check yourself</h3>
+<p>Decide your answer before you reveal it.</p>
+<details class="q"><summary><i>Why can a JPEG at quality 90 be smaller than a PNG of the same photograph but larger than a PNG of a flat diagram?</i></summary><p>Photographic detail has high entropy, so discarding some of it saves a lot. A flat diagram has little detail to discard and long runs of identical pixels, which PNG's filters and DEFLATE compress very well.</p></details>
+<details class="q"><summary><i>Why is re-saving a lossy file at the same quality not neutral?</i></summary><p>The decoder reconstructs an approximation, and the next encoder quantizes that approximation again. New errors are added to old ones even when the setting is unchanged.</p></details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>Rate, distortion and the machinery of loss</h2>
+
+<h3>Reference</h3>
+<table>
+<tr><th>Term</th><th>Meaning</th><th>Where it appears</th></tr>
+<tr><td>Rate</td><td>Bits or bytes needed per pixel or per second</td><td>All codecs</td></tr>
+<tr><td>Distortion</td><td>Difference between the source and the reconstruction</td><td>Measured by MSE, PSNR, SSIM or a perceptual metric</td></tr>
+<tr><td><a href="glossary/q/quantization.html">Quantization</a></td><td>Rounding coefficients or samples to fewer levels</td><td>JPEG, WebP, AVIF, palette formats</td></tr>
+<tr><td><a href="glossary/d/dct.html">DCT</a></td><td>Block transform into spatial frequencies</td><td>JPEG, MPEG-style codecs</td></tr>
+<tr><td><a href="glossary/l/lzw.html">LZW</a></td><td>Dictionary coding of repeated strings</td><td>GIF, TIFF</td></tr>
+<tr><td><a href="glossary/d/deflate.html">DEFLATE</a></td><td>LZ77 matches plus Huffman codes</td><td>PNG, ZIP, WebP lossless metadata</td></tr>
+<tr><td><a href="glossary/c/chroma-subsampling.html">Chroma subsampling</a></td><td>Storing color detail at lower resolution than brightness</td><td>JPEG, video, some AVIF settings</td></tr>
+<tr><td><a href="glossary/g/generation-loss.html">Generation loss</a></td><td>Accumulated error from repeated lossy encodes</td><td>Editing workflows</td></tr>
+</table>
+
+<h3>How it works</h3>
+<p>Lossy transform codecs divide the image into blocks, convert each block into coefficients, divide the coefficients by quantization steps and entropy-code the result. JPEG uses an 8 by 8 DCT, zigzag ordering and Huffman or arithmetic coding <cite data-ref="jpeg-t81"><a href="glossary/i/itu-t.html">ITU-T</a> <a href="bibliography/jpeg-t81.html">T.81</a></cite>. Modern codecs add larger transforms, intra prediction, variable block sizes and context-adaptive entropy coding. The encoder chooses parameters to minimize a rate-distortion cost, often <code>D + λR</code>, where <code>λ</code> controls the trade.</p>
+<p>Lossless codecs use invertible transforms. PNG filters each row to make neighboring bytes more alike, then compresses with DEFLATE <cite data-ref="png-spec"><a href="bibliography/png-spec.html">W3C PNG Specification</a></cite> <cite data-ref="deflate-rfc1951"><a href="bibliography/deflate-rfc1951.html">RFC 1951</a></cite>. GIF and TIFF use LZW. Palette formats reduce color first by quantization, then optionally apply dithering so the eye blends the available colors.</p>
+<p>"Quality" is an encoder-side control, not a property of the decoded image. JPEG quality scales the quantization tables; different libraries use different curves and chroma defaults. AVIF and JPEG XL expose quality or distance targets tied to their own models. Two files with the same nominal quality can differ in size and appearance.</p>
+
+<h3>Programs</h3>
+<table>
+<tr><th>Job</th><th>Programs</th><th>What to use them for</th></tr>
+<tr><td>JPEG encode and inspect</td><td><code>cjpeg</code>, <code>djpeg</code>, <code>jpegtran</code>, <code>jpeginfo</code>, mozjpeg, guetzli</td><td>Control quantization, subsampling and lossless transforms.</td></tr>
+<tr><td>PNG optimize</td><td><code>optipng</code>, <code>oxipng</code>, <code>pngcrush</code>, <code>zopflipng</code></td><td>Search filter and DEFLATE settings without changing pixels.</td></tr>
+<tr><td>Modern codecs</td><td><code>cwebp</code>, <code>avifenc</code>, <code>cjxl</code>, <code>ffmpeg</code></td><td>Encode WebP, AVIF and JPEG XL at explicit quality or distance settings.</td></tr>
+<tr><td>Measure</td><td><code>magick compare</code>, <code>ffmpeg</code> filters, Butteraugli, VMAF</td><td>Compute SSIM, PSNR or perceptual scores.</td></tr>
+<tr><td>Libraries</td><td>libjpeg-turbo, libpng, libwebp, libavif, libjxl, libvips</td><td>Embed encoders and decoders in an application.</td></tr>
+</table>
+
+<h3>Algorithms</h3>
+<ul>
+<li><strong>Transform coding.</strong> Decorrelate pixels into frequency coefficients so quantization can target less visible components.</li>
+<li><strong>Quantization.</strong> Divide coefficients by steps; larger steps mean fewer nonzero values and more error.</li>
+<li><strong>Entropy coding.</strong> Huffman, arithmetic or range coding assigns short codes to likely symbols.</li>
+<li><strong>Prediction and filtering.</strong> PNG's Paeth filter and modern intra predictors reduce the entropy before coding.</li>
+<li><strong>Rate-distortion optimization.</strong> Choose block modes, quantization and coding decisions that minimize cost for a bit budget.</li>
+<li><strong>Perceptual metrics.</strong> SSIM compares local structure; Butteraugli and learned metrics model human sensitivity more directly.</li>
+<li><strong>Dithering.</strong> Trade banding for high-frequency noise when reducing bit depth or palette size.</li>
+</ul>
+
+<h3>Advanced usage</h3>
+<pre data-risk="read-only">jpegtran -copy none -optimize -progressive in.jpg &gt; out.jpg
+oxipng -o 4 --strip safe in.png
+cwebp -q 82 -m 6 in.png -o out.webp
+avifenc --min 20 --max 30 in.png out.avif
+magick compare -metric PSNR original.png candidate.jpg null:</pre>
+<p>The first line re-encodes JPEG entropy data without changing the picture. The second optimizes PNG structure while keeping metadata considered safe. The third and fourth encode modern formats at explicit settings. The last prints a peak signal-to-noise ratio. None of these commands is a substitute for looking at the result.</p>
+
+<h3>Edge cases</h3>
+<ul>
+<li>Lossy compression can destroy text, thin lines, gradients and transparency edges even when a photograph looks fine.</li>
+<li>Palette quantization can shift brand colors; dithering hides banding but adds noise.</li>
+<li>Re-encoding an already lossy file at higher quality cannot recover the discarded detail.</li>
+<li>A "visually lossless" claim is viewer- and content-dependent, not a guarantee.</li>
+<li>Metadata can be stripped by optimization tools unless it is explicitly preserved.</li>
+<li>Aggregate metrics can miss local damage; inspect the places human attention goes first.</li>
+</ul>
+
+<section class="quiz"><h3>Check yourself</h3>
+<details class="q open"><summary><i>Why does JPEG use a DCT and quantization instead of simply averaging neighboring pixels?</i></summary><p>The DCT concentrates most of a block's energy into a few low-frequency coefficients, so quantization can discard many high-frequency coefficients with less visible error. Simple averaging blurs everything and does not give the encoder a compact set of coefficients to prioritize.</p></details>
+<details class="q open"><summary><i>A file has a higher SSIM than another but looks worse on text. How can that happen?</i></summary><p>SSIM weights local structure and luminance across the whole image. Text occupies a small area, so its errors contribute little to the global score, while smooth regions dominate. A perceptual metric or a region-weighted check would reflect the text damage better.</p></details>
+</section>
+
+<h3>Sources</h3>
+<p><cite data-ref="jpeg-t81"><a href="bibliography/jpeg-t81.html">ITU-T T.81</a></cite>; <cite data-ref="png-spec"><a href="bibliography/png-spec.html">W3C PNG Specification</a></cite>; <cite data-ref="deflate-rfc1951"><a href="bibliography/deflate-rfc1951.html">RFC 1951</a></cite>; <cite data-ref="icc-spec"><a href="bibliography/icc-spec.html">ICC.1:2022</a></cite>.</p>
+</section>
+
+<h2>Where next</h2>
+<ul>
+<li><a href="desktop/graphics/metadata-and-privacy.html">Metadata and privacy</a> — see what else travels inside a file besides pixels.</li>
+<li><a href="desktop/graphics/image-file-anatomy.html">What is inside an image file</a> — return to the package structure.</li>
+<li><a href="paths/graphics-foundations.html">From pixels to picture files</a> — read the foundations in order.</li>
+</ul>
+</body></html>

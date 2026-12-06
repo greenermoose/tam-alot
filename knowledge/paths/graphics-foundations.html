@@ -19,7 +19,7 @@
 
 <p><strong>Outcome:</strong> You can identify an image format from its signature, explain what its header and metadata contribute, read a file's channel layout and color profile, and describe how stored samples become light on a display.</p>
 <p><strong>Prerequisites:</strong> none beyond reading</p>
-<p><strong>Time:</strong> About 30 minutes, including checkpoints and the capstone.</p>
+<p><strong>Time:</strong> About 50 minutes, including checkpoints and the capstone.</p>
 <aside class="note"><p><strong>If you're stuck:</strong> read the
 <a href="help/manuals.html">program manuals</a> with <code>tam man &lt;command&gt;</code>,
 list built-in help with <code>tam help</code>, or search this guide with
@@ -41,7 +41,23 @@ list built-in help with <code>tam help</code>, or search this guide with
 <details class="q"><summary><i>What does an embedded ICC profile add that the pixel values do not contain?</i></summary><p>It says how the stored values should be turned into light, including the primaries, white point and transfer curve. Without it, a program must assume a space, usually sRGB. Reread <a href="desktop/graphics/color-alpha-and-profiles.html?level=1">Color, alpha and color profiles</a>.</p><p><strong>Expected sandbox state:</strong> The sample PNG metadata is unchanged; the goal command prints channel, color space, depth and profile fields. No profile is installed or applied.</p></details>
 </section>
 
-<h2>Stage 3: From file to screen</h2>
+<h2>Stage 3: Size and fidelity</h2>
+<ol>
+<li><a href="desktop/graphics/compression-and-quality.html?level=2">Compression and quality</a> — compare lossless and lossy compression, read a quality setting and measure the difference.</li>
+</ol>
+<section class="quiz"><h3>Checkpoint</h3><p>Answer before you go on.</p>
+<details class="q"><summary><i>Why does re-saving the same JPEG at the same quality still make it worse?</i></summary><p>Each save decodes the previous lossy approximation and quantizes it again, so new errors are added to old ones. Reread <a href="desktop/graphics/compression-and-quality.html?level=1">Compression and quality</a>.</p><p><strong>Expected sandbox state:</strong> The sample PNG is unchanged; the two JPEG copies and their sizes exist only as teaching data. No real file is written.</p></details>
+</section>
+
+<h2>Stage 4: What else travels with the picture</h2>
+<ol>
+<li><a href="desktop/graphics/metadata-and-privacy.html?level=2">Metadata and privacy</a> — list the EXIF and XMP fields in a photo, spot the sensitive ones and strip a copy.</li>
+</ol>
+<section class="quiz"><h3>Checkpoint</h3><p>Answer before you go on.</p>
+<details class="q"><summary><i>Why can removing GPS from a photo still leave a privacy risk?</i></summary><p>Other metadata can remain: an embedded thumbnail, captions, keywords, device details or a file name. Stripping one field is not a guarantee of anonymity. Reread <a href="desktop/graphics/metadata-and-privacy.html?level=1">Metadata and privacy</a>.</p><p><strong>Expected sandbox state:</strong> The original <code>holiday.jpg</code> is unchanged; only the copy <code>share.jpg</code> is shown as stripped. No real file is read or written.</p></details>
+</section>
+
+<h2>Stage 5: From file to screen</h2>
 <ol>
 <li><a href="hardware/displays/computer-graphics.html?level=2">Computer graphics and the rendering pipeline</a> — follow pixels from storage through a framebuffer to the display.</li>
 </ol>

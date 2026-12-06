@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html><head>
+<title>Metadata and privacy</title>
+<meta name="kind" content="tutorial">
+<meta name="skills" content="graphics.novice,graphics.learner,graphics.expert">
+<meta name="topic" content="metadata-and-privacy">
+<meta name="summary" content="What image files remember about you, from camera and GPS details to edit history and signed provenance, and how to inspect or remove it safely.">
+<meta name="keywords" content="metadata, privacy, EXIF, XMP, GPS, ICC, provenance, C2PA, stripping metadata, rights">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="desktop">
+<meta name="parent" content="desktop/graphics/index.html">
+<meta name="prereqs" content="compression-and-quality">
+<meta name="paths" content="graphics-foundations:4">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="desktop/index.html">Desktop and applications</a> / <a href="desktop/graphics/index.html">Graphics and image files</a> / Metadata and privacy</p></nav>
+
+<p>An image carries the picture you see and a second layer you usually do not: a record of the camera, the place, the software and sometimes the edits. That layer is metadata. It is useful, it can leak, and it is not always removed by the tools people assume remove it.</p>
+
+<section data-level="novice">
+<h2>The writing on the back of the photo</h2>
+
+<h3>What this is</h3>
+<p><dfn><a href="glossary/m/metadata.html">Metadata</a></dfn> is information about a file rather than its pixels. A camera can record the date, the model, the exposure and the lens. A phone can add its location. An editor can add a caption, a copyright line and a history of changes. A color <a href="glossary/c/color-profile.html">profile</a> is metadata too, because it tells a viewer how to interpret the numbers.</p>
+<p>The two families you will meet most are <dfn><a href="glossary/e/exif.html">EXIF</a></dfn>, written by cameras, and <dfn><a href="glossary/x/xmp.html">XMP</a></dfn>, written by editing and cataloguing software. A file can contain both, plus IPTC captions and an embedded thumbnail.</p>
+
+<h3>Why it matters</h3>
+<p>Metadata is where a photo can betray more than the picture. A holiday snapshot can include the exact coordinates of your home. A document scan can include the name of the office printer. A "cleaned" image can still contain an editor's history or a device serial number. The same metadata can also be valuable: a copyright notice, a caption, or a signed record of where an image came from.</p>
+
+<h3>How to think about it</h3>
+<p>Think of a parcel again. The picture is the goods, and metadata is every label, customs form and receipt stuck to the box. Some labels help the recipient; some reveal where you live. Opening the box to look at the goods does not remove the labels, and putting the goods in a new box may leave the old labels behind or copy them across.</p>
+
+<h3>New words</h3>
+<dl>
+<dt><a href="glossary/e/exif.html">EXIF</a></dt>
+<dd>Camera and capture details, including date, settings, orientation and sometimes GPS.</dd>
+<dt><a href="glossary/x/xmp.html">XMP</a></dt>
+<dd>XML-based properties such as captions, rights, ratings and edit history.</dd>
+<dt><a href="glossary/p/provenance.html">Provenance</a></dt>
+<dd>A record of where a file came from and what happened to it.</dd>
+<dt>Thumbnail</dt>
+<dd>A small preview stored inside the file, sometimes made before a later crop or edit.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>See what a photo remembers</h2>
+<p><strong>Goal:</strong> you will list the metadata in an image, identify the fields that could be sensitive, and make a stripped copy without damaging the picture.</p>
+
+<h3>Worked example</h3>
+<tam-sandbox
+  title="Try it: inspect and strip metadata"
+  prompt="alex@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="plain"
+  goal="Find location and device fields, then remove metadata from a copy">
+  <tam-fs>
+<dir name="/home/alex">
+  <file name="holiday.jpg" size="2411776">A JPEG photograph with EXIF and GPS data</file>
+</dir>
+  </tam-fs>
+  <tam-cmd match="exiftool -G1 -s holiday.jpg | sed -n '1,12p'" hint="The -G1 flag shows which metadata family each field came from."><out>[EXIF]  Make                            : ExampleCam
+[EXIF]  Model                           : ExampleCam X100
+[EXIF]  DateTimeOriginal                : 2026:07:14 16:22:03
+[EXIF]  GPSLatitude                     : 51 deg 30' 12.40&quot; N
+[EXIF]  GPSLongitude                    : 0 deg 7' 40.80&quot; W
+[EXIF]  Software                        : Example Editor 4.2
+[XMP]   CreatorTool                     : Example Editor 4.2
+[XMP]   Rights                          : (c) Alex Example</out></tam-cmd>
+  <tam-cmd match="exiftool -GPSLatitude -GPSLongitude -Model holiday.jpg" hint="Ask for just the sensitive fields."><out>Model                           : ExampleCam X100
+GPS Latitude                    : 51 deg 30' 12.40" N
+GPS Longitude                   : 0 deg 7' 40.80" W</out></tam-cmd>
+  <tam-cmd match="cp holiday.jpg share.jpg" hint="Work on a copy so the original stays intact."><out></out></tam-cmd>
+  <tam-cmd match="exiftool -all= -overwrite_original share.jpg" goal="true" hint="This removes metadata from share.jpg only."><out>    1 image files updated</out></tam-cmd>
+  <tam-cmd match="exiftool -a -G1 share.jpg" hint="A stripped file should report almost nothing."><out>[ExifTool] ExifToolVersion : 12.76
+[File]     FileName        : share.jpg
+[File]     FileSize        : 2378 kB
+[File]     FileType        : JPEG
+[File]     ImageWidth      : 4032
+[File]     ImageHeight     : 3024</out></tam-cmd>
+  <tam-init>Try: exiftool -G1 -s holiday.jpg, then cp holiday.jpg share.jpg, then exiftool -all= -overwrite_original share.jpg</tam-init>
+  <tam-hint after="1">GPSLatitude and GPSLongitude are the fields most likely to reveal a private place.</tam-hint>
+  <tam-hint after="4">Only the copy lost its metadata; the original still has the GPS record.</tam-hint>
+  <tam-fallback>Try exiftool -G1 -s holiday.jpg (or type help).</tam-fallback>
+</tam-sandbox>
+<p>The sandbox shows fixed teaching data. It does not read or change your real files.</p>
+
+<h3>What happened</h3>
+<ol>
+<li>The original carried camera model, capture time, GPS coordinates, editor name and a rights line. That is typical of a phone or camera photo.</li>
+<li>The GPS fields pinpoint a place. Removing them changes no pixels, so the picture looks identical.</li>
+<li>The stripped copy kept its dimensions and file type but lost almost all descriptive fields. That is the trade: less leakage, and also less caption and rights information.</li>
+</ol>
+
+<h3>Try it</h3>
+<p>Choose a photo you are willing to inspect. Run <code>exiftool -G1 -s <var>photo</var></code> and note which families appear. Decide which fields you would keep for a public post and which you would remove. Then copy the file, strip the copy with <code>exiftool -all= -overwrite_original <var>copy</var></code>, and confirm that the picture still opens.</p>
+
+<h3>If it goes wrong</h3>
+<dl>
+<dt><code>exiftool: command not found</code></dt>
+<dd>Install the distribution's <code>perl-image-exiftool</code> package, or use <code>identify -verbose</code> for a smaller subset of fields.</dd>
+<dt>The stripped file will not open</dt>
+<dd>Some tools remove blocks the decoder needs. Keep the original and try a dedicated tool that rewrites the exact format, such as <code>jpegtran -copy none</code> for JPEG.</dd>
+<dt>GPS is gone but a thumbnail remains</dt>
+<dd>Embedded thumbnails can preserve an older view of the scene. Strip or regenerate them as well; a thumbnail is part of the metadata.</dd>
+<dt>A conversion kept the metadata you wanted to remove</dt>
+<dd>Many converters copy metadata by default. Check the output with <code>exiftool</code> rather than assuming the conversion cleaned it.</dd>
+</dl>
+
+<aside class="tamlinux">
+<p>On Tamlinux, <code>tam-open</code> chooses a viewer from the file's MIME type, and the <a href="desktop/apps/media.html">media page</a> covers inspection and conversion. Stripping metadata is a deliberate edit: keep the original and work on a copy.</p>
+</aside>
+
+<section class="quiz"><h3>Check yourself</h3>
+<p>Decide your answer before you reveal it.</p>
+<details class="q"><summary><i>Why can a photo still reveal its location after the GPS fields are removed?</i></summary><p>Other clues can remain: an embedded thumbnail, a caption or keyword, a reflected landmark in the scene, or a file name. Removing GPS is one step, not a guarantee of anonymity.</p></details>
+<details class="q"><summary><i>Why is "strip all metadata" not always the right choice?</i></summary><p>It also removes the color profile, the copyright notice, the caption and any provenance record. A stripped image can render with shifted colors and lose attribution. Decide field by field when those matter.</p></details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>Metadata families, storage and trust</h2>
+
+<h3>Reference</h3>
+<table>
+<tr><th>Family</th><th>Typical content</th><th>Common storage</th></tr>
+<tr><td><a href="glossary/e/exif.html">EXIF</a></td><td>Camera, exposure, time, orientation, GPS, thumbnail</td><td>JPEG APP1, PNG <code>eXIf</code>, TIFF tags, ISO BMFF items</td></tr>
+<tr><td><a href="glossary/x/xmp.html">XMP</a></td><td>Caption, keywords, rights, rating, edit history</td><td>JPEG APP1, PNG <code>iTXt</code>, sidecar, ISO BMFF</td></tr>
+<tr><td>IPTC IIM and IPTC Core</td><td>Captions, bylines, credit and rights</td><td>JPEG APP13, mapped into XMP</td></tr>
+<tr><td><a href="glossary/c/color-profile.html">ICC profile</a></td><td>Color transform for the samples</td><td>PNG <code>iCCP</code>, JPEG APP2, TIFF tag 34675</td></tr>
+<tr><td><a href="glossary/p/provenance.html">Provenance</a></td><td>Origin assertions and edit actions</td><td>C2PA manifest in JPEG, PNG, ISO BMFF and others</td></tr>
+<tr><td>Thumbnail</td><td>Small preview, sometimes pre-edit</td><td>EXIF IFD1, container-specific blocks</td></tr>
+</table>
+
+<h3>How it works</h3>
+<p>EXIF is a TIFF-style structure with typed tags, offsets and byte order declared in its header <cite data-ref="exif-spec"><a href="bibliography/exif-spec.html">Exif 3.0</a></cite>. It may contain IFD0, an Exif sub-IFD, a GPS sub-IFD and a thumbnail IFD. XMP is an RDF graph serialized as XML, with namespaces for Dublin Core, IPTC, Photoshop and camera properties. The two can describe the same fact differently, and after an edit one may be updated while the other is not, so a reader needs a precedence policy.</p>
+<p>Embedded metadata is not covered by the image's pixel data. A tool can rewrite or remove it without touching the samples, and a tool can also copy it into a new file by default. Conversion, cropping and resizing are therefore metadata events as well as pixel events. Color profiles are a special case: removing the profile can change how the picture looks even though the samples are unchanged <cite data-ref="icc-spec"><a href="bibliography/icc-spec.html">ICC.1:2022</a></cite>.</p>
+<p>Provenance is separate from ordinary metadata. A C2PA manifest carries signed assertions about origin and edits, bound to the asset by a hard binding such as a hash <cite data-ref="c2pa-spec"><a href="bibliography/c2pa-spec.html">C2PA specification</a></cite>. It can show that a claim was made by a particular signer and that the asset has not changed since signing. It cannot prove that the scene was real, that the signer was honest, or that an unsigned copy is fake.</p>
+
+<h3>Programs</h3>
+<table>
+<tr><th>Job</th><th>Programs</th><th>What to use them for</th></tr>
+<tr><td>Read everything</td><td><code>exiftool</code>, <code>exiv2</code>, <code>identify -verbose</code>, <code>mediainfo</code></td><td>List fields by family and show raw values.</td></tr>
+<tr><td>Remove selectively</td><td><code>exiftool -TAG=</code>, <code>exiv2 rm</code>, format-specific writers</td><td>Drop one field or family while keeping others.</td></tr>
+<tr><td>Remove everything</td><td><code>exiftool -all=</code>, <code>jpegtran -copy none</code>, <code>oxipng --strip all</code></td><td>Produce a clean copy for publication.</td></tr>
+<tr><td>Preserve or add</td><td><code>exiftool</code>, <code>exiv2</code>, XMP toolkits</td><td>Keep rights and captions, or write new ones.</td></tr>
+<tr><td>Verify provenance</td><td>C2PA tooling, <code>c2patool</code></td><td>Read and validate signed manifests.</td></tr>
+<tr><td>Sanitize documents</td><td><code>mat2</code>, office export filters</td><td>Clean metadata from documents and media before sharing.</td></tr>
+</table>
+
+<h3>Algorithms</h3>
+<ul>
+<li><strong>Tag parsing.</strong> Walk typed tag directories, resolve offsets, and reject counts or lengths that exceed the file.</li>
+<li><strong>Namespace resolution.</strong> Match XML namespaces and property paths in XMP rather than guessing from local names.</li>
+<li><strong>Precedence and merging.</strong> Decide which family wins when EXIF, XMP and container fields disagree, and whether to rewrite or drop duplicates.</li>
+<li><strong>Selective rewriting.</strong> Rebuild the container around the payload instead of editing bytes in place, so lengths and checksums stay correct.</li>
+<li><strong>Hash binding.</strong> Bind a provenance manifest to the exact asset bytes, often with a cryptographic hash and a signed claim.</li>
+<li><strong>Privacy analysis.</strong> Flag location, device identifiers, timestamps, authorship and embedded previews that may reveal more than intended.</li>
+</ul>
+
+<h3>Advanced usage</h3>
+<pre data-risk="read-only">exiftool -G1 -s -a photo.jpg | sed -n '1,40p'
+exiftool -GPS:all -Model -SerialNumber photo.jpg
+exiftool -all= -o clean.jpg photo.jpg
+jpegtran -copy none -optimize photo.jpg &gt; clean.jpg
+exiftool -XMP:all -b photo.jpg | sed -n '1,20p'</pre>
+<p>The first command lists fields with their family. The second asks only for location and device identity. The third writes a stripped copy without touching the original. The fourth removes metadata while re-encoding JPEG entropy data losslessly. The fifth prints the raw XMP packet, which is often more revealing than the summarized tags.</p>
+
+<h3>Edge cases</h3>
+<ul>
+<li>Metadata can be duplicated across EXIF, XMP and container fields; removing one copy may leave another.</li>
+<li>An embedded thumbnail can show an earlier crop, a different frame, or the original orientation.</li>
+<li>Stripping the ICC profile can shift colors. Strip it only when the samples are already in the assumed space.</li>
+<li>Some editors write metadata lazily or keep it in a sidecar, so the exported file may differ from what the editor shows.</li>
+<li>A C2PA manifest proves a signed claim, not truth. Removing it can be legitimate, and its absence is not evidence of tampering.</li>
+<li>Re-saving can normalize or discard unknown blocks, which changes reproducibility even when the pixels match.</li>
+</ul>
+
+<section class="quiz"><h3>Check yourself</h3>
+<details class="q open"><summary><i>Why is EXIF GPS a different kind of risk from a visible landmark in the photo?</i></summary><p>GPS is precise, machine-readable and easy to aggregate across many files, even when the scene itself is generic. A landmark is a visible clue that a human must interpret. The metadata turns an ordinary photo into a location record.</p></details>
+<details class="q open"><summary><i>A signed C2PA manifest validates on a file. What has actually been established?</i></summary><p>That the manifest was signed by the holder of a particular key and that the bound asset matches the signed claim. It does not establish that the depicted event occurred or that the signer told the truth; those are trust questions outside the signature.</p></details>
+</section>
+
+<h3>Sources</h3>
+<p><cite data-ref="exif-spec"><a href="bibliography/exif-spec.html">CIPA, Exif 3.0</a></cite>; <cite data-ref="icc-spec"><a href="bibliography/icc-spec.html">ICC.1:2022</a></cite>; <cite data-ref="c2pa-spec"><a href="bibliography/c2pa-spec.html">C2PA specification</a></cite>; <cite data-ref="png-spec"><a href="bibliography/png-spec.html">W3C PNG Specification</a></cite>.</p>
+</section>
+
+<h2>Where next</h2>
+<ul>
+<li><a href="desktop/graphics/compression-and-quality.html">Compression and quality</a> — return to the size and fidelity trade.</li>
+<li><a href="desktop/graphics/index.html">Graphics and image files</a> — return to the series hub.</li>
+<li><a href="paths/graphics-foundations.html">From pixels to picture files</a> — read the foundations in order.</li>
+</ul>
+</body></html>

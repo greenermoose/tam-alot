@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html><head>
+<title>Huffman coding</title>
+<meta name="topic" content="glossary-huffman-coding">
+<meta name="summary" content="Huffman coding: A lossless code that gives frequent symbols short bit patterns, used inside DEFLATE, JPEG and many other formats.">
+<meta name="keywords" content="glossary-huffman-coding, Huffman coding, entropy coding, prefix code, DEFLATE, JPEG">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="glossary">
+<meta name="parent" content="glossary/h/index.html">
+<meta name="kind" content="glossary">
+<meta name="skills" content="">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A–Z</a> / <a href="glossary/h/index.html">Terms beginning with H</a> / Huffman coding</p></nav>
+
+<p>Huffman coding assigns short binary codes to common symbols and longer codes to rare ones, so the total number of bits falls without losing information.</p>
+<section data-level="novice"><p>Huffman coding is like Morse code: the letter E, which appears often, is a single dot, while rare letters take longer. A decoder can tell where one code ends and the next begins because no code is the beginning of another. It does not change the picture; it only writes the same information in fewer bits.</p></section>
+<section data-level="learner"><p>An encoder counts how often each symbol occurs, then builds a tree so frequent symbols sit near the root. The path to each leaf is its code. DEFLATE uses Huffman coding on top of LZ77 matches <cite data-ref="deflate-rfc1951"><a href="bibliography/deflate-rfc1951.html">RFC 1951</a></cite>, and JPEG uses it for coefficient symbols <cite data-ref="jpeg-t81"><a href="bibliography/jpeg-t81.html">ITU-T T.81</a></cite>. Huffman codes are prefix-free, which makes decoding a simple walk down the tree.</p><details class="q"><summary><i>Why must no Huffman code be a prefix of another?</i></summary><p>If one code were the start of another, the decoder could not tell where the shorter code ends. The prefix-free property makes the bitstream unambiguous.</p></details></section>
+<section data-level="expert"><p>Huffman's algorithm repeatedly merges the two least frequent nodes to build an optimal prefix code for a known symbol distribution. The code length for a symbol with probability p is close to -log2(p), with integer-length overhead up to one bit per symbol. Practical formats transmit the code lengths and derive canonical codes, so only the lengths are needed. JPEG restricts codes to 16 bits and uses separate tables per scan; DEFLATE builds dynamic trees per block or uses fixed trees. Arithmetic and range coding avoid the integer-length loss and are used by newer codecs, at the cost of more complex decoding.</p></section>
+<p><a href="glossary/index.html">All glossary terms</a>; <a href="bibliography/index.html">reference sources</a>.</p>
+</body></html>

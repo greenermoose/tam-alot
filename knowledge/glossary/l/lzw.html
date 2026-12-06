@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html><head>
+<title>LZW (Lempel-Ziv-Welch)</title>
+<meta name="topic" content="glossary-lzw">
+<meta name="summary" content="LZW (Lempel-Ziv-Welch): A lossless dictionary compression method used by GIF, TIFF and some PDF streams.">
+<meta name="keywords" content="glossary-lzw, LZW, Lempel-Ziv-Welch, dictionary compression, GIF, TIFF, lossless">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="glossary">
+<meta name="parent" content="glossary/l/index.html">
+<meta name="kind" content="glossary">
+<meta name="skills" content="">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A–Z</a> / <a href="glossary/l/index.html">Terms beginning with L</a> / LZW (Lempel-Ziv-Welch)</p></nav>
+
+<p>LZW is a lossless compression method that builds a dictionary of repeated byte sequences and replaces each sequence with a short code.</p>
+<section data-level="novice"><p>LZW is like inventing shorthand as you write. The first time a word appears you spell it out; after that you give it a short symbol. When the same pattern appears again and again, the file gets smaller without losing anything. GIF images and many TIFF scans use this method.</p></section>
+<section data-level="learner"><p>LZW starts with a table of all single-byte values and adds a new entry whenever it sees a sequence it has not recorded. The encoder emits codes for the longest match it knows, and the decoder rebuilds the same table as it goes, so no table needs to be stored. GIF uses variable-width codes that grow as the table fills; TIFF uses a related variant with an early-change rule. The method is fast and simple but usually compresses less than DEFLATE or modern codecs.</p><details class="q"><summary><i>Why does the decoder not need the dictionary stored in the file?</i></summary><p>The decoder builds the table with the same rule the encoder used, adding entries as it reads codes. Both sides stay in step, so only the codes need to be stored.</p></details></section>
+<section data-level="expert"><p>LZW is a variant of LZ78: it parses input into a growing phrase dictionary indexed by integer codes and emits one code per phrase. The decoder must handle the special case where a code refers to the entry it is about to create. Code width increases when the table reaches 2^n entries; GIF sends a clear code to reset, while TIFF uses an early-change convention that increments width one code sooner. The classic Unisys patent on LZW expired in 2003–2004, which is why GIF and TIFF-LZW are freely implementable today. Decompression must bound output size to resist crafted inputs.</p></section>
+<p><a href="glossary/index.html">All glossary terms</a>; <a href="bibliography/index.html">reference sources</a>.</p>
+</body></html>
