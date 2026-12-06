@@ -27,44 +27,21 @@ local proc = require("proc")
 local re = require("re")
 local json = require("json")
 local cli = require("cli")
+local constants = require("dev.constants")
 
 local C = posix.C
 
 local M = {}
 
-M.GENERATED_EXACT = {
-    ["knowledge/index.tsv"] = true,
-    ["knowledge/index.json"] = true,
-    ["knowledge/index.parents.tsv"] = true,
-    ["knowledge/index.kinds.tsv"] = true,
-    ["knowledge/index.skills.tsv"] = true,
-    ["knowledge/index.paths.tsv"] = true,
-    ["knowledge/index.search.tsv"] = true,
-    ["knowledge/index.anchors.tsv"] = true,
-    ["knowledge/coverage.json"] = true,
-    ["knowledge/component-coverage.json"] = true,
-    ["knowledge/.build_id"] = true,
-}
-
-M.INDEX_PATHS = {
-    "knowledge/index.tsv",
-    "knowledge/index.json",
-    "knowledge/index.parents.tsv",
-    "knowledge/index.kinds.tsv",
-    "knowledge/index.skills.tsv",
-    "knowledge/index.paths.tsv",
-    "knowledge/index.search.tsv",
-    "knowledge/index.anchors.tsv",
-    "knowledge/coverage.json",
-    "knowledge/component-coverage.json",
-}
-
-M.CATEGORIES = {
-    "you edit",
-    "script edits",
-    "generated, never edit",
-    "history, read-only",
-}
+M.GENERATED_EXACT = constants.GENERATED_EXACT
+M.INDEX_PATHS = constants.INDEX_PATHS
+M.CATEGORIES = constants.CATEGORIES
+M.PAGE_CHECKS = constants.PAGE_CHECKS
+M.RECIPE_RE = constants.RECIPE_RE
+M.TIMED_RECIPE_RE = constants.TIMED_RECIPE_RE
+M.PAGE_ONLY_OTHER = constants.PAGE_ONLY_OTHER
+local MIN_TAM_VERSION = constants.MIN_TAM_VERSION
+local NETWORK_GIT_CMDS = constants.NETWORK_GIT_CMDS
 
 M.WORK_SECONDS = 0.0
 M.NETWORK_SECONDS = 0.0
@@ -183,9 +160,6 @@ local function which(name, path_str)
     end
     return nil
 end
-
--- Minimum required tam command version for corpus checks
-local MIN_TAM_VERSION = { 0, 79, 0 }
 
 -- Parse version string X.Y.Z into {major, minor, patch}
 local function parse_version(ver_str)
@@ -371,8 +345,6 @@ function M.read_answer(message)
     end
     return line
 end
-
-local NETWORK_GIT_CMDS = { push = true, fetch = true, ["ls-remote"] = true }
 
 function M.run_git(root, ...)
     local raw_args = { ... }
@@ -1215,27 +1187,6 @@ function M.step_versions(root, changes, claim_state, dry_run, today)
 
     return result
 end
-
--- ---------------------------------------------------------------------------
--- 5. Build and test (corpus-check)
--- ---------------------------------------------------------------------------
-
-M.PAGE_CHECKS = {
-    "tools/corpus_pipeline.lua check",
-    "tools/corpus_pipeline.py check",
-    "tools/build-index.lua",
-    "tools/build-index.py",
-    "tools/lint-corpus.lua",
-    "tools/lint-corpus.py",
-    "tests/test_lint_corpus.lua",
-    "tests/test_lint_corpus.py",
-    "tests/test_build_index.lua",
-    "tests/test_build_index.py",
-    "tests/guide.sh",
-}
-M.RECIPE_RE = re.compile("^(tests/\\S+|luajit |python3 |TAM_TEST_SKIP_OLLAMA=)")
-M.TIMED_RECIPE_RE = re.compile("^==> \\[start\\] [^:]+: (.+)$")
-M.PAGE_ONLY_OTHER = { ["ROADMAP.md"] = true }
 
 function M.failing_check(output)
     local last = nil
