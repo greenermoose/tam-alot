@@ -1,0 +1,59 @@
+W14 AGENT ONBOARDING AND A TAM-ALOT LINTER
+
+Date: 2026-12-06
+AI harness: Claude Code 2.1.337
+AI model: claude-opus-5-5
+Commits: 13a00ba
+
+GUIDANCE
+
+  Fred: "We have asked an AI agent to write pages to add to the
+  knowledge corpus in tam-alot. Here is a transcript of their thought
+  process that shows how some things about the knowledge corpus are
+  surprising or difficult to learn. Consider what can be done in the
+  tam-alot repo to help agents get going productively faster with less
+  uncertainty."
+
+  Fred chose docs plus a drift check, and a corrected full copy of the
+  authoring guide rather than a pointer to tam-bud's.
+
+  Fred: "There should be a linter in tam-alot as well. I don't want
+  agents thinking they have to use the tam-bud linter."
+
+  Fred: "The pedagogy rule is every page has text for a general
+  audience, and then may have novice, learner, and expert sections to
+  provide progressively more difficult and detailed explanations of the
+  material."
+
+DONE
+
+  - AGENTS.md answers each doubt in the transcript: volume split and
+    page ownership, root-relative hrefs, cross-volume manifests, claim
+    identity, which checks to run, the shared version series (make
+    update DRY_RUN=1 prints the next number), templates, records.
+  - docs/corpus-authoring.md, corpus-audit.md, style-audit.md,
+    corpus-pedagogy.md and the templates: every .py tool, make
+    corpus-and-test, build/tam, AI_PROVENANCE.md and committed-index
+    instruction replaced with tam-alot's commands or a tam-bud/ path.
+    Fred's level rule replaces "every content page must provide three
+    sections" and the conflicting pattern text.
+  - make lint: verbatim engine copy plus rules.json snapshot, synced by
+    tools/lint/sync.lua. Trial and final runs: 0 findings on all pages,
+    including the in-progress graphics pages. Works with no tam-bud or
+    libtam present (checked in a scratch export).
+  - check-repo: doc_refs drift check (59 stale references found and
+    fixed); lint-copy freshness warning with --bud.
+  - Tests: tests/test_lint.lua, tests/test_doc_refs.lua. make check
+    passes; make corpus-check passes on a clean export (2080 pages).
+
+FAILED
+
+  - Standalone Volume 1 build (make corpus-check BUD=) fails with about
+    2,460 errors before and after this change; not caused here and not
+    fixed. Recorded in WHATNOW NEXT 1.
+
+HANDOFF
+
+  - Fred to review AGENTS.md and 0.152.2.
+  - WHATNOW NEXT lists the standalone build, tam-bud's own stale
+    authoring guide, assembler drift and 16 pages with retired levels.
