@@ -50,7 +50,9 @@ function M.main(arg, script_dir)
             return
         end
 
-        claim.step_claim(root, changes.paths, claim_state)
+        if not dry_run then
+            claim.step_claim(root, changes.paths, claim_state)
+        end
 
         local version_info = version.step_versions(root, changes, claim_state, dry_run, os.date("%Y-%m-%d"))
         if dry_run then return end
