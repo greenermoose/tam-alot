@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html><head>
+<title>Layered project formats</title>
+<meta name="kind" content="tutorial">
+<meta name="skills" content="graphics.novice,graphics.learner,graphics.expert">
+<meta name="topic" content="layered-project-formats">
+<meta name="summary" content="How PSD, XCF, ORA and KRA keep layers, masks and edits, why they are not delivery formats, and how compositing works.">
+<meta name="keywords" content="PSD, XCF, ORA, KRA, layers, masks, blend modes, smart objects, Photoshop, GIMP, Krita, OpenRaster">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="desktop">
+<meta name="parent" content="desktop/graphics/index.html">
+<meta name="prereqs" content="png">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="desktop/index.html">Desktop and applications</a> / <a href="desktop/graphics/index.html">Graphics and image files</a> / Layered project formats</p></nav>
+
+<p>A photograph or a finished image is one picture. A design in progress is many: text on one layer, a logo on another, a mask that hides part of a third, an adjustment layer that changes the colors beneath. Layered project formats keep all of that, which makes them indispensable for editing and unsuitable for delivery.</p>
+
+<section data-level="novice">
+<h2>The editable master behind the picture</h2>
+
+<h3>What this is</h3>
+<p>A layered project file stores separate <dfn><a href="glossary/l/layer.html">layers</a></dfn> that combine into the visible image. A layer can hold pixels, text, a shape or an adjustment. <dfn><a href="glossary/m/mask.html">Masks</a></dfn> hide parts of a layer without deleting them, and <dfn><a href="glossary/b/blend-mode.html">blend modes</a></dfn> decide how layers mix. Common formats are <dfn><a href="glossary/p/psd.html">PSD</a></dfn> from Photoshop, <dfn><a href="glossary/x/xcf.html">XCF</a></dfn> from GIMP, <dfn><a href="glossary/k/kra.html">KRA</a></dfn> from Krita and <dfn><a href="glossary/o/ora.html">ORA</a></dfn>, an open format.</p>
+<p>When you export a JPEG or PNG, the layers are flattened into one image. The project file remains the master if you need to change the text, move an object or adjust a color later.</p>
+
+<h3>Why it matters</h3>
+<p>Without a layered master, every small change means starting over or editing pixels destructively. With one, a client can ask for a different headline and you change one text layer. The cost is size, complexity and compatibility: a PSD may be hundreds of megabytes, and not every program reads every feature.</p>
+
+<h3>How to think about it</h3>
+<p>Think of a stack of transparent sheets on a light table. Each sheet holds one part of the artwork, and you can slide, hide or recolor a sheet without repainting the others. The final picture is what you see when all the sheets are stacked. A flattened export is a photograph of that stack.</p>
+
+<h3>New words</h3>
+<dl>
+<dt>Layer</dt>
+<dd>One separately editable element of an image.</dd>
+<dt>Mask</dt>
+<dd>A grayscale map that controls where a layer is visible.</dd>
+<dt>Blend mode</dt>
+<dd>A rule for combining a layer with the layers below.</dd>
+<dt>Flatten</dt>
+<dd>Combine all layers into one image.</dd>
+<dt>Smart object</dt>
+<dd>An embedded, re-editable source inside a project file.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Inspect a layered file and export a flat copy</h2>
+<p><strong>Goal:</strong> you will list an ORA file's contents, confirm that it holds separate layers, and export a flattened PNG without touching the master.</p>
+
+<h3>Worked example</h3>
+<tam-sandbox
+  title="Try it: open a layered project and flatten a copy"
+  prompt="alex@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="plain"
+  goal="See the layers inside and export a flat image">
+  <tam-fs>
+<dir name="/home/alex">
+  <file name="poster.ora" size="4827136">An OpenRaster poster with background, photo, headline and logo layers</file>
+  <file name="poster.psd" size="24117248">The same poster as a Photoshop document</file>
+</dir>
+  </tam-fs>
+  <tam-cmd match="file poster.ora poster.psd" hint="ORA is a ZIP container; PSD has its own signature."><out>poster.ora: OpenRaster image, ZIP archive
+poster.psd: Adobe Photoshop Document, 3000 x 4000, 8-bit, RGB</out></tam-cmd>
+  <tam-cmd match="unzip -l poster.ora" hint="The archive holds a merged preview and one PNG per layer."><out>Archive:  poster.ora
+  Length      Date    Time    Name
+---------  ---------- -----   ----
+       16  2026-07-13 10:02   mimetype
+     2841  2026-07-13 10:02   stack.xml
+   982734  2026-07-13 10:02   mergedimage.png
+    18234  2026-07-13 10:02   thumbnail.png
+  1827364  2026-07-13 10:02   data/background.png
+  1643821  2026-07-13 10:02   data/photo.png
+    92341  2026-07-13 10:02   data/headline.png
+   182340  2026-07-13 10:02   data/logo.png
+---------                     -------
+  4827136                     8 files</out></tam-cmd>
+  <tam-cmd match="sed -n '1,12p' stack.xml" hint="stack.xml records layer order, names, opacity and blend modes."><out>&lt;image version="0.0.3" w="3000" h="4000"&gt;
+  &lt;stack&gt;
+    &lt;layer name="background" src="data/background.png" x="0" y="0"/&gt;
+    &lt;layer name="photo" src="data/photo.png" x="0" y="0" opacity="0.9"/&gt;
+    &lt;layer name="headline" src="data/headline.png" x="240" y="320"/&gt;
+    &lt;layer name="logo" src="data/logo.png" x="2400" y="3600"/&gt;
+  &lt;/stack&gt;
+&lt;/image&gt;</out></tam-cmd>
+  <tam-cmd match="magick poster.psd -flatten poster-flat.png" goal="true" hint="This composites the PSD layers into a new PNG and leaves the PSD untouched."><out></out></tam-cmd>
+  <tam-init>Try: file poster.ora poster.psd, then unzip -l poster.ora, then sed -n '1,12p' stack.xml</tam-init>
+  <tam-hint after="1">ORA is a ZIP of PNG layers plus metadata; that is why it is easy to inspect.</tam-hint>
+  <tam-hint after="2">The stack order runs bottom to top, and opacity is recorded per layer.</tam-hint>
+  <tam-fallback>Try unzip -l poster.ora (or type help).</tam-fallback>
+</tam-sandbox>
+<p>The sandbox shows fixed teaching data. It does not read or change your real files.</p>
+
+<h3>What happened</h3>
+<ol>
+<li>The ORA file was a ZIP archive containing a merged preview, a thumbnail, a layer stack description and one PNG per layer.</li>
+<li>The stack recorded names, positions, opacity and order, but the pixel data stayed separate and editable.</li>
+<li>The PSD flattened to a PNG became a single image. The project file kept its layers and remains the master.</li>
+</ol>
+
+<h3>Try it</h3>
+<p>Open an ORA or KRA with <code>unzip -l</code> and read its stack or document XML. Make a small change in a layered editor, save, and confirm that only one layer file changed. Export a flat PNG and compare it with the merged preview. If you use PSD, run <code>exiftool <var>file</var>.psd</code> and note the dimensions, depth and color mode.</p>
+
+<h3>If it goes wrong</h3>
+<dl>
+<dt>Another program opens the file but loses text or effects</dt>
+<dd>Project formats are application-specific. Text, smart objects, adjustment layers and filters may not survive conversion. Keep the original and export a flat copy for the other program.</dd>
+<dt>The file is huge</dt>
+<dd>Layers, masks, undo data and embedded sources add up. Flatten or discard hidden layers in a copy, and keep the full master archived.</dd>
+<dt>Colors shift after export</dt>
+<dd>The project may use a wide-gamut profile that the export did not convert. Assign the intended output profile explicitly.</dd>
+<dt>An ORA opens with wrong layer order</dt>
+<dd>The stack is ordered bottom to top in the XML. A reader that reverses it will place the background on top.</dd>
+</dl>
+
+<aside class="tamlinux">
+<p>On Tamlinux, layered files open in GIMP or Krita rather than the simple image viewer; <code>tam-open</code> routes by MIME type. The <a href="desktop/apps/media.html">media page</a> covers imaging applications.</p>
+</aside>
+
+<section class="quiz"><h3>Check yourself</h3>
+<p>Decide your answer before you reveal it.</p>
+<details class="q"><summary><i>Why is a PSD a poor choice for sending a finished image to a client?</i></summary><p>It is large, application-specific and may contain hidden layers or private data. A flattened PNG or JPEG is smaller, displays everywhere and shows exactly what was intended.</p></details>
+<details class="q"><summary><i>Why does an ORA file contain a merged preview as well as layers?</i></summary><p>Programs that cannot read the full layer stack can still show the merged image. It also gives a quick thumbnail without compositing every layer.</p></details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>Layer records, compositing and container tricks</h2>
+
+<h3>Reference</h3>
+<table>
+<tr><th>Format</th><th>Structure</th></tr>
+<tr><td>PSD/PSB</td><td><code>8BPS</code> signature, version 1 or 2, channels, dimensions, depth, color mode, color data, image resources, layer and mask info, image data</td></tr>
+<tr><td>PSD compression</td><td>Raw, RLE, ZIP and ZIP with prediction per channel</td></tr>
+<tr><td>PSD layer record</td><td>Bounds, channel count, blend mode, opacity, clipping, flags, mask and additional info blocks</td></tr>
+<tr><td>XCF</td><td><code>gimp xcf</code> header, version, dimensions, base type, properties, layer hierarchy, tiles</td></tr>
+<tr><td>ORA</td><td>ZIP with <code>mimetype</code>, <code>stack.xml</code>, <code>mergedimage.png</code>, <code>thumbnail.png</code>, <code>data/*.png</code></td></tr>
+<tr><td>KRA</td><td>ZIP with <code>maindoc.xml</code>, <code>mergedimage.png</code>, <code>preview.png</code>, layer PNGs</td></tr>
+<tr><td>AI</td><td>PDF-compatible content plus private Illustrator data</td></tr>
+<tr><td>Blend modes</td><td>Normal, multiply, screen, overlay, soft light, color dodge and others</td></tr>
+</table>
+
+<h3>How it works</h3>
+<p>A PSD begins with the <code>8BPS</code> signature, a version word, reserved bytes, the channel count, height, width, bit depth and color mode. After the color mode data and image resources comes the layer and mask information, then the flattened image data. Each layer record gives a rectangle, channel count, blend mode key, opacity, clipping and flags, followed by channel data compressed with raw, RLE or ZIP. Additional layer information blocks carry names, masks, adjustment data, smart objects and metadata. PSB uses 64-bit lengths for very large documents.</p>
+<p>The OpenRaster format is deliberately simple: a ZIP archive whose first entry is an uncompressed <code>mimetype</code> file containing <code>image/openraster</code>, then <code>stack.xml</code> describing the layer tree, then a merged image, thumbnail and PNG layer data. Because the payload is ordinary PNG, any ZIP and image tool can inspect it. Krita's KRA follows the same zip-of-layers idea with its own XML. XCF is a binary format with a property list, a hierarchy of layers and channels, and tiled pixel data, which is why GIMP-specific features travel with it.</p>
+<p>Compositing is a sequence of blend operations. For normal alpha blending, the source is composited over the destination with premultiplied alpha. Other modes compute a blended color and then mix by opacity. Masks multiply the layer's alpha; clipping layers restrict a layer to the alpha of the layer below; groups can have their own opacity and blend mode and may isolate or pass through. Adjustment layers modify the accumulated result rather than storing pixels. Color management must decide whether blending happens in the document's working space or in linear light, which changes results for partially transparent edges and bright colors.</p>
+
+<h3>Programs</h3>
+<table>
+<tr><th>Job</th><th>Programs</th><th>What to use them for</th></tr>
+<tr><td>Edit</td><td>Photoshop, GIMP, Krita, Photopea, Affinity Photo</td><td>Create and maintain layered masters.</td></tr>
+<tr><td>Inspect</td><td><code>file</code>, <code>unzip</code>, <code>exiftool</code>, PSD parsers</td><td>Read headers, layer lists and metadata.</td></tr>
+<tr><td>Flatten and convert</td><td>ImageMagick, GIMP batch, Krita batch, <code>psd-tools</code></td><td>Export flat PNG, JPEG or TIFF copies.</td></tr>
+<tr><td>Interchange</td><td>ORA, TIFF with layers, PDF with layers</td><td>Move editable work between applications.</td></tr>
+<tr><td>Libraries</td><td>libpsd, <code>psd-tools</code>, GIMP libraries, Krita libraries</td><td>Read layers in scripts and services.</td></tr>
+</table>
+
+<h3>Algorithms</h3>
+<ul>
+<li><strong>Layer compositing.</strong> Apply blend mode, opacity, mask and clipping in stack order.</li>
+<li><strong>Premultiplied alpha.</strong> Composite without dark fringes at transparent edges.</li>
+<li><strong>Mask evaluation.</strong> Multiply layer alpha by mask values, with feathering and density.</li>
+<li><strong>Channel decompression.</strong> Decode RLE, ZIP and predicted ZIP data per channel.</li>
+<li><strong>Tile management.</strong> Read and write XCF or PSD tiles without loading the whole image.</li>
+<li><strong>Smart object rendering.</strong> Rasterize an embedded source at the transformed size.</li>
+<li><strong>Color-managed blending.</strong> Convert to a working space before compositing and back for output.</li>
+</ul>
+
+<h3>Advanced usage</h3>
+<pre data-risk="read-only">file poster.psd
+exiftool poster.psd | sed -n '1,25p'
+unzip -l poster.ora
+unzip -p poster.ora stack.xml | sed -n '1,20p'
+magick poster.psd -flatten poster-flat.png
+gimp -i -b '(let* ((image (car (gimp-file-load RUN-NONINTERACTIVE "poster.psd" "poster.psd")))) (gimp-image-flatten image) (gimp-file-overwrite RUN-NONINTERACTIVE image "poster-flat.png" "poster-flat.png"))' -b '(gimp-quit 0)'</pre>
+<p>The first three inspect. The fourth prints the layer stack. The fifth flattens with ImageMagick. The sixth batch-flattens with GIMP for better fidelity to GIMP's own compositing.</p>
+
+<h3>Edge cases</h3>
+<ul>
+<li>PSD features such as smart objects, layer styles and adjustment layers are often lost in other editors.</li>
+<li>A PSD can contain a merged image that differs from the live layer composite.</li>
+<li>Some readers ignore clipping masks and group opacity, producing a different result.</li>
+<li>16-bit and 32-bit documents may be reduced to 8-bit on export.</li>
+<li>ORA and KRA are ZIP files; a corrupted archive can sometimes be repaired by extracting intact entries.</li>
+<li>AI files may be pure PDF with no editable vector data if saved without compatibility.</li>
+<li>Large PSB documents exceed the limits of many libraries.</li>
+</ul>
+
+<section class="quiz"><h3>Check yourself</h3>
+<details class="q open"><summary><i>Why can two programs composite the same PSD differently?</i></summary><p>Blend modes, clipping, group isolation, mask density and color space are specified differently across implementations, and some features are proprietary. A program that ignores or approximates them produces a different result from the same layer stack.</p></details>
+<details class="q open"><summary><i>Why is OpenRaster easier to implement than PSD?</i></summary><p>It is a ZIP of PNG files plus a small XML stack description. There is no proprietary binary layer format, no complex channel compression and no private resource blocks. The trade-off is fewer features.</p></details>
+</section>
+
+<h3>Sources</h3>
+<p><cite data-ref="psd-spec"><a href="bibliography/psd-spec.html">Adobe Photoshop file format</a></cite>; <cite data-ref="openraster-spec"><a href="bibliography/openraster-spec.html">OpenRaster specification</a></cite>; <cite data-ref="icc-spec"><a href="bibliography/icc-spec.html">ICC.1:2022</a></cite>.</p>
+</section>
+
+<h2>Where next</h2>
+<ul>
+<li><a href="desktop/graphics/pdf-eps-and-postscript.html">PDF, EPS and PostScript</a> — a common export target for print.</li>
+<li><a href="desktop/graphics/svg.html">SVG and vector graphics</a> — editable vector content with a different model.</li>
+<li><a href="desktop/graphics/metadata-and-privacy.html">Metadata and privacy</a> — hidden data in project files.</li>
+</ul>
+</body></html>

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html><head>
+<title>JPEG 2000 and archival formats</title>
+<meta name="kind" content="tutorial">
+<meta name="skills" content="graphics.novice,graphics.learner,graphics.expert">
+<meta name="topic" content="jpeg-2000-and-archival">
+<meta name="summary" content="How JPEG 2000 stores images with wavelets and embedded bit-planes, and how archives choose formats that will still open in fifty years.">
+<meta name="keywords" content="JPEG 2000, JP2, wavelet, EBCOT, lossless, DICOM, FITS, PDF/A, archival, cultural heritage">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="desktop">
+<meta name="parent" content="desktop/graphics/index.html">
+<meta name="prereqs" content="tiff">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="desktop/index.html">Desktop and applications</a> / <a href="desktop/graphics/index.html">Graphics and image files</a> / JPEG 2000 and archival formats</p></nav>
+
+<p>JPEG 2000 is a different answer to the problem JPEG solved in 1992. Instead of cutting the picture into small blocks and transforming each one, it describes the image at several scales with a <dfn><a href="glossary/w/wavelet.html">wavelet</a></dfn> transform, then codes the result so that any prefix of the file is a usable, lower-quality image. That structure makes it valuable for archives, medical imaging and maps, where a file may need to be lossless, scalable and long-lived at the same time.</p>
+
+<section data-level="novice">
+<h2>Quality that arrives in layers</h2>
+
+<h3>What this is</h3>
+<p><dfn><a href="glossary/j/jpeg-2000.html">JPEG 2000</a></dfn> is an image format that can store a picture losslessly or with controlled loss. Its files can be decoded progressively: a small part of the file already shows a rough image, and more of the file refines it. It is used for scanned documents, maps, medical images and cultural-heritage collections.</p>
+<p>The family also includes <dfn><a href="glossary/j/jp2.html">JP2</a></dfn>, a wrapper that adds color profiles and metadata, DICOM for medical scans and FITS for astronomy. These are not the same format, but they share the same archival instinct: keep the data exact, describe it fully, and avoid depending on one vendor's program.</p>
+
+<h3>Why it matters</h3>
+<p>If you scan a fragile document, digitize a painting, or receive a medical image, the file may be expected to last for decades. JPEG 2000 can store the full detail without loss, and its layered structure lets a viewer show a preview before the whole file arrives. That combination is why libraries and hospitals adopted it while the web stayed with JPEG.</p>
+
+<h3>How to think about it</h3>
+<p>Think of a map that is printed at several levels of detail. At the coarsest level you see the coastline; each finer layer adds roads, then buildings, then doorways. JPEG 2000 stores the image that way, so a slow connection or a weak device can stop reading early and still show something useful.</p>
+
+<h3>New words</h3>
+<dl>
+<dt><a href="glossary/j/jpeg-2000.html">JPEG 2000</a></dt>
+<dd>The wavelet-based image coding standard and its file family.</dd>
+<dt>Wavelet</dt>
+<dd>A transform that describes an image at multiple scales rather than in fixed blocks.</dd>
+<dt>JP2</dt>
+<dd>The common file wrapper for JPEG 2000 images, with color and metadata boxes.</dd>
+<dt>Lossless</dt>
+<dd>The decoded image is exactly the original, sample for sample.</dd>
+<dt>Archival</dt>
+<dd>Chosen so the content stays readable and complete over a long period.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Make a lossless and a compact copy</h2>
+<p><strong>Goal:</strong> you will encode a TIFF master to lossless and lossy JPEG 2000, read the codestream information, and compare what each copy preserves.</p>
+
+<h3>Worked example</h3>
+<tam-sandbox
+  title="Try it: encode JPEG 2000 at two settings"
+  prompt="alex@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="plain"
+  goal="Compare a lossless JP2 with a compressed one">
+  <tam-fs>
+<dir name="/home/alex">
+  <file name="map.tif" size="52428800">A 6000 x 8000 scanned map, 24-bit RGB, uncompressed</file>
+</dir>
+  </tam-fs>
+  <tam-cmd match="opj_compress -i map.tif -o map-lossless.jp2" hint="With no rate or quality option, opj_compress defaults to lossless."><out>Image info: 6000x8000, 3 components, 8 bits
+Tile size: 6000x8000
+Number of resolutions: 6
+Code block size: 64x64
+Reversible transform: yes
+Generated map-lossless.jp2 (18734221 bytes)</out></tam-cmd>
+  <tam-cmd match="opj_compress -i map.tif -o map-20x.jp2 -r 20" hint="-r 20 asks for a 20 to 1 compression ratio, which is lossy."><out>Image info: 6000x8000, 3 components, 8 bits
+Tile size: 6000x8000
+Number of resolutions: 6
+Irreversible transform: yes
+Generated map-20x.jp2 (2621440 bytes)</out></tam-cmd>
+  <tam-cmd match="opj_dump -i map-lossless.jp2" hint="The dump reports transform, progression order and layers."><out>Codestream info:
+  x0=0, y0=0, x1=6000, y1=8000
+  numcomps=3
+  tile: 6000x8000
+  levels=6
+  transform=5-3 reversible
+  progression=LRCP
+  layers=1</out></tam-cmd>
+  <tam-cmd match="opj_decompress -i map-lossless.jp2 -o check.png" goal="true" hint="This decodes a copy for comparison; the JP2 stays as the master."><out>Decoded map-lossless.jp2 to check.png
+6000x8000, 3 components</out></tam-cmd>
+  <tam-init>Try: opj_compress -i map.tif -o map-lossless.jp2, then opj_compress -i map.tif -o map-20x.jp2 -r 20, then opj_dump -i map-lossless.jp2</tam-init>
+  <tam-hint after="1">The reversible transform and a single layer are the marks of a lossless encode.</tam-hint>
+  <tam-hint after="3">The 20 to 1 copy is far smaller, but its transform is irreversible, so detail has been discarded.</tam-hint>
+  <tam-fallback>Try opj_compress -i map.tif -o map-lossless.jp2 (or type help).</tam-fallback>
+</tam-sandbox>
+<p>The sandbox shows fixed teaching data. It does not read or change your real files.</p>
+
+<h3>What happened</h3>
+<ol>
+<li>The lossless encode used a reversible 5-3 wavelet transform and produced a file about 19 MB, roughly a third of the uncompressed TIFF.</li>
+<li>The 20 to 1 encode used an irreversible 9-7 transform and produced 2.6 MB. The difference is discarded detail, not better packing.</li>
+<li><code>opj_dump</code> reported the transform, tile size, resolution levels and progression order, which are the facts you need to describe an archival file.</li>
+</ol>
+
+<h3>Try it</h3>
+<p>Take a TIFF or PNG master and encode it twice with <code>opj_compress</code>: once with no rate option, once with <code>-r 10</code>. Run <code>opj_dump</code> on both and compare the transform, number of layers and file size. Decode each and compare a small crop at 100 percent. Decide which copy you would deposit in an archive and which you would put on a slow connection.</p>
+
+<h3>If it goes wrong</h3>
+<dl>
+<dt><code>opj_compress: command not found</code></dt>
+<dd>Install the distribution's OpenJPEG tools, or use ImageMagick with JPEG 2000 support. Other encoders such as Kakadu or Grok are commercial or separately packaged.</dd>
+<dt>The lossy copy shows smearing around text</dt>
+<dd>Wavelet coding spreads error across scales, so fine text can blur before obvious block artifacts appear. Raise the rate or use lossless for documents.</dd>
+<dt>The file opens in one program and not another</dt>
+<dd>JP2 wrappers and codestream-only <code>.j2k</code> files are different. Check which one you produced and whether the viewer expects the wrapper.</dd>
+<dt>Colors look wrong after decoding</dt>
+<dd>The wrapper may lack a color profile or declare a different color space. Keep the profile from the source or add one with a JP2 tool.</dd>
+</dl>
+
+<aside class="tamlinux">
+<p>On Tamlinux, <code>tam-open</code> routes by MIME type, so JPEG 2000 and JP2 files open only if a supporting library is installed. The <a href="desktop/apps/media.html">media page</a> covers viewers and conversion.</p>
+</aside>
+
+<section class="quiz"><h3>Check yourself</h3>
+<p>Decide your answer before you reveal it.</p>
+<details class="q"><summary><i>Why would an archive choose JPEG 2000 over plain JPEG?</i></summary><p>It can store the image losslessly, describe it at multiple resolutions, and still offer progressive delivery. JPEG's lossy baseline cannot guarantee exact pixels, and its block structure limits scalability.</p></details>
+<details class="q"><summary><i>Why is a smaller JPEG 2000 file not automatically a better archival copy?</i></summary><p>If it used an irreversible transform or a high compression ratio, detail was discarded. An archival master must preserve what the institution decided to keep, which usually means lossless or a documented, accepted loss.</p></details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>Wavelets, EBCOT and the archival contract</h2>
+
+<h3>Reference</h3>
+<table>
+<tr><th>Part or concept</th><th>Meaning</th></tr>
+<tr><td>Codestream (<code>.j2k</code>, <code>.j2c</code>)</td><td>The compressed image data without a wrapper</td></tr>
+<tr><td>JP2 (<code>.jp2</code>)</td><td>ISO box wrapper with color, resolution and metadata</td></tr>
+<tr><td>Tiles</td><td>Independent rectangular regions, each coded separately</td></tr>
+<tr><td>Resolutions and precincts</td><td>Spatial scalability levels and access units</td></tr>
+<tr><td>5-3 reversible transform</td><td>Integer wavelet used for lossless coding</td></tr>
+<tr><td>9-7 irreversible transform</td><td>Float wavelet used for lossy coding</td></tr>
+<tr><td>EBCOT</td><td>Block coding with bit-plane passes and arithmetic coding</td></tr>
+<tr><td>LRCP, RLCP, PCRL, CPRL</td><td>Progression orders controlling what arrives first</td></tr>
+<tr><td>ROI</td><td>Region of interest coded ahead of the rest</td></tr>
+<tr><td>JPIP</td><td>Protocol for interactive browsing of remote JP2 images</td></tr>
+</table>
+
+<h3>How it works</h3>
+<p>A JPEG 2000 encoder optionally tiles the image, applies a multilevel wavelet transform to each tile, and quantizes the subband coefficients <cite data-ref="jpeg2000-spec"><a href="bibliography/jpeg2000-spec.html">ISO/IEC 15444-1</a></cite>. The reversible 5-3 filter maps integers to integers and supports exact reconstruction; the irreversible 9-7 filter uses floating point and is used when loss is allowed. Quantized coefficients are grouped into code blocks, and each block is coded bit-plane by bit-plane with three passes per plane: significance propagation, magnitude refinement and cleanup. The MQ arithmetic coder compresses the resulting symbols.</p>
+<p>The bitstream can be truncated at many points, and each truncation point is a valid lower-quality image. Layers collect coding passes so that a target size or quality is met, and the progression order decides whether resolution, layer, component or position dominates the arrival order. This is why a JP2 can be both lossless and progressively decodable: the lossless information is all present, but a decoder may stop early.</p>
+<p>JP2 adds boxes for the image header, color specification, palette, resolution and XML or UUID metadata, plus optional intellectual-property and rights information. It is the wrapper most archives require because the bare codestream carries no color profile. Related standards cover motion JPEG 2000, JPIP browsing and conformance testing; medical DICOM and geospatial formats reuse the codestream.</p>
+
+<h3>Programs</h3>
+<table>
+<tr><th>Job</th><th>Programs</th><th>What to use them for</th></tr>
+<tr><td>Encode and decode</td><td>OpenJPEG (<code>opj_compress</code>, <code>opj_decompress</code>, <code>opj_dump</code>)</td><td>Free reference implementation and inspection.</td></tr>
+<tr><td>Commercial and high-performance</td><td>Kakadu, Grok, Aware</td><td>Speed, JPIP and production pipelines.</td></tr>
+<tr><td>General imaging</td><td>ImageMagick, GraphicsMagick, libvips, GDAL</td><td>Conversion and geospatial tiling.</td></tr>
+<tr><td>Medical</td><td>DCMTK, dcm4che, Orthanc</td><td>DICOM with JPEG 2000 transfer syntaxes.</td></tr>
+<tr><td>Archival validation</td><td><code>jhove</code>, <code>exiftool</code>, format registries</td><td>Identify, validate and record format details.</td></tr>
+<tr><td>Libraries</td><td>OpenJPEG, Jasper, libvips, GDAL</td><td>Embed codestream support in applications.</td></tr>
+</table>
+
+<h3>Algorithms</h3>
+<ul>
+<li><strong>Discrete wavelet transform.</strong> Recursive low- and high-pass filtering with downsampling, using 5-3 or 9-7 filters.</li>
+<li><strong>Bit-plane coding.</strong> Encode each code block from the most significant plane down, with context-conditioned passes.</li>
+<li><strong>MQ arithmetic coding.</strong> Adaptive binary arithmetic coding of the pass symbols.</li>
+<li><strong>Rate-distortion optimization.</strong> Choose truncation points that minimize distortion for a size budget.</li>
+<li><strong>Progression ordering.</strong> Interleave packets so the desired dimension improves first.</li>
+<li><strong>Region of interest.</strong> Scale or reorder coefficients so a selected area is refined early.</li>
+<li><strong>Tiling and precinct partitioning.</strong> Bound memory and enable random access.</li>
+</ul>
+
+<h3>Advanced usage</h3>
+<pre data-risk="read-only">opj_compress -i map.tif -o map.jp2 -r 20,10,5 -n 6
+opj_compress -i scan.tif -o scan-lossless.jp2 -t 1024,1024
+opj_dump -i map.jp2 | sed -n '1,60p'
+opj_decompress -i map.jp2 -o map.png
+gdal_translate -of JP2OpenJPEG map.tif map-gdal.jp2</pre>
+<p>The first builds three quality layers at decreasing rates. The second tiles a large scan for random access. The third prints the codestream parameters. The fourth decodes a copy. The fifth uses GDAL's JP2 driver for geospatial data.</p>
+
+<h3>Archival practice</h3>
+<p>An archival choice is a promise about the future, not only a file extension. Institutions usually keep an uncompressed or losslessly compressed master, record checksums and technical metadata, and store a simpler access copy. Preferred formats are published by national archives and libraries and often list TIFF, JPEG 2000 and PDF/A, with conditions on color, resolution and compression. A format is only archival if a specification exists, implementations are independent, and validation tools can check conformance.</p>
+<p>DICOM uses JPEG 2000 transfer syntaxes for medical images where lossless or controlled loss is required. FITS remains the standard in astronomy for array data with rich headers. PDF/A restricts PDF features so documents render consistently; it can embed JPEG 2000 images. None of these is a universal answer: the archive states what it accepts, and the depositor documents what was done.</p>
+
+<h3>Edge cases</h3>
+<ul>
+<li>A <code>.jp2</code> may contain a codestream that a tool reads while ignoring the wrapper's color box.</li>
+<li>Lossless JP2 files can still be large; archives often accept that cost for exactness.</li>
+<li>Progression order and layer structure affect perceived quality on slow links, not just size.</li>
+<li>Some encoders write multiple tiles that break compression across boundaries.</li>
+<li>JPEG 2000 support is uneven in browsers and consumer editors; an access copy is still needed.</li>
+<li>Format registries and validator versions change; record which tools and versions were used.</li>
+</ul>
+
+<section class="quiz"><h3>Check yourself</h3>
+<details class="q open"><summary><i>Why does the wavelet transform suit progressive decoding better than JPEG's block DCT?</i></summary><p>The wavelet transform already separates the image into resolution levels, and the bit-plane coder produces embedded, truncatable data. A decoder can stop after any layer and still reconstruct a coherent lower-resolution or lower-quality image. JPEG's blocks are coded as independent units without that natural embedding.</p></details>
+<details class="q open"><summary><i>What makes a format "archival" beyond being lossless?</i></summary><p>An open, published specification; multiple independent implementations; validation tools; documented color and metadata handling; and institutional acceptance. Losslessness preserves pixels, but longevity also depends on the ability to interpret and verify the file later.</p></details>
+</section>
+
+<h3>Sources</h3>
+<p><cite data-ref="jpeg2000-spec"><a href="bibliography/jpeg2000-spec.html">ISO/IEC 15444-1</a></cite>; <cite data-ref="tiff-6"><a href="bibliography/tiff-6.html">Adobe, TIFF 6.0</a></cite>; <cite data-ref="icc-spec"><a href="bibliography/icc-spec.html">ICC.1:2022</a></cite>.</p>
+</section>
+
+<h2>Where next</h2>
+<ul>
+<li><a href="desktop/graphics/tiff.html">TIFF and tagged raster</a> — the other common archival master.</li>
+<li><a href="desktop/graphics/raw-and-hdr.html">Raw files and high dynamic range</a> — sensor data and floating-point images.</li>
+<li><a href="desktop/graphics/metadata-and-privacy.html">Metadata and privacy</a> — the descriptive record that makes an archive usable.</li>
+</ul>
+</body></html>

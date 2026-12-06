@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html><head>
+<title>DDS (DirectDraw Surface)</title>
+<meta name="topic" content="glossary-dds">
+<meta name="summary" content="DDS (DirectDraw Surface): A Microsoft texture container with mip levels and block-compressed pixel formats.">
+<meta name="keywords" content="glossary-dds, DDS, DirectDraw Surface, texture, BC1, BC7, DX10, mipmap">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="glossary">
+<meta name="parent" content="glossary/d/index.html">
+<meta name="kind" content="glossary">
+<meta name="skills" content="">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A–Z</a> / <a href="glossary/d/index.html">Terms beginning with D</a> / DDS (DirectDraw Surface)</p></nav>
+
+<p>DDS is a Microsoft texture container used for DirectX and many game pipelines, storing compressed pixel data and optional mip levels.</p>
+<section data-level="novice"><p>DDS is a texture file for games. It can hold an image already packed in a form the graphics card understands, plus smaller copies for distant views. Older games and modding tools use it heavily.</p></section>
+<section data-level="learner"><p>A DDS file starts with a 124-byte header describing dimensions, mip count, pixel format and flags, sometimes followed by a DX10 header that names the exact format. The pixel data may be uncompressed or block-compressed with BC1 to BC7. DDS files can also store cubemaps and volume textures, and the header carries capability flags for them.</p><details class="q"><summary><i>Why can two DDS files with the same extension need different readers?</i></summary><p>The original header uses FourCC codes for a limited set of formats. Newer formats require the DX10 extension header, and some tools write variants that older readers do not understand.</p></details></section>
+<section data-level="expert"><p>The DDS header contains a magic value, size, flags, height, width, pitch, depth, mip count, reserved fields and a pixel format structure with size, flags, FourCC, bit masks and channel masks. A DX10 extension adds a DXGI format, resource dimension, array size and misc flags. Block-compressed data is stored as 4x4 blocks, so dimensions and row pitch must respect block alignment. Parsers must validate sizes and handle cubemap faces and array slices in the correct order.</p></section>
+<p><a href="glossary/index.html">All glossary terms</a>; <a href="bibliography/index.html">reference sources</a>.</p>
+</body></html>

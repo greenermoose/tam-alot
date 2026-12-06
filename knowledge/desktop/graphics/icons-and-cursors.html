@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html><head>
+<title>Icons and cursors</title>
+<meta name="kind" content="tutorial">
+<meta name="skills" content="graphics.novice,graphics.learner,graphics.expert">
+<meta name="topic" content="icons-and-cursors">
+<meta name="summary" content="How icon and cursor files pack several sizes and transparency into one file, and how desktops choose and scale the right image.">
+<meta name="keywords" content="icon, cursor, ICO, CUR, favicon, Xcursor, icon theme, hicolor, HiDPI, hotspot, SVG icon">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="desktop">
+<meta name="parent" content="desktop/graphics/index.html">
+<meta name="prereqs" content="png">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="desktop/index.html">Desktop and applications</a> / <a href="desktop/graphics/index.html">Graphics and image files</a> / Icons and cursors</p></nav>
+
+<p>An icon is a picture asked to work at many sizes, on many backgrounds, sometimes as a pointer. That sounds simple until the same file must look sharp at 16 pixels and at 512, keep transparency, and tell the system where a cursor's click point is. Icon and cursor formats solve those problems by packing several images into one file.</p>
+
+<section data-level="novice">
+<h2>Small pictures with several versions inside</h2>
+
+<h3>What this is</h3>
+<p>An <dfn><a href="glossary/i/ico.html">ICO</a></dfn> file can hold the same icon at several sizes and color depths. Windows picks the best match, so the icon stays sharp on a small taskbar and on a large desktop. A <dfn><a href="glossary/x/xcursor.html">cursor</a></dfn> file is similar but adds a hotspot: the pixel that counts as the click point.</p>
+<p>Linux desktops usually store icons as separate PNG or SVG files in a theme folder, and cursors in an <dfn><a href="glossary/x/xcursor.html">Xcursor</a></dfn> file. Websites use a favicon, which may be an ICO, a PNG or an SVG.</p>
+
+<h3>Why it matters</h3>
+<p>Icons are the part of an interface people see constantly. A single large image scaled down looks soft; a single small image scaled up looks blocky. Multi-size files and vector icons avoid both. Cursors add a correctness problem: if the hotspot is wrong, clicks land beside the pointer.</p>
+
+<h3>How to think about it</h3>
+<p>Think of a set of nesting dolls. The system opens the file, chooses the doll that fits the space, and ignores the rest. A cursor is a nesting doll with a dot painted on the right spot of every layer, so the click point stays consistent.</p>
+
+<h3>New words</h3>
+<dl>
+<dt>ICO</dt>
+<dd>The Windows icon container, holding one or more images.</dd>
+<dt>CUR</dt>
+<dd>The Windows cursor container, like ICO but with a hotspot.</dd>
+<dt>Hotspot</dt>
+<dd>The pixel in a cursor that receives the click.</dd>
+<dt>Xcursor</dt>
+<dd>The cursor file format used by X11 and many Linux desktops.</dd>
+<dt>Icon theme</dt>
+<dd>A directory layout that maps names and sizes to icon files.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Look inside an icon and pick the right size</h2>
+<p><strong>Goal:</strong> you will list the images in an ICO, extract the best size, and explain how a desktop chooses between them.</p>
+
+<h3>Worked example</h3>
+<tam-sandbox
+  title="Try it: inspect an ICO and extract a size"
+  prompt="alex@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="plain"
+  goal="See the multi-size structure and extract one image">
+  <tam-fs>
+<dir name="/home/alex">
+  <file name="app.ico" size="251658">A Windows application icon with 16, 32, 48, 64, 128 and 256 pixel images</file>
+  <file name="pointer.xcur" size="4211">An Xcursor pointer with several sizes and a hotspot</file>
+</dir>
+  </tam-fs>
+  <tam-cmd match="file app.ico pointer.xcur" hint="file names the container but not the sizes inside."><out>app.ico: MS Windows icon resource - 6 icons, 16x16 with 32-bit colors, 1 bits/pixel
+pointer.xcur: X11 cursor</out></tam-cmd>
+  <tam-cmd match="icotool -l app.ico" hint="icotool lists each image, its size and its bit depth."><out>--app.ico--
+  16x16, 32-bit, 4096 bytes
+  32x32, 32-bit, 16384 bytes
+  48x48, 32-bit, 36864 bytes
+  64x64, 32-bit, 65536 bytes
+  128x128, 32-bit, 65536 bytes
+  256x256, 32-bit, 65536 bytes (PNG)</out></tam-cmd>
+  <tam-cmd match="identify app.ico" hint="ImageMagick shows the frames in the container."><out>app.ico[0] ICO 16x16 16x16+0+0 8-bit sRGB 4KB 0.000u 0:00.000
+app.ico[1] ICO 32x32 32x32+0+0 8-bit sRGB 16KB 0.000u 0:00.000
+app.ico[2] ICO 48x48 48x48+0+0 8-bit sRGB 37KB 0.000u 0:00.000
+app.ico[3] ICO 64x64 64x64+0+0 8-bit sRGB 64KB 0.000u 0:00.000
+app.ico[4] ICO 128x128 128x128+0+0 8-bit sRGB 64KB 0.000u 0:00.000
+app.ico[5] ICO 256x256 256x256+0+0 8-bit sRGB 64KB 0.000u 0:00.000</out></tam-cmd>
+  <tam-cmd match="icotool -x -i 5 -o icon256.png app.ico" goal="true" hint="This extracts the sixth image, the 256 pixel PNG-compressed frame."><out></out></tam-cmd>
+  <tam-init>Try: file app.ico, then icotool -l app.ico, then icotool -x -i 5 -o icon256.png app.ico</tam-init>
+  <tam-hint after="1">The container holds six separate images, not one scalable picture.</tam-hint>
+  <tam-hint after="2">The 256 pixel entry is stored as PNG inside the ICO, a common modern choice.</tam-hint>
+  <tam-fallback>Try icotool -l app.ico (or type help).</tam-fallback>
+</tam-sandbox>
+<p>The sandbox shows fixed teaching data. It does not read or change your real files.</p>
+
+<h3>What happened</h3>
+<ol>
+<li>The ICO held six independent images. The system can choose any of them without scaling.</li>
+<li>Each directory entry recorded width, height, color depth and the offset of the image data.</li>
+<li>The 256 pixel image was stored as PNG, while smaller images used bitmap data with masks. Both are allowed in the same file.</li>
+</ol>
+
+<h3>Try it</h3>
+<p>Find an ICO or create one with <code>magick icon.png -define icon:auto-resize=256,128,64,48,32,16 app.ico</code>. Run <code>icotool -l <var>file</var></code> and <code>identify <var>file</var></code>. Extract two sizes and compare their sharpness. If you use a Linux icon theme, inspect <code>/usr/share/icons/<var>theme</var>/</code> and note how sizes are separated into directories.</p>
+
+<h3>If it goes wrong</h3>
+<dl>
+<dt>The icon looks blurry in the taskbar</dt>
+<dd>The file may lack the size the desktop needs, so it was scaled. Add the missing size or use a vector source.</dd>
+<dt>The icon has a black or white fringe</dt>
+<dd>Transparency was flattened onto a background, or the alpha mask was mishandled. Rebuild from an image with a real alpha channel.</dd>
+<dt>The cursor clicks in the wrong place</dt>
+<dd>The hotspot is wrong or was scaled with the image. Check the cursor's hotspot coordinates and rebuild at the target size.</dd>
+<dt>The favicon does not update</dt>
+<dd>Browsers cache favicons aggressively. Clear the cache or request the new file with a changed name or query string.</dd>
+</dl>
+
+<aside class="tamlinux">
+<p>On Tamlinux, icon themes follow the freedesktop layout and are discovered by name and size; <code>tam-open</code> treats ICO as an image. The <a href="desktop/apps/media.html">media page</a> covers viewing, and the desktop customization guide covers themes.</p>
+</aside>
+
+<section class="quiz"><h3>Check yourself</h3>
+<p>Decide your answer before you reveal it.</p>
+<details class="q"><summary><i>Why does an ICO contain several sizes instead of one large image?</i></summary><p>A single large image scaled down loses sharpness, and a single small image scaled up looks blocky. Separate images let the system choose a native size for each context, and each can be optimized for its size.</p></details>
+<details class="q"><summary><i>Why is a cursor's hotspot separate from its image?</i></summary><p>The image is just pixels. The hotspot tells the system which pixel should align with the pointer position, so the click lands where the user expects.</p></details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>Directory entries, masks and theme layouts</h2>
+
+<h3>Reference</h3>
+<table>
+<tr><th>Structure</th><th>Details</th></tr>
+<tr><td>ICO header</td><td>Reserved 0, type 1 (icon) or 2 (cursor), image count</td></tr>
+<tr><td>Directory entry</td><td>Width, height (0 means 256), colors, reserved, planes or hotspot, bit count or hotspot, size, offset</td></tr>
+<tr><td>BMP entry</td><td>DIB header with XOR image and 1-bit AND mask</td></tr>
+<tr><td>PNG entry</td><td>Complete PNG stream, usually for 256 pixel images</td></tr>
+<tr><td>CUR</td><td>Type 2; the planes and bit-count fields carry hotspot X and Y</td></tr>
+<tr><td>Xcursor</td><td><code>Xcur</code> magic, header, table of contents, image chunks with size, delay and hotspot</td></tr>
+<tr><td>Icon theme</td><td><code>index.theme</code>, size directories, <code>scalable/</code>, symbolic icons</td></tr>
+<tr><td>Favicon</td><td><code>rel="icon"</code> with type and sizes, or a root <code>/favicon.ico</code></td></tr>
+</table>
+
+<h3>How it works</h3>
+<p>An ICO begins with a six-byte header: two reserved bytes, a type word and a count. Each directory entry is 16 bytes and gives the width and height in pixels, where zero means 256, plus color count, reserved byte, color planes, bit count, byte size and offset. A BMP-based entry stores a DIB header, the color image and a 1-bit AND mask that supplies older-style transparency; modern 32-bit entries also carry an alpha channel. A PNG-based entry stores a complete PNG instead, which is common at 256 pixels because it compresses better and avoids mask handling.</p>
+<p>CUR uses the same layout with type 2, and the fields that would be planes and bit count become the hotspot X and Y. Xcursor files start with the magic <code>Xcur</code>, a header with the number of entries, and a table of contents pointing at image chunks. Each chunk has a header, a type, a subtype, version, width, height, X and Y hotspot and a delay, followed by the pixel data. Multiple chunks let a cursor animate and offer several sizes.</p>
+<p>On Linux, an icon theme is a directory tree with size-named folders such as <code>16x16</code>, <code>32x32</code>, <code>scalable</code> and context subfolders like <code>apps</code> and <code>actions</code>. The <code>index.theme</code> file declares directories, sizes, scale and inheritance. Symbolic icons are usually monochrome SVGs whose color is replaced by the theme, which keeps them legible in light and dark styles. A desktop chooses the closest size, then scales, preferring vector or the next larger raster.</p>
+
+<h3>Programs</h3>
+<table>
+<tr><th>Job</th><th>Programs</th><th>What to use them for</th></tr>
+<tr><td>Inspect and extract</td><td><code>icotool</code>, <code>identify</code>, <code>file</code>, <code>xcur2png</code></td><td>List sizes and pull images out.</td></tr>
+<tr><td>Build ICO/CUR</td><td>ImageMagick, <code>icotool</code>, <code>png2ico</code>, GIMP</td><td>Multi-size icons and cursors with hotspots.</td></tr>
+<tr><td>Build Xcursor</td><td><code>xcursorgen</code>, <code>xcur2png</code>, theme tools</td><td>Cursor files from PNG frames and a config.</td></tr>
+<tr><td>Vector icons</td><td>Inkscape, <code>rsvg-convert</code>, <code>resvg</code></td><td>Render SVG icons at exact sizes.</td></tr>
+<tr><td>Theme tooling</td><td><code>gtk-update-icon-cache</code>, <code>icon-theme-installer</code></td><td>Build caches and install theme trees.</td></tr>
+<tr><td>Libraries</td><td>libicns, ICO libraries, librsvg, libXcursor</td><td>Read and write icons and cursors in applications.</td></tr>
+</table>
+
+<h3>Algorithms</h3>
+<ul>
+<li><strong>Best-size selection.</strong> Choose the smallest image at least as large as the target, then scale down.</li>
+<li><strong>Alpha masking.</strong> Combine the XOR image with the AND mask, then apply per-pixel alpha.</li>
+<li><strong>Premultiplied alpha.</strong> Scale and composite without dark fringes at transparent edges.</li>
+<li><strong>Hotspot scaling.</strong> Transform the hotspot with the same ratio as the image.</li>
+<li><strong>Vector rasterization.</strong> Flatten paths, fill with antialiasing and render at the target size.</li>
+<li><strong>Theme lookup.</strong> Search the theme and its parents by name, size and context.</li>
+<li><strong>Icon caching.</strong> Build a cache file to avoid scanning the theme tree at every launch.</li>
+</ul>
+
+<h3>Advanced usage</h3>
+<pre data-risk="read-only">icotool -l app.ico
+icotool -x -i 5 -o icon256.png app.ico
+magick icon.png -define icon:auto-resize=256,128,64,48,32,16 app.ico
+xcursorgen pointer.cfg pointer.xcur
+rsvg-convert -w 32 -h 32 icon.svg -o icon32.png
+gtk-update-icon-cache /usr/share/icons/hicolor</pre>
+<p>The first two inspect and extract. The third builds a multi-size ICO. The fourth builds an Xcursor from a config. The fifth renders an SVG at a size. The sixth refreshes a theme cache.</p>
+
+<h3>Edge cases</h3>
+<ul>
+<li>A directory entry with width or height zero means 256 pixels, not an empty image.</li>
+<li>Some ICO writers store 32-bit data without alpha; the fourth byte may be padding.</li>
+<li>PNG entries inside ICO are widely supported but not universal in very old software.</li>
+<li>Cursor hotspots must be inside the image and scale with it.</li>
+<li>Theme inheritance can make an icon appear from a parent theme when the named file is missing.</li>
+<li>Symbolic icons rely on color replacement; a full-color SVG will not adapt to the theme.</li>
+<li>Favicon behavior differs by browser and by declared sizes.</li>
+</ul>
+
+<section class="quiz"><h3>Check yourself</h3>
+<details class="q open"><summary><i>Why do modern 256 pixel ICO entries often use PNG instead of BMP?</i></summary><p>PNG compresses large images far better and handles alpha directly, without the separate AND mask. The ICO container allows either representation, so writers use PNG where it saves space.</p></details>
+<details class="q open"><summary><i>What goes wrong if an icon is scaled without premultiplied alpha?</i></summary><p>Fully transparent pixels may still carry a color. When the image is filtered, that color bleeds into visible edges, producing dark or bright fringes. Premultiplying before scaling prevents it.</p></details>
+</section>
+
+<h3>Sources</h3>
+<p><cite data-ref="ico-format"><a href="bibliography/ico-format.html">ICO format documentation</a></cite>; <cite data-ref="icon-theme-spec"><a href="bibliography/icon-theme-spec.html">Freedesktop icon theme specification</a></cite>; <cite data-ref="xcursor-format"><a href="bibliography/xcursor-format.html">Xcursor file format</a></cite>.</p>
+</section>
+
+<h2>Where next</h2>
+<ul>
+<li><a href="desktop/graphics/textures-and-3d-assets.html">Textures and 3D assets</a> — the same size and color questions for GPU images.</li>
+<li><a href="desktop/graphics/svg.html">SVG and vector graphics</a> — the source format behind scalable icons.</li>
+<li><a href="desktop/graphics/png.html">PNG and lossless raster</a> — the usual payload inside modern icons.</li>
+</ul>
+</body></html>

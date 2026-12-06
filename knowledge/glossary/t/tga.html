@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html><head>
+<title>TGA (Truevision Targa)</title>
+<meta name="topic" content="glossary-tga">
+<meta name="summary" content="TGA (Truevision Targa): A simple raster format with optional run-length compression, alpha and flexible image origin.">
+<meta name="keywords" content="glossary-tga, TGA, Targa, Truevision, RLE, alpha, game assets">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="glossary">
+<meta name="parent" content="glossary/t/index.html">
+<meta name="kind" content="glossary">
+<meta name="skills" content="">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A–Z</a> / <a href="glossary/t/index.html">Terms beginning with T</a> / TGA (Truevision Targa)</p></nav>
+
+<p>TGA is a simple raster image format from the Truevision Targa graphics card, still used for game textures and video frames.</p>
+<section data-level="novice"><p>TGA files are easy to read and write. They can store 24-bit or 32-bit color, including transparency, and can compress repeated pixels with a simple run-length scheme. They have no built-in checksum, so a damaged TGA is often just a damaged picture.</p></section>
+<section data-level="learner"><p>A TGA begins with an 18-byte header that gives the image dimensions, pixel depth, image type and origin bits. The origin bits say whether the first row is at the top or bottom and whether columns run left to right. RLE packets encode either a run of one value or a literal span. TGA 2.0 adds a footer with extension data such as gamma and comments.</p><details class="q"><summary><i>Why can the same TGA file appear upside down in two programs?</i></summary><p>The header's origin bit chooses top-left or bottom-left storage. A reader that assumes one orientation without consulting the bit will flip the image.</p></details></section>
+<section data-level="expert"><p>The header stores ID length, colormap type, image type, colormap specification, X and Y origin, width, height, pixel depth and descriptor. The descriptor's low four bits give alpha bits and bits 4–5 give the image origin. Image types cover uncompressed and RLE, true-color, grayscale and colormapped. TGA 2.0 footers add extension and developer directories. Decoders must validate packet counts, handle color-mapped palettes and support the optional alpha channel.</p></section>
+<p><a href="glossary/index.html">All glossary terms</a>; <a href="bibliography/index.html">reference sources</a>.</p>
+</body></html>

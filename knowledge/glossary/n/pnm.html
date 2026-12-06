@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html><head>
+<title>Netpbm (PBM, PGM, PPM)</title>
+<meta name="topic" content="glossary-pnm">
+<meta name="summary" content="Netpbm: A family of minimal image formats (PBM, PGM, PPM) in ASCII and binary variants.">
+<meta name="keywords" content="glossary-pnm, Netpbm, PBM, PGM, PPM, PNM, portable anymap, ASCII, binary">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="glossary">
+<meta name="parent" content="glossary/n/index.html">
+<meta name="kind" content="glossary">
+<meta name="skills" content="">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A–Z</a> / <a href="glossary/n/index.html">Terms beginning with N</a> / Netpbm (PBM, PGM, PPM)</p></nav>
+
+<p>Netpbm is a family of deliberately simple image formats: bitmap, grayscale and color, each with an ASCII and a binary variant.</p>
+<section data-level="novice"><p>The Netpbm formats are the plain-text recipes of image processing. One format stores black and white, another stores gray, and another stores color. Each starts with a short text header and then the pixel values. They are big but easy to read and write, which makes them popular in research scripts.</p></section>
+<section data-level="learner"><p>The magic numbers are <code>P1</code> and <code>P4</code> for bitmap, <code>P2</code> and <code>P5</code> for grayscale, and <code>P3</code> and <code>P6</code> for color. Odd numbers are ASCII and even numbers are binary. The header gives width, height and maximum value; binary formats store samples as one or two big-endian bytes. Comments start with <code>#</code>.</p><details class="q"><summary><i>Why are PNM files often used as intermediate files in pipelines?</i></summary><p>They are trivial to parse and have no compression or complex structure, so tools can exchange raw image data without depending on a library. The cost is size, which is acceptable for temporary files.</p></details></section>
+<section data-level="expert"><p>PNM headers are whitespace-separated ASCII fields after the magic number; a single whitespace character separates the header from binary data. PBM stores one bit per pixel packed into bytes, with 1 meaning black. PGM and PPM use a maxval field; values above 255 require two bytes per sample, stored most significant byte first. Readers must skip comments anywhere in the header and avoid consuming the first data byte as whitespace. The family's simplicity makes it a common test format for codecs and fuzzers.</p></section>
+<p><a href="glossary/index.html">All glossary terms</a>; <a href="bibliography/index.html">reference sources</a>.</p>
+</body></html>

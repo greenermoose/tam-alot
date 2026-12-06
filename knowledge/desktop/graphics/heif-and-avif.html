@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html><head>
+<title>HEIF and AVIF</title>
+<meta name="kind" content="tutorial">
+<meta name="skills" content="graphics.novice,graphics.learner,graphics.expert">
+<meta name="topic" content="heif-and-avif">
+<meta name="summary" content="How HEIF and AVIF pack modern codecs into ISO media boxes, why AVIF photographs are small, and what phones actually store in HEIC files.">
+<meta name="keywords" content="HEIF, HEIC, AVIF, AV1, HEVC, ISO BMFF, boxes, image items, alpha, HDR, 10-bit">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="desktop">
+<meta name="parent" content="desktop/graphics/index.html">
+<meta name="prereqs" content="webp">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="desktop/index.html">Desktop and applications</a> / <a href="desktop/graphics/index.html">Graphics and image files</a> / HEIF and AVIF</p></nav>
+
+<p>HEIF and AVIF are not codecs and not simple wrappers. They are <dfn><a href="glossary/f/file-container.html">containers</a></dfn> from the same ISO family used by MP4, holding one or more coded images as items. Understanding the box structure explains why a phone photo can be a .heic, why the same container can hold H.265 or AV1, and why an older program may refuse a file whose extension looks familiar.</p>
+
+<section data-level="novice">
+<h2>A modern box for modern pictures</h2>
+
+<h3>What this is</h3>
+<p><dfn><a href="glossary/h/heif.html">HEIF</a></dfn> is a container for images. A phone often stores a photo in it using the HEVC codec and calls the file <code>.heic</code>. <dfn><a href="glossary/a/avif.html">AVIF</a></dfn> uses the same container idea but carries AV1-coded images. Both can store transparency, high dynamic range and more than 8 bits per channel, and both usually make photographs smaller than JPEG at similar quality.</p>
+
+<h3>Why it matters</h3>
+<p>New phones and cameras default to HEIC, and many websites now serve AVIF. You will meet files that look ordinary but will not open in an old viewer. Knowing the container and the codec separately tells you whether the problem is the wrapper, the codec or the program, and what to convert to when you need compatibility.</p>
+
+<h3>How to think about it</h3>
+<p>Think of a shipping container again, but one with a manifest. The outer box is standard, and the manifest lists which item is the main picture, which is a thumbnail, which is a depth map and which is an alpha plane. The goods inside can be packed by different companies: HEVC, AV1 or others. The extension names the box, not always the goods.</p>
+
+<h3>New words</h3>
+<dl>
+<dt>HEIF</dt>
+<dd>High Efficiency Image File Format, an ISO container for images and image sequences.</dd>
+<dt>HEIC</dt>
+<dd>The common file name for a HEIF file using HEVC-coded images.</dd>
+<dt>AVIF</dt>
+<dd>An image format using the HEIF container with AV1-coded images.</dd>
+<dt>Box</dt>
+<dd>A length-prefixed, typed block in an ISO media file.</dd>
+<dt>Image item</dt>
+<dd>A coded image stored in the container and described by the manifest.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Identify the container and the codec</h2>
+<p><strong>Goal:</strong> you will read a HEIC or AVIF file's brand and codec, convert a copy to a widely supported format, and explain what was preserved.</p>
+
+<h3>Worked example</h3>
+<tam-sandbox
+  title="Try it: inspect a HEIC and an AVIF"
+  prompt="alex@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="plain"
+  goal="Separate the container from the codec">
+  <tam-fs>
+<dir name="/home/alex">
+  <file name="phone.heic" size="1823744">HEIF container with HEVC image items</file>
+  <file name="photo.avif" size="642118">AVIF container with an AV1 image item</file>
+</dir>
+  </tam-fs>
+  <tam-cmd match="file phone.heic photo.avif" hint="Both report an ISO Media file; the brand and codec differ."><out>phone.heic: ISO Media, HEIF Image HEVC Main or Main Still Picture Profile
+photo.avif: ISO Media, AVIF Image</out></tam-cmd>
+  <tam-cmd match="heif-info phone.heic" hint="heif-info lists the brand, item types and codec configuration."><out>MIME type: image/heic
+main brand: heic
+compatible brands: mif1, heic
+image items:
+  ID 1: hvc1 4032x3024
+  ID 2: hvc1 320x240 (thumbnail)</out></tam-cmd>
+  <tam-cmd match="avifdec --info photo.avif" goal="true" hint="The info output reports the AV1 codec and pixel format."><out>AVIF image: 2400x1600
+  depth: 10-bit
+  codec: AV1
+  color: YUV 4:2:0
+  alpha: no</out></tam-cmd>
+  <tam-cmd match="magick phone.heic -quality 90 phone.jpg" hint="This writes a JPEG copy; the HEIC original is untouched."><out></out></tam-cmd>
+  <tam-init>Try: file phone.heic photo.avif, then heif-info phone.heic, then avifdec --info photo.avif</tam-init>
+  <tam-hint after="1">The container is the same family; the brand and codec inside are different.</tam-hint>
+  <tam-hint after="2">The main item is the large image; the second is a thumbnail.</tam-hint>
+  <tam-fallback>Try file phone.heic photo.avif (or type help).</tam-fallback>
+</tam-sandbox>
+<p>The sandbox shows fixed teaching data. It does not read or change your real files.</p>
+
+<h3>What happened</h3>
+<ol>
+<li>Both files are ISO media containers, but the HEIC uses HEVC and the AVIF uses AV1.</li>
+<li>The HEIC held two image items: a full-size picture and a thumbnail. A container can hold more than one image.</li>
+<li>The AVIF was 10-bit with 4:2:0 chroma. Converting to an 8-bit JPEG lost depth and some color detail, even though the picture looked similar.</li>
+</ol>
+
+<h3>Try it</h3>
+<p>If you have a HEIC or AVIF file, run <code>file <var>file</var></code> and then <code>exiftool -G1 -s <var>file</var></code>. Note the brand, the codec and the bit depth. Convert a copy to JPEG and to PNG, and compare sizes. Decide which copy you would send to someone whose software you cannot check.</p>
+
+<h3>If it goes wrong</h3>
+<dl>
+<dt>The viewer refuses the file</dt>
+<dd>Support depends on the codec and the build. Try a current ImageMagick or libheif/libavif tool, or convert on the machine that created it.</dd>
+<dt>Only a thumbnail appears</dt>
+<dd>The reader picked a different image item. Use a tool that lists items and selects the primary one.</dd>
+<dt>Colors look dull after conversion</dt>
+<dd>The source may be 10-bit or wide-gamut. Convert with a profile-aware tool rather than a plain 8-bit decode.</dd>
+<dt>Converting a HEIC loses the depth map or burst</dt>
+<dd>JPEG and PNG have no place for those auxiliary items. They are part of the container, not the main picture.</dd>
+</dl>
+
+<aside class="tamlinux">
+<p>On Tamlinux, <code>tam-open</code> chooses a handler from the file's MIME type, so a correctly built viewer can open a HEIC or AVIF even when the extension is misleading. The <a href="desktop/apps/media.html">media page</a> covers viewing and conversion.</p>
+</aside>
+
+<section class="quiz"><h3>Check yourself</h3>
+<p>Decide your answer before you reveal it.</p>
+<details class="q"><summary><i>Why is "HEIC versus AVIF" not the same kind of comparison as "PNG versus JPEG"?</i></summary><p>HEIC and AVIF share the same container family and differ mainly in the codec inside. PNG and JPEG are different formats with different structures and codecs. With HEIF, the container and the codec are separate choices.</p></details>
+<details class="q"><summary><i>Why can a HEIC file contain more than one picture?</i></summary><p>The container holds image items and a manifest. It can store a main image, thumbnails, depth maps, gain maps and frames from a burst, all addressed as separate items.</p></details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>Boxes, items and codec configuration</h2>
+
+<h3>Reference</h3>
+<table>
+<tr><th>Box or concept</th><th>Meaning</th></tr>
+<tr><td><code>ftyp</code></td><td>File type and compatible brands; at offset 4 after the first box length</td></tr>
+<tr><td><code>meta</code></td><td>Metadata box containing item information, locations and properties</td></tr>
+<tr><td><code>iinf</code>, <code>iloc</code></td><td>Item information and item location</td></tr>
+<tr><td><code>iprp</code>, <code>ipco</code></td><td>Item properties, including codec configuration and color information</td></tr>
+<tr><td><code>hvc1</code>, <code>av01</code></td><td>Codec identifiers for HEVC and AV1 image items</td></tr>
+<tr><td><code>auxC</code>, <code>auxl</code></td><td>Auxiliary item type and link, such as alpha or depth</td></tr>
+<tr><td><code>grid</code></td><td>An item composed from tiles, used for very large images</td></tr>
+<tr><td><code>Exif</code>, <code>mime</code></td><td>EXIF metadata and arbitrary metadata items</td></tr>
+</table>
+
+<h3>How it works</h3>
+<p>An ISO base media file is a tree of boxes, each with a 32-bit length and a four-character type, with 64-bit extended sizes available <cite data-ref="avif-spec"><a href="bibliography/avif-spec.html">AVIF specification</a></cite>. The first box is usually <code>ftyp</code>, which declares the major brand and compatible brands; this is why HEIF and AVIF detectors look at offset 4 rather than at the first bytes. The <code>meta</code> box describes items: their identifiers, locations, types and properties. A decoder reads the item properties to find the codec configuration, dimensions and color information, then decodes the item payload.</p>
+<p>HEIF is the general ISO standard for image items; AVIF is a profile of it that requires AV1. A HEIC file typically uses HEVC (H.265) and the <code>heic</code> or <code>heix</code> brand. AVIF uses the <code>avif</code> brand and <code>av01</code> items. Both can carry alpha as an auxiliary item, HDR metadata, ICC profiles and Exif. A grid item can split a huge image into tiles, so the file may contain many coded items that compose into one picture.</p>
+<p>Because the codec is separate from the container, an AVIF decoder is not automatically a HEIC decoder. A program may support the boxes but lack the HEVC or AV1 decoder, which is a common source of confusing failures. Conversely, a file with an unfamiliar extension may still be a valid HEIF item that a current library can read.</p>
+
+<h3>Programs</h3>
+<table>
+<tr><th>Job</th><th>Programs</th><th>What to use them for</th></tr>
+<tr><td>Inspect</td><td><code>heif-info</code>, <code>avifdec --info</code>, <code>exiftool</code>, <code>mp4box -info</code></td><td>Brands, items, codecs, depth and metadata.</td></tr>
+<tr><td>Encode AVIF</td><td><code>avifenc</code>, <code>magick</code>, <code>ffmpeg</code></td><td>Quality, speed, depth, chroma and alpha settings.</td></tr>
+<tr><td>Decode</td><td><code>avifdec</code>, <code>heif-convert</code>, ImageMagick, libvips</td><td>Convert to PNG, JPEG or another format.</td></tr>
+<tr><td>Container tools</td><td><code>MP4Box</code>, <code>heif-enc</code>, <code>heif-mux</code></td><td>Inspect and build item structures.</td></tr>
+<tr><td>Libraries</td><td>libheif, libavif, libde265, dav1d, libvips</td><td>Codec and container support in applications.</td></tr>
+</table>
+
+<h3>Algorithms</h3>
+<ul>
+<li><strong>Box parsing.</strong> Walk nested boxes, validate sizes and skip unknown types safely.</li>
+<li><strong>Item location.</strong> Resolve <code>iloc</code> extents into file offsets and lengths.</li>
+<li><strong>Property association.</strong> Link each item to its codec configuration and color properties.</li>
+<li><strong>AV1 intra coding.</strong> Prediction, transforms, quantization and entropy coding within a frame.</li>
+<li><strong>HEVC intra coding.</strong> Coding tree units, intra prediction and transform coding.</li>
+<li><strong>Auxiliary composition.</strong> Combine alpha, depth or gain items with the primary image.</li>
+<li><strong>Grid assembly.</strong> Decode tiles and place them into a larger canvas.</li>
+</ul>
+
+<h3>Advanced usage</h3>
+<pre data-risk="read-only">avifenc -q 60 -s 8 -d 10 photo.png photo.avif
+avifdec --info photo.avif
+heif-info phone.heic
+heif-convert phone.heic phone.jpg
+exiftool -G1 -s photo.avif | sed -n '1,20p'</pre>
+<p>The first encodes AVIF at quality 60, speed 8 and 10-bit depth. The second reads the item and codec information. The third lists HEIC items. The fourth converts a copy. The fifth shows container-level metadata.</p>
+
+<h3>Edge cases</h3>
+<ul>
+<li>A file can carry several items; the first is not always the primary image.</li>
+<li>Alpha, depth and gain maps are separate items and may be lost in conversion.</li>
+<li>10-bit and HDR sources need a color-managed path; an 8-bit JPEG copy will not preserve them.</li>
+<li>Brand strings can be misleading; parse the item properties to know the codec.</li>
+<li>Some encoders write oversized or zero-length boxes; robust parsers must reject them.</li>
+<li>Patent and licensing terms differ between HEVC and AV1, which affects software distribution.</li>
+</ul>
+
+<section class="quiz"><h3>Check yourself</h3>
+<details class="q open"><summary><i>Why is a HEIC file not simply "a better JPEG"?</i></summary><p>It is a different container with a different codec, often 10-bit and able to hold multiple items. Compatibility is narrower, editing tools differ, and the extra items may not survive conversion. It is a different architecture, not a drop-in replacement.</p></details>
+<details class="q open"><summary><i>What does an AVIF decoder need beyond ISO box parsing?</i></summary><p>An AV1 decoder and the ability to interpret the item properties that describe the AV1 configuration, pixel format and color information. Box parsing alone yields locations and metadata, not pixels.</p></details>
+</section>
+
+<h3>Sources</h3>
+<p><cite data-ref="avif-spec"><a href="bibliography/avif-spec.html">AVIF specification</a></cite>; <cite data-ref="exif-spec"><a href="bibliography/exif-spec.html">CIPA, Exif 3.0</a></cite>; <cite data-ref="icc-spec"><a href="bibliography/icc-spec.html">ICC.1:2022</a></cite>.</p>
+</section>
+
+<h2>Where next</h2>
+<ul>
+<li><a href="desktop/graphics/jpeg-xl.html">JPEG XL</a> — a different modern codec with lossless JPEG transcoding.</li>
+<li><a href="desktop/graphics/webp.html">WebP</a> — the earlier RIFF-based attempt at a universal web format.</li>
+<li><a href="desktop/graphics/raw-and-hdr.html">Raw files and high dynamic range</a> — follow 10-bit and HDR sources into editing.</li>
+</ul>
+</body></html>

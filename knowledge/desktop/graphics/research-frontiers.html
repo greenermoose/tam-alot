@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html><head>
+<title>Research frontiers in image formats</title>
+<meta name="kind" content="tutorial">
+<meta name="skills" content="graphics.novice,graphics.learner,graphics.expert">
+<meta name="topic" content="research-frontiers">
+<meta name="summary" content="Where image formats are heading: neural and learned codecs, generative editing, provenance, HDR delivery and the open questions that remain.">
+<meta name="keywords" content="neural compression, learned codec, generative editing, C2PA, provenance, HDR, JPEG AI, AV2, VVC, research">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="desktop">
+<meta name="parent" content="desktop/graphics/index.html">
+<meta name="prereqs" content="compression-and-quality">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="desktop/index.html">Desktop and applications</a> / <a href="desktop/graphics/index.html">Graphics and image files</a> / Research frontiers in image formats</p></nav>
+
+<p>The formats in this guide are settled enough to teach: a PNG drawn in 1996 still opens today. But the field is moving. Learned compression, generative editing, standards for proving where an image came from, and high dynamic range delivery are all changing what an image file is for. This page is a map of open questions, not a list of answers.</p>
+
+<section data-level="novice">
+<h2>Where image files are going next</h2>
+
+<h3>What this is</h3>
+<p>Researchers and standards groups are working on four big changes. First, <strong>smarter compression</strong> that uses machine learning to store images in less space. Second, <strong>generative editing</strong>, where a program can add, remove or change parts of a picture from a text instruction. Third, <strong>provenance</strong>, which records how an image was made and edited so viewers can tell a photo from a generated picture. Fourth, <strong>high dynamic range</strong>, which stores much brighter and darker values than today's screens show.</p>
+
+<h3>Why it matters</h3>
+<p>These changes affect trust as much as file size. If a picture can be generated or edited convincingly, knowing its origin matters. If a format can compress better, the web gets faster. If HDR is stored properly, photos and video look more like the real scene. Understanding the direction helps you judge new tools instead of chasing every announcement.</p>
+
+<h3>How to think about it</h3>
+<p>Think of a city adding new roads. The old roads still work, and the new ones are not finished. Some will become common, some will stay experimental, and some will be abandoned. Knowing the goals of each project helps you decide when to use a new road.</p>
+
+<h3>New words</h3>
+<dl>
+<dt>Learned compression</dt>
+<dd>Compression that uses a trained model instead of hand-written rules.</dd>
+<dt>Generative editing</dt>
+<dd>Changing an image with a model that synthesizes new content.</dd>
+<dt>Provenance</dt>
+<dd>A record of where an image came from and what was done to it.</dd>
+<dt>High dynamic range</dt>
+<dd>A much wider range of brightness than standard displays reproduce.</dd>
+<dt>Standard</dt>
+<dd>A shared specification that many products implement.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Read the claims behind a new format</h2>
+<p><strong>Goal:</strong> you will evaluate a new image format announcement by separating what is standardized, what is available, and what is only a research result.</p>
+
+<h3>Worked example</h3>
+<tam-sandbox
+  title="Try it: check a format's real-world status"
+  prompt="alex@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="plain"
+  goal="Separate research, standard and support">
+  <tam-fs>
+<dir name="/home/alex">
+  <file name="sample.jxl" size="842113">A JPEG XL file from a current encoder</file>
+</dir>
+  </tam-fs>
+  <tam-cmd match="file sample.jxl" hint="The signature confirms the format and its container."><out>sample.jxl: JPEG XL image, 4000 x 3000, 8-bit, RGB</out></tam-cmd>
+  <tam-cmd match="cjxl --version" hint="The encoder version tells you which features are actually implemented."><out>cjxl v0.11.1</out></tam-cmd>
+  <tam-cmd match="djxl sample.jxl out.png" hint="Decoding proves the file opens in this toolchain, not everywhere."><out>Decoded 4000x3000 image to out.png (2.4 MB)</out></tam-cmd>
+  <tam-cmd match="exiftool -G1 -s -JxlBitDepth sample.jxl" goal="true" hint="Reading fields shows how much of the standard this file uses."><out>[JXL] JxlBitDepth : 8</out></tam-cmd>
+  <tam-init>Try: file sample.jxl, then cjxl --version, then djxl sample.jxl out.png</tam-init>
+  <tam-hint after="1">The file is real and decodes here, but that says nothing about browser support.</tam-hint>
+  <tam-hint after="2">A version number is not adoption; check which programs use the library.</tam-hint>
+  <tam-fallback>Try file sample.jxl (or type help).</tam-fallback>
+</tam-sandbox>
+<p>The sandbox shows fixed teaching data. It does not read or change your real files.</p>
+
+<h3>What happened</h3>
+<ol>
+<li>The file was a genuine JPEG XL image and decoded with the reference toolchain.</li>
+<li>Working locally does not prove browser or operating-system support; those are separate adoption questions.</li>
+<li>Separating specification, implementation and adoption avoids confusing a promising format with a practical default.</li>
+</ol>
+
+<h3>Try it</h3>
+<p>Find a recent format announcement and answer four questions: is there a published standard, is there a working encoder, which major applications support it, and does it degrade gracefully when unsupported? Then encode one of your own images and test it in your actual browsers and viewers. Record the results rather than relying on the announcement's benchmarks.</p>
+
+<h3>If it goes wrong</h3>
+<dl>
+<dt>A format opens in one program but not another</dt>
+<dd>Support is uneven. Provide a widely supported fallback and choose the new format only when you control the viewer.</dd>
+<dt>Benchmarks look too good to be true</dt>
+<dd>Check the test images, the quality metric and who ran the comparison. Vendor benchmarks often use favorable content.</dd>
+<dt>The format is announced as standard but files fail</dt>
+<dd>Early implementations may follow drafts. Check the encoder version and the profile or level used.</dd>
+<dt>Conversion loses quality</dt>
+<dd>Any lossy step does. Start from the best master and avoid repeated lossy conversions.</dd>
+</dl>
+
+<aside class="tamlinux">
+<p>On Tamlinux, new codecs arrive through the rootstock's package manager and the libraries that viewers link against. The <a href="desktop/apps/media.html">media page</a> covers what is installed for viewing.</p>
+</aside>
+
+<section class="quiz"><h3>Check yourself</h3>
+<p>Decide your answer before you reveal it.</p>
+<details class="q"><summary><i>Why is "there is a standard" not the same as "everyone supports it"?</i></summary><p>A standard defines the format, but products must implement it, ship the code, and update old versions. Adoption lags the specification and is often uneven across browsers, editors and devices.</p></details>
+<details class="q"><summary><i>Why do vendor benchmarks deserve scrutiny?</i></summary><p>They may choose images that favor the new codec, report one quality metric, or compare against a weak baseline. Independent testing on your own content is the useful check.</p></details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>Learned codecs, provenance and delivery</h2>
+
+<h3>Reference</h3>
+<table>
+<tr><th>Frontier</th><th>Goal</th><th>Open questions</th></tr>
+<tr><td>Learned image compression</td><td>Better rate-distortion with neural networks</td><td>Decoder cost, hardware support, patents, standardization</td></tr>
+<tr><td>JPEG AI</td><td>A standard learned codec</td><td>Complexity, ecosystem, licensing, energy use</td></tr>
+<tr><td>Next video codecs (AV2, VVC, ECM)</td><td>Lower bitrates for sequences</td><td>Patent pools, encode cost, device support</td></tr>
+<tr><td>Generative editing</td><td>Instruction-driven changes</td><td>Authenticity, copyright, reproducibility, local vs cloud</td></tr>
+<tr><td>Provenance (C2PA)</td><td>Signed history of an asset</td><td>Coverage, stripping, trust anchors, privacy</td></tr>
+<tr><td>HDR and wide gamut</td><td>Brighter, wider, more accurate color</td><td>Tone mapping, display variation, authoring workflow</td></tr>
+<tr><td>Neural rendering and textures</td><td>Compact view-dependent appearance</td><td>Runtime cost, capture, editing</td></tr>
+</table>
+
+<h3>How it works</h3>
+<p>Learned compression replaces hand-designed transforms with trained networks. An encoder maps an image to a latent representation and quantizes it; a decoder reconstructs the image, often with an entropy model that predicts the cost of each latent. Results can beat traditional codecs at low bitrates, but decoding is far heavier than a DCT or wavelet inverse, so hardware and battery cost matter. JPEG AI is an effort to standardize a learned codec so that encoders and decoders from different vendors interoperate; the hard parts are complexity budgets, conformance and licensing as much as compression ratios.</p>
+<p>Rate-distortion theory still frames the comparison. A codec is better if it achieves lower distortion at the same rate, or the same distortion at a lower rate, for a defined distortion measure. Perceptual metrics such as SSIM, MS-SSIM, Butteraugli and learned metrics try to match human judgment, but each has blind spots, and optimizing hard for one can produce artifacts the metric does not see. A serious evaluation reports multiple metrics, viewing conditions and content types.</p>
+<p>Provenance is a different problem. C2PA defines signed manifests that record assertions about an asset, such as capture device, editing steps and generative tool use, bound to the content by hashes and signatures. Verification depends on trust anchors and on the manifest surviving editing and distribution; stripping the manifest removes the evidence but not the image. Watermarks and fingerprints are complementary and imperfect. The field is grappling with how to keep provenance useful without turning every image into a tracking device, and how to represent edits that change only part of an image.</p>
+<p>HDR and wide gamut delivery raise workflow questions more than coding ones. PQ and HLG transfer functions, BT.2020 primaries and metadata such as mastering display and content light level describe a signal, but most displays cannot reproduce it, so tone mapping decides what viewers see. Formats such as AVIF and JPEG XL can carry HDR and gain maps, and the open questions are how to author, preview and fall back gracefully across devices that differ widely.</p>
+
+<h3>Programs</h3>
+<table>
+<tr><th>Area</th><th>Tools and projects</th><th>What they show</th></tr>
+<tr><td>Learned codecs</td><td>JPEG AI reference software, CompressAI, learned-codec research code</td><td>Research encoders and evaluation harnesses.</td></tr>
+<tr><td>Video frontiers</td><td>VVenC/VVdeC, AVM, SVT-AV1, reference encoders</td><td>Next-generation sequence coding.</td></tr>
+<tr><td>Provenance</td><td><code>c2patool</code>, C2PA SDKs, Content Credentials</td><td>Sign, inspect and verify manifests.</td></tr>
+<tr><td>HDR</td><td><code>libplacebo</code>, <code>ffmpeg</code>, colour-science, OCIO</td><td>Tone mapping, conversion and authoring.</td></tr>
+<tr><td>Metrics</td><td><code>butteraugli</code>, <code>VMAF</code>, <code>ssimulacra2</code>, <code>libvmaf</code></td><td>Perceptual quality estimates.</td></tr>
+<tr><td>Generative editing</td><td>Open and hosted diffusion models, inpainting tools</td><td>Instruction-driven synthesis and repair.</td></tr>
+</table>
+
+<h3>Algorithms</h3>
+<ul>
+<li><strong>Latent transforms.</strong> Learned analysis and synthesis networks replace fixed transforms.</li>
+<li><strong>Entropy modeling.</strong> Context models predict latent costs for arithmetic coding.</li>
+<li><strong>Rate-distortion optimization.</strong> Choose coding decisions that minimize distortion at a rate constraint.</li>
+<li><strong>Perceptual metrics.</strong> Estimate visible difference with structural, multiscale or learned measures.</li>
+<li><strong>Content hashing and signatures.</strong> Bind a manifest to exact bytes and sign the assertions.</li>
+<li><strong>Tone mapping.</strong> Map HDR luminance to a display's range, preserving intent where possible.</li>
+<li><strong>Diffusion and inpainting.</strong> Generate or fill regions conditioned on text and surrounding pixels.</li>
+<li><strong>Watermarking.</strong> Embed a detectable signal that survives common transformations.</li>
+</ul>
+
+<h3>Advanced usage</h3>
+<pre data-risk="read-only">c2patool image.jpg --manifest manifest.json --output signed.jpg
+c2patool signed.jpg --info
+ffmpeg -i in.mov -vf zscale=t=linear:npl=100,tonemap=hable -pix_fmt yuv420p10le out.mkv
+libvmaf -r reference.y4m -d distorted.y4m -m model=vmaf_v0.6.1
+butteraugli reference.png distorted.png
+ssimulacra2 reference.png distorted.png</pre>
+<p>The first signs an image with a manifest. The second inspects provenance. The third tone-maps and converts. The last three measure perceptual quality with different metrics.</p>
+
+<h3>Edge cases</h3>
+<ul>
+<li>Learned codecs can be slow to decode and may lack hardware support for years.</li>
+<li>A better metric score does not guarantee a better-looking image on every display.</li>
+<li>Provenance manifests can be stripped, forged with a stolen key, or omitted by tools that do not support them.</li>
+<li>Watermarks can be removed or may not survive cropping, scaling or re-encoding.</li>
+<li>HDR content shown without tone mapping can look flat or clipped.</li>
+<li>Generative edits may be non-reproducible if the model or seed is not recorded.</li>
+<li>Patent and licensing terms can decide a format's fate more than its technical merit.</li>
+</ul>
+
+<section class="quiz"><h3>Check yourself</h3>
+<details class="q open"><summary><i>Why is decode complexity as important as compression ratio for a new codec?</i></summary><p>A codec that saves bits but needs far more computation per image raises battery use, latency and hardware cost, and may be impractical on phones and browsers. Adoption depends on a workable balance, not ratio alone.</p></details>
+<details class="q open"><summary><i>Why can a provenance manifest prove less than it appears to?</i></summary><p>It records assertions by whoever signed it, and verification depends on trusting that signer's key and on the manifest surviving editing. An unsigned or stripped image has no such evidence, and a valid signature does not by itself prove the content is true.</p></details>
+</section>
+
+<h3>Sources</h3>
+<p><cite data-ref="c2pa-spec"><a href="bibliography/c2pa-spec.html">C2PA technical specification</a></cite>; <cite data-ref="jxl-spec"><a href="bibliography/jxl-spec.html">JPEG XL specification</a></cite>; <cite data-ref="avif-spec"><a href="bibliography/avif-spec.html">AVIF specification</a></cite>.</p>
+</section>
+
+<h2>Where next</h2>
+<ul>
+<li><a href="desktop/graphics/compression-and-quality.html">Compression and quality</a> — the trade-offs new codecs are trying to improve.</li>
+<li><a href="desktop/graphics/metadata-and-privacy.html">Metadata and privacy</a> — provenance and what a file reveals.</li>
+<li><a href="desktop/graphics/raw-and-hdr.html">Raw files and high dynamic range</a> — the data behind HDR delivery.</li>
+</ul>
+</body></html>

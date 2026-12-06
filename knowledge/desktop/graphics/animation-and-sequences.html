@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html><head>
+<title>Animation and image sequences</title>
+<meta name="kind" content="tutorial">
+<meta name="skills" content="graphics.novice,graphics.learner,graphics.expert">
+<meta name="topic" content="animation-and-sequences">
+<meta name="summary" content="How animated GIF, APNG and WebP compose frames, how video differs, and how to extract, rebuild and choose a format for motion.">
+<meta name="keywords" content="animation, frames, GIF, APNG, WebP, video, sprite sheet, frame rate, disposal, compositing, ffmpeg">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="desktop">
+<meta name="parent" content="desktop/graphics/index.html">
+<meta name="prereqs" content="gif">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="desktop/index.html">Desktop and applications</a> / <a href="desktop/graphics/index.html">Graphics and image files</a> / Animation and image sequences</p></nav>
+
+<p>An animation is a sequence of pictures plus timing and rules for combining them. Still-image formats bolt this onto their normal structure in different ways, while video treats motion as its main problem. The same short clip can therefore exist as a GIF, an APNG, an animated WebP, a sprite sheet or a video, each with different strengths.</p>
+
+<section data-level="novice">
+<h2>Many pictures, shown in order</h2>
+
+<h3>What this is</h3>
+<p>A <dfn><a href="glossary/a/animation.html">animation</a></dfn> file holds several frames and shows them one after another. Each frame may have its own delay, and the file may repeat forever or a fixed number of times. GIF was the first widely supported animated image format; APNG and animated WebP are modern versions with better color and compression.</p>
+<p>Video is also a sequence of frames, but it is built for long, smooth motion. It predicts each frame from earlier ones and stores timing precisely. A <dfn><a href="glossary/s/sprite-sheet.html">sprite sheet</a></dfn> is a different trick: all frames sit in one large still image, and a program shows one region at a time.</p>
+
+<h3>Why it matters</h3>
+<p>Animations appear in messages, documentation, games and advertising. Choosing the right format affects size, color quality and whether the animation plays at all. A GIF of a screen recording can be tens of megabytes, while the same clip as a video may be a few hundred kilobytes. Converting in the wrong direction can also lose transparency, timing or smoothness.</p>
+
+<h3>How to think about it</h3>
+<p>Think of a flip book. Each page is a frame, and your thumb is the clock. GIF, APNG and WebP are flip books with instructions taped to each page: how long to show it, and whether to draw it over the previous page or clear the page first. Video is a flip book that also remembers what changed between pages so it can skip repeating the unchanged parts.</p>
+
+<h3>New words</h3>
+<dl>
+<dt>Frame</dt>
+<dd>One picture in a sequence.</dd>
+<dt>Delay</dt>
+<dd>How long a frame stays on screen.</dd>
+<dt>Disposal</dt>
+<dd>What to do with a frame before drawing the next one.</dd>
+<dt>Loop count</dt>
+<dd>How many times the sequence repeats.</dd>
+<dt>Frame rate</dt>
+<dd>Frames per second, the inverse of a constant delay.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Take an animation apart and put it back together</h2>
+<p><strong>Goal:</strong> you will list a GIF's frames and delays, extract them as still images, and rebuild a smaller animation from them.</p>
+
+<h3>Worked example</h3>
+<tam-sandbox
+  title="Try it: inspect, extract and rebuild an animation"
+  prompt="alex@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="plain"
+  goal="Read frame timing, extract frames, and rebuild">
+  <tam-fs>
+<dir name="/home/alex">
+  <file name="spinner.gif" size="487219">A 64 x 64 loading spinner, 12 frames, transparent background</file>
+  <file name="clip.webm" size="1843200">A 6 second screen recording, 30 frames per second</file>
+</dir>
+  </tam-fs>
+  <tam-cmd match="identify -format '%n frames %wx%h %[channels]\\n' spinner.gif" hint="identify reports the frame count and geometry for the first frame."><out>12 frames 64x64 srgba</out></tam-cmd>
+  <tam-cmd match="gifsicle --info spinner.gif" hint="The info listing shows the logical screen, loop count and per-frame delays."><out>* spinner.gif 12 images
+  logical screen 64x64
+  global color table [256]
+  background 0
+  loop forever
+  + image #0 64x64 transparent 0 delay 0.08s disposal asis
+  + image #1 64x64 transparent 0 delay 0.08s disposal asis
+  ...</out></tam-cmd>
+  <tam-cmd match="ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate -of default=nw=1 clip.webm" hint="Video reports a codec and a frame rate rather than per-frame delays."><out>codec_name=vp9
+width=1280
+height=720
+r_frame_rate=30/1</out></tam-cmd>
+  <tam-cmd match="ffmpeg -i spinner.gif frame-%03d.png" goal="true" hint="This writes one PNG per frame into the current directory."><out>Stream #0:0: Video: gif, bgra, 64x64, 12 fps
+Output #0:0: Video: png, rgba, 64x64
+frame=   12 fps=0.0 q=-0.0 Lsize=     412kB</out></tam-cmd>
+  <tam-init>Try: identify -format ... spinner.gif, then gifsicle --info spinner.gif, then ffmpeg -i spinner.gif frame-%03d.png</tam-init>
+  <tam-hint after="1">The animation is 12 frames of 64 by 64 pixels with transparency.</tam-hint>
+  <tam-hint after="3">The video has a frame rate; the GIF has individual delays and a loop count.</tam-hint>
+  <tam-fallback>Try identify -format ... spinner.gif (or type help).</tam-fallback>
+</tam-sandbox>
+<p>The sandbox shows fixed teaching data. It does not read or change your real files.</p>
+
+<h3>What happened</h3>
+<ol>
+<li>The GIF held 12 frames at 64 by 64, each with a delay of 0.08 seconds, roughly 12.5 frames per second.</li>
+<li>It used a global palette and marked one entry transparent, so the spinner could sit on any background.</li>
+<li><code>ffmpeg</code> decoded the sequence into numbered PNG files. Rebuilding from those frames gives you control over size, palette and timing.</li>
+</ol>
+
+<h3>Try it</h3>
+<p>Take an animated GIF and run <code>identify -format '%s %T\n' <var>file</var>.gif</code> to list frame numbers and delays. Extract frames with <code>ffmpeg -i <var>file</var>.gif frame-%03d.png</code>. Then rebuild with <code>gifsicle --delay=8 --loopcount=0 frame-*.png &gt; new.gif</code> or <code>img2webp -loop 0 -d 80 frame-*.png -o new.webp</code>. Compare sizes and how the transparency looks.</p>
+
+<h3>If it goes wrong</h3>
+<dl>
+<dt>The rebuilt animation flickers</dt>
+<dd>Frames were built over a transparent background instead of the previous frame. Use the original frames or set a background color before rebuilding.</dd>
+<dt>Timing is too fast or too slow</dt>
+<dd>GIF delays are stored in hundredths of a second. A delay below 0.02 seconds is often treated as 0.1 by viewers, and many browsers clamp very short delays.</dd>
+<dt>Colors changed after rebuilding</dt>
+<dd>Each GIF frame uses a palette of at most 256 colors. Rebuilding from PNGs with a shared palette can shift colors; use a global palette or fewer colors.</dd>
+<dt>The video plays but the GIF does not</dt>
+<dd>A GIF may have a corrupt frame, an unsupported disposal method, or an extension block a viewer rejects. Re-encode from extracted frames.</dd>
+</dl>
+
+<aside class="tamlinux">
+<p>On Tamlinux, <code>tam-open</code> identifies an animation by MIME type and hands it to a viewer that supports it. The <a href="desktop/apps/media.html">media page</a> covers playback and conversion.</p>
+</aside>
+
+<section class="quiz"><h3>Check yourself</h3>
+<p>Decide your answer before you reveal it.</p>
+<details class="q"><summary><i>Why is a screen recording usually much smaller as a video than as a GIF?</i></summary><p>Video codecs predict each frame from previous ones and store only differences and motion, and they support far more colors. GIF stores every frame as a separate palette image, even when most of the screen is unchanged.</p></details>
+<details class="q"><summary><i>Why can a GIF animation have uneven timing while a video usually does not?</i></summary><p>GIF stores a delay per frame, so the author can vary timing arbitrarily. Video uses a time base and presentation timestamps, which are usually regular but can also be variable; many players assume a constant frame rate.</p></details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>Compositing, timing and inter-frame prediction</h2>
+
+<h3>Reference</h3>
+<table>
+<tr><th>Format</th><th>Timing and composition</th></tr>
+<tr><td>GIF</td><td>Graphic Control Extension per frame: delay in centiseconds, transparent index, disposal 0–3</td></tr>
+<tr><td>APNG</td><td><code>acTL</code> for frame count and loops; <code>fcTL</code> per frame with delay numerator/denominator and dispose/blend ops; <code>fdAT</code> for data</td></tr>
+<tr><td>Animated WebP</td><td><code>ANIM</code> background and loop count; <code>ANMF</code> per frame with rectangle, duration and dispose/blend</td></tr>
+<tr><td>Video</td><td>Container time base, presentation timestamps, codec frame types and prediction</td></tr>
+<tr><td>Sprite sheet</td><td>One still image plus an external table of frame rectangles and durations</td></tr>
+</table>
+
+<h3>How it works</h3>
+<p>An animated GIF uses the logical screen as a canvas. Each frame has a rectangle, an optional local palette, a transparent index and a disposal method. Disposal 0 or 1 leaves the frame in place, 2 restores the background, and 3 restores the previous frame. The delay is in hundredths of a second, and a Graphic Control Extension may also declare the loop count through the Netscape application extension <cite data-ref="gif89a"><a href="bibliography/gif89a.html">GIF89a</a></cite>.</p>
+<p>APNG extends PNG with an animation control chunk and per-frame control chunks. The first frame can also be the still image shown by non-animating decoders. Delays are rational numbers, which allows accurate 1/30 or 1/25 second timing. Blend and dispose operations decide whether a frame replaces or composites over the canvas, and frame data may be a full frame or a sub-rectangle.</p>
+<p>Animated WebP uses RIFF chunks. <code>ANIM</code> sets the background color and loop count; each <code>ANMF</code> carries a frame rectangle, duration in milliseconds, and blend and dispose flags. The frame payload is a VP8 or VP8L bitstream, so a frame may be lossy or lossless and may contain alpha. Video goes further: a container supplies a time base, the codec uses I-, P- and B-frames, and motion vectors predict blocks from reference pictures. That is why video compresses long sequences far better, and why seeking requires decoding from a key frame.</p>
+
+<h3>Programs</h3>
+<table>
+<tr><th>Job</th><th>Programs</th><th>What to use them for</th></tr>
+<tr><td>Inspect</td><td><code>identify</code>, <code>gifsicle --info</code>, <code>webpinfo</code>, <code>ffprobe</code>, <code>exiftool</code></td><td>Frame counts, delays, loop and codec details.</td></tr>
+<tr><td>Extract</td><td><code>ffmpeg</code>, ImageMagick <code>convert</code>, <code>gifsicle --explode</code></td><td>Frames as PNG or PPM.</td></tr>
+<tr><td>Build image animation</td><td><code>gifsicle</code>, <code>img2webp</code>, <code>apngasm</code>, ImageMagick</td><td>GIF, WebP and APNG output with timing.</td></tr>
+<tr><td>Build video</td><td><code>ffmpeg</code>, <code>av1enc</code>, <code>svt-av1</code></td><td>Encode, trim, scale and change frame rate.</td></tr>
+<tr><td>Sprite sheets</td><td>TexturePacker, <code>montage</code>, engine importers</td><td>Pack frames and emit atlas metadata.</td></tr>
+<tr><td>Libraries</td><td>giflib, libwebp, libpng, FFmpeg, Pillow</td><td>Decode and encode in applications.</td></tr>
+</table>
+
+<h3>Algorithms</h3>
+<ul>
+<li><strong>Frame composition.</strong> Apply dispose and blend rules to a canvas before drawing each frame.</li>
+<li><strong>Palette quantization.</strong> Choose a shared or per-frame palette and dither the result.</li>
+<li><strong>Delta rectangles.</strong> Detect changed regions and store only those pixels.</li>
+<li><strong>Inter-frame prediction.</strong> Video codecs predict blocks using motion vectors and reference frames.</li>
+<li><strong>Rate control.</strong> Allocate bits across frames to keep quality and size stable.</li>
+<li><strong>Frame timing conversion.</strong> Resample delays to a target rate and avoid drift.</li>
+<li><strong>Sprite packing.</strong> Pack rectangles into an atlas and emit coordinates.</li>
+</ul>
+
+<h3>Advanced usage</h3>
+<pre data-risk="read-only">ffmpeg -i clip.webm -vf "fps=12,scale=480:-1:flags=lanczos" frame-%03d.png
+gifsicle --delay=8 --loopcount=0 --optimize=3 frame-*.png &gt; clip.gif
+img2webp -loop 0 -d 80 -lossy -q 70 frame-*.png -o clip.webp
+ffmpeg -i clip.webm -c:v libsvtav1 -crf 32 -preset 6 clip-av1.webm
+ffprobe -v error -show_frames -select_streams v:0 -of csv=p=0 -show_entries frame=pts_time clip.webm | head</pre>
+<p>The first extracts frames at 12 fps and a smaller size. The second builds an optimized GIF. The third builds an animated WebP. The fourth re-encodes video. The fifth lists frame timestamps.</p>
+
+<h3>Edge cases</h3>
+<ul>
+<li>GIF delays under 0.02 seconds are unreliable; some viewers clamp them to 0.1 seconds.</li>
+<li>A frame can be larger than the logical screen or positioned outside it; decoders must clip.</li>
+<li>APNG's first frame doubles as the still image, which affects what non-animating viewers show.</li>
+<li>WebP frame durations are in milliseconds, so very short delays may round to zero.</li>
+<li>Video timestamps can be non-monotonic or have gaps; players and editors differ in handling.</li>
+<li>Rebuilding from extracted frames loses the original palette and disposal choices.</li>
+<li>Alpha in video is uncommon and often stored as a separate plane or key color.</li>
+</ul>
+
+<section class="quiz"><h3>Check yourself</h3>
+<details class="q open"><summary><i>Why does a GIF with disposal 2 sometimes show a flickering background?</i></summary><p>Disposal 2 restores the frame area to the background color before the next frame. If the background is transparent or differs from what the viewer expects, the cleared region becomes visible between frames.</p></details>
+<details class="q open"><summary><i>What makes video seeking different from stepping through an APNG?</i></summary><p>Video frames depend on earlier reference frames, so seeking to an arbitrary time requires decoding from the nearest key frame. APNG frames are independently coded image data with explicit composition rules, so a decoder can start at the first frame or skip forward more simply.</p></details>
+</section>
+
+<h3>Sources</h3>
+<p><cite data-ref="gif89a"><a href="bibliography/gif89a.html">GIF89a specification</a></cite>; <cite data-ref="apng-spec"><a href="bibliography/apng-spec.html">APNG specification</a></cite>; <cite data-ref="webp-spec"><a href="bibliography/webp-spec.html">WebP container specification</a></cite>.</p>
+</section>
+
+<h2>Where next</h2>
+<ul>
+<li><a href="desktop/graphics/gif.html">GIF and palette images</a> — the palette and disposal details behind simple animation.</li>
+<li><a href="desktop/graphics/webp.html">WebP</a> — the container that also carries animation.</li>
+<li><a href="desktop/graphics/convert-and-optimize.html">Convert and optimize images</a> — apply these choices across a folder.</li>
+</ul>
+</body></html>

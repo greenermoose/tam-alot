@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html><head>
+<title>WebP</title>
+<meta name="kind" content="tutorial">
+<meta name="skills" content="graphics.novice,graphics.learner,graphics.expert">
+<meta name="topic" content="webp">
+<meta name="summary" content="How WebP packs lossy VP8, lossless VP8L, alpha and animation into a RIFF container, and when it beats JPEG or PNG.">
+<meta name="keywords" content="WebP, RIFF, VP8, VP8L, VP8X, alpha, animation, lossy, lossless, cwebp, dwebp">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="desktop">
+<meta name="parent" content="desktop/graphics/index.html">
+<meta name="prereqs" content="jpeg">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="desktop/index.html">Desktop and applications</a> / <a href="desktop/graphics/index.html">Graphics and image files</a> / WebP</p></nav>
+
+<p>WebP is Google's attempt to give the web one format for photographs, diagrams, transparency and short animation. It is really two codecs and a container: VP8 for lossy images, VP8L for lossless ones, and RIFF to hold either along with alpha and frames.</p>
+
+<section data-level="novice">
+<h2>One format, two modes</h2>
+
+<h3>What this is</h3>
+<p>WebP can store a picture in a <dfn><a href="glossary/l/lossy-compression.html">lossy</a></dfn> mode for photographs or a <dfn><a href="glossary/l/lossless-compression.html">lossless</a></dfn> mode for diagrams. It supports transparency and simple animation, and files are usually smaller than JPEG or PNG at similar quality. A <code>.webp</code> file is a RIFF container that names which codec it uses inside.</p>
+
+<h3>Why it matters</h3>
+<p>WebP is widely supported in browsers and many applications, so it is a practical way to cut page weight without changing how a site is built. It is less universal than JPEG or PNG in older desktop software, and some tools handle only one of its modes. Knowing which mode a file uses explains both its size and why an old program may refuse it.</p>
+
+<h3>How to think about it</h3>
+<p>Think of a box that can hold either a watercolor or a line drawing. The label on the box says which one is inside. WebP is the box; VP8 is the watercolor codec and VP8L is the line-drawing codec. Alpha and animation are extra compartments in the same box.</p>
+
+<h3>New words</h3>
+<dl>
+<dt><a href="glossary/w/webp.html">WebP</a></dt>
+<dd>The image format built on RIFF with lossy, lossless, alpha and animated variants.</dd>
+<dt>VP8</dt>
+<dd>The lossy codec inherited from the WebM video format.</dd>
+<dt>VP8L</dt>
+<dd>The lossless codec designed for WebP.</dd>
+<dt>VP8X</dt>
+<dd>The extended chunk that signals alpha, animation or metadata.</dd>
+<dt><a href="glossary/c/chunk.html">Chunk</a></dt>
+<dd>A length-prefixed RIFF block.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Compare WebP with the original</h2>
+<p><strong>Goal:</strong> you will create lossy and lossless WebP copies, inspect their chunk types, and choose a mode for a photograph and a diagram.</p>
+
+<h3>Worked example</h3>
+<tam-sandbox
+  title="Try it: encode and inspect WebP"
+  prompt="alex@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="plain"
+  goal="See the mode in the chunk type and compare sizes">
+  <tam-fs>
+<dir name="/home/alex">
+  <file name="photo.png" size="1843200">A 1600 x 1200 photograph, lossless PNG</file>
+  <file name="diagram.png" size="184320">A 1200 x 800 flat-color diagram with text</file>
+</dir>
+  </tam-fs>
+  <tam-cmd match="cwebp -q 80 photo.png -o photo.webp" hint="Without -lossless, cwebp uses the lossy VP8 mode."><out>Saving file photo.webp
+File:      photo.png
+Dimension: 1600 x 1200
+Output:    142118 bytes Y-U-V-All-PSNR 41.23 44.10 43.02   41.92 dB
+bytes 0-142117: 100.0%</out></tam-cmd>
+  <tam-cmd match="cwebp -lossless diagram.png -o diagram.webp" goal="true" hint="The -lossless flag selects VP8L."><out>Saving file diagram.webp
+File:      diagram.png
+Dimension: 1200 x 800
+Output:    96344 bytes
+lossless-alpha compression</out></tam-cmd>
+  <tam-cmd match="webpinfo photo.webp" hint="Look for the chunk list: VP8 means lossy, VP8L means lossless."><out>RIFF HEADER:
+  File size: 142126
+  Chunk header FourCC: VP8
+  Chunk size: 142104
+  Image: 1600 x 1200 (lossy)</out></tam-cmd>
+  <tam-cmd match="webpinfo diagram.webp" hint="This one reports a VP8L chunk."><out>RIFF HEADER:
+  File size: 96352
+  Chunk header FourCC: VP8L
+  Chunk size: 96330
+  Image: 1200 x 800 (lossless)</out></tam-cmd>
+  <tam-init>Try: cwebp -q 80 photo.png -o photo.webp, then cwebp -lossless diagram.png -o diagram.webp, then webpinfo on both</tam-init>
+  <tam-hint after="1">A photograph at quality 80 is far smaller than its PNG source.</tam-hint>
+  <tam-hint after="3">The FourCC is the honest answer to "is this file lossy or lossless?"</tam-hint>
+  <tam-fallback>Try cwebp -q 80 photo.png -o photo.webp (or type help).</tam-fallback>
+</tam-sandbox>
+<p>The sandbox shows fixed teaching data. It does not read or change your real files.</p>
+
+<h3>What happened</h3>
+<ol>
+<li>The photograph compressed to about 142 kB in lossy VP8 mode, roughly 8 percent of the PNG size.</li>
+<li>The diagram compressed to about 96 kB in lossless VP8L mode, about half the PNG size, with no pixel loss.</li>
+<li><code>webpinfo</code> named the chunk type, which is how a program knows which decoder to use. The extension alone does not tell you.</li>
+</ol>
+
+<h3>Try it</h3>
+<p>Take one photograph and one screenshot. Encode each with <code>cwebp -q 80</code> and with <code>cwebp -lossless</code>, and record sizes. Run <code>webpinfo</code> on each output and note the FourCC. Then open the lossy screenshot at 100 percent and describe what happened to the text.</p>
+
+<h3>If it goes wrong</h3>
+<dl>
+<dt>The WebP will not open in an older program</dt>
+<dd>Support varies by version and by mode. Keep a PNG or JPEG fallback, or test the target program before relying on WebP.</dd>
+<dt>The lossy WebP is larger than the JPEG</dt>
+<dd>Settings and content both matter. Try a different quality or method, and compare at equal visual quality rather than equal numbers.</dd>
+<dt>The lossless WebP is larger than PNG</dt>
+<dd>Lossless WebP is not always smaller, especially on some synthetic images. Encode both and keep the winner.</dd>
+<dt>Alpha looks wrong after conversion</dt>
+<dd>WebP stores alpha separately from the color data. Check that the source alpha was exported and that the tool did not premultiply it unexpectedly.</dd>
+</dl>
+
+<aside class="tamlinux">
+<p>On Tamlinux, <code>tam-open</code> identifies a WebP from its MIME type and opens it if the viewer supports the mode. The <a href="desktop/apps/media.html">media page</a> covers viewing and converting images.</p>
+</aside>
+
+<section class="quiz"><h3>Check yourself</h3>
+<p>Decide your answer before you reveal it.</p>
+<details class="q"><summary><i>Why can a .webp file be either lossy or lossless?</i></summary><p>WebP is a container that can hold VP8 lossy data or VP8L lossless data. The chunk type inside the file records which codec was used.</p></details>
+<details class="q"><summary><i>Why is WebP often a good choice for a logo but risky for a print workflow?</i></summary><p>It supports transparency and small files well for the web, but print tools and older applications may not support it, and print workflows usually need CMYK or a high-depth master rather than a web-oriented format.</p></details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>RIFF chunks, prediction and the two codecs</h2>
+
+<h3>Reference</h3>
+<table>
+<tr><th>Chunk</th><th>Meaning</th></tr>
+<tr><td><code>RIFF</code></td><td>Container header with a little-endian size</td></tr>
+<tr><td><code>WEBP</code></td><td>FourCC at offset 8 identifying the format</td></tr>
+<tr><td><code>VP8 </code></td><td>Lossy bitstream, a VP8 key frame</td></tr>
+<tr><td><code>VP8L</code></td><td>Lossless bitstream</td></tr>
+<tr><td><code>VP8X</code></td><td>Extended header: alpha, animation, metadata flags and canvas size</td></tr>
+<tr><td><code>ALPH</code></td><td>Alpha plane for lossy images</td></tr>
+<tr><td><code>ANIM</code>, <code>ANMF</code></td><td>Animation parameters and frames</td></tr>
+<tr><td><code>ICCP</code>, <code>EXIF</code>, <code>XMP </code></td><td>Color profile and metadata</td></tr>
+</table>
+
+<h3>How it works</h3>
+<p>A WebP file is a RIFF container: the four bytes <code>RIFF</code>, a 32-bit little-endian size, then <code>WEBP</code>, followed by chunks <cite data-ref="webp-spec"><a href="bibliography/webp-spec.html">WebP container specification</a></cite>. Each chunk has a four-byte FourCC, a little-endian size and data padded to an even length. A simple lossy file is a <code>VP8 </code> chunk; a simple lossless file is a <code>VP8L</code> chunk. A file with alpha, animation or metadata uses <code>VP8X</code> and additional chunks.</p>
+<p>Lossy WebP reuses the VP8 key-frame format from WebM: 16 by 16 macroblocks, intra prediction, a 4 by 4 or 16 by 16 transform, quantization and a boolean arithmetic coder. It is a video intra-frame codec, not a DCT-block codec like JPEG, which is why its artifacts look different. Lossless WebP uses spatial prediction, color transforms, a palette mode and a prefix-coded entropy layer, and is unrelated to VP8.</p>
+<p>Alpha is stored in a separate <code>ALPH</code> chunk for lossy images, optionally compressed losslessly. Animation uses <code>ANIM</code> for background and loop count and <code>ANMF</code> per frame, with frame rectangles, duration and disposal. Metadata chunks use their own FourCCs. Because metadata sits outside the bitstream, it can be rewritten without touching the image.</p>
+
+<h3>Programs</h3>
+<table>
+<tr><th>Job</th><th>Programs</th><th>What to use them for</th></tr>
+<tr><td>Encode</td><td><code>cwebp</code>, <code>img2webp</code>, <code>gif2webp</code></td><td>Lossy, lossless and animated output with explicit settings.</td></tr>
+<tr><td>Decode</td><td><code>dwebp</code>, <code>webpmux</code>, <code>webpinfo</code></td><td>Convert out, mux metadata and inspect chunks.</td></tr>
+<tr><td>Optimize</td><td><code>cwebp -m 6 -mt</code>, <code>gif2webp</code></td><td>Search methods and multithreaded encoding.</td></tr>
+<tr><td>Edit</td><td>ImageMagick, GIMP, Krita, libvips</td><td>Read and write WebP in a workflow.</td></tr>
+<tr><td>Libraries</td><td>libwebp, libwebpdemux, Pillow, libvips</td><td>Decode and encode in applications.</td></tr>
+</table>
+
+<h3>Algorithms</h3>
+<ul>
+<li><strong>Intra prediction.</strong> Predict each block from neighbors, then code the residual.</li>
+<li><strong>Transform and quantization.</strong> Lossy WebP uses block transforms; lossless uses reversible transforms.</li>
+<li><strong>Boolean arithmetic coding.</strong> VP8's entropy coder, different from JPEG's Huffman tables.</li>
+<li><strong>Spatial prediction for lossless.</strong> Choose among predictors per pixel and code the residual.</li>
+<li><strong>Color transform.</strong> Decorrelate channels before lossless entropy coding.</li>
+<li><strong>Frame differencing.</strong> Animation can store only changed rectangles.</li>
+</ul>
+
+<h3>Advanced usage</h3>
+<pre data-risk="read-only">cwebp -q 82 -m 6 -mt photo.png -o photo.webp
+cwebp -lossless -z 9 diagram.png -o diagram.webp
+webpinfo -summary photo.webp
+webpmux -get icc photo.webp -o profile.icc
+img2webp -loop 0 -d 100 frame-*.png -o animation.webp</pre>
+<p>The first encodes a photograph with a slower, better search. The second maximizes lossless effort. The third summarizes chunks. The fourth extracts the ICC profile. The fifth builds an animation from numbered frames.</p>
+
+<h3>Edge cases</h3>
+<ul>
+<li>A file may contain both <code>VP8X</code> and a <code>VP8 </code> or <code>VP8L</code> chunk; read the flags, not just the first FourCC.</li>
+<li>Lossy WebP with alpha stores color and alpha separately, so edge quality depends on both.</li>
+<li>Some decoders support still images but not animation or alpha.</li>
+<li>Metadata is optional and may be dropped by encoders that do not copy it.</li>
+<li>WebP's lossy artifacts differ from JPEG's; quality comparisons should use images, not only scores.</li>
+<li>RIFF sizes are 32-bit, so very large files need care.</li>
+</ul>
+
+<section class="quiz"><h3>Check yourself</h3>
+<details class="q open"><summary><i>Why does WebP lossy compression produce different artifacts from JPEG at a similar bitrate?</i></summary><p>WebP lossy uses VP8 intra prediction and block transforms on macroblocks, while JPEG uses 8 by 8 DCT blocks with different quantization and entropy coding. The error patterns and where they appear differ even when the measured distortion is similar.</p></details>
+<details class="q open"><summary><i>Why can lossless WebP beat PNG on some images but lose on others?</i></summary><p>Lossless WebP uses prediction, color transforms and a different entropy coder. On images where its predictors match the content, it wins; on images where PNG's filters and DEFLATE already model the data well, it may not.</p></details>
+</section>
+
+<h3>Sources</h3>
+<p><cite data-ref="webp-spec"><a href="bibliography/webp-spec.html">WebP container specification</a></cite>; <cite data-ref="png-spec"><a href="bibliography/png-spec.html">W3C PNG Specification</a></cite>; <cite data-ref="jpeg-t81"><a href="glossary/i/itu-t.html">ITU-T</a> <a href="bibliography/jpeg-t81.html">T.81</a></cite>.</p>
+</section>
+
+<h2>Where next</h2>
+<ul>
+<li><a href="desktop/graphics/heif-and-avif.html">HEIF and AVIF</a> — the newer container and codec pair for photographs.</li>
+<li><a href="desktop/graphics/jpeg.html">JPEG and photographic compression</a> — compare the older lossy baseline.</li>
+<li><a href="desktop/graphics/png.html">PNG and lossless raster</a> — compare lossless still images.</li>
+</ul>
+</body></html>

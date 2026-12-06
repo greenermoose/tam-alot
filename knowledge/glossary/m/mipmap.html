@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html><head>
+<title>Mipmap</title>
+<meta name="topic" content="glossary-mipmap">
+<meta name="summary" content="Mipmap: A chain of progressively smaller copies of a texture, used to reduce aliasing and cost at a distance.">
+<meta name="keywords" content="glossary-mipmap, mipmap, texture, filtering, aliasing, LOD, GPU">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="glossary">
+<meta name="parent" content="glossary/m/index.html">
+<meta name="kind" content="glossary">
+<meta name="skills" content="">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A–Z</a> / <a href="glossary/m/index.html">Terms beginning with M</a> / Mipmap</p></nav>
+
+<p>A mipmap is a series of progressively smaller versions of a texture, stored together and chosen according to how large the texture appears on screen.</p>
+<section data-level="novice"><p>When a textured wall is far away, many texture pixels land on one screen pixel. Without smaller copies, the result shimmers and flickers as the camera moves. A mipmap gives the graphics card a pre-shrunk version to use, which looks calmer and runs faster.</p></section>
+<section data-level="learner"><p>A mip chain usually halves each dimension: 1024, 512, 256 and so on down to 1. The renderer estimates the texture's on-screen size and samples the closest level, often blending two levels. Generating mipmaps costs a little memory, about a third more than the base level, and must be done in linear light for color textures.</p><details class="q"><summary><i>Why does a mip chain add only about one third to the memory use?</i></summary><p>Each level has a quarter of the area of the previous one. The geometric series 1 + 1/4 + 1/16 + ... sums to 4/3, so the whole chain is about a third larger than the base level.</p></details></section>
+<section data-level="expert"><p>Mipmap generation filters the base level with a box, tent or windowed kernel, optionally with gamma correction and alpha weighting. The sampler chooses a level of detail from screen-space derivatives of texture coordinates, and anisotropic filtering averages samples along the direction of compression. Normal maps need renormalization after filtering; data textures must not be gamma-corrected. Arrays and cubemaps each carry their own mip chains, and block-compressed formats impose alignment rules on every level.</p></section>
+<p><a href="glossary/index.html">All glossary terms</a>; <a href="bibliography/index.html">reference sources</a>.</p>
+</body></html>

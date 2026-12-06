@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html><head>
+<title>Identify and inspect image files</title>
+<meta name="kind" content="tutorial">
+<meta name="skills" content="graphics.novice,graphics.learner,graphics.expert">
+<meta name="topic" content="identify-and-inspect">
+<meta name="summary" content="How to find out what an image file really is, read its dimensions, color, metadata and structure, and verify claims instead of trusting extensions.">
+<meta name="keywords" content="identify, file, MIME, magic number, exiftool, ImageMagick, ffprobe, metadata, checksum, inspection">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="desktop">
+<meta name="parent" content="desktop/graphics/index.html">
+<meta name="prereqs" content="image-file-anatomy">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="desktop/index.html">Desktop and applications</a> / <a href="desktop/graphics/index.html">Graphics and image files</a> / Identify and inspect image files</p></nav>
+
+<p>Most image trouble starts with a false assumption about what a file is. The extension may be wrong, the file may be a different format inside a familiar wrapper, or the picture may carry metadata that changes how it is displayed. Inspection replaces guessing with evidence.</p>
+
+<section data-level="novice">
+<h2>Ask the file what it is</h2>
+
+<h3>What this is</h3>
+<p>Identifying a file means reading its first bytes, its headers and its metadata instead of trusting its name. A file called <code>photo.jpg</code> might really be a PNG, a WebP or a text file. A <dfn><a href="glossary/m/magic-number.html">magic number</a></dfn> is a short signature at the start that identifies the format.</p>
+<p>Inspection also answers practical questions: how large is the image, does it have transparency, what color profile does it use, and does it contain GPS coordinates or camera details?</p>
+
+<h3>Why it matters</h3>
+<p>If a program refuses a file, the reason may be the real format, a missing codec or a damaged header. If colors look wrong, the profile may be missing. If a photo reveals a location you did not mean to share, metadata is the cause. Checking first saves time and prevents accidental disclosure.</p>
+
+<h3>How to think about it</h3>
+<p>Think of a parcel. The label on the outside may say "books", but the customs form and the contents tell the truth. The extension is the label; the signature and headers are the customs form.</p>
+
+<h3>New words</h3>
+<dl>
+<dt>Signature</dt>
+<dd>The first few bytes that identify a file format.</dd>
+<dt>MIME type</dt>
+<dd>A standard label such as <code>image/png</code> used by systems to choose a handler.</dd>
+<dt>Metadata</dt>
+<dd>Data about the image, such as camera settings, color profile or copyright.</dd>
+<dt>Checksum</dt>
+<dd>A short value computed from the file to detect changes.</dd>
+<dt>Container</dt>
+<dd>A file structure that holds other data, such as RIFF or ISO media.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Follow the evidence from bytes to image</h2>
+<p><strong>Goal:</strong> you will identify a misnamed file, read its real dimensions and metadata, and confirm the MIME type a desktop would use.</p>
+
+<h3>Worked example</h3>
+<tam-sandbox
+  title="Try it: identify a file that lies about its name"
+  prompt="alex@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="plain"
+  goal="Prove the real format from bytes and metadata">
+  <tam-fs>
+<dir name="/home/alex">
+  <file name="mystery.jpg" size="1843200">Actually a PNG image, renamed to .jpg</file>
+</dir>
+  </tam-fs>
+  <tam-cmd match="file mystery.jpg" hint="file reads the signature and ignores the extension."><out>mystery.jpg: PNG image data, 1600 x 1200, 8-bit/color RGBA, non-interlaced</out></tam-cmd>
+  <tam-cmd match="xxd -l 16 mystery.jpg" hint="The first eight bytes are the PNG signature."><out>00000000: 8950 4e47 0d0a 1a0a 0000 000d 4948 4452  .PNG........IHDR</out></tam-cmd>
+  <tam-cmd match="mimetype --brief mystery.jpg" hint="The MIME type follows the content, not the name."><out>image/png</out></tam-cmd>
+  <tam-cmd match="identify -format '%m %wx%h %[channels] %[colorspace]\\n' mystery.jpg" hint="ImageMagick reports the format it decoded and the image properties."><out>PNG 1600x1200 srgba sRGB</out></tam-cmd>
+  <tam-cmd match="exiftool -G1 -s mystery.jpg" goal="true" hint="This shows metadata groups, including any profile or GPS data."><out>[File] FileName : mystery.jpg
+[File] FileType : PNG
+[File] MIMEType : image/png
+[PNG] ImageWidth : 1600
+[PNG] ImageHeight : 1200
+[PNG] BitDepth : 8
+[PNG] ColorType : RGB with Alpha
+[PNG] SRGBRendering : Perceptual</out></tam-cmd>
+  <tam-init>Try: file mystery.jpg, then xxd -l 16 mystery.jpg, then mimetype --brief mystery.jpg</tam-init>
+  <tam-hint after="1">The extension says JPEG, but the signature is PNG and the actual format is PNG.</tam-hint>
+  <tam-hint after="2">89 50 4e 47 is the PNG signature, followed by the IHDR chunk.</tam-hint>
+  <tam-fallback>Try file mystery.jpg (or type help).</tam-fallback>
+</tam-sandbox>
+<p>The sandbox shows fixed teaching data. It does not read or change your real files.</p>
+
+<h3>What happened</h3>
+<ol>
+<li>The file name claimed JPEG, but the signature and the decoded content were PNG.</li>
+<li>The image was 1600 by 1200 with an alpha channel and an sRGB rendering intent.</li>
+<li>The desktop would choose a handler from the MIME type, so the wrong extension would not necessarily prevent opening.</li>
+</ol>
+
+<h3>Try it</h3>
+<p>Pick three images and run <code>file</code>, <code>mimetype --brief</code> and <code>identify -format '%m %wx%h %[channels]\n'</code> on each. Then run <code>exiftool -G1 -s</code> and look for GPS, camera and profile fields. Rename a copy with the wrong extension and see which tools still detect it correctly.</p>
+
+<h3>If it goes wrong</h3>
+<dl>
+<dt><code>file</code> says "data"</dt>
+<dd>The signature may be missing or the format may be uncommon. Check the first bytes with <code>xxd</code> and look for a known container such as RIFF or ISO media.</dd>
+<dt>Tools disagree about the format</dt>
+<dd>One may be reading the extension, another the signature, another a container brand. Prefer the tool that parses the content and says why.</dd>
+<dt>Metadata is missing</dt>
+<dd>The file may have been stripped by a messaging app or optimizer. Absence of EXIF does not mean the image has no other metadata.</dd>
+<dt>A huge file has tiny dimensions</dt>
+<dd>It may contain multiple frames, a large profile, or uncompressed data. Check frame count and file structure.</dd>
+</dl>
+
+<aside class="tamlinux">
+<p>On Tamlinux, <code>tam-open</code> chooses a handler from the MIME type reported by the desktop's shared-mime database. The <a href="desktop/apps/media.html">media page</a> covers viewers and converters.</p>
+</aside>
+
+<section class="quiz"><h3>Check yourself</h3>
+<p>Decide your answer before you reveal it.</p>
+<details class="q"><summary><i>Why is the file extension not reliable evidence of a format?</i></summary><p>It is only part of the name and can be changed by any program or person. The content signature and structure are what decoders actually read.</p></details>
+<details class="q"><summary><i>Why can a file open on one desktop and not another even with the same extension?</i></summary><p>The desktops may detect different MIME types or have different handlers and codecs installed. The format may also be supported only partially.</p></details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>Signatures, containers and metadata groups</h2>
+
+<h3>Reference</h3>
+<table>
+<tr><th>Evidence</th><th>What it tells you</th></tr>
+<tr><td>First bytes</td><td>PNG <code>89 50 4E 47</code>, JPEG <code>FF D8 FF</code>, GIF <code>GIF8</code>, RIFF <code>RIFF</code>, ISO media <code>ftyp</code> at offset 4, PDF <code>%PDF-</code></td></tr>
+<tr><td>Container brand</td><td><code>heic</code>, <code>avif</code>, <code>qt  </code> and other ISO media brands</td></tr>
+<tr><td>MIME database</td><td>Shared-mime-info rules, libmagic, browser sniffing</td></tr>
+<tr><td>Decoder report</td><td>ImageMagick, libvips, ffprobe, pdfinfo, heif-info</td></tr>
+<tr><td>Metadata groups</td><td>EXIF, XMP, IPTC, ICC, PNG text chunks, container key-values</td></tr>
+<tr><td>Hashes</td><td>SHA-256 to prove two files are identical</td></tr>
+<tr><td>Validation</td><td><code>pngcheck</code>, <code>jpeginfo</code>, <code>qpdf --check</code>, <code>exiftool -validate</code></td></tr>
+</table>
+
+<h3>How it works</h3>
+<p>Identification is layered. A signature test answers "which family?"; a header parse answers "which variant and dimensions?"; a container walk answers "what is inside?"; a metadata read answers "what does it claim?" Each layer can disagree, and a careful inspection reports which evidence supports which conclusion.</p>
+<p>ISO base media files are a good example: the first four bytes are a box length, so the type <code>ftyp</code> appears at offset 4. The brand and compatible brands distinguish HEIF, AVIF, MP4 and QuickTime, while the item or track structures say what the file actually contains. RIFF files put <code>RIFF</code> and a size first, then a form type such as <code>WEBP</code> or <code>WAVE</code>, then chunks. ZIP-based formats such as ORA and KRA are identified by the first local file header and by a <code>mimetype</code> entry.</p>
+<p>Metadata is equally layered. EXIF holds camera and GPS fields, XMP holds RDF descriptions, IPTC holds captions and rights, and ICC holds color transforms. These can contradict each other: EXIF may say one orientation while XMP says another, or a container may declare sRGB while an embedded profile says Display P3. A robust inspector reports the source of each value rather than merging them silently. File hashes are the only reliable way to prove two files are byte-identical; visual comparison and metadata comparison are weaker.</p>
+
+<h3>Programs</h3>
+<table>
+<tr><th>Job</th><th>Programs</th><th>What to use them for</th></tr>
+<tr><td>Format and MIME</td><td><code>file</code>, <code>mimetype</code>, <code>xdg-mime</code></td><td>Signature, type and desktop association.</td></tr>
+<tr><td>Image properties</td><td><code>identify</code>, <code>vipsheader</code>, <code>ffprobe</code></td><td>Dimensions, channels, depth, frames, codec.</td></tr>
+<tr><td>Metadata</td><td><code>exiftool</code>, <code>mediainfo</code>, <code>pdfinfo</code></td><td>Grouped fields, profiles, GPS and provenance.</td></tr>
+<tr><td>Structure</td><td><code>xxd</code>, <code>pngcheck</code>, <code>jpeginfo</code>, <code>qpdf --check</code></td><td>Headers, chunks, markers and validation.</td></tr>
+<tr><td>Hashes</td><td><code>sha256sum</code>, <code>b3sum</code></td><td>Identity and integrity.</td></tr>
+<tr><td>Libraries</td><td>libmagic, shared-mime-info, ExifTool, libimagequant</td><td>Integrate detection and metadata in tools.</td></tr>
+</table>
+
+<h3>Algorithms</h3>
+<ul>
+<li><strong>Signature matching.</strong> Compare leading bytes against known patterns and offsets.</li>
+<li><strong>Header parsing.</strong> Read lengths, dimensions and formats with bounds checks.</li>
+<li><strong>Container traversal.</strong> Walk boxes or chunks and resolve item or track locations.</li>
+<li><strong>MIME inference.</strong> Combine signatures, file names and declared types with a precedence rule.</li>
+<li><strong>Metadata extraction.</strong> Parse EXIF/TIFF, XMP XML and ICC structures into named fields.</li>
+<li><strong>Hashing.</strong> Compute a cryptographic digest over the exact bytes.</li>
+<li><strong>Validation.</strong> Check CRCs, lengths, offsets and required fields against the specification.</li>
+</ul>
+
+<h3>Advanced usage</h3>
+<pre data-risk="read-only">file --mime-type mystery.jpg
+xxd -l 32 mystery.jpg
+identify -verbose mystery.jpg | sed -n '1,40p'
+exiftool -G1 -s -json mystery.jpg
+exiftool -validate -warning mystery.jpg
+pngcheck -v mystery.png
+sha256sum mystery.jpg</pre>
+<p>The first prints the MIME type. The second shows the signature. The third prints detailed image properties. The fourth emits grouped JSON metadata. The fifth validates. The sixth checks PNG chunks. The seventh records a digest.</p>
+
+<h3>Edge cases</h3>
+<ul>
+<li>A polyglot file can be valid as two formats, so different tools may report different answers.</li>
+<li>Extensions and MIME declarations can both be wrong; content wins.</li>
+<li>Metadata may be duplicated in EXIF, XMP and container fields with conflicting values.</li>
+<li>A file can decode despite a bad checksum, or fail despite a valid header.</li>
+<li>Huge dimensions or frame counts can indicate a decompression bomb; inspect before decoding.</li>
+<li>Hashing a file that is still being written gives a misleading result.</li>
+<li>Some formats have no reliable signature and require structural probing.</li>
+</ul>
+
+<section class="quiz"><h3>Check yourself</h3>
+<details class="q open"><summary><i>Why should an inspector report where each metadata value came from?</i></summary><p>Different metadata blocks can disagree, and their precedence depends on the consumer. Reporting the source lets a person judge which value is authoritative and detect conflicting or malicious metadata.</p></details>
+<details class="q open"><summary><i>Why is a hash stronger evidence than a visual comparison?</i></summary><p>A hash is computed over every byte, so any change produces a different value. A visual comparison can miss small changes, metadata edits or recompression that looks identical at a glance.</p></details>
+</section>
+
+<h3>Sources</h3>
+<p><cite data-ref="png-spec"><a href="bibliography/png-spec.html">W3C PNG Specification</a></cite>; <cite data-ref="exif-spec"><a href="bibliography/exif-spec.html">CIPA, Exif 3.0</a></cite>; <cite data-ref="icc-spec"><a href="bibliography/icc-spec.html">ICC.1:2022</a></cite>.</p>
+</section>
+
+<h2>Where next</h2>
+<ul>
+<li><a href="desktop/graphics/convert-and-optimize.html">Convert and optimize images</a> — act on what inspection found.</li>
+<li><a href="desktop/graphics/troubleshoot-image-files.html">Troubleshoot image files</a> — diagnose files that will not open or look wrong.</li>
+<li><a href="desktop/graphics/metadata-and-privacy.html">Metadata and privacy</a> — inspect and strip personal data.</li>
+</ul>
+</body></html>

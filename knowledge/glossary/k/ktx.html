@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html><head>
+<title>KTX (texture container)</title>
+<meta name="topic" content="glossary-ktx">
+<meta name="summary" content="KTX: A container for GPU textures that stores format information, mip levels, arrays and cubemaps, with KTX2 adding supercompression.">
+<meta name="keywords" content="glossary-ktx, KTX, KTX2, texture, GPU, Vulkan, mipmap, Basis Universal">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="glossary">
+<meta name="parent" content="glossary/k/index.html">
+<meta name="kind" content="glossary">
+<meta name="skills" content="">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A–Z</a> / <a href="glossary/k/index.html">Terms beginning with K</a> / KTX (texture container)</p></nav>
+
+<p>KTX is a texture container designed for graphics processors, holding compressed or uncompressed image levels and the format details needed to upload them.</p>
+<section data-level="novice"><p>KTX is a box for textures. Unlike a PNG, it says exactly how the graphics card should read the data, and it can hold all the smaller copies used at a distance. Games use it to load textures quickly.</p></section>
+<section data-level="learner"><p>KTX2 stores a header, an index of mip levels, a data format descriptor naming the GPU format, and optional key-value metadata. It supports 2D, 3D, array and cubemap textures, and can apply supercompression such as Basis Universal or Zstandard. The older KTX1 format is still found in some engines.</p><details class="q"><summary><i>Why can a KTX2 file be smaller than the same texture as PNG?</i></summary><p>It can use block compression designed for GPUs and whole-file supercompression. PNG is optimized for lossless storage and web delivery, not for direct sampling.</p></details></section>
+<section data-level="expert"><p>KTX2 begins with a 12-byte identifier and a header with the Vulkan format, dimensions, level count and supercompression scheme. A level index gives offsets and sizes, followed by the data format descriptor, key-value data and the image levels. Basis Universal supercompression stores transcodable data; Zstandard reduces size further. Loaders must validate level counts and offsets and may need to transcode before upload.</p></section>
+<p><a href="glossary/index.html">All glossary terms</a>; <a href="bibliography/index.html">reference sources</a>.</p>
+</body></html>

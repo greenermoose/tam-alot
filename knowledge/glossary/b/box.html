@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html><head>
+<title>Box (ISO media structure)</title>
+<meta name="topic" content="glossary-box">
+<meta name="summary" content="Box (ISO media structure): A length-prefixed, typed block in an ISO base media file such as MP4, HEIF or AVIF.">
+<meta name="keywords" content="glossary-box, box, atom, ISOBMFF, MP4, HEIF, AVIF, container">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="glossary">
+<meta name="parent" content="glossary/b/index.html">
+<meta name="kind" content="glossary">
+<meta name="skills" content="">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A–Z</a> / <a href="glossary/b/index.html">Terms beginning with B</a> / Box (ISO media structure)</p></nav>
+
+<p>A box is a length-prefixed block with a four-character type, used to build ISO base media files such as MP4, HEIF and AVIF.</p>
+<section data-level="novice"><p>A box is like a labelled parcel inside a larger parcel. The label says what kind of content it holds, and the length says where the next parcel starts. A media file is a stack of these parcels, sometimes with smaller parcels inside.</p></section>
+<section data-level="learner"><p>Each box begins with a 32-bit length and a four-character type, followed by its data. A length of 1 means a 64-bit size follows; a length of 0 means the box runs to the end of the file. Boxes can contain other boxes, which is how a file describes metadata, item locations, codec configuration and media data. The first box is usually <code>ftyp</code>, which is why detectors look at offset 4.</p><details class="q"><summary><i>Why does a HEIF or AVIF signature appear at offset 4 rather than offset 0?</i></summary><p>The first four bytes are the length of the <code>ftyp</code> box. Its type, <code>ftyp</code>, starts at offset 4. A detector that only checks offset 0 will miss the file.</p></details></section>
+<section data-level="expert"><p>ISO/IEC 14496-12 defines the box structure: size, type, optional largesize and payload. Types are four-character codes; containers such as <code>moov</code>, <code>trak</code> and <code>meta</code> hold child boxes. Full boxes add a version and flags. Parsers must validate sizes against the remaining file, handle 64-bit sizes, skip unknown boxes and reject impossible nesting. The same structure carries MP4 video, HEIF images and AVIF items.</p></section>
+<p><a href="glossary/index.html">All glossary terms</a>; <a href="bibliography/index.html">reference sources</a>.</p>
+</body></html>

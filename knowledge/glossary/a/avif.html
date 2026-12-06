@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html><head>
+<title>AVIF (AV1 Image File Format)</title>
+<meta name="topic" content="glossary-avif">
+<meta name="summary" content="AVIF (AV1 Image File Format): A HEIF-based image format that stores AV1-coded images, alpha and HDR.">
+<meta name="keywords" content="glossary-avif, AVIF, AV1, HEIF, ISOBMFF, HDR, alpha">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="glossary">
+<meta name="parent" content="glossary/a/index.html">
+<meta name="kind" content="glossary">
+<meta name="skills" content="">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A–Z</a> / <a href="glossary/a/index.html">Terms beginning with A</a> / AVIF (AV1 Image File Format)</p></nav>
+
+<p>AVIF is an image format that uses the HEIF container with AV1-coded image items.</p>
+<section data-level="novice"><p>AVIF is a newer picture format designed for the web. It usually makes photos smaller than JPEG while keeping good quality, and it can store transparency and high dynamic range. Like HEIC, it needs a program that understands the format; older software may not open it.</p></section>
+<section data-level="learner"><p>AVIF files start with an ISO media file-type box and carry AV1 image items, usually with the <code>av01</code> codec identifier. They can be 8-bit or 10-bit and can include alpha as an auxiliary item. AVIF often wins on file size at equal quality, but encoding can be slower and support in older tools is uneven. A <code>.avif</code> file is a container, not a codec; the codec is AV1.</p><details class="q"><summary><i>Why can AVIF and HEIC share tools but not decoders?</i></summary><p>They share the same container structure, so a tool can list items and metadata. The compressed pixels are HEVC in HEIC and AV1 in AVIF, so each needs its own decoder.</p></details></section>
+<section data-level="expert"><p>AVIF is a profile of HEIF defined by the Alliance for Open Media and the AVIF specification. Items carry an AV1 configuration property and may use a grid item for large images. Alpha is stored as an auxiliary item linked to the primary image. The format supports ICC profiles, Exif, CICP color information and HDR metadata. Decoding requires dav1d or another AV1 decoder plus box parsing; encoding exposes speed, quality or distance, depth and chroma settings. Patent licensing differs from HEVC, which affects distribution.</p></section>
+<p><a href="glossary/index.html">All glossary terms</a>; <a href="bibliography/index.html">reference sources</a>.</p>
+</body></html>

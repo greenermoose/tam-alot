@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html><head>
+<title>JPEG XL</title>
+<meta name="kind" content="tutorial">
+<meta name="skills" content="graphics.novice,graphics.learner,graphics.expert">
+<meta name="topic" content="jpeg-xl">
+<meta name="summary" content="How JPEG XL combines lossless JPEG transcoding, modular and VarDCT modes, progressive decoding and HDR in one modern codec.">
+<meta name="keywords" content="JPEG XL, JXL, VarDCT, modular, lossless JPEG transcoding, progressive, HDR, butteraugli">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="desktop">
+<meta name="parent" content="desktop/graphics/index.html">
+<meta name="prereqs" content="jpeg">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="desktop/index.html">Desktop and applications</a> / <a href="desktop/graphics/index.html">Graphics and image files</a> / JPEG XL</p></nav>
+
+<p>JPEG XL is unusual among new formats because it was designed to replace JPEG without demanding that anyone throw their old files away. It can losslessly transcode an existing JPEG into a smaller file, decode it back to the exact original, and also encode new images in a modern lossy or lossless mode.</p>
+
+<section data-level="novice">
+<h2>A successor that keeps the past</h2>
+
+<h3>What this is</h3>
+<p><dfn><a href="glossary/j/jpeg-xl.html">JPEG XL</a></dfn> is a modern image format with two main ways of storing a picture. One is a lossy mode for photographs, designed to look good at small sizes. The other is a lossless mode, also good for diagrams and screenshots. Its special trick is that it can wrap an existing JPEG so the file gets smaller while the decoded pixels stay exactly the same.</p>
+
+<h3>Why it matters</h3>
+<p>JPEG XL promises a practical path away from JPEG: a library or website can keep its old JPEGs, transcode them to smaller files, and still reproduce the originals exactly. It also supports wide color, high dynamic range and progressive decoding. The catch is support: browsers and editors have been slow and uneven, so it is often a format for archives and controlled pipelines rather than a universal web default.</p>
+
+<h3>How to think about it</h3>
+<p>Think of a new suitcase that can hold either new clothes or an old suit folded exactly as it was. The old suit comes out identical, but the suitcase is smaller. For new clothes, the suitcase has its own packing method. That is JPEG XL: a new codec that can also preserve old JPEG content bit-for-bit.</p>
+
+<h3>New words</h3>
+<dl>
+<dt>VarDCT</dt>
+<dd>The lossy mode, related to JPEG's block transform but with more flexible tools.</dd>
+<dt>Modular</dt>
+<dd>The lossless-capable mode, also used for metadata and some image regions.</dd>
+<dt>Lossless JPEG transcoding</dt>
+<dd>Repacking an existing JPEG so it decodes to the same pixels.</dd>
+<dt>Progressive decoding</dt>
+<dd>Refining an image in passes instead of waiting for the whole file.</dd>
+<dt>Butteraugli</dt>
+<dd>A perceptual metric used to tune JPEG XL quality.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Transcode a JPEG without changing it</h2>
+<p><strong>Goal:</strong> you will losslessly transcode a JPEG to JPEG XL, verify that the decoded pixels match, and compare the size.</p>
+
+<h3>Worked example</h3>
+<tam-sandbox
+  title="Try it: lossless JPEG to JXL"
+  prompt="alex@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="plain"
+  goal="Shrink a JPEG without changing decoded pixels">
+  <tam-fs>
+<dir name="/home/alex">
+  <file name="photo.jpg" size="2411776">A 4032 x 3024 camera JPEG, quality 92</file>
+</dir>
+  </tam-fs>
+  <tam-cmd match="cjxl photo.jpg photo.jxl" hint="cjxl detects JPEG input and uses lossless transcoding by default."><out>JPEG XL encoder v0.10.2
+Read 2411776 bytes, 4032x3024
+Encoded to 1483210 bytes (1.63x smaller)
+Compression: lossless JPEG recompression</out></tam-cmd>
+  <tam-cmd match="djxl photo.jxl restored.jpg" hint="This writes a JPEG that should match the original bytes."><out>Decoded 1483210 bytes to 2411776 bytes
+JPEG XL decoder v0.10.2</out></tam-cmd>
+  <tam-cmd match="cmp photo.jpg restored.jpg" goal="true" hint="No output means the files are byte-identical."><out></out></tam-cmd>
+  <tam-cmd match="ls -l photo.jpg photo.jxl" hint="The JXL is smaller, but it is not a new lossy generation."><out>-rw-r--r-- 1 alex alex 2411776 photo.jpg
+-rw-r--r-- 1 alex alex 1483210 photo.jxl</out></tam-cmd>
+  <tam-init>Try: cjxl photo.jpg photo.jxl, then djxl photo.jxl restored.jpg, then cmp photo.jpg restored.jpg</tam-init>
+  <tam-hint after="1">The encoder reported lossless JPEG recompression, not a new quality setting.</tam-hint>
+  <tam-hint after="3">An empty cmp result is the strongest possible proof: the bytes match.</tam-hint>
+  <tam-fallback>Try cjxl photo.jpg photo.jxl (or type help).</tam-fallback>
+</tam-sandbox>
+<p>The sandbox shows fixed teaching data. It does not read or change your real files.</p>
+
+<h3>What happened</h3>
+<ol>
+<li><code>cjxl</code> recognized a JPEG and repacked its coefficients rather than decoding and re-encoding the picture.</li>
+<li><code>djxl</code> reconstructed a JPEG byte-for-byte identical to the original, not a new lossy generation.</li>
+<li>The JXL was about 1.6 times smaller. The saving came from better entropy coding of the same JPEG data.</li>
+</ol>
+
+<h3>Try it</h3>
+<p>Take a JPEG you can copy. Run <code>cjxl <var>file</var>.jpg <var>file</var>.jxl</code>, then <code>djxl <var>file</var>.jxl <var>restored</var>.jpg</code>, then <code>cmp <var>file</var>.jpg <var>restored</var>.jpg</code>. Record both sizes. Then encode a PNG to JXL at a few distances with <code>cjxl -d <var>n</var></code> and compare visually at 100 percent.</p>
+
+<h3>If it goes wrong</h3>
+<dl>
+<dt>The viewer cannot open the JXL</dt>
+<dd>Support is still uneven. Keep a JPEG or PNG fallback for delivery, especially for browsers and older editors.</dd>
+<dt><code>cmp</code> reports a difference</dt>
+<dd>The transcode was not lossless, or the decoder wrote a different JPEG encoding. Use <code>cjxl</code> without re-encoding options and compare decoded pixels as well as bytes.</dd>
+<dt>The lossy JXL is larger than the JPEG</dt>
+<dd>Distance and effort settings matter. Try a higher distance or a faster effort, and compare at matched visual quality.</dd>
+<dt>Colors shift after decoding</dt>
+<dd>Check the embedded profile and the decoder's color handling. A lossless JPEG transcode should preserve the original profile.</dd>
+</dl>
+
+<aside class="tamlinux">
+<p>On Tamlinux, <code>tam-open</code> selects a handler from the file's MIME type; support depends on the installed libraries. The <a href="desktop/apps/media.html">media page</a> covers viewing and conversion.</p>
+</aside>
+
+<section class="quiz"><h3>Check yourself</h3>
+<p>Decide your answer before you reveal it.</p>
+<details class="q"><summary><i>How can JPEG XL make a JPEG smaller without losing quality?</i></summary><p>It stores the JPEG's transform coefficients and metadata in a more efficient entropy-coded form. Decoding reconstructs the original JPEG exactly, so the picture and the file bytes are preserved.</p></details>
+<details class="q"><summary><i>Why is lossless JPEG transcoding useful even if JPEG XL never becomes a web default?</i></summary><p>Archives and image libraries can shrink existing JPEG collections without changing what they decode to. The saving is real and reversible, and the originals can be reconstructed exactly.</p></details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>VarDCT, modular coding and the JPEG reconstruction path</h2>
+
+<h3>Reference</h3>
+<table>
+<tr><th>Mode or feature</th><th>Meaning</th></tr>
+<tr><td>VarDCT</td><td>Lossy block transform with adaptive transforms and context modelling</td></tr>
+<tr><td>Modular</td><td>Lossless-capable predictive coder, used for screenshots, alpha and metadata</td></tr>
+<tr><td>JPEG reconstruction data</td><td>Information needed to rebuild the original JPEG bitstream</td></tr>
+<tr><td>Distance</td><td>Quality control; lower means closer to the source</td></tr>
+<tr><td>Effort</td><td>Encoder search level, trading time for size</td></tr>
+<tr><td>Progressive</td><td>Preview and refine passes during download</td></tr>
+<tr><td>Butteraugli</td><td>Perceptual distance metric used in tuning</td></tr>
+</table>
+
+<h3>How it works</h3>
+<p>JPEG XL has two coding modes. VarDCT is the lossy path: it transforms blocks, adapts transform size, predicts and quantizes coefficients, and codes them with a context-modelled entropy coder <cite data-ref="jxl-spec"><a href="bibliography/jxl-spec.html">JPEG XL specification</a></cite>. Modular is a predictive, lossless-capable path that handles screenshots, alpha planes, metadata and regions where a transform coder is a poor fit. An encoder can mix the two within one image.</p>
+<p>For existing JPEGs, the encoder parses the JPEG coefficients and stores them in a JPEG XL container along with reconstruction data. A decoder can either render the image directly or rebuild the exact JPEG bitstream, including its markers and metadata. This is not a pixel-level lossless re-encode of a decoded image; it preserves the original compressed representation.</p>
+<p>The format supports 8-bit and higher depths, wide gamut, HDR, alpha, animation and progressive rendering. Its entropy coder uses ANS and context modelling, and its transform set includes larger and asymmetric blocks than JPEG. Quality is controlled by a distance parameter tied to perceptual metrics; encoder effort controls how hard it searches for a smaller file.</p>
+
+<h3>Programs</h3>
+<table>
+<tr><th>Job</th><th>Programs</th><th>What to use them for</th></tr>
+<tr><td>Encode</td><td><code>cjxl</code>, <code>magick</code>, <code>ffmpeg</code></td><td>Lossy, lossless and JPEG transcoding.</td></tr>
+<tr><td>Decode</td><td><code>djxl</code>, <code>magick</code>, libjxl tools</td><td>Render to PNG, JPEG or another format.</td></tr>
+<tr><td>Inspect</td><td><code>jxlinfo</code>, <code>exiftool</code></td><td>Dimensions, depth, mode and metadata.</td></tr>
+<tr><td>Compare</td><td>Butteraugli, SSIM tools</td><td>Measure perceptual and structural difference.</td></tr>
+<tr><td>Libraries</td><td>libjxl, libjxl-threads, Pillow plugins</td><td>Integrate encoding and decoding.</td></tr>
+</table>
+
+<h3>Algorithms</h3>
+<ul>
+<li><strong>Adaptive transforms.</strong> Choose block sizes and transform types per region.</li>
+<li><strong>Context modelling.</strong> Predict coefficient probabilities from neighbors and modes.</li>
+<li><strong>ANS entropy coding.</strong> Code symbols close to their information content.</li>
+<li><strong>Modular prediction.</strong> Predict pixels or samples from neighbors and code residuals losslessly.</li>
+<li><strong>JPEG coefficient repacking.</strong> Preserve the original quantized coefficients and reconstruction data.</li>
+<li><strong>Progressive passes.</strong> Send a low-quality preview and refine it.</li>
+<li><strong>Perceptual optimization.</strong> Tune quantization with a model of human sensitivity.</li>
+</ul>
+
+<h3>Advanced usage</h3>
+<pre data-risk="read-only">cjxl -d 1.0 -e 7 photo.png photo.jxl
+cjxl -d 0 -e 8 diagram.png diagram.jxl
+cjxl --lossless_jpeg=1 photo.jpg photo.jxl
+djxl photo.jxl restored.jpg
+jxlinfo photo.jxl</pre>
+<p>The first encodes a photograph at a perceptual distance with high effort. The second uses lossless mode. The third transcodes a JPEG. The fourth reconstructs a JPEG. The fifth reports the file's properties.</p>
+
+<h3>Edge cases</h3>
+<ul>
+<li>Lossless JPEG transcoding is not the same as lossless encoding of a decoded image; it preserves the JPEG representation.</li>
+<li>Browser and editor support is uneven, so a fallback is still necessary for public delivery.</li>
+<li>Distance settings are not comparable to JPEG quality numbers.</li>
+<li>Very high effort can be slow; measure the size gain before using it in a pipeline.</li>
+<li>Alpha, animation and HDR are supported, but individual tools may not expose them.</li>
+<li>Re-encoding a transcoded JPEG instead of reconstructing it creates a new lossy generation.</li>
+</ul>
+
+<section class="quiz"><h3>Check yourself</h3>
+<details class="q open"><summary><i>Why is JPEG XL's JPEG reconstruction path different from simply decoding a JPEG and saving it losslessly?</i></summary><p>Decoding and saving losslessly preserves the decoded pixels but not the original JPEG bitstream or its exact coefficient choices. JPEG XL reconstruction stores the original coefficients and markers so the original file can be rebuilt byte-for-byte.</p></details>
+<details class="q open"><summary><i>When would an encoder choose modular coding over VarDCT?</i></summary><p>For content where block transforms are inefficient or exactness is required: screenshots, flat graphics, alpha planes, metadata and regions with sharp edges or few colors. Modular can also serve as a lossless fallback within a mixed image.</p></details>
+</section>
+
+<h3>Sources</h3>
+<p><cite data-ref="jxl-spec"><a href="bibliography/jxl-spec.html">JPEG XL specification</a></cite>; <cite data-ref="jpeg-t81"><a href="glossary/i/itu-t.html">ITU-T</a> <a href="bibliography/jpeg-t81.html">T.81</a></cite>; <cite data-ref="icc-spec"><a href="bibliography/icc-spec.html">ICC.1:2022</a></cite>.</p>
+</section>
+
+<h2>Where next</h2>
+<ul>
+<li><a href="desktop/graphics/heif-and-avif.html">HEIF and AVIF</a> — the other modern container-based formats.</li>
+<li><a href="desktop/graphics/jpeg-2000-and-archival.html">JPEG 2000 and archival formats</a> — another wavelet-based route to high quality.</li>
+<li><a href="desktop/graphics/raw-and-hdr.html">Raw files and high dynamic range</a> — follow wide color and HDR sources.</li>
+</ul>
+</body></html>

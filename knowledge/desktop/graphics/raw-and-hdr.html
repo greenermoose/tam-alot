@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html><head>
+<title>Raw files and high dynamic range</title>
+<meta name="kind" content="tutorial">
+<meta name="skills" content="graphics.novice,graphics.learner,graphics.expert">
+<meta name="topic" content="raw-and-hdr">
+<meta name="summary" content="How camera raw keeps sensor data and how floating-point and 10-bit formats store a wider range of light than a normal screen can show.">
+<meta name="keywords" content="raw, camera raw, DNG, demosaic, Bayer, HDR, OpenEXR, PQ, HLG, tone mapping, 10-bit, 16-bit">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="desktop">
+<meta name="parent" content="desktop/graphics/index.html">
+<meta name="prereqs" content="tiff">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="desktop/index.html">Desktop and applications</a> / <a href="desktop/graphics/index.html">Graphics and image files</a> / Raw files and high dynamic range</p></nav>
+
+<p>Most image files store values a screen can show: roughly 256 levels per channel, bounded at white. Raw and high dynamic range files break both assumptions. They keep more levels, a wider range or the sensor's original measurements, and they expect a later step to decide what a display should see.</p>
+
+<section data-level="novice">
+<h2>More light than a screen can show</h2>
+
+<h3>What this is</h3>
+<p>A <dfn><a href="glossary/r/raw-format.html">raw file</a></dfn> is not a finished picture. It holds what the camera sensor measured, plus instructions about color and processing. The camera has not yet decided the white balance, contrast or final color, so an editor can choose later. <dfn><a href="glossary/h/hdr.html">HDR</a></dfn> means high dynamic range: the file can record very bright highlights and very dark shadows at the same time.</p>
+<p>Some HDR images use floating-point values, where numbers can go far above 1.0. Others use 10-bit or 12-bit integers with a transfer curve that allocates more levels to shadows and highlights. A normal screen still cannot show the full range, so a tone mapping step compresses it for display.</p>
+
+<h3>Why it matters</h3>
+<p>Raw gives the most freedom to correct exposure and color, which is why photographers keep raw files for important work. HDR matters for video, games, 3D rendering and modern displays, where bright highlights and deep shadows are part of the look. Both formats are larger and less portable than JPEG or PNG, and both need software that understands them.</p>
+
+<h3>How to think about it</h3>
+<p>Think of a raw file as unbaked dough and a JPEG as a baked cake. You can still shape the dough, but once it is baked the shape is set. HDR is like keeping the full brightness of a sunny window in the same scene as a dark corner; a normal photo has to choose which one to expose well.</p>
+
+<h3>New words</h3>
+<dl>
+<dt>Raw file</dt>
+<dd>Sensor measurements plus metadata, not a display-ready image.</dd>
+<dt>Demosaic</dt>
+<dd>Reconstruct full color from a sensor with one color per pixel.</dd>
+<dt><a href="glossary/h/hdr.html">HDR</a></dt>
+<dd>A range of brightness wider than standard display output.</dd>
+<dt>Tone mapping</dt>
+<dd>Compressing HDR values into a display's range.</dd>
+<dt>OpenEXR</dt>
+<dd>A floating-point image format used in film and 3D work.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Look at a raw file and an HDR image</h2>
+<p><strong>Goal:</strong> you will read a raw file's camera metadata, export a display copy, and inspect an HDR image's depth and range.</p>
+
+<h3>Worked example</h3>
+<tam-sandbox
+  title="Try it: inspect raw and HDR files"
+  prompt="alex@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="plain"
+  goal="Separate sensor data from a display-ready image">
+  <tam-fs>
+<dir name="/home/alex">
+  <file name="shot.cr3" size="32456789">A camera raw file with Bayer sensor data and EXIF</file>
+  <file name="render.exr" size="12582912">A 1920 x 1080 half-float OpenEXR render</file>
+</dir>
+  </tam-fs>
+  <tam-cmd match="exiftool -Make -Model -ISO -ExposureTime -FNumber shot.cr3" hint="The raw file still knows the camera settings."><out>Make                            : ExampleCam
+Model                           : ExampleCam X100
+ISO                             : 400
+Exposure Time                   : 1/125
+F Number                        : 2.8</out></tam-cmd>
+  <tam-cmd match="dcraw -i -v shot.cr3" hint="dcraw reports the sensor layout and dimensions before demosaicing."><out>Filename: shot.cr3
+Timestamp: Sun Jul 12 16:22:03 2026
+Camera: ExampleCam X100
+ISO speed: 400
+Shutter: 1/125.0 sec
+Aperture: f/2.8
+Focal length: 35.0 mm
+Image size: 6000 x 4000
+Bayer pattern: RGGB</out></tam-cmd>
+  <tam-cmd match="magick shot.cr3 -resize 1600x -quality 90 shot.jpg" goal="true" hint="This develops a display copy and leaves the raw file untouched."><out></out></tam-cmd>
+  <tam-cmd match="identify -format '%wx%h %[depth]-bit %[colorspace]\\n' render.exr" hint="The depth and colorspace show that this is not an 8-bit sRGB image."><out>1920x1080 16-bit Linear Gray</out></tam-cmd>
+  <tam-init>Try: exiftool -Make -Model -ISO shot.cr3, then dcraw -i -v shot.cr3, then magick shot.cr3 -resize 1600x shot.jpg</tam-init>
+  <tam-hint after="1">The raw file records camera settings, not a finished color rendering.</tam-hint>
+  <tam-hint after="3">The EXR is half-float and linear, so values can exceed the display's white.</tam-hint>
+  <tam-fallback>Try exiftool -Make -Model -ISO shot.cr3 (or type help).</tam-fallback>
+</tam-sandbox>
+<p>The sandbox shows fixed teaching data. It does not read or change your real files.</p>
+
+<h3>What happened</h3>
+<ol>
+<li>The raw file carried camera settings and a Bayer pattern, which means each pixel measured only one color.</li>
+<li>Developing it required demosaicing, white balance, a color transform and tone mapping to produce an 8-bit JPEG.</li>
+<li>The EXR was half-float and linear, so its values represent light rather than display codes. A tone mapping step is needed before it looks right on a normal screen.</li>
+</ol>
+
+<h3>Try it</h3>
+<p>If you have a raw file, run <code>exiftool -G1 -s <var>file</var> | sed -n '1,30p'</code> and note the camera, exposure and color matrix fields. Develop a copy with a raw processor and save both a JPEG and a 16-bit TIFF. Compare how much highlight detail you can recover from each.</p>
+
+<h3>If it goes wrong</h3>
+<dl>
+<dt>The raw file will not open</dt>
+<dd>Raw support depends on the camera model and the software version. Try a current raw processor or convert to DNG with the maker's tool.</dd>
+<dt>The developed image looks flat or wrong</dt>
+<dd>Raw needs a color matrix, white balance and tone curve. A plain decoder may apply generic defaults that do not suit the camera.</dd>
+<dt>The HDR image looks grey or washed out</dt>
+<dd>It has not been tone mapped, or the viewer is treating linear values as sRGB. Use a viewer that understands the format and its transfer curve.</dd>
+<dt>Highlights clip when exporting</dt>
+<dd>The export used an 8-bit SDR target without tone mapping. Use a tone-mapping step or a wider output format.</dd>
+</dl>
+
+<aside class="tamlinux">
+<p>On Tamlinux, raw files need a raw processor rather than the default image viewer; <code>tam-open</code> routes by MIME type. The <a href="desktop/apps/media.html">media page</a> covers viewing and conversion tools.</p>
+</aside>
+
+<section class="quiz"><h3>Check yourself</h3>
+<p>Decide your answer before you reveal it.</p>
+<details class="q"><summary><i>Why is a raw file not simply a higher-quality JPEG?</i></summary><p>A JPEG is a finished rendering with color, contrast and compression already chosen. A raw file holds sensor measurements and metadata, leaving those choices to the editor. It also needs demosaicing and a color transform before it is an image at all.</p></details>
+<details class="q"><summary><i>Why does an HDR image need tone mapping for an ordinary screen?</i></summary><p>The file can hold brightness values far above the screen's maximum and far below its black level. Tone mapping compresses that range into what the display can show while trying to preserve local contrast and highlight detail.</p></details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>Sensor data, floating point and transfer curves</h2>
+
+<h3>Reference</h3>
+<table>
+<tr><th>Format or concept</th><th>What it stores</th></tr>
+<tr><td>Camera raw (CR3, NEF, ARW, RAF)</td><td>Bayer or X-Trans sensor samples, metadata and a maker-specific structure</td></tr>
+<tr><td>DNG</td><td>A TIFF-based raw container with documented camera profile and sensor layout</td></tr>
+<tr><td>OpenEXR</td><td>Half- or full-float channels, often linear, with tiles and deep data</td></tr>
+<tr><td>Radiance HDR (RGBE)</td><td>Shared exponent with 8-bit mantissas for a wide range</td></tr>
+<tr><td>10-bit / 12-bit integer</td><td>More levels per channel, often with PQ or HLG transfer</td></tr>
+<tr><td>PQ and HLG</td><td>Transfer functions for HDR video and displays</td></tr>
+</table>
+
+<h3>How it works</h3>
+<p>A camera raw file stores the sensor's mosaic: each photosite measured red, green or blue through a color filter, usually in a Bayer pattern. Demosaicing interpolates the missing channels; white balance, a camera color matrix, a tone curve and noise reduction then produce a viewable image. The maker's format is often undocumented, which is why raw support lags new cameras and why DNG exists as a documented TIFF-based alternative <cite data-ref="tiff-6"><a href="bibliography/tiff-6.html">TIFF 6.0</a></cite>.</p>
+<p>OpenEXR stores floating-point samples, so values are proportional to light and can exceed 1.0. Half-float gives 10 bits of mantissa and a wide exponent, enough for most rendering; full float is used for compositing and simulation. Deep images store multiple samples per pixel for transparency and depth. Radiance RGBE uses a shared exponent per pixel, which is compact but less precise.</p>
+<p>HDR display formats use integer or float samples plus a transfer function. PQ maps a large luminance range onto a code value with fine steps in shadows; HLG is friendlier to both SDR and HDR displays. Color primaries and white point come from the container or an ICC profile, and tone mapping is a separate rendering step, not part of the file format.</p>
+
+<h3>Programs</h3>
+<table>
+<tr><th>Job</th><th>Programs</th><th>What to use them for</th></tr>
+<tr><td>Develop raw</td><td>darktable, RawTherapee, ART, dcraw, LibRaw</td><td>Demosaic, white balance, color and tone.</td></tr>
+<tr><td>Inspect raw</td><td><code>exiftool</code>, <code>dcraw -i -v</code>, <code>raw-identify</code></td><td>Camera, sensor layout and metadata.</td></tr>
+<tr><td>HDR and EXR</td><td>OpenEXR tools, <code>oiiotool</code>, Blender, Nuke, Krita</td><td>Read, write, composite and tone map.</td></tr>
+<tr><td>Video HDR</td><td><code>ffmpeg</code> with <code>zscale</code>, <code>libplacebo</code></td><td>Convert PQ/HLG, primaries and chroma.</td></tr>
+<tr><td>Libraries</td><td>LibRaw, OpenEXR, OpenImageIO, libplacebo</td><td>Integrate raw and HDR processing.</td></tr>
+</table>
+
+<h3>Algorithms</h3>
+<ul>
+<li><strong>Demosaicing.</strong> Interpolate missing channels with edge-aware or frequency-domain methods.</li>
+<li><strong>White balance and color matrix.</strong> Scale channels and transform camera primaries into a working space.</li>
+<li><strong>Tone mapping.</strong> Global curves, local operators or perceptual mapping compress HDR into SDR.</li>
+<li><strong>Exposure fusion.</strong> Combine bracketed frames into a wider range.</li>
+<li><strong>PQ and HLG transfer.</strong> Encode luminance for HDR display and transport.</li>
+<li><strong>Noise reduction and sharpening.</strong> Trade detail against noise before and after demosaicing.</li>
+<li><strong>Half-float conversion.</strong> Round float samples to 16-bit storage with an exponent.</li>
+</ul>
+
+<h3>Advanced usage</h3>
+<pre data-risk="read-only">dcraw -i -v shot.cr3
+magick shot.cr3 -colorspace sRGB -resize 2000x shot.jpg
+oiiotool render.exr --tonemap reinhard --outfile render.png
+ffmpeg -i hdr.mov -vf zscale=t=linear,tonemap=hable -pix_fmt yuv420p sdr.mp4
+exrheader render.exr | sed -n '1,30p'</pre>
+<p>The first reports sensor details. The second develops a display copy. The third tone maps an EXR to PNG. The fourth converts HDR video to SDR. The fifth lists EXR channels and attributes.</p>
+
+<h3>Edge cases</h3>
+<ul>
+<li>Raw support depends on camera models and software versions; a new camera may need a new library.</li>
+<li>Demosaicing choices affect detail and artifacts; there is no single correct rendering.</li>
+<li>Floating-point images can contain negative or very large values that ordinary viewers clip.</li>
+<li>10-bit integer HDR is not automatically wide gamut; primaries and transfer must be read separately.</li>
+<li>Tone mapping is lossy and subjective; keep the HDR master if it matters.</li>
+<li>Metadata and color profiles may be stored differently in raw, EXR and video containers.</li>
+</ul>
+
+<section class="quiz"><h3>Check yourself</h3>
+<details class="q open"><summary><i>Why does demosaicing have to happen before most color operations?</i></summary><p>Each photosite measured only one channel, so the image is not yet a full-color image. Color operations assume complete per-pixel channels. Demosaicing reconstructs them, and its choices affect how later white balance and color transforms behave.</p></details>
+<details class="q open"><summary><i>Why can a floating-point image store a brighter highlight than a 16-bit integer image?</i></summary><p>Floating point has an exponent, so it can represent values far above 1.0 with useful precision. A 16-bit integer has a fixed range; once the maximum code is reached, brighter values clip.</p></details>
+</section>
+
+<h3>Sources</h3>
+<p><cite data-ref="tiff-6"><a href="bibliography/tiff-6.html">Adobe, TIFF 6.0</a></cite>; <cite data-ref="icc-spec"><a href="bibliography/icc-spec.html">ICC.1:2022</a></cite>; <cite data-ref="exif-spec"><a href="bibliography/exif-spec.html">CIPA, Exif 3.0</a></cite>.</p>
+</section>
+
+<h2>Where next</h2>
+<ul>
+<li><a href="desktop/graphics/jpeg-2000-and-archival.html">JPEG 2000 and archival formats</a> — high-quality masters for cultural heritage and medicine.</li>
+<li><a href="desktop/graphics/color-alpha-and-profiles.html">Color, alpha and color profiles</a> — revisit transfer functions and gamut.</li>
+<li><a href="desktop/graphics/tiff.html">TIFF and tagged raster</a> — the container DNG builds on.</li>
+</ul>
+</body></html>

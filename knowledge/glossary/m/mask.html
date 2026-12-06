@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html><head>
+<title>Mask (image editing)</title>
+<meta name="topic" content="glossary-mask">
+<meta name="summary" content="Mask: A grayscale map that controls where a layer or effect is visible, without deleting the underlying pixels.">
+<meta name="keywords" content="glossary-mask, mask, layer mask, alpha, clipping, feather, compositing">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="glossary">
+<meta name="parent" content="glossary/m/index.html">
+<meta name="kind" content="glossary">
+<meta name="skills" content="">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A–Z</a> / <a href="glossary/m/index.html">Terms beginning with M</a> / Mask (image editing)</p></nav>
+
+<p>A mask is a grayscale image that controls where a layer or effect is visible.</p>
+<section data-level="novice"><p>A mask is like a stencil. White areas show the layer, black areas hide it, and gray areas make it partly transparent. The hidden pixels are still there, so you can change the mask later instead of erasing them.</p></section>
+<section data-level="learner"><p>A layer mask multiplies the layer's alpha by the mask value. Masks can be painted, feathered or generated from selections, and they may be linked or unlinked from the layer's position. Clipping masks use the alpha of another layer instead of a grayscale map. Masks are stored as an extra channel in formats such as PSD and ORA.</p><details class="q"><summary><i>Why is a mask better than erasing pixels?</i></summary><p>Erasing destroys the original pixels, while a mask only changes visibility. The hidden content remains available if the design changes.</p></details></section>
+<section data-level="expert"><p>Masks are sampled and multiplied into the layer alpha, often with density and feather controls. In compositing, a mask can be interpreted as coverage or as alpha, and the difference matters at edges. Formats store masks as grayscale channels, sometimes with their own dimensions and offsets. Vector masks use paths and may be rasterized for export. Correct handling requires premultiplied alpha and a defined color space when feathering.</p></section>
+<p><a href="glossary/index.html">All glossary terms</a>; <a href="bibliography/index.html">reference sources</a>.</p>
+</body></html>

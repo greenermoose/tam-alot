@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html><head>
+<title>Sprite sheet</title>
+<meta name="topic" content="glossary-sprite-sheet">
+<meta name="summary" content="Sprite sheet: One image containing many animation frames or sprites, shown a region at a time.">
+<meta name="keywords" content="glossary-sprite-sheet, sprite sheet, atlas, animation, frames, game">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="glossary">
+<meta name="parent" content="glossary/s/index.html">
+<meta name="kind" content="glossary">
+<meta name="skills" content="">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A–Z</a> / <a href="glossary/s/index.html">Terms beginning with S</a> / Sprite sheet</p></nav>
+
+<p>A sprite sheet packs many small images or animation frames into one larger image, with a table saying where each piece sits.</p>
+<section data-level="novice"><p>A sprite sheet is like a page of stickers. Instead of handing someone twelve separate stickers, you give them one sheet and a list of positions. A game or animation program shows one rectangle at a time, which is faster than loading many separate files.</p></section>
+<section data-level="learner"><p>A sprite sheet is a normal PNG or WebP plus metadata: frame rectangles, origins, durations and sometimes collision shapes. Animators use it to avoid per-frame files and to let a renderer batch draws. The metadata may live in a JSON, XML or engine-specific atlas file. Packing efficiency matters because unused gaps waste texture memory.</p><details class="q"><summary><i>Why can a sprite sheet be faster than separate frame files?</i></summary><p>One texture upload and one draw call can cover many sprites. Separate files require more loads, more texture switches and more memory overhead.</p></details></section>
+<section data-level="expert"><p>Atlas generation is a two-dimensional bin-packing problem, often solved with skyline or max-rectangle heuristics, optionally with rotation and padding to prevent bleeding. Frames may be trimmed to their opaque bounds and stored with offsets. Texture compression constrains block alignment, so atlas padding and dimensions must respect 4x4 or larger block sizes. Animation timing and frame order are defined by the consuming engine, not by the image format.</p></section>
+<p><a href="glossary/index.html">All glossary terms</a>; <a href="bibliography/index.html">reference sources</a>.</p>
+</body></html>

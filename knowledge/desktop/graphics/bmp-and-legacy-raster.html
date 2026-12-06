@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html><head>
+<title>BMP and legacy raster formats</title>
+<meta name="kind" content="tutorial">
+<meta name="skills" content="graphics.novice,graphics.learner,graphics.expert">
+<meta name="topic" content="bmp-and-legacy-raster">
+<meta name="summary" content="How BMP, TGA, PCX and the Netpbm family store uncompressed or simply compressed raster data, and why old formats still appear.">
+<meta name="keywords" content="BMP, bitmap, TGA, Targa, PCX, PNM, PPM, PGM, PBM, RLE, palette, row padding, DIB header">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="desktop">
+<meta name="parent" content="desktop/graphics/index.html">
+<meta name="prereqs" content="image-file-anatomy">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="desktop/index.html">Desktop and applications</a> / <a href="desktop/graphics/index.html">Graphics and image files</a> / BMP and legacy raster formats</p></nav>
+
+<p>Not every image file is clever. A large family of formats simply writes the pixels, a palette and a short header, sometimes with a basic run-length scheme. BMP, TGA, PCX and the Netpbm formats are fast to read, easy to write and still common in screenshots, game assets, scientific tools and old software.</p>
+
+<section data-level="novice">
+<h2>Simple files that just say what they are</h2>
+
+<h3>What this is</h3>
+<p><dfn><a href="glossary/b/bmp.html">BMP</a></dfn> is the bitmap format of Windows: a header followed by rows of pixel values. <dfn><a href="glossary/t/tga.html">TGA</a></dfn> is an older format from the Targa graphics card, popular in games and video tools. <dfn><a href="glossary/p/pcx.html">PCX</a></dfn> is a DOS-era format with simple compression. The <dfn><a href="glossary/n/pnm.html">Netpbm</a></dfn> family (PBM, PGM, PPM) is a set of deliberately minimal formats used in research and image processing.</p>
+<p>These formats rarely beat PNG or JPEG on size. Their value is simplicity: a program can read them with a few dozen lines of code, and the pixels are easy to inspect. Uncompressed BMP and PPM files can be enormous.</p>
+
+<h3>Why it matters</h3>
+<p>You will meet these formats in screenshots, embedded systems, old documents, game data and scientific pipelines. Some programs export BMP because every Windows machine can open it, and some instruments write PGM or PPM because the format is trivial to parse. Knowing them helps you recognize a file whose extension is wrong and explains why a conversion suddenly made the file ten times larger.</p>
+
+<h3>How to think about it</h3>
+<p>Think of a ledger versus a compressed archive. A ledger lists every value in order, so anyone can read it without special tools. BMP and PPM are ledgers. PNG and JPEG are archives with indexes, checksums and clever encoding. The ledger is bigger, but there is nothing hidden.</p>
+
+<h3>New words</h3>
+<dl>
+<dt>BMP</dt>
+<dd>The Windows bitmap format, with several header versions and optional compression.</dd>
+<dt>TGA</dt>
+<dd>Truevision Targa, a simple format with optional run-length compression and an alpha channel.</dd>
+<dt>PCX</dt>
+<dd>A palette or planar format with per-row run-length encoding.</dd>
+<dt>Netpbm</dt>
+<dd>The PBM, PGM and PPM formats, in ASCII and binary variants.</dd>
+<dt>Run-length encoding</dt>
+<dd>Replacing repeated values with a count and one value.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Inspect a BMP and convert it without surprises</h2>
+<p><strong>Goal:</strong> you will read a BMP header, identify its bit depth and compression, and convert it to PNG while checking that the image did not change.</p>
+
+<h3>Worked example</h3>
+<tam-sandbox
+  title="Try it: inspect and convert a BMP"
+  prompt="alex@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="plain"
+  goal="Read the header fields, then make a smaller lossless copy">
+  <tam-fs>
+<dir name="/home/alex">
+  <file name="screenshot.bmp" size="8294400">A 1920 x 1080 32-bit uncompressed BMP</file>
+</dir>
+  </tam-fs>
+  <tam-cmd match="file screenshot.bmp" hint="file reads the BM signature and reports the DIB header version."><out>screenshot.bmp: PC bitmap, Windows 3.x format, 1920 x 1080 x 32</out></tam-cmd>
+  <tam-cmd match="identify -format '%m %wx%h %[depth]-bit %[colorspace] %b\\n' screenshot.bmp" hint="The size is about 8 MB because 1920 x 1080 x 4 bytes is stored raw."><out>BMP 1920x1080 8-bit sRGB 7.91MB</out></tam-cmd>
+  <tam-cmd match="xxd -l 64 screenshot.bmp" hint="The first 14 bytes are the file header; the next 40 are the DIB header."><out>00000000: 424d 0090 7e00 0000 0000 3600 0000 2800  BM..~.....6...(.
+00000010: 0000 8007 0000 3804 0000 0100 2000 0000  ......8..... ...
+00000020: 0000 0090 7e00 130b 0000 130b 0000 0000  ....~...........
+00000030: 0000 0000 0000 0000 0000 0000 0000 0000  ................</out></tam-cmd>
+  <tam-cmd match="magick screenshot.bmp screenshot.png" goal="true" hint="PNG stores the same pixels losslessly in far less space."><out></out></tam-cmd>
+  <tam-cmd match="ls -l screenshot.bmp screenshot.png" hint="The PNG is much smaller because it compresses the rows."><out>-rw-r--r-- 1 alex alex 8294400 screenshot.bmp
+-rw-r--r-- 1 alex alex  184320 screenshot.png</out></tam-cmd>
+  <tam-init>Try: file screenshot.bmp, then identify -format ... screenshot.bmp, then magick screenshot.bmp screenshot.png</tam-init>
+  <tam-hint after="1">The 32 in the file output is bits per pixel, not bits per channel.</tam-hint>
+  <tam-hint after="3">BM is the signature; 00 90 7e 00 little-endian is 8,294,400, the file size.</tam-hint>
+  <tam-fallback>Try file screenshot.bmp (or type help).</tam-fallback>
+</tam-sandbox>
+<p>The sandbox shows fixed teaching data. It does not read or change your real files.</p>
+
+<h3>What happened</h3>
+<ol>
+<li>The file header began with <code>BM</code> and declared a 1920 by 1080 image at 32 bits per pixel.</li>
+<li>At 4 bytes per pixel the raw pixels need about 8.3 MB, which matches the file size. BMP stored them nearly uncompressed.</li>
+<li>The PNG held the same pixels in about 184 kB. The conversion was lossless; only the storage changed.</li>
+</ol>
+
+<h3>Try it</h3>
+<p>Find or make a BMP, then run <code>file <var>file</var></code>, <code>identify -verbose <var>file</var> | sed -n '1,25p'</code> and <code>xxd -l 64 <var>file</var></code>. Write down the width, height, bit depth and compression field. Convert to PNG and compare sizes. Then try a 24-bit and a 32-bit BMP and see whether the extra byte is alpha or padding.</p>
+
+<h3>If it goes wrong</h3>
+<dl>
+<dt>The image is upside down</dt>
+<dd>BMP rows are usually stored bottom-up. A negative height in the DIB header means top-down. A buggy converter may ignore the sign.</dd>
+<dt>Colors are swapped between red and blue</dt>
+<dd>BMP stores pixels as BGR, not RGB. Code that assumes RGB will swap them.</dd>
+<dt>The image is skewed or has a colored stripe</dt>
+<dd>Each row is padded to a multiple of four bytes. Ignoring that padding shifts every row.</dd>
+<dt>A 32-bit BMP shows no transparency</dt>
+<dd>The fourth byte may be unused padding rather than alpha. BMP alpha is optional and often absent.</dd>
+</dl>
+
+<aside class="tamlinux">
+<p>On Tamlinux, <code>tam-open</code> recognizes BMP and TGA by MIME type and opens them in the image viewer. The <a href="desktop/apps/media.html">media page</a> covers viewing and converting.</p>
+</aside>
+
+<section class="quiz"><h3>Check yourself</h3>
+<p>Decide your answer before you reveal it.</p>
+<details class="q"><summary><i>Why is an uncompressed BMP so much larger than a PNG of the same picture?</i></summary><p>BMP stores every pixel value with little or no compression. PNG applies row filters and DEFLATE, which remove redundancy, so a screenshot or diagram shrinks dramatically.</p></details>
+<details class="q"><summary><i>Why can a converter produce a correct-looking BMP that another program draws upside down?</i></summary><p>BMP allows both bottom-up and top-down row order, signalled by the height field's sign. A program that assumes one order will flip the image when the file uses the other.</p></details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>Headers, padding and run-length details</h2>
+
+<h3>Reference</h3>
+<table>
+<tr><th>Format</th><th>Key structure</th><th>Notes</th></tr>
+<tr><td>BMP</td><td><code>BITMAPFILEHEADER</code> (14 bytes) + DIB header</td><td><code>BM</code>, file size, pixel offset; DIB sizes 12, 40, 108, 124</td></tr>
+<tr><td>BMP DIB</td><td>Width, height, planes, bpp, compression, image size, resolution, palette</td><td>Negative height means top-down</td></tr>
+<tr><td>BMP compression</td><td><code>BI_RGB</code>, <code>BI_RLE8</code>, <code>BI_RLE4</code>, <code>BI_BITFIELDS</code>, <code>BI_JPEG</code>, <code>BI_PNG</code></td><td>RLE only for 4 and 8 bpp</td></tr>
+<tr><td>TGA</td><td>18-byte header plus optional ID, colormap and footer</td><td>Origin bit, RLE bit, 15/16/24/32 bpp</td></tr>
+<tr><td>TGA 2.0</td><td>Footer with extension and developer areas</td><td>Gamma, color correction and metadata</td></tr>
+<tr><td>PCX</td><td>128-byte header, then RLE rows</td><td>1, 4, 8 or 24 bpp; planar 24-bit</td></tr>
+<tr><td>PNM</td><td><code>P1</code>–<code>P6</code> magic, width, height, maxval</td><td>ASCII and binary variants; big-endian samples</td></tr>
+</table>
+
+<h3>How it works</h3>
+<p>A BMP begins with a 14-byte file header holding the signature <code>BM</code>, the total file size, two reserved fields and the offset to pixel data. The DIB header follows and declares width, height, color planes, bits per pixel and the compression method. The 40-byte <code>BITMAPINFOHEADER</code> is the common baseline; later versions add masks, color space and ICC profile fields. Pixel rows are padded to a four-byte boundary, and 8-bit and smaller images are followed by a palette of BGRA entries.</p>
+<p>BMP pixels are stored as BGR, and in the baseline 24-bit case each row runs bottom to top. 32-bit files usually store BGRX, where the fourth byte is unused; some tools write BGRA and expect alpha. RLE4 and RLE8 encode runs and escapes within a row, while 16-bit and 32-bit files can use bitfields to describe channel widths and positions. The rare <code>BI_JPEG</code> and <code>BI_PNG</code> options embed another image, which most readers ignore.</p>
+<p>TGA uses an 18-byte header with an ID length, colormap type, image type, colormap specification, origin, dimensions and pixel depth. Its origin bits say whether the first row is top or bottom and whether pixels run left to right; RLE packets encode runs or literal spans. PCX uses a 128-byte header and per-row RLE where bytes with the top two bits set introduce a count. The Netpbm formats are the simplest: a text header and then either ASCII numbers or binary samples, with multi-byte samples in big-endian order.</p>
+
+<h3>Programs</h3>
+<table>
+<tr><th>Job</th><th>Programs</th><th>What to use them for</th></tr>
+<tr><td>Inspect</td><td><code>file</code>, <code>identify</code>, <code>xxd</code>, <code>exiftool</code></td><td>Signature, dimensions, depth and header bytes.</td></tr>
+<tr><td>Convert</td><td>ImageMagick, GraphicsMagick, <code>ffmpeg</code>, GIMP, Krita</td><td>BMP, TGA, PCX and PNM to modern formats.</td></tr>
+<tr><td>Netpbm tools</td><td><code>pnmtopng</code>, <code>pngtopnm</code>, <code>pnmcrop</code>, <code>pnmquant</code></td><td>Scripted image processing with plain formats.</td></tr>
+<tr><td>Game and engine pipelines</td><td>TexturePacker, engine importers, <code>ffmpeg</code></td><td>TGA and DDS assets, sprites and textures.</td></tr>
+<tr><td>Libraries</td><td>FreeImage, SDL_image, stb_image, Pillow</td><td>Read and write legacy formats in applications.</td></tr>
+</table>
+
+<h3>Algorithms</h3>
+<ul>
+<li><strong>Row padding.</strong> Round each row to a four-byte boundary and skip the pad bytes.</li>
+<li><strong>Bottom-up traversal.</strong> Reverse row order unless the height is negative.</li>
+<li><strong>Palette lookup.</strong> Map indices to BGRA entries, with a default palette when absent.</li>
+<li><strong>Bitfield extraction.</strong> Shift and scale channel bits into 8-bit values.</li>
+<li><strong>Run-length decoding.</strong> Expand counts, handle escape codes and end-of-row markers.</li>
+<li><strong>Planar interleaving.</strong> Merge separate channel planes, as in 24-bit PCX.</li>
+<li><strong>Endian conversion.</strong> Read little-endian BMP fields and big-endian PNM samples.</li>
+</ul>
+
+<h3>Advanced usage</h3>
+<pre data-risk="read-only">file screenshot.bmp
+xxd -l 64 screenshot.bmp
+magick screenshot.bmp -define bmp:format=bmp3 screenshot-v3.bmp
+magick screenshot.bmp screenshot.png
+pnmtopng scan.ppm &gt; scan.png
+ffmpeg -i frame.tga -frames:v 1 frame.png</pre>
+<p>The first two identify and dump the header. The third writes an older BMP variant for a legacy program. The fourth converts losslessly. The fifth uses Netpbm tools, and the sixth converts a TGA frame.</p>
+
+<h3>Edge cases</h3>
+<ul>
+<li>A top-down BMP with a negative height is valid but trips naive readers.</li>
+<li>32-bit BMP files may or may not contain alpha; check the header and content.</li>
+<li>OS/2 BMP variants use a 12-byte core header and different palette entries.</li>
+<li>PCX RLE can encode a literal 0xC0 byte that looks like a count; the decoder must handle the escape.</li>
+<li>PNM maxval above 255 means two bytes per sample, in big-endian order.</li>
+<li>TGA's origin bits allow four orientations; assuming top-left is a common bug.</li>
+<li>Embedded JPEG or PNG inside BMP is rare and often unsupported.</li>
+</ul>
+
+<section class="quiz"><h3>Check yourself</h3>
+<details class="q open"><summary><i>Why does BMP's four-byte row padding exist?</i></summary><p>Early graphics hardware and Windows APIs expected rows aligned to 32-bit boundaries. Padding every row to a multiple of four bytes simplified scanning and blitting, at the cost of a few unused bytes per row.</p></details>
+<details class="q open"><summary><i>Why is TGA still used in game and video pipelines despite being old?</i></summary><p>It is trivial to write, supports 24- and 32-bit pixels, optional RLE and simple orientation flags, and many engines already import it. Its limitations are acceptable inside a controlled asset pipeline that converts to GPU formats later.</p></details>
+</section>
+
+<h3>Sources</h3>
+<p><cite data-ref="bmp-format"><a href="bibliography/bmp-format.html">Microsoft BITMAPINFOHEADER</a></cite>; <cite data-ref="tga-spec"><a href="bibliography/tga-spec.html">Truevision TGA specification</a></cite>; <cite data-ref="pnm-format"><a href="bibliography/pnm-format.html">Netpbm format documentation</a></cite>.</p>
+</section>
+
+<h2>Where next</h2>
+<ul>
+<li><a href="desktop/graphics/icons-and-cursors.html">Icons and cursors</a> — small images with multiple sizes and special containers.</li>
+<li><a href="desktop/graphics/textures-and-3d-assets.html">Textures and 3D assets</a> — where TGA and DDS end up on a GPU.</li>
+<li><a href="desktop/graphics/png.html">PNG and lossless raster</a> — the modern replacement for most of these uses.</li>
+</ul>
+</body></html>

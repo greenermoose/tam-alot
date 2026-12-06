@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html><head>
+<title>Texture compression (block compression)</title>
+<meta name="topic" content="glossary-texture-compression">
+<meta name="summary" content="Texture compression: GPU-friendly lossy coding that stores small pixel blocks with shared endpoints and per-pixel weights.">
+<meta name="keywords" content="glossary-texture-compression, texture compression, block compression, BC, ETC, ASTC, GPU">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="glossary">
+<meta name="parent" content="glossary/t/index.html">
+<meta name="kind" content="glossary">
+<meta name="skills" content="">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A–Z</a> / <a href="glossary/t/index.html">Terms beginning with T</a> / Texture compression (block compression)</p></nav>
+
+<p>Texture compression stores images in fixed-size blocks that a GPU can decode in hardware while sampling.</p>
+<section data-level="novice"><p>A graphics card has to read millions of texture pixels every frame. Storing them as ordinary PNG would mean unpacking a large image into memory first. Texture compression keeps the image small in memory and lets the hardware read it directly, at the cost of some visual accuracy.</p></section>
+<section data-level="learner"><p>Formats such as BC1, BC7, ETC2 and ASTC divide the image into blocks and store a few reference colors plus per-pixel weights. The GPU interpolates when sampling. Block sizes and quality vary: BC1 is small and simple, BC7 is larger and more accurate, and ASTC trades detail for memory by choosing larger blocks. These formats are lossy and are not meant for archival storage.</p><details class="q"><summary><i>Why is texture compression lossy even when the source image is lossless?</i></summary><p>Each block keeps only a few endpoints and quantized weights, so most pixels cannot be reproduced exactly. The goal is fast random access and low memory use, not exact reconstruction.</p></details></section>
+<section data-level="expert"><p>Block compression is a vector quantization problem with a hardware-defined bitstream. BC1 uses two RGB565 endpoints and 2-bit indices; BC3 adds an alpha block; BC4/BC5 store one or two channels; BC6H stores HDR endpoints; BC7 adds multiple modes and partitions. ETC2 uses differential color, individual color and planar modes plus EAC for single channels. ASTC encodes a block as one or more partitions with a weight grid and interpolation, supporting block footprints from 4x4 to 12x12. Encoders differ in quality and speed, and sRGB variants apply the transfer function during sampling.</p></section>
+<p><a href="glossary/index.html">All glossary terms</a>; <a href="bibliography/index.html">reference sources</a>.</p>
+</body></html>

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html><head>
+<title>Textures and 3D assets</title>
+<meta name="kind" content="tutorial">
+<meta name="skills" content="graphics.novice,graphics.learner,graphics.expert">
+<meta name="topic" content="textures-and-3d-assets">
+<meta name="summary" content="How GPU texture containers and block-compressed formats store images for 3D rendering, and why mipmaps, channels and color space matter.">
+<meta name="keywords" content="texture, KTX2, DDS, ASTC, BC7, ETC2, basis universal, mipmap, normal map, sRGB, cubemap, GPU">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="desktop">
+<meta name="parent" content="desktop/graphics/index.html">
+<meta name="prereqs" content="webp">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="desktop/index.html">Desktop and applications</a> / <a href="desktop/graphics/index.html">Graphics and image files</a> / Textures and 3D assets</p></nav>
+
+<p>A texture is an image a graphics processor samples rather than a person views. That changes the requirements: memory is limited, access is massively parallel, and the data may represent height, roughness or a direction instead of color. Texture containers and GPU formats are built around those constraints.</p>
+
+<section data-level="novice">
+<h2>Images the graphics card reads directly</h2>
+
+<h3>What this is</h3>
+<p>A <dfn><a href="glossary/t/texture-compression.html">compressed texture</a></dfn> is an image stored in a form a graphics card can decode while drawing. Common containers are <dfn><a href="glossary/k/ktx.html">KTX</a></dfn> and <dfn><a href="glossary/d/dds.html">DDS</a></dfn>. Games use them for walls, characters, terrain and effects. A <dfn><a href="glossary/m/mipmap.html">mipmap</a></dfn> is a set of smaller copies of the same texture, used when the surface is far away.</p>
+<p>Textures often pack more than color. One image may store surface normals, another roughness and metalness, and another a mask. Some store data that must not be color-corrected, which is why color space is a technical choice, not a cosmetic one.</p>
+
+<h3>Why it matters</h3>
+<p>Texture memory is one of the biggest costs in a game or 3D application. An uncompressed 4K texture can take tens of megabytes; a block-compressed one takes a fraction. Mipmaps reduce shimmering and speed up distant rendering. Using the wrong color space or channel order produces surfaces that look plastic, too dark or oddly colored, even though every file opens fine in an image viewer.</p>
+
+<h3>How to think about it</h3>
+<p>Think of a wall of paint sample cards. The card does not store every possible color; it stores a few reference colors and a mixing rule. Block-compressed textures work similarly: each small block stores a few endpoints and per-pixel weights, and the GPU interpolates. The result is approximate, but small and fast.</p>
+
+<h3>New words</h3>
+<dl>
+<dt>Texture</dt>
+<dd>An image sampled by a shader during rendering.</dd>
+<dt>Block compression</dt>
+<dd>Storing groups of pixels with shared endpoints and weights.</dd>
+<dt>Mipmap</dt>
+<dd>A chain of progressively smaller copies of a texture.</dd>
+<dt>Cubemap</dt>
+<dd>Six textures forming the faces of a cube, used for environments.</dd>
+<dt>sRGB</dt>
+<dd>A transfer curve for color textures; data textures usually use linear values.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Inspect a KTX2 texture and its mip chain</h2>
+<p><strong>Goal:</strong> you will read a KTX2 file's format, dimensions and mip levels, and convert a PNG into a GPU-ready texture.</p>
+
+<h3>Worked example</h3>
+<tam-sandbox
+  title="Try it: inspect and build a KTX2 texture"
+  prompt="alex@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="plain"
+  goal="Read the GPU format and generate mipmaps">
+  <tam-fs>
+<dir name="/home/alex">
+  <file name="brick.ktx2" size="2796202">A 2048 x 2048 brick wall texture with a full mip chain</file>
+  <file name="brick.png" size="8388608">The 2048 x 2048 source image</file>
+</dir>
+  </tam-fs>
+  <tam-cmd match="ktx info brick.ktx2" hint="The info output names the VkFormat and lists each mip level."><out>KTX2 file: brick.ktx2
+  version: 2
+  VkFormat: VK_FORMAT_BC7_SRGB_BLOCK
+  dimensions: 2048x2048
+  levels: 12
+  supercompression: none
+  mip 0: 2048x2048, 2097152 bytes
+  mip 1: 1024x1024, 524288 bytes
+  mip 2: 512x512, 131072 bytes
+  ...</out></tam-cmd>
+  <tam-cmd match="ktx info --format csv brick.ktx2" hint="A compact listing is easier to compare across files."><out>format,width,height,levels,bytes
+VK_FORMAT_BC7_SRGB_BLOCK,2048,2048,12,2796202</out></tam-cmd>
+  <tam-cmd match="toktx --t2 --encode bc7 --genmipmap --target_type RGBA brick-new.ktx2 brick.png" goal="true" hint="This builds a KTX2 with BC7 compression and a generated mip chain."><out>toktx: loaded brick.png (2048x2048)
+toktx: encoded 12 levels with bc7
+toktx: wrote brick-new.ktx2 (2796202 bytes)</out></tam-cmd>
+  <tam-cmd match="ls -l brick.png brick-new.ktx2" hint="The compressed texture is much smaller than the PNG source."><out>-rw-r--r-- 1 alex alex 8388608 brick.png
+-rw-r--r-- 1 alex alex 2796202 brick-new.ktx2</out></tam-cmd>
+  <tam-init>Try: ktx info brick.ktx2, then ktx info --format csv brick.ktx2, then toktx --t2 --encode bc7 --genmipmap --target_type RGBA brick-new.ktx2 brick.png</tam-init>
+  <tam-hint after="1">BC7 is a block-compressed format; the SRGB suffix says it stores color, not data.</tam-hint>
+  <tam-hint after="3">Twelve levels means the chain runs from 2048 down to 1 pixel.</tam-hint>
+  <tam-fallback>Try ktx info brick.ktx2 (or type help).</tam-fallback>
+</tam-sandbox>
+<p>The sandbox shows fixed teaching data. It does not read or change your real files.</p>
+
+<h3>What happened</h3>
+<ol>
+<li>The KTX2 file stored a BC7 texture in sRGB space at 2048 by 2048 with 12 mip levels.</li>
+<li>Each level was a quarter the area of the one before, so the whole chain added only about a third to the base level.</li>
+<li>The compressed texture was about 2.8 MB against 8.4 MB for the PNG, and the GPU can sample it without decoding the whole image.</li>
+</ol>
+
+<h3>Try it</h3>
+<p>Take a seamless texture and build two KTX2 files with <code>toktx</code>, one with <code>--genmipmap</code> and one without. Run <code>ktx info</code> on both and compare the level count and size. Then build a BC1 version and a BC7 version and compare quality on a gradient. If you use a renderer, assign the sRGB format to a color texture and a linear format to a normal map.</p>
+
+<h3>If it goes wrong</h3>
+<dl>
+<dt>The texture looks washed out or too dark</dt>
+<dd>The color space is wrong. Color textures need an sRGB format; data textures need linear. Converting the image instead of choosing the right format also shifts values.</dd>
+<dt>Distant surfaces shimmer</dt>
+<dd>The texture has no mipmaps, or the sampler ignores them. Generate a mip chain and enable mip filtering.</dd>
+<dt>The normal map looks flat or inverted</dt>
+<dd>Channel order or the green-channel convention differs between tools. Check whether the map expects OpenGL or DirectX orientation.</dd>
+<dt>The renderer rejects the file</dt>
+<dd>The GPU format may be unsupported on that device. Provide a fallback such as ETC2 or ASTC, or transcode at load time with Basis Universal.</dd>
+</dl>
+
+<aside class="tamlinux">
+<p>On Tamlinux, KTX2 and DDS are 3D-pipeline assets rather than everyday images; a file manager may not preview them. The <a href="desktop/apps/media.html">media page</a> covers ordinary image viewing.</p>
+</aside>
+
+<section class="quiz"><h3>Check yourself</h3>
+<p>Decide your answer before you reveal it.</p>
+<details class="q"><summary><i>Why not just use PNG for every texture?</i></summary><p>A GPU cannot sample PNG directly; it must decode it to raw pixels first, which costs memory and time. Block-compressed GPU formats stay compressed in memory and are sampled in hardware.</p></details>
+<details class="q"><summary><i>Why does a normal map need a linear format while a color texture needs sRGB?</i></summary><p>A normal map stores directions, not light intensities. Applying an sRGB curve would distort the vectors. Color textures are authored in sRGB, so the GPU must convert them to linear light when sampling.</p></details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>Block formats, containers and transcoding</h2>
+
+<h3>Reference</h3>
+<table>
+<tr><th>Format</th><th>Block</th><th>Typical use</th></tr>
+<tr><td>BC1 (DXT1)</td><td>4x4, 8 bytes</td><td>Opaque color or 1-bit alpha</td></tr>
+<tr><td>BC3 (DXT5)</td><td>4x4, 16 bytes</td><td>Color plus smooth alpha</td></tr>
+<tr><td>BC4, BC5</td><td>4x4, 8/16 bytes</td><td>Single or dual-channel data, normal maps</td></tr>
+<tr><td>BC6H</td><td>4x4, 16 bytes</td><td>HDR color</td></tr>
+<tr><td>BC7</td><td>4x4, 16 bytes</td><td>High-quality RGBA color</td></tr>
+<tr><td>ETC2, EAC</td><td>4x4, 8/16 bytes</td><td>Mobile color and data</td></tr>
+<tr><td>ASTC</td><td>4x4 to 12x12</td><td>Flexible block size, mobile and desktop</td></tr>
+<tr><td>PVRTC</td><td>4x4 or 2x4</td><td>PowerVR mobile GPUs</td></tr>
+<tr><td>KTX2</td><td>Container</td><td>VkFormat, mip levels, data format descriptor, key-value data, supercompression</td></tr>
+<tr><td>DDS</td><td>Container</td><td>Legacy DirectDraw surface, FourCC or DX10 header</td></tr>
+</table>
+
+<h3>How it works</h3>
+<p>Block compression divides the image into fixed blocks and stores a small palette or endpoint pair plus per-pixel indices or weights <cite data-ref="ktx2-spec"><a href="bibliography/ktx2-spec.html">KTX2 specification</a></cite>. BC1 stores two RGB565 endpoints and 2-bit indices; BC3 adds an interpolated alpha block; BC4 and BC5 store one or two channels; BC6H stores HDR endpoints; BC7 selects among modes with partitions and quantized endpoints. ETC2 uses differential or individual color modes and a planar mode for smooth gradients; EAC adds signed or unsigned single-channel blocks. ASTC partitions each block into one or more regions with weight grids of varying size, which is why it scales from 4x4 to 12x12 <cite data-ref="astc-spec"><a href="bibliography/astc-spec.html">ASTC specification</a></cite>.</p>
+<p>KTX2 stores a small header, an index of mip levels and a data format descriptor that names the Vulkan format. It can apply supercompression such as Basis Universal or Zstandard to the whole mip chain, which makes files small for download and lets a loader transcode to a native GPU format. DDS predates KTX2 and uses a FourCC or a DX10 header extension; it is common in older Windows pipelines and some tools. Both containers can store arrays, cubemaps and 3D textures.</p>
+<p>Mipmaps are generated by downsampling, usually with a box or Kaiser filter. Filtering must be gamma-correct for color: averaging sRGB code values directly darkens the result, so renderers convert to linear, filter, then convert back. Normal maps should be renormalized after filtering. Channel packing reduces texture count by storing roughness, metalness and ambient occlusion in different channels of one image, which is efficient but requires every tool in the pipeline to agree on the layout.</p>
+
+<h3>Programs</h3>
+<table>
+<tr><th>Job</th><th>Programs</th><th>What to use them for</th></tr>
+<tr><td>Build and inspect KTX2</td><td><code>toktx</code>, <code>ktx</code>, <code>ktxinfo</code></td><td>Encode, generate mipmaps and read metadata.</td></tr>
+<tr><td>ASTC</td><td><code>astcenc</code>, <code>toktx --encode astc</code></td><td>Block-size and quality trade-offs.</td></tr>
+<tr><td>Basis Universal</td><td><code>basisu</code>, <code>toktx --uastc</code>, <code>toktx --etc1s</code></td><td>Transcodable textures for multiple GPUs.</td></tr>
+<tr><td>DDS and BC</td><td>Compressonator, <code>nvcompress</code>, <code>texconv</code></td><td>BC1–BC7 and legacy pipelines.</td></tr>
+<tr><td>Authoring</td><td>Blender, Substance Painter, GIMP, Krita</td><td>Create source maps and export channels.</td></tr>
+<tr><td>Asset packing</td><td><code>gltfpack</code>, <code>gltf-transform</code></td><td>Embed KTX2 in glTF models.</td></tr>
+</table>
+
+<h3>Algorithms</h3>
+<ul>
+<li><strong>Endpoint selection.</strong> Choose block endpoint colors that minimize error for the pixels.</li>
+<li><strong>Weight quantization.</strong> Assign per-pixel indices and refine endpoints iteratively.</li>
+<li><strong>Partition search.</strong> ASTC and BC7 try block partitions to fit distinct regions.</li>
+<li><strong>Mode selection.</strong> ETC2 and BC7 choose among coding modes per block.</li>
+<li><strong>Mipmap filtering.</strong> Downsample in linear light with a box or windowed filter.</li>
+<li><strong>Normal renormalization.</strong> Restore unit length after filtering or compression.</li>
+<li><strong>Transcoding.</strong> Convert Basis Universal or ASTC data to a native GPU format at load time.</li>
+</ul>
+
+<h3>Advanced usage</h3>
+<pre data-risk="read-only">ktx info brick.ktx2
+toktx --t2 --encode astc --astc_blk_d 6x6 --genmipmap brick.ktx2 brick.png
+toktx --t2 --uastc 3 --zcmp 18 --genmipmap brick.ktx2 brick.png
+basisu -ktx2 -uastc -mipmap brick.png
+astcenc -cl -cs brick.png brick.astc 6x6 -medium
+gltfpack -i scene.gltf -o scene.glb -tc</pre>
+<p>The first inspects. The second encodes ASTC 6x6. The third builds UASTC with Zstandard supercompression. The fourth uses Basis Universal directly. The fifth encodes raw ASTC. The sixth packs a glTF with texture compression.</p>
+
+<h3>Edge cases</h3>
+<ul>
+<li>Block compression is lossy even when the source is lossless; keep the source images in version control.</li>
+<li>Not every GPU supports every format; provide a fallback or transcode at load.</li>
+<li>sRGB and linear variants are distinct formats with the same layout.</li>
+<li>Mipmapping a normal map without renormalizing darkens or flattens details.</li>
+<li>Channel packing couples unrelated maps; a change to one channel requires rebuilding the texture.</li>
+<li>KTX2 supercompression must be removed before upload; the loader pays a decode cost.</li>
+<li>DDS files vary widely; a FourCC alone may not describe the actual data.</li>
+</ul>
+
+<section class="quiz"><h3>Check yourself</h3>
+<details class="q open"><summary><i>Why does ASTC offer many block sizes instead of one fixed block?</i></summary><p>Different content and budgets need different trade-offs. A small block preserves detail at a higher bit rate; a large block saves memory for low-detail or distant surfaces. The encoder can choose per texture.</p></details>
+<details class="q open"><summary><i>What problem does Basis Universal solve that a single BC7 texture does not?</i></summary><p>BC7 is not supported on every GPU, especially mobile. Basis Universal stores a transcodable intermediate that a loader can convert to BC7, ASTC or ETC2 on the target device, so one download serves many platforms.</p></details>
+</section>
+
+<h3>Sources</h3>
+<p><cite data-ref="ktx2-spec"><a href="bibliography/ktx2-spec.html">KTX2 specification</a></cite>; <cite data-ref="astc-spec"><a href="bibliography/astc-spec.html">ASTC specification</a></cite>; <cite data-ref="icc-spec"><a href="bibliography/icc-spec.html">ICC.1:2022</a></cite>.</p>
+</section>
+
+<h2>Where next</h2>
+<ul>
+<li><a href="desktop/graphics/icons-and-cursors.html">Icons and cursors</a> — another case of packing sizes and channels.</li>
+<li><a href="desktop/graphics/color-alpha-and-profiles.html">Color, alpha and color profiles</a> — the color-space rules textures depend on.</li>
+<li><a href="desktop/graphics/raw-and-hdr.html">Raw files and high dynamic range</a> — HDR sources for BC6H and EXR textures.</li>
+</ul>
+</body></html>

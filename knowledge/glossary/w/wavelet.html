@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html><head>
+<title>Wavelet (transform)</title>
+<meta name="topic" content="glossary-wavelet">
+<meta name="summary" content="Wavelet: A transform that describes an image at several scales, used by JPEG 2000 and other codecs.">
+<meta name="keywords" content="glossary-wavelet, wavelet, transform, JPEG 2000, 5-3, 9-7, multiresolution">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="glossary">
+<meta name="parent" content="glossary/w/index.html">
+<meta name="kind" content="glossary">
+<meta name="skills" content="">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A–Z</a> / <a href="glossary/w/index.html">Terms beginning with W</a> / Wavelet (transform)</p></nav>
+
+<p>A wavelet transform describes a signal at several scales, separating coarse structure from fine detail.</p>
+<section data-level="novice"><p>Imagine describing a coastline first as a rough outline, then adding bays, then rocks. A wavelet transform does this for an image: it keeps a small blurred version plus layers of detail. A decoder can use only the rough layers, or all of them for the full picture.</p></section>
+<section data-level="learner"><p>A wavelet transform repeatedly splits an image into a low-resolution approximation and detail bands. In JPEG 2000, the 5-3 filter is reversible and used for lossless coding, while the 9-7 filter uses floating point and is used for lossy coding. Because the result is organized by scale, it supports progressive decoding and resolution scaling more naturally than fixed-size blocks.</p><details class="q"><summary><i>How does a wavelet transform differ from the DCT used in JPEG?</i></summary><p>The DCT transforms independent fixed blocks. A wavelet transform is applied recursively across the whole image, producing a multiresolution representation with global detail bands rather than isolated blocks.</p></details></section>
+<section data-level="expert"><p>A discrete wavelet transform applies low- and high-pass analysis filters followed by downsampling, recursively on the low-pass band. The 5-3 biorthogonal filter has integer coefficients and a reversible lifting implementation; the 9-7 filter is biorthogonal with floating-point coefficients and near-orthogonal behavior. Lifting steps allow in-place integer computation and perfect reconstruction. In JPEG 2000 the decomposition depth, tile boundaries and code-block partitioning determine memory use, random access and compression efficiency.</p></section>
+<p><a href="glossary/index.html">All glossary terms</a>; <a href="bibliography/index.html">reference sources</a>.</p>
+</body></html>

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html><head>
+<title>JPEG XL</title>
+<meta name="topic" content="glossary-jpeg-xl">
+<meta name="summary" content="JPEG XL: A modern image format with lossy and lossless modes that can losslessly transcode existing JPEG files.">
+<meta name="keywords" content="glossary-jpeg-xl, JPEG XL, JXL, VarDCT, modular, lossless JPEG transcoding, HDR">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="glossary">
+<meta name="parent" content="glossary/j/index.html">
+<meta name="kind" content="glossary">
+<meta name="skills" content="">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A–Z</a> / <a href="glossary/j/index.html">Terms beginning with J</a> / JPEG XL</p></nav>
+
+<p>JPEG XL is an image format with a lossy mode, a lossless mode and a path that repacks existing JPEG files without changing their decoded pixels.</p>
+<section data-level="novice"><p>JPEG XL is a newer picture format meant to do everything JPEG does and more: smaller files, better quality, transparency, high dynamic range and lossless storage. Its clever extra is that it can shrink an old JPEG while still decoding to exactly the same picture, so an archive does not have to choose between old files and a new format.</p></section>
+<section data-level="learner"><p>JPEG XL has two coding modes. VarDCT is the lossy mode for photographs; modular is the lossless-capable mode for screenshots, alpha and metadata. A file can mix them. For an existing JPEG, the encoder can store the original coefficients and reconstruction data, so a decoder can rebuild the exact JPEG rather than a new approximation. Support in browsers and older editors is still uneven.</p><details class="q"><summary><i>Does transcoding a JPEG to JPEG XL reduce quality?</i></summary><p>Not in the lossless JPEG path. The original quantized coefficients are preserved and the original JPEG can be reconstructed byte-for-byte. Encoding a decoded image in lossy VarDCT mode would not have that guarantee.</p></details></section>
+<section data-level="expert"><p>JPEG XL combines a VarDCT transform coder with a modular predictive coder and an ANS-based entropy layer with context modelling. The bitstream supports adaptive transforms, progressive passes, alpha, animation, wide gamut and HDR. JPEG reconstruction data preserves the original JPEG's quantization tables, Huffman tables and marker structure so the exact file can be regenerated. Quality is controlled by a perceptual distance, and encoder effort trades time for size. The specification is open, but ecosystem support varies by application.</p></section>
+<p><a href="glossary/index.html">All glossary terms</a>; <a href="bibliography/index.html">reference sources</a>.</p>
+</body></html>

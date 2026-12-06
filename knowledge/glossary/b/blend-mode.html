@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html><head>
+<title>Blend mode</title>
+<meta name="topic" content="glossary-blend-mode">
+<meta name="summary" content="Blend mode: A rule that determines how a layer's colors combine with the layers beneath it.">
+<meta name="keywords" content="glossary-blend-mode, blend mode, compositing, multiply, screen, overlay, opacity">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="glossary">
+<meta name="parent" content="glossary/b/index.html">
+<meta name="kind" content="glossary">
+<meta name="skills" content="">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A–Z</a> / <a href="glossary/b/index.html">Terms beginning with B</a> / Blend mode</p></nav>
+
+<p>A blend mode is a formula for combining a layer's colors with the colors already below it.</p>
+<section data-level="novice"><p>Normal blending simply puts the top layer over the bottom one. Other modes mix the colors in different ways: multiply makes things darker, screen makes them lighter, and overlay adds contrast. Designers use them to combine textures, light and color without erasing anything.</p></section>
+<section data-level="learner"><p>A blend mode computes a blended color from the source and backdrop, then mixes that result with the backdrop according to layer opacity and alpha. Multiply, screen and overlay are separable per channel; hue, saturation, color and luminosity operate in a perceptual space. The same mode can look different in different programs if they composite in different color spaces.</p><details class="q"><summary><i>Why can a blend mode look different after exporting to another application?</i></summary><p>The application may composite in a different color space or implement the mode with a different formula. Some modes, especially non-separable ones, are defined loosely or approximated.</p></details></section>
+<section data-level="expert"><p>Separable blend modes apply a function to each color channel independently, following the compositing model in the PDF and SVG specifications. Non-separable modes convert to a hue-saturation-luminosity space and blend there. The result is combined with the backdrop using source-over alpha compositing, with opacity scaling the source contribution. Group isolation, clipping and backdrop definition affect the inputs, and linear-light versus gamma-encoded blending changes bright and transparent edges.</p></section>
+<p><a href="glossary/index.html">All glossary terms</a>; <a href="bibliography/index.html">reference sources</a>.</p>
+</body></html>

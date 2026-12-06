@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html><head>
+<title>Troubleshoot image files</title>
+<meta name="kind" content="tutorial">
+<meta name="skills" content="graphics.novice,graphics.learner,graphics.expert">
+<meta name="topic" content="troubleshoot-image-files">
+<meta name="summary" content="A practical method for diagnosing images that will not open, look wrong, lost transparency or metadata, or fail in one program and not another.">
+<meta name="keywords" content="troubleshoot, corrupt image, color shift, transparency, orientation, ICC profile, pngcheck, qpdf, exiftool, truncation">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="desktop">
+<meta name="parent" content="desktop/graphics/index.html">
+<meta name="prereqs" content="identify-and-inspect">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="desktop/index.html">Desktop and applications</a> / <a href="desktop/graphics/index.html">Graphics and image files</a> / Troubleshoot image files</p></nav>
+
+<p>An image that will not open, looks wrong or behaves differently in two programs is a puzzle with evidence. The mistake is to change settings at random. A better approach is to establish what the file is, what changed, and which tool can see the problem, then fix the smallest thing that explains the symptom.</p>
+
+<section data-level="novice">
+<h2>When a picture will not behave</h2>
+
+<h3>What this is</h3>
+<p>Troubleshooting an image means narrowing down where the problem is: the file itself, the program opening it, the color settings, or the way it was exported. Common symptoms are a file that will not open, colors that look dull or too saturated, transparent areas that turned black, a photo that is sideways, or a picture that looks fine on one computer and wrong on another.</p>
+
+<h3>Why it matters</h3>
+<p>Most image problems have a small cause. A file may be truncated from an interrupted copy, a profile may be missing, or a message app may have stripped metadata. Finding the cause quickly avoids redoing work and prevents sending a broken file to someone else.</p>
+
+<h3>How to think about it</h3>
+<p>Think of a doctor's check-up rather than guessing a medicine. First check the basics: can the file be identified, does it open in a second program, and does a copy from the original behave the same? Each answer removes a possibility. You keep the original safe and test on copies.</p>
+
+<h3>New words</h3>
+<dl>
+<dt>Truncated file</dt>
+<dd>A file that is missing its end, often from an interrupted copy or download.</dd>
+<dt>Color profile</dt>
+<dd>Data that tells a program how to interpret the image's colors.</dd>
+<dt>Orientation tag</dt>
+<dd>Metadata that says how a photo should be rotated for display.</dd>
+<dt>Flatten</dt>
+<dd>Combine transparency onto a background, which can turn clear areas opaque.</dd>
+<dt>Reproducible</dt>
+<dd>A problem you can make happen again with the same steps.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Diagnose a file that opens but looks wrong</h2>
+<p><strong>Goal:</strong> you will compare a problem file with a known-good copy, locate whether the fault is truncation, color or transparency, and fix a copy without damaging the original.</p>
+
+<h3>Worked example</h3>
+<tam-sandbox
+  title="Try it: track down a color and transparency fault"
+  prompt="alex@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="plain"
+  goal="Separate a color problem from a transparency problem">
+  <tam-fs>
+<dir name="/home/alex">
+  <file name="logo-bad.png" size="48210">A logo that renders with a dark box where it should be transparent</file>
+  <file name="logo-good.png" size="51204">The original logo with a correct alpha channel</file>
+</dir>
+  </tam-fs>
+  <tam-cmd match="file logo-bad.png logo-good.png" hint="Both are PNG, so the format is not the problem."><out>logo-bad.png: PNG image data, 512 x 512, 8-bit/color RGB, non-interlaced
+logo-good.png: PNG image data, 512 x 512, 8-bit/color RGBA, non-interlaced</out></tam-cmd>
+  <tam-cmd match="identify -format '%f %[channels] %[colorspace]\\\\n' logo-bad.png logo-good.png" hint="The bad copy has no alpha channel; that is the transparency clue."><out>logo-bad.png srgb sRGB
+logo-good.png srgba sRGB</out></tam-cmd>
+  <tam-cmd match="pngcheck -v logo-bad.png" hint="pngcheck reports chunk structure; a clean file has no errors."><out>OK: logo-bad.png (512x512, 24-bit RGB, non-interlaced, 94.2%).</out></tam-cmd>
+  <tam-cmd match="exiftool -G1 -s logo-bad.png | grep -i 'profile\\|icc'" hint="A missing or unexpected profile would explain color shifts."><out>[PNG] SRGBRendering : Perceptual</out></tam-cmd>
+  <tam-cmd match="magick logo-bad.png -alpha set -background none -flatten logo-fixed.png" goal="true" hint="Re-adding alpha does not restore lost data, but it shows the fix requires the original."><out>magick: cannot recover alpha from a flattened image</out></tam-cmd>
+  <tam-init>Try: file logo-bad.png logo-good.png, then identify -format ..., then pngcheck -v logo-bad.png</tam-init>
+  <tam-hint after="1">The bad file is RGB, the good one is RGBA. The clear area was flattened away.</tam-hint>
+  <tam-hint after="3">The color profile is fine, so this is a transparency problem, not a color problem.</tam-hint>
+  <tam-fallback>Try file logo-bad.png (or type help).</tam-fallback>
+</tam-sandbox>
+<p>The sandbox shows fixed teaching data. It does not read or change your real files.</p>
+
+<h3>What happened</h3>
+<ol>
+<li>The problem file was valid but had no alpha channel, so the transparent area had been filled with a color.</li>
+<li>The color space and rendering intent matched the good copy, which ruled out a profile fault.</li>
+<li>The damage could not be undone from the bad copy; the correct fix was to export again from the original or restore the good copy.</li>
+</ol>
+
+<h3>Try it</h3>
+<p>Take one image that looks wrong and make a copy. Run <code>file</code>, <code>identify -format '%f %[channels] %[colorspace]\n'</code>, <code>pngcheck -v</code> or <code>jpeginfo -c</code>, and <code>exiftool -G1 -s</code>. Compare the copy with a known-good version. Change one thing at a time and record which change fixed the symptom.</p>
+
+<h3>If it goes wrong</h3>
+<dl>
+<dt>Nothing opens the file at all</dt>
+<dd>The file may be truncated or have a damaged header. Check the size against the original, try <code>pngcheck</code> or <code>qpdf --check</code>, and recover from a backup or re-export.</dd>
+<dt>The fix made it worse</dt>
+<dd>Work only on copies and keep the original read-only. Revert the copy and try a different single change.</dd>
+<dt>One program is wrong and the rest are right</dt>
+<dd>The file is probably fine; the program may lack a codec or mishandle a profile. Test with a second program before changing the file.</dd>
+<dt>Colors differ between two screens</dt>
+<dd>The screens may not be calibrated, or one program may ignore the profile. This is a display problem, not necessarily a file problem.</dd>
+</dl>
+
+<aside class="tamlinux">
+<p>On Tamlinux, MIME detection comes from the shared-mime database, so a file with the wrong extension can still open in the right viewer. The <a href="desktop/apps/media.html">media page</a> lists viewers and converters.</p>
+</aside>
+
+<section class="quiz"><h3>Check yourself</h3>
+<p>Decide your answer before you reveal it.</p>
+<details class="q"><summary><i>Why compare a problem file with a known-good copy?</i></summary><p>The difference between the two narrows the cause: a missing channel, a different profile, a changed size or a damaged structure. Without a baseline, every property looks equally suspicious.</p></details>
+<details class="q"><summary><i>Why is changing several settings at once a bad troubleshooting method?</i></summary><p>If the problem disappears, you will not know which change fixed it, and you may have introduced a new problem you cannot see. One change at a time keeps cause and effect clear.</p></details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>Layered diagnosis from bytes to display</h2>
+
+<h3>Reference</h3>
+<table>
+<tr><th>Symptom</th><th>Likely layer</th><th>First checks</th></tr>
+<tr><td>Will not open anywhere</td><td>Container or stream damage</td><td><code>file</code>, size, <code>pngcheck</code>, <code>jpeginfo</code>, <code>qpdf --check</code>, <code>ffprobe</code></td></tr>
+<tr><td>Opens in one program only</td><td>Codec or feature support</td><td>Second decoder, format variant, color depth, profile</td></tr>
+<tr><td>Colors dull or oversaturated</td><td>Color management</td><td>Embedded ICC, rendering intent, display profile, viewer settings</td></tr>
+<tr><td>Transparency became a box</td><td>Alpha or compositing</td><td>Channel list, background color, flatten step</td></tr>
+<tr><td>Photo is sideways</td><td>Orientation metadata</td><td>EXIF orientation, viewer behavior, re-encode</td></tr>
+<tr><td>Blurry or blocky</td><td>Resolution or lossy coding</td><td>Dimensions, upscaling, quality history, generation loss</td></tr>
+<tr><td>Huge file, small image</td><td>Redundant data</td><td>Frames, profiles, uncompressed streams, metadata</td></tr>
+<tr><td>Metadata missing</td><td>Stripping in transit</td><td>Messaging app, optimizer, uploader, <code>exiftool</code></td></tr>
+</table>
+
+<h3>How it works</h3>
+<p>Diagnosis separates layers of behavior. The byte layer answers whether the container is intact: signatures, lengths, chunk CRCs, marker structure, cross-reference tables. The decode layer answers whether the compressed streams expand correctly and whether every feature used is supported. The color layer answers how samples map to light: transfer function, primaries, matrix and rendering intent. The presentation layer answers how a particular program and display combine those samples into pixels on a screen.</p>
+<p>Truncation is the most common structural fault. A PNG without its <code>IEND</code> chunk, a JPEG without an end-of-image marker, or a ZIP-based project with a missing central directory will fail predictably. Tools such as <code>pngcheck</code>, <code>jpeginfo</code>, <code>qpdf --check</code> and archive test modes report the first bad offset, which is more useful than a generic "cannot open". Some files decode partially; a decoder may show the top of an image and grey the rest, which confirms truncation rather than corruption of the whole stream.</p>
+<p>Color faults split into missing, wrong and conflicting profiles. A file with no profile is often assumed to be sRGB, which is right for the web and wrong for a wide-gamut export. A file with a profile that a viewer ignores will look different in that viewer only. Conflicting profiles, such as a container declaring sRGB while an embedded ICC describes Display P3, require deciding which source is authoritative. Orientation is similar: the EXIF tag is metadata, and a program that applies it and then saves the pixels may double-rotate the image if the tag is not cleared.</p>
+
+<h3>Programs</h3>
+<table>
+<tr><th>Job</th><th>Programs</th><th>What to use them for</th></tr>
+<tr><td>Structure</td><td><code>pngcheck</code>, <code>jpeginfo</code>, <code>qpdf --check</code>, <code>unzip -t</code>, <code>ffprobe</code></td><td>Locate the first damaged or missing structure.</td></tr>
+<tr><td>Metadata</td><td><code>exiftool</code>, <code>identify -verbose</code>, <code>mediainfo</code></td><td>Profiles, orientation, GPS and provenance.</td></tr>
+<tr><td>Decode and re-encode</td><td>ImageMagick, libvips, <code>ffmpeg</code></td><td>Test decoders and produce clean copies.</td></tr>
+<tr><td>Repair</td><td><code>pngcrush</code>, <code>jpegtran</code>, <code>qpdf</code>, <code>zip -FF</code>, Ghostscript</td><td>Rebuild or recover usable data.</td></tr>
+<tr><td>Color</td><td><code>icc_profile</code> tools, Little CMS, <code>colord</code></td><td>Inspect, convert and assign profiles.</td></tr>
+<tr><td>Comparison</td><td><code>magick compare</code>, <code>pixelmatch</code>, hashes</td><td>Measure what actually changed.</td></tr>
+</table>
+
+<h3>Algorithms</h3>
+<ul>
+<li><strong>Bisection of structure.</strong> Walk chunks, markers or boxes and stop at the first invalid length or checksum.</li>
+<li><strong>Decode probing.</strong> Attempt partial decode and report how far it succeeds.</li>
+<li><strong>Profile resolution.</strong> Choose between container declarations, embedded ICC and assumed sRGB by a defined precedence.</li>
+<li><strong>Orientation normalization.</strong> Apply the EXIF transform once, then clear or rewrite the tag.</li>
+<li><strong>Re-encoding.</strong> Decode to samples and encode fresh, avoiding generation loss where possible.</li>
+<li><strong>Difference measurement.</strong> Compare hashes for identity and metrics for appearance.</li>
+<li><strong>Isolation testing.</strong> Change one variable at a time and reproduce the symptom.</li>
+</ul>
+
+<h3>Advanced usage</h3>
+<pre data-risk="read-only">pngcheck -v broken.png
+jpeginfo -c broken.jpg
+qpdf --check broken.pdf
+unzip -t project.ora
+exiftool -Orientation -ICC_Profile:ProfileDescription broken.jpg
+magick broken.png -define png:ignore-crc=true recovered.png
+magick compare -metric AE good.png suspect.png diff.png
+icc_profile -n broken.jpg</pre>
+<p>The first four validate structure. The fifth inspects orientation and profile. The sixth decodes while ignoring a bad CRC, which can recover usable pixels. The seventh counts differing pixels. The eighth reads the embedded profile.</p>
+
+<h3>Edge cases</h3>
+<ul>
+<li>A file can be structurally valid and still be wrong for its purpose, such as an sRGB-tagged CMYK export.</li>
+<li>Ignoring CRCs recovers data but may keep corrupted pixels; treat the result as untrusted.</li>
+<li>Some viewers apply orientation and some do not, so the same file can look rotated in one place.</li>
+<li>Repairing a truncated file may produce a valid but incomplete image; check the missing region.</li>
+<li>Re-encoding lossy data to fix metadata compounds quality loss; prefer metadata-only edits.</li>
+<li>A display profile that is wrong makes correct files look wrong, which misleads every other test.</li>
+<li>Batch fixes can silently apply a profile or orientation twice; verify a sample.</li>
+</ul>
+
+<section class="quiz"><h3>Check yourself</h3>
+<details class="q open"><summary><i>Why is locating the first invalid structure more useful than a generic decode failure?</i></summary><p>It tells you where and what kind of damage exists, so you can decide whether the file is recoverable, whether only the tail is missing, or whether a specific chunk or marker is malformed. That guides the repair instead of blind re-encoding.</p></details>
+<details class="q open"><summary><i>Why can re-saving a photo in an editor make it appear rotated when it was fine before?</i></summary><p>The editor may apply the EXIF orientation to the pixels but leave the tag in place, so a later viewer rotates it again. The fix is to clear or rewrite the orientation tag when the pixels are baked upright.</p></details>
+</section>
+
+<h3>Sources</h3>
+<p><cite data-ref="png-spec"><a href="bibliography/png-spec.html">W3C PNG Specification</a></cite>; <cite data-ref="exif-spec"><a href="bibliography/exif-spec.html">CIPA, Exif 3.0</a></cite>; <cite data-ref="icc-spec"><a href="bibliography/icc-spec.html">ICC.1:2022</a></cite>.</p>
+</section>
+
+<h2>Where next</h2>
+<ul>
+<li><a href="desktop/graphics/identify-and-inspect.html">Identify and inspect image files</a> — gather the evidence first.</li>
+<li><a href="desktop/graphics/convert-and-optimize.html">Convert and optimize images</a> — produce a clean copy correctly.</li>
+<li><a href="desktop/graphics/metadata-and-privacy.html">Metadata and privacy</a> — orientation, profiles and personal data.</li>
+</ul>
+</body></html>

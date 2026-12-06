@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html><head>
+<title>XCF (GIMP project)</title>
+<meta name="topic" content="glossary-xcf">
+<meta name="summary" content="XCF (GIMP project): GIMP's native layered image format, storing layers, channels, paths and editing properties.">
+<meta name="keywords" content="glossary-xcf, XCF, GIMP, layers, channels, paths, project format">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="glossary">
+<meta name="parent" content="glossary/x/index.html">
+<meta name="kind" content="glossary">
+<meta name="skills" content="">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A–Z</a> / <a href="glossary/x/index.html">Terms beginning with X</a> / XCF (GIMP project)</p></nav>
+
+<p>XCF is GIMP's native project format, holding layers, channels, paths and the settings needed to keep editing.</p>
+<section data-level="novice"><p>XCF is the file GIMP saves when you want to keep working on a picture. It remembers the separate layers, any selections and the paths you drew, so you can come back and change them. It is not meant to be sent as a final image.</p></section>
+<section data-level="learner"><p>An XCF begins with a <code>gimp xcf</code> signature, a version and the image dimensions and base type. It then stores a property list, a hierarchy of layers and channels, and tiled pixel data with compression. Layer names, opacity, modes, masks and offsets are preserved. Because it is a binary GIMP-specific format, other editors may open only a flattened view or lose features.</p><details class="q"><summary><i>Why should you export a PNG instead of sending an XCF?</i></summary><p>The XCF may contain hidden layers, large undo or editing data, and features other programs do not support. A PNG is smaller, universally displayable and shows exactly the final composite.</p></details></section>
+<section data-level="expert"><p>XCF stores a header with the version, width, height and base type, followed by typed properties and a layer hierarchy. Each layer has a name, dimensions, type, opacity, mode, offsets, a mask and a tile list. Tiles are fixed-size blocks with RLE compression, which allows large images and partial updates. Parasites carry GIMP-specific metadata. Parsers must handle version differences and validate tile counts and dimensions.</p></section>
+<p><a href="glossary/index.html">All glossary terms</a>; <a href="bibliography/index.html">reference sources</a>.</p>
+</body></html>

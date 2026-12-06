@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html><head>
+<title>ICO (Windows icon)</title>
+<meta name="topic" content="glossary-ico">
+<meta name="summary" content="ICO: A Windows icon container that holds one or more images at different sizes and color depths.">
+<meta name="keywords" content="glossary-ico, ICO, icon, CUR, Windows, favicon, multi-size, alpha mask">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="glossary">
+<meta name="parent" content="glossary/i/index.html">
+<meta name="kind" content="glossary">
+<meta name="skills" content="">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A–Z</a> / <a href="glossary/i/index.html">Terms beginning with I</a> / ICO (Windows icon)</p></nav>
+
+<p>ICO is the Windows icon file format, a container holding several images of the same icon at different sizes.</p>
+<section data-level="novice"><p>An ICO is a small album of the same picture at different sizes. Windows picks the size it needs, so the icon looks sharp in a menu, on the taskbar and on a large desktop. Many websites also use ICO for their favicon.</p></section>
+<section data-level="learner"><p>An ICO starts with a header giving the image count, then a directory of 16-byte entries. Each entry records width, height, color depth, size and offset, where zero width or height means 256 pixels. The image data may be a BMP-style bitmap with an AND mask, or a complete PNG. The cursor variant, CUR, has the same layout but stores a hotspot instead of planes and bit count.</p><details class="q"><summary><i>Why does an ICO entry use zero to mean 256 pixels?</i></summary><p>The width and height fields are one byte, which can only hold 0–255. The value 0 was reserved to represent 256, the size needed for large modern icons.</p></details></section>
+<section data-level="expert"><p>The ICONDIR structure holds a reserved word, a type (1 for icon, 2 for cursor) and a count. ICONDIRENTRY fields are width, height, color count, reserved, planes or hotspot X, bit count or hotspot Y, bytes in resource and offset. BMP entries contain a DIB header with XOR pixel data and a 1-bit AND mask; 32-bit entries may add alpha. PNG entries are complete PNG streams, common at 256 pixels. Parsers must validate offsets and sizes, choose the closest size, and handle both representations.</p></section>
+<p><a href="glossary/index.html">All glossary terms</a>; <a href="bibliography/index.html">reference sources</a>.</p>
+</body></html>

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html><head>
+<title>KRA (Krita project)</title>
+<meta name="topic" content="glossary-kra">
+<meta name="summary" content="KRA (Krita project): Krita's native layered format, a ZIP archive with document XML, layer images and a merged preview.">
+<meta name="keywords" content="glossary-kra, KRA, Krita, layers, ZIP, project format">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="glossary">
+<meta name="parent" content="glossary/k/index.html">
+<meta name="kind" content="glossary">
+<meta name="skills" content="">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A–Z</a> / <a href="glossary/k/index.html">Terms beginning with K</a> / KRA (Krita project)</p></nav>
+
+<p>KRA is Krita's native project format, a ZIP archive containing the layer stack, layer images and a merged preview.</p>
+<section data-level="novice"><p>KRA is the file Krita saves when you want to keep painting and editing later. It remembers layers, masks and the document setup. Like other project files, it is not the format to send to someone who only wants to view the picture.</p></section>
+<section data-level="learner"><p>A KRA is a ZIP with <code>maindoc.xml</code>, a <code>mergedimage.png</code> preview, a thumbnail and layer PNGs or tile data. The XML records canvas size, color space, layer names, opacity, blend modes and groups. Because Krita is built for painting, it also stores brush and filter information that other editors may not understand.</p><details class="q"><summary><i>Why can a KRA be opened by unzip even though it is an image project?</i></summary><p>Krita chose a ZIP container with XML and PNG payloads. That makes the file inspectable with ordinary archive tools, even though only Krita understands all the editing features.</p></details></section>
+<section data-level="expert"><p>KRA uses a ZIP container with a <code>mimetype</code> entry, <code>maindoc.xml</code> and layer data. The document XML declares the image size, resolution, color space and the layer tree with opacity, visibility and composite operations. Layer pixels may be PNG images or tiled data. Filter layers, masks and transform masks have their own XML descriptions. Krita also writes PSD and ORA for interchange, accepting some feature loss.</p></section>
+<p><a href="glossary/index.html">All glossary terms</a>; <a href="bibliography/index.html">reference sources</a>.</p>
+</body></html>

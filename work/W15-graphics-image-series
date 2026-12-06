@@ -1,0 +1,57 @@
+W15-graphics-image-series
+
+Date: 2026-12-06
+Tool: opencode
+Model: big-pickle
+
+PROMPT
+
+  Build a comprehensive graphics and image-file series in the tam-alot
+  offline knowledge corpus: a hub, teaching pages, a learning path, a
+  glossary, a bibliography and a completeness map covering every
+  graphics file a reader may encounter. Each teaching page needs a
+  shared intro plus Novice, Learner and Expert layers; Expert sections
+  must cover programs and algorithms. Build the full series in
+  reviewable slices. Small tam-bud integration edits are allowed.
+
+WORK
+
+  - Added the desktop/graphics hub and 24 teaching pages:
+    foundations (image-file-anatomy, color-alpha-and-profiles,
+    compression-and-quality, metadata-and-privacy); core raster (gif,
+    png, jpeg, tiff); modern and legacy raster (bmp-and-legacy-raster,
+    webp, heif-and-avif, jpeg-xl, jpeg-2000-and-archival, raw-and-hdr);
+    cross-cutting (animation-and-sequences, icons-and-cursors,
+    textures-and-3d-assets); vector and documents (svg,
+    pdf-eps-and-postscript, layered-project-formats); practice
+    (identify-and-inspect, convert-and-optimize,
+    troubleshoot-image-files); and research-frontiers.
+  - Added format-map.html: 123 unique extensions across ten families,
+    each linked to the page that teaches the family. It is the series'
+    completeness guarantee.
+  - Added paths/graphics-foundations.html (5 stages) and
+    paths/graphics-formats-in-depth.html (4 stages: GIF, PNG, JPEG,
+    TIFF).
+  - Added more than 60 glossary entries and 27 bibliography entries
+    covering the format specifications and tool documentation cited by
+    the series.
+  - Extended the hub Explore table to all 24 teaching pages and added
+    the format map as reference.
+  - Tam-bud integration (separate commit 2b4d612): one Desktop hub row
+    and graphics.novice/learner/expert skill cells.
+
+VERIFICATION
+
+  - make lint: passed.
+  - make corpus-check: passed (2,141 pages parsed and rendered).
+  - Format map extension count checked programmatically: 123 unique.
+
+NOTES
+
+  - The corpus version was left at 0.152.1. PH03 reserves 0.153-0.157,
+    so this series needs a later version line (the plan of record is a
+    new phase starting at 0.158.0). Version files and ROADMAP are not
+    claimed here and the bibliography index rows are deferred to
+    delivery.
+  - work/WHATNOW is claimed by the agent-onboarding session and was not
+    edited.

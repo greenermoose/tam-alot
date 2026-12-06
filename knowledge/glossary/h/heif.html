@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html><head>
+<title>HEIF (High Efficiency Image File Format)</title>
+<meta name="topic" content="glossary-heif">
+<meta name="summary" content="HEIF (High Efficiency Image File Format): An ISO container for images and image sequences, often carrying HEVC-coded pictures.">
+<meta name="keywords" content="glossary-heif, HEIF, HEIC, ISOBMFF, image items, HEVC, container">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="glossary">
+<meta name="parent" content="glossary/h/index.html">
+<meta name="kind" content="glossary">
+<meta name="skills" content="">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A–Z</a> / <a href="glossary/h/index.html">Terms beginning with H</a> / HEIF (High Efficiency Image File Format)</p></nav>
+
+<p>HEIF is an ISO container format for still images and image sequences, built from the same box structure as MP4.</p>
+<section data-level="novice"><p>HEIF is a box for pictures. A phone can put a compressed photo, a thumbnail and extra data inside one file. The common phone version is called HEIC, and it usually makes smaller files than JPEG at the same quality. Not every older program can open it.</p></section>
+<section data-level="learner"><p>A HEIF file begins with a file-type box and then a metadata tree that lists image items, their locations and their properties. The codec is separate: HEIC uses HEVC, while AVIF uses AV1 in the same container family. Because the container can hold more than one item, a HEIF may contain thumbnails, depth maps, gain maps or a burst of frames.</p><details class="q"><summary><i>Does a .heic extension tell you which codec is inside?</i></summary><p>It strongly suggests HEVC, but the authoritative answer comes from the item properties and codec configuration in the file. Extensions are conventions, not proofs.</p></details></section>
+<section data-level="expert"><p>HEIF is defined in ISO/IEC 23008-12 and uses ISO base media boxes: <code>ftyp</code>, <code>meta</code>, <code>iinf</code>, <code>iloc</code> and <code>iprp</code>. Items are addressed by identifier and associated with properties such as codec configuration, color information and auxiliary types. Grid items compose tiled images; derived items describe transforms. A decoder must parse item locations safely, select the primary item, and handle auxiliary items separately from the main picture.</p></section>
+<p><a href="glossary/index.html">All glossary terms</a>; <a href="bibliography/index.html">reference sources</a>.</p>
+</body></html>

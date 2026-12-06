@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html><head>
+<title>Layer (image editing)</title>
+<meta name="topic" content="glossary-layer">
+<meta name="summary" content="Layer: One independently editable element in a layered image, combined with others by stacking, opacity and blend mode.">
+<meta name="keywords" content="glossary-layer, layer, image editing, compositing, PSD, ORA, group">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="glossary">
+<meta name="parent" content="glossary/l/index.html">
+<meta name="kind" content="glossary">
+<meta name="skills" content="">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A–Z</a> / <a href="glossary/l/index.html">Terms beginning with L</a> / Layer (image editing)</p></nav>
+
+<p>A layer is one separately editable element of a layered image, such as text, a photograph, a shape or an adjustment.</p>
+<section data-level="novice"><p>Think of transparent sheets stacked on a light table. Each sheet holds one part of the picture, so you can move or hide it without repainting the rest. An image editor combines the sheets into the picture you see.</p></section>
+<section data-level="learner"><p>A layer has pixel or vector content, a position, an opacity and a blend mode, and it may have a mask. Groups contain other layers and can have their own opacity and mode. Adjustment layers change the layers below without storing pixels. The order in the stack matters: higher layers draw over lower ones.</p><details class="q"><summary><i>Why does layer order change the result even when opacity is the same?</i></summary><p>Compositing is not commutative. Drawing A over B differs from drawing B over A, especially with transparency and blend modes, so the stack order determines the final image.</p></details></section>
+<section data-level="expert"><p>Layers are composited in stack order with a blend function and alpha compositing. Each layer may contribute color and alpha, a mask, a clipping relationship and effects. Groups can isolate compositing or pass through, and adjustment layers operate on the accumulated backdrop. In file formats, a layer is a record plus channel data; in vector editors it may be a subtree of objects. Correct rendering requires premultiplied alpha, the right color space and consistent handling of masks and groups.</p></section>
+<p><a href="glossary/index.html">All glossary terms</a>; <a href="bibliography/index.html">reference sources</a>.</p>
+</body></html>

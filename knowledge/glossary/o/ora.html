@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html><head>
+<title>ORA (OpenRaster)</title>
+<meta name="topic" content="glossary-ora">
+<meta name="summary" content="ORA (OpenRaster): An open layered image format that packages PNG layers and an XML stack inside a ZIP archive.">
+<meta name="keywords" content="glossary-ora, ORA, OpenRaster, layers, ZIP, stack.xml, PNG, Krita, GIMP">
+<meta name="level" string="true">novice, learner, expert</meta>
+<meta name="track" content="glossary">
+<meta name="parent" content="glossary/o/index.html">
+<meta name="kind" content="glossary">
+<meta name="skills" content="">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A–Z</a> / <a href="glossary/o/index.html">Terms beginning with O</a> / ORA (OpenRaster)</p></nav>
+
+<p>OpenRaster is an open layered image format that stores PNG layer images and an XML description inside a ZIP archive.</p>
+<section data-level="novice"><p>ORA is a layered file you can open without one company's software. It is a zip archive: inside are the separate layer pictures and a small file that says how to stack them. Krita and GIMP can both read and write it.</p></section>
+<section data-level="learner"><p>An ORA starts with an uncompressed <code>mimetype</code> entry containing <code>image/openraster</code>, then <code>stack.xml</code>, a merged preview and PNG files for each layer. The XML records layer order, names, positions, opacity and visibility. There are no proprietary adjustment layers or smart objects, so complex projects lose some features when converted.</p><details class="q"><summary><i>Why is the mimetype entry stored first and uncompressed?</i></summary><p>It lets a program identify the file by reading a few bytes at a fixed offset without unzipping the archive. That is the same trick used by ODF and EPUB containers.</p></details></section>
+<section data-level="expert"><p>OpenRaster is a ZIP container with a defined entry order. <code>mimetype</code> must be first and stored without compression; <code>stack.xml</code> describes an image with width, height and a stack of layers and groups, including <code>src</code>, <code>x</code>, <code>y</code>, <code>opacity</code>, <code>visibility</code> and <code>composite-op</code>. Layer data is PNG, and <code>mergedimage.png</code> provides a flattened preview. The format favors portability over feature completeness, so effects and adjustment layers are usually rasterized or omitted.</p></section>
+<p><a href="glossary/index.html">All glossary terms</a>; <a href="bibliography/index.html">reference sources</a>.</p>
+</body></html>

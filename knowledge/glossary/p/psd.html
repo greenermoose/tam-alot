@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html><head>
+<title>PSD (Photoshop document)</title>
+<meta name="topic" content="glossary-psd">
+<meta name="summary" content="PSD (Photoshop document): Adobe's layered image format, storing layers, masks, channels and editing data as well as pixels.">
+<meta name="keywords" content="glossary-psd, PSD, Photoshop, PSB, layers, masks, blend modes, smart objects">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="glossary">
+<meta name="parent" content="glossary/p/index.html">
+<meta name="kind" content="glossary">
+<meta name="skills" content="">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A–Z</a> / <a href="glossary/p/index.html">Terms beginning with P</a> / PSD (Photoshop document)</p></nav>
+
+<p>PSD is Adobe Photoshop's native document format, storing an image as editable layers, masks and channels.</p>
+<section data-level="novice"><p>A PSD is a design project, not a finished picture. It keeps each part on its own layer so you can move the headline, hide a logo or change a color later. The final image is made by stacking the layers together.</p></section>
+<section data-level="learner"><p>A PSD starts with the <code>8BPS</code> signature and a header giving channels, dimensions, bit depth and color mode. It then stores color data, image resources, layer and mask information, and a flattened image. Layers can hold pixels, text, shapes, adjustments or smart objects, and each has a blend mode, opacity and optional mask. PSB is the large-document variant.</p><details class="q"><summary><i>Why does a PSD contain a flattened image as well as layers?</i></summary><p>Programs that cannot composite the layer stack, and thumbnails or quick previews, can use the merged image. It also provides a fallback if a feature is unsupported.</p></details></section>
+<section data-level="expert"><p>The PSD structure is a header, color mode data, image resources, layer and mask info, and image data. Layer records carry bounds, channel count, blend mode key, opacity, clipping, flags, masks and additional info blocks for names, adjustments, effects and smart objects. Channel data may be raw, RLE or ZIP compressed. PSB widens lengths to 64 bits. Many features are proprietary, so third-party readers implement subsets and may differ in compositing.</p></section>
+<p><a href="glossary/index.html">All glossary terms</a>; <a href="bibliography/index.html">reference sources</a>.</p>
+</body></html>

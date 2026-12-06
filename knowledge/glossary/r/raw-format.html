@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html><head>
+<title>Raw format (camera raw)</title>
+<meta name="topic" content="glossary-raw-format">
+<meta name="summary" content="Raw format: A camera file of sensor measurements and metadata that has not yet been demosaiced or tone mapped.">
+<meta name="keywords" content="glossary-raw-format, raw, camera raw, DNG, Bayer, demosaic, sensor">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="glossary">
+<meta name="parent" content="glossary/r/index.html">
+<meta name="kind" content="glossary">
+<meta name="skills" content="">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A–Z</a> / <a href="glossary/r/index.html">Terms beginning with R</a> / Raw format (camera raw)</p></nav>
+
+<p>A raw format stores a camera sensor's measurements and metadata instead of a finished, display-ready image.</p>
+<section data-level="novice"><p>A raw file is the camera's ingredients rather than a baked cake. Each pixel measured only one color, and the camera has not yet decided the final white balance, contrast or sharpness. An editor makes those choices later, which is why raw files offer more freedom but need special software.</p></section>
+<section data-level="learner"><p>Most sensors use a color filter array, commonly a Bayer pattern, so each photosite records red, green or blue. Demosaicing reconstructs the missing channels. The raw file also carries camera settings, a color matrix and sometimes a lens profile. Maker formats differ; DNG is a documented TIFF-based alternative. Raw files are usually larger than JPEG and are not directly displayable.</p><details class="q"><summary><i>Why can a raw file recover highlights that a JPEG has lost?</i></summary><p>The raw file often retains more headroom in each channel before the camera's tone curve and JPEG encoding clip or compress it. The editor can remap that headroom when developing the image.</p></details></section>
+<section data-level="expert"><p>Raw formats encode mosaiced samples, black levels, white levels, a color matrix, white balance metadata and often a maker-specific compression. Demosaicing interpolates missing channels; highlight reconstruction guesses clipped channels from neighbors. The camera color matrix maps sensor primaries into a working space, and a tone curve prepares display output. DNG formalizes much of this in TIFF tags. Because maker formats are undocumented, support depends on reverse-engineered libraries such as LibRaw.</p></section>
+<p><a href="glossary/index.html">All glossary terms</a>; <a href="bibliography/index.html">reference sources</a>.</p>
+</body></html>

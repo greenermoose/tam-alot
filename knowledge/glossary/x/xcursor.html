@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html><head>
+<title>Xcursor</title>
+<meta name="topic" content="glossary-xcursor">
+<meta name="summary" content="Xcursor: The cursor file format used by X11 and many Linux desktops, holding images, sizes, hotspots and animation delays.">
+<meta name="keywords" content="glossary-xcursor, Xcursor, cursor, X11, hotspot, theme, animation">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="glossary">
+<meta name="parent" content="glossary/x/index.html">
+<meta name="kind" content="glossary">
+<meta name="skills" content="">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A–Z</a> / <a href="glossary/x/index.html">Terms beginning with X</a> / Xcursor</p></nav>
+
+<p>Xcursor is the cursor format used by X11 and many Linux desktops, carrying several sizes, hotspots and optional animation frames.</p>
+<section data-level="novice"><p>An Xcursor file is a small collection of pointer pictures. It can hold the same cursor at different sizes so it stays sharp, and it records the exact pixel that clicks. Animated cursors can store several frames with a delay.</p></section>
+<section data-level="learner"><p>The file starts with the magic <code>Xcur</code>, a header and a table of contents pointing at chunks. Each image chunk records its size, hotspot coordinates, delay and pixel data. Desktop themes usually store one file per cursor name, such as <code>left_ptr</code> or <code>watch</code>, inside a <code>cursors/</code> directory. Tools like <code>xcursorgen</code> build these files from PNG frames and a config.</p><details class="q"><summary><i>Why does an Xcursor file contain several sizes?</i></summary><p>Desktops and users choose different cursor sizes. Storing native images for each size avoids blurry upscaling and keeps the hotspot precise.</p></details></section>
+<section data-level="expert"><p>The Xcursor format uses a little-endian header with the <code>Xcur</code> magic, header size, version and table-of-contents count. The table lists chunk type, subtype, position and length. Image chunks carry a header with version, width, height, X and Y hotspot and delay, followed by ARGB pixel data in a defined order. Comment chunks hold metadata. Parsers must validate chunk lengths and choose the closest size to the requested one, then apply the hotspot with the same scale.</p></section>
+<p><a href="glossary/index.html">All glossary terms</a>; <a href="bibliography/index.html">reference sources</a>.</p>
+</body></html>

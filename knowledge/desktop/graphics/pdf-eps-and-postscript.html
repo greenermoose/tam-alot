@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html><head>
+<title>PDF, EPS and PostScript</title>
+<meta name="kind" content="tutorial">
+<meta name="skills" content="graphics.novice,graphics.learner,graphics.expert">
+<meta name="topic" content="pdf-eps-and-postscript">
+<meta name="summary" content="How PDF, EPS and PostScript describe pages with objects, fonts and vector operators, and how archival and print profiles constrain them.">
+<meta name="keywords" content="PDF, PDF/A, PDF/X, EPS, PostScript, page description, fonts, xref, Ghostscript, qpdf, print">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="desktop">
+<meta name="parent" content="desktop/graphics/index.html">
+<meta name="prereqs" content="svg">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="desktop/index.html">Desktop and applications</a> / <a href="desktop/graphics/index.html">Graphics and image files</a> / PDF, EPS and PostScript</p></nav>
+
+<p>PDF, EPS and PostScript are page description languages. Instead of storing a grid of pixels, they store instructions: place this glyph at this position, draw this curve in this color, paint this image into that rectangle. That is why a PDF can hold selectable text, sharp line art and a photograph in one file, and why the same document can print at different resolutions.</p>
+
+<section data-level="novice">
+<h2>Documents that describe a page</h2>
+
+<h3>What this is</h3>
+<p><dfn><a href="glossary/p/pdf.html">PDF</a></dfn> is the common document format for sharing and printing. It holds pages made of text, vector shapes and images, and it usually embeds the fonts it needs. <dfn><a href="glossary/p/postscript.html">PostScript</a></dfn> is an older page description language, and <dfn><a href="glossary/e/eps.html">EPS</a></dfn> is a PostScript file meant to be placed inside another document.</p>
+<p>A PDF can contain a scan, which is really an image of a page, or it can contain real text that you can select and search. Those two kinds look similar on screen but behave very differently.</p>
+
+<h3>Why it matters</h3>
+<p>PDF is how documents are sent to other people and to printers. Knowing whether a file has real text, embedded fonts or a color profile explains why it searches, prints or displays the way it does. EPS and PostScript still appear in print workflows, old scientific figures and vector art. Archives use PDF/A, which restricts features so the document will render the same way years later.</p>
+
+<h3>How to think about it</h3>
+<p>Think of a stage play script rather than a video recording. The script says where actors stand and what they say; a theater can stage it at any size. A PDF is a script for a page. A scan is a photograph of one performance, with no script underneath.</p>
+
+<h3>New words</h3>
+<dl>
+<dt>PDF</dt>
+<dd>Portable Document Format, a page description format with objects, fonts and streams.</dd>
+<dt>PostScript</dt>
+<dd>A programming language for describing pages, used by printers and older workflows.</dd>
+<dt>EPS</dt>
+<dd>Encapsulated PostScript, a single-page PostScript file with a bounding box, made for placement.</dd>
+<dt>PDF/A</dt>
+<dd>A PDF profile for long-term archiving with self-contained fonts and color.</dd>
+<dt>Font embedding</dt>
+<dd>Including the font data needed to draw the text.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Look inside a PDF and render a page</h2>
+<p><strong>Goal:</strong> you will read a PDF's page count and fonts, list its images, and render one page to PNG for inspection.</p>
+
+<h3>Worked example</h3>
+<tam-sandbox
+  title="Try it: inspect and render a PDF"
+  prompt="alex@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="plain"
+  goal="Separate text, fonts and images">
+  <tam-fs>
+<dir name="/home/alex">
+  <file name="report.pdf" size="1423771">A 12 page report with text, one diagram and two photographs</file>
+</dir>
+  </tam-fs>
+  <tam-cmd match="pdfinfo report.pdf" hint="pdfinfo reports the page count, page size, producer and whether the file is encrypted."><out>Title:          Example report
+Creator:        Writer 24.2
+Producer:       Writer 24.2
+CreationDate:   Mon Jul 13 09:14:22 2026
+Pages:          12
+Page size:      595.276 x 841.89 pts (A4)
+File size:      1423771 bytes
+Optimized:      no
+PDF version:    1.7</out></tam-cmd>
+  <tam-cmd match="pdffonts report.pdf" hint="The emb column says whether each font is embedded."><out>name                                 type              encoding         emb sub uni object ID
+------------------------------------ ----------------- ---------------- --- --- --- ---------
+ABCDEF+SourceSansPro-Regular         TrueType          WinAnsi          yes yes yes     12  0
+ABCDEF+SourceSansPro-Bold            TrueType          WinAnsi          yes yes yes     13  0
+XYZ123+DejaVuSans                    TrueType          Identity-H       yes yes yes     18  0</out></tam-cmd>
+  <tam-cmd match="pdfimages -list report.pdf" hint="This lists embedded images with their dimensions and compression."><out>page   num  type   width height color comp bpc  enc interp  object ID
+---------------------------------------------------------------
+   3     0 image    1600  1200  rgb     3   8  jpeg   no        24  0
+   7     1 image    2400  1600  rgb     3   8  jpeg   no        31  0
+   7     2 image    2400  1600  rgb     3   8  jpeg   no        32  0</out></tam-cmd>
+  <tam-cmd match="pdftoppm -png -r 150 -f 1 -l 1 report.pdf page" goal="true" hint="This renders only page 1 at 150 dots per inch."><out></out></tam-cmd>
+  <tam-cmd match="identify page-1.png" hint="The rendered page is a raster image with fixed pixel dimensions."><out>page-1.png PNG 1240x1754 1240x1754+0+0 8-bit sRGB 245KB 0.000u 0:00.000</out></tam-cmd>
+  <tam-init>Try: pdfinfo report.pdf, then pdffonts report.pdf, then pdfimages -list report.pdf</tam-init>
+  <tam-hint after="1">Twelve pages at A4, with a PDF version and a producer string.</tam-hint>
+  <tam-hint after="2">The subset prefixes and yes in emb mean the fonts travel with the file.</tam-hint>
+  <tam-fallback>Try pdfinfo report.pdf (or type help).</tam-fallback>
+</tam-sandbox>
+<p>The sandbox shows fixed teaching data. It does not read or change your real files.</p>
+
+<h3>What happened</h3>
+<ol>
+<li>The PDF had 12 A4 pages and was not encrypted. The producer string identifies the software, not the quality.</li>
+<li>All three fonts were embedded and subsetted, so the text should render the same on another machine.</li>
+<li>The images were JPEG-compressed and only on a few pages. Rendering page 1 produced a fixed-size PNG; the vector text on that page became pixels.</li>
+</ol>
+
+<h3>Try it</h3>
+<p>Take any PDF and run <code>pdfinfo</code>, <code>pdffonts</code> and <code>pdfimages -list</code>. Try selecting text in a viewer: if you cannot, the page may be a scan. Render a page with <code>pdftoppm -png -r 150</code> and extract images with <code>pdfimages -png</code>. Run <code>qpdf --check</code> to see whether the structure is sound.</p>
+
+<h3>If it goes wrong</h3>
+<dl>
+<dt>The PDF opens but text is missing</dt>
+<dd>A font was not embedded and is not installed. Embed fonts when exporting, or convert text to outlines for a fixed copy.</dd>
+<dt>Print colors differ from the screen</dt>
+<dd>The PDF may lack an output intent or use RGB where the printer expects CMYK. Check the profile and the print workflow.</dd>
+<dt>The file is enormous</dt>
+<dd>Images may be uncompressed or stored at excessive resolution. Downsample images or use JPEG/JPEG 2000 compression where appropriate.</dd>
+<dt>A page is blank or garbled in one viewer</dt>
+<dd>The viewer may not support a feature or the file may be damaged. Try <code>qpdf --check</code>, another renderer, or Ghostscript's repair path.</dd>
+</dl>
+
+<aside class="tamlinux">
+<p>On Tamlinux, <code>tam-open</code> hands a PDF to the document viewer by MIME type. The <a href="desktop/apps/media.html">media page</a> covers viewers and conversion; print setup is covered in the printing guide.</p>
+</aside>
+
+<section class="quiz"><h3>Check yourself</h3>
+<p>Decide your answer before you reveal it.</p>
+<details class="q"><summary><i>Why can two PDFs of the same page have very different file sizes?</i></summary><p>One may store text and vector art compactly with embedded subsets, while the other may contain a high-resolution scan or uncompressed images. Fonts, image compression and duplicate objects also affect size.</p></details>
+<details class="q"><summary><i>Why does PDF/A forbid some features that ordinary PDF allows?</i></summary><p>Archival files must render reliably without external dependencies. PDF/A requires embedded fonts, self-contained color and no encryption or external references, so the document does not depend on software or resources that may disappear.</p></details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>Objects, streams and page operators</h2>
+
+<h3>Reference</h3>
+<table>
+<tr><th>Part</th><th>Meaning</th></tr>
+<tr><td>Header</td><td><code>%PDF-1.x</code> followed by binary comment bytes</td></tr>
+<tr><td>Objects</td><td>Dictionaries, arrays, names, numbers, strings and streams</td></tr>
+<tr><td>Cross-reference</td><td>Table or stream mapping object numbers to offsets</td></tr>
+<tr><td>Trailer</td><td>Root catalog, info dictionary and <code>startxref</code></td></tr>
+<tr><td>Streams</td><td>Raw data with filters such as Flate, DCT, JPX, CCITT and JBIG2</td></tr>
+<tr><td>Content streams</td><td>Operators that paint text, paths and images</td></tr>
+<tr><td>Fonts</td><td>Type1, TrueType, Type0/CID with CMaps and widths</td></tr>
+<tr><td>Profiles</td><td>PDF/A for archiving, PDF/X for print, PDF/UA for accessibility</td></tr>
+</table>
+
+<h3>How it works</h3>
+<p>A PDF is a sequence of numbered objects plus a cross-reference structure that locates them <cite data-ref="pdf-spec"><a href="bibliography/pdf-spec.html">ISO 32000-2</a></cite>. The catalog points to a page tree; each page has resources, a content stream and optional annotations. Content streams are small programs in a stack language: operands are pushed, then an operator such as <code>Tj</code> for text, <code>m</code> and <code>l</code> for path segments, or <code>Do</code> for an XObject is applied. Text state includes font, size, spacing and rendering mode; graphics state includes color, line width, clipping and transformations.</p>
+<p>Streams carry images and fonts as well as page content, compressed with filters. <code>FlateDecode</code> is DEFLATE, <code>DCTDecode</code> is JPEG, <code>JPXDecode</code> is JPEG 2000, and <code>CCITTFaxDecode</code> and <code>JBIG2Decode</code> handle bilevel scans. A PDF 1.5 file may use object streams and cross-reference streams, which pack many objects together. Incremental updates append changes and a new cross-reference section, so the original bytes remain and a reader must follow the latest trailer.</p>
+<p>Fonts may be simple (Type1, TrueType) or composite (Type0 with CIDFont descendants). A composite font uses a CMap to map character codes to glyph identifiers, which is how CJK text works. Subset fonts carry only the glyphs used and usually a prefix such as <code>ABCDEF+</code>. Without a <code>ToUnicode</code> CMap, text extraction may produce wrong characters even though the page looks correct.</p>
+
+<h3>PDF/A, PDF/X and PostScript</h3>
+<p>PDF/A (ISO 19005) requires embedded fonts, device-independent color, no encryption and no reliance on external content; it comes in parts for different PDF versions and features. PDF/X (ISO 15930) targets print exchange with output intents, trim boxes and CMYK or spot color requirements. Linearized PDFs arrange objects for fast first-page display, and digital signatures use byte ranges and incremental updates to prove that a document was not altered.</p>
+<p>PostScript is a stack-based programming language that a printer or interpreter executes to paint a page. A PostScript file can compute, loop and define procedures, which makes it powerful and hard to validate. EPS wraps a single page with DSC comments, notably <code>%%BoundingBox</code>, so a layout program can place it. Modern workflows usually convert EPS and PostScript to PDF, but the originals remain in scientific and print archives <cite data-ref="plrm"><a href="bibliography/plrm.html">PostScript Language Reference</a></cite>.</p>
+
+<h3>Programs</h3>
+<table>
+<tr><th>Job</th><th>Programs</th><th>What to use them for</th></tr>
+<tr><td>Inspect</td><td><code>pdfinfo</code>, <code>pdffonts</code>, <code>pdfimages</code>, <code>mutool info</code>, <code>qpdf --check</code></td><td>Pages, fonts, images, structure and errors.</td></tr>
+<tr><td>Render</td><td><code>pdftoppm</code>, <code>mutool draw</code>, Ghostscript, Poppler, MuPDF</td><td>Pages to PNG, PPM or another raster.</td></tr>
+<tr><td>Edit and repair</td><td><code>qpdf</code>, <code>mutool clean</code>, Ghostscript, <code>pdfcpu</code></td><td>Linearize, decrypt, merge, split and repair.</td></tr>
+<tr><td>Extract</td><td><code>pdftotext</code>, <code>pdfimages</code>, <code>pdftocairo</code></td><td>Text, images and vector output.</td></tr>
+<tr><td>Validate</td><td><code>veraPDF</code>, <code>qpdf --check</code>, <code>exiftool</code></td><td>PDF/A and PDF/X conformance and metadata.</td></tr>
+<tr><td>PostScript</td><td>Ghostscript, <code>ps2pdf</code>, <code>epstopdf</code>, <code>gs</code></td><td>Interpret, convert and rasterize PS and EPS.</td></tr>
+</table>
+
+<h3>Algorithms</h3>
+<ul>
+<li><strong>Lexing and parsing.</strong> Tokenize objects, resolve indirect references and rebuild a damaged cross-reference table.</li>
+<li><strong>Stream decoding.</strong> Apply filter chains, including predictors for Flate and image data.</li>
+<li><strong>Content interpretation.</strong> Execute graphics and text operators with a graphics state stack.</li>
+<li><strong>Font rendering.</strong> Map codes to glyphs, apply widths and render outlines or bitmaps.</li>
+<li><strong>Image decoding.</strong> Expand JPEG, JPEG 2000, CCITT and JBIG2 samples into the page.</li>
+<li><strong>Color management.</strong> Convert source spaces and output intents into the target device space.</li>
+<li><strong>Rasterization.</strong> Flatten paths, fill with antialiasing and composite transparency groups.</li>
+<li><strong>Linearization.</strong> Reorder objects so the first page can be displayed with few reads.</li>
+</ul>
+
+<h3>Advanced usage</h3>
+<pre data-risk="read-only">qpdf --check report.pdf
+pdffonts report.pdf
+pdfimages -list report.pdf
+pdftoppm -png -r 150 -f 3 -l 3 report.pdf page
+mutool clean -gggg report.pdf clean.pdf
+gs -q -dNOPAUSE -dBATCH -sDEVICE=png16m -r150 -dFirstPage=1 -dLastPage=1 -sOutputFile=page.png report.pdf
+epstopdf figure.eps</pre>
+<p>The first checks structure. The second and third list fonts and images. The fourth renders one page. The fifth rewrites and compresses. The sixth uses Ghostscript. The seventh converts EPS to PDF.</p>
+
+<h3>Edge cases</h3>
+<ul>
+<li>A PDF can be valid but still render differently if fonts are substituted or color is unmanaged.</li>
+<li>Incremental updates leave old objects in the file; a naive extraction may see stale content.</li>
+<li>Encrypted PDFs may allow printing but not copying, and permissions are enforced by the reader.</li>
+<li>Scanned pages have no text layer unless OCR was applied.</li>
+<li>PostScript is a programming language; a malicious file can consume resources or write files if an interpreter is unsandboxed.</li>
+<li>EPS bounding boxes may be wrong or missing, which breaks placement.</li>
+<li>PDF/A conformance is more than a file extension; it must be validated.</li>
+</ul>
+
+<section class="quiz"><h3>Check yourself</h3>
+<details class="q open"><summary><i>Why does a PDF with embedded subset fonts still sometimes fail text extraction?</i></summary><p>The font may lack a <code>ToUnicode</code> CMap, so the reader can draw glyphs but cannot map them back to characters. Extraction depends on that mapping, not only on the visual glyphs.</p></details>
+<details class="q open"><summary><i>What is the difference between PDF/A and ordinary PDF at the file-structure level?</i></summary><p>PDF/A restricts features and requires self-contained resources: embedded fonts, output intents, no encryption and no external references. Validation checks those constraints, so not every ordinary PDF qualifies even if it looks the same.</p></details>
+</section>
+
+<h3>Sources</h3>
+<p><cite data-ref="pdf-spec"><a href="bibliography/pdf-spec.html">ISO 32000-2</a></cite>; <cite data-ref="plrm"><a href="bibliography/plrm.html">PostScript Language Reference</a></cite>; <cite data-ref="icc-spec"><a href="bibliography/icc-spec.html">ICC.1:2022</a></cite>.</p>
+</section>
+
+<h2>Where next</h2>
+<ul>
+<li><a href="desktop/graphics/svg.html">SVG and vector graphics</a> — the web's vector document format.</li>
+<li><a href="desktop/graphics/layered-project-formats.html">Layered project formats</a> — editable masters that often export to PDF.</li>
+<li><a href="desktop/graphics/jpeg-2000-and-archival.html">JPEG 2000 and archival formats</a> — images inside archival PDFs.</li>
+</ul>
+</body></html>

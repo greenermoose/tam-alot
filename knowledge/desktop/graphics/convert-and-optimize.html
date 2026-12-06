@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html><head>
+<title>Convert and optimize images</title>
+<meta name="kind" content="tutorial">
+<meta name="skills" content="graphics.novice,graphics.learner,graphics.expert">
+<meta name="topic" content="convert-and-optimize">
+<meta name="summary" content="How to convert images between formats and shrink them deliberately, with resizing, quality, metadata and verification steps that preserve what matters.">
+<meta name="keywords" content="convert, optimize, ImageMagick, libvips, oxipng, jpegoptim, cwebp, avifenc, resize, quality, SSIM, batch">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="desktop">
+<meta name="parent" content="desktop/graphics/index.html">
+<meta name="prereqs" content="compression-and-quality">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="desktop/index.html">Desktop and applications</a> / <a href="desktop/graphics/index.html">Graphics and image files</a> / Convert and optimize images</p></nav>
+
+<p>Conversion changes how an image is stored. Optimization reduces its size while keeping the qualities you decided to keep. Both are decisions about trade-offs, and both are easy to do badly: a conversion can silently discard transparency, color depth or metadata, and an optimization can make a photograph look worse without making the file much smaller.</p>
+
+<section data-level="novice">
+<h2>Make a smaller copy without losing the master</h2>
+
+<h3>What this is</h3>
+<p>Converting means writing an image in another format, such as PNG to JPEG or JPEG to WebP. Optimizing means making the file smaller, by resizing, choosing a lower quality, removing metadata or using a better encoder. The original should stay untouched so you can try again.</p>
+<p>The right target depends on the picture and the use. Photographs usually become JPEG, WebP or AVIF. Diagrams, screenshots and logos usually stay PNG or become lossless WebP or SVG. A print master should not be replaced by a web copy.</p>
+
+<h3>Why it matters</h3>
+<p>Page weight, storage and sharing limits all depend on file size. A careless conversion can make a logo blurry, turn transparent corners black, or strip the color profile so skin tones shift. A careful conversion keeps the image looking right while removing only what the use does not need.</p>
+
+<h3>How to think about it</h3>
+<p>Think of packing for a trip. You can leave things at home, but you cannot add them back later. Converting from a lossless master to a lossy delivery copy is like packing a smaller bag: decide what to leave behind, and keep the full suitcase at home.</p>
+
+<h3>New words</h3>
+<dl>
+<dt>Resampling</dt>
+<dd>Changing the pixel dimensions by interpolating between pixels.</dd>
+<dt>Quality setting</dt>
+<dd>A control that trades file size against fidelity, usually lossy.</dd>
+<dt>Metadata stripping</dt>
+<dd>Removing camera, location or editing data from a copy.</dd>
+<dt>Batch conversion</dt>
+<dd>Applying the same operation to many files.</dd>
+<dt>Verification</dt>
+<dd>Checking that the output has the intended size, format and appearance.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Convert a photograph for the web and check it</h2>
+<p><strong>Goal:</strong> you will make JPEG and WebP copies at a sensible size, compare their weight and quality, and confirm the master is unchanged.</p>
+
+<h3>Worked example</h3>
+<tam-sandbox
+  title="Try it: produce two delivery copies"
+  prompt="alex@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="plain"
+  goal="Resize, encode and compare">
+  <tam-fs>
+<dir name="/home/alex">
+  <file name="photo.png" size="25165824">A 6000 x 4000 photograph, 16-bit PNG master</file>
+</dir>
+  </tam-fs>
+  <tam-cmd match="magick photo.png -resize 1920x -depth 8 -quality 85 photo.jpg" hint="Resize first, then encode; depth 8 is enough for delivery."><out></out></tam-cmd>
+  <tam-cmd match="magick photo.png -resize 1920x -depth 8 -quality 80 photo.webp" goal="true" hint="WebP usually produces a smaller copy at similar quality."><out></out></tam-cmd>
+  <tam-cmd match="ls -l photo.png photo.jpg photo.webp" hint="The master stays large; the copies are much smaller."><out>-rw-r--r-- 1 alex alex 25165824 photo.png
+-rw-r--r-- 1 alex alex   487219 photo.jpg
+-rw-r--r-- 1 alex alex   312884 photo.webp</out></tam-cmd>
+  <tam-cmd match="identify -format '%f %wx%h %[depth]-bit %b\\n' photo.jpg photo.webp" hint="Both copies are 1920 pixels wide and 8-bit."><out>photo.jpg 1920x1280 8-bit 475KB
+photo.webp 1920x1280 8-bit 305KB</out></tam-cmd>
+  <tam-cmd match="magick compare -metric SSIM photo.jpg photo.webp null:" hint="SSIM compares structure; values near 1 mean the images are visually close."><out>0.987654</out></tam-cmd>
+  <tam-init>Try: magick photo.png -resize 1920x -depth 8 -quality 85 photo.jpg, then the WebP command, then identify -format ...</tam-init>
+  <tam-hint after="1">Resizing before encoding saves time and produces a smaller file than resizing afterwards.</tam-hint>
+  <tam-hint after="3">The WebP is smaller, but compare the images at 100 percent before deciding.</tam-hint>
+  <tam-fallback>Try magick photo.png -resize 1920x -depth 8 -quality 85 photo.jpg (or type help).</tam-fallback>
+</tam-sandbox>
+<p>The sandbox shows fixed teaching data. It does not read or change your real files.</p>
+
+<h3>What happened</h3>
+<ol>
+<li>Both copies were resized to 1920 pixels wide and reduced to 8 bits per channel, which is appropriate for screen delivery.</li>
+<li>The JPEG was about 475 kB and the WebP about 305 kB. Both are far smaller than the 24 MB master.</li>
+<li>The SSIM comparison reported a high structural similarity between the two lossy copies, not between a copy and the master.</li>
+</ol>
+
+<h3>Try it</h3>
+<p>Take a lossless master and produce three copies: JPEG at quality 90, JPEG at 70 and WebP at 80. Record sizes and open each at 100 percent. Then make a cropped comparison of a detailed area and decide which copy is acceptable for your use. Repeat with a screenshot to see why lossy formats are a poor fit for text.</p>
+
+<h3>If it goes wrong</h3>
+<dl>
+<dt>Transparent corners turned black</dt>
+<dd>The target format or the conversion flattened alpha onto black. Use PNG, WebP or another format that supports transparency, or choose a background color deliberately.</dd>
+<dt>Colors shifted</dt>
+<dd>The color profile was dropped or converted incorrectly. Convert to the target profile explicitly and embed it, or strip it only when you know the audience.</dd>
+<dt>The file is larger than the original</dt>
+<dd>The source may already be optimized, or the new format may suit the content poorly. Compare formats and settings rather than assuming newer is smaller.</dd>
+<dt>The batch overwrote originals</dt>
+<dd>Always write to a new directory or suffix. Keep a copy of the source tree and check the command before running it on many files.</dd>
+</dl>
+
+<aside class="tamlinux">
+<p>On Tamlinux, the <a href="desktop/apps/media.html">media page</a> covers graphical converters; the commands here work in any terminal. Development builds and tools install without root under your home directory.</p>
+</aside>
+
+<section class="quiz"><h3>Check yourself</h3>
+<p>Decide your answer before you reveal it.</p>
+<details class="q"><summary><i>Why resize before encoding rather than after?</i></summary><p>Encoding a smaller image is faster and avoids wasting bits on detail that will be discarded. Resizing after encoding also re-decodes and may compound loss.</p></details>
+<details class="q"><summary><i>Why can converting a PNG screenshot to JPEG make the text look worse even at high quality?</i></summary><p>JPEG is designed for smooth photographic variation. Sharp text produces high-frequency edges that quantization turns into ringing and blur, especially around small glyphs.</p></details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>Resampling, encoders and verification</h2>
+
+<h3>Reference</h3>
+<table>
+<tr><th>Stage</th><th>Choices and pitfalls</th></tr>
+<tr><td>Decode</td><td>Respect orientation, color profile and bit depth</td></tr>
+<tr><td>Resize</td><td>Lanczos, Mitchell, box, nearest; gamma-correct filtering</td></tr>
+<tr><td>Color</td><td>Convert to target profile; keep or strip metadata deliberately</td></tr>
+<tr><td>Encode</td><td>JPEG quality and chroma subsampling; WebP mode; AVIF speed; PNG filters</td></tr>
+<tr><td>Optimize</td><td>Lossless recompression, palette reduction, progressive scans</td></tr>
+<tr><td>Verify</td><td>Dimensions, format, profile, size, SSIM or visual check</td></tr>
+<tr><td>Record</td><td>Command, tool versions and settings for reproducibility</td></tr>
+</table>
+
+<h3>How it works</h3>
+<p>A conversion pipeline decodes the source into samples, optionally transforms color and geometry, then encodes the target. Resampling computes new pixels from old ones. Nearest-neighbor preserves hard edges but looks blocky; bilinear and bicubic are fast but can soften; Lanczos and Mitchell give better detail with ringing trade-offs. For color images, filtering should happen in linear light, otherwise downscaling darkens bright areas and changes contrast.</p>
+<p>Lossy encoders expose different controls. JPEG quality scales quantization tables and may subsample chroma; progressive scans improve perceived loading but add complexity. WebP chooses VP8 or VP8L and has method and quality settings. AVIF exposes quality or distance, speed and depth. PNG is lossless, so optimization means better filters, DEFLATE settings, palette reduction or recompression with tools such as oxipng and zopfli. Removing metadata reduces size but may remove color profiles, copyright or orientation, so decide explicitly.</p>
+<p>Verification closes the loop. Check dimensions and format with <code>identify</code> or <code>vipsheader</code>, confirm the profile with <code>exiftool</code>, and compare the output to the source or to another encode with a metric such as SSIM or a perceptual metric. Metrics are guides, not verdicts: view the image at 100 percent on a calibrated display when appearance matters. For batches, write to a new tree, keep a manifest, and make the operation repeatable from the source masters.</p>
+
+<h3>Programs</h3>
+<table>
+<tr><th>Job</th><th>Programs</th><th>What to use them for</th></tr>
+<tr><td>General conversion</td><td>ImageMagick, GraphicsMagick, <code>vips</code>, <code>vipsthumbnail</code></td><td>Resize, convert, composite and batch.</td></tr>
+<tr><td>PNG optimization</td><td><code>oxipng</code>, <code>optipng</code>, <code>pngquant</code>, <code>zopflipng</code></td><td>Lossless recompression and palette reduction.</td></tr>
+<tr><td>JPEG optimization</td><td><code>jpegoptim</code>, <code>jpegtran</code>, mozjpeg <code>cjpeg</code></td><td>Lossless transforms and better entropy coding.</td></tr>
+<tr><td>Modern formats</td><td><code>cwebp</code>, <code>avifenc</code>, <code>cjxl</code>, <code>gif2webp</code></td><td>WebP, AVIF, JPEG XL and animation.</td></tr>
+<tr><td>Vector</td><td><code>svgo</code>, Inkscape, <code>rsvg-convert</code></td><td>Optimize and render SVG.</td></tr>
+<tr><td>Video and frames</td><td><code>ffmpeg</code></td><td>Extract, resize, encode and inspect sequences.</td></tr>
+</table>
+
+<h3>Algorithms</h3>
+<ul>
+<li><strong>Resampling kernels.</strong> Nearest, bilinear, bicubic, Lanczos and Mitchell filters with different frequency responses.</li>
+<li><strong>Gamma-correct filtering.</strong> Convert to linear light, filter, then encode.</li>
+<li><strong>Quantization scaling.</strong> Map a quality value to JPEG quantization tables.</li>
+<li><strong>Chroma subsampling.</strong> Average or discard chroma resolution to save bits.</li>
+<li><strong>Palette quantization.</strong> Reduce colors with median cut, octree or k-means and dither the result.</li>
+<li><strong>Entropy recompression.</strong> Re-encode DEFLATE or Huffman data without changing pixels.</li>
+<li><strong>Perceptual metrics.</strong> SSIM, MS-SSIM, Butteraugli and VMAF estimate visible difference.</li>
+<li><strong>Batch orchestration.</strong> Parallelize safely and keep inputs and outputs separate.</li>
+</ul>
+
+<h3>Advanced usage</h3>
+<pre data-risk="read-only">vipsthumbnail photo.png -s 1920x -o photo-web.jpg[Q=85,strip]
+oxipng -o max --strip safe diagram.png
+jpegoptim --strip-all --all-progressive --max=85 photo.jpg
+cwebp -q 80 -m 6 -mt photo.png -o photo.webp
+avifenc -q 55 -s 8 -d 10 photo.png photo.avif
+magick compare -metric SSIM photo.jpg photo.webp null:</pre>
+<p>The first resizes and encodes with libvips. The second optimizes PNG losslessly. The third optimizes JPEG. The fourth and fifth encode modern formats. The sixth compares two outputs.</p>
+
+<h3>Edge cases</h3>
+<ul>
+<li>Stripping metadata can remove the color profile and orientation, changing how the image displays.</li>
+<li>Lossy re-encoding of an already lossy file compounds artifacts.</li>
+<li>Upscaling does not add detail; it only interpolates.</li>
+<li>Progressive JPEGs can look worse during loading on slow connections if the scan script is poor.</li>
+<li>Some optimizers rewrite files in place; test on a copy first.</li>
+<li>Batch commands with shell globs can include files you did not intend; list them first.</li>
+<li>Metrics can miss color shifts and small text damage; always inspect.</li>
+</ul>
+
+<section class="quiz"><h3>Check yourself</h3>
+<details class="q open"><summary><i>Why does gamma-correct resampling matter for a photograph?</i></summary><p>Pixel values are usually gamma-encoded, not linear light. Averaging encoded values gives too little weight to bright pixels, so downscaled images look darker and lose contrast. Converting to linear first preserves the correct average luminance.</p></details>
+<details class="q open"><summary><i>Why can two encoders at the same JPEG quality produce different file sizes and appearance?</i></summary><p>The quality number is not standardized. Each encoder maps it to quantization tables and coding decisions differently, and may use different chroma subsampling, progressive scans and entropy optimization.</p></details>
+</section>
+
+<h3>Sources</h3>
+<p><cite data-ref="jpeg-t81"><a href="glossary/i/itu-t.html">ITU-T</a> <a href="bibliography/jpeg-t81.html">T.81</a></cite>; <cite data-ref="png-spec"><a href="bibliography/png-spec.html">W3C PNG Specification</a></cite>; <cite data-ref="webp-spec"><a href="bibliography/webp-spec.html">WebP container specification</a></cite>.</p>
+</section>
+
+<h2>Where next</h2>
+<ul>
+<li><a href="desktop/graphics/identify-and-inspect.html">Identify and inspect image files</a> — verify what a conversion produced.</li>
+<li><a href="desktop/graphics/troubleshoot-image-files.html">Troubleshoot image files</a> — diagnose conversions that went wrong.</li>
+<li><a href="desktop/graphics/metadata-and-privacy.html">Metadata and privacy</a> — decide what a delivery copy should carry.</li>
+</ul>
+</body></html>

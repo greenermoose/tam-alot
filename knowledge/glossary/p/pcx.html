@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html><head>
+<title>PCX (Picture Exchange)</title>
+<meta name="topic" content="glossary-pcx">
+<meta name="summary" content="PCX (Picture Exchange): A DOS-era raster format with a 128-byte header and per-row run-length compression.">
+<meta name="keywords" content="glossary-pcx, PCX, Picture Exchange, RLE, palette, planar, legacy">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="glossary">
+<meta name="parent" content="glossary/p/index.html">
+<meta name="kind" content="glossary">
+<meta name="skills" content="">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A–Z</a> / <a href="glossary/p/index.html">Terms beginning with P</a> / PCX (Picture Exchange)</p></nav>
+
+<p>PCX is an old raster format with a fixed 128-byte header and simple run-length compression.</p>
+<section data-level="novice"><p>PCX was common in the DOS era, when memory and disk space were tight. It stores an image with a palette and compresses repeated bytes in each row. Modern programs still read it for old documents and icons, but few write it today.</p></section>
+<section data-level="learner"><p>The header records dimensions, color planes, bits per plane and a 16-color palette. An optional 256-color palette sits at the end of the file. Pixel data is compressed row by row: a byte with its top two bits set introduces a repeat count. 24-bit PCX stores three separate planes per row, which a decoder must interleave.</p><details class="q"><summary><i>Why is PCX compression weaker than PNG?</i></summary><p>PCX only replaces repeated bytes within a row. PNG filters rows and then applies DEFLATE across the whole data stream, so it finds repetition that PCX cannot.</p></details></section>
+<section data-level="expert"><p>The 128-byte header declares the manufacturer, version, encoding, bits per pixel, window, resolution and palette. Encoding 1 means RLE. Data is grouped by scan line and plane; a run byte has its top two bits set, and runs may cross plane boundaries depending on the writer. The 256-color palette is a marker byte 0x0C followed by 768 bytes. Robust decoders validate dimensions and run lengths and handle the literal 0xC0 value that resembles a run header.</p></section>
+<p><a href="glossary/index.html">All glossary terms</a>; <a href="bibliography/index.html">reference sources</a>.</p>
+</body></html>

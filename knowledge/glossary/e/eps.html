@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html><head>
+<title>EPS (Encapsulated PostScript)</title>
+<meta name="topic" content="glossary-eps">
+<meta name="summary" content="EPS (Encapsulated PostScript): A single-page PostScript file with a bounding box, made to be placed inside another document.">
+<meta name="keywords" content="glossary-eps, EPS, Encapsulated PostScript, bounding box, DSC, print, vector">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="glossary">
+<meta name="parent" content="glossary/e/index.html">
+<meta name="kind" content="glossary">
+<meta name="skills" content="">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A–Z</a> / <a href="glossary/e/index.html">Terms beginning with E</a> / EPS (Encapsulated PostScript)</p></nav>
+
+<p>EPS is an Encapsulated PostScript file: one page of PostScript with a declared bounding box, intended to be placed inside another page.</p>
+<section data-level="novice"><p>An EPS is a piece of artwork packaged for placement, like a sticker sheet with a marked outline. A layout program reads the outline to know how much space the artwork needs. EPS was common in print and scientific publishing before PDF took over.</p></section>
+<section data-level="learner"><p>An EPS file is PostScript with Document Structuring Convention comments. <code>%%BoundingBox</code> gives the artwork's rectangle, and a <code>%%EndComments</code> marker separates header comments from the program. An optional preview image lets old programs show a thumbnail. EPS is single-page and should not rely on the page device or external files.</p><details class="q"><summary><i>Why does an EPS need a bounding box?</i></summary><p>The bounding box tells the placing program how large the artwork is and where its edges lie, so it can position and scale the file without interpreting the PostScript.</p></details></section>
+<section data-level="expert"><p>EPS conforms to the EPS specification and the DSC conventions: header comments such as <code>%%BoundingBox</code>, <code>%%HiResBoundingBox</code>, <code>%%Creator</code> and <code>%%EndComments</code>, followed by PostScript that paints the artwork and ends with <code>showpage</code>. The file must be self-contained and should not use <code>setpagedevice</code> or assume a particular page size. Modern workflows convert EPS to PDF with Ghostscript or <code>epstopdf</code>; some applications still emit EPS for vector interchange.</p></section>
+<p><a href="glossary/index.html">All glossary terms</a>; <a href="bibliography/index.html">reference sources</a>.</p>
+</body></html>

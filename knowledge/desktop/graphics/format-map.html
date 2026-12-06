@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html><head>
+<title>Image format map: every extension</title>
+<meta name="kind" content="reference">
+<meta name="skills" content="graphics.expert">
+<meta name="topic" content="graphics-format-map">
+<meta name="summary" content="A completeness table mapping more than 120 graphics, image, video and texture extensions to the page that explains each format family.">
+<meta name="keywords" content="file extension, format map, image formats, raster, vector, video, texture, reference, completeness">
+<meta name="level" content="expert">
+<meta name="track" content="desktop">
+<meta name="parent" content="desktop/graphics/index.html">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="desktop/index.html">Desktop and applications</a> / <a href="desktop/graphics/index.html">Graphics and image files</a> / Image format map</p></nav>
+
+<p>This page is the series' completeness check. If you meet a graphics file and its extension is in the table below, the right-hand column names the page that teaches its family, its structure and its trade-offs. An extension is not proof of content: use the inspection methods in <a href="desktop/graphics/identify-and-inspect.html">Identify and inspect image files</a> to confirm what a file really is.</p>
+
+<h2>How to read the map</h2>
+<p>Formats travel in families. A row lists the common extensions of one family and links one page, because the members share a container, a codec or a purpose. When a format has several spellings, any of them leads to the same explanation. Extensions are written in lower case; on a case-sensitive filesystem, <code>.JPG</code> and <code>.jpg</code> are different names for the same content.</p>
+<p>The table covers still images, animated raster, video and image sequences, vector and document formats, layered project files, icon and cursor files, GPU textures and the color and metadata sidecars that accompany images. If an extension is missing, the closest family page still applies, and the <a href="desktop/graphics/research-frontiers.html">research frontiers page</a> explains formats that are not yet common.</p>
+
+<h2>Core raster formats</h2>
+<table>
+<tr><th>Extensions</th><th>Format</th><th>Page</th></tr>
+<tr><td><code>.png</code>, <code>.apng</code></td><td>PNG and animated PNG</td><td><a href="desktop/graphics/png.html">PNG and lossless raster</a></td></tr>
+<tr><td><code>.gif</code></td><td>GIF</td><td><a href="desktop/graphics/gif.html">GIF and palette images</a></td></tr>
+<tr><td><code>.jpg</code>, <code>.jpeg</code>, <code>.jpe</code>, <code>.jfif</code>, <code>.pjpeg</code>, <code>.pjp</code></td><td>JPEG / JFIF</td><td><a href="desktop/graphics/jpeg.html">JPEG and photographic compression</a></td></tr>
+<tr><td><code>.tif</code>, <code>.tiff</code>, <code>.btf</code>, <code>.bigtiff</code></td><td>TIFF and BigTIFF</td><td><a href="desktop/graphics/tiff.html">TIFF and tagged raster</a></td></tr>
+<tr><td><code>.webp</code></td><td>WebP</td><td><a href="desktop/graphics/webp.html">WebP</a></td></tr>
+</table>
+
+<h2>Modern and specialized raster</h2>
+<table>
+<tr><th>Extensions</th><th>Format</th><th>Page</th></tr>
+<tr><td><code>.heic</code>, <code>.heif</code>, <code>.hif</code>, <code>.heics</code>, <code>.heifs</code>, <code>.avci</code>, <code>.avcs</code></td><td>HEIF with HEVC or AVC</td><td><a href="desktop/graphics/heif-and-avif.html">HEIF and AVIF</a></td></tr>
+<tr><td><code>.avif</code>, <code>.avifs</code></td><td>AVIF and AVIF sequences</td><td><a href="desktop/graphics/heif-and-avif.html">HEIF and AVIF</a></td></tr>
+<tr><td><code>.jxl</code></td><td>JPEG XL</td><td><a href="desktop/graphics/jpeg-xl.html">JPEG XL</a></td></tr>
+<tr><td><code>.jp2</code>, <code>.jpx</code>, <code>.jpf</code>, <code>.jpm</code>, <code>.jpg2</code>, <code>.j2k</code>, <code>.j2c</code>, <code>.jpc</code></td><td>JPEG 2000 and JP2</td><td><a href="desktop/graphics/jpeg-2000-and-archival.html">JPEG 2000 and archival formats</a></td></tr>
+<tr><td><code>.dcm</code>, <code>.dicom</code></td><td>DICOM medical images</td><td><a href="desktop/graphics/jpeg-2000-and-archival.html">JPEG 2000 and archival formats</a></td></tr>
+<tr><td><code>.fits</code>, <code>.fit</code>, <code>.fts</code></td><td>FITS astronomical images</td><td><a href="desktop/graphics/jpeg-2000-and-archival.html">JPEG 2000 and archival formats</a></td></tr>
+</table>
+
+<h2>Legacy raster</h2>
+<table>
+<tr><th>Extensions</th><th>Format</th><th>Page</th></tr>
+<tr><td><code>.bmp</code>, <code>.dib</code>, <code>.rle</code></td><td>Windows bitmap and RLE bitmap</td><td><a href="desktop/graphics/bmp-and-legacy-raster.html">BMP and legacy raster formats</a></td></tr>
+<tr><td><code>.tga</code>, <code>.icb</code>, <code>.vda</code>, <code>.vst</code></td><td>Truevision TGA</td><td><a href="desktop/graphics/bmp-and-legacy-raster.html">BMP and legacy raster formats</a></td></tr>
+<tr><td><code>.pcx</code></td><td>PC Paintbrush PCX</td><td><a href="desktop/graphics/bmp-and-legacy-raster.html">BMP and legacy raster formats</a></td></tr>
+<tr><td><code>.pbm</code>, <code>.pgm</code>, <code>.ppm</code>, <code>.pnm</code>, <code>.pam</code></td><td>Netpbm family</td><td><a href="desktop/graphics/bmp-and-legacy-raster.html">BMP and legacy raster formats</a></td></tr>
+</table>
+
+<h2>Camera raw and high dynamic range</h2>
+<table>
+<tr><th>Extensions</th><th>Format</th><th>Page</th></tr>
+<tr><td><code>.cr2</code>, <code>.cr3</code>, <code>.nef</code>, <code>.nrw</code>, <code>.arw</code>, <code>.srf</code>, <code>.sr2</code>, <code>.raf</code>, <code>.orf</code>, <code>.rw2</code>, <code>.pef</code>, <code>.dng</code>, <code>.raw</code>, <code>.x3f</code>, <code>.3fr</code>, <code>.erf</code>, <code>.mef</code>, <code>.mos</code>, <code>.iiq</code>, <code>.k25</code>, <code>.kdc</code>, <code>.dcr</code>, <code>.srw</code></td><td>Camera raw formats</td><td><a href="desktop/graphics/raw-and-hdr.html">Raw files and high dynamic range</a></td></tr>
+<tr><td><code>.exr</code>, <code>.hdr</code>, <code>.rgbe</code>, <code>.pic</code></td><td>OpenEXR and Radiance HDR</td><td><a href="desktop/graphics/raw-and-hdr.html">Raw files and high dynamic range</a></td></tr>
+</table>
+
+<h2>Vector and document formats</h2>
+<table>
+<tr><th>Extensions</th><th>Format</th><th>Page</th></tr>
+<tr><td><code>.svg</code>, <code>.svgz</code></td><td>Scalable Vector Graphics</td><td><a href="desktop/graphics/svg.html">SVG and vector graphics</a></td></tr>
+<tr><td><code>.pdf</code></td><td>Portable Document Format</td><td><a href="desktop/graphics/pdf-eps-and-postscript.html">PDF, EPS and PostScript</a></td></tr>
+<tr><td><code>.ps</code>, <code>.eps</code>, <code>.epsf</code>, <code>.epsi</code></td><td>PostScript and Encapsulated PostScript</td><td><a href="desktop/graphics/pdf-eps-and-postscript.html">PDF, EPS and PostScript</a></td></tr>
+</table>
+
+<h2>Layered project formats</h2>
+<table>
+<tr><th>Extensions</th><th>Format</th><th>Page</th></tr>
+<tr><td><code>.psd</code>, <code>.psb</code></td><td>Adobe Photoshop document and large document</td><td><a href="desktop/graphics/layered-project-formats.html">Layered project formats</a></td></tr>
+<tr><td><code>.xcf</code></td><td>GIMP project</td><td><a href="desktop/graphics/layered-project-formats.html">Layered project formats</a></td></tr>
+<tr><td><code>.kra</code></td><td>Krita project</td><td><a href="desktop/graphics/layered-project-formats.html">Layered project formats</a></td></tr>
+<tr><td><code>.ora</code></td><td>OpenRaster</td><td><a href="desktop/graphics/layered-project-formats.html">Layered project formats</a></td></tr>
+<tr><td><code>.ai</code></td><td>Adobe Illustrator artwork</td><td><a href="desktop/graphics/layered-project-formats.html">Layered project formats</a></td></tr>
+</table>
+
+<h2>Animation, video and image sequences</h2>
+<table>
+<tr><th>Extensions</th><th>Format</th><th>Page</th></tr>
+<tr><td><code>.mp4</code>, <code>.m4v</code>, <code>.mov</code>, <code>.mkv</code>, <code>.webm</code>, <code>.avi</code>, <code>.wmv</code>, <code>.flv</code>, <code>.mpg</code>, <code>.mpeg</code></td><td>Video containers and codecs</td><td><a href="desktop/graphics/animation-and-sequences.html">Animation and sequences</a></td></tr>
+<tr><td><code>.mts</code>, <code>.m2ts</code>, <code>.ts</code>, <code>.3gp</code>, <code>.3g2</code>, <code>.ogv</code>, <code>.vob</code>, <code>.mxf</code></td><td>Transport, mobile and camcorder containers</td><td><a href="desktop/graphics/animation-and-sequences.html">Animation and sequences</a></td></tr>
+<tr><td><code>.gif</code>, <code>.apng</code>, <code>.webp</code></td><td>Animated raster images</td><td><a href="desktop/graphics/animation-and-sequences.html">Animation and sequences</a></td></tr>
+</table>
+
+<h2>Icons and cursors</h2>
+<table>
+<tr><th>Extensions</th><th>Format</th><th>Page</th></tr>
+<tr><td><code>.ico</code></td><td>Windows icon</td><td><a href="desktop/graphics/icons-and-cursors.html">Icons and cursors</a></td></tr>
+<tr><td><code>.cur</code>, <code>.ani</code></td><td>Windows cursor and animated cursor</td><td><a href="desktop/graphics/icons-and-cursors.html">Icons and cursors</a></td></tr>
+<tr><td><code>.icns</code></td><td>Apple icon image</td><td><a href="desktop/graphics/icons-and-cursors.html">Icons and cursors</a></td></tr>
+<tr><td><code>.xcursor</code></td><td>X11 Xcursor</td><td><a href="desktop/graphics/icons-and-cursors.html">Icons and cursors</a></td></tr>
+</table>
+
+<h2>GPU textures and 3D assets</h2>
+<table>
+<tr><th>Extensions</th><th>Format</th><th>Page</th></tr>
+<tr><td><code>.ktx</code>, <code>.ktx2</code></td><td>Khronos texture containers</td><td><a href="desktop/graphics/textures-and-3d-assets.html">Textures and 3D assets</a></td></tr>
+<tr><td><code>.dds</code></td><td>DirectDraw Surface</td><td><a href="desktop/graphics/textures-and-3d-assets.html">Textures and 3D assets</a></td></tr>
+<tr><td><code>.astc</code>, <code>.basis</code>, <code>.pvr</code>, <code>.pkm</code></td><td>ASTC, Basis Universal and PowerVR textures</td><td><a href="desktop/graphics/textures-and-3d-assets.html">Textures and 3D assets</a></td></tr>
+</table>
+
+<h2>Color and metadata sidecars</h2>
+<table>
+<tr><th>Extensions</th><th>Format</th><th>Page</th></tr>
+<tr><td><code>.icc</code>, <code>.icm</code></td><td>ICC color profiles</td><td><a href="desktop/graphics/color-alpha-and-profiles.html">Color, alpha and color profiles</a></td></tr>
+<tr><td><code>.xmp</code></td><td>XMP metadata sidecar</td><td><a href="desktop/graphics/metadata-and-privacy.html">Metadata and privacy</a></td></tr>
+</table>
+
+<h2>What the map guarantees, and what it does not</h2>
+<p>The table lists 123 different extensions across ten families. Each one leads to a page that explains the family's structure, the programs that read and write it, and the algorithms inside. Three caveats keep the guarantee honest. First, a file can carry any extension regardless of its content, so identification always comes before trust. Second, some families have rare or vendor-specific members that share the family page but are not listed by name. Third, new formats appear faster than any table; the research page tracks the ones that are standardized but not yet widespread.</p>
+<p>If a file will not open or looks wrong, <a href="desktop/graphics/troubleshoot-image-files.html">Troubleshoot image files</a> gives the diagnostic order, and <a href="desktop/graphics/convert-and-optimize.html">Convert and optimize images</a> shows how to make a safer copy in a widely supported format.</p>
+
+<h2>Where next</h2>
+<ul>
+<li><a href="desktop/graphics/index.html">Graphics and image files</a> &mdash; the hub for the whole series.</li>
+<li><a href="desktop/graphics/identify-and-inspect.html">Identify and inspect image files</a> &mdash; prove what a file really is.</li>
+<li><a href="desktop/graphics/research-frontiers.html">Research frontiers in image formats</a> &mdash; formats that are not in this table yet.</li>
+</ul>
+</body></html>
