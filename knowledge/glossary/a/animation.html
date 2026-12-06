@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html><head>
+<title>Animation</title>
+<meta name="topic" content="glossary-animation">
+<meta name="summary" content="Animation: A sequence of images shown in order so that motion or change appears continuous.">
+<meta name="keywords" content="glossary-animation, animation, frames, GIF, APNG, WebP, video, frame rate">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="glossary">
+<meta name="parent" content="glossary/a/index.html">
+<meta name="kind" content="glossary">
+<meta name="skills" content="">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A–Z</a> / <a href="glossary/a/index.html">Terms beginning with A</a> / Animation</p></nav>
+
+<p>Animation is a series of images, called frames, presented fast enough that the eye perceives motion or continuous change.</p>
+<section data-level="novice"><p>A flip book works because each page shows a slightly different drawing. When you flip the pages quickly, the drawings appear to move. A digital animation does the same: it stores frames and a delay, and the viewer shows them in order. GIF, APNG and WebP can animate still images; video formats do the same job with more colors and better compression.</p></section>
+<section data-level="learner"><p>An animated image file stores frames plus timing and a rule for how each frame combines with the previous one. GIF uses disposal methods and a transparent index; APNG and WebP have their own frame control chunks. Frame rate is frames per second, but image formats often store a delay per frame instead. Long or high-frame-rate animations are usually smaller as video, because video codecs predict motion between frames.</p><details class="q"><summary><i>Why is the same animation often much smaller as a video than as a GIF?</i></summary><p>Video codecs store motion vectors and differences between frames, and can use far more colors. GIF stores each frame as a separate palette image, even when most of the scene is unchanged.</p></details></section>
+<section data-level="expert"><p>Animation formats differ in frame composition, timing resolution and color support. GIF stores delays in hundredths of a second and composes frames on a logical screen using disposal methods 0–3. APNG stores <code>fcTL</code> and <code>fdAT</code> chunks with a numerator/denominator delay and blend/dispose operations. Animated WebP uses <code>ANIM</code> and <code>ANMF</code> chunks. Video uses inter-frame prediction and a time base, with presentation timestamps rather than fixed delays. Encoders must decide whether to store full frames or changed regions, and decoders must handle variable timing, looping and alpha compositing.</p></section>
+<p><a href="glossary/index.html">All glossary terms</a>; <a href="bibliography/index.html">reference sources</a>.</p>
+</body></html>

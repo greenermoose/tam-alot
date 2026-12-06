@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html><head>
+<title>GIF and palette images</title>
+<meta name="kind" content="tutorial">
+<meta name="skills" content="graphics.novice,graphics.learner,graphics.expert">
+<meta name="topic" content="gif">
+<meta name="summary" content="How GIF stores a small palette, one transparent color, LZW-compressed frames and simple animation, and when another format is a better choice.">
+<meta name="keywords" content="GIF, GIF89a, palette, LZW, animation, transparency, dithering, quantization, interlacing">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="desktop">
+<meta name="parent" content="desktop/graphics/index.html">
+<meta name="prereqs" content="compression-and-quality">
+<meta name="paths" content="graphics-formats-in-depth:1">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="desktop/index.html">Desktop and applications</a> / <a href="desktop/graphics/index.html">Graphics and image files</a> / GIF and palette images</p></nav>
+
+<p>GIF is the oldest image format still in everyday use. It survives because it does one thing no early rival did: it animates. Everything else about it follows from a decision made in 1987, that each frame should refer to a palette of at most 256 colors.</p>
+
+<section data-level="novice">
+<h2>A numbered paint box</h2>
+
+<h3>What this is</h3>
+<p>A GIF image does not store a color for every pixel. It stores a <dfn><a href="glossary/p/palette.html">palette</a></dfn>, a numbered list of up to 256 colors, and then gives each pixel a number from that list. One palette entry can be marked transparent, so the background shows through. That is why GIF is good for logos, diagrams and simple cartoons, and poor for photographs.</p>
+<p>The format also supports <dfn><a href="glossary/a/animation.html">animation</a></dfn>: several frames, each with its own delay and a rule for what to do with the previous frame.</p>
+
+<h3>Why it matters</h3>
+<p>GIF is everywhere: chat reactions, loading spinners, old web pages, documentation clips. Knowing its limits explains why a GIF of a real scene looks speckled or blocky, why its edges are hard rather than soft, and why the same clip can be much smaller as a video. It also explains why "GIF" and "animation" are not synonyms: modern formats animate too, usually better.</p>
+
+<h3>How to think about it</h3>
+<p>Think of painting by numbers with a box of 256 paints. If the picture needs a color you do not have, you mix the nearest available dots in a pattern and let the eye blend them. That trick is <a href="glossary/d/dithering.html">dithering</a>. A photograph needs thousands of shades, so the pattern becomes visible as grain.</p>
+
+<h3>New words</h3>
+<dl>
+<dt>Palette</dt>
+<dd>A numbered table of colors; a pixel stores an index into it.</dd>
+<dt><a href="glossary/l/lzw.html">LZW</a></dt>
+<dd>The lossless dictionary compression used inside GIF image data.</dd>
+<dt><a href="glossary/d/dithering.html">Dithering</a></dt>
+<dd>Mixing available colors in a pattern to suggest missing ones.</dd>
+<dt>Disposal method</dt>
+<dd>The rule for what happens to a frame before the next one is drawn.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Inspect and convert a GIF</h2>
+<p><strong>Goal:</strong> you will read a GIF's size, palette and frame count, then make a smaller animation and explain what changed.</p>
+
+<h3>Worked example</h3>
+<tam-sandbox
+  title="Try it: read a GIF and count its frames"
+  prompt="alex@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="plain"
+  goal="Find the dimensions, color count and frame count">
+  <tam-fs>
+<dir name="/home/alex">
+  <file name="spinner.gif" size="48210">GIF image data, version 89a, 96 x 96, animated</file>
+</dir>
+  </tam-fs>
+  <tam-cmd match="file spinner.gif" hint="The version and dimensions are in the header."><out>spinner.gif: GIF image data, version 89a, 96 x 96</out></tam-cmd>
+  <tam-cmd match="identify spinner.gif" hint="Each line is one frame; the last field is the frame index."><out>spinner.gif[0] GIF 96x96 96x96+0+0 8-bit sRGB 64c 0.000u 0:00.000
+spinner.gif[1] GIF 96x96 96x96+0+0 8-bit sRGB 64c 0.000u 0:00.000
+spinner.gif[2] GIF 96x96 96x96+0+0 8-bit sRGB 64c 0.000u 0:00.000
+spinner.gif[3] GIF 96x96 96x96+0+0 8-bit sRGB 64c 0.000u 0:00.000</out></tam-cmd>
+  <tam-cmd match="gifsicle --info spinner.gif" goal="true" hint="gifsicle reports the logical screen, loop count and each frame's delay."><out>* spinner.gif 4 images
+  logical screen 96x96
+  global color table [64]
+  background 0
+  loop forever
+  + image #0 96x96
+    delay 0.10s
+  + image #1 96x96
+    delay 0.10s
+  + image #2 96x96
+    delay 0.10s
+  + image #3 96x96
+    delay 0.10s</out></tam-cmd>
+  <tam-init>Try: file spinner.gif, then identify spinner.gif, then gifsicle --info spinner.gif</tam-init>
+  <tam-hint after="1">64c means the palette has 64 colors, not 64 frames.</tam-hint>
+  <tam-hint after="2">Four image blocks and a loop count explain the repeating animation.</tam-hint>
+  <tam-fallback>Try gifsicle --info spinner.gif (or type help).</tam-fallback>
+</tam-sandbox>
+<p>The sandbox shows fixed teaching data. It does not read or change your real files.</p>
+
+<h3>What happened</h3>
+<ol>
+<li>The signature said <code>GIF89a</code>, the version that added animation and transparency.</li>
+<li>The palette has 64 entries, so the spinner uses far fewer colors than a photograph would need.</li>
+<li>There are four frames with a 0.10 second delay and an infinite loop. The animation is a sequence of still images, not a video stream.</li>
+</ol>
+
+<h3>Try it</h3>
+<p>Find a GIF on your system and run <code>gifsicle --info <var>file</var></code>. Count its frames, note the loop count and find the largest frame. Then make a copy at half size with <code>gifsicle --resize 50% <var>file</var> &gt; <var>copy</var></code> and compare the file sizes.</p>
+
+<h3>If it goes wrong</h3>
+<dl>
+<dt><code>gifsicle: command not found</code></dt>
+<dd>Use <code>identify <var>file</var></code> to list frames, or <code>magick identify <var>file</var></code> on ImageMagick 7.</dd>
+<dt>The animation plays too fast or too slow</dt>
+<dd>Delays are stored in hundredths of a second and some viewers clamp very short delays. Check the frame delays rather than only the total duration.</dd>
+<dt>The converted GIF is larger than the original</dt>
+<dd>Re-quantizing can introduce more colors and dithering than the source used. Try fewer colors, a smaller size, or a different format for long clips.</dd>
+</dl>
+
+<aside class="tamlinux">
+<p>On Tamlinux, an animated GIF opens in the image viewer reached through <code>tam-open</code>. For screen recordings and long animations the <a href="desktop/apps/media.html">media page</a> points to video tools, which usually produce much smaller files.</p>
+</aside>
+
+<section class="quiz"><h3>Check yourself</h3>
+<p>Decide your answer before you reveal it.</p>
+<details class="q"><summary><i>Why does a photograph converted to GIF look grainy?</i></summary><p>It has only 256 palette entries for millions of colors, so the encoder approximates the rest by dithering. The pattern is visible as speckle, especially in smooth areas.</p></details>
+<details class="q"><summary><i>Why can a GIF have hard-edged transparency but not a soft shadow?</i></summary><p>GIF marks one palette index as fully transparent. Every other pixel is fully opaque. There is no per-pixel opacity value, so soft edges and translucent shadows cannot be represented.</p></details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>Blocks, codes and frame disposal</h2>
+
+<h3>Reference</h3>
+<table>
+<tr><th>Part</th><th>Content</th></tr>
+<tr><td>Header</td><td><code>GIF87a</code> or <code>GIF89a</code></td></tr>
+<tr><td>Logical screen descriptor</td><td>Canvas size, background index, color resolution, global table flag and size</td></tr>
+<tr><td>Global color table</td><td>Up to 256 RGB triples</td></tr>
+<tr><td>Image descriptor</td><td>Frame position and size, local table flag, interlace flag</td></tr>
+<tr><td>Image data</td><td>LZW minimum code size, sub-blocks of compressed codes</td></tr>
+<tr><td>Graphic control extension</td><td>Disposal method, delay, transparent index (89a)</td></tr>
+<tr><td>Application extension</td><td>Loop count (NETSCAPE2.0), comments, plain text</td></tr>
+<tr><td>Trailer</td><td><code>0x3B</code></td></tr>
+</table>
+
+<h3>How it works</h3>
+<p>GIF uses a global color table unless a frame supplies a local one, which lets each frame carry a different palette. Pixel indices are compressed with variable-width <a href="glossary/l/lzw.html">LZW</a> codes. The encoder starts with a code size one bit wider than the palette needs and increases it as the dictionary grows, emitting a clear code to reset when the table fills. Data is carried in sub-blocks of at most 255 bytes, each preceded by its length. The format is defined in the GIF89a specification <cite data-ref="gif89a"><a href="bibliography/gif89a.html">GIF89a specification</a></cite>.</p>
+<p>Interlacing is unusual: rows are stored in four passes (every eighth row, then every fourth, then every second, then the rest) so a partial download shows a coarse full image. It does not reduce file size and is unrelated to progressive JPEG.</p>
+<p>Animation is a sequence of image blocks plus graphic control extensions. The disposal method decides whether the previous frame is left in place, cleared to the background, or restored to what was there before. Because frames can be smaller than the canvas and can be transparent, an encoder can store only the changed region. Poorly encoded GIFs redraw the full canvas every frame and grow quickly.</p>
+
+<h3>Programs</h3>
+<table>
+<tr><th>Job</th><th>Programs</th><th>What to use them for</th></tr>
+<tr><td>Inspect</td><td><code>gifsicle --info</code>, <code>identify</code>, <code>exiftool</code></td><td>Frames, delays, loop count, palette and logical screen.</td></tr>
+<tr><td>Optimize</td><td><code>gifsicle -O3</code>, <code>giflossy</code></td><td>Shrink frames, choose transparency and reduce palettes.</td></tr>
+<tr><td>Build or edit</td><td>GIMP, Krita, ImageMagick, <code>ffmpeg</code></td><td>Create frames, resize, crop and change timing.</td></tr>
+<tr><td>Convert to video</td><td><code>ffmpeg</code>, <code>gif2mp4</code></td><td>Replace long animations with a smaller video file.</td></tr>
+<tr><td>Libraries</td><td>giflib, ImageMagick, Pillow, libvips</td><td>Read and write GIF in an application.</td></tr>
+</table>
+
+<h3>Algorithms</h3>
+<ul>
+<li><strong>LZW coding.</strong> Build a phrase dictionary, emit variable-width codes, reset with a clear code when the table is full.</li>
+<li><strong>Color quantization.</strong> Reduce to a palette with median cut, octree or k-means, then map each pixel to its nearest entry.</li>
+<li><strong>Dithering.</strong> Floyd-Steinberg or ordered patterns trade banding for high-frequency noise.</li>
+<li><strong>Frame differencing.</strong> Keep unchanged pixels transparent and store only the changed rectangle.</li>
+<li><strong>Disposal simulation.</strong> Compose frames on a canvas so the decoder and encoder agree about the visible result.</li>
+<li><strong>Palette selection per frame.</strong> Choose a global table, local tables or a shared adaptive palette to balance size and fidelity.</li>
+</ul>
+
+<h3>Advanced usage</h3>
+<pre data-risk="read-only">gifsicle --info animation.gif
+gifsicle -O3 --colors 64 animation.gif &gt; small.gif
+gifsicle --resize 320x240 --optimize animation.gif &gt; resized.gif
+ffmpeg -i animation.gif -movflags faststart -pix_fmt yuv420p animation.mp4</pre>
+<p>The first command reports structure before you change anything. The second reduces the palette and optimizes frames. The third resizes and rebuilds frame rectangles. The fourth converts to H.264 video, which is usually far smaller for long clips and supports far more colors.</p>
+
+<h3>Edge cases</h3>
+<ul>
+<li>A file can have a global table and per-frame local tables; the local one wins for that frame.</li>
+<li>Transparency is an index, not an alpha channel. Anti-aliased edges must be composited before saving.</li>
+<li>Disposal method 2 restores the background, which some viewers interpret as transparent and others as a solid color.</li>
+<li>Delays below about 0.02 seconds are clamped by many browsers, so timing can differ from the file.</li>
+<li>LZW codes can be crafted to expand enormously; decoders must bound output.</li>
+<li>GIF has no color profile support in the base format, so colors are assumed sRGB.</li>
+</ul>
+
+<section class="quiz"><h3>Check yourself</h3>
+<details class="q open"><summary><i>Why can frame differencing make an animation smaller without changing its appearance?</i></summary><p>Most frames repeat large areas of the previous frame. If unchanged pixels are transparent and only the changed rectangle is stored, the encoder avoids repeating data. The decoder reconstructs the same visible canvas by compositing each frame onto the previous state.</p></details>
+<details class="q open"><summary><i>Why is GIF a poor archival format even though LZW is lossless?</i></summary><p>The palette step is lossy: reducing millions of colors to 256 discards color information before LZW runs. What LZW preserves is the already-quantized indexed image, not the original photograph.</p></details>
+</section>
+
+<h3>Sources</h3>
+<p><cite data-ref="gif89a"><a href="bibliography/gif89a.html">GIF89a specification</a></cite>; <cite data-ref="png-spec"><a href="bibliography/png-spec.html">W3C PNG Specification</a></cite>; <cite data-ref="deflate-rfc1951"><a href="bibliography/deflate-rfc1951.html">RFC 1951</a></cite>.</p>
+</section>
+
+<h2>Where next</h2>
+<ul>
+<li><a href="desktop/graphics/png.html">PNG and lossless raster</a> — the lossless successor for still images.</li>
+<li><a href="desktop/graphics/index.html">Graphics and image files</a> — choose the next format from the series hub.</li>
+<li><a href="desktop/graphics/compression-and-quality.html">Compression and quality</a> — revisit palette quantization and dithering.</li>
+</ul>
+</body></html>

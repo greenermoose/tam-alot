@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html><head>
+<title>Image formats in depth</title>
+<meta name="kind" content="path">
+<meta name="skills" content="graphics.novice, graphics.learner, graphics.expert">
+<meta name="topic" content="graphics-formats-in-depth">
+<meta name="summary" content="Compare the major raster formats on structure, compression, color and metadata, and learn which one to choose for a photograph, a diagram or a scan.">
+<meta name="keywords" content="path, image formats, GIF, PNG, JPEG, TIFF, palette, lossless, lossy">
+<meta name="level" content="novice">
+<meta name="track" content="paths">
+<meta name="parent" content="paths/index.html">
+<meta name="path-category" content="understand-computer">
+<meta name="path-order" content="14">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="paths/index.html">Learn step by step</a> / Image formats in depth</p></nav>
+
+<p>This path takes the four formats you meet most often and compares them on the things that matter: how they store pixels, what they discard, what they can animate and what they remember. Read the foundations path first if terms like palette, quantization or chunk are unfamiliar.</p>
+<p>Each stage asks you to inspect a real file and make one small copy. Nothing installs software or changes a system setting.</p>
+
+<p><strong>Outcome:</strong> You can explain what each format is good at, read its structure with a command, choose one deliberately, and convert without losing more than you intended.</p>
+<p><strong>Prerequisites:</strong> <a href="paths/graphics-foundations.html">From pixels to picture files</a>, or equivalent familiarity with pixels, color and compression.</p>
+<p><strong>Time:</strong> About 40 minutes, including checkpoints and the capstone.</p>
+<aside class="note"><p><strong>If you're stuck:</strong> read the
+<a href="help/manuals.html">program manuals</a> with <code>tam man &lt;command&gt;</code>,
+list built-in help with <code>tam help</code>, or search this guide with
+<code>tam search -- &lt;term&gt;</code>.</p></aside>
+
+<h2>Stage 1: GIF and the palette</h2>
+<ol>
+<li><a href="desktop/graphics/gif.html?level=2">GIF and palette images</a> — read a palette and frame list, and see why a photograph turns grainy.</li>
+</ol>
+<section class="quiz"><h3>Checkpoint</h3><p>Answer before you go on.</p>
+<details class="q"><summary><i>Why is GIF lossless yet still a poor choice for a photograph?</i></summary><p>The LZW step is lossless, but the palette step reduces millions of colors to at most 256. That quantization happens before compression and cannot be undone. Reread <a href="desktop/graphics/gif.html?level=1">GIF and palette images</a>.</p><p><strong>Expected sandbox state:</strong> The sample spinner is unchanged; <code>identify</code> lists four frames and <code>gifsicle --info</code> reports the loop and delays. No real file is written.</p></details>
+</section>
+
+<h2>Stage 2: PNG and exact pixels</h2>
+<ol>
+<li><a href="desktop/graphics/png.html?level=2">PNG and lossless raster</a> — list chunks, optimize a copy and prove the pixels are identical.</li>
+</ol>
+<section class="quiz"><h3>Checkpoint</h3><p>Answer before you go on.</p>
+<details class="q"><summary><i>What does PNG's per-chunk CRC actually protect?</i></summary><p>It detects accidental changes to a chunk's type and data. It is not a signature and does not prove the image is semantically correct, but it catches truncation and corruption. Reread <a href="desktop/graphics/png.html?level=1">PNG and lossless raster</a>.</p><p><strong>Expected sandbox state:</strong> The sample diagram is rewritten in place by the teaching tool; its dimensions and profile chunk remain, and the reported size falls. No real file is read or written.</p></details>
+</section>
+
+<h2>Stage 3: JPEG and controlled loss</h2>
+<ol>
+<li><a href="desktop/graphics/jpeg.html?level=2">JPEG and photographic compression</a> — read sampling and quality, compare two encodes and rotate without re-encoding.</li>
+</ol>
+<section class="quiz"><h3>Checkpoint</h3><p>Answer before you go on.</p>
+<details class="q"><summary><i>Why is a quality number not comparable between two programs?</i></summary><p>The JPEG standard defines quantization tables but not the quality scale. Libraries and camera makers map a quality number to tables with their own formulas, so the same number can mean different amounts of loss. Reread <a href="desktop/graphics/jpeg.html?level=1">JPEG and photographic compression</a>.</p><p><strong>Expected sandbox state:</strong> The sample portrait and the rotated copy are teaching data; <code>jpegtran</code> is shown transposing the dimensions without a decode. No real file is written.</p></details>
+</section>
+
+<h2>Stage 4: TIFF and tagged flexibility</h2>
+<ol>
+<li><a href="desktop/graphics/tiff.html?level=2">TIFF and tagged raster</a> — list tags, read compression and bit depth, and export a smaller copy from a master.</li>
+</ol>
+<section class="quiz"><h3>Checkpoint</h3><p>Answer before you go on.</p>
+<details class="q"><summary><i>Why can a TIFF be lossless and still be the wrong delivery format?</i></summary><p>Losslessness says nothing about size or support. A TIFF can be tens of megabytes and browsers do not display it, so a JPEG or WebP derivative is often better for delivery while the TIFF stays as the master. Reread <a href="desktop/graphics/tiff.html?level=1">TIFF and tagged raster</a>.</p><p><strong>Expected sandbox state:</strong> The sample scan is unchanged; the exported JPEG is a new, smaller teaching file. No real file is read or written.</p></details>
+</section>
+
+<h2>Capstone</h2>
+<p>Collect one photograph, one screenshot or diagram, and one scan or logo. For each, choose a format for (a) an editable master and (b) a copy for a web page, and justify both choices with structure, size and feature evidence. Then inspect each source with one command, make the delivery copy, and record the size change and one visible difference. State which claims you verified and which are assumptions about the audience.</p>
+<details class="solution"><p>A sound answer separates the master from the delivery. A photograph master might be TIFF or a raw file, delivered as JPEG, WebP or AVIF; a screenshot master might be PNG, delivered as PNG or WebP lossless; a logo master might be SVG or a layered file, delivered as PNG or SVG. Verified claims cite tags, chunks, dimensions, sampling or measured size. Assumptions include browser support, print profile and whether the viewer needs transparency.</p></details>
+
+<h2>Next paths</h2>
+<ul>
+<li><a href="paths/graphics-foundations.html">From pixels to picture files</a> — return to the foundations.</li>
+<li><a href="paths/typography-foundations.html">From marks to typefoundries</a> — compare how font files package shapes rather than pixels.</li>
+</ul>
+</body></html>

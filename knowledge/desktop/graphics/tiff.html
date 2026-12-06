@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html><head>
+<title>TIFF and tagged raster</title>
+<meta name="kind" content="tutorial">
+<meta name="skills" content="graphics.novice,graphics.learner,graphics.expert">
+<meta name="topic" content="tiff">
+<meta name="summary" content="How TIFF describes images with tag directories, supports many color types and compressions, and became the master format for scans, print and photography.">
+<meta name="keywords" content="TIFF, tags, IFD, BigTIFF, LZW, Deflate, JPEG, strips, tiles, DNG, GeoTIFF, multi-page">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="desktop">
+<meta name="parent" content="desktop/graphics/index.html">
+<meta name="prereqs" content="png">
+<meta name="paths" content="graphics-formats-in-depth:4">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="desktop/index.html">Desktop and applications</a> / <a href="desktop/graphics/index.html">Graphics and image files</a> / TIFF and tagged raster</p></nav>
+
+<p>TIFF is less a format than a framework. Its header points to a directory of named tags, and those tags can describe almost any raster layout, color model or compression. That flexibility made it the master format of scanning, print and photography, and it is also why two programs can disagree about the same file.</p>
+
+<section data-level="novice">
+<h2>A picture with a label for everything</h2>
+
+<h3>What this is</h3>
+<p>TIFF stores an image plus a set of <dfn><a href="glossary/t/tag.html">tags</a></dfn>. Each tag has a number, a type and a value: width, height, compression, color interpretation, resolution, copyright and many more. Because the tags are explicit, the format can carry high bit depths, multiple pages, transparency and lossless compression without changing its basic idea.</p>
+<p>TIFF is often used for scans, print-ready images, archival masters and camera raw files. It tends to be large, because quality and flexibility matter more than a small download.</p>
+
+<h3>Why it matters</h3>
+<p>If you scan a document, prepare an image for print, or keep a master before exporting a JPEG, you are likely to meet TIFF. It preserves detail that lossy formats discard and can store more than 8 bits per channel. It also shows up as the basis for DNG, GeoTIFF and many scientific formats, so understanding its tag structure explains a whole family of files.</p>
+
+<h3>How to think about it</h3>
+<p>Think of a museum label beside a painting. The label can record the artist, date, medium, dimensions and condition, and a curator can add new fields without repainting the work. TIFF tags work the same way: they describe the pixels, and a reader can skip fields it does not understand.</p>
+
+<h3>New words</h3>
+<dl>
+<dt>Tag</dt>
+<dd>A numbered field with a type, a count and a value or offset.</dd>
+<dt>IFD</dt>
+<dd>Image File Directory: the table of tags for one image.</dd>
+<dt>Strip and tile</dt>
+<dd>Two ways of dividing pixel data into addressable blocks.</dd>
+<dt>BigTIFF</dt>
+<dd>A TIFF variant with 64-bit offsets for files over 4 GB.</dd>
+<dt><a href="glossary/l/lzw.html">LZW</a></dt>
+<dd>A lossless compression option commonly used in TIFF.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Read a TIFF's tags and make a web copy</h2>
+<p><strong>Goal:</strong> you will list a TIFF's tags, identify its compression and color layout, and export a smaller copy while keeping the master.</p>
+
+<h3>Worked example</h3>
+<tam-sandbox
+  title="Try it: inspect a TIFF and export a copy"
+  prompt="alex@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="plain"
+  goal="Read tags, then create a size-limited derivative">
+  <tam-fs>
+<dir name="/home/alex">
+  <file name="scan.tif" size="24883200">A 2400 x 3450 48-bit RGB scan, LZW compressed</file>
+</dir>
+  </tam-fs>
+  <tam-cmd match="tiffinfo scan.tif" hint="The first lines report dimensions, bits per sample, compression and photometric interpretation."><out>TIFF Directory at offset 0x8 (8)
+  Image Width: 2400 Image Length: 3450
+  Bits/Sample: 16
+  Compression Scheme: LZW
+  Photometric Interpretation: RGB color
+  Samples/Pixel: 3
+  Rows/Strip: 16
+  Planar Configuration: single image plane
+  Make: Example Scanner
+  Model: ExampleScan 9000</out></tam-cmd>
+  <tam-cmd match="identify -format '%wx%h %[depth]-bit %[colorspace] %b\\n' scan.tif" hint="The depth and file size help you choose the export."><out>2400x3450 16-bit sRGB 24.9MB</out></tam-cmd>
+  <tam-cmd match="magick scan.tif -resize 1200x -depth 8 -quality 90 scan-web.jpg" goal="true" hint="This writes a new derivative and leaves scan.tif untouched."><out></out></tam-cmd>
+  <tam-cmd match="identify -format '%wx%h %[depth]-bit %b\\n' scan-web.jpg" hint="The derivative is half width, 8-bit and much smaller."><out>1200x1725 8-bit 612KB</out></tam-cmd>
+  <tam-init>Try: tiffinfo scan.tif, then identify -format ..., then magick scan.tif -resize 1200x -depth 8 -quality 90 scan-web.jpg</tam-init>
+  <tam-hint after="1">16 bits per sample explains the 48-bit RGB description: three channels times 16 bits.</tam-hint>
+  <tam-hint after="3">The JPEG is a delivery copy; the TIFF remains the master with full depth and lossless compression.</tam-hint>
+  <tam-fallback>Try tiffinfo scan.tif (or type help).</tam-fallback>
+</tam-sandbox>
+<p>The sandbox shows fixed teaching data. It does not read or change your real files.</p>
+
+<h3>What happened</h3>
+<ol>
+<li>The scan is 2400 by 3450 with 16 bits per sample and three samples per pixel, stored as LZW-compressed strips.</li>
+<li>The TIFF is about 25 MB, which is reasonable for a high-depth lossless scan.</li>
+<li>The exported JPEG is half width, 8-bit and under a megabyte. It is convenient for the web but no longer a master.</li>
+</ol>
+
+<h3>Try it</h3>
+<p>Find a TIFF or create one with <code>magick <var>input</var> <var>file</var>.tif</code>. Run <code>tiffinfo <var>file</var></code> and note the compression, bits per sample and planar configuration. Use <code>tiffdump <var>file</var> | sed -n '1,40p'</code> to see raw tag numbers, then export a JPEG copy and compare sizes.</p>
+
+<h3>If it goes wrong</h3>
+<dl>
+<dt><code>tiffinfo: command not found</code></dt>
+<dd>Install the distribution's <code>libtiff</code> tools, or use <code>identify -verbose <var>file</var></code> for a summary.</dd>
+<dt>A program opens the TIFF but shows wrong colors</dt>
+<dd>The <code>PhotometricInterpretation</code>, extra samples or profile may be unusual. Check those tags before assuming the file is broken.</dd>
+<dt>The file is over 4 GB</dt>
+<dd>It may be BigTIFF. Older tools may not read it; use a current libtiff or ImageMagick build.</dd>
+<dt>The JPEG looks washed out</dt>
+<dd>A wide-gamut or 16-bit source was flattened to 8-bit sRGB without conversion. Use a profile-aware export.</dd>
+</dl>
+
+<aside class="tamlinux">
+<p>On Tamlinux, <code>tam-open</code> detects TIFF by MIME type and hands it to the image viewer. The <a href="desktop/apps/media.html">media page</a> covers viewing and conversion; for print work, keep the TIFF and export a separate copy.</p>
+</aside>
+
+<section class="quiz"><h3>Check yourself</h3>
+<p>Decide your answer before you reveal it.</p>
+<details class="q"><summary><i>Why is TIFF a good master format but a poor web format?</i></summary><p>It can store high bit depths, lossless compression and rich metadata, which makes it a good source for further editing. Those same features make files large, and browsers do not display TIFF directly.</p></details>
+<details class="q"><summary><i>Why can two programs disagree about a TIFF's color?</i></summary><p>TIFF has many optional tags and several ways to describe color. A program may ignore a profile, misread an unusual photometric interpretation, or not support the compression. The tags are flexible enough for ambiguity.</p></details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>Directories, strips and predictors</h2>
+
+<h3>Reference</h3>
+<table>
+<tr><th>Field</th><th>Meaning</th></tr>
+<tr><td>Byte order</td><td><code>II</code> (little-endian) or <code>MM</code> (big-endian), then magic 42</td></tr>
+<tr><td>First IFD offset</td><td>Points to the first Image File Directory</td></tr>
+<tr><td>IFD entry</td><td>Tag, type, count and a value or offset</td></tr>
+<tr><td>Next IFD offset</td><td>Chains additional images or pages</td></tr>
+<tr><td><code>StripOffsets</code>, <code>StripByteCounts</code></td><td>Location and size of strip data</td></tr>
+<tr><td><code>TileWidth</code>, <code>TileLength</code></td><td>Tile geometry when tiles are used</td></tr>
+<tr><td><code>Compression</code></td><td>1 none, 5 LZW, 8/32946 Deflate, 6/7 JPEG, 2/3 CCITT, 34712 JPEG 2000</td></tr>
+<tr><td><code>Predictor</code></td><td>2 horizontal differencing, 3 floating-point predictor</td></tr>
+<tr><td><code>ExtraSamples</code></td><td>Describes alpha or other extra channels</td></tr>
+<tr><td><code>ICCProfile</code> (34675)</td><td>Embedded ICC profile</td></tr>
+</table>
+
+<h3>How it works</h3>
+<p>A TIFF begins with a byte-order mark, the constant 42 and an offset to the first IFD <cite data-ref="tiff-6"><a href="bibliography/tiff-6.html">TIFF 6.0</a></cite>. Each IFD starts with an entry count, followed by entries sorted by tag number, then an offset to the next IFD. Values that fit in four bytes are stored inline; larger values live at an offset. This design lets a reader skip unknown tags by their type and count.</p>
+<p>Pixel data is addressed through strips or tiles. Strips are horizontal bands, simple and common for scans. Tiles are rectangular blocks that allow random access, useful for large images and mapping. <code>RowsPerStrip</code> or the tile dimensions control the block size. Planar configuration chooses interleaved samples or separate planes.</p>
+<p>LZW uses a predictor optionally: horizontal differencing stores each sample as a difference from its left neighbor before compression. The Deflate option uses the same idea plus zlib. JPEG compression inside TIFF stores JPEG-compressed tiles or strips, which is convenient but inherits JPEG's loss. BigTIFF changes offsets and counts to 64 bits and uses magic 43, allowing files beyond 4 GB.</p>
+<p>DNG is a TIFF-based raw format with camera metadata and a documented sensor layout; GeoTIFF adds geographic tags. Because these formats inherit the tag model, a TIFF reader can often inspect them even when it cannot interpret every field.</p>
+
+<h3>Programs</h3>
+<table>
+<tr><th>Job</th><th>Programs</th><th>What to use them for</th></tr>
+<tr><td>Inspect</td><td><code>tiffinfo</code>, <code>tiffdump</code>, <code>exiftool</code></td><td>Tags, offsets, compression and metadata.</td></tr>
+<tr><td>Convert</td><td>ImageMagick, libvips, <code>tiffcp</code>, <code>tiffcrop</code></td><td>Change compression, split pages, crop and re-tile.</td></tr>
+<tr><td>Validate</td><td><code>tiffinfo</code>, <code>exiftool -validate</code></td><td>Detect malformed directories and offsets.</td></tr>
+<tr><td>Scan and print</td><td>SANE frontends, GIMP, Krita, darktable, RawTherapee</td><td>Produce and edit high-depth masters.</td></tr>
+<tr><td>Libraries</td><td>libtiff, libvips, Pillow, GDAL</td><td>Read and write TIFF, DNG and GeoTIFF in applications.</td></tr>
+</table>
+
+<h3>Algorithms</h3>
+<ul>
+<li><strong>Directory traversal.</strong> Follow IFD chains and resolve offsets with bounds and loop checks.</li>
+<li><strong>Strip and tile addressing.</strong> Compute the block containing a pixel for random access.</li>
+<li><strong>Predictive coding.</strong> Horizontal or floating-point differencing before LZW or Deflate.</li>
+<li><strong>LZW and Deflate.</strong> Dictionary and Huffman coding for lossless blocks.</li>
+<li><strong>JPEG-in-TIFF.</strong> Decode JPEG tiles and place them into the larger raster.</li>
+<li><strong>Pyramid generation.</strong> Build reduced-resolution levels for fast viewers and GIS.</li>
+</ul>
+
+<h3>Advanced usage</h3>
+<pre data-risk="read-only">tiffinfo scan.tif
+tiffdump scan.tif | sed -n '1,40p'
+tiffcp -c lzw -r 16 scan.tif compressed.tif
+tiffcrop -E 1200x1725+0+0 scan.tif crop.tif
+exiftool -validate -warning scan.tif</pre>
+<p>The first two print human-readable and raw tag views. The third recompresses with LZW and 16 rows per strip. The fourth crops a region. The fifth reports structural warnings without changing the file.</p>
+
+<h3>Edge cases</h3>
+<ul>
+<li>TIFF permits many tag combinations; "valid TIFF" does not guarantee every reader will display it.</li>
+<li>Offsets can point backward or form loops; a parser must detect both.</li>
+<li>Some writers store alpha without <code>ExtraSamples</code>, so viewers may treat it as an extra color channel.</li>
+<li>JPEG-in-TIFF combines lossy tiles with a lossless container, which confuses expectations about "TIFF quality".</li>
+<li>BigTIFF is not readable by older tools even though the extension is the same.</li>
+<li>Multi-page and pyramidal files may show a different page or level than expected.</li>
+</ul>
+
+<section class="quiz"><h3>Check yourself</h3>
+<details class="q open"><summary><i>Why does the TIFF tag model make forward compatibility possible?</i></summary><p>Each entry declares its tag, type and count, so a reader can skip fields it does not know and still find the ones it needs. New tags can be added without changing the overall structure.</p></details>
+<details class="q open"><summary><i>Why can a TIFF with JPEG compression be smaller but not lossless, even though the container is TIFF?</i></summary><p>The container only organizes the data. If the <code>Compression</code> tag selects JPEG, the tile contents have already gone through DCT quantization. Losslessness is a property of the codec, not the container.</p></details>
+</section>
+
+<h3>Sources</h3>
+<p><cite data-ref="tiff-6"><a href="bibliography/tiff-6.html">Adobe, TIFF 6.0</a></cite>; <cite data-ref="exif-spec"><a href="bibliography/exif-spec.html">CIPA, Exif 3.0</a></cite>; <cite data-ref="icc-spec"><a href="bibliography/icc-spec.html">ICC.1:2022</a></cite>.</p>
+</section>
+
+<h2>Where next</h2>
+<ul>
+<li><a href="desktop/graphics/png.html">PNG and lossless raster</a> — a simpler lossless format for the web.</li>
+<li><a href="desktop/graphics/jpeg.html">JPEG and photographic compression</a> — the delivery format for photographs.</li>
+<li><a href="desktop/graphics/metadata-and-privacy.html">Metadata and privacy</a> — what else a TIFF or DNG may carry.</li>
+</ul>
+</body></html>

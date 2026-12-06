@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html><head>
+<title>Dithering</title>
+<meta name="topic" content="glossary-dithering">
+<meta name="summary" content="Dithering: Mixing available colors or values in a pattern so the eye perceives shades the format cannot store.">
+<meta name="keywords" content="glossary-dithering, dithering, palette, quantization, Floyd-Steinberg, banding, GIF, PNG">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="glossary">
+<meta name="parent" content="glossary/d/index.html">
+<meta name="kind" content="glossary">
+<meta name="skills" content="">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A–Z</a> / <a href="glossary/d/index.html">Terms beginning with D</a> / Dithering</p></nav>
+
+<p>Dithering approximates colors or brightness levels a format cannot store by mixing the values it can store in a fine pattern.</p>
+<section data-level="novice"><p>Imagine a printer that has only black ink and white paper. To print grey, it fills the area with a pattern of small black dots. From a distance the eye blends them into grey. Dithering does the same for images with a limited palette or bit depth: it trades clean flat areas for a fine texture that looks closer to the original.</p></section>
+<section data-level="learner"><p>Dithering appears whenever colors or levels are reduced: converting a photo to GIF's 256 colors, saving a gradient as 8-bit, or displaying an image on a screen with fewer bits. Ordered dithering uses a repeating matrix; error diffusion such as Floyd-Steinberg pushes the rounding error into neighboring pixels. The result looks more detailed but compresses worse, because the pattern is noise that lossless codecs cannot predict.</p><details class="q"><summary><i>Why can a dithered PNG be larger than an undithered one with the same palette?</i></summary><p>The dither pattern breaks up flat areas into varied pixels, which gives the compressor fewer repeated runs and matches. Less banding can mean a larger file.</p></details></section>
+<section data-level="expert"><p>Dithering is a quantization companion. Given a target palette or bit depth, an algorithm chooses output values so that local average error is small. Ordered dithering adds a position-dependent threshold from a Bayer matrix; error diffusion propagates the residual with a kernel such as Floyd-Steinberg or Atkinson. Blue-noise masks give less visible structure than ordered patterns. In modern encoders, dithering is also used before quantization to avoid banding in gradients, and some codecs apply in-loop deblocking or grain synthesis instead. Dithering is irreversible and interacts with compression, scaling and display gamma.</p></section>
+<p><a href="glossary/index.html">All glossary terms</a>; <a href="bibliography/index.html">reference sources</a>.</p>
+</body></html>

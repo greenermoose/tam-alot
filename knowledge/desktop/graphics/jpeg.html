@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html><head>
+<title>JPEG and photographic compression</title>
+<meta name="kind" content="tutorial">
+<meta name="skills" content="graphics.novice,graphics.learner,graphics.expert">
+<meta name="topic" content="jpeg">
+<meta name="summary" content="How JPEG turns 8 by 8 blocks into frequencies, quantizes what the eye notices least, and why quality settings and repeated saves change a photograph.">
+<meta name="keywords" content="JPEG, JFIF, DCT, quantization, chroma subsampling, baseline, progressive, EXIF, quality, artifacts">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="desktop">
+<meta name="parent" content="desktop/graphics/index.html">
+<meta name="prereqs" content="compression-and-quality">
+<meta name="paths" content="graphics-formats-in-depth:3">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="desktop/index.html">Desktop and applications</a> / <a href="desktop/graphics/index.html">Graphics and image files</a> / JPEG and photographic compression</p></nav>
+
+<p>JPEG is the most successful image format ever shipped. It is also the most misunderstood: people treat "quality 90" as a standard, assume a second save is harmless, and expect it to handle text and logos. This page explains the transform, the quantization and the file structure that produce those behaviours.</p>
+
+<section data-level="novice">
+<h2>A photograph in fewer numbers</h2>
+
+<h3>What this is</h3>
+<p>JPEG is a <dfn><a href="glossary/l/lossy-compression.html">lossy</a></dfn> format built for photographs. It divides the picture into small blocks, describes each block by how much of several repeating patterns it contains, and throws away the fine patterns people notice least. The decoder reconstructs a close approximation, not the original.</p>
+<p>Most files ending in <code>.jpg</code> are <dfn><a href="glossary/j/jfif.html">JFIF</a></dfn>: a small wrapper that declares the color space, resolution and optional thumbnail around the JPEG data. Cameras often add <a href="glossary/e/exif.html">EXIF</a> metadata in the same file.</p>
+
+<h3>Why it matters</h3>
+<p>JPEG makes photos small enough to email, post and store. It does that by discarding detail permanently, so the format is a delivery choice, not an archive. It blurs sharp edges, rings around high-contrast lines and softens fine texture. Knowing this tells you when to use it, how much quality to keep, and why an original matters.</p>
+
+<h3>How to think about it</h3>
+<p>Think of describing a face by its broad features instead of every pore. "Warm skin, dark eyebrows, a shadow on the left" captures the impression in a few words. The description is useful and compact, but you cannot reconstruct the exact photograph from it. A second description of the description loses a little more.</p>
+
+<h3>New words</h3>
+<dl>
+<dt><a href="glossary/d/dct.html">DCT (Discrete Cosine Transform)</a></dt>
+<dd>The transform that turns an 8 by 8 block into frequency coefficients.</dd>
+<dt><a href="glossary/q/quantization.html">Quantization</a></dt>
+<dd>Rounding coefficients to coarser steps; the main lossy step.</dd>
+<dt><a href="glossary/c/chroma-subsampling.html">Chroma subsampling</a></dt>
+<dd>Storing color detail at lower resolution than brightness.</dd>
+<dt>Baseline and progressive</dt>
+<dd>Two scan orders: all at once, or in refining passes.</dd>
+<dt><a href="glossary/g/generation-loss.html">Generation loss</a></dt>
+<dd>Damage that accumulates when a lossy file is saved again.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Measure a JPEG and rotate it safely</h2>
+<p><strong>Goal:</strong> you will read a JPEG's structure and subsampling, compare quality settings, and rotate a photo without re-encoding it.</p>
+
+<h3>Worked example</h3>
+<tam-sandbox
+  title="Try it: inspect and losslessly rotate a JPEG"
+  prompt="alex@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="plain"
+  goal="Read the marker structure and rotate without quality loss">
+  <tam-fs>
+<dir name="/home/alex">
+  <file name="portrait.jpg" size="2411776">A 4032 x 3024 camera JPEG with EXIF orientation 1</file>
+</dir>
+  </tam-fs>
+  <tam-cmd match="identify -format '%wx%h %[colorspace] %[jpeg:sampling-factor] q=%Q\\n' portrait.jpg" hint="The sampling factor shows how chroma is subsampled."><out>4032x3024 sRGB 2x2,1x1,1x1 q=92</out></tam-cmd>
+  <tam-cmd match="jpeginfo -c portrait.jpg" hint="jpeginfo walks the markers and checks the entropy stream."><out>portrait.jpg  4032 x 3024  24-bit JFIF  q92  2411776 bytes  OK</out></tam-cmd>
+  <tam-cmd match="jpegtran -copy all -rotate 90 portrait.jpg &gt; rotated.jpg" goal="true" hint="This rotates the compressed blocks without a decode and re-encode."><out></out></tam-cmd>
+  <tam-cmd match="identify -format '%wx%h %[EXIF:Orientation]\\n' rotated.jpg" hint="The pixels are transposed, so width and height swap."><out>3024x4032 1</out></tam-cmd>
+  <tam-init>Try: identify -format ..., then jpeginfo -c portrait.jpg, then jpegtran -copy all -rotate 90 portrait.jpg &gt; rotated.jpg</tam-init>
+  <tam-hint after="1">2x2,1x1,1x1 means the two chroma channels have half resolution in both directions.</tam-hint>
+  <tam-hint after="2">jpegtran never decodes the pixels, so the image data is untouched.</tam-hint>
+  <tam-fallback>Try jpeginfo -c portrait.jpg (or type help).</tam-fallback>
+</tam-sandbox>
+<p>The sandbox shows fixed teaching data. It does not read or change your real files.</p>
+
+<h3>What happened</h3>
+<ol>
+<li>The image is 4032 by 3024, sRGB, with 4:2:0 chroma subsampling (the <code>2x2,1x1,1x1</code> pattern) and quality 92.</li>
+<li><code>jpeginfo</code> found a valid JFIF file and checked the entropy-coded data.</li>
+<li><code>jpegtran</code> rotated the compressed blocks, so the new file has transposed dimensions and no new loss. The EXIF orientation is reset to 1 because the pixels now match it.</li>
+</ol>
+
+<h3>Try it</h3>
+<p>Take a JPEG and run <code>identify -format '%wx%h %[jpeg:sampling-factor] q=%Q\n' <var>file</var></code>. Then create two re-encodes at quality 90 and 50 with <code>cjpeg -quality <var>n</var></code> or <code>magick</code>, and compare sizes and SSIM. Finally, rotate a copy with <code>jpegtran -copy all -rotate 90</code> and confirm the dimensions swap.</p>
+
+<h3>If it goes wrong</h3>
+<dl>
+<dt><code>jpegtran</code> refuses to rotate</dt>
+<dd>Lossless rotation requires dimensions that are multiples of the block size for some transforms, and it cannot handle every edge case. Crop to a compatible size or accept a re-encode.</dd>
+<dt>The rotated photo is sideways in one program</dt>
+<dd>The EXIF orientation tag and the pixel order disagree. Set the orientation tag to 1 after rotating pixels, or use a tool that updates it.</dd>
+<dt>The copy is much smaller but looks flat</dt>
+<dd>The quality setting was low and chroma subsampling may have increased. Inspect at 100 percent and compare with the original before replacing it.</dd>
+<dt><code>jpeginfo</code> reports a warning</dt>
+<dd>Some files have trailing bytes or unusual markers. A warning is not always fatal; check whether the image decodes completely.</dd>
+</dl>
+
+<aside class="tamlinux">
+<p>On Tamlinux, <code>tam-open</code> routes a JPEG to the image viewer from its MIME type. The <a href="desktop/apps/media.html">media page</a> covers viewing and converting, including making a smaller copy for sharing.</p>
+</aside>
+
+<section class="quiz"><h3>Check yourself</h3>
+<p>Decide your answer before you reveal it.</p>
+<details class="q"><summary><i>Why does a JPEG of a screenshot look worse than a JPEG of a landscape at the same quality?</i></summary><p>Screenshots have sharp text and flat regions with hard edges. JPEG's block transform rings around edges and blurs fine strokes, and the errors are easy to see. A landscape's detail is softer and masks the same errors.</p></details>
+<details class="q"><summary><i>Why is rotating with <code>jpegtran</code> better than rotating in a paint program?</i></summary><p><code>jpegtran</code> rearranges the compressed blocks and does not decode and re-encode, so no new quantization error is added. A paint program decodes, rotates and re-encodes, adding another generation of loss.</p></details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>Markers, coefficients and rate control</h2>
+
+<h3>Reference</h3>
+<table>
+<tr><th>Marker</th><th>Purpose</th></tr>
+<tr><td><code>SOI</code> <code>FFD8</code></td><td>Start of image</td></tr>
+<tr><td><code>APP0</code> <code>FFE0</code></td><td>JFIF header: version, density, thumbnail</td></tr>
+<tr><td><code>APP1</code> <code>FFE1</code></td><td>EXIF or XMP metadata</td></tr>
+<tr><td><code>APP2</code> <code>FFE2</code></td><td>ICC profile (often split across segments)</td></tr>
+<tr><td><code>DQT</code> <code>FFDB</code></td><td>Quantization tables</td></tr>
+<tr><td><code>SOF0</code>/<code>SOF2</code></td><td>Baseline or progressive frame header: dimensions, components, sampling</td></tr>
+<tr><td><code>DHT</code> <code>FFC4</code></td><td>Huffman tables</td></tr>
+<tr><td><code>SOS</code> <code>FFDA</code></td><td>Start of scan; entropy-coded data follows</td></tr>
+<tr><td><code>DRI</code> <code>FFDD</code></td><td>Restart interval</td></tr>
+<tr><td><code>EOI</code> <code>FFD9</code></td><td>End of image</td></tr>
+</table>
+
+<h3>How it works</h3>
+<p>Encoding converts RGB to <a href="glossary/y/ycbcr.html">YCbCr</a>, optionally subsamples Cb and Cr, splits each channel into 8 by 8 blocks and applies the forward DCT <cite data-ref="jpeg-t81"><a href="glossary/i/itu-t.html">ITU-T</a> <a href="bibliography/jpeg-t81.html">T.81</a></cite>. Each of the 64 coefficients is divided by a quantization table entry and rounded. The DC coefficient is coded as a difference from the previous block; AC coefficients are run-length coded in zigzag order and then Huffman or arithmetic coded. A quality setting scales the quantization tables, usually through a formula defined by the Independent JPEG Group rather than by the standard itself.</p>
+<p>Subsampling is written as <code>H</code> and <code>V</code> factors per component. 4:4:4 keeps full chroma, 4:2:2 halves it horizontally and 4:2:0 halves it in both directions. The human eye is less sensitive to chroma detail, so 4:2:0 is common and saves a lot, at the cost of color fringes on sharp red or blue edges.</p>
+<p>Baseline JPEG codes each block once. Progressive JPEG spreads the coefficients across multiple scans, sending low frequencies first and refining later, so a slow connection shows a blurry image that sharpens. It usually compresses slightly better but needs more decoder memory. Restart markers reset the DC predictor and entropy state, which limits error propagation and allows parallel decoding.</p>
+<p>JFIF adds an <code>APP0</code> segment that declares pixel density and a thumbnail and assumes YCbCr <cite data-ref="jfif"><a href="bibliography/jfif.html">JFIF</a></cite>. EXIF adds <code>APP1</code> with camera metadata, and ICC profiles use <code>APP2</code>. A JPEG can therefore carry several metadata systems that do not necessarily agree.</p>
+
+<h3>Programs</h3>
+<table>
+<tr><th>Job</th><th>Programs</th><th>What to use them for</th></tr>
+<tr><td>Encode</td><td><code>cjpeg</code>, libjpeg-turbo, mozjpeg, guetzli</td><td>Control quality, subsampling, progressive mode and restart intervals.</td></tr>
+<tr><td>Inspect</td><td><code>jpeginfo</code>, <code>identify</code>, <code>exiftool</code>, <code>jpegtran -v</code></td><td>Markers, sampling, quality estimate and metadata.</td></tr>
+<tr><td>Lossless transform</td><td><code>jpegtran</code></td><td>Rotate, flip, crop and re-optimize without re-encoding pixels.</td></tr>
+<tr><td>Compare</td><td><code>magick compare</code>, Butteraugli, SSIM tools</td><td>Measure error and perceptual quality.</td></tr>
+<tr><td>Libraries</td><td>libjpeg-turbo, libjpeg, Pillow, libvips</td><td>Decode and encode in an application.</td></tr>
+</table>
+
+<h3>Algorithms</h3>
+<ul>
+<li><strong>Color transform.</strong> RGB to YCbCr with fixed coefficients, then optional chroma downsampling.</li>
+<li><strong>Block DCT.</strong> Separable 8-point transform, usually an integer approximation in software.</li>
+<li><strong>Quantization.</strong> Divide coefficients by table entries; the main rate-distortion control.</li>
+<li><strong>Zigzag and run-length coding.</strong> Group low frequencies and encode runs of zeros.</li>
+<li><strong>Entropy coding.</strong> Huffman tables or arithmetic coding.</li>
+<li><strong>Progressive scan design.</strong> Choose spectral bands and successive approximation to refine the image.</li>
+<li><strong>Lossless block transforms.</strong> Permute and flip DCT blocks and update edge blocks without a full decode.</li>
+</ul>
+
+<h3>Advanced usage</h3>
+<pre data-risk="read-only">cjpeg -quality 85 -sample 1x1 -progressive photo.ppm &gt; photo.jpg
+jpegtran -copy all -optimize -progressive in.jpg &gt; out.jpg
+jpegtran -crop 1024x768+128+64 -copy none in.jpg &gt; crop.jpg
+identify -format '%[jpeg:sampling-factor] q=%Q\\n' photo.jpg</pre>
+<p>The first encodes with full chroma and progressive scans. The second re-optimizes entropy tables and scan order without changing pixels. The third crops at block boundaries, which is lossless only when the offsets and sizes align. The fourth reports the sampling pattern and estimated quality.</p>
+
+<h3>Edge cases</h3>
+<ul>
+<li>The quality number is not standardized; libjpeg, mozjpeg and camera makers use different tables.</li>
+<li>Lossless rotation is exact only for multiples of 90 degrees and compatible block alignment.</li>
+<li>A JPEG can be CMYK, grayscale or 12-bit; not every decoder supports every variant.</li>
+<li>EXIF orientation can disagree with the pixels after an edit, producing a sideways image.</li>
+<li>Progressive files may fail in old or embedded decoders that only implement baseline.</li>
+<li>Metadata can be dropped by re-encoding unless it is explicitly copied.</li>
+</ul>
+
+<section class="quiz"><h3>Check yourself</h3>
+<details class="q open"><summary><i>Why does 4:2:0 subsampling save so much space with little visible loss on photographs?</i></summary><p>Human vision has lower acuity for chroma than for luminance. Halving chroma resolution in both directions removes three quarters of the chroma samples while preserving brightness detail, and the loss is mostly invisible except on sharp colored edges.</p></details>
+<details class="q open"><summary><i>Why can a progressive JPEG be smaller than a baseline JPEG of the same image?</i></summary><p>Progressive scans can code low-frequency coefficients first with statistics suited to them, and successive approximation can reduce the cost of high-frequency data. The gain is modest and depends on the encoder's scan script.</p></details>
+</section>
+
+<h3>Sources</h3>
+<p><cite data-ref="jpeg-t81"><a href="bibliography/jpeg-t81.html">ITU-T T.81</a></cite>; <cite data-ref="jfif"><a href="bibliography/jfif.html">JFIF</a></cite>; <cite data-ref="exif-spec"><a href="bibliography/exif-spec.html">CIPA, Exif 3.0</a></cite>; <cite data-ref="icc-spec"><a href="bibliography/icc-spec.html">ICC.1:2022</a></cite>.</p>
+</section>
+
+<h2>Where next</h2>
+<ul>
+<li><a href="desktop/graphics/png.html">PNG and lossless raster</a> — the exact alternative for diagrams and screenshots.</li>
+<li><a href="desktop/graphics/tiff.html">TIFF and tagged raster</a> — the flexible container used for masters and scans.</li>
+<li><a href="desktop/graphics/gif.html">GIF and palette images</a> — the older palette format for simple graphics and animation.</li>
+</ul>
+</body></html>

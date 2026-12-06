@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html><head>
+<title>JFIF (JPEG File Interchange Format)</title>
+<meta name="topic" content="glossary-jfif">
+<meta name="summary" content="JFIF (JPEG File Interchange Format): The small wrapper that declares a JPEG's color space, pixel density and thumbnail.">
+<meta name="keywords" content="glossary-jfif, JFIF, JPEG, APP0, color space, resolution, thumbnail">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="glossary">
+<meta name="parent" content="glossary/j/index.html">
+<meta name="kind" content="glossary">
+<meta name="skills" content="">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A–Z</a> / <a href="glossary/j/index.html">Terms beginning with J</a> / JFIF (JPEG File Interchange Format)</p></nav>
+
+<p>JFIF is a small file format that wraps JPEG-compressed data with a declaration of color space, pixel density and an optional thumbnail.</p>
+<section data-level="novice"><p>A JPEG bitstream says how the picture is compressed but not always what the numbers mean. JFIF adds a short label that says "this is YCbCr, at this resolution, with this thumbnail". That is why most photos ending in <code>.jpg</code> can be opened by almost any program.</p></section>
+<section data-level="learner"><p>JFIF stores its information in a JPEG <code>APP0</code> marker near the start of the file. It specifies a version, density units, X and Y density, and an optional RGB thumbnail. It assumes the image is YCbCr, which is why a JPEG without JFIF or EXIF may be interpreted differently. JFIF is not the same as JPEG: JPEG is the codec, JFIF is one common way to package it <cite data-ref="jfif"><a href="bibliography/jfif.html">JFIF</a></cite>.</p><details class="q"><summary><i>Does every .jpg file contain JFIF?</i></summary><p>No. Some files use EXIF or another application marker instead, and some are raw JPEG streams. The extension is only a hint; the markers tell you what is present.</p></details></section>
+<section data-level="expert"><p>The JFIF <code>APP0</code> segment begins with the identifier <code>JFIF\0</code>, followed by a version, density units, densities and thumbnail dimensions and data. It defines a default YCbCr interpretation and does not itself carry an ICC profile. Many files carry both JFIF and EXIF, and the two can disagree about resolution or orientation. Readers should treat JFIF as a packaging hint and prefer an embedded ICC profile for color when one exists.</p></section>
+<p><a href="glossary/index.html">All glossary terms</a>; <a href="bibliography/index.html">reference sources</a>.</p>
+</body></html>

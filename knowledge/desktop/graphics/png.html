@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html><head>
+<title>PNG and lossless raster</title>
+<meta name="kind" content="tutorial">
+<meta name="skills" content="graphics.novice,graphics.learner,graphics.expert">
+<meta name="topic" content="png">
+<meta name="summary" content="How PNG stores lossless pixels with row filters, DEFLATE, CRC-checked chunks, alpha and color profiles, and where it beats JPEG.">
+<meta name="keywords" content="PNG, lossless, DEFLATE, filters, chunks, CRC, alpha, gamma, iCCP, APNG, interlace">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="desktop">
+<meta name="parent" content="desktop/graphics/index.html">
+<meta name="prereqs" content="image-file-anatomy">
+<meta name="paths" content="graphics-formats-in-depth:2">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="desktop/index.html">Desktop and applications</a> / <a href="desktop/graphics/index.html">Graphics and image files</a> / PNG and lossless raster</p></nav>
+
+<p>PNG was designed in 1995 to replace GIF without its patent and palette limits. It keeps every pixel exactly and adds full alpha, more color types and a checkable structure. That combination makes it the default for screenshots, diagrams, icons, logos and any image that will be edited again.</p>
+
+<section data-level="novice">
+<h2>A picture that keeps every dot</h2>
+
+<h3>What this is</h3>
+<p>PNG is a <dfn><a href="glossary/l/lossless-compression.html">lossless</a></dfn> image format. It compresses the picture to save space, but decoding restores exactly the pixels that went in. It supports millions of colors, smooth transparency through an <a href="glossary/a/alpha-channel.html">alpha channel</a>, and several color types including grayscale and indexed palettes.</p>
+<p>The file is built from named <dfn><a href="glossary/c/chunk.html">chunks</a></dfn>. One chunk holds the header, several hold the compressed image, and optional chunks hold color information, text and metadata. Each chunk carries a checksum, so damage is detected rather than silently drawn.</p>
+
+<h3>Why it matters</h3>
+<p>PNG is the safe choice when the picture must stay exact: a screenshot with sharp text, a logo with transparency, a diagram with flat colors, an image that will be edited repeatedly. Saving those as JPEG blurs edges and adds rings. Conversely, PNG is usually a poor choice for a photograph, where it can be many times larger than a good JPEG or AVIF.</p>
+
+<h3>How to think about it</h3>
+<p>Think of a spreadsheet with a checksum on every row. The compression step notices that neighboring cells are similar and stores the differences, which are mostly small. The checksum on each block proves the row survived the trip. A program can tell you which block failed instead of showing a corrupted picture without warning.</p>
+
+<h3>New words</h3>
+<dl>
+<dt>Chunk</dt>
+<dd>A length-prefixed block with a four-letter type and a CRC-32 checksum.</dd>
+<dt><a href="glossary/d/deflate.html">DEFLATE</a></dt>
+<dd>The lossless compression used inside the image data chunks.</dd>
+<dt><a href="glossary/c/crc-32.html">CRC-32</a></dt>
+<dd>A checksum that detects accidental changes to a chunk.</dd>
+<dt>Row filter</dt>
+<dd>A reversible transform that makes neighboring bytes in a row easier to compress.</dd>
+<dt><a href="glossary/a/alpha-channel.html">Alpha channel</a></dt>
+<dd>Per-pixel transparency, including partial opacity.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Inspect and optimize a PNG</h2>
+<p><strong>Goal:</strong> you will read a PNG's color type, bit depth and chunks, make it smaller without changing pixels, and verify that the pixels survived.</p>
+
+<h3>Worked example</h3>
+<tam-sandbox
+  title="Try it: read chunks and optimize a PNG"
+  prompt="alex@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="plain"
+  goal="List chunks, shrink the file, and confirm identical pixels">
+  <tam-fs>
+<dir name="/home/alex">
+  <file name="diagram.png" size="184320">A 1200 x 800 screenshot-like diagram with text</file>
+</dir>
+  </tam-fs>
+  <tam-cmd match="pngcheck -v diagram.png" hint="Each line is one chunk; IHDR, IDAT and IEND are required."><out>File: diagram.png (184320 bytes)
+  chunk IHDR at offset 0x00008, length 13
+    image is 1200 x 800, 24-bit RGB, non-interlaced
+  chunk iCCP at offset 0x00025, length 588
+  chunk IDAT at offset 0x00281, length 8192
+  chunk IDAT at offset 0x02289, length 8192
+  chunk IEND at offset 0x2cff1, length 0
+No errors detected in diagram.png (58 chunks, 1.2% compression).</out></tam-cmd>
+  <tam-cmd match="oxipng -o 4 --strip safe diagram.png" goal="true" hint="This rewrites the file in place with better filters and compression."><out>Processing: diagram.png
+Reducing image to 24-bit RGB
+Optimizing: diagram.png
+184320 bytes =&gt; 141822 bytes (23.04% smaller)</out></tam-cmd>
+  <tam-cmd match="pngcheck -v diagram.png | sed -n '1,5p'" hint="The structure is unchanged; only the compressed size moved."><out>File: diagram.png (141822 bytes)
+  chunk IHDR at offset 0x00008, length 13
+    image is 1200 x 800, 24-bit RGB, non-interlaced
+  chunk iCCP at offset 0x00025, length 588
+  chunk IDAT at offset 0x00281, length 8192</out></tam-cmd>
+  <tam-init>Try: pngcheck -v diagram.png, then oxipng -o 4 --strip safe diagram.png, then pngcheck again</tam-init>
+  <tam-hint after="1">The IHDR chunk reports dimensions, bit depth, color type and interlace method.</tam-hint>
+  <tam-hint after="2">Optimization changes how the pixels are compressed, not what they decode to.</tam-hint>
+  <tam-fallback>Try pngcheck -v diagram.png (or type help).</tam-fallback>
+</tam-sandbox>
+<p>The sandbox shows fixed teaching data. It does not read or change your real files.</p>
+
+<h3>What happened</h3>
+<ol>
+<li>The header reported 1200 by 800, 24-bit RGB and no interlacing. There is no alpha channel, so every pixel is opaque.</li>
+<li>The file carried an <code>iCCP</code> chunk, an embedded color profile. Optimization with <code>--strip safe</code> kept it.</li>
+<li>The optimized file kept the same image and chunks but shrank by about 23 percent. A pixel comparison would show no difference.</li>
+</ol>
+
+<h3>Try it</h3>
+<p>Pick a PNG and run <code>pngcheck -v <var>file</var></code>. Identify the header, at least one <code>IDAT</code>, and any <code>iCCP</code>, <code>eXIf</code> or text chunks. Run <code>oxipng -o 2 --strip safe <var>copy</var></code> on a copy and compare sizes. Then use <code>magick compare -metric AE <var>original</var> <var>copy</var> null:</code> and confirm the answer is zero.</p>
+
+<h3>If it goes wrong</h3>
+<dl>
+<dt><code>pngcheck: command not found</code></dt>
+<dd>Use <code>identify -verbose <var>file</var></code> for basic structure, or <code>file <var>file</var></code> for dimensions and color type.</dd>
+<dt>The optimized file looks different</dt>
+<dd>A tool may have changed the color type, dropped a profile or removed a gamma chunk. Compare pixels and inspect which chunks disappeared.</dd>
+<dt>The file is still huge after optimization</dt>
+<dd>PNG is lossless, so noisy photographs cannot shrink much. Consider JPEG, WebP or AVIF for photographic content.</dd>
+<dt><code>pngcheck</code> reports a CRC error</dt>
+<dd>A chunk was altered or truncated. Restore from a copy; the CRC is protecting you from silently drawing damaged data.</dd>
+</dl>
+
+<aside class="tamlinux">
+<p>On Tamlinux, <code>tam-open</code> detects a PNG from its signature and MIME type, so a misnamed file still opens. The <a href="desktop/apps/media.html">media page</a> covers viewing, inspecting and converting images.</p>
+</aside>
+
+<section class="quiz"><h3>Check yourself</h3>
+<p>Decide your answer before you reveal it.</p>
+<details class="q"><summary><i>Why is PNG usually better than JPEG for a screenshot?</i></summary><p>Screenshots contain sharp text and flat colors. JPEG's block transform and quantization blur edges and create ringing, while PNG stores them exactly and compresses the flat areas well.</p></details>
+<details class="q"><summary><i>Why does an optimized PNG still open identically?</i></summary><p>The optimizer changes filters, compression settings and sometimes chunk order, but not the decoded pixel array. The format is lossless, so a pixel comparison should be identical.</p></details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>Chunks, filters and the DEFLATE stream</h2>
+
+<h3>Reference</h3>
+<table>
+<tr><th>Chunk</th><th>Purpose</th></tr>
+<tr><td><code>IHDR</code></td><td>Width, height, bit depth, color type, compression, filter and interlace method</td></tr>
+<tr><td><code>PLTE</code></td><td>Palette for indexed color types</td></tr>
+<tr><td><code>tRNS</code></td><td>Transparency for palette or grayscale/RGB images</td></tr>
+<tr><td><code>IDAT</code></td><td>zlib-wrapped DEFLATE stream of filtered scanlines</td></tr>
+<tr><td><code>iCCP</code>, <code>sRGB</code>, <code>gAMA</code>, <code>cHRM</code></td><td>Color profile and color space information</td></tr>
+<tr><td><code>eXIf</code>, <code>tEXt</code>, <code>zTXt</code>, <code>iTXt</code></td><td>EXIF and textual metadata</td></tr>
+<tr><td><code>acTL</code>, <code>fcTL</code>, <code>fdAT</code></td><td>APNG animation control and frame data</td></tr>
+<tr><td><code>IEND</code></td><td>End of file</td></tr>
+</table>
+
+<h3>How it works</h3>
+<p>Every chunk is a four-byte length, a four-byte type, the data, and a four-byte CRC-32 over the type and data <cite data-ref="png-spec"><a href="bibliography/png-spec.html">W3C PNG Specification</a></cite>. The first byte of the type is uppercase for critical chunks and lowercase for ancillary chunks, so an unknown ancillary chunk can be skipped. <code>IHDR</code> must come first and <code>IEND</code> last; <code>IDAT</code> chunks must be consecutive.</p>
+<p>Before compression, each scanline is prefixed with a filter byte and transformed by one of five filters: None, Sub, Up, Average and Paeth. The filter predicts each byte from the byte to its left, the byte above, or a combination, and stores the difference. The encoder tries filters per row, then compresses the filtered stream with zlib, which is DEFLATE plus a header and Adler-32 checksum <cite data-ref="deflate-rfc1951"><a href="bibliography/deflate-rfc1951.html">RFC 1951</a></cite>. Filters are exactly reversible; a decoder must undo them before it has pixels.</p>
+<p>Color types are 0 (grayscale), 2 (RGB), 3 (indexed), 4 (grayscale plus alpha) and 6 (RGB plus alpha), with allowed bit depths from 1 to 16. A 16-bit PNG stores two bytes per sample, most significant first. Adam7 interlacing stores the image in seven passes so a partial download shows a coarse preview; it usually costs some compression and is rare on the web.</p>
+<p>Alpha can be a full channel or a single transparent color via <code>tRNS</code>. Color can be described by <code>iCCP</code> (an ICC profile), <code>sRGB</code> (a standard space declaration) or a combination of <code>gAMA</code> and <code>cHRM</code>. Contradictory color chunks are a common source of viewer differences.</p>
+
+<h3>Programs</h3>
+<table>
+<tr><th>Job</th><th>Programs</th><th>What to use them for</th></tr>
+<tr><td>Validate</td><td><code>pngcheck</code>, <code>pngfix</code></td><td>Chunk order, CRCs, truncation and stream errors.</td></tr>
+<tr><td>Optimize</td><td><code>oxipng</code>, <code>optipng</code>, <code>pngcrush</code>, <code>zopflipng</code></td><td>Filter and DEFLATE search without changing pixels.</td></tr>
+<tr><td>Inspect</td><td><code>identify -verbose</code>, <code>exiftool</code>, <code>pngcheck -v</code></td><td>Color type, depth, chunks, profiles and metadata.</td></tr>
+<tr><td>Edit</td><td>GIMP, Krita, ImageMagick, libvips</td><td>Crop, resize, composite and re-encode.</td></tr>
+<tr><td>Libraries</td><td>libpng, libspng, stb_image, Pillow, libvips</td><td>Read and write PNG in an application.</td></tr>
+</table>
+
+<h3>Algorithms</h3>
+<ul>
+<li><strong>Row filtering.</strong> Choose among None, Sub, Up, Average and Paeth per row to minimize the entropy of the residual.</li>
+<li><strong>DEFLATE.</strong> LZ77 matches and Huffman coding compress the filtered bytes.</li>
+<li><strong>CRC-32.</strong> Detect accidental corruption per chunk with a polynomial checksum.</li>
+<li><strong>Palette quantization.</strong> Build a palette for color type 3 and optionally dither.</li>
+<li><strong>Interlacing.</strong> Reorder scanlines into Adam7 passes.</li>
+<li><strong>Lossless recompression.</strong> Search filter and block choices for a smaller stream while preserving decoded samples.</li>
+</ul>
+
+<h3>Advanced usage</h3>
+<pre data-risk="read-only">pngcheck -v image.png
+oxipng -o 4 --strip safe image.png
+pngcrush -brute -reduce -ow image.png
+magick compare -metric AE original.png candidate.png null:
+exiftool -PNG:all image.png | sed -n '1,20p'</pre>
+<p>The first validates structure. The second and third optimize without changing pixels, with different algorithms and trade-offs. The fourth proves the pixels match. The fifth lists PNG-specific metadata chunks.</p>
+
+<h3>Edge cases</h3>
+<ul>
+<li>A PNG can be valid but enormous if the encoder picked poor filters; recompression often helps.</li>
+<li><code>gAMA</code> and <code>sRGB</code> or <code>iCCP</code> can conflict; browsers historically disagreed about precedence.</li>
+<li>16-bit PNGs are often downsampled by viewers even though the file holds more precision.</li>
+<li>Ancillary chunks can be safely ignored, but removing unknown ones can change appearance or provenance.</li>
+<li>APNG is not supported by every decoder that handles PNG, so an animated file may show only the first frame.</li>
+<li>Decompression bombs are possible; a decoder must bound output by the declared dimensions and expected sample count.</li>
+</ul>
+
+<section class="quiz"><h3>Check yourself</h3>
+<details class="q open"><summary><i>Why is the filter byte stored per row instead of using one global filter?</i></summary><p>Different rows have different local structure. A row inside a photograph may benefit from Up, while a row of text may benefit from Sub or Paeth. Per-row choice lets the encoder adapt and usually produces a smaller stream.</p></details>
+<details class="q open"><summary><i>A PNG passes every CRC and still decodes to the wrong picture. What should you check?</i></summary><p>The semantic fields and transforms: color type and bit depth, palette and <code>tRNS</code>, filter method, interlace method, and color chunks. A file can be structurally intact while describing its samples wrongly, especially if it was hand-edited or produced by a buggy encoder.</p></details>
+</section>
+
+<h3>Sources</h3>
+<p><cite data-ref="png-spec"><a href="bibliography/png-spec.html">W3C PNG Specification</a></cite>; <cite data-ref="deflate-rfc1951"><a href="bibliography/deflate-rfc1951.html">RFC 1951</a></cite>; <cite data-ref="icc-spec"><a href="bibliography/icc-spec.html">ICC.1:2022</a></cite>.</p>
+</section>
+
+<h2>Where next</h2>
+<ul>
+<li><a href="desktop/graphics/jpeg.html">JPEG and photographic compression</a> — the lossy alternative for photographs.</li>
+<li><a href="desktop/graphics/gif.html">GIF and palette images</a> — the format PNG replaced for still images.</li>
+<li><a href="desktop/graphics/tiff.html">TIFF and tagged raster</a> — the master format for scans and print.</li>
+</ul>
+</body></html>

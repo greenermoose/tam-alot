@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html><head>
+<title>Tag (image metadata)</title>
+<meta name="topic" content="glossary-tag">
+<meta name="summary" content="Tag (image metadata): A numbered field with a type and value that describes one property of an image or file.">
+<meta name="keywords" content="glossary-tag, tag, TIFF, EXIF, metadata, IFD, field">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="glossary">
+<meta name="parent" content="glossary/t/index.html">
+<meta name="kind" content="glossary">
+<meta name="skills" content="">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A–Z</a> / <a href="glossary/t/index.html">Terms beginning with T</a> / Tag (image metadata)</p></nav>
+
+<p>A tag is a numbered field that records one property, such as width, compression or camera model, in a structured metadata directory.</p>
+<section data-level="novice"><p>A tag is like a labelled drawer in a filing cabinet. The number tells you which property it holds, the label tells you what kind of value to expect, and the drawer contains the value. TIFF uses tags for almost everything about an image, and EXIF borrows the same idea for camera details.</p></section>
+<section data-level="learner"><p>A TIFF tag entry stores a tag number, a data type, a count and either the value or an offset to it. For example, tag 256 is image width, 259 is compression and 262 is photometric interpretation. EXIF uses TIFF-style tags inside its own directories. Because tags are numbered rather than named, a reader can skip fields it does not recognize and still find the ones it needs.</p><details class="q"><summary><i>Why does a tag store a type as well as a value?</i></summary><p>The same bytes can mean an integer, a fraction, a string or an offset. The type tells the parser how many bytes each item uses and how to interpret them, which prevents guessing.</p></details></section>
+<section data-level="expert"><p>A TIFF IFD entry is 12 bytes in classic TIFF: a 2-byte tag, a 2-byte type, a 4-byte count and a 4-byte value or offset. Types include BYTE, ASCII, SHORT, LONG, RATIONAL, SRATIONAL, FLOAT and DOUBLE, with BigTIFF widening counts and offsets. Unknown tags must be skipped using the type size and count. EXIF adds private tags and sub-IFDs for GPS and interoperability. Parsers must validate counts and offsets, because a crafted tag can otherwise cause huge allocations or out-of-bounds reads.</p></section>
+<p><a href="glossary/index.html">All glossary terms</a>; <a href="bibliography/index.html">reference sources</a>.</p>
+</body></html>

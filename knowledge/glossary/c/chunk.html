@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html><head>
+<title>Chunk (file structure)</title>
+<meta name="topic" content="glossary-chunk">
+<meta name="summary" content="Chunk (file structure): A length-prefixed block inside a container, usually carrying a type and its own checksum.">
+<meta name="keywords" content="glossary-chunk, chunk, container, PNG, RIFF, block, box, checksum">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="glossary">
+<meta name="parent" content="glossary/c/index.html">
+<meta name="kind" content="glossary">
+<meta name="skills" content="">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A–Z</a> / <a href="glossary/c/index.html">Terms beginning with C</a> / Chunk (file structure)</p></nav>
+
+<p>A chunk is a self-contained block inside a file, with a declared length and usually a type that says what it contains.</p>
+<section data-level="novice"><p>Think of a train made of carriages. Each carriage has a label and a known length, so you can find the dining car without inspecting every seat. A file chunk works the same way: a program reads the length, notes the type and jumps to the next block. PNG and WebP are built from chunks.</p></section>
+<section data-level="learner"><p>A chunk usually contains a length, a type or identifier and the data. PNG chunks also carry a CRC-32 checksum, and the type's capitalization says whether a reader may safely ignore it. RIFF, used by WebP, uses four-byte chunk identifiers and little-endian lengths with even-byte padding. ISO BMFF calls its equivalent structures boxes. Length-prefixed blocks make it possible to skip unknown content without understanding it.</p><details class="q"><summary><i>Why must a parser check a chunk's length before using it?</i></summary><p>A corrupt or malicious length can point outside the file or overflow a calculation. Checking the length against the remaining bytes prevents reading past the buffer and limits memory use.</p></details></section>
+<section data-level="expert"><p>Chunked formats trade simplicity for robustness. PNG orders critical chunks strictly and forbids unknown critical chunks; ancillary chunks can be skipped. RIFF chunks are padded to even lengths, and the padding byte is not counted in the size. ISO BMFF boxes can be nested and can use 64-bit extended sizes. Parsers must reject zero or absurd lengths, detect loops in linked structures, and avoid allocating from untrusted counts. Checksums catch accidental damage but not a deliberate rewrite that recomputes them.</p></section>
+<p><a href="glossary/index.html">All glossary terms</a>; <a href="bibliography/index.html">reference sources</a>.</p>
+</body></html>
