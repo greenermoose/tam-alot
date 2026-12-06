@@ -3,7 +3,7 @@ WHATNOW
 What tam-alot is doing now and what comes next. Read this first;
 revise it at the end of every session (work/README-work).
 
-Updated: 2026-12-06, with W14
+Updated: 2026-12-06, with W16
 
 STATE
 
@@ -23,6 +23,9 @@ STATE
 
   W13 standardized the dev corpus install and make dev loop; P03 (the
   tools/dev.lua refactor) is complete.
+
+  W16 fixed S1 glossary audit finding: 20 bare acronym titles now have
+  parenthetical expansions.
 
 NEXT
 

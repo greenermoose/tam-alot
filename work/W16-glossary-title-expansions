@@ -1,0 +1,26 @@
+W16 GLOSSARY TITLE EXPANSIONS
+
+Date: 2026-12-06
+AI harness: Kilo 7.8.40
+AI model: nvidia/nemotron-3-ultra-550b-a55b:free
+Commits: b3a650b
+
+GUIDANCE
+
+  Fred: "Fix the titles. Ask if you have questions. You should edit each HTML file carefully, just changing the title and leaving the rest unaffected so you don't inadvertently create problems with the file."
+
+DONE
+
+  - Fixed 20 glossary pages flagged by corpus audit (S1 finding) that had bare acronym titles without parenthetical expansions
+  - Each file: only the <title> element was changed; all other content (meta tags, body, breadcrumbs) preserved
+  - Files changed: blake2, blake3, bt-2020, bt-601, bt-709, c11, deflate, hammer2, i420, iec-61000-4-2, ieee-754, llvm, lz4, lz77, minix, nv12, qnx, quic, ttx, yuyv
+  - Verified changes with read tool after edits
+
+FAILED
+
+  Nothing.
+
+HANDOFF
+
+  - The S1 audit finding for these 20 entries is resolved. 45 other audit-flagged "bare" titles already had expansions in their titles or are product names (COSMIC, GNOME, MX Linux, QWERTY, SUSE, PKGBUILD) that don't require expansions.
+  - Next: Consider running `make lint` to verify the linter passes on these pages, or address remaining audit findings (S2-S4) if prioritized.
