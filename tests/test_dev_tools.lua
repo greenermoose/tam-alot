@@ -173,6 +173,82 @@ S.test("assemble-corpus standalone Volume 1 synthesizes index.html and preserves
     end)
 end)
 
+S.test("dev.corpus build_assemble_cmd supports cache_dir, only, deleted, base_knowledge, and check_all_links", function()
+    local cmd = dev_corpus.build_assemble_cmd("/alot", nil, "/out", {
+        base_knowledge = "/usr/share/doc/tamlinux/knowledge",
+        cache_dir = "/alot/build/corpus-cache/packaged-base",
+        only = { "glossary/g/gnome.html" },
+        deleted = { "glossary/o/old.html" },
+        check_all_links = true,
+        check = true,
+        reader = "/usr/bin/tam",
+    })
+    T.eq(cmd, {
+        "luajit", "/alot/tools/assemble-corpus.lua",
+        "--output", "/out",
+        "--base-knowledge", "/usr/share/doc/tamlinux/knowledge",
+        "--cache-dir", "/alot/build/corpus-cache/packaged-base",
+        "--only", "glossary/g/gnome.html",
+        "--deleted", "glossary/o/old.html",
+        "--check-all-links",
+        "--check", "--reader", "/usr/bin/tam",
+    })
+end)
+
+S.test("proc.run with stream=true captures output", function()
+    local proc = require("proc")
+    local res = proc.run({ "sh", "-c", "printf 'hello-stream\\n'" }, { stream = true })
+    T.eq(res.code, 0)
+    T.eq(res.stdout, "hello-stream\n")
+end)
+
+S.test("assemble-corpus --base-knowledge overlays packaged Volume 0 while local Volume 1 wins and honors --deleted", function()
+    local assemble = require("assemble-corpus")
+    local json = require("json")
+    T.with_tempdir(function(base)
+        local alot = posix.join(base, "tam-alot")
+        local pkg = posix.join(base, "pkg-knowledge")
+        local out = posix.join(base, "out")
+        posix.makedirs(posix.join(alot, "knowledge", "glossary", "g"))
+        posix.makedirs(posix.join(pkg, "glossary", "b"))
+        posix.makedirs(posix.join(pkg, "glossary", "g"))
+        posix.makedirs(posix.join(pkg, "glossary", "o"))
+
+        assert(posix.write_file(posix.join(alot, "knowledge", "version"), "0.152.5\n"))
+        assert(posix.write_file(posix.join(alot, "knowledge", "glossary", "g", "gnome.html"),
+            "<!DOCTYPE html><html><head><title>GNOME (edited)</title></head><body><p>local edit</p></body></html>\n"))
+
+        assert(posix.write_file(posix.join(pkg, "version"), "0.152.3\n"))
+        assert(posix.write_file(posix.join(pkg, "index.html"),
+            "<!DOCTYPE html><html><head><title>Guide</title></head><body><p>Volume 0 index</p></body></html>\n"))
+        assert(posix.write_file(posix.join(pkg, "glossary", "b", "bud.html"),
+            "<!DOCTYPE html><html><head><title>Bud</title></head><body><p>Volume 0 bud</p></body></html>\n"))
+        assert(posix.write_file(posix.join(pkg, "glossary", "g", "gnome.html"),
+            "<!DOCTYPE html><html><head><title>GNOME (old)</title></head><body><p>packaged old</p></body></html>\n"))
+        assert(posix.write_file(posix.join(pkg, "glossary", "o", "old.html"),
+            "<!DOCTYPE html><html><head><title>Old</title></head><body><p>deleted in alot</p></body></html>\n"))
+        assert(posix.write_file(posix.join(pkg, "index.json"), json.encode({
+            { path = "index.html", rev = 7, updated = "2026-12-01 10:00" },
+            { path = "glossary/b/bud.html", rev = 3, updated = "2026-12-02 11:00" },
+        })))
+
+        local knowledge = assemble.materialize(out, { alot }, false, true, {
+            base_knowledge = pkg,
+            deleted = { ["glossary/o/old.html"] = true },
+        })
+
+        T.eq(posix.read_file(posix.join(knowledge, "version")), "0.152.5\n")
+        T.contains(posix.read_file(posix.join(knowledge, "index.html")) or "", "Volume 0 index")
+        T.contains(posix.read_file(posix.join(knowledge, "glossary", "b", "bud.html")) or "", "Volume 0 bud")
+        T.contains(posix.read_file(posix.join(knowledge, "glossary", "g", "gnome.html")) or "", "local edit")
+        T.ok(not posix.exists(posix.join(knowledge, "glossary", "o", "old.html")), "deleted page must not be resurrected")
+
+        local revs = json.decode(posix.read_file(posix.join(knowledge, "revisions.json")))
+        T.eq(revs["glossary/b/bud.html"][1], 3)
+        T.eq(revs["glossary/b/bud.html"][2], "2026-12-02 11:00")
+    end)
+end)
+
 local is_main = false
 if arg and arg[0] then
     local a0 = posix.realpath(arg[0]) or posix.abspath(arg[0])

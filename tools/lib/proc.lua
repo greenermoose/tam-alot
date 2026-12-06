@@ -74,12 +74,13 @@ local function exec_child(argv, env, cwd)
     C._exit(127)
 end
 
--- Run a subprocess with optional capture, stdin, env, cwd, timeout.
--- opts: { capture=true/false, merge_stderr=false, stdin=string, env=table,
---         cwd=string, timeout=sec, check=false, inherit_env=false }
+-- Run a subprocess with optional capture, stream, stdin, env, cwd, timeout.
+-- opts: { capture=true/false, stream=true/false, merge_stderr=false, stdin=string,
+--         env=table, cwd=string, timeout=sec, check=false, inherit_env=false }
 function M.run(argv, opts)
     opts = opts or {}
-    local capture = opts.capture
+    local stream = opts.stream or false
+    local capture = opts.capture or stream
     local env = opts.env
     if env and opts.inherit_env then
         local merged = posix.environ()
@@ -204,7 +205,12 @@ function M.run(argv, opts)
                 if idx_out >= 0 and pfds[idx_out].revents ~= 0 then
                     local n = tonumber(C.read(out_fd, buf, 65536))
                     if n > 0 then
-                        stdout_chunks[#stdout_chunks + 1] = ffi.string(buf, n)
+                        local chunk = ffi.string(buf, n)
+                        stdout_chunks[#stdout_chunks + 1] = chunk
+                        if stream then
+                            io.stdout:write(chunk)
+                            io.stdout:flush()
+                        end
                     elseif n == 0 or (n < 0 and ffi.errno() ~= posix.EAGAIN and ffi.errno() ~= posix.EINTR) then
                         C.close(out_fd); out_fd = -1
                     end
@@ -212,7 +218,12 @@ function M.run(argv, opts)
                 if idx_err >= 0 and pfds[idx_err].revents ~= 0 then
                     local n = tonumber(C.read(err_fd, buf, 65536))
                     if n > 0 then
-                        stderr_chunks[#stderr_chunks + 1] = ffi.string(buf, n)
+                        local chunk = ffi.string(buf, n)
+                        stderr_chunks[#stderr_chunks + 1] = chunk
+                        if stream then
+                            io.stderr:write(chunk)
+                            io.stderr:flush()
+                        end
                     elseif n == 0 or (n < 0 and ffi.errno() ~= posix.EAGAIN and ffi.errno() ~= posix.EINTR) then
                         C.close(err_fd); err_fd = -1
                     end

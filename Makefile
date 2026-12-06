@@ -32,16 +32,19 @@ PREFIX  ?= $(HOME)/.local
 DATADIR ?= $(PREFIX)/share/doc/tamlinux/knowledge
 BUILD   ?= build
 BUD     ?= $(wildcard ../tam-bud)
+BASE_KNOWLEDGE ?= $(if $(BUD),,$(if $(wildcard /usr/share/doc/tamlinux/knowledge/index.html),/usr/share/doc/tamlinux/knowledge))
+CACHE_MODE = $(if $(BUD),combined,$(if $(BASE_KNOWLEDGE),packaged-base,alot))
+CACHE_DIR = $(BUILD)/corpus-cache/$(CACHE_MODE)
 TAM_READER ?=
 PREVIEW_READER = $(or $(TAM_READER),$(shell command -v tam 2>/dev/null))
 
 ASSEMBLE_CMD = $(if $(and $(BUD),$(wildcard $(BUD)/tools/assemble-corpus.lua)),\
-	$(LUAJIT) "$(BUD)/tools/assemble-corpus.lua" --alot "$(CURDIR)",\
-	$(LUAJIT) tools/assemble-corpus.lua)
+	$(LUAJIT) "$(BUD)/tools/assemble-corpus.lua" --alot "$(CURDIR)" --cache-dir "$(CACHE_DIR)",\
+	$(LUAJIT) tools/assemble-corpus.lua --cache-dir "$(CACHE_DIR)" $(if $(BASE_KNOWLEDGE),--base-knowledge "$(BASE_KNOWLEDGE)"))
 
 .DEFAULT_GOAL := help
 
-.PHONY: help check test check-repo corpus build corpus-check preview tldr-index \
+.PHONY: help check test check-repo corpus build corpus-check corpus-check-all preview tldr-index \
         audit-glossary install install-corpus-dev uninstall-corpus clean dev update \
         lint lint-sync lint-sync-check
 
@@ -56,7 +59,8 @@ help:
 	@printf '  lint-sync       Refresh the vendored linter and rules from $$(BUD)\n'
 	@printf '  lint-sync-check Report whether the vendored linter matches $$(BUD)\n'
 	@printf '  corpus              Assemble Guide into $(BUILD)/guide (alias: build)\n'
-	@printf '  corpus-check        Assemble Guide and run corpus/link checks\n'
+	@printf '  corpus-check        Assemble Guide and run incremental corpus/link checks (PAGES=<rel>...)\n'
+	@printf '  corpus-check-all    Re-examine every page from scratch (uncached) + check-repo\n'
 	@printf '  preview             Open a corpus page (PAGE=<path-or-topic>)\n'
 	@printf '  tldr-index          Rebuild knowledge/tldr/index.tsv\n'
 	@printf '  audit-glossary      Run read-only glossary audit (tools/audit-glossary.sh)\n'
@@ -98,11 +102,20 @@ corpus build:
 
 corpus-check:
 	@if [ -n "$(PREVIEW_READER)" ]; then \
-		SKIP_COVERAGE_CHECK=1 $(ASSEMBLE_CMD) --check --reader "$(PREVIEW_READER)" --output "$(BUILD)/guide"; \
+		SKIP_COVERAGE_CHECK=1 $(ASSEMBLE_CMD) $(foreach p,$(PAGES),--only "$(p)") --check --reader "$(PREVIEW_READER)" --output "$(BUILD)/guide"; \
 	else \
 		$(ASSEMBLE_CMD) --output "$(BUILD)/guide"; \
 		$(LUAJIT) -e 'package.path = "tools/?.lua;tools/lib/?.lua;" .. package.path; require("dev.corpus").validate_links("$(BUILD)/guide")'; \
 	fi
+
+corpus-check-all:
+	@if [ -n "$(PREVIEW_READER)" ]; then \
+		CORPUS_CACHE=0 SKIP_COVERAGE_CHECK=1 $(ASSEMBLE_CMD) --check --reader "$(PREVIEW_READER)" --output "$(BUILD)/guide"; \
+	else \
+		CORPUS_CACHE=0 $(ASSEMBLE_CMD) --output "$(BUILD)/guide"; \
+		$(LUAJIT) -e 'package.path = "tools/?.lua;tools/lib/?.lua;" .. package.path; require("dev.corpus").validate_links("$(BUILD)/guide")'; \
+	fi
+	@$(LUAJIT) tools/check-repo.lua $(if $(BUD),--bud "$(BUD)")
 
 preview: corpus
 	@test -n "$(PAGE)" || { printf '%s\n' 'Usage: make preview PAGE=<path-or-topic>' >&2; exit 1; }

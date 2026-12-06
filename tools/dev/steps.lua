@@ -182,12 +182,17 @@ function M.step_index_followup(root, main_sha, claim_state, committed, bud_path)
     end
 
     local build_dir = posix.join(root, "build", "guide")
-    local cmd = corpus.build_assemble_cmd(root, bud_path, build_dir)
+    local base_knowledge = corpus.detect_base_knowledge(bud_path)
+    local cache_dir = corpus.cache_dir_for(root, bud_path, base_knowledge)
+    local cmd = corpus.build_assemble_cmd(root, bud_path, build_dir, {
+        cache_dir = cache_dir,
+        base_knowledge = base_knowledge,
+    })
     local start = posix.monotonic()
-    local res = proc.run(cmd, { cwd = root, capture = true, merge_stderr = true, inherit_env = true })
+    local res = proc.run(cmd, { cwd = root, stream = true, merge_stderr = true, inherit_env = true })
     utils.WORK_SECONDS = utils.WORK_SECONDS + (posix.monotonic() - start)
     if res.code ~= 0 then
-        utils.dev_error("corpus build failed:\n" .. utils.trim(res.stdout or ""))
+        utils.dev_error("corpus build failed")
     end
 
     local st_args = { "status", "--porcelain=v1", "-z", "--" }
@@ -226,10 +231,10 @@ function M.step_index_followup(root, main_sha, claim_state, committed, bud_path)
         print(string.format("Committed %s: %s", idx_sha, idx_subject))
 
         local start2 = posix.monotonic()
-        local res2 = proc.run(cmd, { cwd = root, capture = true, merge_stderr = true, inherit_env = true })
+        local res2 = proc.run(cmd, { cwd = root, stream = true, merge_stderr = true, inherit_env = true })
         utils.WORK_SECONDS = utils.WORK_SECONDS + (posix.monotonic() - start2)
         if res2.code ~= 0 then
-            utils.dev_error("second corpus build failed:\n" .. utils.trim(res2.stdout or ""))
+            utils.dev_error("second corpus build failed")
         end
     end
 end
@@ -262,13 +267,28 @@ function M.step_install(root, changes, bud_path, default_prefix, tam_path)
 
     local output_dir = posix.join(resolved_prefix, "share", "doc", "tamlinux", "knowledge")
     print(string.format("Installing corpus to %s", output_dir))
+    io.stdout:flush()
 
-    local cmd = corpus.build_assemble_cmd(root, bud_path, output_dir)
+    local build_dir = posix.join(root, "build", "guide")
     local start = posix.monotonic()
-    local res = proc.run(cmd, { cwd = root, capture = true, merge_stderr = true, inherit_env = true })
-    utils.WORK_SECONDS = utils.WORK_SECONDS + (posix.monotonic() - start)
-    if res.code ~= 0 then
-        utils.dev_error("corpus install failed:\n" .. utils.trim(res.stdout or ""))
+    if posix.is_file(posix.join(build_dir, "index.html")) and posix.is_file(posix.join(build_dir, "index.tsv")) then
+        print("  copying verified build/guide...")
+        io.stdout:flush()
+        if posix.exists(output_dir) then posix.rmtree(output_dir) end
+        assert(posix.copytree(build_dir, output_dir))
+        utils.WORK_SECONDS = utils.WORK_SECONDS + (posix.monotonic() - start)
+    else
+        local base_knowledge = corpus.detect_base_knowledge(bud_path)
+        local cache_dir = corpus.cache_dir_for(root, bud_path, base_knowledge)
+        local cmd = corpus.build_assemble_cmd(root, bud_path, output_dir, {
+            cache_dir = cache_dir,
+            base_knowledge = base_knowledge,
+        })
+        local res = proc.run(cmd, { cwd = root, stream = true, merge_stderr = true, inherit_env = true })
+        utils.WORK_SECONDS = utils.WORK_SECONDS + (posix.monotonic() - start)
+        if res.code ~= 0 then
+            utils.dev_error("corpus install failed")
+        end
     end
 
     local tam_bin = tam_path or find_tam_binary()

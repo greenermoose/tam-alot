@@ -173,7 +173,31 @@ function M.project_page(text, paths, path_ids, volume1, volume0, source_rel)
     end, step1)
 end
 
-function M.materialize(tree, sources, has_bud, has_alot)
+local function is_generated_glossary_index(rel)
+    if rel == "glossary/index.html" then return true end
+    local sec = rel:match("^glossary/([^/]+)/index%.html$")
+    return sec ~= nil and (sec == "numeric" or (#sec == 1 and sec:match("^[a-z]$") ~= nil))
+end
+
+local function progress(msg)
+    io.stdout:write("  " .. msg .. "\n")
+    io.stdout:flush()
+end
+
+local function normalize_rel_set(list)
+    if not list or #list == 0 then return nil end
+    local set = {}
+    for i = 1, #list do
+        local p = list[i]:gsub("^knowledge/", "")
+        if p ~= "" then set[p] = true end
+    end
+    return next(set) and set or nil
+end
+
+function M.materialize(tree, sources, has_bud, has_alot, mat_opts)
+    mat_opts = mat_opts or {}
+    local base_knowledge = mat_opts.base_knowledge
+    local deleted = mat_opts.deleted or {}
     local knowledge = posix.join(tree, "knowledge")
     assert(posix.makedirs(knowledge))
     local revisions = {}
@@ -220,6 +244,45 @@ function M.materialize(tree, sources, has_bud, has_alot)
             end
             ::continue_walk::
         end
+    end
+
+    -- Overlay packaged Volume 0 base (e.g. /usr/share/doc/tamlinux/knowledge)
+    -- when no sibling tam-bud checkout is present. Local Volume 1 files win,
+    -- deleted paths are excluded, and generated outputs / glossary indexes are skipped.
+    if base_knowledge and posix.is_dir(base_knowledge) then
+        local base_index_text = posix.read_file(posix.join(base_knowledge, "index.json"))
+        if base_index_text then
+            local ok_idx, base_entries = pcall(json.decode, base_index_text)
+            if ok_idx and type(base_entries) == "table" then
+                for i = 1, #base_entries do
+                    local e = base_entries[i]
+                    if type(e) == "table" and type(e.path) == "string"
+                            and not revisions[e.path] and not deleted[e.path] then
+                        revisions[e.path] = { e.rev or 1, e.updated or "" }
+                    end
+                end
+            end
+        end
+        local base_walked = posix.walk_files(base_knowledge)
+        for j = 1, #base_walked do
+            local f = base_walked[j]
+            local rel = f.rel
+            if not pipeline.OUTPUTS[rel] and rel ~= "revisions.json"
+                    and not is_generated_glossary_index(rel) and not deleted[rel] then
+                if rel == "version" then
+                    if not files["version"] then
+                        files["version"] = f.path
+                        rel_list[#rel_list + 1] = "version"
+                    elseif semver_gt(parse_semver_tuple(f.path), parse_semver_tuple(files["version"])) then
+                        files["version"] = f.path
+                    end
+                elseif not files[rel] then
+                    files[rel] = f.path
+                    rel_list[#rel_list + 1] = rel
+                end
+            end
+        end
+        has_bud = true
     end
     table.sort(rel_list)
 
@@ -280,7 +343,7 @@ function M.materialize(tree, sources, has_bud, has_alot)
         assert(posix.makedirs(posix.dirname(dst)))
         if rel == "index.html" and synthetic_index then
             assert(posix.write_file(dst, synthetic_index))
-        elseif #sources == 1 and rel:sub(-5) == ".html" then
+        elseif (not (has_bud and has_alot)) and rel:sub(-5) == ".html" then
             assert(posix.write_file(dst, M.project_page(posix.read_file(src) or "", project_paths, path_ids, volume1, volume0, rel)))
             -- copy mtime/perm
             local st = posix.stat(src)
@@ -298,9 +361,11 @@ function M.materialize(tree, sources, has_bud, has_alot)
         end
     end
     assert(posix.makedirs(posix.join(tree, "tests")))
-    if #sources > 1 then
+    if has_bud and has_alot then
         if posix.is_file(posix.join(ROOT, "tests/guide.lua")) then
             assert(posix.symlink(posix.join(ROOT, "tests/guide.lua"), posix.join(tree, "tests/guide.lua")))
+        elseif posix.is_file(posix.join(ROOT, "tests/guide-volume1.lua")) then
+            assert(posix.symlink(posix.join(ROOT, "tests/guide-volume1.lua"), posix.join(tree, "tests/guide.lua")))
         elseif posix.is_file(posix.join(ROOT, "tests/guide.sh")) then
             assert(posix.symlink(posix.join(ROOT, "tests/guide.sh"), posix.join(tree, "tests/guide.sh")))
         end
@@ -327,12 +392,13 @@ end
 
 local function main()
     local opts = cli.parse(arg, {
-        flags = { check = true, help = true },
-        options = { alot = true, bud = true, output = true, reader = true },
+        flags = { check = true, ["check-all-links"] = true, help = true },
+        options = { alot = true, bud = true, output = true, reader = true, ["cache-dir"] = true, ["base-knowledge"] = true },
+        multi = { only = true, deleted = true },
         shorts = { h = "help" },
     })
     if opts.help then
-        io.stdout:write("Usage: assemble-corpus.lua [--output DIR] [--alot DIR] [--bud DIR] [--reader BIN] [--check] [-h|--help]\n")
+        io.stdout:write("Usage: assemble-corpus.lua [--output DIR] [--alot DIR] [--bud DIR] [--base-knowledge DIR] [--cache-dir DIR] [--only PATH ...] [--deleted PATH ...] [--check-all-links] [--reader BIN] [--check] [-h|--help]\n")
         os.exit(0)
     end
     -- Determine primary source based on REPO
@@ -366,25 +432,36 @@ local function main()
             sources[2] = bud_abs
             has_bud = true
         end
+        local base_knowledge = nil
+        if opts["base-knowledge"] and opts["base-knowledge"] ~= "" then
+            if not posix.is_dir(opts["base-knowledge"]) then
+                error("--base-knowledge directory not found: " .. opts["base-knowledge"], 0)
+            end
+            base_knowledge = posix.realpath(opts["base-knowledge"]) or posix.abspath(opts["base-knowledge"])
+        end
+        local cache_mode = (has_bud and has_alot) and "combined"
+            or (base_knowledge and "packaged-base")
+            or (has_bud and "bud" or "alot")
+        local cache_dir = (opts["cache-dir"] and opts["cache-dir"] ~= "")
+            and (posix.realpath(opts["cache-dir"]) or posix.abspath(opts["cache-dir"]))
+            or posix.join(ROOT, "build", "corpus-cache", cache_mode)
+        local only_set = normalize_rel_set(opts.only)
+        local deleted_set = normalize_rel_set(opts.deleted)
         local work = assert(posix.mkdtemp("tam-corpus-"))
         local wok, werr = pcall(function()
-            local knowledge = M.materialize(work, sources, has_bud, has_alot)
-            local rc = pipeline.run(work, opts.check and "check" or "build", opts.reader)
+            progress("materializing corpus...")
+            local knowledge = M.materialize(work, sources, has_bud, has_alot, {
+                base_knowledge = base_knowledge,
+                deleted = deleted_set,
+            })
+            local rc = pipeline.run(work, opts.check and "check" or "build", opts.reader, false, {
+                cache_dir = cache_dir,
+                only = only_set,
+                check_all_links = opts["check-all-links"] or false,
+            })
             if rc ~= 0 then error("__PIPELINE_FAILED__", 0) end
-            local entries = json.decode(posix.read_file(posix.join(knowledge, "index.json")))
-            local available = {}
-            for _, f in ipairs(posix.walk_files(knowledge)) do available[f.rel] = true end
-            local builder = pipeline.load_module("build-index")
-            for i = 1, #entries do
-                local entry = entries[i]
-                local rel = entry.path
-                local doc = builder.LearningHTML(posix.read_file(posix.join(knowledge, rel)) or "")
-                local broken = pipeline.broken_internal_links(doc.hrefs, available, entry.search.anchors)
-                if #broken > 0 then
-                    error(rel .. ": unresolved links: " .. table.concat(broken, ", "), 0)
-                end
-            end
             if opts.output then
+                progress("copying assembled corpus to " .. opts.output .. "...")
                 if posix.exists(opts.output) then posix.rmtree(opts.output) end
                 assert(posix.copytree(knowledge, opts.output, function(name)
                     return name == "revisions.json"

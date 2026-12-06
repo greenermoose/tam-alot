@@ -7,6 +7,52 @@ local corpus_pipeline = require("corpus_pipeline")
 
 local M = {}
 
+M.PACKAGED_KNOWLEDGE = "/usr/share/doc/tamlinux/knowledge"
+
+function M.detect_base_knowledge(bud_path)
+    if bud_path and bud_path ~= "" then
+        return nil
+    end
+    local env_base = os.getenv("TAM_BASE_KNOWLEDGE")
+    if env_base ~= nil then
+        if env_base == "" then return nil end
+        if posix.is_file(posix.join(env_base, "index.html")) then
+            return env_base
+        end
+        return nil
+    end
+    if posix.is_file(posix.join(M.PACKAGED_KNOWLEDGE, "index.html")) then
+        return M.PACKAGED_KNOWLEDGE
+    end
+    return nil
+end
+
+function M.cache_dir_for(root, bud_path, base_knowledge)
+    local mode = (bud_path and bud_path ~= "") and "combined"
+        or ((base_knowledge and base_knowledge ~= "") and "packaged-base" or "alot")
+    return posix.join(root, "build", "corpus-cache", mode)
+end
+
+function M.dirty_corpus_pages(root, changes)
+    local dirty_html = {}
+    local deleted_html = {}
+    if not changes or not changes.paths then
+        return dirty_html, deleted_html
+    end
+    for i = 1, #changes.paths do
+        local p = changes.paths[i]
+        if p:sub(1, 10) == "knowledge/" and p:sub(-5) == ".html" then
+            local rel = p:sub(11)
+            if posix.is_file(posix.join(root, p)) then
+                dirty_html[#dirty_html + 1] = rel
+            else
+                deleted_html[#deleted_html + 1] = rel
+            end
+        end
+    end
+    return dirty_html, deleted_html
+end
+
 function M.build_assemble_cmd(root, bud_path, output_dir, opts)
     local cmd
     if bud_path then
@@ -22,6 +68,29 @@ function M.build_assemble_cmd(root, bud_path, output_dir, opts)
             posix.join(root, "tools", "assemble-corpus.lua"),
             "--output", output_dir,
         }
+        if opts and opts.base_knowledge and opts.base_knowledge ~= "" then
+            cmd[#cmd + 1] = "--base-knowledge"
+            cmd[#cmd + 1] = opts.base_knowledge
+        end
+    end
+    if opts and opts.cache_dir and opts.cache_dir ~= "" then
+        cmd[#cmd + 1] = "--cache-dir"
+        cmd[#cmd + 1] = opts.cache_dir
+    end
+    if opts and opts.only then
+        for i = 1, #opts.only do
+            cmd[#cmd + 1] = "--only"
+            cmd[#cmd + 1] = opts.only[i]
+        end
+    end
+    if opts and opts.deleted then
+        for i = 1, #opts.deleted do
+            cmd[#cmd + 1] = "--deleted"
+            cmd[#cmd + 1] = opts.deleted[i]
+        end
+    end
+    if opts and opts.check_all_links then
+        cmd[#cmd + 1] = "--check-all-links"
     end
     if opts and opts.check then
         cmd[#cmd + 1] = "--check"
@@ -73,32 +142,57 @@ end
 function M.step_build_and_test(root, changes, bud_path, tam_path)
     print("== 5. Build and test ==")
 
+    local step_start = posix.monotonic()
     local build_dir = posix.join(root, "build", "guide")
-    local use_check = tam_path ~= nil and tam_path ~= ""
-    local cmd = M.build_assemble_cmd(root, bud_path, build_dir, use_check and { check = true, reader = tam_path } or nil)
+    local base_knowledge = M.detect_base_knowledge(bud_path)
+    local cache_dir = M.cache_dir_for(root, bud_path, base_knowledge)
+    local dirty_html, deleted_html = M.dirty_corpus_pages(root, changes)
 
-    print(use_check and "Building and checking corpus..." or "Building corpus...")
+    if base_knowledge then
+        print(string.format("Using packaged Volume 0 base from %s (no sibling tam-bud checkout).", base_knowledge))
+    end
+
+    local has_html_edits = #dirty_html > 0 or #deleted_html > 0
+    local use_check = (tam_path ~= nil and tam_path ~= "") and has_html_edits
+    local assemble_opts = {
+        check = use_check,
+        reader = use_check and tam_path or nil,
+        cache_dir = cache_dir,
+        base_knowledge = base_knowledge,
+        only = (#dirty_html > 0) and dirty_html or nil,
+        deleted = (#deleted_html > 0) and deleted_html or nil,
+        check_all_links = #deleted_html > 0,
+    }
+    local cmd = M.build_assemble_cmd(root, bud_path, build_dir, assemble_opts)
+
+    if use_check and #dirty_html > 0 then
+        print(string.format("Checking %d changed page(s) and updating corpus indexes...", #dirty_html))
+    elseif use_check then
+        print(string.format("Checking links after %d deleted page(s) and updating corpus indexes...", #deleted_html))
+    else
+        print("Updating corpus indexes...")
+    end
+    io.stdout:flush()
+
     local start = posix.monotonic()
     local res = proc.run(cmd, {
         cwd = root,
-        capture = true,
+        stream = true,
         merge_stderr = true,
         inherit_env = true,
         env = { SKIP_COVERAGE_CHECK = "1" },
     })
     utils.WORK_SECONDS = utils.WORK_SECONDS + (posix.monotonic() - start)
     if res.code ~= 0 then
-        local detail = utils.trim(res.stdout or "")
-        if detail ~= "" then
-            io.stderr:write("Corpus build failed:\n" .. detail .. "\n")
-        end
         utils.dev_error("corpus build failed")
     end
 
-    if not use_check then
+    if not use_check and (tam_path == nil or tam_path == "") then
         M.validate_links(build_dir)
     end
 
+    print("Running repository checks...")
+    io.stdout:flush()
     local repo_cmd = { "luajit", posix.join(root, "tools", "check-repo.lua") }
     if bud_path and bud_path ~= "" then
         repo_cmd[#repo_cmd + 1] = "--bud"
@@ -107,18 +201,14 @@ function M.step_build_and_test(root, changes, bud_path, tam_path)
     local repo_start = posix.monotonic()
     local repo_res = proc.run(
         repo_cmd,
-        { cwd = root, capture = true, merge_stderr = true, inherit_env = true }
+        { cwd = root, stream = true, merge_stderr = true, inherit_env = true }
     )
     utils.WORK_SECONDS = utils.WORK_SECONDS + (posix.monotonic() - repo_start)
     if repo_res.code ~= 0 then
-        local detail = utils.trim(repo_res.stdout or "")
-        if detail ~= "" then
-            io.stderr:write("Repository check failed:\n" .. detail .. "\n")
-        end
         utils.dev_error("repository consistency check failed")
     end
 
-    print("Corpus build and checks passed.")
+    print(string.format("Corpus build and checks passed (%.1fs).", posix.monotonic() - step_start))
 end
 
 return M
