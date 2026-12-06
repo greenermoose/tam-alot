@@ -1,0 +1,28 @@
+W11 REFACTOR DEV.LUA CONSTANTS EXTRACTION
+
+Date: 2026-12-06
+AI harness: kilo 0.1.0
+AI model: nvidia/nemotron-3-ultra-550b-a55b:free
+Authorship: AI-assisted
+Transcript: Retained privately by the author.
+Commits: 075c1ea
+Continues: W10
+
+GUIDANCE
+
+  Fred: "1 commit 1 is the correct next slice. 2 Run the full section 7.1 validation after implementing your work slice 3 yes, create it now as part of baseline capture. Plan approved. Proceed."
+
+DONE
+
+  Extracted dev.constants module (Commit 1 of 22 from plan P03):
+  - Created tools/dev/constants.lua with 9 constant groups from 4 source regions in tools/dev.lua (GENERATED_EXACT, INDEX_PATHS, CATEGORIES, MIN_TAM_VERSION, NETWORK_GIT_CMDS, PAGE_CHECKS, RECIPE_RE, TIMED_RECIPE_RE, PAGE_ONLY_OTHER)
+  - Updated tools/dev.lua with require("dev.constants") and alias scaffolding
+  - All Section 7.1 validation passed: syntax, module load (no globals), API tests, CLI behavior identical, no flat requires, no ffi.cdef, git diff --check clean
+
+FAILED
+
+  Nothing.
+
+HANDOFF
+
+  Next: Commit 2 (refactor(dev): extract dev.utils). Source lines 69-86 (timing counters, DevError, dev_error, is_dev_error), 90-185 (string/path helpers), 245-250 (is_list_member), 348-373 (clean_make_env, read_answer), 424-458 (path helpers). Must follow Section 5 module template, Section 6 permitted edits, and validate per Section 7.1.

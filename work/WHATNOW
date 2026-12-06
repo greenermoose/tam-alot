@@ -2,22 +2,30 @@ WHATNOW
 
 STATE
 
-  W10 corrects the Northern Torch desktop guidance in 0.152.1.
-
-  W9 Tutorial completion (Phase 2): finished 5 incomplete tutorial pages (scheduling-and-concurrency, virtual-memory, persistence-and-failures, ip-and-dns, c-fluency). Corpus 0.149.0 built, committed, pushed, installed.
-
-  W8 Fill the six Learner sections reported by Grow coverage.
-
-  W7 records the test migration. The ArchWiki preprocessing suite uses the shared LuaJIT runner.
-
-  W6 records northern Torch desktop text.
-
-  W5 rewrote tam-alot's Python tools and tests (build-tldr-index.lua, build-archwiki-tam.lua, test_archwiki_preprocess.lua) into pure LuaJIT 2.1 with byte-for-byte parity against Python, updated Makefile, and removed the replaced .py files. tools/audit-glossary.sh remains as-is.
-
-  The glossary audit fixes are finished and landed (W4). The assembled Guide builds clean: 2016 pages, 0 broken links, both lint probes at 0 findings.
+  W11 extracted dev.constants (Commit 1 of 22 from P03 refactor-dev-lua).
+  Commit 075c1ea. tools/dev.lua now 1626 lines; tools/dev/constants.lua 62 lines.
+  All Section 7.1 validation passed.
 
 NEXT
 
-  1. Phase 2 continued: address corpus audit findings from 2026-12-02 (glossary title expansions S1, first-mention links S2, bibliography sourcing S3 decision, unresolved acronyms S4).
-  2. Decide whether to adopt per-term bibliography sourcing (S3, 1195 pages unsourced; current policy exempts general Linux knowledge). WAITING FOR FRED.
-  3. Continue Guide maintenance with the matching tam-bud corpus; land each batch with `make update` from either checkout.
+  1. Commit 2: refactor(dev): extract dev.utils
+     - Source lines: 69-86 (timing, DevError, dev_error, is_dev_error), 90-185 (trim, rstrip_slash, split_lines, split_nul, expanduser, resolve_path, which), 245-250 (is_list_member), 348-373 (clean_make_env, read_answer), 424-458 (is_generated_path, path_is_under, scope_covers_path)
+     - Module requires: dev.constants, posix; local C = posix.C
+     - Exports: WORK_SECONDS, NETWORK_SECONDS, PROMPT_SECONDS, DevError, dev_error, is_dev_error, clean_make_env, read_answer, trim, rstrip_slash, split_lines, split_nul, expanduser, resolve_path, which, is_list_member, is_generated_path, scope_covers_path, path_is_under
+     - Rewrite timing refs in dev.lua to utils.*
+     - Validate per Section 7.1 after extraction
+
+  2. Continue through Commits 3-12 (exec, git, claim, collect, roadmap, version, corpus, steps, main, facade)
+  3. Bug-fix Commits 13-22 after extraction complete
+
+WAITING FOR FRED
+
+  Nothing.
+
+WATCH OUT
+
+  - Work directly on branch dev (no refactor branch). Commit with plain git, never via tools/dev.lua. Do not push unless Fred says so.
+  - Golden Rules: move code verbatim; no behavior changes in extraction commits 1-12; no renames/reformatting; no invented functions; no ffi.cdef; one module per commit with validation; namespaced requires only (dev.*).
+  - If unsure whether an edit changes behavior, STOP and ask Fred.
+  - Validation uses scratch clone (Section 8); never run real workflow against real repo/origin/install prefix.
+  - Baseline API keys (Section 3) must remain identical.
