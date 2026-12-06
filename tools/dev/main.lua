@@ -49,14 +49,14 @@ function M.main(arg, script_dir)
     end
 
     local root = posix.realpath(posix.join(script_dir, "..")) or posix.abspath(posix.join(script_dir, ".."))
-    local owner = os.getenv("TAM_WORK_OWNER") or "opencode"
+    local owner = os.getenv("TAM_WORK_OWNER") or "fred"
     local session = os.getenv("TAM_WORK_SESSION") or "dev-loop-" .. tostring(os.time())
     local claim_state = { owner = owner, session = session, active = false }
     local committed = {}
 
     local traceback
     local ok, err = xpcall(function()
-        steps.step_preflight(root, dry_run)
+        local tam_path = steps.step_preflight(root, dry_run)
 
         local changes = collect.step_collect_changes(root, claim_state, dry_run)
         if not changes then
@@ -68,13 +68,13 @@ function M.main(arg, script_dir)
             claim.step_claim(root, changes.paths, claim_state)
         end
 
-        local version_info = version.step_versions(root, changes, claim_state, dry_run, os.date("%Y-%m-%d"))
+        local version_info = version.step_versions(root, changes, claim_state, dry_run, os.date("%Y-%m-%d"), bud_path)
         if dry_run then return end
 
-        corpus.step_build_and_test(root, changes, bud_path)
+        corpus.step_build_and_test(root, changes, bud_path, tam_path)
         local main_sha = steps.step_commit(root, changes, version_info, committed)
         steps.step_index_followup(root, main_sha, claim_state, committed, bud_path)
-        steps.step_install(root, changes, bud_path, prefix_raw)
+        steps.step_install(root, changes, bud_path, prefix_raw, tam_path)
         steps.step_push(root, committed)
 
         print("== 10. Finish ==")

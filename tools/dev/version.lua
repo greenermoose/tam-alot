@@ -59,7 +59,7 @@ function M.prompt_bump_choice(lane_label, current_ver, patch_ver, minor_ver)
     end
 end
 
-function M.step_versions(root, changes, claim_state, dry_run, today)
+function M.step_versions(root, changes, claim_state, dry_run, today, bud_path)
     print("== 4. Versions ==")
     today = today or os.date("%Y-%m-%d")
     local has_corpus = #changes.corpus > 0
@@ -105,7 +105,19 @@ function M.step_versions(root, changes, claim_state, dry_run, today)
         else
             need_corpus_bump = true
             corpus_old = head_corpus
-            corpus_patch, corpus_minor = M.next_versions(head_corpus, "corpus")
+            local bump_base = head_corpus
+            if bud_path then
+                local bud_ver_file = posix.join(tostring(bud_path), "knowledge", "version")
+                if posix.is_file(bud_ver_file) then
+                    local bud_ver = utils.trim(posix.read_file(bud_ver_file) or "")
+                    local ok_b, b1, b2, b3 = pcall(M.parse_semver, bud_ver, "tam-bud corpus")
+                    local ok_a, a1, a2, a3 = pcall(M.parse_semver, head_corpus, "corpus")
+                    if ok_b and ok_a and (b1 > a1 or (b1 == a1 and (b2 > a2 or (b2 == a2 and b3 > a3)))) then
+                        bump_base = bud_ver
+                    end
+                end
+            end
+            corpus_patch, corpus_minor = M.next_versions(bump_base, "corpus")
             if dry_run then
                 print(string.format(
                     "Corpus version: %s -> %s (patch, default) or %s (minor)",

@@ -25,9 +25,11 @@
 
 LUAJIT  ?= luajit
 PREFIX  ?= $(HOME)/.local
-DATADIR ?= $(PREFIX)/share/tamlinux/knowledge
+DATADIR ?= $(PREFIX)/share/doc/tamlinux/knowledge
 BUILD   ?= build
 BUD     ?= $(wildcard ../tam-bud)
+TAM_READER ?=
+PREVIEW_READER = $(or $(TAM_READER),$(shell command -v tam 2>/dev/null))
 
 ASSEMBLE_CMD = $(if $(and $(BUD),$(wildcard $(BUD)/tools/assemble-corpus.lua)),\
 	$(LUAJIT) "$(BUD)/tools/assemble-corpus.lua" --alot "$(CURDIR)",\
@@ -35,8 +37,8 @@ ASSEMBLE_CMD = $(if $(and $(BUD),$(wildcard $(BUD)/tools/assemble-corpus.lua)),\
 
 .DEFAULT_GOAL := help
 
-.PHONY: help check test check-repo corpus build corpus-check tldr-index \
-        audit-glossary install clean dev update
+.PHONY: help check test check-repo corpus build corpus-check preview tldr-index \
+        audit-glossary install install-corpus-dev uninstall-corpus clean dev update
 
 help:
 	@printf 'tam-alot - Tamlinux Guide Volume 1\n\n'
@@ -45,12 +47,15 @@ help:
 	@printf '  check           Run check-repo and all automated tests\n'
 	@printf '  test            Run unit tests (tests/ and tools/lib/)\n'
 	@printf '  check-repo      Validate VERSION, knowledge/version, ROADMAP.md, layout\n'
-	@printf '  corpus          Assemble Guide into $(BUILD)/guide (alias: build)\n'
-	@printf '  corpus-check    Assemble Guide and validate all internal links\n'
-	@printf '  tldr-index      Rebuild knowledge/tldr/index.tsv\n'
-	@printf '  audit-glossary  Run read-only glossary audit (tools/audit-glossary.sh)\n'
-	@printf '  install         Install assembled corpus to $$(DESTDIR)$$(DATADIR)\n'
-	@printf '  clean           Remove $(BUILD)/\n'
+	@printf '  corpus              Assemble Guide into $(BUILD)/guide (alias: build)\n'
+	@printf '  corpus-check        Assemble Guide and run corpus/link checks\n'
+	@printf '  preview             Open a corpus page (PAGE=<path-or-topic>)\n'
+	@printf '  tldr-index          Rebuild knowledge/tldr/index.tsv\n'
+	@printf '  audit-glossary      Run read-only glossary audit (tools/audit-glossary.sh)\n'
+	@printf '  install             Install assembled corpus to $$(DESTDIR)$$(DATADIR)\n'
+	@printf '  install-corpus-dev  Install uncommitted combined corpus to $$(DESTDIR)$$(DATADIR) (no C build)\n'
+	@printf '  uninstall-corpus    Remove installed corpus from $$(DESTDIR)$$(DATADIR)\n'
+	@printf '  clean               Remove $(BUILD)/\n'
 	@printf '  dev             Run interactive developer loop (tools/dev.lua)\n'
 	@printf '  update          Bump and commit corpus version (tools/update.lua)\n\n'
 	@printf 'Variables:\n'
@@ -72,8 +77,18 @@ check-repo:
 corpus build:
 	@$(ASSEMBLE_CMD) --output "$(BUILD)/guide"
 
-corpus-check: corpus
-	@$(LUAJIT) -e 'package.path = "tools/?.lua;tools/lib/?.lua;" .. package.path; require("dev.corpus").validate_links("$(BUILD)/guide")'
+corpus-check:
+	@if [ -n "$(PREVIEW_READER)" ]; then \
+		SKIP_COVERAGE_CHECK=1 $(ASSEMBLE_CMD) --check --reader "$(PREVIEW_READER)" --output "$(BUILD)/guide"; \
+	else \
+		$(ASSEMBLE_CMD) --output "$(BUILD)/guide"; \
+		$(LUAJIT) -e 'package.path = "tools/?.lua;tools/lib/?.lua;" .. package.path; require("dev.corpus").validate_links("$(BUILD)/guide")'; \
+	fi
+
+preview: corpus
+	@test -n "$(PAGE)" || { printf '%s\n' 'Usage: make preview PAGE=<path-or-topic>' >&2; exit 1; }
+	@test -n "$(PREVIEW_READER)" || { printf '%s\n' 'preview: no tam binary found on PATH (set TAM_READER=/path/to/tam)' >&2; exit 1; }
+	@TAM_KNOWLEDGE_DIR="$(abspath $(BUILD)/guide)" "$(PREVIEW_READER)" show "$(PAGE)"
 
 tldr-index:
 	@$(LUAJIT) tools/build-tldr-index.lua
@@ -82,13 +97,47 @@ audit-glossary:
 	@bash tools/audit-glossary.sh $(if $(BUD),--bud "$(BUD)")
 
 install:
-	@resolved=$$(realpath -m "$(PREFIX)"); \
-	if [ "$$resolved" = "/usr/local" ]; then \
-		echo "install: refusing to install to /usr/local (use PREFIX=\$$HOME/.local or /usr)" >&2; \
-		exit 1; \
+	@if [ -z "$(DESTDIR)" ]; then \
+		resolved=$$(realpath -m "$(PREFIX)"); \
+		if [ "$$resolved" = "/usr/local" ]; then \
+			echo "install: refusing to install to /usr/local (use PREFIX=\$$HOME/.local or /usr)" >&2; \
+			exit 1; \
+		fi; \
 	fi
 	@mkdir -p "$(DESTDIR)$(DATADIR)"
 	@$(ASSEMBLE_CMD) --output "$(DESTDIR)$(DATADIR)"
+
+install-corpus-dev:
+	@if [ -z "$(DESTDIR)" ]; then \
+		resolved=$$(realpath -m "$(PREFIX)"); \
+		if [ "$$resolved" = "/usr/local" ]; then \
+			echo "install-corpus-dev: refusing to install to /usr/local (use PREFIX=\$$HOME/.local or /usr)" >&2; \
+			exit 1; \
+		fi; \
+	fi
+	@mkdir -p "$(DESTDIR)$(DATADIR)"
+	@$(ASSEMBLE_CMD) --output "$(DESTDIR)$(DATADIR)"
+	@if [ -z "$(DESTDIR)" ]; then \
+		tam_bin=$$(command -v tam 2>/dev/null || true); \
+		if [ -n "$$tam_bin" ]; then \
+			TAM_KNOWLEDGE_DIR="$(DATADIR)" "$$tam_bin" --version; \
+			bid=$$(tr -d '[:space:]' < "$(DATADIR)/.build_id" 2>/dev/null || true); \
+			plain=$$("$$tam_bin" --version 2>/dev/null || true); \
+			if [ -n "$$bid" ] && ! printf '%s\n' "$$plain" | grep -qF "$$bid"; then \
+				printf 'Note: active %s reads a different corpus; to use this dev corpus run:\n  export TAM_KNOWLEDGE_DIR="%s"\n' "$$tam_bin" "$(DATADIR)"; \
+			fi; \
+		fi; \
+	fi
+
+uninstall-corpus:
+	@if [ -z "$(DESTDIR)" ]; then \
+		resolved=$$(realpath -m "$(PREFIX)"); \
+		if [ "$$resolved" = "/usr/local" ]; then \
+			echo "uninstall-corpus: refusing to remove under /usr/local" >&2; \
+			exit 1; \
+		fi; \
+	fi
+	rm -rf "$(DESTDIR)$(DATADIR)"
 
 clean:
 	@rm -rf "$(BUILD)"

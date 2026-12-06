@@ -106,6 +106,7 @@ function M.step_preflight(root, dry_run)
     end
     print(string.format("Preflight ok: on branch dev, tam-work ready, tam %d.%d.%d at %s.",
         tam_ver[1], tam_ver[2], tam_ver[3], tam_path))
+    return tam_path
 end
 
 -- ---------------------------------------------------------------------------
@@ -172,6 +173,14 @@ end
 
 function M.step_index_followup(root, main_sha, claim_state, committed, bud_path)
     print("== 7. Index follow-up ==")
+    local ls_args = { "ls-files", "--" }
+    for i = 1, #constants.INDEX_PATHS do ls_args[#ls_args + 1] = constants.INDEX_PATHS[i] end
+    local tracked_res = git.run_git(root, unpack(ls_args))
+    if utils.trim(tracked_res.stdout) == "" then
+        print("No tracked index files; skipping index follow-up.")
+        return
+    end
+
     local build_dir = posix.join(root, "build", "guide")
     local cmd = corpus.build_assemble_cmd(root, bud_path, build_dir)
     local start = posix.monotonic()
@@ -229,9 +238,10 @@ end
 -- 8. Install (corpus to DATADIR)
 -- ---------------------------------------------------------------------------
 
-function M.step_install(root, changes, bud_path, default_prefix)
+function M.step_install(root, changes, bud_path, default_prefix, tam_path)
     print("== 8. Install ==")
     local default_raw = default_prefix or "~/.local"
+    local default_expanded = utils.expanduser(default_raw)
     local ans = utils.trim(utils.read_answer(string.format("Install prefix [%s]: ", default_raw)))
     local raw_prefix = ans ~= "" and ans or default_raw
     local expanded_prefix = utils.expanduser(raw_prefix)
@@ -241,7 +251,16 @@ function M.step_install(root, changes, bud_path, default_prefix)
         utils.dev_error("refusing to install to /usr/local.")
     end
 
-    local output_dir = posix.join(resolved_prefix, "share", "tamlinux", "knowledge")
+    if resolved_prefix ~= utils.resolve_path(default_expanded) then
+        local confirm = utils.trim(utils.read_answer(string.format(
+            "Install to non-default prefix '%s'? Type 'yes' to confirm: ", expanded_prefix
+        )))
+        if confirm ~= "yes" then
+            utils.dev_error("non-default install prefix was not confirmed with 'yes'.")
+        end
+    end
+
+    local output_dir = posix.join(resolved_prefix, "share", "doc", "tamlinux", "knowledge")
     print(string.format("Installing corpus to %s", output_dir))
 
     local cmd = corpus.build_assemble_cmd(root, bud_path, output_dir)
@@ -252,6 +271,27 @@ function M.step_install(root, changes, bud_path, default_prefix)
         utils.dev_error("corpus install failed:\n" .. utils.trim(res.stdout or ""))
     end
 
+    local tam_bin = tam_path or find_tam_binary()
+    if tam_bin then
+        local ver_res = proc.run(
+            { tam_bin, "--version" },
+            { capture = true, inherit_env = true, env = { TAM_KNOWLEDGE_DIR = output_dir } }
+        )
+        if ver_res.code ~= 0 then
+            utils.dev_error(string.format("%s --version failed:\n%s", tam_bin, utils.trim(ver_res.stderr or "")))
+        end
+        print((ver_res.stdout:gsub("%s+$", "")))
+        local bid = utils.trim(posix.read_file(posix.join(output_dir, ".build_id")) or "")
+        if bid ~= "" then
+            local plain_res = proc.run({ tam_bin, "--version" }, { capture = true })
+            if plain_res.code == 0 and not (plain_res.stdout or ""):find(bid, 1, true) then
+                print(string.format(
+                    "Note: active %s reads a different corpus; to use this dev corpus run:\n  export TAM_KNOWLEDGE_DIR=%q",
+                    tam_bin, output_dir
+                ))
+            end
+        end
+    end
     print("Corpus installed successfully.")
 end
 
@@ -261,6 +301,14 @@ end
 
 function M.step_push(root, committed)
     print("== 9. Push ==")
+    git.run_git(root, "fetch")
+    local ahead_res = git.run_git(root, "log", "--oneline", "HEAD..@{u}", { check = false })
+    local upstream_commits = ahead_res.code == 0 and utils.trim(ahead_res.stdout) or ""
+    if upstream_commits ~= "" then
+        print("Upstream has commits not in HEAD; not pushing:")
+        print(upstream_commits)
+        return
+    end
     local ans = utils.trim(utils.read_answer("Push to origin/dev? [y/N]: ")):lower()
     if ans == "y" or ans == "yes" then
         git.run_git(root, "push", "origin", "dev")

@@ -1,0 +1,47 @@
+W13-corpus-dev-loop
+
+Date: 2026-12-06
+Tool: agy 1.5.25
+Model: gemini-4-neon-medium
+
+PROMPT
+
+  /plan Audit the Makefile and scripts in both tam-bud and tam-alot.
+  Ensure that I can make a change in an HTML knowledge corpus file in
+  either repo, run make dev, and cleanly build and install an updated
+  version of the knowledge corpus without recompiling the tam command.
+  It should be very easy and straightforward to do that edit, make,
+  review loop so I can be improving the knowledge corpus and using a
+  development version between testing Tamlinux versions.
+
+  /plan 1 update corpus.c. We should should the local path to
+  ~/.local/share/doc/tamlinux/knowledge/ so it parallels
+  /usr/share/doc/tamlinux/knowledge/. Note that everywhere for where
+  the development version of the knowledge corpus should be installed.
+  2 yes, I would like a dedicated uncommitted install shortcut
+  (make install-corpus-dev)
+
+  [Approved] implementation_plan.md
+  commit and release the claims
+
+WORK
+
+  - Updated Makefile DATADIR to $(PREFIX)/share/doc/tamlinux/knowledge,
+    added install-corpus-dev, uninstall-corpus, and preview targets,
+    and wired corpus-check to assemble-corpus.lua --check --reader.
+  - Updated tools/assemble-corpus.lua so combined builds keep the
+    higher corpus semver between tam-bud and tam-alot.
+  - Updated tools/dev/main.lua (default owner "fred"), version.lua
+    (bump from max of bud/alot), corpus.lua (--check --reader and
+    check-repo), and steps.lua (skip untracked index follow-up,
+    install to share/doc/tamlinux/knowledge, verify with
+    TAM_KNOWLEDGE_DIR + shadowing hint, fetch/ahead check before push).
+  - Updated knowledge/tamlinux/development/tam.html lookup paths and
+    added unit tests in tests/test_dev_tools.lua.
+
+VERIFICATION
+
+  - make check: passed
+  - make corpus-check: passed (2,030 pages parsed and rendered)
+  - make install-corpus-dev and make uninstall-corpus verified against
+    a temporary prefix with zero C compilation.

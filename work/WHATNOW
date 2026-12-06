@@ -2,6 +2,14 @@ WHATNOW
 
 STATE
 
+  W13 standardized DATADIR on $(PREFIX)/share/doc/tamlinux/knowledge,
+  added make install-corpus-dev, make uninstall-corpus, and make preview,
+  fixed assemble-corpus.lua to keep the higher semver across tam-bud and
+  tam-alot, and aligned tools/dev/ with tam-bud (default owner "fred",
+  --check --reader validation, skipping untracked index follow-up,
+  TAM_KNOWLEDGE_DIR verification, and upstream-ahead push guard).
+  make check and make corpus-check pass.
+
   P03 (refactor tools/dev.lua) is complete through Commit 22 on branch
   dev (W11 Commit 1 + W12 Commits 2-22, ending at 0ef95e6).
   tools/dev.lua is now a 115-line facade backed by 11 modules under

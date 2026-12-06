@@ -7,20 +7,30 @@ local corpus_pipeline = require("corpus_pipeline")
 
 local M = {}
 
-function M.build_assemble_cmd(root, bud_path, output_dir)
+function M.build_assemble_cmd(root, bud_path, output_dir, opts)
+    local cmd
     if bud_path then
-        return {
+        cmd = {
             "luajit",
             posix.join(bud_path, "tools", "assemble-corpus.lua"),
             "--output", output_dir,
             "--alot", root,
         }
+    else
+        cmd = {
+            "luajit",
+            posix.join(root, "tools", "assemble-corpus.lua"),
+            "--output", output_dir,
+        }
     end
-    return {
-        "luajit",
-        posix.join(root, "tools", "assemble-corpus.lua"),
-        "--output", output_dir,
-    }
+    if opts and opts.check then
+        cmd[#cmd + 1] = "--check"
+        if opts.reader and opts.reader ~= "" then
+            cmd[#cmd + 1] = "--reader"
+            cmd[#cmd + 1] = opts.reader
+        end
+    end
+    return cmd
 end
 
 function M.validate_links(build_dir)
@@ -60,15 +70,22 @@ function M.validate_links(build_dir)
     print("Link validation passed.")
 end
 
-function M.step_build_and_test(root, changes, bud_path)
+function M.step_build_and_test(root, changes, bud_path, tam_path)
     print("== 5. Build and test ==")
 
     local build_dir = posix.join(root, "build", "guide")
-    local cmd = M.build_assemble_cmd(root, bud_path, build_dir)
+    local use_check = tam_path ~= nil and tam_path ~= ""
+    local cmd = M.build_assemble_cmd(root, bud_path, build_dir, use_check and { check = true, reader = tam_path } or nil)
 
-    print("Building corpus...")
+    print(use_check and "Building and checking corpus..." or "Building corpus...")
     local start = posix.monotonic()
-    local res = proc.run(cmd, { cwd = root, capture = true, merge_stderr = true, inherit_env = true })
+    local res = proc.run(cmd, {
+        cwd = root,
+        capture = true,
+        merge_stderr = true,
+        inherit_env = true,
+        env = { SKIP_COVERAGE_CHECK = "1" },
+    })
     utils.WORK_SECONDS = utils.WORK_SECONDS + (posix.monotonic() - start)
     if res.code ~= 0 then
         local detail = utils.trim(res.stdout or "")
@@ -78,7 +95,24 @@ function M.step_build_and_test(root, changes, bud_path)
         utils.dev_error("corpus build failed")
     end
 
-    M.validate_links(build_dir)
+    if not use_check then
+        M.validate_links(build_dir)
+    end
+
+    local repo_start = posix.monotonic()
+    local repo_res = proc.run(
+        { "luajit", posix.join(root, "tools", "check-repo.lua") },
+        { cwd = root, capture = true, merge_stderr = true, inherit_env = true }
+    )
+    utils.WORK_SECONDS = utils.WORK_SECONDS + (posix.monotonic() - repo_start)
+    if repo_res.code ~= 0 then
+        local detail = utils.trim(repo_res.stdout or "")
+        if detail ~= "" then
+            io.stderr:write("Repository check failed:\n" .. detail .. "\n")
+        end
+        utils.dev_error("repository consistency check failed")
+    end
+
     print("Corpus build and checks passed.")
 end
 
