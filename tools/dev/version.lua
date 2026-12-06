@@ -88,7 +88,8 @@ end
 
 function M.read_command_version(root, from_head)
     if from_head then
-        local res = git.run_git(root, "show", "HEAD:src/version.h")
+        local res = git.run_git(root, "show", "HEAD:src/version.h", { check = false })
+        if res.code ~= 0 then return "0.0.0" end
         local m = re.search('^#define\\s+TAM_COMMAND_VERSION\\s+"([^"]+)"', res.stdout, re.M)
         if not m then return "0.0.0" end
         return utils.trim(m:group(1))
