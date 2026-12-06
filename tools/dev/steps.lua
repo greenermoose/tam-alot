@@ -52,7 +52,7 @@ local function find_tam_binary(min_version)
                     local ver = parse_version(ver_str)
                     if ver and compare_version(ver, min_version) >= 0 then
                         return path, ver
-                    else
+                    elseif ver then
                         print(string.format("Found tam at %s version %d.%d.%d, but need >= %d.%d.%d",
                             path, ver[1], ver[2], ver[3], min_version[1], min_version[2], min_version[3]))
                     end
@@ -126,7 +126,14 @@ function M.step_preflight(root, dry_run)
     if not utils.which("tam-work") then
         utils.dev_error("tam-work not found on PATH.")
     end
-    print("Preflight ok: on branch dev, tam-work ready.")
+    local tam_path, tam_ver = find_tam_binary()
+    if not tam_path then
+        utils.dev_error(string.format(
+            "tam command not found or older than %d.%d.%d (searched PATH, ~/.local/bin/tam, /usr/bin/tam, /usr/local/bin/tam).",
+            constants.MIN_TAM_VERSION[1], constants.MIN_TAM_VERSION[2], constants.MIN_TAM_VERSION[3]))
+    end
+    print(string.format("Preflight ok: on branch dev, tam-work ready, tam %d.%d.%d at %s.",
+        tam_ver[1], tam_ver[2], tam_ver[3], tam_path))
 end
 
 -- ---------------------------------------------------------------------------
