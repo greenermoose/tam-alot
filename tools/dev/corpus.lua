@@ -98,7 +98,7 @@ function M.step_build_and_test(root, changes, bud_path)
     if use_bud_as_primary then
         cmd[#cmd + 1] = "--alot"
         cmd[#cmd + 1] = root
-    else
+    elseif bud_path then
         cmd[#cmd + 1] = "--bud"
         cmd[#cmd + 1] = bud_path
     end

@@ -209,7 +209,7 @@ function M.step_index_followup(root, main_sha, claim_state, committed, bud_path)
     if use_bud_as_primary then
         cmd[#cmd + 1] = "--alot"
         cmd[#cmd + 1] = root
-    else
+    elseif bud_path then
         cmd[#cmd + 1] = "--bud"
         cmd[#cmd + 1] = bud_path
     end
@@ -293,7 +293,7 @@ function M.step_install(root, changes, bud_path)
     if use_bud_as_primary then
         cmd[#cmd + 1] = "--alot"
         cmd[#cmd + 1] = root
-    else
+    elseif bud_path then
         cmd[#cmd + 1] = "--bud"
         cmd[#cmd + 1] = bud_path
     end
