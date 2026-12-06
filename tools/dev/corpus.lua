@@ -1,7 +1,6 @@
 -- dev/corpus.lua: Corpus build, check, and test failure explanation
 local utils = require("dev.utils")
 local constants = require("dev.constants")
-local version = require("dev.version")
 local posix = require("posix")
 local proc = require("proc")
 
@@ -68,23 +67,6 @@ end
 
 function M.step_build_and_test(root, changes, bud_path)
     print("== 5. Build and test ==")
-    local is_corpus_only = M.is_corpus_only_change(changes)
-
-    local extra_args = {}
-    if not version.prompt_coverage_gap_check() then
-        print("Skipping the component coverage gap check for this run.")
-        extra_args[#extra_args + 1] = "SKIP_COVERAGE_CHECK=1"
-    end
-
-    local run_tool_tests = false
-    if is_corpus_only then
-        if version.prompt_unit_tests() then
-            run_tool_tests = true
-        else
-            print("Skipping tooling unit tests for this corpus-only run.")
-            extra_args[#extra_args + 1] = "SKIP_UNIT_TESTS=1"
-        end
-    end
 
     local assemble_script
     local use_bud_as_primary = bud_path ~= nil
