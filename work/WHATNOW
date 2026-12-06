@@ -2,30 +2,26 @@ WHATNOW
 
 STATE
 
-  W11 extracted dev.constants (Commit 1 of 22 from P03 refactor-dev-lua).
-  Commit 075c1ea. tools/dev.lua now 1626 lines; tools/dev/constants.lua 62 lines.
-  All Section 7.1 validation passed.
+  P03 (refactor tools/dev.lua) is complete through Commit 22 on branch
+  dev (W11 Commit 1 + W12 Commits 2-22, ending at 0ef95e6).
+  tools/dev.lua is now a 115-line facade backed by 11 modules under
+  tools/dev/ (1,845 lines total).
+  All Section 7.1, Section 8, Section 9, Section 10, Section 11,
+  make test, and make check-repo checks passed.
 
 NEXT
 
-  1. Commit 2: refactor(dev): extract dev.utils
-     - Source lines: 69-86 (timing, DevError, dev_error, is_dev_error), 90-185 (trim, rstrip_slash, split_lines, split_nul, expanduser, resolve_path, which), 245-250 (is_list_member), 348-373 (clean_make_env, read_answer), 424-458 (is_generated_path, path_is_under, scope_covers_path)
-     - Module requires: dev.constants, posix; local C = posix.C
-     - Exports: WORK_SECONDS, NETWORK_SECONDS, PROMPT_SECONDS, DevError, dev_error, is_dev_error, clean_make_env, read_answer, trim, rstrip_slash, split_lines, split_nul, expanduser, resolve_path, which, is_list_member, is_generated_path, scope_covers_path, path_is_under
-     - Rewrite timing refs in dev.lua to utils.*
-     - Validate per Section 7.1 after extraction
-
-  2. Continue through Commits 3-12 (exec, git, claim, collect, roadmap, version, corpus, steps, main, facade)
-  3. Bug-fix Commits 13-22 after extraction complete
+  1. Review commits on dev and push to origin/dev when Fred says so.
+  2. Run a live `make dev` session on real corpus edits when convenient
+     to dogfood the refactored workflow end to end.
+  3. Clean up /tmp/dev-refactor scratch directories after Fred reviews.
 
 WAITING FOR FRED
 
-  Nothing.
+  Approval to push dev to origin/dev (and cleanup of /tmp/dev-refactor).
 
 WATCH OUT
 
-  - Work directly on branch dev (no refactor branch). Commit with plain git, never via tools/dev.lua. Do not push unless Fred says so.
-  - Golden Rules: move code verbatim; no behavior changes in extraction commits 1-12; no renames/reformatting; no invented functions; no ffi.cdef; one module per commit with validation; namespaced requires only (dev.*).
-  - If unsure whether an edit changes behavior, STOP and ask Fred.
-  - Validation uses scratch clone (Section 8); never run real workflow against real repo/origin/install prefix.
-  - Baseline API keys (Section 3) must remain identical.
+  - Never push dev without Fred's confirmation if unrequested.
+  - Keep tools/dev/ modules acyclic and LuaJIT 2.1 compliant per the
+    Tamlinux Lua module standard.

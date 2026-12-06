@@ -1,0 +1,61 @@
+W12 FINISH DEV.LUA REFACTOR AND BUG FIXES (P03 COMMITS 2-22)
+
+Date: 2026-12-06
+AI harness: agy 1.5.25
+AI model: gemini-4-neon-medium
+Authorship: AI-assisted
+Transcript: Retained privately by the author.
+Commits: c19ec96, a1df630, d32db43, 3f0f7b2, 45954f6, 6c9ebcf, d51ddc8,
+  473ca9d, 424fcc8, f59e11d, 5ef0c4e, 96f3453, 2bf3280, 93602b9, aa3f2c5,
+  73f4316, a70b279, f8c6c20, 54745bb, 7cd1b57, 0ef95e6
+Continues: W11
+
+GUIDANCE
+
+  Fred: "/plan kilo was working on refactoring dev.lua in tam-alot.
+  Examine its session records and finish the refactoring. Check its work
+  so far. The goal is to create easy-to-understand and maintain lua
+  scripts so that make dev works reliably."
+  Fred: "/plan 1 a / 2 run continuously"
+
+DONE
+
+  Audited W11 (dev.constants, commit 075c1ea) and unfinished dev.utils:
+  - Confirmed 075c1ea clean; captured missing Section 8 scratch-clone
+    baselines from base commit 2979b91.
+  - Fixed path_is_under visibility bug in untracked tools/dev/utils.lua
+    (exported as M.path_is_under for dev.collect) and restored verbatim
+    split_nul comments before committing Commit 2.
+
+  Completed P03 extraction Commits 2-12 verbatim:
+  - Extracted dev.utils, dev.exec, dev.git, dev.claim, dev.collect,
+    dev.roadmap, dev.version, dev.corpus, dev.steps, dev.main, and
+    replaced tools/dev.lua with the thin dual-mode facade (115 lines).
+  - Verified Section 7.1 after every commit, exact 52-key API match
+    (49 table keys + 3 proxied timing keys), and clean Section 8
+    scratch-clone diff against 2979b91.
+
+  Completed P03 bug-fix Commits 13-22 with per-commit validation:
+  - 13: skip tam-work claim during --dry-run (verified exit 0, no leak).
+  - 14: inject root/build_dir/tools_dir into link-check script.
+  - 15: remove duplicate assemble-corpus run in step_build_and_test.
+  - 16: omit --bud when bud_path is nil at all three sites.
+  - 17: thread --prefix as default install prefix in step_install.
+  - 18: remove dead coverage/unit-test prompt calls from
+    step_build_and_test per Fred's choice 1a (exports preserved).
+  - 19: guard nil version in find_tam_binary and wire >= 0.79.0 check
+    into step_preflight.
+  - 20: return 0.0.0 in read_command_version when HEAD lacks version.h.
+  - 21: pcall-wrap tam-work finish, xpcall traceback for non-dev errors,
+    and print git/make/network/prompt timing summary at Finish.
+  - 22: reorder tools/dev.lua header comment (Collect before Claim).
+  - Ran make test (OK) and make check-repo (All checks passed).
+
+FAILED
+
+  Nothing.
+
+HANDOFF
+
+  All 22 commits of P03 are landed locally on branch dev. Review and
+  push to origin/dev when ready.
