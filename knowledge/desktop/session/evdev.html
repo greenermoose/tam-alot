@@ -76,7 +76,7 @@
                              |
                              v  Wayland protocol events (wl_keyboard, wl_pointer)
 +-------------------------------------------------------------+
-| Wayland Compositor (Hyprland / Sway)                        |
+| Wayland Compositor (tam-pane)                              |
 | Enforces window focus, evaluates desktop chords &amp; shortcuts |
 +-------------------------------------------------------------+
                              |
@@ -203,7 +203,7 @@ lrwxrwxrwx 1 root root  9 Oct 31 10:55 usb-Logitech_USB_Optical_Mouse-mouse -&gt
 
 <h3>Wayland seat handover architecture</h3>
 
-<p>In the X11 era, the display server ran as root, allowing direct access to <code>/dev/input/event*</code>. In modern Linux and Tamlinux, Wayland compositors (such as <a href="glossary/h/hyprland.html">Hyprland</a> and Sway) run as unprivileged user processes. Access to input devices is mediated by a seat management daemon (such as <code>seatd</code> or <code>systemd-logind</code>):</p>
+<p>In the X11 era, the display server ran as root, allowing direct access to <code>/dev/input/event*</code>. In modern Linux and Tamlinux, Wayland compositors (such as <a href="glossary/t/tam-pane.html">tam-pane</a>) run as unprivileged user processes. Access to input devices is mediated by a seat management daemon (such as <code>seatd</code> or <code>systemd-logind</code>):</p>
 
 <ol>
 <li>When the compositor starts, it establishes an <a href="glossary/i/ipc.html">IPC</a> connection (via UNIX domain socket or D-<a href="glossary/d/d-bus.html">Bus</a>) to the seat manager.</li>
@@ -244,7 +244,7 @@ lrwxrwxrwx 1 root root  9 Oct 31 10:55 usb-Logitech_USB_Optical_Mouse-mouse -&gt
 <li><code>/usr/include/linux/input.h</code> and <code>/usr/include/linux/input-event-codes.h</code> for authoritative kernel constants and data structures.</li>
 <li>Linux kernel documentation: <code>Documentation/input/input.rst</code>, <code>Documentation/input/event-codes.rst</code>, and <code>Documentation/input/multi-touch-protocol.rst</code>.</li>
 <li><code>libevdev(3)</code> and <code>libinput(3)</code> programmer documentation.</li>
-<li>Public Tamlinux repository: <code>desktop/session/hypr/tamlinux/bindings/</code> for desktop keybinding integrations.</li>
+<li>Packaged Tamlinux session tree: <code>session/hypr/tamlinux/bindings/</code> for desktop keybinding integrations; current cultivars also ship <code>session/tam-pane.lua</code>.</li>
 </ul>
 </section>
 

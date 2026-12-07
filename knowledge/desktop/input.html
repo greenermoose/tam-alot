@@ -28,7 +28,7 @@
 <p>Comfortable pointer acceleration, natural scrolling, and disabling the touchpad while typing prevent errors and reduce wrist fatigue during long sessions.</p>
 
 <h3>How to think about it</h3>
-<p>The Linux <a href="glossary/k/kernel.html">kernel</a> detects hardware events and passes them to <code>libinput</code>. The <a href="glossary/h/hyprland.html">Hyprland</a> compositor then reads those events, applies your personal configuration (such as sensitivity and scroll direction), and dispatches actions to windows.</p>
+<p>The Linux <a href="glossary/k/kernel.html">kernel</a> detects hardware events and passes them to <code>libinput</code>. The <a href="glossary/t/tam-pane.html">tam-pane</a> compositor then reads those events, applies your personal configuration (such as sensitivity and scroll direction), and dispatches actions to windows.</p>
 
 <h3>New words</h3>
 <dl>
@@ -48,20 +48,20 @@
 
 
 <ol>
-<li>List your detected input hardware by querying Hyprland:
+<li>List your detected input hardware by querying tam-pane:
 <tam-sandbox
-  title="Try it: List your detected input hardware by querying Hyprland"
+  title="Try it: List your detected input hardware by querying tam-pane"
   prompt="alex@tamlinux:~ $ "
   cwd="/home/alex"
   lesson="plain"
-  goal="List your detected input hardware by querying Hyprland">
-  <tam-cmd match="hyprctl devices" goal="true" hint="Look for the value that answers the task.">
+  goal="List your detected input hardware by querying tam-pane">
+  <tam-cmd match="tam-pane msg devices" goal="true" hint="Look for the value that answers the task.">
     <out>Sample: the simulated command completed.</out>
   </tam-cmd>
-  <tam-init>Try: hyprctl devices</tam-init>
+  <tam-init>Try: tam-pane msg devices</tam-init>
   <tam-hint after="1">Read the output and connect it to the task above.</tam-hint>
   <tam-hint after="2">The output is fixed teaching data; compare it with the command.</tam-hint>
-  <tam-fallback>Try hyprctl devices (or type help).</tam-fallback>
+  <tam-fallback>Try tam-pane msg devices (or type help).</tam-fallback>
 </tam-sandbox>
 <p>The sandbox shows fixed sample output; it does not read or change your system.</p>
 The output groups devices into keyboards, mice, touchpads, and switches.
@@ -71,12 +71,12 @@ The output groups devices into keyboards, mice, touchpads, and switches.
 </ol>
 
 <h3>Try it</h3>
-<p>Inspect your keyboard repeat rate and delay in the output of <code>hyprctl getoption input:repeat_rate</code>. This is a read-only query that changes nothing.</p>
+<p>Inspect your seat keyboards and active layouts in the output of <code>tam-pane msg keyboards</code>. This is a read-only query that changes nothing.</p>
 
 <h3>If it goes wrong</h3>
 <dl>
 <dt>Touchpad does not register taps</dt>
-<dd>Ensure tap-to-click is enabled in your Hyprland configuration under the <code>input:touchpad</code> section.</dd>
+<dd>Ensure tap-to-click is enabled for your touchpad; see <a href="desktop/tasks/keyboard-touchpad.html">Touchpad and keyboard shortcuts</a> for the step-by-step recipe.</dd>
 <dt>Cursor moves while typing</dt>
 <dd>Verify that <code>disable_while_typing = true</code> is active in the compositor input block.</dd>
 </dl>
@@ -87,7 +87,7 @@ The output groups devices into keyboards, mice, touchpads, and switches.
 
 <section class="quiz">
 <h3>Check yourself</h3>
-<details class="q"><summary><i>Which system layer processes raw hardware events before handing them to Hyprland?</i></summary>
+<details class="q"><summary><i>Which system layer processes raw hardware events before handing them to tam-pane?</i></summary>
 <p><code>libinput</code> via the Linux kernel.</p></details>
 <details class="q"><summary><i>What command helper focuses an application window by matching its class or title?</i></summary>
 <p><code>tam-hyprland-focus-app</code>.</p></details>

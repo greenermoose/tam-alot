@@ -60,7 +60,7 @@
 <dt><code>DISPLAY</code> is set but <code>WAYLAND_DISPLAY</code> is blank</dt><dd>You are likely in an X11 session, or in a shell that only inherited X11 variables. Confirm with the login-manager query before deciding.</dd>
 <dt>Both variables are set</dt><dd>This is common on Wayland desktops that run <a href="glossary/x/xwayland.html">XWayland</a>. Let <code>XDG_SESSION_TYPE</code> and the login manager identify the session.</dd>
 </dl>
-<aside class="tamlinux"><p><strong>On Tamlinux:</strong> the active desktop uses <a href="glossary/h/hyprland.html">Hyprland</a> on Wayland today, so a read-only check should show a Wayland session. X11 applications can still run through XWayland.</p></aside>
+<aside class="tamlinux"><p><strong>On Tamlinux:</strong> the active desktop uses <a href="glossary/t/tam-pane.html">tam-pane</a> on Wayland, so a read-only check should show a Wayland session. X11 applications can still run through XWayland.</p></aside>
 <section class="quiz"><h3>Check yourself</h3><p>Decide your answer before you reveal it.</p>
 <details class="q"><summary>You see <code>DISPLAY=:0</code> in a terminal. Is the desktop session X11?</summary><p>Not necessarily. A Wayland desktop that runs XWayland also sets <code>DISPLAY</code> so X11 clients can connect. Check <code>XDG_SESSION_TYPE</code>, <code>WAYLAND_DISPLAY</code> and the login-manager query. On the checked session they identify Wayland even though <code>DISPLAY</code> was present.</p></details>
 </section>

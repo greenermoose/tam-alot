@@ -44,7 +44,7 @@
   prompt="alex@tamlinux:~ $ " cwd="/home/alex" lesson="plain"
   goal="Identify the active desktop session">
   <tam-cmd match="loginctl show-session &quot;$XDG_SESSION_ID&quot; -p Type -p Desktop" goal="true">
-    <out>Sample: Type=wayland; Desktop=Hyprland</out>
+    <out>Sample: Type=wayland; Desktop=tam-pane</out>
   </tam-cmd>
   <tam-init>Try: loginctl show-session "$XDG_SESSION_ID" -p Type -p Desktop</tam-init>
   <tam-hint after="1">The login manager records the session type and desktop.</tam-hint>

@@ -6,7 +6,7 @@
 <meta name="skills" content="desktop.novice, desktop.learner">
 <meta name="topic" content="windows">
 <meta name="summary" content="Focus, tiling, floating, and workspace moves on Tamlinux">
-<meta name="keywords" content="windows, tiling, floating, focus, layout, hyprland">
+<meta name="keywords" content="windows, tiling, floating, focus, layout, tam-pane">
 <meta name="level" content="novice, learner, expert">
 <meta name="track" content="desktop">
 <meta name="parent" content="desktop/navigation/index.html">
@@ -104,7 +104,7 @@
 </table>
 
 <h3>How it works</h3>
-<p><a href="glossary/h/hyprland.html">Hyprland</a> applies layout and focus. Packaged chords in <code>tiling.lua</code> call compositor dispatchers or small <code>tam-hyprland-*</code> helpers for behaviors that need a script. Monitor and clamshell helpers (<code>tam-hyprland-monitor-*</code>) belong with display setup; see <a href="desktop/tasks/displays.html">Displays</a>.</p>
+<p><a href="glossary/t/tam-pane.html">tam-pane</a> applies layout and focus. Packaged chords in <code>tiling.lua</code> call compositor dispatchers or small <code>tam-hyprland-*</code> helpers for behaviors that need a script. Monitor and clamshell helpers (<code>tam-hyprland-monitor-*</code>) belong with display setup; see <a href="desktop/tasks/displays.html">Displays</a>.</p>
 
 <h3>Advanced usage</h3>
 <p>Silent workspace moves use Ctrl + Alt + workspace number (<code>follow = false</code>). Appearance toggles for gaps and transparency live on Meta + U family chords in <code>utilities.lua</code>.</p>
@@ -118,7 +118,7 @@
 <section class="quiz">
 <h3>Check yourself</h3>
 <details class="q open"><summary>Why do some layout chords call <code>tam-hyprland-*</code> instead of a raw dispatcher?</summary>
-<p>Those actions need extra logic beyond a single Hyprland dispatch (for example pop-out pin behavior or tiled fullscreen toggles), so a small helper owns the steps.</p></details>
+<p>Those actions need extra logic beyond a single compositor dispatch (for example pop-out pin behavior or tiled fullscreen toggles), so a small helper owns the steps.</p></details>
 </section>
 </section>
 

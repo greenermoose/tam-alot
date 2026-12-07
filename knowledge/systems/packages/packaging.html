@@ -139,7 +139,7 @@ User Toolchains (Developer / Agent CLIs) --&gt; Mise (~/.local/share/mise)
 <h3>Edge cases</h3>
 
 <ul>
-<li><strong><a href="glossary/a/abi.html">ABI</a> drift across layers:</strong> if a native rootstock update upgrades a shared library or <a href="glossary/h/hyprland.html">Hyprland</a> plugin ABI, compiled components linked against the previous ABI must be rebuilt against the updated headers.</li>
+<li><strong><a href="glossary/a/abi.html">ABI</a> drift across layers:</strong> if a native rootstock update upgrades a shared library or a compositor plugin ABI, compiled components linked against the previous ABI must be rebuilt against the updated headers.</li>
 <li><strong>PATH shadowing:</strong> having multiple versions of a <a href="glossary/c/cli.html">CLI</a> installed across <code>~/.local/bin</code>, Mise, and <code>/usr/bin</code> can cause unexpected execution order; always verify with <code>type -a</code> or <code>which -a</code>.</li>
 </ul>
 

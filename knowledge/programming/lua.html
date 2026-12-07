@@ -4,7 +4,7 @@
 <title>Lua: a language for giving programs instructions</title>
 <meta name="topic" content="lua">
 <meta name="summary" content="Lua on this system: embedded interpreters, desktop configuration, and the host C API">
-<meta name="keywords" content="lua, lua script, scripting, script, embedded, embedded scripting, interpreter, configuration, config, bindings.lua, monitors.lua, hyprland lua, hyprctl reload, hyprctl repl, config language, neovim, nvim, mpv, luajit, luarocks, lua5.4, lua5.1, luac, table, tables, stack, lua_pcall, c api">
+<meta name="keywords" content="lua, lua script, scripting, script, embedded, embedded scripting, interpreter, configuration, config, bindings.lua, monitors.lua, tam-pane lua, tam-pane msg, config language, neovim, nvim, mpv, luajit, luarocks, lua5.4, lua5.1, luac, table, tables, stack, lua_pcall, c api">
 <meta name="level" content="novice, learner, expert">
 <meta name="track" content="programming">
 <meta name="parent" content="programming/index.html">
@@ -45,17 +45,17 @@
     <tam-cmd match="lua -e &#x27;local msg=&quot;Workstation ready&quot;; local cores=16; print(msg .. &quot; across &quot; .. cores .. &quot; cores&quot;)&#x27;" goal="true" hint="Correct: three pieces joined into one line.">
       <out>Workstation ready across 16 cores</out>
     </tam-cmd>
-    <tam-cmd match="hyprctl repl &#x27;print(&quot;active workspace:&quot;, hl.activeworkspace())&#x27;" hint="tam-pane exposes a Lua-like REPL through hyprctl; sample output only.">
-      <out>active workspace: 1</out>
+    <tam-cmd match="tam-pane msg focused" hint="tam-pane reports compositor state through tam-pane msg; sample output only.">
+      <out>Sample: the focused window description.</out>
     </tam-cmd>
   <tam-init>Try: lua -e 'print("hello from " .. _VERSION)'</tam-init>
   <tam-hint after="1">Use the longer lua -e command with msg and cores.</tam-hint>
-  <tam-hint after="2">The hyprctl sample shows a desktop configuration query.</tam-hint>
+  <tam-hint after="2">The tam-pane msg sample shows a desktop state query.</tam-hint>
   <tam-fallback>Try one of the three printed commands, or type help.</tam-fallback>
 </tam-sandbox>
 
 <h3>What just happened</h3>
-<p>Concatenation with <code>..</code> joins text and numbers into one string. The version and workspace lines are sample output; the sandbox does not run Lua or query tam-pane.</p>
+<p>Concatenation with <code>..</code> joins text and numbers into one string. The version and focus lines are sample output; the sandbox does not run Lua or query tam-pane.</p>
 <h3>Try it</h3>
 <p>Predict what happens if <code>cores</code> changes from 16 to 8. Only the number in the middle of the sentence changes; the joining operator stays the same.</p>
 <aside class="tamlinux"><p><strong>On Tamlinux:</strong> Lua appears in desktop configuration paths and can be embedded through the host C <a href="glossary/a/api.html">API</a>.</p></aside>
@@ -86,7 +86,7 @@
 <tr><td><code>lua(1)</code></td><td>Standalone interpreter</td><td>Runs scripts and one-line snippets</td></tr>
 <tr><td><code>luac(1)</code></td><td>Compiler</td><td>Produces bytecode for a matching Lua version</td></tr>
 <tr><td>C API</td><td>Host integration</td><td>Registers functions and exchanges values</td></tr>
-<tr><td>tam-pane</td><td>Compositor scripting target</td><td>Configuration through its REPL interface</td></tr>
+<tr><td>tam-pane</td><td>Compositor scripting target</td><td>Configuration through its Lua files with live reload</td></tr>
 </table>
 <h3>How it works</h3>
 <p>An embedded interpreter exposes a stack-based C API. The host registers functions, loads a chunk, and calls it with arguments. <a href="glossary/c/concatenation.html">Concatenation</a> converts numbers to strings, while tables provide the main data structure for configuration.</p>
@@ -101,7 +101,7 @@
 <p><a href="man:lua(1)">lua(1)</a>; <a href="man:luac(1)">luac(1)</a>; <a href="programming/scripting.html">Shell scripting and tool conventions</a>.</p>
 
 <h3>Related reading</h3>
-<p>Follow these links for definitions, sources and onward steps: <a href="tamlinux/components.html">Understanding the whole system</a>, <a href="desktop/navigation/index.html">The Tamlinux Desktop</a>, <a href="glossary/h/hyprland.html">tam-pane</a>, <a href="glossary/w/wayland.html">Wayland</a>, <a href="glossary/h/html.html">HTML</a>, <a href="systems/packages/packaging.html">Software packaging and delivery</a>, <a href="tamlinux/development/index.html">Extending and improving</a>, <a href="bibliography/index.html">bibliography</a>.</p>
+<p>Follow these links for definitions, sources and onward steps: <a href="tamlinux/components.html">Understanding the whole system</a>, <a href="desktop/navigation/index.html">The Tamlinux Desktop</a>, <a href="glossary/t/tam-pane.html">tam-pane</a>, <a href="glossary/w/wayland.html">Wayland</a>, <a href="glossary/h/html.html">HTML</a>, <a href="systems/packages/packaging.html">Software packaging and delivery</a>, <a href="tamlinux/development/index.html">Extending and improving</a>, <a href="bibliography/index.html">bibliography</a>.</p>
 </section>
 
 <h2>Next</h2><p><a href="programming/scripting.html">Shell scripting and tool conventions</a> &mdash; strict Bash headers and utility conventions.</p>

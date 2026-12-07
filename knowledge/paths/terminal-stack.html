@@ -118,11 +118,11 @@ list built-in help with <code>tam help</code>, or search this guide with
 <p>Answer these before you go on.</p>
 <details class="q">
 <summary><i>Which file is the desktop's Lua entry point?</i></summary>
-<p><code>~/.config/hypr/hyprland.lua</code>. It prepares module paths and loads the packaged baseline plus your bindings and monitor files.</p>
+<p><code>~/.config/tamlinux/session/tam-pane.lua</code>. It loads the packaged session defaults; personal overrides live in <code>~/.config/tam-pane/init.lua</code> plus <code>monitors.lua</code> and <code>macros.lua</code> under <code>~/.config/tamlinux/tam-pane/</code>.</p>
 <p><strong>Expected sandbox state:</strong> No sandbox in this stage; no simulated files or output are expected.</p></details>
 <details class="q">
-<summary><i>Does <code>hyprctl repl</code> change the configuration on disk?</i></summary>
-<p>No. It evaluates Lua in the running compositor. A durable change belongs in a configuration file with a written undo step.</p>
+<summary><i>Does <code>tam-pane msg reload</code> change the configuration on disk?</i></summary>
+<p>No. It reloads the Lua configuration in the running compositor. A durable change belongs in a configuration file with a written undo step.</p>
 <p><strong>Expected sandbox state:</strong> No sandbox in this stage; no simulated files or output are expected.</p></details>
 </section>
 
