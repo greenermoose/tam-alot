@@ -2,8 +2,8 @@
 
 Tam-alot owns Volume 1 of the offline Tamlinux Guide.
 
-- **Current version:** `0.152.8` (branch `dev`)
-- **Progress:** Volume 1 established; tutorial page completion in development; C17 correction in progress; S1 allowlisted; S3 hybrid batches 1-2a done.
+- **Current version:** `0.154.0` (branch `dev`)
+- **Progress:** Volume 1 established; tutorial page completion in development; C17 correction in progress; S1 allowlisted; S3 hybrid complete.
 - **Versioning:** VERSION continues the corpus version series.
 
 ## Phase summary
@@ -39,11 +39,12 @@ Tam-alot owns Volume 1 of the offline Tamlinux Guide.
 | 0.152.2 | Agent onboarding: AGENTS.md, authoring guide corrected for tam-alot, own linter (`make lint`), doc drift check | Awaiting Fred |
 | 0.152.3 | Fix 17 level meta tags, rework standalone Volume 1 builds, sync linter, and polish make dev | **Done** (2026-12-06) |
 | 0.153.0 | Fix S2: add first-mention glossary links across 370 pages | Not started |
-| 0.154.0 | Resolve S3: bibliography sourcing decision and implementation | In progress (hybrid decided; batches 1 and 2a done in 0.152.7-0.152.8; batch 2b pending: single-RFC entries and multi-doc pages) |
+| 0.154.0 | Resolve S3: bibliography sourcing decision and implementation | **Done** (2026-12-07): hybrid decided; 169 more term pages sourced, zero remaining unsourced pages name a spec document |
 | 0.155.0 | Fix S4 actionable tail: add glossary pages for standard-designator acronyms | Not started |
 | 0.156.0 | Harden checker: promote title-format and first-mention checks to lint-corpus.py | Not started |
 | 0.152.7 | S3 hybrid batch 1: 51 spec-derived pages cite existing bibliography entries; policy and audit criterion updated | **Done** (2026-12-07) |
 | 0.152.8 | S3 hybrid batch 2a: 22 family bibliography entries (IEEE, BT, IEC/ISO, NIST, RFC) plus cites; 72 more pages sourced | **Done** (2026-12-07) |
+| 0.154.0 | S3 hybrid batch 2b: 79 single-RFC/standard bibliography entries plus cites; zero spec-derived pages unsourced | **Done** (2026-12-07) |
 | 0.157.0 | Complete tutorial coverage: all tutorial pages have full novice/learner/expert anatomy | Not started |
 | 0.152.4 | GNOME  (GNU Network Object Model Environment) | **Done** (2026-12-06) |
 | 0.152.5 | Wordsmithed the tam-atom glossary page | **Done** (2026-12-06) |

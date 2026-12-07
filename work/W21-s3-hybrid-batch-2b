@@ -1,0 +1,49 @@
+W21 S3 HYBRID BATCH 2B
+
+Date: 2026-12-07
+Tool: muse 1.4.25
+Model: Muse Spark
+Commits: (this session, tam-alot)
+
+PROMPT
+
+  Fred: "start it"
+
+WORK
+
+  - Batch 2b: created 79 single-document bibliography entries
+    (50 RFCs from 1421 to 9280, NIST FIPS 140/197/198 and SP
+    800-107/132/185/38E, ECMA-424, IEC 5962/18004/2022/9945,
+    IEEE 1164/1619/802.1X/802.1Q, W3C CSP/CSS/design-tokens/
+    XML, EPUB 3.3) and cited them from the remaining 44
+    spec-derived pages plus secondary mentions on already
+    sourced pages (fips-197/140, c99-754, sha-800-185,
+    hmac-2104/4868/198, sshfp-6594/7479, nsec-4035, oidc
+    7515/7517/7636/6749, http-9110/9112/9113, quic both).
+  - Judgment calls: bare "3GPP" with no document number
+    (direct-to-device) stays exempt; LDAP-style "802.1X" and
+    "802.1Q" mentions got their own entries, not the family
+    one; octet-string "1421-1424" cites 7468 plus 1421 with
+    1422-1424 left unlinked (historical set, single line).
+  - Bumped 0.152.8 -> 0.154.0; P02 M3 closed; ROADMAP 0.154.0
+    marked done.
+
+VERIFICATION
+
+  - make lint: clean
+  - make corpus-check: 2242 pages (79 new), checks passed;
+    builder validates every citation ID and bib link
+  - make check-repo: passed
+  - audit recount: S3 1201 -> 1083 missing (was 1252 at the
+    start of the day); zero remaining unsourced term pages
+    name a specific standard document; link integrity
+    19528 instances, 0 broken
+
+HANDOFF
+
+  - S3 is done under the hybrid ruling. Remaining audit S3
+    count (1083) is general Linux knowledge, explicitly
+    exempt per the amended sourcing rule.
+  - Next: P02 0.153.0 (S2 first-mention links) or P02 0.155.0
+    (S4 standard-designator glossary pages).
+  - Nothing pushed; dev push is Fred's call.

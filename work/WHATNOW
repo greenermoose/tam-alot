@@ -3,17 +3,17 @@ WHATNOW
 What tam-alot is doing now and what comes next. Read this first;
 revise it at the end of every session (work/README-work).
 
-Updated: 2026-12-07, with W20
+Updated: 2026-12-07, with W21
 
 STATE
 
-  Version 0.152.8 on dev. W20 did S3 hybrid batch 2a: 22 new family
-  bibliography entries (IEEE 754/802/802.11/802.3, BT.601/709/2020/
-  2100, IEC 646/61000/7498/11889, ISO/IEC 14443/14496, SP 800-208,
-  RFC 8391/8554/5155/7518/4443/4253/8709) plus cites to new and
-  existing entries. S3 reads 1129 missing (was 1252); 303 of 1432
-  term pages now sourced. `make lint`, `make corpus-check` (2,163
-  pages) and `make check-repo` pass, 0 broken links.
+  Version 0.154.0 on dev. W21 did S3 hybrid batch 2b (Fred's "start
+  it"): 79 single-document bibliography entries plus cites from
+  the remaining 44 spec-derived pages and secondary mentions.
+  S3 reads 1083 missing (was 1252); 349 of 1432 term pages now
+  sourced, and zero unsourced pages name a spec document. `make
+  lint`, `make corpus-check` (2,242 pages) and `make check-repo`
+  pass, 0 broken links. S3 is done under the hybrid ruling.
 
   W19 did S3 hybrid batch 1 (Fred's ruling): general knowledge
   stays exempt and 51 spec-derived term pages cite their document's
@@ -40,16 +40,11 @@ STATE
 
 NEXT
 
-  1. P02 0.154.0 batch 2b (S3 hybrid): create the single-RFC
-     entries (8439, 2018, 8452, 7301, 6811, 6844/8659, 6962,
-     2104/4868, 3986, 9000/9001, 6749/6750, 1421, 8018/5958/7292,
-     8259+ECMA-404, 9068, 4556, 8915, 2812, 6891, 7323, 9280,
-     8829, 2308, 7633, 9112/9113/9114) plus multi-doc pages and
-     secondary mentions (see W20 handoff); bump to 0.154.0 with
-     the new pages. `make corpus-check` after each family.
-  2. P02 0.153.0 (S2 first-mention links) in 20-30 page batches,
+  1. P02 0.153.0 (S2 first-mention links) in 20-30 page batches,
      ordered by the audit's most-common lists; `make corpus-check`
      after each batch.
+  2. P02 0.155.0 (S4 actionable tail): glossary pages for
+     standard-designator tokens (3GPP, GSMA, ITU-T, NIST SP, OSI).
   3. tam-bud/docs/corpus-authoring.md still names the retired .py tools
      (lint-corpus.py, build-index.py, search_tokens.py). Port the
      doc_refs drift check there, then fix what it reports.

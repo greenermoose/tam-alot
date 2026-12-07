@@ -51,8 +51,8 @@ This plan addresses:
 - Run `make corpus-and-test` to verify zero `FIRST-MENTION` findings.
 
 ### M3: Resolve bibliography sourcing (S3)
-- **Decided (Fred, hybrid):** general Linux knowledge stays exempt; every term page that names a specific standard or specification document (RFC number, ISO/IEC/IEEE/ITU designator, ECMA, T.81, NIST SP, ...) cites that document's bibliography entry with the `<cite data-ref>` pattern from `docs/corpus-authoring.md`. If the entry does not exist yet, create it first.
-- Scoped 2026-12-07: 162 unsourced pages name a specific document identifier (all in tam-alot); batch 1 covered the 51 pages whose document already had a bibliography entry, batch 2a added 22 family entries (IEEE 754/802/802.11/802.3, BT.601/709/2020/2100, IEC 646/61000/7498/11889, ISO/IEC 14443/14496, SP 800-208, RFC 8391/8554/5155/7518/4443/4253/8709) and sourced 72 more pages. Batch 2b pending: single-RFC entries and multi-doc pages.
+- **Decided (Fred, hybrid) and done in 0.152.7-0.154.0:** general Linux knowledge stays exempt; every term page that names a specific standard or specification document (RFC number, ISO/IEC/IEEE/ITU designator, ECMA, T.81, NIST SP, ...) cites that document's bibliography entry with the `<cite data-ref>` pattern from `docs/corpus-authoring.md`. Batch 1 covered the 51 pages with existing entries; batch 2a added 22 family entries; batch 2b added 79 single-document entries. Audit S3 reads 1083 missing (was 1252) with zero remaining unsourced pages naming a spec document.
+- Scoped 2026-12-07: 162 unsourced pages named a specific document identifier (all in tam-alot). Batch 1 covered the 51 pages whose document already had an entry; batch 2a added 22 family entries and sourced 72 more pages; batch 2b added 79 single-document entries and cited them from the remaining 44 pages plus secondary mentions, closing the subset in 0.154.0.
 - If exempt: amend `docs/corpus-authoring.md` "Where facts live" table and the sourcing rule to make the exemption explicit and testable. (Done for the hybrid: sourcing rule amended, audit criterion updated.)
 - Update the audit script's criterion to match the decision. (Done.)
 
