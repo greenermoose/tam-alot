@@ -1,0 +1,72 @@
+W37 COMPILER GLOSSARY TERMS AND TWO-LIST REVIEW, MINOR 0.159.0
+
+Date: 2026-12-07
+AI harness: Muse Code 1.4.25
+AI model: muse-spark-1.3
+
+GUIDANCE
+
+  Fred: "The knowledge corpus page
+  glossary/g/gcc.html discusses RTL, UB and
+  LTO. Those terms need to be defined in the
+  glossary and linked from this page." Then
+  "commit your changes". Then "Write a
+  glossary page for GIMPLE (GNU's version of
+  SIMPLE) and link to it from pages (like
+  rtl.html). Also write a glossary page for
+  SIMPLE, the intermediate language of
+  McGill University's McCAT compiler, which
+  heavily influenced GCC's design." Then "is
+  there any good reason to keep the
+  first-mention-terms.tsv list short other
+  than the guide happened to say so?" Then
+  "Let's create two lists then, a short one
+  and a long one. We can use the long one
+  when we want to do a careful review of the
+  entire knowledge corpus and the short one
+  for daily builds. Make it so." Then
+  "commit your work". Then "bump the corpus
+  version, file your work session record, and
+  make sure WHATNOW is up to date".
+
+DONE
+
+  - New knowledge/glossary/r/rtl.html,
+    knowledge/glossary/u/ub.html and
+    knowledge/glossary/l/lto.html, linked
+    from the GCC expert section; UB
+    back-linked from the ISO/IEC 9899
+    bibliography entry (36a7578).
+  - New knowledge/glossary/g/gimple.html and
+    knowledge/glossary/s/simple.html (naming
+    history verified against GCC internals
+    docs); GIMPLE linked from the GCC,
+    compiler, RTL and LTO pages (e977758).
+  - Two-list first-mention review: bud engine
+    gains --review plus an extended term list
+    (bud a4a8498, r1-r4 tests); alot sync,
+    docs, and lint-review targets (69e462d).
+    First review fixed a missing UB link on
+    c-fluency and spelled out tape-format LTO
+    on sequential-access.
+  - Bumped corpus to 0.159.0 (minor, new
+    pages): VERSION, knowledge/version and
+    ROADMAP.md current-version line plus
+    milestone row.
+  - make lint and make lint-review clean;
+    corpus-check passes (2256 pages,
+    0 broken links); bud and alot unit tests
+    pass; lint-sync-check current.
+
+FAILED
+
+  - Nothing.
+
+HANDOFF
+
+  - Push-time provenance still open: private
+    ledger rows and AI-BLAME.md milestones;
+    no push requested.
+  - F2 (bud-rename wording) and the 0.152.2
+    AGENTS.md review still wait for Fred.
+    Next audit per cadence.

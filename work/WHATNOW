@@ -3,9 +3,18 @@ WHATNOW
 What tam-alot is doing and what comes next. Read this first;
 revise it at the end of every session (work/README-work).
 
-Updated: 2026-12-07, with W36
+Updated: 2026-12-07, with W37
 
 STATE
+
+  Version 0.159.0 on dev. W37 defined five
+  compiler glossary terms (RTL, UB, LTO,
+  GIMPLE, SIMPLE), linked them from GCC and
+  mentioning pages, and split first-mention
+  checks into a daily short list plus a
+  review-only extended list (make
+  lint-review); make lint clean, corpus-check
+  passes (2256 pages, 0 broken links).
 
   Version 0.158.0 on dev. W36 added the
   Profile-Guided Optimization glossary page, linked it

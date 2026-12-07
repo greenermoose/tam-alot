@@ -2,7 +2,7 @@
 
 Tam-alot owns Volume 1 of the offline Tamlinux Guide.
 
-- **Current version:** `0.158.0` (branch `dev`)
+- **Current version:** `0.159.0` (branch `dev`)
 - **Progress:** Volume 1 established; C17 correction done; S1 allowlisted; S3 hybrid complete; S4 actionable tail done; M5 checker hardening done; M6 batches 1 and 2 done; all P02 milestones M1–M6 done, P02 in closeout.
 - **Versioning:** VERSION continues the corpus version series.
 
@@ -55,6 +55,7 @@ Tam-alot owns Volume 1 of the offline Tamlinux Guide.
 | 0.152.6 | Allowlist JPEG 2000 and JPEG XL as format names; all 7 remaining bare titles allowlisted | **Done** (2026-12-07) |
 | 0.157.2 | W34 F1: cite ISO 14496-12 and ISO 23008-12 on the BMFF glossary page; Sources list extended | **Done** (2026-12-07) |
 | 0.158.0 | New Profile-Guided Optimization glossary page; links from compiler, GCC and toolchains; Writing optimized code section on toolchains | **Done** (2026-12-07) |
+| 0.159.0 | New RTL, UB, LTO, GIMPLE and SIMPLE glossary pages with links; first-mention checks split into a daily short list plus a review-only extended list (`make lint-review`) | **Done** (2026-12-07) |
 
 ## How a milestone is done
 
