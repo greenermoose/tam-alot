@@ -37,12 +37,30 @@
 <p><strong>Goal:</strong> you will be able to pick a NIST level for a described handover and say why NIST does not certify your tool.</p>
 <p>Learning path: <a href="security/media-sanitization/why-erase-storage.html?level=2">Back</a> · <a href="security/media-sanitization/nist-media-sanitization.html?level=2">Here</a> · <a href="security/media-sanitization/purge-and-destroy-methods.html?level=2">Next</a>.</p>
 <h3>Worked example</h3>
-<p>Three machines leave a workshop the same week.</p>
-<ol>
-<li>A laptop returns to the same household after a drive upgrade: Clear may be enough if trust and policy agree.</li>
-<li>A laptop will be sold to a stranger: choose Purge and verify it.</li>
-<li>A failed drive will not accept sanitize commands: choose Destroy and keep the destruction record.</li>
-</ol>
+<tam-sandbox
+  title="Worked example: match three machines to Clear, Purge, Destroy"
+  prompt="alex@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="plain"
+  goal="Choose the NIST level for each machine and say why">
+  <tam-fs>
+<dir name="/home/alex">
+  <file name="machines.txt" size="200">sample intake list (teaching sample)
+household: laptop returns to the same home after a drive upgrade
+stranger: laptop will be sold to someone unknown
+failed: drive rejects every sanitize command</file>
+</dir>
+  </tam-fs>
+  <tam-cmd match="cat machines.txt" hint="Trust and resale decide the level."><out>sample intake list (teaching sample)</out><out>household: laptop returns to the same home after a drive upgrade</out><out>stranger: laptop will be sold to someone unknown</out><out>failed: drive rejects every sanitize command</out></tam-cmd>
+  <tam-cmd match="choose-level household" hint="Lower assurance under known trust."><out>household: Clear may be enough if trust and policy agree (sample)</out></tam-cmd>
+  <tam-cmd match="choose-level stranger" goal="true" hint="Resale to a stranger must resist laboratory recovery."><out>stranger: Purge and verify it; the drive may be resold (sample)</out></tam-cmd>
+  <tam-cmd match="choose-level failed" hint="An unwipeable drive never re-enters stock."><out>failed: Destroy and keep the destruction record (sample)</out></tam-cmd>
+  <tam-init>Try: cat machines.txt, then choose-level stranger</tam-init>
+  <tam-hint after="1">The list is a sample intake record; it is not a reading from your shop.</tam-hint>
+  <tam-hint after="2">Rev. 2 names outcomes, not vendors, and NIST certifies no wipe software.</tam-hint>
+  <tam-fallback>Try cat machines.txt, choose-level household, choose-level stranger or choose-level failed (or type help).</tam-fallback>
+</tam-sandbox>
+<p>The list is a sample intake record, not a reading from your shop.</p>
 <p>Rev. 2 is a programme standard: it defines outcomes and points you to <cite data-ref="ieee-2883"><a href="bibliography/ieee-2883.html">IEEE 2883</a></cite> for per-media techniques. It is not a step-by-step vendor recipe, and NIST runs no wipe-vendor certification programme.</p>
 <h3>Try it</h3>
 <p>For each of the three machines above, write one line: level chosen, one reason, and whether the drive may be resold.</p>

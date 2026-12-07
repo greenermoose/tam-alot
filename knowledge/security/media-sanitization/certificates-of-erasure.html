@@ -36,12 +36,29 @@
 <p><strong>Goal:</strong> you will be able to list the fields a certificate needs and say how long to retain it.</p>
 <p>Learning path: <a href="security/media-sanitization/purge-and-destroy-methods.html?level=2">Back</a> · <a href="security/media-sanitization/certificates-of-erasure.html?level=2">Here</a> · <a href="security/media-sanitization/erase-workflow.html?level=2">Next</a>.</p>
 <h3>Worked example</h3>
-<p>For laptop serial LT-1042 and NVMe serial S3Z9, the certificate lists:</p>
-<ol>
-<li>Device and drive serial numbers.</li>
-<li>Erasure method and standard (for example NIST SP 800-88 Rev. 2 Purge using an IEEE 2883 technique).</li>
-<li>Date and time, operator name, verification result, authorizing signature.</li>
-</ol>
+<tam-sandbox
+  title="Worked example: catch the incomplete certificate"
+  prompt="alex@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="plain"
+  goal="Find the missing field before the certificate is filed">
+  <tam-fs>
+<dir name="/home/alex">
+  <file name="cert-draft.txt" size="250">sample certificate draft (teaching sample)
+laptop LT-1042, drive S3Z9 NVMe
+method: NIST SP 800-88 Rev. 2 Purge, IEEE 2883 technique
+date, operator, signature: filled
+verification result: (blank)</file>
+</dir>
+  </tam-fs>
+  <tam-cmd match="cat cert-draft.txt" hint="Check every field, including the last one."><out>sample certificate draft (teaching sample)</out><out>laptop LT-1042, drive S3Z9 NVMe</out><out>method: NIST SP 800-88 Rev. 2 Purge, IEEE 2883 technique</out><out>date, operator, signature: filled</out><out>verification result: (blank)</out></tam-cmd>
+  <tam-cmd match="cert-check" goal="true" hint="A blank verification box fails the draft."><out>missing: verification result; do not file as success (sample)</out></tam-cmd>
+  <tam-init>Try: cat cert-draft.txt, then cert-check</tam-init>
+  <tam-hint after="1">The draft is a sample; it is not a certificate from your shop.</tam-hint>
+  <tam-hint after="2">One drive, one certificate, kept off the wiped machine with a backup.</tam-hint>
+  <tam-fallback>Try cat cert-draft.txt or cert-check (or type help).</tam-fallback>
+</tam-sandbox>
+<p>The draft is a sample, not a certificate from your shop.</p>
 <p>Self-generated certificates suit internal IT and small businesses. Regulated industries often need software-generated, tamper-evident certificates.</p>
 <h3>Try it</h3>
 <p>Draft a one-page blank form with those fields and a retention note: keep at least as long as you warrant the machine, ideally indefinitely with a backup.</p>

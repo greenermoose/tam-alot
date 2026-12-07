@@ -36,12 +36,27 @@
 <p><strong>Goal:</strong> you will be able to describe quarantine labelling, recycler handoff and how the laptop may still be sold.</p>
 <p>Learning path: <a href="security/media-sanitization/erase-workflow.html?level=2">Back</a> · <a href="security/media-sanitization/failed-wipe-and-destruction.html?level=2">Here</a> · <a href="security/media-sanitization/erasure-tools.html?level=2">Next</a>.</p>
 <h3>Worked example</h3>
-<ol>
-<li>Verification fails on drive S3Z9 in laptop LT-1042.</li>
-<li>Remove S3Z9; label “LT-1042 / S3Z9 / wipe failed / date”; lock in the destruction bin.</li>
-<li>Send through the certified recycler; file the Certificate of Destruction beside the failed wipe log.</li>
-<li>Fit a new blank drive, wipe and verify that drive, certificate it, then install the OS — or sell the chassis as parts without storage.</li>
-</ol>
+<tam-sandbox
+  title="Worked example: quarantine a failed drive"
+  prompt="alex@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="plain"
+  goal="Quarantine the failed drive and complete the paper trail">
+  <tam-fs>
+<dir name="/home/alex">
+  <file name="fail.txt" size="150">sample failed wipe log (teaching sample)
+verification FAILED on S3Z9 in laptop LT-1042</file>
+</dir>
+  </tam-fs>
+  <tam-cmd match="cat fail.txt" hint="A failed verify ends the resale path."><out>sample failed wipe log (teaching sample)</out><out>verification FAILED on S3Z9 in laptop LT-1042</out></tam-cmd>
+  <tam-cmd match="quarantine S3Z9" goal="true" hint="Remove, label, lock away."><out>S3Z9 labeled LT-1042 wipe-failed, locked in the destruction bin (sample)</out></tam-cmd>
+  <tam-cmd match="handoff-recycler" hint="Custody is incomplete without the certificate."><out>Certificate of Destruction filed beside the failed wipe log (sample)</out></tam-cmd>
+  <tam-init>Try: cat fail.txt, quarantine S3Z9, then handoff-recycler</tam-init>
+  <tam-hint after="1">The log is a sample; it is not a reading from your shop.</tam-hint>
+  <tam-hint after="2">Sell the laptop with a new wiped drive, or as parts without storage; never with S3Z9.</tam-hint>
+  <tam-fallback>Try cat fail.txt, quarantine S3Z9 or handoff-recycler (or type help).</tam-fallback>
+</tam-sandbox>
+<p>The log is a sample, not a reading from your shop.</p>
 <h3>Try it</h3>
 <p>Write the label text and the three files you would keep together: failed wipe log, Certificate of Destruction, and laptop disposition note.</p>
 <h3>If it goes wrong</h3>

@@ -36,13 +36,30 @@
 <p><strong>Goal:</strong> you will be able to outline USB tooling, logging, verification, certificate hashing and escalation triggers.</p>
 <p>Learning path: <a href="security/media-sanitization/erasure-tools.html?level=2">Back</a> · <a href="security/media-sanitization/small-shop-erase-procedure.html?level=2">Here</a> · <a href="security/media-sanitization/erasure-traps.html?level=2">Next</a>.</p>
 <h3>Worked example</h3>
-<ol>
-<li>USB image with hdparm, nvme-cli, nwipe and a small cert generator.</li>
-<li>Written method sheet: SATA HDD, SATA SSD, NVMe — command family and verify steps.</li>
-<li>After each success: signed certificate + SHA-256 of the job log stored off-box.</li>
-<li>Quarterly: attempt recovery on a sacrificial drive wiped with the procedure; record the attempt.</li>
-<li>If a business donor asks for independent certification: Blancco quote or certified downstream partner for those drives.</li>
-</ol>
+<tam-sandbox
+  title="Worked example: run the shop procedure end to end"
+  prompt="alex@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="plain"
+  goal="Outline tooling, logging, verification and escalation">
+  <tam-fs>
+<dir name="/home/alex">
+  <file name="procedure.txt" size="250">sample procedure outline (teaching sample)
+method: SATA HDD, SATA SSD, NVMe command families on USB image
+verify: full check per drive; fail means Destroy
+record: signed cert plus SHA-256 of the job log, stored off-box
+escalate: business donors go to Blancco or a certified partner</file>
+</dir>
+  </tam-fs>
+  <tam-cmd match="cat procedure.txt" hint="Method, Verify, Record, Fail and Escalate."><out>sample procedure outline (teaching sample)</out><out>method: SATA HDD, SATA SSD, NVMe command families on USB image</out><out>verify: full check per drive; fail means Destroy</out><out>record: signed cert plus SHA-256 of the job log, stored off-box</out><out>escalate: business donors go to Blancco or a certified partner</out></tam-cmd>
+  <tam-cmd match="sign-cert" hint="Leave blanks for serial fields only."><out>signed cert plus log hash filed off-box (sample)</out></tam-cmd>
+  <tam-cmd match="recovery-test" goal="true" hint="Prove the procedure on a sacrificial drive."><out>quarterly recovery attempt: 0 files recovered (sample)</out></tam-cmd>
+  <tam-init>Try: cat procedure.txt, sign-cert, then recovery-test</tam-init>
+  <tam-hint after="1">The outline is a sample; it is not your shop's written sheet.</tam-hint>
+  <tam-hint after="2">A leftover file in the test stops that method for production; fix it or Destroy.</tam-hint>
+  <tam-fallback>Try cat procedure.txt, sign-cert or recovery-test (or type help).</tam-fallback>
+</tam-sandbox>
+<p>The outline is a sample, not your shop's written sheet.</p>
 <h3>Try it</h3>
 <p>Write a one-page procedure with sections Method, Verify, Record, Fail/Destroy and Escalate. Leave blanks for serial fields only.</p>
 <h3>If it goes wrong</h3>

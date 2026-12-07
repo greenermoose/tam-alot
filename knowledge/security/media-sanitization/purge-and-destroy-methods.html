@@ -37,12 +37,28 @@
 <p><strong>Goal:</strong> you will be able to name a Purge technique for HDD and SSD or NVMe, and state when Destroy is mandatory.</p>
 <p>Learning path: <a href="security/media-sanitization/nist-media-sanitization.html?level=2">Back</a> · <a href="security/media-sanitization/purge-and-destroy-methods.html?level=2">Here</a> · <a href="security/media-sanitization/certificates-of-erasure.html?level=2">Next</a>.</p>
 <h3>Worked example</h3>
-<p>Inventory two drives in one chassis.</p>
-<ol>
-<li>A SATA HDD: plan ATA Secure Erase from a USB boot environment, then verify.</li>
-<li>An NVMe SSD: plan NVMe Sanitize or Format with a sanitize action, or cryptographic erase if the device is a known self-encrypting drive with a controlled key path.</li>
-<li>If either command fails or verification fails: remove the drive for Destroy; never resell it.</li>
-</ol>
+<tam-sandbox
+  title="Worked example: match each drive to its Purge method"
+  prompt="alex@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="plain"
+  goal="Name a Purge method per drive and the Destroy trigger">
+  <tam-fs>
+<dir name="/home/alex">
+  <file name="chassis.txt" size="150">sample chassis inventory (teaching sample)
+bay 1: SATA HDD, spins up, serial confirmed
+bay 2: NVMe SSD, known self-encrypting, key path controlled</file>
+</dir>
+  </tam-fs>
+  <tam-cmd match="cat chassis.txt" hint="The interface decides the method."><out>sample chassis inventory (teaching sample)</out><out>bay 1: SATA HDD, spins up, serial confirmed</out><out>bay 2: NVMe SSD, known self-encrypting, key path controlled</out></tam-cmd>
+  <tam-cmd match="purge-plan sata-hdd" hint="Boot USB first, then the drive's own command."><out>bay 1: ATA Secure Erase from USB boot, then verify (sample)</out></tam-cmd>
+  <tam-cmd match="purge-plan nvme-ssd" goal="true" hint="Overwrite alone is weak on flash."><out>bay 2: NVMe Sanitize or cryptographic erase, then verify (sample)</out></tam-cmd>
+  <tam-init>Try: cat chassis.txt, then purge-plan nvme-ssd</tam-init>
+  <tam-hint after="1">The inventory is a sample; it is not a reading from your bench.</tam-hint>
+  <tam-hint after="2">A failed command or failed verify removes the drive for Destroy; never resell it.</tam-hint>
+  <tam-fallback>Try cat chassis.txt, purge-plan sata-hdd or purge-plan nvme-ssd (or type help).</tam-fallback>
+</tam-sandbox>
+<p>The inventory is a sample, not a reading from your bench. Command forms are samples; take real flags from the manual for your installed versions.</p>
 <h3>Try it</h3>
 <p>Write a two-column note for “SATA SSD” and “NVMe SSD”: preferred Purge method, why overwrite alone is weak, and the Destroy trigger.</p>
 <h3>If it goes wrong</h3>
