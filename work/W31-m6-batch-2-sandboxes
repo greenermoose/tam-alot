@@ -1,0 +1,33 @@
+W31 M6 BATCH 2: THIRTEEN SANDBOXES, CORPUS 0.157.1
+
+Date: 2026-12-07
+AI harness: Muse Code
+AI model: Muse Spark
+Continues: W30
+
+GUIDANCE
+
+  Fred: "go" (on the M6 batch-2 plan)
+
+DONE
+
+  - Converted batch 2 (13 pages) from static worked
+    examples to interactive tam-sandbox devices with goal,
+    hints and fallback, samples labeled honestly:
+    switching, modular-arithmetic, practice and the 10
+    media-sanitization pages. Kept the traps validation
+    sentence beside its sandbox.
+  - Version 0.157.1 (patch per P02: device conversion, no
+    new pages): VERSION, knowledge/version, ROADMAP rows.
+    P02 M6 batch-2 status recorded.
+  - make lint clean on all 13 pages, make check OK, full
+    make corpus-check passes (2250 pages, 0 broken links).
+
+FAILED
+
+  - Nothing.
+
+HANDOFF
+
+  - NEXT: review commits on dev and push on Fred's word;
+    then a live make dev session on real corpus edits.

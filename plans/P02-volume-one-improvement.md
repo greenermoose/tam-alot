@@ -91,10 +91,10 @@ interactive `<tam-sandbox>` with goal, hints and fallback.
   (`systems/scheduling-and-concurrency`, `systems/virtual-memory`,
   `systems/persistence-and-failures`), `networking/ip-and-dns` and
   `programming/c-fluency`.
-- Batch 2 (next slice): `hardware/switching`,
+- Batch 2 (done in 0.157.1): `hardware/switching`,
   `security/modular-arithmetic`, `research/practice` and the 10
-  media-sanitization pages. Their procedure and decision flows suit a
-  sandbox that teaches a decision (match method to media, sequence a
+  media-sanitization pages converted from static examples to
+  sandboxes that teach a decision (match method to media, sequence a
   job) against sample files; scripted rules cover tools the sandbox
   cannot simulate, labeled as samples.
 - Exempt (busywork ruling): the 6 `hardware/lifecycle` pages are

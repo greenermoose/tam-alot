@@ -3,9 +3,16 @@ WHATNOW
 What tam-alot is doing and what comes next. Read this first;
 revise it at the end of every session (work/README-work).
 
-Updated: 2026-12-07, with W30
+Updated: 2026-12-07, with W31
 
 STATE
+
+  Version 0.157.1 on dev. W31 did P02 M6 batch 2:
+  converted the 13 remaining static worked examples to
+  interactive sandboxes (switching, modular-arithmetic,
+  practice, 10 media-sanitization); `make lint`, `make
+  check` and full `make corpus-check` (2250 pages) pass.
+  M6 is done; the lifecycle exemption stands.
 
   Version 0.157.0 on dev. W30 did P02 M6 batch 1:
   re-scoped M6 (155 tutorial and 53 how-to pages exist;
@@ -102,13 +109,9 @@ STATE
 
 NEXT
 
-  1. P02 M6 batch 2 (next slice): convert 13 pages to
-     interactive sandboxes (switching,
-     modular-arithmetic, practice, 10
-     media-sanitization); see P02 M6 ruling in W30.
-  2. Review commits on dev and push to origin/dev when
+  1. Review commits on dev and push to origin/dev when
      Fred says so.
-  3. Run a live `make dev` session on real corpus edits
+  2. Run a live `make dev` session on real corpus edits
      when convenient.
 
 WAITING FOR FRED

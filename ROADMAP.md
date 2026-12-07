@@ -2,8 +2,8 @@
 
 Tam-alot owns Volume 1 of the offline Tamlinux Guide.
 
-- **Current version:** `0.157.0` (branch `dev`)
-- **Progress:** Volume 1 established; tutorial page completion in development; C17 correction done; S1 allowlisted; S3 hybrid complete; S4 actionable tail done; M5 checker hardening done; M6 batch 1 done.
+- **Current version:** `0.157.1` (branch `dev`)
+- **Progress:** Volume 1 established; tutorial page completion in development; C17 correction done; S1 allowlisted; S3 hybrid complete; S4 actionable tail done; M5 checker hardening done; M6 batches 1 and 2 done.
 - **Versioning:** VERSION continues the corpus version series.
 
 ## Phase summary
@@ -48,7 +48,8 @@ Tam-alot owns Volume 1 of the offline Tamlinux Guide.
 | 0.152.7 | S3 hybrid batch 1: 51 spec-derived pages cite existing bibliography entries; policy and audit criterion updated | **Done** (2026-12-07) |
 | 0.152.8 | S3 hybrid batch 2a: 22 family bibliography entries (IEEE, BT, IEC/ISO, NIST, RFC) plus cites; 72 more pages sourced | **Done** (2026-12-07) |
 | 0.154.0 | S3 hybrid batch 2b: 79 single-RFC/standard bibliography entries plus cites; zero spec-derived pages unsourced | **Done** (2026-12-07) |
-| 0.157.0 | Complete tutorial coverage: all tutorial pages have full novice/learner/expert anatomy | In progress (batch 1 done 2026-12-07: 5 interactive sandboxes; batch 2 and lifecycle exemption recorded in P02) |
+| 0.157.0 | Complete tutorial coverage: all tutorial pages have full novice/learner/expert anatomy | **Done** (2026-12-07): batch 1 (5 sandboxes) in 0.157.0, batch 2 (13 sandboxes) in 0.157.1; lifecycle exemption recorded in P02 |
+| 0.157.1 | M6 batch 2: 13 interactive sandboxes (switching, modular-arithmetic, practice, 10 media-sanitization) | **Done** (2026-12-07) |
 | 0.152.4 | GNOME  (GNU Network Object Model Environment) | **Done** (2026-12-06) |
 | 0.152.5 | Wordsmithed the tam-atom glossary page | **Done** (2026-12-06) |
 | 0.152.6 | Allowlist JPEG 2000 and JPEG XL as format names; all 7 remaining bare titles allowlisted | **Done** (2026-12-07) |
