@@ -1,0 +1,103 @@
+W34 CORPUS AUDIT, FIRST CADENCE REPORT SINCE 2026-12-02
+
+Date: 2026-12-07
+AI harness: Muse Code 1.4.25
+AI model: Muse Spark
+Continues: W33
+
+GUIDANCE
+
+  Fred: "go" (on the next-slice plan: corpus audit per
+  cadence, independent auditor, read-only report, fixes
+  separate).
+
+SCOPE
+
+  Corpus version 0.157.1, command version 0.79.7, product
+  commit 49a0647, tam-bud commit f512dd9. About 545
+  knowledge files changed since the 2026-12-02 audit, so
+  the ten-page cadence is met many times over. Focus was
+  the changed surface: M6 sandboxes, S4 designator pages,
+  S3 bibliography cites.
+
+CHECKER
+
+  - make lint: clean, exit 0, no output.
+  - make corpus-check: 2250 pages parsed, rendered and
+    checked; 0 broken links.
+  - LaTeX search (documentclass, usepackage,
+    begin{document}, section): no matches.
+  - Public boundary: no home paths, session ids or
+    decision identifiers in knowledge/; "transcript"
+    hits are the voice-command feature's own wording.
+
+FINDINGS
+
+  ID  Severity  Page                     One line
+  F1  Low       glossary/b/bmff.html     Names ISO
+      14496-12 and ISO 23008-12 with no cite.
+  F2  Low       tamlinux/design/         Bud rename told
+      terminology.html and                as future 1.0.0
+      systems/power.html                  event; Volume 0
+                                          tells it as a
+                                          current
+                                          transition.
+
+  F1: the expert paragraph says BMFF "derives from ISO
+  14496-12" and cites HEIF "ISO 23008-12", with the only
+  cite on the paragraph pointing at the AVIF spec entry
+  (knowledge/glossary/b/bmff.html, expert section). The
+  sourcing rule says a page naming a spec document cites
+  it (docs/corpus-authoring.md). Bibliography entries
+  for both documents already exist (iso-iec-14496.html,
+  iec-23008.html), so the fix is two cites, no new
+  entries.
+  F2: terminology.html says the bootstrap package "is
+  named tam-nut and is scheduled to be renamed tam-bud
+  in Tamlinux 1.0.0", and power.html lists "tam-nut
+  inspect (scheduled to be renamed tam-bud)". The Volume
+  0 bud page says Tamlinux "is transitioning from the
+  earlier native bootstrap package (tam-nut /
+  tam-bundle) to tam-bud" today and names tam-bud
+  tooling as current; the tamlinux 1.0.0 plan records
+  "tam-bud (renamed from tam-nut)" as decided. All three
+  hedge honestly ("check the live system"), so this is
+  wording alignment, not wrong behaviour: confirm which
+  command a fresh install ships and align the two Volume
+  1 rows with the Volume 0 page.
+
+VERIFIED CORRECT
+
+  - c-fluency reads C17 throughout with zero C11
+    references; the C17/sanitizer claims match the
+    tam-bud Makefile (-std=c17, sanitizer flags).
+  - All 18 M6 sandboxes label outputs as teaching
+    samples and state they are not bench readings;
+    goals, hints and fallbacks present.
+  - S4 designator pages C2PA, CIPA, HLG, PQ and PDF/A
+    cite their spec entries; SSIM and EXR name no spec
+    document, so the cite rule does not apply.
+  - tam show --pipe renders erasure-traps, glossary-
+    c2pa and switching cleanly with levels intact.
+  - Recorded checks: W29 names exact tam-bud tool lines
+    for its checker claims; W30 verifies C17 by reading
+    the page and cites builder evidence for the M6
+    rescoping; W31 records lint, check and corpus-check
+    results. None uses a formal "Checked against:"
+    line; the substance is present anyway.
+
+FOLLOW-UP
+
+  - Corpus fix: F1 (two cites), F2 (align bud-rename
+    wording after confirming the shipped command).
+  - Command fix: none.
+  - Developer ruling: whether to require formal
+    "Checked against:" lines in session records; and
+    whether F2 needs any change at all.
+
+HANDOFF
+
+  - Audit done, read-only, no version bump. F1 and F2
+    are separate Develop work when Fred wants them.
+  - Next audit per cadence: ten new or changed pages,
+    or monthly, or whenever Fred asks.

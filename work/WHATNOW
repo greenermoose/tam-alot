@@ -3,17 +3,20 @@ WHATNOW
 What tam-alot is doing and what comes next. Read this first;
 revise it at the end of every session (work/README-work).
 
-Updated: 2026-12-07, after Fred pushed dcb0d74
+Updated: 2026-12-07, with W34
 
 STATE
 
   Version 0.157.1 on dev, even with origin/dev (Fred
-  pushed dcb0d74). W33 closed P02 and P03
+  pushed dcb0d74). W34 ran the first cadence audit
+  since 2026-12-02: read-only report, lint clean,
+  corpus-check passes (2250 pages, 0 broken links), 2
+  Low findings (BMFF spec cites, bud-rename wording).
+  No version bump. W33 closed P02 and P03
   on paper: P02 plan carries Status Done (0.157.1); P03
   recorded Done with the P04 delta (dev/exec.lua folded
   into tools/lib/proc.lua, 10 modules plus facade; the
-  1,676-line STOP precondition is spent). No version
-  bump (docs-only).
+  1,676-line STOP precondition is spent).
 
   Version 0.157.1 on dev. W32 ran the first live make dev
   trial on P02 closeout rows (progress line, PH02/PH03
@@ -34,9 +37,10 @@ STATE
 
 NEXT
 
-  1. Next corpus audit per cadence (about ten new or
-     changed pages, or monthly): independent auditor,
-     read-only report; fixes are separate Develop work.
+  1. W34 findings F1 (BMFF cites) and F2 (bud-rename
+     wording) as separate Develop work, when Fred wants
+     them. Next audit per cadence (about ten new or
+     changed pages, or monthly).
 
 WAITING FOR FRED
 
