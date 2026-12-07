@@ -1,0 +1,41 @@
+W36 PGO GLOSSARY PAGE, MINOR 0.158.0
+
+Date: 2026-12-07
+AI harness: Muse Code
+AI model: Muse Spark
+
+GUIDANCE
+
+  Fred: "Create a glossary page for Profile-Guided
+  Optimization and add a link to this from relevant
+  pages. If there isn't a section already about writing
+  optimized code, add a section for that." Then "commit".
+
+DONE
+
+  - New knowledge/glossary/p/profile-guided-optimization
+    .html: Profile-Guided Optimization (PGO), novice /
+    learner / expert, with the -fprofile-generate /
+    -fprofile-use workflow and links back to toolchains
+    and C17 teaching pages.
+  - Links to the new page from knowledge/glossary/c/
+    compiler.html (expert), knowledge/glossary/g/gcc.html
+    (learner and expert), and knowledge/programming/c/
+    toolchains.html (new section plus Related reading).
+  - No writing-optimized-code section existed, so added
+    "Writing optimized code" under the toolchains expert
+    section (-O2 first, measure, then PGO).
+  - Bumped corpus to 0.158.0 (minor, new page):
+    VERSION, knowledge/version and ROADMAP.md
+    current-version line plus milestone row.
+  - make lint clean; full make corpus-check passes
+    (2251 pages, 0 broken links).
+
+FAILED
+
+  - Nothing.
+
+HANDOFF
+
+  - F2 (bud-rename wording) and the 0.152.2 AGENTS.md
+    review still wait for Fred. Next audit per cadence.

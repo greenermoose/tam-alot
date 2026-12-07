@@ -3,9 +3,16 @@ WHATNOW
 What tam-alot is doing and what comes next. Read this first;
 revise it at the end of every session (work/README-work).
 
-Updated: 2026-12-07, with W35
+Updated: 2026-12-07, with W36
 
 STATE
+
+  Version 0.158.0 on dev. W36 added the
+  Profile-Guided Optimization glossary page, linked it
+  from compiler, GCC and toolchains, added a Writing
+  optimized code section to toolchains, and bumped the
+  minor version; make lint clean, corpus-check passes
+  (2251 pages, 0 broken links).
 
   Version 0.157.2 on dev. W35 fixed W34 F1: the BMFF
   expert paragraph cites ISO 14496-12 and ISO 23008-12

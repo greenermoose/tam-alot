@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html><head>
+<title>Profile-Guided Optimization (PGO)</title>
+<meta name="topic" content="glossary-profile-guided-optimization">
+<meta name="summary" content="Profile-Guided Optimization: Using runtime profiles to guide compiler optimization decisions.">
+<meta name="keywords" content="glossary-profile-guided-optimization, profile-guided optimization, pgo, fprofile-generate, fprofile-use, AutoFDO">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="glossary">
+<meta name="parent" content="glossary/p/index.html">
+<meta name="kind" content="glossary">
+<meta name="skills" content="">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A–Z</a> / <a href="glossary/p/index.html">Terms beginning with P</a> / Profile-Guided Optimization (PGO)</p></nav>
+
+<p>Using measurements of how a program actually runs to guide the <a href="glossary/c/compiler.html">compiler</a> toward better optimization choices.</p>
+<section data-level="novice"><p>An ordinary optimizing compiler has to guess which parts of a program matter most: which branches are usually taken, which functions are called often, which loops run hot. Profile-guided optimization replaces guessing with watching. First the program is built with extra measuring instruments, then it is run on a typical task while it records what it does, and finally it is rebuilt with those recordings so the compiler spends its effort on the paths the program really uses.</p></section>
+<section data-level="learner"><p>In <a href="glossary/g/gcc.html">GCC</a> and Clang, the workflow has three steps: build with <code>-fprofile-generate</code>, run the program on a representative workload, then rebuild with <code>-fprofile-use</code> (Clang also accepts LLVM profile data via <code>-fprofile-instr-generate</code> and <code>-fprofile-instr-use</code>). The profile records branch frequencies, call counts, and hot loops, which the compiler uses to lay out basic blocks, inline hot callees, split cold code, and predict branches. Compared with static flags such as <code>-O2</code>, PGO typically wins a few percent on real workloads without larger binaries. The workload matters: training on an unrepresentative input can make the common case slower, so profiles must be regenerated when the program or its typical use changes.</p><details class="q"><summary><i>Why must the training run use a representative workload?</i></summary><p>The compiler trusts the profile when it decides which branches to predict, which functions to inline, and which code to keep close together. An unusual training input teaches it the wrong habits, so it optimizes paths the real workload rarely takes.</p></details></section>
+<section data-level="expert"><p>Instrumentation writes counters (GCC <code>.gcda</code> beside <code>.gcno</code> notes; Clang raw <code>.profraw</code> merged by <code>llvm-profdata</code> into <code>.profdata</code>) keyed by function and edge, while sampling modes (Linux <code>perf</code> plus AutoFDO <code>-fauto-profile</code>) trade accuracy for lower overhead and no instrumented binary. The consumer passes run branch-probability, inlining, loop unrolling, vectorization, and function-splitting analyses; it composes with link-time optimization (<code>-flto</code>) by carrying profiles into the link step. Edge cases include stale profiles after source changes (mismatched counters silently ignored or warned about), non-deterministic training runs, profile data that leaks workload shapes (treat collected profiles as build inputs, not public artifacts), and reproducibility loss when absolute paths or timestamps leak into profile metadata.</p></section>
+<p><a href="glossary/index.html">All glossary terms</a>; <a href="bibliography/index.html">reference sources</a>.</p>
+<h2>Learn more</h2><ul><li><a href="programming/c/toolchains.html">Tools for building programs</a></li><li><a href="programming/c/c17.html">The C17 programming language and portable systems code</a></li></ul>
+</body></html>
