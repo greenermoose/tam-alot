@@ -36,11 +36,30 @@
 <p><strong>Goal:</strong> you will be able to pick consumer phrasing and certificate phrasing for the same job.</p>
 <p>Learning path: <a href="security/media-sanitization/erasure-traps.html?level=2">Back</a> · <a href="security/media-sanitization/erase-or-sanitize-wording.html?level=2">Here</a>.</p>
 <h3>Worked example</h3>
-<ul>
-<li>Donor email: “We securely erase and verify every drive before the laptop is reused.”</li>
-<li>Certificate line: “Sanitized to NIST SP 800-88 Rev. 2 Purge, using IEEE 2883 technique X, verified.”</li>
-<li>Forbidden: “NIST certified wipe.”</li>
-</ul>
+<tam-sandbox
+  title="Worked example: sort three wording drafts"
+  prompt="alex@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="plain"
+  goal="Pick the consumer line and the certificate line, and reject the certified claim">
+  <tam-fs>
+<dir name="/home/alex">
+  <file name="draft.txt" size="200">sample wording drafts (teaching sample)
+donor: We securely erase and verify every drive before reuse.
+certificate: Sanitized to NIST SP 800-88 Rev. 2 Purge, technique X, verified.
+boast: NIST certified wipe destroys everything.</file>
+</dir>
+  </tam-fs>
+  <tam-cmd match="cat draft.txt" hint="Three drafts, three different audiences."><out>sample wording drafts (teaching sample)</out><out>donor: We securely erase and verify every drive before reuse.</out><out>certificate: Sanitized to NIST SP 800-88 Rev. 2 Purge, technique X, verified.</out><out>boast: NIST certified wipe destroys everything.</out></tam-cmd>
+  <tam-cmd match="wording-check donor" hint="Plain words for the door, precise words for the file."><out>donor line passes: securely erase and verify names the check (sample)</out></tam-cmd>
+  <tam-cmd match="wording-check certificate" goal="true" hint="Level, technique and verification result all appear."><out>certificate line passes: level plus technique plus verified (sample)</out></tam-cmd>
+  <tam-cmd match="grep -i certified draft.txt" hint="No such vendor certification exists."><out>boast: NIST certified wipe destroys everything.</out></tam-cmd>
+  <tam-init>Try: cat draft.txt, then wording-check certificate</tam-init>
+  <tam-hint after="1">The drafts are samples; they are not lines from a real certificate.</tam-hint>
+  <tam-hint after="2">Refuse the certified claim and offer the accurate Purge sentence instead.</tam-hint>
+  <tam-fallback>Try cat draft.txt, wording-check donor, wording-check certificate, or grep -i certified draft.txt (or type help).</tam-fallback>
+</tam-sandbox>
+<p>The drafts are samples, not lines from a real certificate.</p>
 <h3>Try it</h3>
 <p>Rewrite one boastful sentence that says “NIST certified SSD destruction wipe” into a correct consumer sentence and a correct certificate sentence.</p>
 <h3>If it goes wrong</h3>

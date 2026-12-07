@@ -37,12 +37,27 @@
 <p><strong>Goal:</strong> you will be able to explain why delete and factory reset are not enough, and name what a trustworthy handover requires.</p>
 <p>Learning path: <a href="security/media-sanitization/why-erase-storage.html?level=2">Here</a> · <a href="security/media-sanitization/nist-media-sanitization.html?level=2">Next</a>.</p>
 <h3>Worked example</h3>
-<p>A neighbour offers a used laptop. They say they deleted their documents and ran the vendor's reset tool. You still need a verified sanitisation of every storage device before you treat the machine as clean for resale or donation.</p>
-<ol>
-<li>List every storage device in the machine (main drive, second drive, cards).</li>
-<li>Treat delete and reset as preparation at most, never as proof.</li>
-<li>Plan a USB-boot erase, a verification step, and a written record.</li>
-</ol>
+<tam-sandbox
+  title="Worked example: inventory a laptop before resale"
+  prompt="alex@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="plain"
+  goal="List every storage device, then name the proof a resale needs">
+  <tam-fs>
+<dir name="/home/alex">
+  <file name="laptop.txt" size="150">sample intake sheet (teaching sample)
+LT-1042: main NVMe S3Z9, SD card C7 in the slot
+owner deleted documents and ran the vendor reset tool</file>
+</dir>
+  </tam-fs>
+  <tam-cmd match="cat laptop.txt" hint="Count every device, including the card."><out>sample intake sheet (teaching sample)</out><out>LT-1042: main NVMe S3Z9, SD card C7 in the slot</out><out>owner deleted documents and ran the vendor reset tool</out></tam-cmd>
+  <tam-cmd match="plan-handover" goal="true" hint="Delete and reset are preparation, never proof."><out>devices: S3Z9 plus card C7, two in total</out><out>delete and reset count as preparation only</out><out>proof needs a USB-boot erase, a verification step, and a written record (sample)</out></tam-cmd>
+  <tam-init>Try: cat laptop.txt, then plan-handover</tam-init>
+  <tam-hint after="1">The sheet is a sample intake record; it is not a reading from your shop.</tam-hint>
+  <tam-hint after="2">A card in the slot holds data too; missing it fails the inventory.</tam-hint>
+  <tam-fallback>Try cat laptop.txt or plan-handover (or type help).</tam-fallback>
+</tam-sandbox>
+<p>The sheet is a sample intake record, not a reading from your shop.</p>
 <h3>Try it</h3>
 <p>Write three short sentences for a donor: what you will do to the drive, how you will check it worked, and what you will give them as proof. Keep the tone plain; avoid claiming a vendor certification you do not have.</p>
 <h3>If it goes wrong</h3>

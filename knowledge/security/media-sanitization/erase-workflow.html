@@ -36,13 +36,28 @@
 <p><strong>Goal:</strong> you will be able to write the erase → verify → certificate → install sequence and name the failure branch.</p>
 <p>Learning path: <a href="security/media-sanitization/certificates-of-erasure.html?level=2">Back</a> · <a href="security/media-sanitization/erase-workflow.html?level=2">Here</a> · <a href="security/media-sanitization/failed-wipe-and-destruction.html?level=2">Next</a>.</p>
 <h3>Worked example</h3>
-<ol>
-<li>Write a USB stick with the chosen erasure environment.</li>
-<li>Boot the laptop from that USB; confirm the target drive identity by serial.</li>
-<li>Run the Purge method for that drive type.</li>
-<li>Verify; on failure, quarantine for Destroy and stop the install path.</li>
-<li>On success, file the certificate (keep a copy off the wiped machine), then install the OS.</li>
-</ol>
+<tam-sandbox
+  title="Worked example: sequence a wipe without skipping verify"
+  prompt="alex@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="plain"
+  goal="Run erase, verify and record in order, and name the failure branch">
+  <tam-fs>
+<dir name="/home/alex">
+  <file name="job.txt" size="150">sample job sheet (teaching sample)
+LT-1042 drive S3Z9 NVMe; USB tool ready; serial confirmed</file>
+</dir>
+  </tam-fs>
+  <tam-cmd match="cat job.txt" hint="Confirm the serial before anything else."><out>sample job sheet (teaching sample)</out><out>LT-1042 drive S3Z9 NVMe; USB tool ready; serial confirmed</out></tam-cmd>
+  <tam-cmd match="usb-boot" hint="Boot the tool, not the installed OS."><out>tool booted from USB; target S3Z9 selected (sample)</out></tam-cmd>
+  <tam-cmd match="purge-run" hint="Run the Purge method for this drive type."><out>purge method completed on S3Z9 (sample)</out></tam-cmd>
+  <tam-cmd match="verify" goal="true" hint="Success files the certificate; failure branches to Destroy."><out>verify PASS on S3Z9; file the certificate off-box, then install (sample)</out></tam-cmd>
+  <tam-init>Try: cat job.txt, usb-boot, purge-run, then verify</tam-init>
+  <tam-hint after="1">The outputs are samples of USB tool output; they are not readings from your bench.</tam-hint>
+  <tam-hint after="2">A failed verify quarantines the drive for Destroy and stops the install path.</tam-hint>
+  <tam-fallback>Try cat job.txt, usb-boot, purge-run or verify (or type help).</tam-fallback>
+</tam-sandbox>
+<p>The outputs are samples of USB tool output, not readings from your bench.</p>
 <h3>Try it</h3>
 <p>Draw a five-box flowchart including the Destroy branch. Mark where certificates are filed and where certificates must not yet exist.</p>
 <h3>If it goes wrong</h3>

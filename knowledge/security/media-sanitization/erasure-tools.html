@@ -36,13 +36,32 @@
 <p><strong>Goal:</strong> you will be able to contrast Blancco, KillDisk, DBAN and a Linux/ShredOS stack for certificates and SSD support.</p>
 <p>Learning path: <a href="security/media-sanitization/failed-wipe-and-destruction.html?level=2">Back</a> · <a href="security/media-sanitization/erasure-tools.html?level=2">Here</a> · <a href="security/media-sanitization/small-shop-erase-procedure.html?level=2">Next</a>.</p>
 <h3>Worked example</h3>
-<table>
-<tr><th>Tool</th><th>Strength</th><th>Limit</th></tr>
-<tr><td>Blancco</td><td>Signed certs, enterprise process</td><td>Quote-only cost</td></tr>
-<tr><td>Active@ KillDisk</td><td>Paid certs, small-shop entry</td><td>Licence tiers</td></tr>
-<tr><td>ShredOS + nwipe + hdparm/nvme-cli</td><td>Open workflow, PDF certs possible</td><td>No ADISA-style product assurance or central searchable jobs by default</td></tr>
-<tr><td>DBAN</td><td>Historical HDD overwrite</td><td>Stale; not an SSD Purge platform; no cert</td></tr>
-</table>
+<tam-sandbox
+  title="Worked example: recommend a stack for a mixed shop"
+  prompt="alex@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="plain"
+  goal="Recommend a starting stack and name two gaps you still own">
+  <tam-fs>
+<dir name="/home/alex">
+  <file name="shop.txt" size="150">sample shop profile (teaching sample)
+mixed SATA and NVMe laptops resold to households</file>
+  <file name="tools.txt" size="250">sample tool comparison (teaching sample)
+Blancco: signed certs; quote-only cost
+KillDisk: paid certs; licence tiers
+ShredOS stack: open workflow; no ADISA assurance
+DBAN: historical HDD only; no SSD purge; no cert</file>
+</dir>
+  </tam-fs>
+  <tam-cmd match="cat shop.txt" hint="Match the tool to the certificate you must give."><out>sample shop profile (teaching sample)</out><out>mixed SATA and NVMe laptops resold to households</out></tam-cmd>
+  <tam-cmd match="cat tools.txt" hint="DBAN cannot wipe SSDs or produce records."><out>sample tool comparison (teaching sample)</out><out>Blancco: signed certs; quote-only cost</out><out>KillDisk: paid certs; licence tiers</out><out>ShredOS stack: open workflow; no ADISA assurance</out><out>DBAN: historical HDD only; no SSD purge; no cert</out></tam-cmd>
+  <tam-cmd match="recommend" goal="true" hint="Start open for households; escalate regulated donors."><out>start: ShredOS plus nwipe plus hdparm and nvme-cli (sample)</out><out>gaps you own: verification depth, no central job search</out></tam-cmd>
+  <tam-init>Try: cat shop.txt, cat tools.txt, then recommend</tam-init>
+  <tam-hint after="1">The files are samples summarizing this page; they are not vendor quotes.</tam-hint>
+  <tam-hint after="2">An open stack serves households; a regulated donor escalates to Blancco or a certified partner.</tam-hint>
+  <tam-fallback>Try cat shop.txt, cat tools.txt or recommend (or type help).</tam-fallback>
+</tam-sandbox>
+<p>The files are samples summarizing this page, not vendor quotes.</p>
 <h3>Try it</h3>
 <p>For a shop that resells mixed SATA and NVMe laptops to households, pick one starting stack and list two gaps you still own (for example verification depth or auditor search).</p>
 <h3>If it goes wrong</h3>

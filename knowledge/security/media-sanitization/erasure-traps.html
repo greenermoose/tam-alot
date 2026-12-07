@@ -36,7 +36,28 @@
 <p><strong>Goal:</strong> you will be able to name major traps and distinguish verification from validation.</p>
 <p>Learning path: <a href="security/media-sanitization/small-shop-erase-procedure.html?level=2">Back</a> · <a href="security/media-sanitization/erasure-traps.html?level=2">Here</a> · <a href="security/media-sanitization/erase-or-sanitize-wording.html?level=2">Next</a>.</p>
 <h3>Worked example</h3>
-<p>A SATA SSD reports “security frozen.” Secure Erase will not run until the freeze is handled per the platform procedure. If you cannot complete a verified Purge, quarantine for Destroy. Separately, your shop validates yearly that the written NVMe method still matches IEEE 2883 practice and recovery tests.</p>
+<tam-sandbox
+  title="Worked example: meet a frozen drive and choose honestly"
+  prompt="alex@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="plain"
+  goal="Try the erase, read the freeze, and quarantine for Destroy">
+  <tam-fs>
+<dir name="/home/alex">
+  <file name="bench.txt" size="150">sample bench note (teaching sample)
+SATA SSD S3Z9 reports security frozen; erase commands blocked</file>
+</dir>
+  </tam-fs>
+  <tam-cmd match="cat bench.txt" hint="Read the drive state before any command."><out>sample bench note (teaching sample)</out><out>SATA SSD S3Z9 reports security frozen; erase commands blocked</out></tam-cmd>
+  <tam-cmd match="secure-erase" hint="The freeze blocks Secure Erase until handled."><out>blocked: security frozen on S3Z9; erase refused (sample)</out></tam-cmd>
+  <tam-cmd match="quarantine S3Z9" goal="true" hint="No verified Purge means no resale."><out>S3Z9 labeled wipe-failed, locked in the destruction bin (sample)</out></tam-cmd>
+  <tam-init>Try: cat bench.txt, secure-erase, then quarantine S3Z9</tam-init>
+  <tam-hint after="1">The files are samples of a bench note; they are not readings from your drive.</tam-hint>
+  <tam-hint after="2">A second lucky pass is not a substitute for Destroy after failed verification.</tam-hint>
+  <tam-fallback>Try cat bench.txt, secure-erase or quarantine S3Z9 (or type help).</tam-fallback>
+</tam-sandbox>
+<p>The files are samples of a bench note, not readings from your drive.</p>
+<p>Separately, your shop validates yearly that the written NVMe method still matches IEEE 2883 practice and recovery tests: validation judges the process, verification checks this drive.</p>
 <h3>Try it</h3>
 <p>Make a checklist with six trap names and one detection hint each. Mark which ones force Destroy if unresolved.</p>
 <h3>If it goes wrong</h3>
