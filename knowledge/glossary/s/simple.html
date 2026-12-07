@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html><head>
+<title>SIMPLE (McCAT Intermediate Language)</title>
+<meta name="topic" content="glossary-simple">
+<meta name="summary" content="SIMPLE (McCAT Intermediate Language): A simple C-like three-address IR from McGill's McCAT compiler, whose grammar and name GCC's GIMPLE inherited.">
+<meta name="keywords" content="glossary-simple, simple, mccat, mcgill, three-address, intermediate language, gimple">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="glossary">
+<meta name="parent" content="glossary/s/index.html">
+<meta name="kind" content="glossary">
+<meta name="skills" content="">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A–Z</a> / <a href="glossary/s/index.html">Terms beginning with S</a> / SIMPLE (McCAT Intermediate Language)</p></nav>
+
+<p>The intermediate language of McGill's McCAT compiler: a very simple C-like form of a program that made analysis and optimization easier to write.</p>
+<section data-level="novice"><p>Researchers who study compilers need a tidy version of a program to experiment on: not the full complexity of C, but small uniform steps that still say what the program means. SIMPLE was McGill's tidy version. Decades later, the same idea lives on inside <a href="glossary/g/gcc.html">GCC</a>, whose own working draft, <a href="glossary/g/gimple.html">GIMPLE</a>, inherits both SIMPLE's grammar and its name.</p></section>
+<section data-level="learner"><p>SIMPLE is a C-like three-address language built on <a href="glossary/g/gcc.html">GCC</a>'s own tree data structures, deliberately kept straightforward to analyze while preserving high-level attributes of data types. It was defined by the McCAT (McGill Compiler Architecture Testbed) project, the university's parallelizing and optimizing compiler, so its researchers could study analysis and transformation of imperative programs on fully structured code. When GCC needed a language-independent tree form for its new optimizer framework, it adapted SIMPLE's grammar to its own trees and, after its own changes, renamed the result <a href="glossary/g/gimple.html">GIMPLE</a>.</p><details class="q"><summary><i>Why build an optimizer on SIMPLE instead of analyzing C source directly?</i></summary><p>C lets the same idea be written in many nested and irregular ways, so every analysis would have to handle each spelling. SIMPLE reduces programs to a few uniform step shapes with structured control flow, so one analysis covers everything while type information stays available.</p></details></section>
+<section data-level="expert"><p>SIMPLE comes from a family of structured intermediate representations described in "Designing the McCAT Compiler Based on a Family of Structured Intermediate Representations" (Hendren, Donawa, Emami, Gao, Justiani, Sridharan). McCAT combined multiple C inputs with a symbolic linker, then simplified the whole program to SIMPLE for analysis, with related work on eliminating goto statements so later forms stay fully structured. The lineage continued past GCC: SIMPLE is also the precursor of Jimple, the typed three-address IR of the Soot analysis framework.</p></section>
+<p><a href="glossary/index.html">All glossary terms</a>; <a href="bibliography/index.html">reference sources</a>.</p>
+<h2>Learn more</h2><ul><li><a href="programming/c/toolchains.html">Tools for building programs</a></li><li><a href="programming/c/object-files.html">Object files, static libraries, and compilation stages</a></li></ul>
+</body></html>

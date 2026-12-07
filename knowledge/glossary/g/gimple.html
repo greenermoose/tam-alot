@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html><head>
+<title>GIMPLE (GNU's Version of SIMPLE)</title>
+<meta name="topic" content="glossary-gimple">
+<meta name="summary" content="GIMPLE (GNU's Version of SIMPLE): GCC's high-level three-address intermediate representation, where optimization passes run before lowering to RTL.">
+<meta name="keywords" content="glossary-gimple, gimple, gnu simple, three-address, generic, tree-ssa, gcc internals">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="glossary">
+<meta name="parent" content="glossary/g/index.html">
+<meta name="kind" content="glossary">
+<meta name="skills" content="">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A–Z</a> / <a href="glossary/g/index.html">Terms beginning with G</a> / GIMPLE (GNU's Version of SIMPLE)</p></nav>
+
+<p>GCC's high-level intermediate representation: a simplified, step-by-step form of the program on which most optimizations run.</p>
+<section data-level="novice"><p>Before optimizing, <a href="glossary/g/gcc.html">GCC</a> rewrites the program into a plainer draft where every complicated expression is broken into tiny steps, each doing just one thing and storing its answer in a temporary. That draft is GIMPLE. Because every language GCC accepts is rewritten into the same step-by-step form, one set of optimizers can improve C, C++, Ada, Go, and Fortran alike.</p></section>
+<section data-level="learner"><p>GIMPLE is a simplified subset of GCC's GENERIC representation, reduced to three-address form: complex expressions become tuples of at most three operands (function calls excepted), with temporaries holding intermediate values. All front ends lower to GIMPLE, target-independent passes such as inlining, constant propagation, and loop optimization run on it, and only then is it lowered to <a href="glossary/r/rtl.html">RTL</a> for the machine-specific backend. Both its grammar and its name come from <a href="glossary/s/simple.html">SIMPLE</a>, the intermediate language of McGill's McCAT compiler: GIMPLE is the name the GCC developers adopted after adapting SIMPLE's grammar to their own trees.</p><details class="q"><summary><i>Why does GCC simplify its tree representation to GIMPLE before optimizing?</i></summary><p>Optimization passes are far easier to write and share when every statement has the same small set of uniform shapes. GIMPLE's three-address form removes nested complexity up front, so each pass handles simple steps instead of every way a source expression can nest.</p></details></section>
+<section data-level="expert"><p>Gimplification lowers GENERIC to GIMPLE tuples; most optimization then runs on SSA form, where each variable is assigned exactly once and use-def chains are explicit, before expansion to <a href="glossary/r/rtl.html">RTL</a>. <a href="glossary/l/lto.html">LTO</a> streams GIMPLE into object files so whole-program analysis survives into the link step. Historically, the tree-SSA effort started from McCAT's <a href="glossary/s/simple.html">SIMPLE</a> grammar — a C-like three-address language built on GCC's trees — and renamed it GIMPLE after GCC-specific changes, keeping the high-level type attributes that make the form analyzable.</p></section>
+<p><a href="glossary/index.html">All glossary terms</a>; <a href="bibliography/index.html">reference sources</a>.</p>
+<h2>Learn more</h2><ul><li><a href="programming/c/object-files.html">Object files, static libraries, and compilation stages</a></li><li><a href="programming/c/toolchains.html">Tools for building programs</a></li></ul>
+</body></html>
