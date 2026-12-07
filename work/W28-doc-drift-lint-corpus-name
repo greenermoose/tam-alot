@@ -1,0 +1,45 @@
+W28 DOC DRIFT: LINT-CORPUS EXTENSION IN AUTHORING GUIDE
+
+Date: 2026-12-07
+AI harness: Muse Code 1.4.25
+AI model: Muse Spark
+Continues: W27
+
+GUIDANCE
+
+  Fred: "do the next work slice of tam-alot."
+  Fred: "go" (on the doc-drift slice plan)
+
+DONE
+
+  - Scoped WHATNOW NEXT 1: only line 124 was stale.
+    Lines 240 (`search_tokens.lua`) and 298
+    (`build-index.lua`) name real tam-bud tools; the
+    other tam-bud refs (learning-levels plan,
+    index.c, report-component-coverage, skills
+    registry, first-mention and title allowlists,
+    volume1-pages.tsv, subject-library plan, tam.c,
+    install.c, version.h) all exist.
+  - Fixed line 124: `lint-corpus.py` now reads
+    `lint-corpus.lua` (rule `SUPER-MOD` confirmed at
+    tam-bud tools/lint-corpus.lua line 620).
+  - Noted why doc_refs stays silent: it only checks
+    code spans with path prefixes, and bare
+    `lint-corpus.py` has a `.py` extension outside
+    its checked set, so the drift was invisible.
+  - No version bump: `make update DRY_RUN=1` reports
+    no corpus changes and would keep 0.155.2, so
+    VERSION, knowledge/version and ROADMAP stay put.
+  - `make lint` clean, `make check` OK (incl. all
+    6 doc_refs tests), full `make corpus-check`
+    passes on 2250 pages, 0 broken links.
+
+FAILED
+
+  - Nothing.
+
+HANDOFF
+
+  - NEXT: P02 M5 checker hardening (0.156.0), then
+    M6 tutorial coverage (0.157.0).
+  - Push of dev remains Fred's call.

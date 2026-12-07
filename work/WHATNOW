@@ -3,18 +3,28 @@ WHATNOW
 What tam-alot is doing and what comes next. Read this first;
 revise it at the end of every session (work/README-work).
 
-Updated: 2026-12-07, with W27
+Updated: 2026-12-07, with W28
 
 STATE
 
-  Version 0.155.2 on dev. W27 linked the leftover S4
+  Version 0.155.2 on dev. W28 fixed the doc-drift line:
+  docs/corpus-authoring.md 124 now names
+  `lint-corpus.lua` (rule `SUPER-MOD` lives at
+  tam-bud tools/lint-corpus.lua:620). Lines 240 and
+  298 were already correct (both tools exist); all
+  other tam-bud refs in the guide check out. No
+  version bump: docs-only, `make update` reports no
+  corpus changes. `make lint`, `make check` and full
+  `make corpus-check` (2250 pages) pass.
+
+  W27 linked the leftover S4
   occurrences: C2PA in xmp; BMFF as ISO-linked BMFF in
   chunk/codec/color-profile/file-container/magic-number;
   PQ in screenshot/color-depth/cta-861/luminance, PQ+HLG
   in rgb. Checked with no edit: avif/box/heif (no BMFF
   body mention), container (OS-container page, BMFF link
-  would be wrong), video-codec (no S4 mention). PQ stays
-  uncurated (post-quantum collision).
+  would be wrong), video-codec (no S4 mention).
+  PQ stays uncurated (post-quantum collision).
 
   W26 back-linked the 8 S4 terms:
   first-mention glossary links on the occurrence pages
@@ -38,7 +48,7 @@ STATE
   the same 7 allowlisted bare titles.
 
   W23 did the S2 slice: PNG, JPEG and MIME promoted to
-  curated first-mention terms (tam-bud f512dd9), rules
+  curated first-mention terms (tam-bud f512df9), rules
   synced, first mentions linked on 31 pages (graphics,
   clipboards, email, paths). S3 hybrid batch 2b (Fred's
   "start it"): 79 single-document bibliography entries
@@ -69,13 +79,9 @@ STATE
 
 NEXT
 
-  1. Doc drift: tam-alot docs/corpus-authoring.md lines
-     124, 240, 298 still name `lint-corpus.py` /
-     `search_tokens.lua` / `build-index.lua` forms
-     (tam-bud/docs/corpus-authoring.md no longer exists).
-     doc_refs currently reports 0 findings, so scope the
-     fix before editing. Never curate PQ (post-quantum
-     collision); link only where the meaning matches.
+  1. P02 M5 checker hardening (0.156.0): promote
+     title-format and first-mention checks to
+     lint-corpus.lua. Not started; see P02.
   2. Review commits on dev and push to origin/dev when
      Fred says so.
   3. Run a live `make dev` session on real corpus edits
@@ -106,6 +112,10 @@ WATCH OUT
     counts likewise include non-curated terms, console
     output and key names. S4 document-number fragments
     (TS, SP, T.81, ICC.1, RCC.16) are closed by ruling.
+  - Bare tool names without a path prefix (e.g.
+    `lint-corpus.lua` with no tools/ directory) are
+    invisible to the doc_refs check; verify them by
+    hand against the tam-bud checkout.
   - New bibliography entries need no
     bibliography/index.html rows (established precedent);
     keep each entry's section id equal to its file name.

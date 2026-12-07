@@ -121,7 +121,7 @@ Naming the developer:
 - The desktop modifier is **Meta** (chords `Meta + K`; Hyprland tokens
   `META + …`). Do not write `SUPER + …` or “the SUPER key” in living pages.
   Historical Super/SUPER belongs only on `desktop/navigation/meta-key.html` and
-  `glossary/m/meta.html` (D217). `lint-corpus.py` rule `SUPER-MOD`
+  `glossary/m/meta.html` (D217). `lint-corpus.lua` rule `SUPER-MOD`
   enforces this.
 
 ## How a page teaches
