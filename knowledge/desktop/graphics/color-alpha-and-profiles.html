@@ -120,12 +120,12 @@ Profile Description             : sRGB IEC61966-2.1</out></tam-cmd>
 <tr><td><a href="glossary/y/ycbcr.html">YCbCr</a></td><td>Luma, blue difference, red difference</td><td><a href="glossary/j/jpeg.html">JPEG</a>, video and chroma subsampling</td></tr>
 <tr><td>Grayscale</td><td>One luma sample</td><td>Scans, masks, documents</td></tr>
 <tr><td>Indexed color</td><td>One palette index</td><td>GIF, PNG-8, icons and legacy images</td></tr>
-<tr><td><a href="glossary/h/hdr.html">HDR</a></td><td>Floating-point or wide integer samples</td><td>OpenEXR, AVIF, JPEG XL, HDR video</td></tr>
+<tr><td><a href="glossary/h/hdr.html">HDR</a></td><td>Floating-point or wide integer samples</td><td><a href="glossary/e/exr.html">OpenEXR</a>, AVIF, JPEG XL, HDR video</td></tr>
 </table>
 
 <h3>How it works</h3>
 <p>An RGB image is additive: the display adds red, green and blue light. A CMYK image is subtractive: ink removes light from white paper. Neither model is a color space on its own. A color space adds primaries, a white point and a transfer function, which is why sRGB, Display P3 and Adobe RGB can all be RGB images yet cover different <a href="glossary/g/gamut.html">gamuts</a>.</p>
-<p>Stored values are usually not linear in light. sRGB uses a piecewise transfer curve close to a gamma of 2.2, while HDR formats may use PQ or HLG <cite data-ref="icc-spec"><a href="bibliography/icc-spec.html">ICC.1:2022</a></cite>. An <a href="glossary/c/color-profile.html">ICC profile</a> describes the transform from device values to a profile connection space, usually XYZ or CIELAB. A matrix/TRC profile stores a 3 by 3 matrix and three tone curves; a LUT profile stores multidimensional lookup tables for more complex devices such as printers.</p>
+<p>Stored values are usually not linear in light. sRGB uses a piecewise transfer curve close to a gamma of 2.2, while HDR formats may use <a href="glossary/p/pq.html">PQ</a> or <a href="glossary/h/hlg.html">HLG</a> <cite data-ref="icc-spec"><a href="bibliography/icc-spec.html">ICC.1:2022</a></cite>. An <a href="glossary/c/color-profile.html">ICC profile</a> describes the transform from device values to a profile connection space, usually XYZ or CIELAB. A matrix/TRC profile stores a 3 by 3 matrix and three tone curves; a LUT profile stores multidimensional lookup tables for more complex devices such as printers.</p>
 <p>An <a href="glossary/a/alpha-channel.html">alpha channel</a> can be straight or premultiplied. Straight alpha stores color independent of coverage and divides by alpha during compositing. Premultiplied alpha stores color already multiplied by coverage, which avoids halos at transparent edges and is common in compositing and GPU pipelines. The Porter-Duff <em>over</em> operation for straight alpha is <code>Co = Ca·Aa + Cb·Ab·(1 - Aa)</code>, with the output alpha <code>Ao = Aa + Ab·(1 - Aa)</code>.</p>
 <p>Chroma subsampling exploits the eye's lower sensitivity to color detail. JPEG and video often store full luma but fewer chroma samples, written as 4:4:4, 4:2:2 or 4:2:0. The conversion to <a href="glossary/y/ycbcr.html">YCbCr</a> and the subsampling filter both affect sharp colored edges.</p>
 
@@ -174,7 +174,7 @@ exiftool -icc_profile:all -ColorSpaceData photo.jpg</pre>
 </section>
 
 <h3>Sources</h3>
-<p><cite data-ref="icc-spec"><a href="bibliography/icc-spec.html">ICC.1:2022</a></cite>; <cite data-ref="png-spec"><a href="bibliography/png-spec.html">W3C PNG Specification</a></cite>; <cite data-ref="exif-spec"><a href="bibliography/exif-spec.html">CIPA, Exif 3.0</a></cite>; <cite data-ref="jpeg-t81"><a href="glossary/i/itu-t.html">ITU-T</a> <a href="bibliography/jpeg-t81.html">T.81</a></cite>.</p>
+<p><cite data-ref="icc-spec"><a href="bibliography/icc-spec.html">ICC.1:2022</a></cite>; <cite data-ref="png-spec"><a href="bibliography/png-spec.html">W3C PNG Specification</a></cite>; <cite data-ref="exif-spec"><a href="glossary/c/cipa.html">CIPA</a>, <a href="bibliography/exif-spec.html">Exif 3.0</a></cite>; <cite data-ref="jpeg-t81"><a href="glossary/i/itu-t.html">ITU-T</a> <a href="bibliography/jpeg-t81.html">T.81</a></cite>.</p>
 </section>
 
 <h2>Where next</h2>

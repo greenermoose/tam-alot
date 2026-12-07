@@ -68,7 +68,7 @@
   <tam-cmd match="magick compare -metric SSIM photo.png photo-q60.jpg null:" hint="A lower SSIM means more visible difference."><out>0.94108</out></tam-cmd>
   <tam-init>Try: magick photo.png -quality 95 photo-q95.jpg, then the same with -quality 60, then ls -l and the two compare commands.</tam-init>
   <tam-hint after="2">Quality 95 keeps more data and produces the larger file here.</tam-hint>
-  <tam-hint after="4">SSIM is a similarity score, not a promise that every viewer will agree.</tam-hint>
+  <tam-hint after="4"><a href="glossary/s/ssim.html">SSIM</a> is a similarity score, not a promise that every viewer will agree.</tam-hint>
   <tam-fallback>Try magick photo.png -quality 95 photo-q95.jpg (or type help).</tam-fallback>
 </tam-sandbox>
 <p>The sandbox shows fixed teaching data. It does not read or change your real files.</p>

@@ -1,0 +1,60 @@
+W26 S4 BACK-LINKS: EIGHT TERMS FROM OCCURRENCE PAGES
+
+Date: 2026-12-07
+Tool: muse 1.4.25
+Model: Muse Spark
+Commits: (this record rides with the 0.155.1 commit)
+Continues: W25
+
+GUIDANCE
+
+  Fred: "Do the next work slice for tam-alot."
+
+DONE
+
+  - WHATNOW NEXT 1 (0.155.1 patch): back-linked the 8 new
+    S4 glossary pages from their occurrence pages, one
+    first rendered mention per term per page, skipping
+    keywords meta, code and command attributes.
+  - Teaching pages: BMFF + OpenEXR + C2PA in
+    image-file-anatomy; BMFF + C2PA in metadata-and-
+    privacy; SSIM in compression-and-quality, jpeg,
+    jpeg-xl and convert-and-optimize; OpenEXR + PQ + HLG
+    in raw-and-hdr; PDF/A in jpeg-2000-and-archival and
+    pdf-eps-and-postscript; OpenEXR + PQ + HLG in
+    color-alpha-and-profiles; OpenEXR in format-map;
+    C2PA + SSIM + PQ + HLG in research-frontiers; four
+    links in the graphics index.
+  - CIPA cite pattern in 9 files (color-alpha,
+    heif-and-avif, identify-and-inspect,
+    image-file-anatomy, jpeg, metadata-and-privacy,
+    raw-and-hdr, tiff, troubleshoot-image-files):
+    "CIPA, Exif 3.0" now links CIPA to
+    glossary/c/cipa.html and keeps the entry link on
+    "Exif 3.0", matching the documented ITU-T T.81
+    precedent in docs/corpus-authoring.md.
+  - Glossary cross-links on the named pages only: PQ +
+    HLG in hdr, color-space and gamma; BMFF + C2PA in
+    metadata.
+  - Deliberately NOT promoted to curated first-mention
+    terms in tam-bud: PQ also means post-quantum (PQXDH
+    in signal-protocol, plus quantum-safe-cryptography
+    and ssh), so a curated rule would force wrong links.
+    Voluntary links only, where the meaning matches.
+  - Version set to 0.155.1 (VERSION, knowledge/version,
+    ROADMAP row + current-version line).
+  - `make lint` clean; full `make corpus-check` passes
+    (2250 pages, 21 parsed); `make check` passes.
+
+FAILED
+
+  - Nothing.
+
+HANDOFF
+
+  - Leftover voluntary links fold into the next S2-style
+    batch: C2PA in xmp; BMFF in avif/box/chunk/codec/
+    color-profile/container/file-container/heif/
+    magic-number; PQ/HLG in screenshot/color-depth/
+    cta-861/luminance/rgb. Never curate PQ (see above).
+  - Push of dev remains Fred's call.

@@ -79,7 +79,7 @@
 </ol>
 
 <h3>Try it</h3>
-<p>Take a JPEG and run <code>identify -format '%wx%h %[jpeg:sampling-factor] q=%Q\n' <var>file</var></code>. Then create two re-encodes at quality 90 and 50 with <code>cjpeg -quality <var>n</var></code> or <code>magick</code>, and compare sizes and SSIM. Finally, rotate a copy with <code>jpegtran -copy all -rotate 90</code> and confirm the dimensions swap.</p>
+<p>Take a JPEG and run <code>identify -format '%wx%h %[jpeg:sampling-factor] q=%Q\n' <var>file</var></code>. Then create two re-encodes at quality 90 and 50 with <code>cjpeg -quality <var>n</var></code> or <code>magick</code>, and compare sizes and <a href="glossary/s/ssim.html">SSIM</a>. Finally, rotate a copy with <code>jpegtran -copy all -rotate 90</code> and confirm the dimensions swap.</p>
 
 <h3>If it goes wrong</h3>
 <dl>
@@ -172,7 +172,7 @@ identify -format '%[jpeg:sampling-factor] q=%Q\\n' photo.jpg</pre>
 </section>
 
 <h3>Sources</h3>
-<p><cite data-ref="jpeg-t81"><a href="bibliography/jpeg-t81.html">ITU-T T.81</a></cite>; <cite data-ref="jfif"><a href="bibliography/jfif.html">JFIF</a></cite>; <cite data-ref="exif-spec"><a href="bibliography/exif-spec.html">CIPA, Exif 3.0</a></cite>; <cite data-ref="icc-spec"><a href="bibliography/icc-spec.html">ICC.1:2022</a></cite>.</p>
+<p><cite data-ref="jpeg-t81"><a href="bibliography/jpeg-t81.html">ITU-T T.81</a></cite>; <cite data-ref="jfif"><a href="bibliography/jfif.html">JFIF</a></cite>; <cite data-ref="exif-spec"><a href="glossary/c/cipa.html">CIPA</a>, <a href="bibliography/exif-spec.html">Exif 3.0</a></cite>; <cite data-ref="icc-spec"><a href="bibliography/icc-spec.html">ICC.1:2022</a></cite>.</p>
 </section>
 
 <h2>Where next</h2>

@@ -123,11 +123,11 @@ GPS Longitude                   : 0 deg 7' 40.80" W</out></tam-cmd>
 <h3>Reference</h3>
 <table>
 <tr><th>Family</th><th>Typical content</th><th>Common storage</th></tr>
-<tr><td><a href="glossary/e/exif.html">EXIF</a></td><td>Camera, exposure, time, orientation, GPS, thumbnail</td><td>JPEG APP1, <a href="glossary/p/png.html">PNG</a> <code>eXIf</code>, TIFF tags, ISO BMFF items</td></tr>
+<tr><td><a href="glossary/e/exif.html">EXIF</a></td><td>Camera, exposure, time, orientation, GPS, thumbnail</td><td>JPEG APP1, <a href="glossary/p/png.html">PNG</a> <code>eXIf</code>, TIFF tags, ISO <a href="glossary/b/bmff.html">BMFF</a> items</td></tr>
 <tr><td><a href="glossary/x/xmp.html">XMP</a></td><td>Caption, keywords, rights, rating, edit history</td><td>JPEG APP1, PNG <code>iTXt</code>, sidecar, ISO BMFF</td></tr>
 <tr><td>IPTC IIM and IPTC Core</td><td>Captions, bylines, credit and rights</td><td>JPEG APP13, mapped into XMP</td></tr>
 <tr><td><a href="glossary/c/color-profile.html">ICC profile</a></td><td>Color transform for the samples</td><td>PNG <code>iCCP</code>, JPEG APP2, TIFF tag 34675</td></tr>
-<tr><td><a href="glossary/p/provenance.html">Provenance</a></td><td>Origin assertions and edit actions</td><td>C2PA manifest in JPEG, PNG, ISO BMFF and others</td></tr>
+<tr><td><a href="glossary/p/provenance.html">Provenance</a></td><td>Origin assertions and edit actions</td><td><a href="glossary/c/c2pa.html">C2PA</a> manifest in JPEG, PNG, ISO BMFF and others</td></tr>
 <tr><td>Thumbnail</td><td>Small preview, sometimes pre-edit</td><td>EXIF IFD1, container-specific blocks</td></tr>
 </table>
 
@@ -181,7 +181,7 @@ exiftool -XMP:all -b photo.jpg | sed -n '1,20p'</pre>
 </section>
 
 <h3>Sources</h3>
-<p><cite data-ref="exif-spec"><a href="bibliography/exif-spec.html">CIPA, Exif 3.0</a></cite>; <cite data-ref="icc-spec"><a href="bibliography/icc-spec.html">ICC.1:2022</a></cite>; <cite data-ref="c2pa-spec"><a href="bibliography/c2pa-spec.html">C2PA specification</a></cite>; <cite data-ref="png-spec"><a href="bibliography/png-spec.html">W3C PNG Specification</a></cite>.</p>
+<p><cite data-ref="exif-spec"><a href="glossary/c/cipa.html">CIPA</a>, <a href="bibliography/exif-spec.html">Exif 3.0</a></cite>; <cite data-ref="icc-spec"><a href="bibliography/icc-spec.html">ICC.1:2022</a></cite>; <cite data-ref="c2pa-spec"><a href="bibliography/c2pa-spec.html">C2PA specification</a></cite>; <cite data-ref="png-spec"><a href="bibliography/png-spec.html">W3C PNG Specification</a></cite>.</p>
 </section>
 
 <h2>Where next</h2>

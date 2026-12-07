@@ -3,20 +3,30 @@ WHATNOW
 What tam-alot is doing and what comes next. Read this first;
 revise it at the end of every session (work/README-work).
 
-Updated: 2026-12-07, with W25
+Updated: 2026-12-07, with W26
 
 STATE
 
-  Version 0.155.0 on dev. W25 did the S4 actionable tail:
-  8 new glossary pages with novice/learner/expert sections
-  (C2PA, SSIM, CIPA, BMFF, HLG, PQ, EXR, PDF/A; spec cites
-  where one exists), plus index rows in e/ and h/. Audit
-  unresolved 463 -> 455; all 8 terms gone from the list.
-  Ruled out: TS, SP, XL fragments; T.81, ICC.1, RCC.16
+  Version 0.155.1 on dev. W26 back-linked the 8 S4 terms:
+  first-mention glossary links on the occurrence pages
+  (14 teaching pages plus hdr/color-space/gamma/metadata
+  and the graphics index), and the CIPA cite pattern
+  ("CIPA, Exif 3.0" links CIPA to its glossary page, entry
+  link stays on "Exif 3.0") in 9 files. The 8 terms stay
+  off the curated first-mention list: PQ also means
+  post-quantum (PQXDH), so a curated rule would force
+  wrong links. `make lint` clean; full `make corpus-check`
+  (2250 pages) and `make check` pass before commit.
+
+  W25 did the S4 actionable tail: 8 new glossary pages
+  with novice/learner/expert sections (C2PA, SSIM, CIPA,
+  BMFF, HLG, PQ, EXR, PDF/A; spec cites where one
+  exists), plus index rows in e/ and h/. Audit unresolved
+  463 -> 455; all 8 terms gone from the list. Ruled out:
+  TS, SP, XL fragments; T.81, ICC.1, RCC.16
   document-number fragments (bibliography-cited); rest is
   units, key names, voltages and console output. S1 still
-  the same 7 allowlisted bare titles. `make lint` clean.
-  Full `make corpus-check` before commit.
+  the same 7 allowlisted bare titles.
 
   W23 did the S2 slice: PNG, JPEG and MIME promoted to
   curated first-mention terms (tam-bud f512dd9), rules
@@ -50,13 +60,12 @@ STATE
 
 NEXT
 
-  1. Back-link the 8 new S4 terms from occurrence pages
-     (image-file-anatomy, metadata-and-privacy,
-     compression-and-quality, jpeg, jpeg-xl, raw-and-hdr,
-     heif-and-avif, tiff, convert-and-optimize,
-     identify-and-inspect, research-frontiers, and the
-     hdr/color-space/gamma/metadata glossary pages), or
-     fold that into the next S2-style linking batch.
+  1. Fold the leftover voluntary links into the next
+     S2-style batch: C2PA in xmp; BMFF in avif/box/chunk/
+     codec/color-profile/container/file-container/heif/
+     magic-number; PQ/HLG in screenshot/color-depth/
+     cta-861/luminance/rgb. Never curate PQ (post-quantum
+     collision); link only where the meaning matches.
   2. tam-bud/docs/corpus-authoring.md still names the
      retired .py tools (lint-corpus.py, build-index.py,
      search_tokens.py). Port the doc_refs drift check
