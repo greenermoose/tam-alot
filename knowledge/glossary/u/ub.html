@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html><head>
+<title>UB (Undefined Behavior)</title>
+<meta name="topic" content="glossary-ub">
+<meta name="summary" content="UB (Undefined Behavior): A C or C++ operation the language standard places no requirements on, letting compilers assume it never happens.">
+<meta name="keywords" content="glossary-ub, ub, undefined behavior, undefined behaviour, ubsan, strict aliasing">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="glossary">
+<meta name="parent" content="glossary/u/index.html">
+<meta name="kind" content="glossary">
+<meta name="skills" content="">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A–Z</a> / <a href="glossary/u/index.html">Terms beginning with U</a> / UB (Undefined Behavior)</p></nav>
+
+<p>A C or C++ operation whose result the language standard does not define, so the compiler may assume it never happens and optimize accordingly.</p>
+<section data-level="novice"><p>Think of the language rulebook as listing things a program must never do, without saying what follows if it does them anyway: reading past the end of a list, dividing by zero, or using memory after freeing it. When a program breaks such a rule, anything can happen, from a crash to silently wrong answers that change with the optimization level. The fix is always in the program: do not rely on what any particular compiler happens to do with a broken rule.</p></section>
+<section data-level="learner"><p>Classic examples include signed integer overflow, dereferencing a null pointer, use-after-free, and breaking strict-aliasing rules by reading memory through an unrelated pointer type. Because the standard promises these cases never occur in a valid program, the optimizer treats them as impossible: a null check after a dereference can be deleted, and a type-punning read can be miscompiled. <a href="glossary/a/addresssanitizer.html">AddressSanitizer</a> and UndefinedBehaviorSanitizer (<code>-fsanitize=address,undefined</code>) catch many of these at runtime during testing.</p><details class="q"><summary><i>Why can a null check disappear from an optimized build?</i></summary><p>If the program already dereferenced the pointer, the compiler reasons that a valid program would never hand it a null pointer there, so the later check must always pass and can be removed. The check was the only thing that would have caught the bug.</p></details></section>
+<section data-level="expert"><p><cite data-ref="iso-iec-9899"><a href="bibliography/iso-iec-9899.html">ISO/IEC 9899</a></cite> partitions non-portable constructs into implementation-defined behavior (documented by the compiler and <a href="glossary/a/abi.html">ABI</a>), unspecified behavior (such as argument evaluation order), and undefined behavior (such as signed overflow or out-of-bounds dereference), which the optimizer exploits as unreachable states. Escape hatches such as <code>-fwrapv</code> (defined signed wrapping) and <code>-fno-strict-aliasing</code> trade performance for forgiveness but do not make the program valid. UBSan instruments signed overflow, misaligned and null dereferences, and out-of-bounds shifts, composing with <a href="glossary/l/lto.html">LTO</a> since IR-level checks survive into the link step.</p></section>
+<p><a href="glossary/index.html">All glossary terms</a>; <a href="bibliography/index.html">reference sources</a>.</p>
+<h2>Learn more</h2><ul><li><a href="programming/c/sanitizers.html">Compiler sanitizers, AddressSanitizer, and memory safety in C</a></li><li><a href="programming/c/c17.html">The C17 programming language and portable systems code</a></li></ul>
+</body></html>
