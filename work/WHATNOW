@@ -3,12 +3,12 @@ WHATNOW
 What tam-alot is doing now and what comes next. Read this first;
 revise it at the end of every session (work/README-work).
 
-Updated: 2026-12-07, with W23
+Updated: 2026-12-07, with W24
 
 STATE
 
   Version 0.154.1 on dev. W23 did the S2 slice: PNG, JPEG and
-  MIME promoted to curated first-mention terms (tam-bud commit),
+  MIME promoted to curated first-mention terms (tam-bud f512dd9),
   rules synced, first mentions linked on 31 pages (graphics,
   clipboards, email, paths). Audit acronym gaps 1027 -> 956;
   multiword still 662; remaining gaps are non-curated terms.
@@ -28,8 +28,9 @@ STATE
   W18 closed the S1 bare-title tail: JPEG 2000 and JPEG XL are
   allowlisted as format names in tam-bud, the rules are synced here.
   All 7 remaining bare titles are allowlisted product/format names.
-  S2 still reads 1027 acronym + 662 multiword first-mention gaps
-  and S4 463 unresolved tokens.
+  S2 then read 1027 acronym + 662 multiword first-mention gaps;
+  W23 cut acronym gaps to 956 (multiword still 662; the rest are
+  non-curated terms). S4 still reads 463 unresolved tokens.
 
   W17 fixed 17 <meta name="level"> defects (15 retired "advanced", 1
   retired "intermediate", 1 malformed tag in glossary/o/ora.html),
@@ -45,12 +46,24 @@ STATE
 
 NEXT
 
-  1. P02 0.155.0 (S4 actionable tail): glossary pages for
-     standard-designator tokens only (3GPP, GSMA, ITU-T,
-     NIST SP, OSI, LAN); skip console output and key names.
-     Re-run the audit for the current token list. New pages
-     go in `glossary/<initial>/` with novice/learner/expert
-     sections per `docs/templates/single.html`.
+  1. P02 0.155.0 (S4 actionable tail). The six pages P02
+     named (3GPP, GSMA, ITU-T, NIST, OSI, LAN) already exist
+     with full level sections, so do NOT recreate them. Real
+     remainder: unresolved designator-like tokens with no page
+     (audit section 4: TS, SP, ICC.1, T.81, CIPA, C2PA,
+     RCC.16, BMFF, HLG, SSIM, ...; rest is console output,
+     key names and part numbers to skip). Re-run the audit,
+     propose the page-worthy list first: fragments such as TS
+     (3GPP TS) and SP (NIST SP) may not deserve standalone
+     pages. New pages go in `glossary/<initial>/` with
+     novice/learner/expert sections per
+     `docs/templates/single.html`; title `ACRONYM (Meaning)`
+     or a tam-bud allowlist entry (claim it there, then
+     `make lint-sync` here). Claim `knowledge/glossary/<x>`
+     per batch, `make lint` per page, full `make corpus-check`
+     before commit. New pages take a minor bump to 0.155.0
+     (VERSION, knowledge/version, ROADMAP row). If no token
+     warrants a page, close S4 by ruling and say so.
   2. tam-bud/docs/corpus-authoring.md still names the retired .py tools
      (lint-corpus.py, build-index.py, search_tokens.py). Port the
      doc_refs drift check there, then fix what it reports.
@@ -74,7 +87,8 @@ WATCH OUT
   - The audit still counts S1's 7 bare titles and S3's 1083
     missing pages mechanically; both rulings stand (allowlist,
     hybrid exemption), so trust `make lint` and the cited-spec
-    check, not zero counts.
+    check, not zero counts. S2/S4 counts likewise include
+    non-curated terms, console output and key names.
   - New bibliography entries need no bibliography/index.html rows
     (established precedent); keep each entry's section id equal
     to its file name.

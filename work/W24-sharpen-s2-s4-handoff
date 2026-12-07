@@ -1,0 +1,38 @@
+W24 SHARPEN THE S2/S4 HANDOFF
+
+Date: 2026-12-07
+Tool: muse 1.4.25
+Model: Muse Spark
+Commits: (this record rides with the WHATNOW fix)
+Continues: W23
+
+GUIDANCE
+
+  Fred: "File a work session report and make sure tam-alot's
+  WHATNOW is explicit and correct so an agent can do the next
+  work slice well."
+
+DONE
+
+  - W23's report was already filed (W23 record, in eb11a43);
+    verified it matches the log, versions (0.154.1) and clean
+    tree. No new report needed for the S2 work itself.
+  - Corrected WHATNOW: the W18 paragraph still read S2 as
+    1027 acronym gaps (now 956 after W23); reframed as
+    history with the current figure.
+  - Rewrote NEXT 1: the six S4 pages P02 names (3GPP, GSMA,
+    ITU-T, NIST, OSI, LAN) already exist with full level
+    sections, so the item told the next agent to recreate
+    them. Real remainder is unresolved designator-like tokens
+    (TS, SP, T.81, CIPA, C2PA, ...); item now says propose
+    the page list first, with claims, tests and 0.155.0.
+  - Added the S2/S4 mechanical-count caution to WATCH OUT.
+
+FAILED
+
+  - Nothing.
+
+HANDOFF
+
+  - Next slice is the rewritten NEXT 1 (S4 designator pages
+    or close S4 by ruling). Push of dev remains Fred's call.
