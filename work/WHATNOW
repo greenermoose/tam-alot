@@ -3,9 +3,15 @@ WHATNOW
 What tam-alot is doing and what comes next. Read this first;
 revise it at the end of every session (work/README-work).
 
-Updated: 2026-12-07, with W34
+Updated: 2026-12-07, with W35
 
 STATE
+
+  Version 0.157.2 on dev. W35 fixed W34 F1: the BMFF
+  expert paragraph cites ISO 14496-12 and ISO 23008-12
+  with the <cite data-ref> pattern and lists both
+  entries under Sources; make lint clean, corpus-check
+  passes (2250 pages, 0 broken links).
 
   Version 0.157.1 on dev, even with origin/dev (Fred
   pushed dcb0d74). W34 ran the first cadence audit
@@ -37,10 +43,9 @@ STATE
 
 NEXT
 
-  1. W34 findings F1 (BMFF cites) and F2 (bud-rename
-     wording) as separate Develop work, when Fred wants
-     them. Next audit per cadence (about ten new or
-     changed pages, or monthly).
+  1. W34 finding F2 (bud-rename wording) as Develop
+     work, when Fred wants it. Next audit per cadence
+     (about ten new or changed pages, or monthly).
 
 WAITING FOR FRED
 

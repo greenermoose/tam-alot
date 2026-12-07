@@ -1,0 +1,31 @@
+W35 BMFF SPEC CITES, PATCH 0.157.2
+
+Date: 2026-12-07
+AI harness: Muse Code 1.4.25
+AI model: Muse Spark
+Continues: W34
+
+GUIDANCE
+
+  Fred: "go" (on the next-slice plan: W34 F1 cites as
+  patch 0.157.2, F2 separate).
+
+DONE
+
+  - Expert paragraph of knowledge/glossary/b/bmff.html
+    now cites ISO 14496-12 and ISO 23008-12 with the
+    <cite data-ref> pattern; Sources lists both entries.
+  - Bumped corpus to 0.157.2: VERSION,
+    knowledge/version and ROADMAP.md current-version
+    line plus milestone row, with the page fix.
+  - make lint clean on the page; full make corpus-check
+    passes (2250 pages, 0 broken links).
+
+FAILED
+
+  - Nothing.
+
+HANDOFF
+
+  - F1 done in 0.157.2. F2 (bud-rename wording) and the
+    0.152.2 AGENTS.md review still wait for Fred.
