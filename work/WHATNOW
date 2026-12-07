@@ -3,11 +3,20 @@ WHATNOW
 What tam-alot is doing and what comes next. Read this first;
 revise it at the end of every session (work/README-work).
 
-Updated: 2026-12-07, with W26
+Updated: 2026-12-07, with W27
 
 STATE
 
-  Version 0.155.1 on dev. W26 back-linked the 8 S4 terms:
+  Version 0.155.2 on dev. W27 linked the leftover S4
+  occurrences: C2PA in xmp; BMFF as ISO-linked BMFF in
+  chunk/codec/color-profile/file-container/magic-number;
+  PQ in screenshot/color-depth/cta-861/luminance, PQ+HLG
+  in rgb. Checked with no edit: avif/box/heif (no BMFF
+  body mention), container (OS-container page, BMFF link
+  would be wrong), video-codec (no S4 mention). PQ stays
+  uncurated (post-quantum collision).
+
+  W26 back-linked the 8 S4 terms:
   first-mention glossary links on the occurrence pages
   (14 teaching pages plus hdr/color-space/gamma/metadata
   and the graphics index), and the CIPA cite pattern
@@ -60,19 +69,16 @@ STATE
 
 NEXT
 
-  1. Fold the leftover voluntary links into the next
-     S2-style batch: C2PA in xmp; BMFF in avif/box/chunk/
-     codec/color-profile/container/file-container/heif/
-     magic-number; PQ/HLG in screenshot/color-depth/
-     cta-861/luminance/rgb. Never curate PQ (post-quantum
+  1. Doc drift: tam-alot docs/corpus-authoring.md lines
+     124, 240, 298 still name `lint-corpus.py` /
+     `search_tokens.lua` / `build-index.lua` forms
+     (tam-bud/docs/corpus-authoring.md no longer exists).
+     doc_refs currently reports 0 findings, so scope the
+     fix before editing. Never curate PQ (post-quantum
      collision); link only where the meaning matches.
-  2. tam-bud/docs/corpus-authoring.md still names the
-     retired .py tools (lint-corpus.py, build-index.py,
-     search_tokens.py). Port the doc_refs drift check
-     there, then fix what it reports.
-  3. Review commits on dev and push to origin/dev when
+  2. Review commits on dev and push to origin/dev when
      Fred says so.
-  4. Run a live `make dev` session on real corpus edits
+  3. Run a live `make dev` session on real corpus edits
      when convenient.
 
 WAITING FOR FRED

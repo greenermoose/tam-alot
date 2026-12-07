@@ -2,7 +2,7 @@
 
 Tam-alot owns Volume 1 of the offline Tamlinux Guide.
 
-- **Current version:** `0.155.1` (branch `dev`)
+- **Current version:** `0.155.2` (branch `dev`)
 - **Progress:** Volume 1 established; tutorial page completion in development; C17 correction in progress; S1 allowlisted; S3 hybrid complete; S4 actionable tail done.
 - **Versioning:** VERSION continues the corpus version series.
 
@@ -43,6 +43,7 @@ Tam-alot owns Volume 1 of the offline Tamlinux Guide.
 | 0.154.1 | Fix S2: promote PNG, JPEG, MIME to curated first-mention terms and link first mentions across graphics, clipboards, email and paths | **Done** (2026-12-07) |
 | 0.155.0 | Fix S4 actionable tail: 8 pages (C2PA, SSIM, CIPA, BMFF, HLG, PQ, EXR, PDF/A); document-number fragments closed by ruling | **Done** (2026-12-07) |
 | 0.155.1 | Back-link the 8 S4 terms: first-mention glossary links on occurrence pages plus CIPA cite pattern | **Done** (2026-12-07) |
+| 0.155.2 | Leftover voluntary links: C2PA in xmp; BMFF in chunk/codec/color-profile/file-container/magic-number; PQ in screenshot/color-depth/cta-861/luminance, PQ+HLG in rgb | **Done** (2026-12-07) |
 | 0.156.0 | Harden checker: promote title-format and first-mention checks to lint-corpus.py | Not started |
 | 0.152.7 | S3 hybrid batch 1: 51 spec-derived pages cite existing bibliography entries; policy and audit criterion updated | **Done** (2026-12-07) |
 | 0.152.8 | S3 hybrid batch 2a: 22 family bibliography entries (IEEE, BT, IEC/ISO, NIST, RFC) plus cites; 72 more pages sourced | **Done** (2026-12-07) |

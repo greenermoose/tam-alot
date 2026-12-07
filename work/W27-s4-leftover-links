@@ -1,0 +1,54 @@
+W27 S4 LEFTOVER VOLUNTARY LINKS: C2PA/BMFF/PQ/HLG ON GLOSSARY PAGES
+
+Date: 2026-12-07
+Tool: muse 1.4.25
+Model: Muse Spark
+Commits: (this record rides with the 0.155.2 commit)
+Continues: W26
+
+GUIDANCE
+
+  Fred: "Do the next work slice for tam-alot."
+  Fred: "go" (on the leftover-links slice plan)
+
+DONE
+
+  - WHATNOW NEXT 1 (0.155.2 patch): voluntary first-mention
+    links for the leftover S4 occurrences, one rendered
+    mention per term per page, skipping keywords meta,
+    code and command attributes. PQ never curated
+    (post-quantum collision: PQXDH, quantum-safe pages).
+  - C2PA: xmp (expert "C2PA manifests can reference...").
+  - BMFF as ISO <a>BMFF</a> (established W26 pattern):
+    chunk (learner; expert "ISO BMFF boxes" stays plain,
+    first mention only), codec, color-profile,
+    file-container (learner acronym occurrence; spelled-out
+    "ISO Base Media File Format" earlier in the page stays
+    plain), magic-number.
+  - PQ: screenshot ("linear/PQ buffers"), color-depth
+    ("gamma/PQ EOTF"), cta-861 ("ST 2084 PQ EOTF"),
+    luminance ("such as PQ (SMPTE ST 2084)"); rgb links
+    both PQ and HLG ("using PQ (ST 2084) or HLG transfer").
+  - Checked, no edit: avif, box, heif (no BMFF body
+    mention); container (the OS-container page, not the
+    file-container concept — BMFF link would be wrong);
+    video-codec (no S4 mention).
+  - Version set to 0.155.2 (VERSION, knowledge/version,
+    ROADMAP row + current-version line).
+  - `make lint` clean on all touched pages.
+
+FAILED
+
+  - Nothing.
+
+HANDOFF
+
+  - NEXT: WHATNOW NEXT 1 is now the doc drift item
+    (tam-bud/docs/corpus-authoring.md no longer exists;
+    tam-alot docs/corpus-authoring.md lines 124, 240, 298
+    still name `lint-corpus.py` / `search_tokens.lua` /
+    `build-index.lua` forms — doc_refs check currently
+    reports 0 findings, so scope the fix before editing).
+  - Then P02 M5 checker hardening (0.156.0) and M6
+    tutorial coverage (0.157.0).
+  - Push of dev remains Fred's call.
