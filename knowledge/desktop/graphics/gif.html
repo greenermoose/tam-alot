@@ -132,7 +132,7 @@ spinner.gif[3] GIF 96x96 96x96+0+0 8-bit sRGB 64c 0.000u 0:00.000</out></tam-cmd
 
 <h3>How it works</h3>
 <p>GIF uses a global color table unless a frame supplies a local one, which lets each frame carry a different palette. Pixel indices are compressed with variable-width <a href="glossary/l/lzw.html">LZW</a> codes. The encoder starts with a code size one bit wider than the palette needs and increases it as the dictionary grows, emitting a clear code to reset when the table fills. Data is carried in sub-blocks of at most 255 bytes, each preceded by its length. The format is defined in the GIF89a specification <cite data-ref="gif89a"><a href="bibliography/gif89a.html">GIF89a specification</a></cite>.</p>
-<p>Interlacing is unusual: rows are stored in four passes (every eighth row, then every fourth, then every second, then the rest) so a partial download shows a coarse full image. It does not reduce file size and is unrelated to progressive JPEG.</p>
+<p>Interlacing is unusual: rows are stored in four passes (every eighth row, then every fourth, then every second, then the rest) so a partial download shows a coarse full image. It does not reduce file size and is unrelated to progressive <a href="glossary/j/jpeg.html">JPEG</a>.</p>
 <p>Animation is a sequence of image blocks plus graphic control extensions. The disposal method decides whether the previous frame is left in place, cleared to the background, or restored to what was there before. Because frames can be smaller than the canvas and can be transparent, an encoder can store only the changed region. Poorly encoded GIFs redraw the full canvas every frame and grow quickly.</p>
 
 <h3>Programs</h3>
@@ -178,7 +178,7 @@ ffmpeg -i animation.gif -movflags faststart -pix_fmt yuv420p animation.mp4</pre>
 </section>
 
 <h3>Sources</h3>
-<p><cite data-ref="gif89a"><a href="bibliography/gif89a.html">GIF89a specification</a></cite>; <cite data-ref="png-spec"><a href="bibliography/png-spec.html">W3C PNG Specification</a></cite>; <cite data-ref="deflate-rfc1951"><a href="bibliography/deflate-rfc1951.html">RFC 1951</a></cite>.</p>
+<p><cite data-ref="gif89a"><a href="bibliography/gif89a.html">GIF89a specification</a></cite>; <cite data-ref="png-spec"><a href="glossary/p/png.html">PNG</a> <a href="bibliography/png-spec.html">W3C PNG Specification</a></cite>; <cite data-ref="deflate-rfc1951"><a href="bibliography/deflate-rfc1951.html">RFC 1951</a></cite>.</p>
 </section>
 
 <h2>Where next</h2>

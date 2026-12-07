@@ -2,7 +2,7 @@
 
 Tam-alot owns Volume 1 of the offline Tamlinux Guide.
 
-- **Current version:** `0.154.0` (branch `dev`)
+- **Current version:** `0.154.1` (branch `dev`)
 - **Progress:** Volume 1 established; tutorial page completion in development; C17 correction in progress; S1 allowlisted; S3 hybrid complete.
 - **Versioning:** VERSION continues the corpus version series.
 
@@ -38,8 +38,9 @@ Tam-alot owns Volume 1 of the offline Tamlinux Guide.
 | 0.152.1 | Correct the Northern Torch desktop and recovery guidance | **Done** |
 | 0.152.2 | Agent onboarding: AGENTS.md, authoring guide corrected for tam-alot, own linter (`make lint`), doc drift check | Awaiting Fred |
 | 0.152.3 | Fix 17 level meta tags, rework standalone Volume 1 builds, sync linter, and polish make dev | **Done** (2026-12-06) |
-| 0.153.0 | Fix S2: add first-mention glossary links across 370 pages | Not started |
+| 0.153.0 | Fix S2: add first-mention glossary links across 370 pages | Superseded by 0.154.1 (series had passed 0.153.0) |
 | 0.154.0 | Resolve S3: bibliography sourcing decision and implementation | **Done** (2026-12-07): hybrid decided; 169 more term pages sourced, zero remaining unsourced pages name a spec document |
+| 0.154.1 | Fix S2: promote PNG, JPEG, MIME to curated first-mention terms and link first mentions across graphics, clipboards, email and paths | **Done** (2026-12-07) |
 | 0.155.0 | Fix S4 actionable tail: add glossary pages for standard-designator acronyms | Not started |
 | 0.156.0 | Harden checker: promote title-format and first-mention checks to lint-corpus.py | Not started |
 | 0.152.7 | S3 hybrid batch 1: 51 spec-derived pages cite existing bibliography entries; policy and audit criterion updated | **Done** (2026-12-07) |

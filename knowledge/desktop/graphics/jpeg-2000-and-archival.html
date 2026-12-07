@@ -13,7 +13,7 @@
 </head><body>
 <nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="desktop/index.html">Desktop and applications</a> / <a href="desktop/graphics/index.html">Graphics and image files</a> / JPEG 2000 and archival formats</p></nav>
 
-<p>JPEG 2000 is a different answer to the problem JPEG solved in 1992. Instead of cutting the picture into small blocks and transforming each one, it describes the image at several scales with a <dfn><a href="glossary/w/wavelet.html">wavelet</a></dfn> transform, then codes the result so that any prefix of the file is a usable, lower-quality image. That structure makes it valuable for archives, medical imaging and maps, where a file may need to be lossless, scalable and long-lived at the same time.</p>
+<p><a href="glossary/j/jpeg.html">JPEG</a> 2000 is a different answer to the problem JPEG solved in 1992. Instead of cutting the picture into small blocks and transforming each one, it describes the image at several scales with a <dfn><a href="glossary/w/wavelet.html">wavelet</a></dfn> transform, then codes the result so that any prefix of the file is a usable, lower-quality image. That structure makes it valuable for archives, medical imaging and maps, where a file may need to be lossless, scalable and long-lived at the same time.</p>
 
 <section data-level="novice">
 <h2>Quality that arrives in layers</h2>
@@ -95,7 +95,7 @@ Generated map-20x.jp2 (2621440 bytes)</out></tam-cmd>
 </ol>
 
 <h3>Try it</h3>
-<p>Take a TIFF or PNG master and encode it twice with <code>opj_compress</code>: once with no rate option, once with <code>-r 10</code>. Run <code>opj_dump</code> on both and compare the transform, number of layers and file size. Decode each and compare a small crop at 100 percent. Decide which copy you would deposit in an archive and which you would put on a slow connection.</p>
+<p>Take a TIFF or <a href="glossary/p/png.html">PNG</a> master and encode it twice with <code>opj_compress</code>: once with no rate option, once with <code>-r 10</code>. Run <code>opj_dump</code> on both and compare the transform, number of layers and file size. Decode each and compare a small crop at 100 percent. Decide which copy you would deposit in an archive and which you would put on a slow connection.</p>
 
 <h3>If it goes wrong</h3>
 <dl>
@@ -110,7 +110,7 @@ Generated map-20x.jp2 (2621440 bytes)</out></tam-cmd>
 </dl>
 
 <aside class="tamlinux">
-<p>On Tamlinux, <code>tam-open</code> routes by MIME type, so JPEG 2000 and JP2 files open only if a supporting library is installed. The <a href="desktop/apps/media.html">media page</a> covers viewers and conversion.</p>
+<p>On Tamlinux, <code>tam-open</code> routes by <a href="glossary/m/mime.html">MIME</a> type, so JPEG 2000 and JP2 files open only if a supporting library is installed. The <a href="desktop/apps/media.html">media page</a> covers viewers and conversion.</p>
 </aside>
 
 <section class="quiz"><h3>Check yourself</h3>

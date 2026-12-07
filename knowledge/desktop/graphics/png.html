@@ -14,7 +14,7 @@
 </head><body>
 <nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="desktop/index.html">Desktop and applications</a> / <a href="desktop/graphics/index.html">Graphics and image files</a> / PNG and lossless raster</p></nav>
 
-<p>PNG was designed in 1995 to replace GIF without its patent and palette limits. It keeps every pixel exactly and adds full alpha, more color types and a checkable structure. That combination makes it the default for screenshots, diagrams, icons, logos and any image that will be edited again.</p>
+<p><a href="glossary/p/png.html">PNG</a> was designed in 1995 to replace GIF without its patent and palette limits. It keeps every pixel exactly and adds full alpha, more color types and a checkable structure. That combination makes it the default for screenshots, diagrams, icons, logos and any image that will be edited again.</p>
 
 <section data-level="novice">
 <h2>A picture that keeps every dot</h2>
@@ -24,7 +24,7 @@
 <p>The file is built from named <dfn><a href="glossary/c/chunk.html">chunks</a></dfn>. One chunk holds the header, several hold the compressed image, and optional chunks hold color information, text and metadata. Each chunk carries a checksum, so damage is detected rather than silently drawn.</p>
 
 <h3>Why it matters</h3>
-<p>PNG is the safe choice when the picture must stay exact: a screenshot with sharp text, a logo with transparency, a diagram with flat colors, an image that will be edited repeatedly. Saving those as JPEG blurs edges and adds rings. Conversely, PNG is usually a poor choice for a photograph, where it can be many times larger than a good JPEG or AVIF.</p>
+<p>PNG is the safe choice when the picture must stay exact: a screenshot with sharp text, a logo with transparency, a diagram with flat colors, an image that will be edited repeatedly. Saving those as <a href="glossary/j/jpeg.html">JPEG</a> blurs edges and adds rings. Conversely, PNG is usually a poor choice for a photograph, where it can be many times larger than a good JPEG or AVIF.</p>
 
 <h3>How to think about it</h3>
 <p>Think of a spreadsheet with a checksum on every row. The compression step notices that neighboring cells are similar and stores the differences, which are mostly small. The checksum on each block proves the row survived the trip. A program can tell you which block failed instead of showing a corrupted picture without warning.</p>
@@ -107,7 +107,7 @@ Optimizing: diagram.png
 </dl>
 
 <aside class="tamlinux">
-<p>On Tamlinux, <code>tam-open</code> detects a PNG from its signature and MIME type, so a misnamed file still opens. The <a href="desktop/apps/media.html">media page</a> covers viewing, inspecting and converting images.</p>
+<p>On Tamlinux, <code>tam-open</code> detects a PNG from its signature and <a href="glossary/m/mime.html">MIME</a> type, so a misnamed file still opens. The <a href="desktop/apps/media.html">media page</a> covers viewing, inspecting and converting images.</p>
 </aside>
 
 <section class="quiz"><h3>Check yourself</h3>

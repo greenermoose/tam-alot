@@ -21,7 +21,7 @@
 
 <h3>What this is</h3>
 <p><dfn><a href="glossary/l/lossless-compression.html">Lossless compression</a></dfn> finds repetition and stores it more efficiently. Nothing is thrown away, so the decoded picture is exactly the original. <dfn><a href="glossary/l/lossy-compression.html">Lossy compression</a></dfn> discards detail the encoder expects you not to notice, which makes the file much smaller but changes the picture permanently.</p>
-<p>A quality setting is not a universal score. In JPEG it usually scales a table of <a href="glossary/q/quantization.html">quantization</a> steps; in WebP or AVIF it controls a different rate-distortion trade. The same number can produce different results in two programs.</p>
+<p>A quality setting is not a universal score. In <a href="glossary/j/jpeg.html">JPEG</a> it usually scales a table of <a href="glossary/q/quantization.html">quantization</a> steps; in WebP or AVIF it controls a different rate-distortion trade. The same number can produce different results in two programs.</p>
 
 <h3>Why it matters</h3>
 <p>Choosing a format and quality badly produces files that are either needlessly huge or visibly damaged. Sharp text and line art suffer badly from lossy compression, while photographs often look fine at a small fraction of their original size. Repeatedly opening and saving a lossy file adds a new round of damage each time, so the history of a file matters as much as its current settings.</p>
@@ -99,7 +99,7 @@
 
 <section class="quiz"><h3>Check yourself</h3>
 <p>Decide your answer before you reveal it.</p>
-<details class="q"><summary><i>Why can a JPEG at quality 90 be smaller than a PNG of the same photograph but larger than a PNG of a flat diagram?</i></summary><p>Photographic detail has high entropy, so discarding some of it saves a lot. A flat diagram has little detail to discard and long runs of identical pixels, which PNG's filters and DEFLATE compress very well.</p></details>
+<details class="q"><summary><i>Why can a JPEG at quality 90 be smaller than a <a href="glossary/p/png.html">PNG</a> of the same photograph but larger than a PNG of a flat diagram?</i></summary><p>Photographic detail has high entropy, so discarding some of it saves a lot. A flat diagram has little detail to discard and long runs of identical pixels, which PNG's filters and DEFLATE compress very well.</p></details>
 <details class="q"><summary><i>Why is re-saving a lossy file at the same quality not neutral?</i></summary><p>The decoder reconstructs an approximation, and the next encoder quantizes that approximation again. New errors are added to old ones even when the setting is unchanged.</p></details>
 </section>
 </section>

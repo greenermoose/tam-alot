@@ -99,7 +99,7 @@ GPS Longitude                   : 0 deg 7' 40.80" W</out></tam-cmd>
 <dt><code>exiftool: command not found</code></dt>
 <dd>Install the distribution's <code>perl-image-exiftool</code> package, or use <code>identify -verbose</code> for a smaller subset of fields.</dd>
 <dt>The stripped file will not open</dt>
-<dd>Some tools remove blocks the decoder needs. Keep the original and try a dedicated tool that rewrites the exact format, such as <code>jpegtran -copy none</code> for JPEG.</dd>
+<dd>Some tools remove blocks the decoder needs. Keep the original and try a dedicated tool that rewrites the exact format, such as <code>jpegtran -copy none</code> for <a href="glossary/j/jpeg.html">JPEG</a>.</dd>
 <dt>GPS is gone but a thumbnail remains</dt>
 <dd>Embedded thumbnails can preserve an older view of the scene. Strip or regenerate them as well; a thumbnail is part of the metadata.</dd>
 <dt>A conversion kept the metadata you wanted to remove</dt>
@@ -107,7 +107,7 @@ GPS Longitude                   : 0 deg 7' 40.80" W</out></tam-cmd>
 </dl>
 
 <aside class="tamlinux">
-<p>On Tamlinux, <code>tam-open</code> chooses a viewer from the file's MIME type, and the <a href="desktop/apps/media.html">media page</a> covers inspection and conversion. Stripping metadata is a deliberate edit: keep the original and work on a copy.</p>
+<p>On Tamlinux, <code>tam-open</code> chooses a viewer from the file's <a href="glossary/m/mime.html">MIME</a> type, and the <a href="desktop/apps/media.html">media page</a> covers inspection and conversion. Stripping metadata is a deliberate edit: keep the original and work on a copy.</p>
 </aside>
 
 <section class="quiz"><h3>Check yourself</h3>
@@ -123,7 +123,7 @@ GPS Longitude                   : 0 deg 7' 40.80" W</out></tam-cmd>
 <h3>Reference</h3>
 <table>
 <tr><th>Family</th><th>Typical content</th><th>Common storage</th></tr>
-<tr><td><a href="glossary/e/exif.html">EXIF</a></td><td>Camera, exposure, time, orientation, GPS, thumbnail</td><td>JPEG APP1, PNG <code>eXIf</code>, TIFF tags, ISO BMFF items</td></tr>
+<tr><td><a href="glossary/e/exif.html">EXIF</a></td><td>Camera, exposure, time, orientation, GPS, thumbnail</td><td>JPEG APP1, <a href="glossary/p/png.html">PNG</a> <code>eXIf</code>, TIFF tags, ISO BMFF items</td></tr>
 <tr><td><a href="glossary/x/xmp.html">XMP</a></td><td>Caption, keywords, rights, rating, edit history</td><td>JPEG APP1, PNG <code>iTXt</code>, sidecar, ISO BMFF</td></tr>
 <tr><td>IPTC IIM and IPTC Core</td><td>Captions, bylines, credit and rights</td><td>JPEG APP13, mapped into XMP</td></tr>
 <tr><td><a href="glossary/c/color-profile.html">ICC profile</a></td><td>Color transform for the samples</td><td>PNG <code>iCCP</code>, JPEG APP2, TIFF tag 34675</td></tr>

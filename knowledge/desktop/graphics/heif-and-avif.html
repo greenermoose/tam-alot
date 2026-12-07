@@ -19,7 +19,7 @@
 <h2>A modern box for modern pictures</h2>
 
 <h3>What this is</h3>
-<p><dfn><a href="glossary/h/heif.html">HEIF</a></dfn> is a container for images. A phone often stores a photo in it using the HEVC codec and calls the file <code>.heic</code>. <dfn><a href="glossary/a/avif.html">AVIF</a></dfn> uses the same container idea but carries AV1-coded images. Both can store transparency, high dynamic range and more than 8 bits per channel, and both usually make photographs smaller than JPEG at similar quality.</p>
+<p><dfn><a href="glossary/h/heif.html">HEIF</a></dfn> is a container for images. A phone often stores a photo in it using the HEVC codec and calls the file <code>.heic</code>. <dfn><a href="glossary/a/avif.html">AVIF</a></dfn> uses the same container idea but carries AV1-coded images. Both can store transparency, high dynamic range and more than 8 bits per channel, and both usually make photographs smaller than <a href="glossary/j/jpeg.html">JPEG</a> at similar quality.</p>
 
 <h3>Why it matters</h3>
 <p>New phones and cameras default to HEIC, and many websites now serve AVIF. You will meet files that look ordinary but will not open in an old viewer. Knowing the container and the codec separately tells you whether the problem is the wrapper, the codec or the program, and what to convert to when you need compatibility.</p>
@@ -88,7 +88,7 @@ image items:
 </ol>
 
 <h3>Try it</h3>
-<p>If you have a HEIC or AVIF file, run <code>file <var>file</var></code> and then <code>exiftool -G1 -s <var>file</var></code>. Note the brand, the codec and the bit depth. Convert a copy to JPEG and to PNG, and compare sizes. Decide which copy you would send to someone whose software you cannot check.</p>
+<p>If you have a HEIC or AVIF file, run <code>file <var>file</var></code> and then <code>exiftool -G1 -s <var>file</var></code>. Note the brand, the codec and the bit depth. Convert a copy to JPEG and to <a href="glossary/p/png.html">PNG</a>, and compare sizes. Decide which copy you would send to someone whose software you cannot check.</p>
 
 <h3>If it goes wrong</h3>
 <dl>
@@ -103,7 +103,7 @@ image items:
 </dl>
 
 <aside class="tamlinux">
-<p>On Tamlinux, <code>tam-open</code> chooses a handler from the file's MIME type, so a correctly built viewer can open a HEIC or AVIF even when the extension is misleading. The <a href="desktop/apps/media.html">media page</a> covers viewing and conversion.</p>
+<p>On Tamlinux, <code>tam-open</code> chooses a handler from the file's <a href="glossary/m/mime.html">MIME</a> type, so a correctly built viewer can open a HEIC or AVIF even when the extension is misleading. The <a href="desktop/apps/media.html">media page</a> covers viewing and conversion.</p>
 </aside>
 
 <section class="quiz"><h3>Check yourself</h3>

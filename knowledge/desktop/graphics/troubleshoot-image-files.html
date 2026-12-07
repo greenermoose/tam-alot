@@ -96,7 +96,7 @@ logo-good.png srgba sRGB</out></tam-cmd>
 </dl>
 
 <aside class="tamlinux">
-<p>On Tamlinux, MIME detection comes from the shared-mime database, so a file with the wrong extension can still open in the right viewer. The <a href="desktop/apps/media.html">media page</a> lists viewers and converters.</p>
+<p>On Tamlinux, <a href="glossary/m/mime.html">MIME</a> detection comes from the shared-mime database, so a file with the wrong extension can still open in the right viewer. The <a href="desktop/apps/media.html">media page</a> lists viewers and converters.</p>
 </aside>
 
 <section class="quiz"><h3>Check yourself</h3>
@@ -124,7 +124,7 @@ logo-good.png srgba sRGB</out></tam-cmd>
 
 <h3>How it works</h3>
 <p>Diagnosis separates layers of behavior. The byte layer answers whether the container is intact: signatures, lengths, chunk CRCs, marker structure, cross-reference tables. The decode layer answers whether the compressed streams expand correctly and whether every feature used is supported. The color layer answers how samples map to light: transfer function, primaries, matrix and rendering intent. The presentation layer answers how a particular program and display combine those samples into pixels on a screen.</p>
-<p>Truncation is the most common structural fault. A PNG without its <code>IEND</code> chunk, a JPEG without an end-of-image marker, or a ZIP-based project with a missing central directory will fail predictably. Tools such as <code>pngcheck</code>, <code>jpeginfo</code>, <code>qpdf --check</code> and archive test modes report the first bad offset, which is more useful than a generic "cannot open". Some files decode partially; a decoder may show the top of an image and grey the rest, which confirms truncation rather than corruption of the whole stream.</p>
+<p>Truncation is the most common structural fault. A <a href="glossary/p/png.html">PNG</a> without its <code>IEND</code> chunk, a <a href="glossary/j/jpeg.html">JPEG</a> without an end-of-image marker, or a ZIP-based project with a missing central directory will fail predictably. Tools such as <code>pngcheck</code>, <code>jpeginfo</code>, <code>qpdf --check</code> and archive test modes report the first bad offset, which is more useful than a generic "cannot open". Some files decode partially; a decoder may show the top of an image and grey the rest, which confirms truncation rather than corruption of the whole stream.</p>
 <p>Color faults split into missing, wrong and conflicting profiles. A file with no profile is often assumed to be sRGB, which is right for the web and wrong for a wide-gamut export. A file with a profile that a viewer ignores will look different in that viewer only. Conflicting profiles, such as a container declaring sRGB while an embedded ICC describes Display P3, require deciding which source is authoritative. Orientation is similar: the EXIF tag is metadata, and a program that applies it and then saves the pixels may double-rotate the image if the tag is not cleared.</p>
 
 <h3>Programs</h3>

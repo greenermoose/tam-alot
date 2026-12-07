@@ -30,7 +30,7 @@ This plan addresses:
 | Milestone | Version | Acceptance |
 |---|---|---|
 | M1 | 0.152.0 | S1 fixed; all 65 titles expanded or explicitly allowlisted |
-| M2 | 0.153.0 | S2 fixed; curated first-mention links present on all 370 pages |
+| M2 | 0.154.1 | S2 fixed; curated first-mention links present on all 370 pages |
 | M3 | 0.154.0 | S3 decision recorded; if sourced, pages updated; if exempt, policy amended in corpus-authoring.md |
 | M4 | 0.155.0 | S4 actionable tail resolved; new glossary pages for standard-designator acronyms added |
 | M5 | 0.156.0 | Checker hardened: `GLOSSARY-TITLE` and `FIRST-MENTION` rules enforced in `make corpus-and-test` |

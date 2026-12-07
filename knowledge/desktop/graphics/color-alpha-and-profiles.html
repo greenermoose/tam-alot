@@ -24,7 +24,7 @@
 <p>An image can also carry a fourth channel, called <dfn><a href="glossary/a/alpha-channel.html">alpha</a></dfn>, which says how opaque each pixel is. Alpha is what makes a logo blend onto a page or a shadow fade into the background. Separately, a <dfn><a href="glossary/c/color-profile.html">color profile</a></dfn> describes how the stored numbers should be turned into actual light.</p>
 
 <h3>Why it matters</h3>
-<p>Two files can contain identical red values and still look different. One may be tagged as sRGB, the other as a wide-gamut display profile, and a program may ignore the tag entirely. A transparent PNG pasted onto a dark background can show a pale fringe if its alpha was handled incorrectly. A photo prepared for a screen can look dull in print because screens mix light while printers mix ink.</p>
+<p>Two files can contain identical red values and still look different. One may be tagged as sRGB, the other as a wide-gamut display profile, and a program may ignore the tag entirely. A transparent <a href="glossary/p/png.html">PNG</a> pasted onto a dark background can show a pale fringe if its alpha was handled incorrectly. A photo prepared for a screen can look dull in print because screens mix light while printers mix ink.</p>
 
 <h3>How to think about it</h3>
 <p>Think of a cake recipe. The channel numbers are the ingredient quantities. The bit depth is how precisely you can measure them. Alpha is how much of the cake you can see through. The color profile is the calibration of your oven: without it, two cooks can follow the same recipe and produce different cakes.</p>
@@ -98,7 +98,7 @@ Profile Description             : sRGB IEC61966-2.1</out></tam-cmd>
 </dl>
 
 <aside class="tamlinux">
-<p>On Tamlinux, <code>tam-open</code> sends an image MIME type to the image viewer; the viewer, not the file name, decides how to draw it. If colors look wrong, inspect the embedded profile before changing display settings. The <a href="desktop/apps/media.html">media page</a> covers viewing and converting files.</p>
+<p>On Tamlinux, <code>tam-open</code> sends an image <a href="glossary/m/mime.html">MIME</a> type to the image viewer; the viewer, not the file name, decides how to draw it. If colors look wrong, inspect the embedded profile before changing display settings. The <a href="desktop/apps/media.html">media page</a> covers viewing and converting files.</p>
 </aside>
 
 <section class="quiz"><h3>Check yourself</h3>
@@ -117,7 +117,7 @@ Profile Description             : sRGB IEC61966-2.1</out></tam-cmd>
 <tr><td><a href="glossary/r/rgb.html">RGB</a></td><td>Red, green, blue</td><td>Screens, cameras, most web images</td></tr>
 <tr><td>RGBA</td><td>Red, green, blue, alpha</td><td>Images with transparency</td></tr>
 <tr><td><a href="glossary/c/cmyk.html">CMYK</a></td><td>Cyan, magenta, yellow, key (black)</td><td>Printing presses and ink workflows</td></tr>
-<tr><td><a href="glossary/y/ycbcr.html">YCbCr</a></td><td>Luma, blue difference, red difference</td><td>JPEG, video and chroma subsampling</td></tr>
+<tr><td><a href="glossary/y/ycbcr.html">YCbCr</a></td><td>Luma, blue difference, red difference</td><td><a href="glossary/j/jpeg.html">JPEG</a>, video and chroma subsampling</td></tr>
 <tr><td>Grayscale</td><td>One luma sample</td><td>Scans, masks, documents</td></tr>
 <tr><td>Indexed color</td><td>One palette index</td><td>GIF, PNG-8, icons and legacy images</td></tr>
 <tr><td><a href="glossary/h/hdr.html">HDR</a></td><td>Floating-point or wide integer samples</td><td>OpenEXR, AVIF, JPEG XL, HDR video</td></tr>

@@ -19,7 +19,7 @@
 <h2>Ask the file what it is</h2>
 
 <h3>What this is</h3>
-<p>Identifying a file means reading its first bytes, its headers and its metadata instead of trusting its name. A file called <code>photo.jpg</code> might really be a PNG, a WebP or a text file. A <dfn><a href="glossary/m/magic-number.html">magic number</a></dfn> is a short signature at the start that identifies the format.</p>
+<p>Identifying a file means reading its first bytes, its headers and its metadata instead of trusting its name. A file called <code>photo.jpg</code> might really be a <a href="glossary/p/png.html">PNG</a>, a WebP or a text file. A <dfn><a href="glossary/m/magic-number.html">magic number</a></dfn> is a short signature at the start that identifies the format.</p>
 <p>Inspection also answers practical questions: how large is the image, does it have transparency, what color profile does it use, and does it contain GPS coordinates or camera details?</p>
 
 <h3>Why it matters</h3>
@@ -32,7 +32,7 @@
 <dl>
 <dt>Signature</dt>
 <dd>The first few bytes that identify a file format.</dd>
-<dt>MIME type</dt>
+<dt><a href="glossary/m/mime.html">MIME</a> type</dt>
 <dd>A standard label such as <code>image/png</code> used by systems to choose a handler.</dd>
 <dt>Metadata</dt>
 <dd>Data about the image, such as camera settings, color profile or copyright.</dd>
@@ -80,7 +80,7 @@
 
 <h3>What happened</h3>
 <ol>
-<li>The file name claimed JPEG, but the signature and the decoded content were PNG.</li>
+<li>The file name claimed <a href="glossary/j/jpeg.html">JPEG</a>, but the signature and the decoded content were PNG.</li>
 <li>The image was 1600 by 1200 with an alpha channel and an sRGB rendering intent.</li>
 <li>The desktop would choose a handler from the MIME type, so the wrong extension would not necessarily prevent opening.</li>
 </ol>

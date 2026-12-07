@@ -24,7 +24,7 @@
 <p>After the header comes the image data. A <a href="glossary/r/raster-graphics.html">raster image</a> stores a grid of colored dots called <a href="glossary/p/pixel.html">pixels</a>. A <a href="glossary/v/vector-graphics.html">vector image</a> stores shapes described by numbers instead. Many files also carry <dfn><a href="glossary/m/metadata.html">metadata</a></dfn>: camera settings, a creation date, a color profile or a thumbnail.</p>
 
 <h3>Why it matters</h3>
-<p>Knowing the parts explains problems that otherwise look mysterious. Renaming <code>photo.jpg</code> to <code>photo.png</code> does not convert anything; the signature still says JPEG. A file can be large because its pixels are uncompressed, not because it is high quality. A picture can look wrong because a color profile is missing, even though every pixel value is intact.</p>
+<p>Knowing the parts explains problems that otherwise look mysterious. Renaming <code>photo.jpg</code> to <code>photo.png</code> does not convert anything; the signature still says <a href="glossary/j/jpeg.html">JPEG</a>. A file can be large because its pixels are uncompressed, not because it is high quality. A picture can look wrong because a color profile is missing, even though every pixel value is intact.</p>
 
 <h3>How to think about it</h3>
 <p>Think of a shipped parcel. The <em>signature</em> is the label on the outside. The <em>header</em> is the packing list. The <em>pixel data</em> is the goods inside. The <em>metadata</em> is the stack of sticky notes attached to the goods, and <em>compression</em> is the vacuum bag that makes the parcel smaller. A <em>container</em> is the box; a <em>codec</em> is the method used to pack the goods into it.</p>
@@ -75,7 +75,7 @@
 
 <h3>What happened</h3>
 <ol>
-<li>The first eight bytes matched the PNG signature. That is why <code>file</code> could name the format without looking at the extension.</li>
+<li>The first eight bytes matched the <a href="glossary/p/png.html">PNG</a> signature. That is why <code>file</code> could name the format without looking at the extension.</li>
 <li>The header reported a width and height and an RGBA color type. RGBA means red, green, blue and an alpha channel for transparency.</li>
 <li><code>file</code> also reported that the PNG is not interlaced. That detail lives in the header and changes the order in which scanlines are stored.</li>
 </ol>
@@ -94,7 +94,7 @@
 </dl>
 
 <aside class="tamlinux">
-<p>On Tamlinux, <code>tam-open</code> asks libmagic for the file's MIME type before choosing a handler, so an image with the wrong extension can still open in the image viewer. The <a href="desktop/apps/media.html">media page</a> covers viewing, inspecting and converting files.</p>
+<p>On Tamlinux, <code>tam-open</code> asks libmagic for the file's <a href="glossary/m/mime.html">MIME</a> type before choosing a handler, so an image with the wrong extension can still open in the image viewer. The <a href="desktop/apps/media.html">media page</a> covers viewing, inspecting and converting files.</p>
 </aside>
 
 <section class="quiz"><h3>Check yourself</h3>
