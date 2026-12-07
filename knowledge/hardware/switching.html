@@ -35,7 +35,33 @@
 <h2>Observe a switch</h2>
 <p><strong>Goal:</strong> you will be able to describe how voltage controls current.</p>
 <h3>Worked example</h3>
-<pre data-risk="read-only">echo "Vgs>Vth -> channel on"</pre>
+<tam-sandbox
+  title="Worked example: decide which gates conduct"
+  prompt="alex@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="plain"
+  goal="Decide which gates conduct, then confirm with fet-check">
+  <tam-fs>
+<dir name="/home/alex">
+  <file name="device.txt" size="120">sample datasheet extract (teaching sample)
+Vth = 2.0 V; channel conducts when Vgs is above Vth</file>
+  <file name="readings.txt" size="120">sample meter readings (teaching sample)
+G1 Vgs = 0.4 V
+G2 Vgs = 1.2 V
+G3 Vgs = 3.3 V
+G4 Vgs = 5.0 V</file>
+</dir>
+  </tam-fs>
+  <tam-cmd match="cat device.txt" hint="Read the threshold first."><out>sample datasheet extract (teaching sample)</out><out>Vth = 2.0 V; channel conducts when Vgs is above Vth</out></tam-cmd>
+  <tam-cmd match="cat readings.txt" hint="Predict each gate before you check it."><out>sample meter readings (teaching sample)</out><out>G1 Vgs = 0.4 V</out><out>G2 Vgs = 1.2 V</out><out>G3 Vgs = 3.3 V</out><out>G4 Vgs = 5.0 V</out></tam-cmd>
+  <tam-cmd match="fet-check G1" hint="Compare 0.4 V against the threshold."><out>G1: Vgs 0.4 V below Vth 2.0 V -&gt; channel off (sample)</out></tam-cmd>
+  <tam-cmd match="fet-check G3" goal="true" hint="G3 is the first reading above the threshold."><out>G3: Vgs 3.3 V above Vth 2.0 V -&gt; channel on (sample)</out></tam-cmd>
+  <tam-init>Try: cat device.txt, cat readings.txt, then fet-check G3</tam-init>
+  <tam-hint after="1">The samples stand in for a datasheet Vth and meter readings; they are not readings from your bench.</tam-hint>
+  <tam-hint after="2">The channel conducts when the gate-to-source voltage exceeds the threshold.</tam-hint>
+  <tam-fallback>Try cat device.txt, cat readings.txt, fet-check G1 or fet-check G3 (or type help).</tam-fallback>
+</tam-sandbox>
+<p>The samples stand in for a datasheet threshold and meter readings from your own bench.</p>
 <h3>Try it</h3>
 <p>Draw a low-side switch with its source at ground and an LED in series with a resistor and the supply. Change the gate-to-source voltage and mark when the channel conducts.</p>
 <h3>If it goes wrong</h3>

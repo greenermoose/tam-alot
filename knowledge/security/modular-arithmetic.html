@@ -35,7 +35,27 @@
 <h2>Compute modulo</h2>
 <p><strong>Goal:</strong> you will be able to compute (a+b) mod n and find an inverse.</p>
 <h3>Worked example</h3>
-<pre data-risk="scratch">mkdir -p /tmp/scratchpad && cd /tmp/scratchpad && python3 -c "print((7+8)%12)"</pre>
+<tam-sandbox
+  title="Worked example: wrap around a modulus and undo it"
+  prompt="alex@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="plain"
+  goal="Compute (7+8) mod 12, then find the inverse of 5 mod 12">
+  <tam-fs>
+<dir name="/home/alex">
+  <file name="clock.txt" size="120">sample modulus card (teaching sample)
+modulus 12: values run 0 to 11, then wrap to 0</file>
+</dir>
+  </tam-fs>
+  <tam-cmd match="cat clock.txt" hint="Past 11, counting wraps back to 0."><out>sample modulus card (teaching sample)</out><out>modulus 12: values run 0 to 11, then wrap to 0</out></tam-cmd>
+  <tam-cmd match="mod-add 7 8 12" hint="15 is past 11; wrap it."><out>15 wraps to 3 mod 12 (sample)</out></tam-cmd>
+  <tam-cmd match="mod-inv 5 12" goal="true" hint="5 times 5 is 25; wrap 25 mod 12."><out>inverse of 5 mod 12 is 5, since 25 wraps to 1 (sample)</out></tam-cmd>
+  <tam-init>Try: cat clock.txt, then mod-add 7 8 12, then mod-inv 5 12</tam-init>
+  <tam-hint after="1">The outputs are samples; on your machine run the same sums with python3 and compare.</tam-hint>
+  <tam-hint after="2">An inverse undoes multiplication: candidate times 5 must wrap to 1.</tam-hint>
+  <tam-fallback>Try cat clock.txt, mod-add 7 8 12 or mod-inv 5 12 (or type help).</tam-fallback>
+</tam-sandbox>
+<p>The outputs are samples; on your machine compute the same sums with <code>python3</code> and compare.</p>
 <h3>Try it</h3>
 <p>Find the remainder of 7 + 8 modulo 12, then find a number whose product with 5 has remainder 1 modulo 12.</p>
 <h3>If it goes wrong</h3>
