@@ -2,8 +2,8 @@
 
 Tam-alot owns Volume 1 of the offline Tamlinux Guide.
 
-- **Current version:** `0.152.5` (branch `dev`)
-- **Progress:** Volume 1 established; tutorial page completion in development; C17 correction in progress; S1 glossary titles fixed.
+- **Current version:** `0.152.6` (branch `dev`)
+- **Progress:** Volume 1 established; tutorial page completion in development; C17 correction in progress; S1 glossary titles allowlisted.
 - **Versioning:** VERSION continues the corpus version series.
 
 ## Phase summary
@@ -45,6 +45,7 @@ Tam-alot owns Volume 1 of the offline Tamlinux Guide.
 | 0.157.0 | Complete tutorial coverage: all tutorial pages have full novice/learner/expert anatomy | Not started |
 | 0.152.4 | GNOME  (GNU Network Object Model Environment) | **Done** (2026-12-06) |
 | 0.152.5 | Wordsmithed the tam-atom glossary page | **Done** (2026-12-06) |
+| 0.152.6 | Allowlist JPEG 2000 and JPEG XL as format names; all 7 remaining bare titles allowlisted | **Done** (2026-12-07) |
 
 ## How a milestone is done
 

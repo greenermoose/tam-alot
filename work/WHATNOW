@@ -3,31 +3,40 @@ WHATNOW
 What tam-alot is doing now and what comes next. Read this first;
 revise it at the end of every session (work/README-work).
 
-Updated: 2026-12-06, with W17
+Updated: 2026-12-07, with W18
 
 STATE
 
-  Version 0.152.3 on dev. W17 fixed 17 <meta name="level"> defects (15
-  retired "advanced", 1 retired "intermediate", 1 malformed tag in
-  glossary/o/ora.html), synced the hardened level-meta linter from
-  tam-bud, and reworked standalone Volume 1 builds so `make check BUD=`,
-  `make corpus BUD=`, and `make corpus-check BUD=` pass cleanly with zero
-  tam-bud dependency (2,091 pages parsed, linted, and rendered via
-  synthesized Volume 1 index.html and tests/guide-volume1.lua). Combined
-  builds with sibling ../tam-bud also pass cleanly (2,141 pages).
-  Installed tam 0.79.7 at ~/.local/bin/tam so `make dev` installs to
-  ~/.local/share/doc/tamlinux/knowledge are read automatically by `tam`.
+  Version 0.152.6 on dev. W18 closed the S1 bare-title tail: JPEG 2000
+  and JPEG XL are allowlisted as format names in tam-bud, the rules
+  are synced here, and `make lint` plus combined `make corpus-check`
+  (2,141 pages) pass. All 7 remaining bare titles are allowlisted
+  product/format names. A fresh audit reads S2 1027 acronym + 662
+  multiword first-mention gaps, S3 1252 unsourced term pages, S4 463
+  unresolved tokens, and 0 broken links out of 18920 instances.
+
+  W17 fixed 17 <meta name="level"> defects (15 retired "advanced", 1
+  retired "intermediate", 1 malformed tag in glossary/o/ora.html),
+  synced the hardened level-meta linter from tam-bud, and reworked
+  standalone Volume 1 builds so `make check BUD=`, `make corpus BUD=`,
+  and `make corpus-check BUD=` pass cleanly with zero tam-bud
+  dependency (2,091 pages). Installed tam 0.79.7 at ~/.local/bin/tam
+  so `make dev` installs to ~/.local/share/doc/tamlinux/knowledge
+  are read automatically by `tam`.
 
   W16 fixed S1 glossary audit finding: 20 bare acronym titles now have
   parenthetical expansions.
 
 NEXT
 
-  1. tam-bud/docs/corpus-authoring.md still names the retired .py tools
+  1. P02 0.153.0 (S2 first-mention links) in 20-30 page batches,
+     ordered by the audit's most-common lists; `make corpus-check`
+     after each batch.
+  2. tam-bud/docs/corpus-authoring.md still names the retired .py tools
      (lint-corpus.py, build-index.py, search_tokens.py). Port the
      doc_refs drift check there, then fix what it reports.
-  2. Review commits on dev and push to origin/dev when Fred says so.
-  3. Run a live `make dev` session on real corpus edits when convenient.
+  3. Review commits on dev and push to origin/dev when Fred says so.
+  4. Run a live `make dev` session on real corpus edits when convenient.
 
 WAITING FOR FRED
 

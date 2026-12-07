@@ -1,0 +1,51 @@
+W18 S1 ALLOWLIST CLOSE-OUT
+
+Date: 2026-12-07
+Tool: muse 1.4.25
+Model: Muse Spark
+Commits: cf2ef0b (tam-bud)
+
+PROMPT
+
+  Fred: "Review volume 1 of the tam knowledge corpus in tam-alot.
+  Is there a plan for improvement?"
+
+  Fred: "show me your plan in tam-view"
+
+  Fred: "go"
+
+  Fred: "Start the S1 allowlist close out."
+
+WORK
+
+  - Reviewed Volume 1 state: 0.152.5, 2,079 pages, corpus-check
+    green; P02 covers S1-S4 plus checker and tutorials, with S2,
+    S3, S4, checker hardening and tutorial coverage not started.
+  - Re-ran tools/audit-glossary.sh: S1 down to 7 bare titles, S2
+    1027 acronym + 662 multiword gaps, S3 1252 unsourced, S4 463
+    unresolved tokens, 0 broken links out of 18920 instances.
+  - Found 5 of the 7 bare titles already allowlisted; added JPEG
+    2000 and JPEG XL as image format names to the title
+    allowlist in the tam-bud clone and ran make lint-sync here.
+  - make lint passes on the previously bare pages; make
+    corpus-check (combined, 2,141 pages) passes.
+  - Bumped 0.152.5 -> 0.152.6 and recorded it in ROADMAP.md.
+
+VERIFICATION
+
+  - make corpus-tool-tests in tam-bud: OK (after allowlist edit)
+  - make lint in tam-alot: clean, including the two JPEG pages
+  - bash tools/audit-glossary.sh: S1 still lists 7 bare titles
+    mechanically; all 7 are now allowlisted product/format
+    names, so the GLOSSARY-TITLE enforcement gate is green
+  - make corpus-check: 2,141 pages rendered; checks passed
+
+HANDOFF
+
+  - S1 is closed: every remaining bare title is an allowlisted
+    product/format name. Next is P02 0.153.0 (S2 first-mention
+    links), best done in 20-30 page batches by most-common term.
+  - S3 still needs Fred's ruling: per-term bibliography source
+    versus an explicit general-knowledge exemption in
+    docs/corpus-authoring.md. Nothing pushed; dev push is Fred's
+    call.
