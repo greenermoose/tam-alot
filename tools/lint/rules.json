@@ -2147,6 +2147,13 @@
    "WHATWG": "glossary/w/whatwg.html",
    "XCB": "glossary/x/xcb.html"
   },
+  "first_mentions_extended": {
+   "GIMPLE": "glossary/g/gimple.html",
+   "LTO": "glossary/l/lto.html",
+   "RTL": "glossary/r/rtl.html",
+   "SIMPLE": "glossary/s/simple.html",
+   "UB": "glossary/u/ub.html"
+  },
   "stubs": [],
   "subcommands": [
    "--help",

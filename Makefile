@@ -56,6 +56,7 @@ help:
 	@printf '  test            Run unit tests (tests/ and tools/lib/)\n'
 	@printf '  check-repo      Validate versions, layout and doc references\n'
 	@printf '  lint            Lint tam-alot pages (PAGES=<page> ... to limit)\n'
+	@printf '  lint-review     Lint with the extended first-mention list (full-corpus review)\n'
 	@printf '  lint-sync       Refresh the vendored linter and rules from $$(BUD)\n'
 	@printf '  lint-sync-check Report whether the vendored linter matches $$(BUD)\n'
 	@printf '  corpus              Assemble Guide into $(BUILD)/guide (alias: build)\n'
@@ -90,6 +91,9 @@ check-repo:
 
 lint:
 	@$(LUAJIT) tools/lint.lua $(PAGES)
+
+lint-review:
+	@$(LUAJIT) tools/lint.lua --review $(PAGES)
 
 lint-sync:
 	@$(LUAJIT) tools/lint/sync.lua --bud "$(BUD)"

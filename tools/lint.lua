@@ -1,7 +1,7 @@
 #!/usr/bin/env luajit
 -- lint.lua: tam-alot's corpus linter.
 --
--- Usage: luajit tools/lint.lua [--root DIR] [PAGE ...]
+-- Usage: luajit tools/lint.lua [--root DIR] [--review] [PAGE ...]
 --
 -- Checks tam-alot's pages with the same rules as tam-bud, without needing a
 -- tam-bud or libtam checkout. The rule engine is a verbatim copy of tam-bud's
@@ -58,6 +58,9 @@ function M.to_data(rules)
     local fm = {}
     for term, page in pairs(rules.first_mentions or {}) do fm[term] = page end
     data.rules.first_mentions = fm
+    local fmx = {}
+    for term, page in pairs(rules.first_mentions_extended or {}) do fmx[term] = page end
+    data.rules.first_mentions_extended = fmx
     return data
 end
 
@@ -83,6 +86,15 @@ function M.from_data(data)
     local fm = {}
     for term, page in pairs(data.rules.first_mentions or {}) do fm[term] = page end
     rules.first_mentions = fm
+    local fmx = {}
+    for term, page in pairs(data.rules.first_mentions_extended or {}) do fmx[term] = page end
+    rules.first_mentions_extended = fmx
+    local files = {}
+    for term in pairs(fm) do files[term] = "tools/first-mention-terms.tsv" end
+    for term in pairs(fmx) do
+        if files[term] == nil then files[term] = "tools/first-mention-terms-extended.tsv" end
+    end
+    rules.first_mention_file = files
     return rules
 end
 
@@ -113,6 +125,13 @@ function M.load_rules(root, source)
             end
         end
         rules.first_mentions = filtered
+        local filteredx = {}
+        for term, page in pairs(rules.first_mentions_extended or {}) do
+            if posix.is_file(posix.join(root, "knowledge", page)) then
+                filteredx[term] = page
+            end
+        end
+        rules.first_mentions_extended = filteredx
     end
     return rules
 end

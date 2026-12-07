@@ -29,7 +29,8 @@ M.REVISION = posix.join(posix.dirname(lint.VENDOR), "REVISION")
 -- Sources in tam-bud whose content feeds the engine or its rules.
 M.BUD_SOURCES = {
     "tools/lint-corpus.lua", "tools/glossary-title-allowlist.tsv",
-    "tools/first-mention-terms.tsv", "src/tam.c", "src/install.c", "source-build.json",
+    "tools/first-mention-terms.tsv", "tools/first-mention-terms-extended.tsv",
+    "src/tam.c", "src/install.c", "source-build.json",
 }
 
 local function git(dir, ...)

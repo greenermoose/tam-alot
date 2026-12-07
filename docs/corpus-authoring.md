@@ -193,7 +193,14 @@ themselves can use ordinary headings and paragraphs. The linter's
 `tam-bud/tools/first-mention-terms.tsv`: each term's first prose mention
 on a content page must link to its glossary page. Index, glossary and
 bibliography pages are not content pages. Keep the curated list short: add
-a term only when every page that uses it can meet the rule. When the first
+a term only when every page that uses it can meet the rule. A second,
+broader list in `tam-bud/tools/first-mention-terms-extended.tsv` is checked
+only in review mode (`make lint-review`, `luajit tools/lint-corpus.lua
+--review`): the long list is the union of both files, and review findings
+name the file that lists the term. When review flags a term used in a
+different sense (such as tape-format LTO on a storage page), spell the
+intended meaning out in prose instead of linking it to the wrong page.
+When the first
 mention sits inside a citation, link the term to its glossary page and keep
 the exact entry link on the spec number:
 
