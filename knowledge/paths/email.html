@@ -35,7 +35,7 @@ list built-in help with <code>tam help</code>, or search this guide with
 <h2>Stage 2: Build and send a message</h2>
 <p>Read the message as layers and then watch the SMTP conversation that carries it. The envelope used by servers is not the same as the visible header a person reads.</p>
 <ol>
-<li><a href="networking/email/addresses-and-message-format.html?level=2">Addresses and message format</a> &mdash; header, body, MIME parts and internationalised addresses.</li>
+<li><a href="networking/email/addresses-and-message-format.html?level=2">Addresses and message format</a> &mdash; header, body, <a href="glossary/m/mime.html">MIME</a> parts and internationalised addresses.</li>
 <li><a href="networking/email/smtp-and-submission.html?level=2">SMTP and submission</a> &mdash; envelope commands, ports and encrypted submission.</li>
 </ol>
 <details class="q"><summary><i>If SPF passes, must the visible From domain be authorised?</i></summary><p>No. SPF checks an envelope domain. DMARC is the mechanism that requires alignment with the visible From domain.</p><p><strong>Expected sandbox state:</strong> No sandbox in this stage; no simulated files or output are expected.</p></details>

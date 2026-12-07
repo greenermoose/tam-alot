@@ -33,7 +33,7 @@ list built-in help with <code>tam help</code>, or search this guide with
 <details class="q"><summary><i>Why is GIF lossless yet still a poor choice for a photograph?</i></summary><p>The LZW step is lossless, but the palette step reduces millions of colors to at most 256. That quantization happens before compression and cannot be undone. Reread <a href="desktop/graphics/gif.html?level=1">GIF and palette images</a>.</p><p><strong>Expected sandbox state:</strong> The sample spinner is unchanged; <code>identify</code> lists four frames and <code>gifsicle --info</code> reports the loop and delays. No real file is written.</p></details>
 </section>
 
-<h2>Stage 2: PNG and exact pixels</h2>
+<h2>Stage 2: <a href="glossary/p/png.html">PNG</a> and exact pixels</h2>
 <ol>
 <li><a href="desktop/graphics/png.html?level=2">PNG and lossless raster</a> — list chunks, optimize a copy and prove the pixels are identical.</li>
 </ol>
@@ -41,7 +41,7 @@ list built-in help with <code>tam help</code>, or search this guide with
 <details class="q"><summary><i>What does PNG's per-chunk CRC actually protect?</i></summary><p>It detects accidental changes to a chunk's type and data. It is not a signature and does not prove the image is semantically correct, but it catches truncation and corruption. Reread <a href="desktop/graphics/png.html?level=1">PNG and lossless raster</a>.</p><p><strong>Expected sandbox state:</strong> The sample diagram is rewritten in place by the teaching tool; its dimensions and profile chunk remain, and the reported size falls. No real file is read or written.</p></details>
 </section>
 
-<h2>Stage 3: JPEG and controlled loss</h2>
+<h2>Stage 3: <a href="glossary/j/jpeg.html">JPEG</a> and controlled loss</h2>
 <ol>
 <li><a href="desktop/graphics/jpeg.html?level=2">JPEG and photographic compression</a> — read sampling and quality, compare two encodes and rotate without re-encoding.</li>
 </ol>

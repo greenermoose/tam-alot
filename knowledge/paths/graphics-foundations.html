@@ -30,7 +30,7 @@ list built-in help with <code>tam help</code>, or search this guide with
 <li><a href="desktop/graphics/image-file-anatomy.html?level=2">What is inside an image file</a> — read a signature, a header and the pixel data, and separate a container from a codec.</li>
 </ol>
 <section class="quiz"><h3>Checkpoint</h3><p>Answer before you go on.</p>
-<details class="q"><summary><i>Why is the file extension a weaker guide than the first bytes?</i></summary><p>The extension is a name the filesystem stores, and anyone can change it. The signature is part of the file's structure and is what a parser checks before choosing a decoder. Reread <a href="desktop/graphics/image-file-anatomy.html?level=1">What is inside an image file</a> if the difference is unclear.</p><p><strong>Expected sandbox state:</strong> The sample PNG and its note are unchanged; after <code>xxd -l 8 sample.png</code> the reader sees the PNG signature. No real files are read or written.</p></details>
+<details class="q"><summary><i>Why is the file extension a weaker guide than the first bytes?</i></summary><p>The extension is a name the filesystem stores, and anyone can change it. The signature is part of the file's structure and is what a parser checks before choosing a decoder. Reread <a href="desktop/graphics/image-file-anatomy.html?level=1">What is inside an image file</a> if the difference is unclear.</p><p><strong>Expected sandbox state:</strong> The sample <a href="glossary/p/png.html">PNG</a> and its note are unchanged; after <code>xxd -l 8 sample.png</code> the reader sees the PNG signature. No real files are read or written.</p></details>
 </section>
 
 <h2>Stage 2: Color and transparency</h2>
@@ -46,7 +46,7 @@ list built-in help with <code>tam help</code>, or search this guide with
 <li><a href="desktop/graphics/compression-and-quality.html?level=2">Compression and quality</a> — compare lossless and lossy compression, read a quality setting and measure the difference.</li>
 </ol>
 <section class="quiz"><h3>Checkpoint</h3><p>Answer before you go on.</p>
-<details class="q"><summary><i>Why does re-saving the same JPEG at the same quality still make it worse?</i></summary><p>Each save decodes the previous lossy approximation and quantizes it again, so new errors are added to old ones. Reread <a href="desktop/graphics/compression-and-quality.html?level=1">Compression and quality</a>.</p><p><strong>Expected sandbox state:</strong> The sample PNG is unchanged; the two JPEG copies and their sizes exist only as teaching data. No real file is written.</p></details>
+<details class="q"><summary><i>Why does re-saving the same <a href="glossary/j/jpeg.html">JPEG</a> at the same quality still make it worse?</i></summary><p>Each save decodes the previous lossy approximation and quantizes it again, so new errors are added to old ones. Reread <a href="desktop/graphics/compression-and-quality.html?level=1">Compression and quality</a>.</p><p><strong>Expected sandbox state:</strong> The sample PNG is unchanged; the two JPEG copies and their sizes exist only as teaching data. No real file is written.</p></details>
 </section>
 
 <h2>Stage 4: What else travels with the picture</h2>
