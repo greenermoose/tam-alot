@@ -3,17 +3,22 @@ WHATNOW
 What tam-alot is doing now and what comes next. Read this first;
 revise it at the end of every session (work/README-work).
 
-Updated: 2026-12-07, with W22
+Updated: 2026-12-07, with W23
 
 STATE
 
-  Version 0.154.0 on dev. W21 did S3 hybrid batch 2b (Fred's "start
-  it"): 79 single-document bibliography entries plus cites from
-  the remaining 44 spec-derived pages and secondary mentions.
-  S3 reads 1083 missing (was 1252); 349 of 1432 term pages now
-  sourced, and zero unsourced pages name a spec document. `make
-  lint`, `make corpus-check` (2,242 pages) and `make check-repo`
-  pass, 0 broken links. S3 is done under the hybrid ruling.
+  Version 0.154.1 on dev. W23 did the S2 slice: PNG, JPEG and
+  MIME promoted to curated first-mention terms (tam-bud commit),
+  rules synced, first mentions linked on 31 pages (graphics,
+  clipboards, email, paths). Audit acronym gaps 1027 -> 956;
+  multiword still 662; remaining gaps are non-curated terms.
+  W21 did S3 hybrid batch 2b (Fred's "start it"): 79
+  single-document bibliography entries plus cites from the
+  remaining 44 spec-derived pages and secondary mentions. S3
+  reads 1083 missing; 349 of 1432 term pages now sourced, and
+  zero unsourced pages name a spec document. `make lint`, `make
+  corpus-check` (2,242 pages) and `make check-repo` pass, 0
+  broken links. S3 is done under the hybrid ruling.
 
   W19 did S3 hybrid batch 1 (Fred's ruling): general knowledge
   stays exempt and 51 spec-derived term pages cite their document's
@@ -40,26 +45,17 @@ STATE
 
 NEXT
 
-  1. P02 0.153.0 (S2 first-mention links). Start with
-     `bash tools/audit-glossary.sh`: its "most common plain
-     first mentions" lists give the batch order. The curated
-     term list is tam-bud `tools/first-mention-terms.tsv`;
-     each term's first prose mention on a content page must
-     link its glossary page (see corpus-authoring.md for the
-     in-citation form). Claim `knowledge/<area>` per batch,
-     run `make lint` on the touched pages, then a full
-     `make corpus-check`. 20-30 pages per commit.
-  2. P02 0.155.0 (S4 actionable tail): glossary pages for
+  1. P02 0.155.0 (S4 actionable tail): glossary pages for
      standard-designator tokens only (3GPP, GSMA, ITU-T,
      NIST SP, OSI, LAN); skip console output and key names.
      Re-run the audit for the current token list. New pages
      go in `glossary/<initial>/` with novice/learner/expert
      sections per `docs/templates/single.html`.
-  3. tam-bud/docs/corpus-authoring.md still names the retired .py tools
+  2. tam-bud/docs/corpus-authoring.md still names the retired .py tools
      (lint-corpus.py, build-index.py, search_tokens.py). Port the
      doc_refs drift check there, then fix what it reports.
-  4. Review commits on dev and push to origin/dev when Fred says so.
-  5. Run a live `make dev` session on real corpus edits when convenient.
+  3. Review commits on dev and push to origin/dev when Fred says so.
+  4. Run a live `make dev` session on real corpus edits when convenient.
 
 WAITING FOR FRED
 

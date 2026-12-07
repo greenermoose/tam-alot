@@ -1,0 +1,38 @@
+W23 S2 FIRST-MENTION LINKS FOR PNG, JPEG, MIME
+
+Date: 2026-12-07
+Tool: muse 1.4.25
+Model: Muse Spark
+Commits: f512dd9 (tam-bud); 54c8aa9, 68b7db6 (tam-alot)
+Continues: W22
+
+GUIDANCE
+
+  Fred: "Do the next work slice for tam-alot."
+  Fred: "go" (on the S2 slice plan)
+
+DONE
+
+  - S2 slice: lint was already green for the 15 curated terms,
+    so the slice promoted the top audit gaps instead: PNG, JPEG,
+    MIME (tam-bud f512dd9), synced rules, linked 31 pages.
+  - Batch A (54c8aa9): 24 desktop/graphics pages, 0.154.1
+    version set (0.153.0 slot superseded; series had passed
+    it). Batch B (68b7db6): clipboards, email, paths.
+  - Repairs: two nested anchors split per the cite precedent,
+    one cite-wrapped PNG, one hyphenated JPEG-compressed.
+  - Verified: make lint clean, corpus-check passes (2242
+    pages, 0 broken), check-repo green. Audit acronym gaps
+    1027 -> 956; multiword still 662. Nothing pushed.
+
+FAILED
+
+  - Nothing lost. A wrap script nested two anchors and one
+    cite link; all three fixed by hand before commit.
+
+HANDOFF
+
+  - Next is P02 0.155.0 (S4 standard-designator pages).
+    S2 still counts 956 acronym + 662 multiword gaps for
+    non-curated terms; promote the next audit tops the same
+    way. Push of dev is Fred's call.
