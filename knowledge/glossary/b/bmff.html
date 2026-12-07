@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html><head>
+<title>BMFF (Base Media File Format)</title>
+<meta name="topic" content="glossary-bmff">
+<meta name="summary" content="BMFF: ISO box-structured container format underlying HEIF, AVIF, and MP4 files.">
+<meta name="keywords" content="glossary-bmff, bmff, base media file format, box, container, heif, avif, iso 14496-12">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="glossary">
+<meta name="parent" content="glossary/b/index.html">
+<meta name="kind" content="glossary">
+<meta name="skills" content="">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A–Z</a> / <a href="glossary/b/index.html">Terms beginning with B</a> / BMFF (Base Media File Format)</p></nav>
+
+<p>The Base Media File Format (BMFF) is the ISO box-structured container that still-image formats such as HEIF and AVIF, and video files such as MP4, are built from: a file is a tree of typed boxes holding pixels, metadata, and the index that ties them together.</p>
+<section data-level="novice"><p>A photo file holds more than pixels: thumbnails, color information, and notes about the picture travel in the same file. BMFF is the shared lunchbox these formats pack into, with a labeled compartment (a box) for each part, so one parser design serves many formats. When a tool reports a BMFF box problem, it means the file's packaging is damaged, not necessarily its pictures.</p></section>
+<section data-level="learner"><p>Each box carries a four-letter type, a size, and a payload, and boxes nest: a top-level movie or meta box contains track, sample-table, and item boxes that describe where each encoded chunk sits. HEIF and AVIF reuse this machinery for still images, storing tiles, grids, thumbnails, and derived-image instructions as items alongside <a href="glossary/m/metadata.html">metadata</a> such as Exif and XMP. Because the container is shared, one repair or inspection technique (walking the box tree, checking sizes against the file length) transfers across formats, and one malformed box can hide an entire image even when the coded bytes are intact.</p><details class="q"><summary><i>A file has valid pixels but no viewer opens it. Where do you look first?</i></summary><p>The box tree: a truncated or mis-sized top-level box makes parsers reject the file before they ever reach the intact pixel data.</p></details></section>
+<section data-level="expert"><p>BMFF derives from ISO 14496-12, and the still-image profiles constrain it further: HEIF (ISO 23008-12) and AVIF build on the meta-box item model with image sequences, grids, and overlays expressed as derived images. The <cite data-ref="avif-spec">(<a href="bibliography/avif-spec.html">AVIF specification</a>)</cite> shows the pattern: brand signaling, mandatory item properties (including color information), and alpha or depth auxiliary images carried as additional items. Container-level tooling must validate box sizes against file bounds before dereferencing offsets, since crafted boxes are a classic fuzzer target; <a href="glossary/c/color-profile.html">color profiles</a>, <a href="glossary/c/codec.html">codec</a> configuration boxes, and <a href="glossary/f/file-container.html">container</a> extents each need independent bounds checks.</p></section>
+<p><a href="glossary/index.html">All glossary terms</a>; <a href="bibliography/index.html">reference sources</a>.</p>
+<h2>Sources</h2><ul><li><a href="bibliography/avif-spec.html">AVIF specification</a></li></ul>
+</body></html>

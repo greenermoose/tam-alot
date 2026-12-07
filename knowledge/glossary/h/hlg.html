@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html><head>
+<title>HLG (Hybrid Log-Gamma)</title>
+<meta name="topic" content="glossary-hlg">
+<meta name="summary" content="HLG: HDR transfer function that stays watchable on ordinary SDR screens without tone mapping.">
+<meta name="keywords" content="glossary-hlg, hlg, hybrid log-gamma, hdr, transfer function, gamma">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="glossary">
+<meta name="parent" content="glossary/h/index.html">
+<meta name="kind" content="glossary">
+<meta name="skills" content="">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A–Z</a> / <a href="glossary/h/index.html">Terms beginning with H</a> / HLG (Hybrid Log-Gamma)</p></nav>
+
+<p>Hybrid Log-Gamma (HLG) is a transfer function for <a href="glossary/h/hdr.html">HDR</a> video and stills that stays watchable on ordinary SDR screens: the same signal looks correct on both, with HDR displays unlocking the extra brightness.</p>
+<section data-level="novice"><p>Brightness in a file is stored as code values that a screen turns into light. HLG stores them so that an old screen shows a normal-looking picture while a new HDR screen shows brighter highlights from the same file. That backward compatibility is why broadcasters favor it: one broadcast serves both kinds of television without conversion.</p></section>
+<section data-level="learner"><p>HLG is a hybrid curve: the dark half follows the familiar SDR <a href="glossary/g/gamma.html">gamma</a> response, and the bright half follows a logarithmic curve that packs highlight detail into the remaining code values. Unlike <a href="glossary/p/pq.html">PQ</a>, it carries no absolute brightness numbers and no display metadata, so a screen renders it relative to its own peak. That simplicity costs precision: grading intent survives less exactly than with PQ plus metadata, and mixing HLG with SDR footage needs consistent color-space handling to avoid washed-out or oversaturated joins.</p><details class="q"><summary><i>Why would a broadcaster pick HLG over PQ?</i></summary><p>One signal plays acceptably on both SDR and HDR receivers with no tone mapping or metadata path, which suits live broadcast chains.</p></details></section>
+<section data-level="expert"><p>HLG is standardized with PQ in <cite data-ref="bt-2100">(<a href="bibliography/bt-2100.html">BT.2100</a>)</cite> for production and international exchange, paired with the BT.2020 wide <a href="glossary/c/color-space.html">color space</a>. The opto-electronic transfer function is scene-referred with a system gamma the display adjusts to its peak luminance and ambient surround; reference viewing conditions therefore matter more than with PQ's display-referred mapping. Conversion between HLG and PQ is defined ratiometrically around a diffuse-white anchor, but round trips clip super-white detail and shift saturated colors, so mezzanine archives should keep the graded master rather than a converted copy.</p></section>
+<p><a href="glossary/index.html">All glossary terms</a>; <a href="bibliography/index.html">reference sources</a>.</p>
+<h2>Sources</h2><ul><li><a href="bibliography/bt-2100.html">ITU-R BT.2100: HDR Production (PQ and HLG)</a></li></ul>
+</body></html>

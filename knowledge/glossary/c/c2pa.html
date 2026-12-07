@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html><head>
+<title>C2PA (Coalition for Content Provenance and Authenticity)</title>
+<meta name="topic" content="glossary-c2pa">
+<meta name="summary" content="C2PA: Industry coalition behind signed Content Credentials that record who made a media file and how it was edited.">
+<meta name="keywords" content="glossary-c2pa, c2pa, content credentials, provenance, manifest, xmp, metadata">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="glossary">
+<meta name="parent" content="glossary/c/index.html">
+<meta name="kind" content="glossary">
+<meta name="skills" content="">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A–Z</a> / <a href="glossary/c/index.html">Terms beginning with C</a> / C2PA (Coalition for Content Provenance and Authenticity)</p></nav>
+
+<p>The Coalition for Content Provenance and Authenticity (C2PA) publishes the open specification behind Content Credentials: signed, tamper-evident statements embedded in a media file that record who created it and how it was later edited.</p>
+<section data-level="novice"><p>Photos and videos are easy to edit and re-share, so knowing where a file came from matters. A C2PA manifest travels inside the file the way a signed label travels on a parcel: a viewer can check the signature and read the recorded history, such as the capturing device or the editor that exported it. A missing or broken manifest does not prove a file is fake; it only means nobody signed that history.</p></section>
+<section data-level="learner"><p>C2PA manifests live alongside the image data in common formats such as <a href="glossary/j/jpeg.html">JPEG</a> and <a href="glossary/p/png.html">PNG</a>. A manifest holds assertions (who captured or edited the file, with what tool) gathered into a claim that a signer, such as a camera maker or an editing application, signs. Verification checks the signature chain and whether the file still matches the signed bindings; an edit made by software that does not understand C2PA breaks the chain rather than extending it. C2PA manifests can reference or coexist with <a href="glossary/x/xmp.html">XMP</a> <a href="glossary/m/metadata.html">metadata</a>, but they are a separate signed provenance layer, not a replacement for descriptive metadata.</p><details class="q"><summary><i>Does a valid C2PA manifest prove a photo shows something real?</i></summary><p>No. It proves a particular signer made a particular claim about the file, and that the file still matches. A staged scene photographed honestly still signs cleanly.</p></details></section>
+<section data-level="expert"><p>The <cite data-ref="c2pa-spec">(<a href="bibliography/c2pa-spec.html">C2PA specification</a>)</cite> defines the manifest model: assertions about ingredients, edits, and capture; claims that bind those assertions with hard bindings (cryptographic hashes over byte ranges) or soft bindings (watermarks or fingerprints); and claim signatures over a trust list. Embedding rules differ per container, and a manifest store can hold several manifests, only some of which may verify. Because verification depends on the signer's certificate chain, provenance tooling must handle untrusted input carefully: parse manifests defensively and never treat a claim as a statement about real-world truth.</p></section>
+<p><a href="glossary/index.html">All glossary terms</a>; <a href="bibliography/index.html">reference sources</a>.</p>
+<h2>Sources</h2><ul><li><a href="bibliography/c2pa-spec.html">C2PA Technical Specification</a></li></ul>
+</body></html>

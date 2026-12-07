@@ -1,0 +1,52 @@
+W25 S4 ACTIONABLE TAIL: EIGHT DESIGNATOR PAGES
+
+Date: 2026-12-07
+Tool: muse 1.4.25
+Model: Muse Spark
+Commits: (this record rides with the 0.155.0 commit)
+Continues: W24
+
+GUIDANCE
+
+  Fred: "Do the next work slice for tam-alot."
+  Fred: "go" (on the S4 slice plan)
+
+DONE
+
+  - P02 M4 / 0.155.0: re-ran the audit (463 unresolved /
+    1143 occurrences, corpus grown since the 2026-12-02
+    audit), triaged the top-40 list, wrote 8 pages.
+  - New pages, all novice/learner/expert with quiz,
+    title `ACRONYM (Meaning)`, spec cites where one
+    exists: C2PA (c2pa-spec), SSIM (general knowledge,
+    no cite), CIPA (exif-spec), BMFF (avif-spec), HLG
+    (bt-2100), PQ (bt-2100), EXR (general knowledge,
+    no cite), PDF/A (pdf-spec).
+  - Index rows added where a per-letter index exists
+    (e/index.html EXR, h/index.html HLG); sibling
+    convention (parent meta only) covers the rest.
+  - Ruled out, no page: TS, SP, XL (fragments of 3GPP
+    TS / NIST SP / JPEG XL); T.81, ICC.1, RCC.16
+    (document-number fragments, cited via bibliography
+    jpeg-t81, icc-spec, gsma-rcc16 where named); all
+    other top-40 tokens are units, key names, voltages,
+    console output or boolean words.
+  - Audit now reads 455 unresolved; all 8 new terms
+    gone from the list; S1 still the same 7 allowlisted
+    bare titles. `make lint` clean on all touched pages.
+  - Version set to 0.155.0 (VERSION, knowledge/version,
+    ROADMAP row + current-version line).
+
+FAILED
+
+  - Nothing.
+
+HANDOFF
+
+  - Next: back-link the new terms from occurrence pages
+    (image-file-anatomy, metadata-and-privacy,
+    compression-and-quality, jpeg, jpeg-xl, raw-and-hdr,
+    heif-and-avif, tiff, convert-and-optimize, and the
+    hdr/color-space/gamma glossary pages), or fold that
+    into the next S2-style linking batch. Push of dev
+    remains Fred's call.

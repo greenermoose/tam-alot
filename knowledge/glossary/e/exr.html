@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html><head>
+<title>EXR (OpenEXR still-image format)</title>
+<meta name="topic" content="glossary-exr">
+<meta name="summary" content="EXR: OpenEXR half-float still-image format used for HDR photography, VFX, and 3D textures.">
+<meta name="keywords" content="glossary-exr, exr, openexr, half-float, hdr, textures">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="glossary">
+<meta name="parent" content="glossary/e/index.html">
+<meta name="kind" content="glossary">
+<meta name="skills" content="">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A–Z</a> / <a href="glossary/e/index.html">Terms beginning with E</a> / EXR (OpenEXR still-image format)</p></nav>
+
+<p>EXR is the usual shorthand for OpenEXR, an open still-image format that stores high-dynamic-range pixels, typically as half-float linear values, for photography finishing, visual effects, and 3D texturing.</p>
+<section data-level="novice"><p>Ordinary photos store brightness in 8 bits per channel, which clips very bright and very dark detail. An EXR file keeps far more range per pixel, so an editor can change the exposure after the fact and recover highlights that a <a href="glossary/j/jpeg.html">JPEG</a> would have thrown away. The price is size: the same picture takes much more disk than a delivery format.</p></section>
+<section data-level="learner"><p>EXR pixels are usually half-float linear light values rather than display-ready codes, which makes the format a working master rather than a sharing format: grade and composite in EXR, then export a JPEG, PNG, or AVIF for delivery. It supports multiple layers and channels in one file (depth, motion vectors, mattes), tiled and mipmapped storage for quick zoomed views, and lossless or lightly lossy compression per channel. Because the values are scene-linear, EXR files need an explicit view transform on display; opening one without color management shows a dark, flat image that is not broken, only unrendered.</p><details class="q"><summary><i>Should you publish EXR files on a photo-sharing site?</i></summary><p>No. Keep EXR as the editing master and export a delivery format; most viewers cannot display half-float linear data and the files are far larger than needed.</p></details></section>
+<section data-level="expert"><p>OpenEXR stores scanline or tiled images with per-channel types (half, float, uint), deep-data support for volumetric compositing, and multipart files that bundle views, layers, and versions. Texture pipelines favor its mipmapped tiling and fast partial reads; HDR photography finishing favors its 16-bit half range of over 30 stops. Tooling must handle untrusted EXR defensively: tile offsets, channel lists, and compression modes come from the file header, and a truncated data window must fail cleanly rather than overreading. Convert to EXR from raw sensor data before grading, never by upsampling an 8-bit delivery file.</p></section>
+<p><a href="glossary/index.html">All glossary terms</a>; <a href="bibliography/index.html">reference sources</a>.</p>
+</body></html>

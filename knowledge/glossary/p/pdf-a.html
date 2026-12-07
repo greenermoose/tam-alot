@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html><head>
+<title>PDF/A (PDF Archival profile)</title>
+<meta name="topic" content="glossary-pdf-a">
+<meta name="summary" content="PDF/A: Constrained archival profile of PDF that forbids external fonts, encryption, and other features that age badly.">
+<meta name="keywords" content="glossary-pdf-a, pdf/a, pdfa, archival, iso 19005">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="glossary">
+<meta name="parent" content="glossary/p/index.html">
+<meta name="kind" content="glossary">
+<meta name="skills" content="">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A–Z</a> / <a href="glossary/p/index.html">Terms beginning with P</a> / PDF/A (PDF Archival profile)</p></nav>
+
+<p>PDF/A is the archival profile of <a href="glossary/p/pdf.html">PDF</a>: a constrained subset (standardized as ISO 19005) that forbids features which age badly, such as external fonts, encryption, and audio or video embeddings, so the document still renders decades later.</p>
+<section data-level="novice"><p>A PDF can lean on its surroundings: fonts installed on your computer, links to web content, or encryption keys you hold. Those crutches break over time, which is bad for records meant to last. PDF/A bans them, requiring everything the document needs to be embedded inside it, so a future reader sees what you saw.</p></section>
+<section data-level="learner"><p>Exporting to PDF/A embeds all fonts, flattens transparency where the chosen conformance level requires it, and records color intent with embedded profiles instead of device-dependent guesses. Validation checks the result against the profile rules; a file that merely carries a PDF/A label without passing validation may still depend on forbidden features. Different conformance levels trade fidelity for strictness, and scanned archives additionally need a searchable text layer to remain useful. Plan the conversion before distribution: re-distilling an ordinary PDF into PDF/A late can substitute fonts and shift layout.</p><details class="q"><summary><i>Is an encrypted PDF automatically PDF/A compliant?</i></summary><p>No. Encryption is forbidden in PDF/A because a lost key makes the archive unreadable; the file must be decrypted before conversion.</p></details></section>
+<section data-level="expert"><p>PDF/A constrains the <cite data-ref="pdf-spec">(<a href="bibliography/pdf-spec.html">PDF specification</a>)</cite> base standard: ISO 19005 references ISO 32000 and then restricts it, with levels (a, b, u across the parts) governing tagged structure, Unicode mapping, and embedded-file allowances. PDF/A-4 aligns with PDF 2.0 and permits embedded files with PDF/A associations; earlier parts target PDF 1.x feature sets. Archival workflows validate with a conformance checker, keep the validation report with the record, and treat color as part of the preservation contract: often-unmanaged RGB archives should carry output-intent profiles so future rendering is deterministic.</p></section>
+<p><a href="glossary/index.html">All glossary terms</a>; <a href="bibliography/index.html">reference sources</a>.</p>
+<h2>Sources</h2><ul><li><a href="bibliography/pdf-spec.html">PDF specification (ISO 32000)</a></li></ul>
+</body></html>

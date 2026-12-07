@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html><head>
+<title>CIPA (Camera &amp; Imaging Products Association)</title>
+<meta name="topic" content="glossary-cipa">
+<meta name="summary" content="CIPA: Japanese industry group that maintains the Exif metadata standard used by digital cameras.">
+<meta name="keywords" content="glossary-cipa, cipa, exif, camera, metadata">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="glossary">
+<meta name="parent" content="glossary/c/index.html">
+<meta name="kind" content="glossary">
+<meta name="skills" content="">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A–Z</a> / <a href="glossary/c/index.html">Terms beginning with C</a> / CIPA (Camera &amp; Imaging Products Association)</p></nav>
+
+<p>The Camera &amp; Imaging Products Association (CIPA) is the Japanese industry group whose standards include Exif, the metadata format digital cameras use to record exposure, timestamps, and orientation inside image files.</p>
+<section data-level="novice"><p>When a camera saves a photo, it tucks a note inside the file recording the settings it used: shutter speed, aperture, date, and which way was up. CIPA is the industry club, mostly camera makers, that agrees on what that note looks like, so every viewer and editor reads the same fields the same way.</p></section>
+<section data-level="learner"><p>CIPA maintains the Exif specification alongside related camera standards, and camera firmware writes Exif blocks into <a href="glossary/j/jpeg.html">JPEG</a>, TIFF, and other still-image files. Viewers use the Exif orientation flag to rotate the picture, editors preserve or strip the block on export, and privacy workflows remove location fields before sharing. Because Exif is a camera-industry standard rather than a web one, fields that browsers and social sites care about, such as color intent and licensing, live in companion metadata instead.</p><details class="q"><summary><i>A photo displays upside down in one viewer but fine in another. Is the file corrupt?</i></summary><p>Probably not. One viewer honors the Exif orientation flag and the other ignores it; the pixels are intact either way.</p></details></section>
+<section data-level="expert"><p>The <cite data-ref="exif-spec">(<a href="bibliography/exif-spec.html">Exif specification</a>)</cite> defines the TIFF-based tag structure, the versioned tag registry (Exif 3.0 adds compressed and HDR-related tags), and the interoperability rules for thumbnail and makernote data. CIPA publishes alongside lens-mount, battery, and sensitivity (ISO) standards, so Exif tags reference a wider camera-standards family. Tooling must treat Exif as untrusted input: tag counts, offsets, and makernote blobs have a long history of parser bugs, and privacy scrubbing must cover GPS, serial-number, and thumbnail tags together.</p></section>
+<p><a href="glossary/index.html">All glossary terms</a>; <a href="bibliography/index.html">reference sources</a>.</p>
+<h2>Sources</h2><ul><li><a href="bibliography/exif-spec.html">Exif specification</a></li></ul>
+</body></html>

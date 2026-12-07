@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html><head>
+<title>SSIM (Structural Similarity Index Measure)</title>
+<meta name="topic" content="glossary-ssim">
+<meta name="summary" content="SSIM: Perceptual image-quality metric that compares structure, contrast, and brightness against a reference image.">
+<meta name="keywords" content="glossary-ssim, ssim, structural similarity, quality metric, compression">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="glossary">
+<meta name="parent" content="glossary/s/index.html">
+<meta name="kind" content="glossary">
+<meta name="skills" content="">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A–Z</a> / <a href="glossary/s/index.html">Terms beginning with S</a> / SSIM (Structural Similarity Index Measure)</p></nav>
+
+<p>The Structural Similarity Index Measure (SSIM) is a perceptual metric for image quality: given an original and a compressed copy, it scores how similar they look on a scale where 1.0 means identical.</p>
+<section data-level="novice"><p>File size alone says little about how a picture looks, and comparing two pictures by eye is slow. SSIM automates the comparison by scoring the compressed copy against the original, so a higher score means the compression damage is less visible. A score like 0.987 means the copy is very close to the original; a much lower score means visible damage.</p></section>
+<section data-level="learner"><p>Unlike a byte-by-byte difference, SSIM compares three things in small windows across the image: brightness, contrast, and structure, which approximates how human vision notices distortion. Converter and optimizer workflows use it to pick quality settings: encode at several qualities, keep the smallest file whose SSIM stays above a chosen threshold. The threshold depends on the use: thumbnails survive lower scores, while archival masters demand scores very close to 1.0. SSIM needs the original as a reference, so it cannot score a lone file the way a no-reference estimator tries to.</p><details class="q"><summary><i>Two exports have the same file size. Can their SSIM scores differ?</i></summary><p>Yes. Different encoders and settings spend the same bytes differently; SSIM measures the visible result, so the better-spent file scores higher.</p></details></section>
+<section data-level="expert"><p>SSIM is computed over local windows, typically 11x11 with a Gaussian weight, combining luminance, contrast, and structure terms with small stabilizing constants. It correlates better with perceived quality than peak signal-to-noise ratio on compression artifacts such as blocking and ringing, but it is still a structural proxy: it underweights color shifts, misses some chroma-subsampling damage, and saturates near 1.0 where modern metrics discriminate better. Measuring SSIM across re-encode generations shows the flattening of high frequencies characteristic of <a href="glossary/g/generation-loss.html">generation loss</a>. Report the window, the color channel handling, and whether the score is a mean over the frame when comparing results.</p></section>
+<p><a href="glossary/index.html">All glossary terms</a>; <a href="bibliography/index.html">reference sources</a>.</p>
+</body></html>

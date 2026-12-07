@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html><head>
+<title>PQ (Perceptual Quantizer)</title>
+<meta name="topic" content="glossary-pq">
+<meta name="summary" content="PQ: HDR transfer function mapping code values to absolute brightness up to 10,000 nits.">
+<meta name="keywords" content="glossary-pq, pq, perceptual quantizer, hdr, transfer function, st 2084">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="glossary">
+<meta name="parent" content="glossary/p/index.html">
+<meta name="kind" content="glossary">
+<meta name="skills" content="">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A–Z</a> / <a href="glossary/p/index.html">Terms beginning with P</a> / PQ (Perceptual Quantizer)</p></nav>
+
+<p>The Perceptual Quantizer (PQ) is the transfer function behind most HDR movies and photographs: it maps each stored code value to an absolute brightness, from true black up to 10,000 nits, following how keenly human vision notices each step.</p>
+<section data-level="novice"><p>A screen can only show the brightness the file asks for. PQ asks in absolute terms, so a highlight marked 1,000 nits looks the same on every display that can reach it, and dimmer displays compress the range down gracefully. It is the reason an HDR film's sun looks piercing while its shadows stay detailed on the same screen.</p></section>
+<section data-level="learner"><p>PQ (standardized as SMPTE ST 2084) is display-referred: the numbers describe light leaving the screen, not the scene the camera saw. Fine steps in the shadows match human sensitivity there, while the top of the range stretches to highlights no consumer display fully reaches yet. Because the mapping is absolute, playback needs to know the content's mastering brightness and the screen's limits; that metadata travels alongside the picture, and wrong or missing metadata is the usual cause of dull or blown-out HDR playback. <a href="glossary/h/hlg.html">HLG</a> is the relative alternative that skips metadata at the cost of precision.</p><details class="q"><summary><i>An HDR file plays too dark on one screen but fine on another. What differs?</i></summary><p>The tone mapping: the dark screen compresses PQ's absolute range to fit its lower peak, and its mapping choices, driven by content and display metadata, decide the result.</p></details></section>
+<section data-level="expert"><p>PQ is standardized with HLG in <cite data-ref="bt-2100">(<a href="bibliography/bt-2100.html">BT.2100</a>)</cite> against the BT.2020 wide <a href="glossary/c/color-space.html">color space</a>, with the electro-optical transfer function fixed and a reference peak of 10,000 cd/m². Mastering pairs PQ with static metadata (maximum content and frame-average light levels) or dynamic metadata that adjusts the mapping scene by scene. Converting PQ to SDR or <a href="glossary/g/gamma.html">gamma</a>-based pipelines requires a deliberate tone-map and gamut-map stage; naive clipping destroys the shadow detail PQ was designed to preserve, and <a href="glossary/h/hdr.html">HDR</a> stills embedded in SDR documents need explicit fallback rendering.</p></section>
+<p><a href="glossary/index.html">All glossary terms</a>; <a href="bibliography/index.html">reference sources</a>.</p>
+<h2>Sources</h2><ul><li><a href="bibliography/bt-2100.html">ITU-R BT.2100: HDR Production (PQ and HLG)</a></li></ul>
+</body></html>
