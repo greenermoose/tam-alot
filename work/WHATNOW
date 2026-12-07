@@ -3,12 +3,12 @@ WHATNOW
 What tam-alot is doing and what comes next. Read this first;
 revise it at the end of every session (work/README-work).
 
-Updated: 2026-12-07, with W33
+Updated: 2026-12-07, after Fred pushed dcb0d74
 
 STATE
 
-  Version 0.157.1 on dev, even with origin/dev (d5d7d49
-  and d83ee29 pushed after W32). W33 closed P02 and P03
+  Version 0.157.1 on dev, even with origin/dev (Fred
+  pushed dcb0d74). W33 closed P02 and P03
   on paper: P02 plan carries Status Done (0.157.1); P03
   recorded Done with the P04 delta (dev/exec.lua folded
   into tools/lib/proc.lua, 10 modules plus facade; the
