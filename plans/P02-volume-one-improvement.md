@@ -22,7 +22,7 @@ This plan addresses:
 2. **Fix S2** — Add first-mention glossary links for the curated terms across 370 affected pages.
 3. **Resolve S3** — Get a developer ruling on per-term bibliography sourcing; then either add sources or document the exemption.
 4. **Fix S4 (actionable tail)** — Add glossary pages for standard-designator acronyms (3GPP, GSMA, ITU-T, NIST SP, OSI, LAN, etc.).
-5. **Harden the checker** — Verify the `GLOSSARY-TITLE` and `FIRST-MENTION` rules in `tools/lint-corpus.lua` are complete and enforced by `make corpus-and-test` so future pages can't regress.
+5. **Harden the checker** — Verify the `GLOSSARY-TITLE` and `FIRST-MENTION` rules in tam-bud `tools/lint-corpus.lua` are complete and enforced by `make lint` and `make corpus-check` so future pages can't regress.
 6. **Extend tutorial coverage** — Finish any remaining incomplete tutorial pages; ensure every `kind="tutorial"` page has all three level sections with proper anatomy.
 
 ## Deliverables
@@ -63,11 +63,11 @@ This plan addresses:
 - Run `tools/audit-glossary.sh` to verify the unresolved count drops.
 
 ### M5: Harden the corpus checker
-- The `GLOSSARY-TITLE` rule (lines 717–733) and `FIRST-MENTION` rule (lines 735–773) already exist in `tools/lint-corpus.lua` in tam-bud.
-- Verify both rules run on all pages and fail the build on violations.
-- Ensure `make corpus-and-test` exercises both rules (they are already called from `Page:check()` at lines 538–539).
-- Document the rules in `docs/corpus-authoring.md` and `docs/corpus-audit.md`.
-- If any gaps are found (e.g., missing allowlist entries, incomplete first-mention term list), fix them in the same milestone.
+- The `GLOSSARY-TITLE` rule (`check_glossary_title`, line 734) and `FIRST-MENTION` rule (`check_first_mentions`, line 752) already exist in tam-bud `tools/lint-corpus.lua`, dispatched from `Page:check()` (lines 538–539). tam-alot runs the same engine through its vendored copy (`tools/vendor/lint-corpus/lint-corpus.lua`) plus the rules snapshot (`tools/lint/rules.json`); keep both in sync with `make lint-sync`.
+- Verify both rules run on all pages and fail the build on violations: `make lint` exits nonzero on any finding, and the assembled `make corpus-check` (tam-bud `assemble-corpus.lua --check` via `corpus_pipeline.lua`) collects `linter.check_page` findings into the same failure list as broken links and aborts with `CorpusError`. Both gates were proven with scratch violations in 0.156.0 (unlinked `PNG` first mention; bare-acronym glossary title).
+- Standalone fallback (no `../tam-bud` or no `tam` reader): `make corpus-check` assembles without `--check` and validates links only, so the rule gate there is `make lint` (also part of `make check`). This is the documented pairing, not a gap.
+- Document the rules in `docs/corpus-authoring.md` and `docs/corpus-audit.md` (done: both name `make lint` and `make corpus-check`).
+- If any gaps are found (e.g., missing allowlist entries, incomplete first-mention term list), fix them in the same milestone. None found in 0.156.0: `make lint-sync-check` reports current, `tools/glossary-title-allowlist.tsv` holds 32 rows and `tools/first-mention-terms.tsv` 18 curated terms.
 
 ### M6: Complete tutorial coverage
 - Inventory all pages with `kind="tutorial"` (or `how-to` used as tutorial).
@@ -77,7 +77,7 @@ This plan addresses:
   - Expert section: Reference tables, How it works, Advanced usage, Edge cases, Check yourself (open prompts), Sources & Improve it
 - Fill any missing blocks. Use `docs/templates/ladder.html` as the pattern.
 - Ensure every tutorial page declares `<meta name="skills">` mapping to the skills registry.
-- Run `make corpus-and-test`; verify `coverage.json` shows no anatomy/quiz gaps for tutorial pages.
+- Run `make corpus-check`; verify `coverage.json` shows no anatomy/quiz gaps for tutorial pages.
 
 ## Dependencies
 
@@ -98,7 +98,7 @@ This plan addresses:
 ## Verification
 
 Each milestone passes when:
-- `make corpus-and-test` reports zero findings for the relevant rules.
+- `make lint` and `make corpus-check` report zero findings for the relevant rules.
 - `tools/audit-glossary.sh` shows the target metric at zero (or decision recorded for S3).
 - `coverage.json` shows no anatomy/quiz gaps for tutorial pages (M6).
 - Fred accepts the build.

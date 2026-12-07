@@ -1,0 +1,60 @@
+W29 CHECKER HARDENING: P02 M5 PROVEN, CORPUS 0.156.0
+
+Date: 2026-12-07
+AI harness: Muse Code
+AI model: Muse Spark
+Continues: W28
+
+GUIDANCE
+
+  Fred: "go" (on the M5 checker-hardening plan)
+
+DONE
+
+  - Traced both rules end to end. GLOSSARY-TITLE is
+    check_glossary_title (tam-bud tools/lint-corpus.lua
+    line 734) and FIRST-MENTION is check_first_mentions
+    (line 752), both dispatched from Page:check()
+    (lines 538-539). tam-alot runs the same engine via
+    tools/vendor/lint-corpus plus tools/lint/rules.json;
+    `make lint-sync-check` reports current with tam-bud
+    f512dd9 (32 allowlist rows, 18 curated terms).
+  - Proved both gates fail the build. `make lint`
+    exits 1 on an unlinked PNG first mention (scratch
+    page, removed after). Assembled --check exits 1
+    with FIRST-MENTION on compositors.html plus one
+    scratch sentence (page restored byte-identical;
+    tree clean). Engine probes: bare-acronym title
+    fires GLOSSARY-TITLE; linked PNG passes clean.
+  - Standalone fallback (no ../tam-bud or no tam
+    reader): `make corpus-check` validates links only,
+    so the rule gate there is `make lint` (also part
+    of `make check`). Recorded in P02, not a gap.
+  - Corrected P02 M5 wording: old line numbers,
+    old engine path and `make corpus-and-test`
+    (retired) now read `make lint` plus
+    `make corpus-check`. Same one-word fix in M6 and
+    the Verification section. docs/corpus-authoring.md
+    and docs/corpus-audit.md already named the right
+    gates; old docs/plans/corpus notes still say
+    `make corpus-and-test` and were left as history.
+  - Version 0.156.0 (minor per P02: checker-rule
+    milestone): VERSION, knowledge/version, ROADMAP
+    Current-version line, progress line and M5 row.
+  - `make lint` clean, `make check` OK, full
+    `make corpus-check` passes (2250 pages,
+    0 broken links).
+
+FAILED
+
+  - Nothing. One scratch --only probe page tripped
+    unrelated metadata rules (topic slug, summary,
+    parent) before reaching lint; retried by editing
+    a real page copy and proved the lint failure.
+
+HANDOFF
+
+  - NEXT: M6 tutorial coverage (0.157.0), then push
+    of dev on Fred's word. Flag: no `kind="tutorial"`
+    page exists in knowledge/, so M6 needs a re-scope
+    before it starts.
