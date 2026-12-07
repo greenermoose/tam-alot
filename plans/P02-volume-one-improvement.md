@@ -51,10 +51,10 @@ This plan addresses:
 - Run `make corpus-and-test` to verify zero `FIRST-MENTION` findings.
 
 ### M3: Resolve bibliography sourcing (S3)
-- **Decision point for Fred:** Does every glossary term need a specific bibliography source, or does the "general Linux knowledge" exemption stand?
-- If sourced: add a `<section class="reference">` linking a bibliography entry (other than the index) to each of the 1193 unsourced term pages.
-- If exempt: amend `docs/corpus-authoring.md` "Where facts live" table and the sourcing rule to make the exemption explicit and testable.
-- Update the audit script's criterion to match the decision.
+- **Decided (Fred, hybrid):** general Linux knowledge stays exempt; every term page that names a specific standard or specification document (RFC number, ISO/IEC/IEEE/ITU designator, ECMA, T.81, NIST SP, ...) cites that document's bibliography entry with the `<cite data-ref>` pattern from `docs/corpus-authoring.md`. If the entry does not exist yet, create it first.
+- Scoped 2026-12-07: 162 unsourced pages name a specific document identifier (all in tam-alot); batch 1 covers the ~50 pages whose document already has a bibliography entry, batch 2 creates the missing entries and sources the rest.
+- If exempt: amend `docs/corpus-authoring.md` "Where facts live" table and the sourcing rule to make the exemption explicit and testable. (Done for the hybrid: sourcing rule amended, audit criterion updated.)
+- Update the audit script's criterion to match the decision. (Done.)
 
 ### M4: Add glossary pages for unresolved standard-designator acronyms (S4)
 - Priority tokens from the audit: 3GPP, GSMA, ITU-T, NIST SP, OSI, LAN, RCC, TS, I/O, SP, MB, GB, etc.

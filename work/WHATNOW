@@ -3,17 +3,22 @@ WHATNOW
 What tam-alot is doing now and what comes next. Read this first;
 revise it at the end of every session (work/README-work).
 
-Updated: 2026-12-07, with W18
+Updated: 2026-12-07, with W19
 
 STATE
 
-  Version 0.152.6 on dev. W18 closed the S1 bare-title tail: JPEG 2000
-  and JPEG XL are allowlisted as format names in tam-bud, the rules
-  are synced here, and `make lint` plus combined `make corpus-check`
-  (2,141 pages) pass. All 7 remaining bare titles are allowlisted
-  product/format names. A fresh audit reads S2 1027 acronym + 662
-  multiword first-mention gaps, S3 1252 unsourced term pages, S4 463
-  unresolved tokens, and 0 broken links out of 18920 instances.
+  Version 0.152.7 on dev. W19 did S3 hybrid batch 1 (Fred's ruling):
+  general knowledge stays exempt and 51 spec-derived term pages now
+  cite their document's bibliography entry. Sourcing rule, P02 M3 and
+  the audit criterion record the hybrid. `make lint`, `make
+  corpus-check` (2,141 pages) and `make check-repo` pass; audit reads
+  S3 1201 missing (was 1252), 0 broken links out of 18981 instances.
+
+  W18 closed the S1 bare-title tail: JPEG 2000 and JPEG XL are
+  allowlisted as format names in tam-bud, the rules are synced here.
+  All 7 remaining bare titles are allowlisted product/format names.
+  S2 still reads 1027 acronym + 662 multiword first-mention gaps
+  and S4 463 unresolved tokens.
 
   W17 fixed 17 <meta name="level"> defects (15 retired "advanced", 1
   retired "intermediate", 1 malformed tag in glossary/o/ora.html),
@@ -29,14 +34,21 @@ STATE
 
 NEXT
 
-  1. P02 0.153.0 (S2 first-mention links) in 20-30 page batches,
+  1. P02 0.154.0 batch 2 (S3 hybrid): create the missing
+     bibliography entries (IEEE 754/802, RFC 3986/9000/9112-9114,
+     FIPS 140/197/203-205, SP 800-107/132/185/208, BT.601/709/2020,
+     IEC 646/6429/15444/15948/18004/11889/7498, ISO 9660/18000,
+     ECMA-424) from single.html, then cite them from the 111
+     remaining spec-derived pages; bump to 0.154.0 with the new
+     pages. `make corpus-check` after each family.
+  2. P02 0.153.0 (S2 first-mention links) in 20-30 page batches,
      ordered by the audit's most-common lists; `make corpus-check`
      after each batch.
-  2. tam-bud/docs/corpus-authoring.md still names the retired .py tools
+  3. tam-bud/docs/corpus-authoring.md still names the retired .py tools
      (lint-corpus.py, build-index.py, search_tokens.py). Port the
      doc_refs drift check there, then fix what it reports.
-  3. Review commits on dev and push to origin/dev when Fred says so.
-  4. Run a live `make dev` session on real corpus edits when convenient.
+  4. Review commits on dev and push to origin/dev when Fred says so.
+  5. Run a live `make dev` session on real corpus edits when convenient.
 
 WAITING FOR FRED
 

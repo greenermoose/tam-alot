@@ -577,7 +577,7 @@ cat <<EOF
 | --- | --- | --- |
 | S1 | Low | ${bare_count} acronym-subject titles are bare; some are product names, some are initialisms that need an expansion |
 | S2 | Low | $(s acr_bad) acronym and $(s multi_bad) multiword first mentions do not link to their glossary page |
-| S3 | Low | $(bib missing) term pages have no specific bibliography source; current policy does not require one |
+| S3 | Low | $(bib missing) term pages have no specific bibliography source; spec-derived pages must cite (hybrid), general knowledge is exempt |
 | S4 | Low | ${unresolved_total} unresolved acronym tokens; console output and key names are expected, technical acronyms are the actionable tail |
 
 Method: a page's prose excludes navigation, code, sample output and file
@@ -628,8 +628,10 @@ Most common plain first mentions, terms: ${plain_multi:-none}.
 | Term pages with a Sources heading | ${sources_heading} |
 
 A page counts as sourced when it links a bibliography entry other than the
-index, or a bibliography entry links back to it. This criterion is stricter
-than docs/corpus-authoring.md, which exempts general Linux knowledge.
+index, or a bibliography entry links back to it. Per docs/corpus-authoring.md,
+general Linux knowledge is exempt; a page that names a specific standard or
+specification document must cite that document's bibliography entry, so the
+unsourced count is only actionable for the spec-derived subset.
 
 ## 4. Glossary coverage for acronyms
 
@@ -664,9 +666,10 @@ the assembled corpus.
 2. Fix the initialism titles that lack an expansion.
 3. Add glossary pages for the standard-designator acronyms first (3GPP, GSMA,
    ITU-T, NIST SP, OSI, LAN and similar).
-4. Decide whether every glossary term must carry a bibliography source. The
-   current authoring policy exempts general Linux knowledge, so S3 needs
-   that decision before it can be fixed.
+4. Source the spec-derived subset (Fred's hybrid ruling, P02 M3):
+   general Linux knowledge is exempt, and every term page that names a
+   specific standard or specification document cites that document's
+   bibliography entry.
 
 An audit is advisory and never gates a Tamlinux candidate.
 

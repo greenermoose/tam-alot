@@ -1,0 +1,55 @@
+W19 S3 HYBRID BATCH 1
+
+Date: 2026-12-07
+Tool: muse 1.4.25
+Model: Muse Spark
+Commits: (this session, tam-alot)
+
+PROMPT
+
+  Fred: "Explain the ruling you need from me on S3. What are my
+  choices and what are the pros and cons of each choice?"
+
+  Fred: "hybrid"
+
+WORK
+
+  - Scoped the hybrid: 162 unsourced term pages name a specific
+    document identifier (all in tam-alot, none in tam-bud); 886
+    unsourced pages name none and stay exempt. Tight criterion is
+    a named RFC/SP/TS/T./BT./ISO/IEC/IEEE/FIPS/ECMA designator.
+  - Amended docs/corpus-authoring.md sourcing rule: a page naming
+    a specific standard or spec document cites its bibliography
+    entry with the cite pattern, creating the entry first when
+    missing. Recorded the hybrid in P02 M3.
+  - Updated tools/audit-glossary.sh: S3 note and finding line now
+    say spec-derived pages must cite and general knowledge is
+    exempt; suggestion 4 records the ruling.
+  - Batch 1: added cite references to the 51 pages whose document
+    already has a bibliography entry (ECMA-48 family x21, ECMA-262
+    x2, ISO/IEC 9899 family x8, RFC 8446 x4, FIPS 180-4/202, RFC
+    1951, RFC 5321, RFC 5869, RFC 8200, RFC 6762/6763, RFC 5280,
+    RFC 4251, ISO 8859-1, ISO 10646, ISO 32000, ISO 21031, T.81
+    via jpeg pages already sourced). Glossary-link-first form
+    kept where prose already linked the term.
+  - Bumped 0.152.6 -> 0.152.7 (patch: link fixes, no new pages).
+
+VERIFICATION
+
+  - make lint: clean (includes all 51 edited pages)
+  - make corpus-check: 2141 pages, 51 re-rendered, guide tests
+    passed (builder validates citation IDs and bib links)
+  - make check-repo: passed (version files agree, lint current)
+  - audit recount: S3 1252 -> 1201 missing; link integrity 18981
+    instances, 0 broken
+  - all 51 batch-1 pages individually confirmed sourced
+
+HANDOFF
+
+  - Batch 2 (for 0.154.0): 111 pages name documents with no
+    bibliography entry yet (IEEE 754/802, RFC 3986/9000/9112-9114,
+    FIPS 140/197/203-205, SP 800-107/132/185/208, BT.601/709/2020,
+    IEC 646/6429/15444/15948/18004/11889/7498, ISO 9660/18000,
+    ECMA-424, T.81-adjacent pages already covered). Create the
+    missing entries from single.html, then cite them.
+  - Nothing pushed; dev push is Fred's call.

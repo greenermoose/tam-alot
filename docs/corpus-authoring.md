@@ -41,6 +41,12 @@ to confirm it quickly.
   rejected, and why.
 - **General Linux knowledge needs no source,** such as what a TTY or a display
   manager is. Do not present it as a Tamlinux choice.
+- **A page that names a specific standard or specification document cites
+  it.** When prose names an RFC number, an ISO, IEC, IEEE or ITU designator,
+  or another spec (ECMA-48, T.81, NIST SP 800-88, ...), wrap the mention in
+  a `<cite data-ref>` naming the bibliography entry's section id, with the
+  exact entry link on the document number. If no bibliography entry exists
+  for the document yet, create one first; general knowledge stays exempt.
 - **Anything not built yet is marked planned.** If a command's own help lists
   a verb under "Planned", the page says planned too. The same applies to the
   target base system and a future compositor.
