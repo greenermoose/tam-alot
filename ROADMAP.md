@@ -3,7 +3,7 @@
 Tam-alot owns Volume 1 of the offline Tamlinux Guide.
 
 - **Current version:** `0.157.1` (branch `dev`)
-- **Progress:** Volume 1 established; tutorial page completion in development; C17 correction done; S1 allowlisted; S3 hybrid complete; S4 actionable tail done; M5 checker hardening done; M6 batches 1 and 2 done.
+- **Progress:** Volume 1 established; C17 correction done; S1 allowlisted; S3 hybrid complete; S4 actionable tail done; M5 checker hardening done; M6 batches 1 and 2 done; all P02 milestones M1–M6 done, P02 in closeout.
 - **Versioning:** VERSION continues the corpus version series.
 
 ## Phase summary
@@ -11,8 +11,8 @@ Tam-alot owns Volume 1 of the offline Tamlinux Guide.
 | Phase | Versions | Goal | Plan | Status |
 | --- | --- | --- | --- | --- |
 | PH01 | 0.151.0 | Establish Volume 1 | [P01-volume-one.md](plans/P01-volume-one.md) | **Done** |
-| PH02 | 0.149.x–0.150.x | Complete tutorial pages | (this phase) | In progress |
-| PH03 | 0.152.x–0.157.x | Improve Volume 1 quality and coverage | [P02-volume-one-improvement.md](plans/P02-volume-one-improvement.md) | Not started |
+| PH02 | 0.149.x–0.150.x | Complete tutorial pages | (this phase) | **Done** |
+| PH03 | 0.152.x–0.157.x | Improve Volume 1 quality and coverage | [P02-volume-one-improvement.md](plans/P02-volume-one-improvement.md) | **Done** |
 
 ## Phases and milestones
 
@@ -28,7 +28,7 @@ Tam-alot owns Volume 1 of the offline Tamlinux Guide.
 | --- | --- | --- |
 | 0.149.0 | Finish 5 incomplete tutorial pages (scheduling, virtual-memory, persistence, ip-dns, c-fluency) | **Done** |
 | 0.150.0 | Fix C11→C17 references in c-fluency page | **Done** (2026-12-07): page reads C17 throughout, zero C11 references remain |
-| 0.150.x | Address corpus audit findings (glossary titles, first-mention links, bibliography sourcing, unresolved acronyms) | Planned |
+| 0.150.x | Address corpus audit findings (glossary titles, first-mention links, bibliography sourcing, unresolved acronyms) | **Done** (2026-12-07): addressed as S1–S4 across 0.152.0–0.156.0; see PH03 milestones |
 
 ### Phase PH03: Improve Volume 1 quality and coverage (0.152.x–0.157.x) — [P02-volume-one-improvement.md](plans/P02-volume-one-improvement.md)
 
