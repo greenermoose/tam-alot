@@ -3,9 +3,20 @@ WHATNOW
 What tam-alot is doing and what comes next. Read this first;
 revise it at the end of every session (work/README-work).
 
-Updated: 2026-12-07, with W29
+Updated: 2026-12-07, with W30
 
 STATE
+
+  Version 0.157.0 on dev. W30 did P02 M6 batch 1:
+  re-scoped M6 (155 tutorial and 53 how-to pages exist;
+  warnings read 0; real gap is the worked-example
+  device) and converted 5 static transcripts to
+  interactive sandboxes (systems trio, ip-and-dns,
+  c-fluency). Batch 2 (13 pages) and the lifecycle
+  exemption are ruled in P02. Closed 0.150.0 by
+  verification: c-fluency reads C17, zero C11 left.
+  `make lint`, `make check` and full `make corpus-check`
+  (2250 pages) pass.
 
   Version 0.156.0 on dev. W29 did P02 M5 checker
   hardening: GLOSSARY-TITLE (check_glossary_title,
@@ -91,9 +102,10 @@ STATE
 
 NEXT
 
-  1. P02 M6 tutorial coverage (0.157.0): re-scope
-     first, no `kind="tutorial"` page exists in
-     knowledge/; see P02 M6 and W29.
+  1. P02 M6 batch 2 (next slice): convert 13 pages to
+     interactive sandboxes (switching,
+     modular-arithmetic, practice, 10
+     media-sanitization); see P02 M6 ruling in W30.
   2. Review commits on dev and push to origin/dev when
      Fred says so.
   3. Run a live `make dev` session on real corpus edits
@@ -131,6 +143,11 @@ WATCH OUT
   - Standalone `make corpus-check` (no BUD/reader)
     checks links only; the rule gate there is
     `make lint` (W29).
+  - The anatomy gate matches magic words, not real
+    sandboxes: a static transcript under a "Worked
+    example" heading passes with zero warnings. Judge
+    worked examples against corpus-pedagogy D225, not
+    against the warning count (W30).
   - New bibliography entries need no
     bibliography/index.html rows (established precedent);
     keep each entry's section id equal to its file name.

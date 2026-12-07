@@ -35,8 +35,30 @@
 <h2>Observe scheduling</h2>
 <p><strong>Goal:</strong> you will be able to list runnable processes and explain a context switch.</p>
 <h3>Worked example</h3>
-<pre data-risk="read-only">ps -eo pid,stat,comm | head</pre>
-<p>This shows process state and command.</p>
+<tam-sandbox
+  title="Worked example: find the sleeping processes"
+  prompt="alex@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="plain"
+  goal="Show the sleeping processes in the sample process list">
+  <tam-fs>
+<dir name="/home/alex">
+  <file name="procs.txt" size="190">sample process list (teaching sample)
+  PID STAT COMMAND
+    1 Ss   init
+  412 S    sleep 60
+  413 S    sleep 60
+  520 R+   ps</file>
+</dir>
+  </tam-fs>
+  <tam-cmd match="cat procs.txt" hint="This sample stands in for ps output on your machine."><out>sample process list (teaching sample)</out><out>  PID STAT COMMAND</out><out>    1 Ss   init</out><out>  412 S    sleep 60</out><out>  413 S    sleep 60</out><out>  520 R+   ps</out></tam-cmd>
+  <tam-cmd match="grep S procs.txt" goal="true" hint="S marks a sleeping process; R marks a running one."><out>  PID STAT COMMAND</out><out>    1 Ss   init</out><out>  412 S    sleep 60</out><out>  413 S    sleep 60</out></tam-cmd>
+  <tam-init>Try: cat procs.txt, then grep S procs.txt</tam-init>
+  <tam-hint after="1">The sample file stands in for ps output; it is not a reading from your machine.</tam-hint>
+  <tam-hint after="2">A sleeping process shows S in STAT; the running ps itself shows R.</tam-hint>
+  <tam-fallback>Try cat procs.txt or grep S procs.txt (or type help).</tam-fallback>
+</tam-sandbox>
+<p>The sample stands in for <code>ps -eo pid,stat,comm</code> output from your own machine.</p>
 <h3>Try it</h3>
 <pre data-risk="scratch">mkdir -p /tmp/scratchpad && cd /tmp/scratchpad && (sleep 1 &amp; sleep 1 &amp; wait)</pre>
 <h3>If it goes wrong</h3>

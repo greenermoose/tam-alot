@@ -35,7 +35,31 @@
 <h2>Inspect network state</h2>
 <p><strong>Goal:</strong> you will be able to show your IP, route and DNS resolution.</p>
 <h3>Worked example</h3>
-<pre data-risk="read-only">ip addr show; ip route; getent hosts example.com</pre>
+<tam-sandbox
+  title="Worked example: read the route to the internet"
+  prompt="alex@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="plain"
+  goal="Show the default route and the next hop">
+  <tam-fs>
+<dir name="/home/alex">
+  <file name="route.txt" size="150">sample routing table (teaching sample)
+default via 192.168.1.1 dev eth0
+192.168.1.0/24 dev eth0 scope link</file>
+  <file name="addr.txt" size="150">sample addresses (teaching sample)
+2: eth0: mtu 1500 state UP
+    inet 192.168.1.20/24 scope global eth0</file>
+</dir>
+  </tam-fs>
+  <tam-cmd match="cat route.txt" hint="Read the routing table first."><out>sample routing table (teaching sample)</out><out>default via 192.168.1.1 dev eth0</out><out>192.168.1.0/24 dev eth0 scope link</out></tam-cmd>
+  <tam-cmd match="grep via route.txt" goal="true" hint="The address after via is the next hop."><out>default via 192.168.1.1 dev eth0</out></tam-cmd>
+  <tam-cmd match="cat addr.txt" hint="Match the interface address against the route."><out>sample addresses (teaching sample)</out><out>2: eth0: mtu 1500 state UP</out><out>    inet 192.168.1.20/24 scope global eth0</out></tam-cmd>
+  <tam-init>Try: cat route.txt, then grep via route.txt</tam-init>
+  <tam-hint after="1">The samples stand in for ip route and ip addr output; they are not readings from your machine.</tam-hint>
+  <tam-hint after="2">Traffic outside 192.168.1.0/24 leaves through 192.168.1.1.</tam-hint>
+  <tam-fallback>Try cat route.txt, grep via route.txt, or cat addr.txt (or type help).</tam-fallback>
+</tam-sandbox>
+<p>The samples stand in for <code>ip route</code> and <code>ip addr show</code> output from your own machine.</p>
 <h3>Try it</h3>
 <p>Find an address on your active interface and the default route in the output. Resolve a host name and identify which command supplied each piece of evidence.</p>
 <h3>If it goes wrong</h3>

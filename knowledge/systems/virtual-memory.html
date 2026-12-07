@@ -35,8 +35,29 @@
 <h2>Work with virtual memory</h2>
 <p><strong>Goal:</strong> you will be able to inspect a process's memory map and explain a page fault.</p>
 <h3>Worked example</h3>
-<pre data-risk="read-only">cat /proc/self/maps | head</pre>
-<p>This lists mapped regions for the current process.</p>
+<tam-sandbox
+  title="Worked example: find the heap mapping"
+  prompt="alex@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="plain"
+  goal="Show the heap mapping in the sample memory map">
+  <tam-fs>
+<dir name="/home/alex">
+  <file name="maps.txt" size="260">sample memory map (teaching sample)
+55a1b2c000-55a1b2e000 r--p 00000000 08:01 1234 /usr/bin/cat
+55a1b2e000-55a1b30000 r-xp 00002000 08:01 1234 /usr/bin/cat
+55a1b30000-55a1b31000 rw-p 00000000 00:00 0
+7f3a9c000000-7f3a9c021000 rw-p 00000000 00:00 0 [heap]</file>
+</dir>
+  </tam-fs>
+  <tam-cmd match="cat maps.txt" hint="This sample stands in for /proc/self/maps on your machine."><out>sample memory map (teaching sample)</out><out>55a1b2c000-55a1b2e000 r--p 00000000 08:01 1234 /usr/bin/cat</out><out>55a1b2e000-55a1b30000 r-xp 00002000 08:01 1234 /usr/bin/cat</out><out>55a1b30000-55a1b31000 rw-p 00000000 00:00 0</out><out>7f3a9c000000-7f3a9c021000 rw-p 00000000 00:00 0 [heap]</out></tam-cmd>
+  <tam-cmd match="grep heap maps.txt" goal="true" hint="The [heap] row is anonymous read-write memory."><out>7f3a9c000000-7f3a9c021000 rw-p 00000000 00:00 0 [heap]</out></tam-cmd>
+  <tam-init>Try: cat maps.txt, then grep heap maps.txt</tam-init>
+  <tam-hint after="1">The sample file stands in for /proc/self/maps; it is not a reading from your machine.</tam-hint>
+  <tam-hint after="2">Anonymous rw-p rows with no file path are process memory, not program text.</tam-hint>
+  <tam-fallback>Try cat maps.txt or grep heap maps.txt (or type help).</tam-fallback>
+</tam-sandbox>
+<p>The sample stands in for <code>cat /proc/self/maps</code> output from your own machine.</p>
 <h3>Try it</h3>
 <pre data-risk="scratch">mkdir -p /tmp/scratchpad && cd /tmp/scratchpad && python3 -c "a=[0]*1000000; print(len(a))"</pre>
 <h3>If it goes wrong</h3>

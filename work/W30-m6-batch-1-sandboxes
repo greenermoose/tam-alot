@@ -1,0 +1,53 @@
+W30 M6 BATCH 1: FIVE SANDBOXES, CORPUS 0.157.0
+
+Date: 2026-12-07
+AI harness: Muse Code
+AI model: Muse Spark
+Continues: W29
+
+GUIDANCE
+
+  Fred: "go" (on the M6 tutorial-coverage plan)
+
+DONE
+
+  - Re-scoped M6 against builder evidence. The premise
+    that no kind="tutorial" page exists is wrong: 155
+    tutorial and 53 how-to pages exist, all with
+    novice/learner/expert sections, skills meta and
+    quizzes, and coverage.json warnings read 0 over the
+    assembled 2250-page corpus. The real gap is the
+    worked-example device: 24 tutorial pages use a
+    static <pre> transcript where corpus-pedagogy (D225)
+    wants an interactive <tam-sandbox>. Ruling recorded
+    in P02 M6: batch 1 done here, batch 2 listed, and
+    the 6 hardware/lifecycle pages exempt as busywork.
+  - Converted batch 1 (5 pages) from <pre> transcripts
+    to <tam-sandbox> with goal, hints and fallback, and
+    samples labeled honestly: the systems trio
+    (scheduling, virtual memory, persistence),
+    networking/ip-and-dns and programming/c-fluency.
+    Try-it, If-it-goes-wrong and quiz blocks untouched.
+  - Closed 0.150.0 by verification: c-fluency reads C17
+    throughout with zero C11 references; ROADMAP row is
+    Done.
+  - Version 0.157.0 (minor per P02: M6 milestone):
+    VERSION, knowledge/version, ROADMAP Current-version,
+    progress and M6 rows.
+  - Drove out the last retired make corpus-and-test
+    lines in the live P02 rows (M5, M1, M2); they now
+    read make lint plus make corpus-check.
+  - make lint clean on the 5 pages, make check OK, full
+    make corpus-check passes (2250 pages, 0 broken
+    links).
+
+FAILED
+
+  - Nothing.
+
+HANDOFF
+
+  - NEXT: M6 batch 2 (13 pages: switching,
+    modular-arithmetic, practice, 10
+    media-sanitization), then push of dev on Fred's
+    word.

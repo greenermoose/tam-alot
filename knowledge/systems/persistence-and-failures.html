@@ -35,7 +35,29 @@
 <h2>Observe persistence</h2>
 <p><strong>Goal:</strong> you will be able to explain fsync and name one recovery step.</p>
 <h3>Worked example</h3>
-<pre data-risk="read-only">sync && echo flushed</pre>
+<tam-sandbox
+  title="Worked example: find the step that makes the rename durable"
+  prompt="alex@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="plain"
+  goal="Show the two sync steps in the sample save sequence">
+  <tam-fs>
+<dir name="/home/alex">
+  <file name="save.log" size="200">sample save sequence (teaching sample)
+step 1: write note.txt.tmp
+step 2: sync note.txt.tmp
+step 3: rename note.txt.tmp over note.txt
+step 4: sync the directory</file>
+</dir>
+  </tam-fs>
+  <tam-cmd match="cat save.log" hint="Read the four steps in order."><out>sample save sequence (teaching sample)</out><out>step 1: write note.txt.tmp</out><out>step 2: sync note.txt.tmp</out><out>step 3: rename note.txt.tmp over note.txt</out><out>step 4: sync the directory</out></tam-cmd>
+  <tam-cmd match="grep sync save.log" goal="true" hint="Two syncs appear: the file sync and the directory sync."><out>step 2: sync note.txt.tmp</out><out>step 4: sync the directory</out></tam-cmd>
+  <tam-init>Try: cat save.log, then grep sync save.log</tam-init>
+  <tam-hint after="1">The sample log stands in for an editor saving a file; it is not a run on your machine.</tam-hint>
+  <tam-hint after="2">The file sync covers data; only the directory sync makes the new name durable.</tam-hint>
+  <tam-fallback>Try cat save.log or grep sync save.log (or type help).</tam-fallback>
+</tam-sandbox>
+<p>The sample stands in for an editor saving a file with a temporary file, a sync, a rename, and a directory sync.</p>
 <h3>Try it</h3>
 <p>Trace a save that writes a temporary file, syncs it, renames it over the old file, and syncs the directory. Mark the step that makes the name change durable.</p>
 <h3>If it goes wrong</h3>

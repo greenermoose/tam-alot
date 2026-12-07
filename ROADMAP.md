@@ -2,8 +2,8 @@
 
 Tam-alot owns Volume 1 of the offline Tamlinux Guide.
 
-- **Current version:** `0.156.0` (branch `dev`)
-- **Progress:** Volume 1 established; tutorial page completion in development; C17 correction in progress; S1 allowlisted; S3 hybrid complete; S4 actionable tail done; M5 checker hardening done.
+- **Current version:** `0.157.0` (branch `dev`)
+- **Progress:** Volume 1 established; tutorial page completion in development; C17 correction done; S1 allowlisted; S3 hybrid complete; S4 actionable tail done; M5 checker hardening done; M6 batch 1 done.
 - **Versioning:** VERSION continues the corpus version series.
 
 ## Phase summary
@@ -27,7 +27,7 @@ Tam-alot owns Volume 1 of the offline Tamlinux Guide.
 | Version | Milestone | Status |
 | --- | --- | --- |
 | 0.149.0 | Finish 5 incomplete tutorial pages (scheduling, virtual-memory, persistence, ip-dns, c-fluency) | **Done** |
-| 0.150.0 | Fix C11→C17 references in c-fluency page | In progress |
+| 0.150.0 | Fix C11→C17 references in c-fluency page | **Done** (2026-12-07): page reads C17 throughout, zero C11 references remain |
 | 0.150.x | Address corpus audit findings (glossary titles, first-mention links, bibliography sourcing, unresolved acronyms) | Planned |
 
 ### Phase PH03: Improve Volume 1 quality and coverage (0.152.x–0.157.x) — [P02-volume-one-improvement.md](plans/P02-volume-one-improvement.md)
@@ -48,7 +48,7 @@ Tam-alot owns Volume 1 of the offline Tamlinux Guide.
 | 0.152.7 | S3 hybrid batch 1: 51 spec-derived pages cite existing bibliography entries; policy and audit criterion updated | **Done** (2026-12-07) |
 | 0.152.8 | S3 hybrid batch 2a: 22 family bibliography entries (IEEE, BT, IEC/ISO, NIST, RFC) plus cites; 72 more pages sourced | **Done** (2026-12-07) |
 | 0.154.0 | S3 hybrid batch 2b: 79 single-RFC/standard bibliography entries plus cites; zero spec-derived pages unsourced | **Done** (2026-12-07) |
-| 0.157.0 | Complete tutorial coverage: all tutorial pages have full novice/learner/expert anatomy | Not started |
+| 0.157.0 | Complete tutorial coverage: all tutorial pages have full novice/learner/expert anatomy | In progress (batch 1 done 2026-12-07: 5 interactive sandboxes; batch 2 and lifecycle exemption recorded in P02) |
 | 0.152.4 | GNOME  (GNU Network Object Model Environment) | **Done** (2026-12-06) |
 | 0.152.5 | Wordsmithed the tam-atom glossary page | **Done** (2026-12-06) |
 | 0.152.6 | Allowlist JPEG 2000 and JPEG XL as format names; all 7 remaining bare titles allowlisted | **Done** (2026-12-07) |

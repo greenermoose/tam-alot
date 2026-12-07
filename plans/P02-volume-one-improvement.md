@@ -33,7 +33,7 @@ This plan addresses:
 | M2 | 0.154.1 | S2 fixed; curated first-mention links present on all 370 pages |
 | M3 | 0.154.0 | S3 decision recorded; if sourced, pages updated; if exempt, policy amended in corpus-authoring.md |
 | M4 | 0.155.0 | S4 actionable tail resolved; new glossary pages for standard-designator acronyms added |
-| M5 | 0.156.0 | Checker hardened: `GLOSSARY-TITLE` and `FIRST-MENTION` rules enforced in `make corpus-and-test` |
+| M5 | 0.156.0 | Checker hardened: `GLOSSARY-TITLE` and `FIRST-MENTION` rules enforced in `make lint` and `make corpus-check` |
 | M6 | 0.157.0 | Tutorial coverage complete; every tutorial page has novice/learner/expert sections with proper anatomy (Goals, Sandbox, Check yourself, etc.) |
 
 ## Work breakdown
@@ -42,13 +42,13 @@ This plan addresses:
 - For each of the 65 bare titles in the audit list:
   - If it's an initialism (RSA, SHA-256, EWMH, etc.), rename the page to `ACRONYM (Meaning)` and update all links.
   - If it's a product/format/standard name (BLAKE2, QUIC, QWERTY, etc.), add it to `tools/glossary-title-allowlist.tsv` in tam-bud.
-- Run `make corpus-and-test` to verify zero `GLOSSARY-TITLE` findings.
+- Run `make lint` and `make corpus-check` to verify zero `GLOSSARY-TITLE` findings.
 
 ### M2: Fix first-mention glossary links (S2)
 - Use the audit's "Most common plain first mentions" lists as priority order.
 - For each curated term in `tools/first-mention-terms.tsv`, ensure its first prose occurrence on every content page links to its glossary page.
 - Where the first mention sits inside another link, wrap the term in its own glossary link and keep the original link on the spec number (see corpus-authoring.md example).
-- Run `make corpus-and-test` to verify zero `FIRST-MENTION` findings.
+- Run `make lint` and `make corpus-check` to verify zero `FIRST-MENTION` findings.
 
 ### M3: Resolve bibliography sourcing (S3)
 - **Decided (Fred, hybrid) and done in 0.152.7-0.154.0:** general Linux knowledge stays exempt; every term page that names a specific standard or specification document (RFC number, ISO/IEC/IEEE/ITU designator, ECMA, T.81, NIST SP, ...) cites that document's bibliography entry with the `<cite data-ref>` pattern from `docs/corpus-authoring.md`. Batch 1 covered the 51 pages with existing entries; batch 2a added 22 family entries; batch 2b added 79 single-document entries. Audit S3 reads 1083 missing (was 1252) with zero remaining unsourced pages naming a spec document.
@@ -78,6 +78,29 @@ This plan addresses:
 - Fill any missing blocks. Use `docs/templates/ladder.html` as the pattern.
 - Ensure every tutorial page declares `<meta name="skills">` mapping to the skills registry.
 - Run `make corpus-check`; verify `coverage.json` shows no anatomy/quiz gaps for tutorial pages.
+
+Re-scoped 2026-12-07 (W30): the premise that no `kind="tutorial"` page
+exists is wrong — 155 tutorial and 53 how-to pages exist, all with
+novice/learner/expert sections, skills meta and quizzes, and
+`coverage.json` warnings read 0 over the assembled 2250-page corpus. The
+remaining M6 gap is the worked-example device: 24 tutorial pages use a
+static `<pre>` transcript where `corpus-pedagogy.md` (D225) wants an
+interactive `<tam-sandbox>` with goal, hints and fallback.
+
+- Batch 1 (done in 0.157.0): the systems trio
+  (`systems/scheduling-and-concurrency`, `systems/virtual-memory`,
+  `systems/persistence-and-failures`), `networking/ip-and-dns` and
+  `programming/c-fluency`.
+- Batch 2 (next slice): `hardware/switching`,
+  `security/modular-arithmetic`, `research/practice` and the 10
+  media-sanitization pages. Their procedure and decision flows suit a
+  sandbox that teaches a decision (match method to media, sequence a
+  job) against sample files; scripted rules cover tools the sandbox
+  cannot simulate, labeled as samples.
+- Exempt (busywork ruling): the 6 `hardware/lifecycle` pages are
+  physical-world topics with no computer decision to simulate. A
+  sandbox there would be false or busywork, so their prose and list
+  worked examples stand and the builder gates already pass.
 
 ## Dependencies
 
