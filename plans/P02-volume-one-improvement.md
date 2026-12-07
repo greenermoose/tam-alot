@@ -52,7 +52,7 @@ This plan addresses:
 
 ### M3: Resolve bibliography sourcing (S3)
 - **Decided (Fred, hybrid):** general Linux knowledge stays exempt; every term page that names a specific standard or specification document (RFC number, ISO/IEC/IEEE/ITU designator, ECMA, T.81, NIST SP, ...) cites that document's bibliography entry with the `<cite data-ref>` pattern from `docs/corpus-authoring.md`. If the entry does not exist yet, create it first.
-- Scoped 2026-12-07: 162 unsourced pages name a specific document identifier (all in tam-alot); batch 1 covers the ~50 pages whose document already has a bibliography entry, batch 2 creates the missing entries and sources the rest.
+- Scoped 2026-12-07: 162 unsourced pages name a specific document identifier (all in tam-alot); batch 1 covered the 51 pages whose document already had a bibliography entry, batch 2a added 22 family entries (IEEE 754/802/802.11/802.3, BT.601/709/2020/2100, IEC 646/61000/7498/11889, ISO/IEC 14443/14496, SP 800-208, RFC 8391/8554/5155/7518/4443/4253/8709) and sourced 72 more pages. Batch 2b pending: single-RFC entries and multi-doc pages.
 - If exempt: amend `docs/corpus-authoring.md` "Where facts live" table and the sourcing rule to make the exemption explicit and testable. (Done for the hybrid: sourcing rule amended, audit criterion updated.)
 - Update the audit script's criterion to match the decision. (Done.)
 

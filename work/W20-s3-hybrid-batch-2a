@@ -1,0 +1,56 @@
+W20 S3 HYBRID BATCH 2A
+
+Date: 2026-12-07
+Tool: muse 1.4.25
+Model: Muse Spark
+Commits: (this session, tam-alot)
+
+PROMPT
+
+  Fred: "start it"
+
+WORK
+
+  - Batch 2a: created 22 bibliography entries for family and
+    multi-page standards (IEEE 754/802/802.11/802.3, BT.601/709/
+    2020/2100, IEC 646/61000/7498/11889, ISO/IEC 14443/14496,
+    SP 800-208, RFC 8391/8554/5155/7518/4443/4253/8709).
+    Precedent (graphics series) needs no bibliography/index.html
+    rows for new entries, so none were added.
+  - Cited the new entries from 55 glossary pages (IEEE 754 x17,
+    802.11 x3, 802.3 x4 incl. 802.3an self-page via its exact
+    entry, BT self-pages, IEC/ISO self-pages, ICMP, JWS, plus
+    12 pages citing pre-existing entries: ieee-2883, rfc9106,
+    spec-3gpp-23-003/38-300, wcag, svg-spec, jpeg2000-spec,
+    opentype-spec, png-spec, nist-pqc).
+  - Every new entry's glossary links were verified to resolve
+    in tam-alot before building (fenv.h, iw, duplex, MOV had
+    no pages; prose reworded to avoid them).
+  - direct-to-device judged out of scope: it names bare "3GPP",
+    not a specific document, so it stays exempt.
+  - Bumped 0.152.7 -> 0.152.8 (0.154.0 stays open for 2b).
+
+VERIFICATION
+
+  - make lint: clean
+  - make corpus-check: 2163 pages (22 new), checks passed;
+    builder validates every citation ID and bib link
+  - make check-repo: passed
+  - audit recount: S3 1201 -> 1129 missing (72 newly sourced:
+    55 direct cites plus backlinks from new entries, e.g.
+    nfc/rfid via 14443, nsec via 5155, kex via 4253);
+    link integrity 0 broken
+
+HANDOFF
+
+  - Batch 2b (for 0.154.0): single-RFC entries (8439, 2018,
+    8452, 7301, 6811, 6844/8659, 6962, 2104/4868, 3986,
+    9000/9001, 6749/6750, 1421, 8018/5958/7292, 8259+ECMA-404,
+    9068, 4556, 8915, 2812, 6891, 7323, 9280, 8829, 2308,
+    7633, 9112/9113/9114) plus multi-doc pages (oauth, oidc,
+    pkcs, sshfp secondaries, subnet, rpki, eap, cts-hmac,
+    nsec-4034, mtu, ndp, W3C orphans csp/css/epub/
+    semantic-token, eap-802.1X, si, heif, qr, susv3) and
+    secondary mentions on already-sourced pages (fips-197/140,
+    c99-754, sha-algorithms-800-185).
+  - Nothing pushed; dev push is Fred's call.
