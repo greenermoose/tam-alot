@@ -3,7 +3,7 @@ WHATNOW
 What tam-alot is doing now and what comes next. Read this first;
 revise it at the end of every session (work/README-work).
 
-Updated: 2026-12-07, with W21
+Updated: 2026-12-07, with W22
 
 STATE
 
@@ -40,11 +40,21 @@ STATE
 
 NEXT
 
-  1. P02 0.153.0 (S2 first-mention links) in 20-30 page batches,
-     ordered by the audit's most-common lists; `make corpus-check`
-     after each batch.
+  1. P02 0.153.0 (S2 first-mention links). Start with
+     `bash tools/audit-glossary.sh`: its "most common plain
+     first mentions" lists give the batch order. The curated
+     term list is tam-bud `tools/first-mention-terms.tsv`;
+     each term's first prose mention on a content page must
+     link its glossary page (see corpus-authoring.md for the
+     in-citation form). Claim `knowledge/<area>` per batch,
+     run `make lint` on the touched pages, then a full
+     `make corpus-check`. 20-30 pages per commit.
   2. P02 0.155.0 (S4 actionable tail): glossary pages for
-     standard-designator tokens (3GPP, GSMA, ITU-T, NIST SP, OSI).
+     standard-designator tokens only (3GPP, GSMA, ITU-T,
+     NIST SP, OSI, LAN); skip console output and key names.
+     Re-run the audit for the current token list. New pages
+     go in `glossary/<initial>/` with novice/learner/expert
+     sections per `docs/templates/single.html`.
   3. tam-bud/docs/corpus-authoring.md still names the retired .py tools
      (lint-corpus.py, build-index.py, search_tokens.py). Port the
      doc_refs drift check there, then fix what it reports.
@@ -65,5 +75,12 @@ WATCH OUT
   - In a standalone build, a link to a page that does not exist yet is
     reported as an "undeclared cross-volume link".
   - Never push dev without Fred's confirmation if unrequested.
+  - The audit still counts S1's 7 bare titles and S3's 1083
+    missing pages mechanically; both rulings stand (allowlist,
+    hybrid exemption), so trust `make lint` and the cited-spec
+    check, not zero counts.
+  - New bibliography entries need no bibliography/index.html rows
+    (established precedent); keep each entry's section id equal
+    to its file name.
   - Keep tools/dev/ modules acyclic and LuaJIT 2.1 compliant per the
     Tamlinux Lua module standard.

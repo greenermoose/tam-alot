@@ -1,0 +1,58 @@
+W22 SESSION: S1 CLOSE-OUT AND S3 HYBRID DONE
+
+Date: 2026-12-07
+Tool: muse 1.4.25
+Model: Muse Spark
+Commits: cf2ef0b (tam-bud); a4a9219, 4139403, 5c35480,
+  9c07902 (tam-alot)
+Continues: W18, W19, W20, W21 (detail lives there; this
+  record is the day's consolidated handoff)
+
+GUIDANCE
+
+  Fred: "Review volume 1 of the tam knowledge corpus in
+  tam-alot. Is there a plan for improvement?"
+  Fred: "show me your plan in tam-view"
+  Fred: "go"
+  Fred: "Start the S1 allowlist close out."
+  Fred: "Explain the ruling you need from me on S3. What are
+  your choices and what are the pros and cons of each choice?"
+  Fred: "hybrid"
+  Fred: "start it" (twice: batches 2a and 2b)
+  Fred: "Please file a work session report and update WHATNOW
+  in tam-alot so future sessions know exactly what to do next."
+
+DONE
+
+  - Reviewed Volume 1 (2079 pages, 0.152.5): P02 is the
+    improvement plan; S1 done, S2/S3/S4 plus checker and
+    tutorial coverage open. Showed the plan in tam-view.
+  - S1: allowlisted JPEG 2000 and JPEG XL (tam-bud), synced
+    rules, bumped to 0.152.6. All 7 remaining bare titles
+    are allowlisted names; GLOSSARY-TITLE is green.
+  - S3 hybrid (Fred's ruling): general knowledge exempt,
+    spec-derived pages cite their document. Amended the
+    sourcing rule, P02 M3, and the audit criterion.
+  - S3 batches 1/2a/2b: 51 cites to existing entries, 22
+    family entries, 79 single-document entries. Sourced
+    180 -> 349 of 1432 term pages; zero unsourced pages
+    name a spec document. Bumped to 0.152.7, 0.152.8, then
+    0.154.0; P02 M3 closed.
+  - Every batch verified with make lint, make corpus-check
+    (2242 pages assembled) and make check-repo before its
+    commit. Nothing pushed; dev push is Fred's call.
+
+FAILED
+
+  - Nothing lost. Two self-caught slips fixed before commit:
+    a malformed cite tag on one page and a duplicated
+    WHATNOW list item. A mid-session recount (50 vs 51)
+    resolved to 51 by diffing sourced sets against HEAD.
+
+HANDOFF
+
+  - Next is P02 0.153.0 (S2): add first-mention glossary
+    links across the audit's most-common lists, in 20-30
+    page batches with make corpus-check after each. Then
+    P02 0.155.0 (S4 standard-designator glossary pages).
+    Exact entry points are in WHATNOW NEXT.
