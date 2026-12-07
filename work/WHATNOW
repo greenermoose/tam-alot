@@ -3,120 +3,38 @@ WHATNOW
 What tam-alot is doing and what comes next. Read this first;
 revise it at the end of every session (work/README-work).
 
-Updated: 2026-12-07, with W31
+Updated: 2026-12-07, with W32
 
 STATE
+
+  Version 0.157.1 on dev. W32 ran the first live make dev
+  trial on P02 closeout rows (progress line, PH02/PH03
+  Done, spent 0.150.x row retired; 0.152.2 still Awaiting
+  Fred): preflight through commit pass, d5d7d49 landed, no
+  version bump (docs-only). Install failed only on the
+  agent sandbox (writes outside the workspace denied); a
+  /tmp-prefix install works, stage removed. Push never
+  ran. make lint, make check and full make corpus-check
+  pass (2250 pages, 0 broken links).
 
   Version 0.157.1 on dev. W31 did P02 M6 batch 2:
   converted the 13 remaining static worked examples to
   interactive sandboxes (switching, modular-arithmetic,
-  practice, 10 media-sanitization); `make lint`, `make
-  check` and full `make corpus-check` (2250 pages) pass.
+  practice, 10 media-sanitization); make lint, make
+  check and full make corpus-check (2250 pages) pass.
   M6 is done; the lifecycle exemption stands.
-
-  Version 0.157.0 on dev. W30 did P02 M6 batch 1:
-  re-scoped M6 (155 tutorial and 53 how-to pages exist;
-  warnings read 0; real gap is the worked-example
-  device) and converted 5 static transcripts to
-  interactive sandboxes (systems trio, ip-and-dns,
-  c-fluency). Batch 2 (13 pages) and the lifecycle
-  exemption are ruled in P02. Closed 0.150.0 by
-  verification: c-fluency reads C17, zero C11 left.
-  `make lint`, `make check` and full `make corpus-check`
-  (2250 pages) pass.
-
-  Version 0.156.0 on dev. W29 did P02 M5 checker
-  hardening: GLOSSARY-TITLE (check_glossary_title,
-  lint-corpus.lua 734) and FIRST-MENTION
-  (check_first_mentions, 752) proven to fail both
-  `make lint` and the assembled `make corpus-check`
-  (scratch violations, exit 1 each way). Vendored
-  engine in sync (lint-sync clean, 32 allowlist rows,
-  18 curated terms). P02 M5, M6 and Verification
-  wording corrected off retired `make corpus-and-test`.
-  `make lint`, `make check` and full `make corpus-check`
-  (2250 pages) pass.
-
-  W28 fixed the doc-drift line:
-  docs/corpus-authoring.md 124 now names
-  `lint-corpus.lua` (rule `SUPER-MOD` lives at
-  tam-bud tools/lint-corpus.lua:620). Lines 240 and
-  298 were already correct (both tools exist); all
-  other tam-bud refs in the guide check out. No
-  version bump: docs-only, `make update` reports no
-  corpus changes. `make lint`, `make check` and full
-  `make corpus-check` (2250 pages) pass.
-
-  W27 linked the leftover S4
-  occurrences: C2PA in xmp; BMFF as ISO-linked BMFF in
-  chunk/codec/color-profile/file-container/magic-number;
-  PQ in screenshot/color-depth/cta-861/luminance, PQ+HLG
-  in rgb. Checked with no edit: avif/box/heif (no BMFF
-  body mention), container (OS-container page, BMFF link
-  would be wrong), video-codec (no S4 mention).
-  PQ stays uncurated (post-quantum collision).
-
-  W26 back-linked the 8 S4 terms:
-  first-mention glossary links on the occurrence pages
-  (14 teaching pages plus hdr/color-space/gamma/metadata
-  and the graphics index), and the CIPA cite pattern
-  ("CIPA, Exif 3.0" links CIPA to its glossary page, entry
-  link stays on "Exif 3.0") in 9 files. The 8 terms stay
-  off the curated first-mention list: PQ also means
-  post-quantum (PQXDH), so a curated rule would force
-  wrong links. `make lint` clean; full `make corpus-check`
-  (2250 pages) and `make check` pass before commit.
-
-  W25 did the S4 actionable tail: 8 new glossary pages
-  with novice/learner/expert sections (C2PA, SSIM, CIPA,
-  BMFF, HLG, PQ, EXR, PDF/A; spec cites where one
-  exists), plus index rows in e/ and h/. Audit unresolved
-  463 -> 455; all 8 terms gone from the list. Ruled out:
-  TS, SP, XL fragments; T.81, ICC.1, RCC.16
-  document-number fragments (bibliography-cited); rest is
-  units, key names, voltages and console output. S1 still
-  the same 7 allowlisted bare titles.
-
-  W23 did the S2 slice: PNG, JPEG and MIME promoted to
-  curated first-mention terms (tam-bud f512df9), rules
-  synced, first mentions linked on 31 pages (graphics,
-  clipboards, email, paths). S3 hybrid batch 2b (Fred's
-  "start it"): 79 single-document bibliography entries
-  plus cites; zero unsourced pages name a spec document.
-  S3 reads 1085 missing; spec-derived subset is sourced.
-  0 broken links in the assembled corpus. S3 is done
-  under the hybrid ruling.
-
-  W19 did S3 hybrid batch 1 (Fred's ruling): general
-  knowledge stays exempt and 51 spec-derived term pages
-  cite their document's bibliography entry. Sourcing rule,
-  P02 M3 and the audit criterion record the hybrid.
-
-  W18 closed the S1 bare-title tail: JPEG 2000 and JPEG
-  XL are allowlisted as format names in tam-bud, the
-  rules are synced here. S2 then read 1027 acronym +
-  662 multiword first-mention gaps; W23 cut acronym gaps
-  to 956 (now 985 as the corpus grew; the rest are
-  non-curated terms).
-
-  W17 fixed 17 <meta name="level"> defects, synced the
-  hardened level-meta linter, and reworked standalone
-  Volume 1 builds so `make check BUD=`, `make corpus
-  BUD=`, and `make corpus-check BUD=` pass cleanly with
-  zero tam-bud dependency. Installed tam 0.79.7 at
-  ~/.local/bin/tam so `make dev` installs to
-  ~/.local/share/doc/tamlinux/knowledge are read by `tam`.
 
 NEXT
 
-  1. Review commits on dev and push to origin/dev when
-     Fred says so.
-  2. Run a live `make dev` session on real corpus edits
-     when convenient.
+  1. Push d5d7d49 to origin/dev when Fred says so.
+  2. Next corpus audit per cadence (about ten new or
+     changed pages, or monthly): independent auditor,
+     read-only report; fixes are separate Develop work.
 
 WAITING FOR FRED
 
-  - Nothing
+  - Push word for d5d7d49 on dev.
+  - Review of AGENTS.md and 0.152.2 (from W14).
 
 WATCH OUT
 
@@ -126,7 +44,7 @@ WATCH OUT
     is shared with tam-bud.
   - Do not edit tools/vendor/lint-corpus/ or
     tools/lint/rules.json by hand. Change rules in
-    tam-bud, then run `make lint-sync`.
+    tam-bud, then run make lint-sync.
   - In a standalone build, a link to a page that does not
     exist yet is reported as an "undeclared cross-volume
     link".
@@ -134,7 +52,7 @@ WATCH OUT
     unrequested.
   - The audit still counts S1's 7 bare titles and S3's
     1000+ missing pages mechanically; both rulings stand
-    (allowlist, hybrid exemption), so trust `make lint`
+    (allowlist, hybrid exemption), so trust make lint
     and the cited-spec check, not zero counts. S2/S4
     counts likewise include non-curated terms, console
     output and key names. S4 document-number fragments
@@ -156,3 +74,10 @@ WATCH OUT
     keep each entry's section id equal to its file name.
   - Keep tools/dev/ modules acyclic and LuaJIT 2.1
     compliant per the Tamlinux Lua module standard.
+  - make dev install writes ~/.local, outside the agent
+    sandbox: agents run installs outside the sandbox or
+    with PREFIX under /tmp (W32).
+  - A failed make dev run releases its claim with the
+    reason; check tam-work status before re-claiming.
+  - make dev commits carry no AI trailers yet; add them
+    only if the loop learns trailers (W32 finding).

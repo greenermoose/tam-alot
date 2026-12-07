@@ -1,0 +1,44 @@
+W32 LIVE DEV-LOOP TRIAL ON P02 CLOSEOUT ROWS
+
+Date: 2026-12-07
+AI harness: Muse Code 1.4.25
+AI model: Muse Spark
+Commits: d5d7d49
+Continues: W31
+
+GUIDANCE
+
+  Fred: "go" (on the next-slice plan: P02 closeout rows plus
+  a live make dev trial)
+
+DONE
+
+  - Verified dev == origin/dev with a clean tree before
+    editing: nothing was unpushed, so the old NEXT item 1
+    was already satisfied.
+  - Fixed stale ROADMAP rows: progress line, PH02/PH03 now
+    Done, spent 0.150.x Planned row retired. Left 0.152.2
+    Awaiting Fred untouched.
+  - DRY_RUN rehearsal clean. Live make dev passed
+    preflight, collect, claim (resumed this session's
+    claim), versions (no bump, docs-only), build+test,
+    commit d5d7d49, index follow-up.
+  - make lint, make check and full make corpus-check pass
+    (2250 pages, 0 broken links). make install to a /tmp
+    prefix works; stage removed.
+
+FAILED
+
+  - Loop step 8 install: the agent sandbox denies writes
+    outside the workspace, so the ~/.local install fails
+    here. The loop released the claim and exited 1. Not a
+    product bug (W17 installed unsandboxed). Step 9 push
+    never ran; d5d7d49 awaits Fred's push word.
+  - Loop commit d5d7d49 carries no AI trailers, against
+    the work/README-work convention. Left as is; the loop
+    should learn trailers as follow-up.
+
+HANDOFF
+
+  - NEXT: push d5d7d49 on Fred's word; next audit per
+    cadence with an independent auditor.
