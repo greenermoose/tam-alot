@@ -1,0 +1,31 @@
+W33 P02 CLOSEOUT BOOKKEEPING
+
+Date: 2026-12-07
+AI harness: Muse Code
+AI model: Muse Spark
+Continues: W32
+
+GUIDANCE
+
+  Fred: "go" (on the next-slice plan: P02 closeout rows
+  plus plan-file status lines)
+
+DONE
+
+  - Verified dev == origin/dev with a clean tree before
+    editing: d5d7d49 and d83ee29 are already pushed, so
+    WHATNOW NEXT item 1 is retired, not re-done.
+  - P02 plan now carries Status: Done (0.157.1, dev).
+  - P03 recorded Done with the post-plan delta: P04
+    (54be978) removed tools/dev/exec.lua, folding FFI
+    streaming into tools/lib/proc.lua, so the plan's
+    11-modules-plus-facade target now reads 10 plus
+    facade. The 1,676-line STOP precondition no longer
+    holds; the plan must not run again.
+  - Revised WHATNOW: push wait retired, audit cadence
+    and 0.152.2 review wait kept.
+
+HANDOFF
+
+  - NEXT: corpus audit per cadence with an independent
+    auditor (read-only report; fixes are separate work).

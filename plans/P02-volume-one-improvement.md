@@ -1,5 +1,7 @@
 # P02 · Improve Volume 1 Quality and Coverage
 
+**Status:** Done (2026-12-07, corpus version `0.157.1`, branch `dev`)
+
 Build on the established Volume 1 (0.151.0) by fixing the corpus audit findings, hardening the checker, and extending tutorial coverage so the Guide carries a complete novice to expert mastery.
 
 ## Background

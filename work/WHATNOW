@@ -3,9 +3,17 @@ WHATNOW
 What tam-alot is doing and what comes next. Read this first;
 revise it at the end of every session (work/README-work).
 
-Updated: 2026-12-07, with W32
+Updated: 2026-12-07, with W33
 
 STATE
+
+  Version 0.157.1 on dev, even with origin/dev (d5d7d49
+  and d83ee29 pushed after W32). W33 closed P02 and P03
+  on paper: P02 plan carries Status Done (0.157.1); P03
+  recorded Done with the P04 delta (dev/exec.lua folded
+  into tools/lib/proc.lua, 10 modules plus facade; the
+  1,676-line STOP precondition is spent). No version
+  bump (docs-only).
 
   Version 0.157.1 on dev. W32 ran the first live make dev
   trial on P02 closeout rows (progress line, PH02/PH03
@@ -13,9 +21,9 @@ STATE
   Fred): preflight through commit pass, d5d7d49 landed, no
   version bump (docs-only). Install failed only on the
   agent sandbox (writes outside the workspace denied); a
-  /tmp-prefix install works, stage removed. Push never
-  ran. make lint, make check and full make corpus-check
-  pass (2250 pages, 0 broken links).
+  /tmp-prefix install works, stage removed. make lint,
+  make check and full make corpus-check pass (2250 pages,
+  0 broken links).
 
   Version 0.157.1 on dev. W31 did P02 M6 batch 2:
   converted the 13 remaining static worked examples to
@@ -26,14 +34,12 @@ STATE
 
 NEXT
 
-  1. Push d5d7d49 to origin/dev when Fred says so.
-  2. Next corpus audit per cadence (about ten new or
+  1. Next corpus audit per cadence (about ten new or
      changed pages, or monthly): independent auditor,
      read-only report; fixes are separate Develop work.
 
 WAITING FOR FRED
 
-  - Push word for d5d7d49 on dev.
   - Review of AGENTS.md and 0.152.2 (from W14).
 
 WATCH OUT

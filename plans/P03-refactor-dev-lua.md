@@ -1,5 +1,7 @@
 # Refactor `tools/dev.lua` — Execution Plan for an AI Agent
 
+**Status:** Done — extraction commits (`075c1ea`–`5ef0c4e`) plus bug-fix commits (`96f3453`–`7cd1b57`) landed; the live loop was proven in W32. Post-plan delta: P04 (`54be978`) removed `tools/dev/exec.lua`, folding FFI streaming into `tools/lib/proc.lua`, so the §1 target structure (11 modules + facade) now reads 10 modules + facade. The §0 STOP precondition (1,676-line `tools/dev.lua`) no longer holds; do not run this plan again.
+
 ## 0. Read this first
 
 You are refactoring one file: `tools/dev.lua` in the tam-alot repository
