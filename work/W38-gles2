@@ -1,0 +1,50 @@
+W38 GLES2 GLOSSARY PAGE, MINOR 0.160.0
+
+Date: 2026-12-07
+AI harness: OpenCode 2.4.3
+AI model: big-pickle
+
+GUIDANCE
+
+  Fred: "Write a glossary page for GLES2 in the
+  tam-alot knowledge corpus." Then "make it so".
+
+DONE
+
+  - New knowledge/glossary/g/gles2.html, titled
+    "GLES2 (OpenGL ES 2.0)", with novice, learner
+    and expert sections and a folded learner quiz.
+    The learner section names tam-pane's optional
+    Mesa GLES2 visuals path (rounded corners,
+    borders, drop shadows; off by default, plain
+    scene fallback).
+  - New knowledge/bibliography/opengl-es-2-spec.html
+    citing the Khronos OpenGL ES 2.0 full
+    specification; the glossary page cites it with
+    <cite data-ref> and lists it under Sources.
+  - Cross-links: EGL's first prose mention of
+    OpenGL ES, and tam-pane's expert section.
+    Added volume0-pages.tsv rows for the new page's
+    links to index.html and glossary/index.html.
+  - Bumped the shared corpus to 0.160.0 (minor):
+    VERSION, knowledge/version, ROADMAP current
+    version line and milestone row.
+  - make lint clean; make preview checked; full
+    make corpus-check passes (2258 pages, 0 broken
+    links).
+
+Checked against: registry.khronos.org OpenGL ES
+2.0 specification (HTTP 200), tam-pane
+include/tam-pane/visuals.h, tam-pane src/visuals.c,
+tamlinux plans/P33-northern-torch.md, existing
+EGL and GBM glossary markup.
+
+FAILED
+
+  - Nothing.
+
+HANDOFF
+
+  - Next audit remains per cadence (about ten new
+    or changed pages, or monthly); W34 F2 still
+    waits for Fred. No push requested.
