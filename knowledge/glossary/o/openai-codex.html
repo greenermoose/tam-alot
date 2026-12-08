@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>OpenAI Codex CLI</title>
+<meta name="topic" content="glossary-openai-codex">
+<meta name="summary" content="OpenAI Codex CLI: A terminal coding agent that inspects, edits and tests software projects">
+<meta name="keywords" content="openai codex, codex cli, coding agent, cli, terminal">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="glossary">
+<meta name="parent" content="glossary/o/index.html">
+<meta name="kind" content="glossary">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A-Z</a> / <a href="glossary/o/index.html">Terms beginning with O</a> / OpenAI Codex CLI</p></nav>
+<p><dfn><a href="glossary/o/openai-codex.html">OpenAI Codex CLI</a></dfn> is OpenAI's terminal coding agent. It is separate from <a href="glossary/c/codex.html">Codex</a>, the manuscript book meaning of the word.</p>
+<section data-level="novice">
+<p>Change to a project directory and run <code>codex</code>. Describe a coding task and review proposed edits before they are kept.</p>
+</section>
+<section data-level="learner">
+<p><strong>Goal:</strong> install Codex CLI, sign in and complete one reviewable task</p>
+<ol>
+<li>On Tamlinux, check Mise with <code>mise ls codex</code>. The CLI may be managed by Mise or installed through its standalone installer.</li>
+<li>Verify <code>codex --version</code>, open a repository, and run <code>codex</code>. On first launch, choose a supported sign-in method.</li>
+<li>Ask for one bounded change. Watch the diff and permission prompts.</li>
+<li>Run the narrowest relevant test and inspect <code>git diff</code> before committing.</li>
+</ol>
+<p>Use <code>codex exec "prompt"</code> for one non-interactive turn and <code>codex resume --last</code> to continue the latest session.</p>
+</section>
+<section data-level="expert">
+<p>Codex supports sandbox permissions, model and reasoning controls, MCP servers, skills and plugins. Use <code>codex review</code> for an inspection that does not modify the working tree. Keep destructive or fully automated permission modes for isolated, explicitly bounded environments.</p>
+</section>
+<p><a href="glossary/index.html">All glossary terms</a>; <a href="tamlinux/development/ai-coding-agents.html">Using AI agents for coding</a>; <a href="glossary/c/codex.html">Codex manuscript</a>.</p>
+</body>
+</html>

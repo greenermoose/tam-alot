@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Claude Code</title>
+<meta name="topic" content="glossary-claude">
+<meta name="summary" content="Claude Code: Anthropic's terminal coding agent">
+<meta name="keywords" content="claude, claude code, anthropic, coding agent, cli">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="glossary">
+<meta name="parent" content="glossary/c/index.html">
+<meta name="kind" content="glossary">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A-Z</a> / <a href="glossary/c/index.html">Terms beginning with C</a> / Claude Code</p></nav>
+<p><dfn><a href="glossary/c/claude.html">Claude Code</a></dfn> is Anthropic's terminal coding agent. It can inspect a repository, edit files and run project tools while keeping permission decisions under control.</p>
+<section data-level="novice">
+<p>Change to a project directory and run <code>claude</code>. Describe a focused task and review each proposed file or command before approving it.</p>
+</section>
+<section data-level="learner">
+<p><strong>Goal:</strong> install Claude Code, start a repository session and verify a change</p>
+<ol>
+<li>On Tamlinux, check Mise with <code>mise ls claude</code>. Configure <code>claude = "latest"</code> in Mise if a user-local managed installation is wanted.</li>
+<li>Verify <code>claude --version</code>, then open a project directory and run <code>claude</code>.</li>
+<li>Sign in or configure the supported account credentials when prompted.</li>
+<li>Ask for one bounded task, inspect <code>git diff</code>, and run the relevant test command.</li>
+</ol>
+<p>Use <code>claude -p "prompt"</code> for one non-interactive response and <code>claude --continue</code> to resume the most recent session.</p>
+</section>
+<section data-level="expert">
+<p>Claude Code supports allowed-tool settings, add-directory roots, custom agents and background sessions. Treat permission-bypass flags as exceptional. Keep repository instructions in the repository and private credentials outside source control.</p>
+</section>
+<p><a href="glossary/index.html">All glossary terms</a>; <a href="tamlinux/development/ai-coding-agents.html">Using AI agents for coding</a>.</p>
+</body>
+</html>

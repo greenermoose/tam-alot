@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>agy (Google Antigravity CLI)</title>
+<meta name="topic" content="glossary-agy">
+<meta name="summary" content="agy: Google's Antigravity command-line coding agent">
+<meta name="keywords" content="agy, antigravity, google, coding agent, cli">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="glossary">
+<meta name="parent" content="glossary/a/index.html">
+<meta name="kind" content="glossary">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A-Z</a> / <a href="glossary/a/index.html">Terms beginning with A</a> / agy</p></nav>
+<p><dfn><a href="glossary/a/agy.html">agy</a></dfn> is the command-line interface for Google Antigravity, an agentic development platform that can work in a project directory or IDE workspace.</p>
+<section data-level="novice">
+<p>Run <code>agy</code> inside a code repository. It opens an interactive terminal session and can inspect files and propose or make changes when you approve its actions.</p>
+</section>
+<section data-level="learner">
+<p><strong>Goal:</strong> install and start agy in a project repository</p>
+<ol>
+<li>Install the CLI with <code>curl -fsSL https://antigravity.google/cli/install.sh | bash</code>. The installer places <code>agy</code> in <code>$HOME/.local/bin</code> when that is the selected location.</li>
+<li>Verify it with <code>agy --version</code>, open a new terminal if the shell cannot find it, and add the install directory to <code>PATH</code> if needed.</li>
+<li>Change to a repository and run <code>agy</code>. Complete workspace trust and account setup when prompted.</li>
+<li>Describe one task, inspect proposed changes, and run <code>git diff</code> before accepting a commit.</li>
+</ol>
+<p>Use <code>agy --continue</code> to continue the latest conversation, <code>agy --conversation ID</code> to resume a saved one, and <code>agy --print "prompt"</code> for one non-interactive response.</p>
+</section>
+<section data-level="expert">
+<p><code>agy --sandbox</code> enables terminal restrictions. <code>agy install</code> configures shell paths and aliases after a binary is available. MCP servers can be managed with <code>agy mcp</code>; do not combine workspace-write or permission-bypass options for an unreviewed task.</p>
+</section>
+<p><a href="glossary/index.html">All glossary terms</a>; <a href="tamlinux/development/ai-coding-agents.html">Using AI agents for coding</a>.</p>
+</body>
+</html>

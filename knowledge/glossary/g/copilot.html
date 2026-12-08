@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>GitHub Copilot CLI</title>
+<meta name="topic" content="glossary-copilot">
+<meta name="summary" content="GitHub Copilot CLI: A GitHub-connected terminal coding agent">
+<meta name="keywords" content="github copilot, copilot cli, coding agent, cli, github">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="glossary">
+<meta name="parent" content="glossary/g/index.html">
+<meta name="kind" content="glossary">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A-Z</a> / <a href="glossary/g/index.html">Terms beginning with G</a> / GitHub Copilot CLI</p></nav>
+<p><dfn><a href="glossary/g/copilot.html">GitHub Copilot CLI</a></dfn> is a terminal coding agent that can inspect code, edit files, run tools and connect to GitHub-backed services.</p>
+<section data-level="novice">
+<p>Run <code>copilot</code> in a repository. It opens an interactive coding session; permission prompts let you decide whether it may run tools or change files.</p>
+</section>
+<section data-level="learner">
+<p><strong>Goal:</strong> install Copilot CLI, authenticate and run one task</p>
+<ol>
+<li>On Tamlinux, check <code>mise ls copilot</code>. An active Copilot subscription or supported provider and account setup is required.</li>
+<li>Verify <code>copilot --version</code>, then run <code>copilot login</code> and follow the GitHub authentication prompt if needed.</li>
+<li>Start <code>copilot</code> in a repository and ask for one bounded task.</li>
+<li>Review proposed changes and test output before accepting the result.</li>
+</ol>
+<p>Use <code>copilot -p "prompt"</code> for a non-interactive response. Use <code>copilot config</code> to inspect settings and <code>copilot sessions</code> to manage saved sessions.</p>
+</section>
+<section data-level="expert">
+<p>Copilot CLI supports custom agents, MCP servers, workflows, plugins and ACP mode. Permission flags such as <code>--allow-all</code> can grant broad tool, path and network access; use narrower permission choices for a shared checkout.</p>
+</section>
+<p><a href="glossary/index.html">All glossary terms</a>; <a href="tamlinux/development/ai-coding-agents.html">Using AI agents for coding</a>.</p>
+</body>
+</html>

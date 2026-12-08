@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Using AI agents for coding</title>
+<meta name="topic" content="tamlinux-ai-coding-agents">
+<meta name="summary" content="Choose and run an AI coding-agent CLI without surrendering review or control">
+<meta name="keywords" content="ai, coding agent, cli, claude, codex, opencode, agy, kilo, cursor, copilot, muse">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="tamlinux">
+<meta name="parent" content="tamlinux/development/index.html">
+<meta name="kind" content="tutorial">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="tamlinux/index.html">Tamlinux</a> / <a href="tamlinux/development/index.html">Developing Tamlinux</a> / Using AI agents for coding</p></nav>
+
+<p>An AI coding-agent CLI reads a project, proposes changes and can run tools while you remain responsible for review and approval.</p>
+
+<section data-level="novice">
+<h2>What should I use?</h2>
+<p>The harness is only the interface. The model, account, permissions and repository instructions determine what a session can do. Read <a href="tamlinux/development/ai.html">Artificial intelligence and human choice</a> before using one.</p>
+<h3>Why it matters</h3>
+<p>A useful coding agent can find a function, edit several files and run tests. It can also make a confident wrong change or run a destructive command, so inspect the diff and verify the tests yourself.</p>
+<h3>How to think about it</h3>
+<p>Think of the agent as an assistant doing a short implementation turn: give it one task, watch what it changes, and accept or reject the result.</p>
+</section>
+
+<section data-level="learner">
+<h2>Run one focused coding loop</h2>
+<p><strong>Goal:</strong> make a small, reviewable change with an agent and verify it</p>
+<ol>
+<li>Open a terminal at the repository root. Start the harness you chose: <code>claude</code>, <code>codex</code>, <code>opencode</code>, <code>agy</code>, <code>kilo</code>, <code>cursor-agent</code>, <code>copilot</code> or <code>muse</code>.</li>
+<li>Ask for one bounded task, such as “find the parser entry point and add a focused test for the missing case.”</li>
+<li>Leave permission prompts enabled for shell commands and writes. Avoid a flag that disables every permission check.</li>
+<li>Inspect <code>git diff</code>, run the narrowest relevant test, and inspect the test output.</li>
+<li>Commit or reject the result only after the repository instructions and your own review agree.</li>
+</ol>
+<h3>Try it</h3>
+<p>Use a scratch repository or an existing low-risk task. Ask the agent to explain a file first; do not ask it to edit until it has named the relevant code and test command.</p>
+<h3>If it goes wrong</h3>
+<p>Stop the session, inspect every changed file, and restore only changes you did not intend. In a shared Tamlinux checkout, follow <code>tam-work</code> path claims and never reset or clear another person's work.</p>
+<aside class="tamlinux">
+<p>Several harnesses are available through Mise on Tamlinux. Run <code>mise ls</code> to see installed tools, and use the individual glossary entries below for setup commands.</p>
+</aside>
+<section class="quiz">
+<h3>Check yourself</h3>
+<details class="q"><summary><i>Is an agent's successful edit enough to approve a commit?</i></summary><p>No. Review the diff and run relevant verification; the agent supplies assistance, but the human reviewer approves the change.</p></details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>Choose a harness by task shape</h2>
+<table>
+<tr><th>Harness</th><th>Useful when</th></tr>
+<tr><td><a href="glossary/a/agy.html">agy</a></td><td>You want Google's Antigravity project workflow in a terminal or IDE.</td></tr>
+<tr><td><a href="glossary/c/claude.html">Claude Code</a></td><td>You want Claude Code's terminal session, tool permissions and print mode.</td></tr>
+<tr><td><a href="glossary/g/copilot.html">GitHub Copilot CLI</a></td><td>You want a Copilot session tied to GitHub identity and Copilot's coding tools.</td></tr>
+<tr><td><a href="glossary/c/cursor.html">Cursor Agent CLI</a></td><td>You want the Cursor agent in scripts or a terminal, separate from the Cursor IDE process.</td></tr>
+<tr><td><a href="glossary/k/kilo.html">Kilo</a></td><td>You want a provider-flexible Kilo Code terminal TUI and non-interactive runs.</td></tr>
+<tr><td><a href="glossary/m/muse.html">Muse</a></td><td>You want Muse Code's terminal session, provider settings or ACP/server workflows.</td></tr>
+<tr><td><a href="glossary/o/openai-codex.html">OpenAI Codex CLI</a></td><td>You want Codex's local terminal loop, session resume and review commands.</td></tr>
+<tr><td><a href="glossary/o/opencode.html">OpenCode</a></td><td>You want an OpenCode TUI or automation run with provider credentials.</td></tr>
+</table>
+<p>Keep repository instructions in the repository. Keep account and provider credentials outside source files. Separate planning, editing and review turns when permissions or the size of a change makes that safer.</p>
+</section>
+
+<h2>Where next</h2>
+<ul>
+<li><a href="tamlinux/development/contributing.html">Contributing to Tamlinux</a> — repository claims and review practice</li>
+<li><a href="tamlinux/development/authoring.html">Authoring Knowledge Pages</a> — corpus-specific authoring checks</li>
+</ul>
+</body>
+</html>

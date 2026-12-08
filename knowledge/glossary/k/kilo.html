@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Kilo Code CLI</title>
+<meta name="topic" content="glossary-kilo">
+<meta name="summary" content="Kilo: A provider-flexible AI coding agent for the terminal">
+<meta name="keywords" content="kilo, kilo code, coding agent, cli, providers">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="glossary">
+<meta name="parent" content="glossary/k/index.html">
+<meta name="kind" content="glossary">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A-Z</a> / <a href="glossary/k/index.html">Terms beginning with K</a> / Kilo Code CLI</p></nav>
+<p><dfn><a href="glossary/k/kilo.html">Kilo Code CLI</a></dfn> is a terminal coding agent that supports interactive agent modes and provider-backed model selection.</p>
+<section data-level="novice">
+<p>Change to a project directory and run <code>kilo</code>. The interactive interface can explain code, plan changes and edit files after permission is granted.</p>
+</section>
+<section data-level="learner">
+<p><strong>Goal:</strong> install Kilo, connect a provider and run one focused task</p>
+<ol>
+<li>Install the package with <code>npm install -g @kilocode/cli</code>, or use <code>kilo upgrade</code> to update an existing installation.</li>
+<li>Verify it with <code>kilo --version</code>, then run <code>kilo</code> in a repository.</li>
+<li>On first launch, use <code>/connect</code> to configure a provider or credential.</li>
+<li>Describe a small task, inspect the diff and run the repository's relevant test command.</li>
+</ol>
+<p>Use <code>kilo run "prompt"</code> for a non-interactive response, <code>kilo -c</code> to continue the latest session, and <code>kilo models</code> to inspect provider models.</p>
+</section>
+<section data-level="expert">
+<p>Use <code>kilo -m provider/model</code> to select a model, <code>kilo mcp</code> to manage external tools, and <code>kilo session</code> to manage saved sessions. <code>--auto</code> can approve permissions that are not explicitly denied; it is not an appropriate default for an unreviewed shared checkout.</p>
+</section>
+<p><a href="glossary/index.html">All glossary terms</a>; <a href="tamlinux/development/ai-coding-agents.html">Using AI agents for coding</a>.</p>
+</body>
+</html>

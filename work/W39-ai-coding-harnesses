@@ -1,0 +1,54 @@
+W39 AI CODING HARNESS GLOSSARY
+
+Date: 2026-12-08
+AI harness: GitHub Copilot 1.0.122
+AI model: Auto
+
+GUIDANCE
+
+  Fred: "[[PLAN]] I want to create an implementation plan. Please:
+  1. Analyze the codebase to understand the current state
+  2. Ask clarifying questions if my request is ambiguous
+  3. Create a structured plan and save it to the plan file
+  in the session folder
+
+  My request: Take a look at the knowledge corpus in tam-alot.
+  Review the pages that explain how to use AI agents for coding,
+  if there are any. Update those pages to mention the following
+  CLI harnesses: opencode, kilo, agy, claude, codex, cursor,
+  copilot, and muse. If no pages already explain how to use AI
+  agents for coding, write those pages and link them in as
+  appropriate. Make sure there is a glossary page for each of the
+  AI agent CLI harnesses and that each glossary page explains how
+  to install and use that harness. Ask if you have any questions."
+
+  Fred then clarified: "oops, sorry. We should create a new glossary
+  page. Distinguish the two. A Codex is a manuscript book. That is
+  a separate thing from codex the AI harness published by OpenAI.
+  Not the same at all, so should be separate pages in the glossary.
+  Also, decide how to the glossary should have the disambiguation.
+  Consider Wikipedia as an example of one way to do that."
+
+DONE
+
+  - Added Using AI agents for coding with novice, learner and
+    expert guidance.
+  - Linked the existing AI assistance and Tamlinux development pages
+    to the coding-agent workflow.
+  - Added glossary entries for agy, Claude Code, GitHub Copilot CLI,
+    Cursor Agent CLI, Kilo Code CLI, Muse Code CLI, OpenAI Codex CLI
+    and OpenCode CLI.
+  - Kept the Codex manuscript glossary entry and added a separate
+    OpenAI Codex CLI entry with links in both directions.
+  - Added letter-hub and cross-volume manifest links.
+  - Verified make lint, make check and make corpus-check.
+
+FAILED
+
+  - No implementation failures remain.
+
+HANDOFF
+
+  - Rebuild and commit the corpus from the claimed tam-alot and
+    tam-bud paths; version and WHATNOW edits await the existing
+    shared claims in that checkout.

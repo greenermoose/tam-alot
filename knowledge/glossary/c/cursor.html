@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Cursor Agent CLI</title>
+<meta name="topic" content="glossary-cursor">
+<meta name="summary" content="Cursor: A terminal coding agent separate from the Cursor desktop application">
+<meta name="keywords" content="cursor, cursor agent, cursor cli, coding agent, cli">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="glossary">
+<meta name="parent" content="glossary/c/index.html">
+<meta name="kind" content="glossary">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A-Z</a> / <a href="glossary/c/index.html">Terms beginning with C</a> / Cursor Agent CLI</p></nav>
+<p><dfn><a href="glossary/c/cursor.html">Cursor Agent CLI</a></dfn> runs the Cursor coding agent in a terminal or script. It is distinct from the <code>cursor</code> desktop application command, which starts the Cursor IDE.</p>
+<section data-level="novice">
+<p>Use <code>cursor-agent</code> for the command-line coding agent. From a project directory, give it one task and review the resulting diff.</p>
+</section>
+<section data-level="learner">
+<p><strong>Goal:</strong> install Cursor Agent CLI and start one reviewable session</p>
+<ol>
+<li>On Tamlinux, check <code>mise ls cursor-cli</code>. Mise can install the <code>cursor-agent</code> package from the configured Cursor CLI release.</li>
+<li>Verify <code>cursor-agent --version</code>, change to a repository, and run <code>cursor-agent</code>.</li>
+<li>Authenticate or supply a Cursor API key if the session requires it.</li>
+<li>Ask for one bounded task, inspect <code>git diff</code>, and run relevant tests.</li>
+</ol>
+<p>Use <code>cursor-agent --print "prompt"</code> for headless output and <code>cursor-agent --continue</code> to continue the latest conversation. Use <code>cursor-agent --resume</code> to choose a saved session.</p>
+</section>
+<section data-level="expert">
+<p>Cursor Agent supports plan or ask modes, isolated working copies, MCP plugins and explicit sandbox controls. <code>--force</code>, <code>--yolo</code> and <code>--trust</code> broaden or bypass approval behavior and should not be routine in shared repositories.</p>
+</section>
+<p><a href="glossary/index.html">All glossary terms</a>; <a href="tamlinux/development/ai-coding-agents.html">Using AI agents for coding</a>.</p>
+</body>
+</html>

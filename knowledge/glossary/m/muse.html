@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Muse Code CLI</title>
+<meta name="topic" content="glossary-muse">
+<meta name="summary" content="Muse: A Meta-backed terminal coding agent with session and provider controls">
+<meta name="keywords" content="muse, muse code, coding agent, cli, meta, session">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="glossary">
+<meta name="parent" content="glossary/m/index.html">
+<meta name="kind" content="glossary">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A-Z</a> / <a href="glossary/m/index.html">Terms beginning with M</a> / Muse Code CLI</p></nav>
+<p><dfn><a href="glossary/m/muse.html">Muse Code CLI</a></dfn> is a terminal coding agent with interactive and headless sessions, provider authentication and ACP integration.</p>
+<section data-level="novice">
+<p>Run <code>muse</code> in a project directory. Give it a focused task, then review the repository diff and test output before keeping any change.</p>
+</section>
+<section data-level="learner">
+<p><strong>Goal:</strong> install Muse, authenticate and run one session</p>
+<ol>
+<li>Verify an existing Mise installation with <code>mise ls http:muse</code> and <code>muse --version</code>. Where Mise is not already configured, install the vendor package or add the <code>http:muse</code> tool explicitly.</li>
+<li>Run <code>muse login</code> to authenticate with a Meta account, or configure a provider key; account and provider credentials remain outside repository files.</li>
+<li>Change to a repository and run <code>muse</code>, then describe one bounded coding task.</li>
+<li>Inspect changed files and run the smallest relevant test command.</li>
+</ol>
+<p>Use <code>muse exec "prompt"</code> for a headless turn and <code>muse resume --last</code> to continue the latest workspace session. Use <code>muse init</code> to create workspace agent configuration.</p>
+</section>
+<section data-level="expert">
+<p>Muse exposes provider, model, reasoning-effort and ACP controls. Prefer provider credentials in the provider or credential store rather than shell history or source files. <code>muse sandbox</code> can inspect or set up the operating-system sandbox; <code>muse mcp</code> manages MCP credentials and server tools.</p>
+</section>
+<p><a href="glossary/index.html">All glossary terms</a>; <a href="tamlinux/development/ai-coding-agents.html">Using AI agents for coding</a>.</p>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>OpenCode CLI</title>
+<meta name="topic" content="glossary-opencode">
+<meta name="summary" content="OpenCode: An open terminal coding agent with interactive and automated modes">
+<meta name="keywords" content="opencode, coding agent, cli, tui, provider, mcp">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="glossary">
+<meta name="parent" content="glossary/o/index.html">
+<meta name="kind" content="glossary">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A-Z</a> / <a href="glossary/o/index.html">Terms beginning with O</a> / OpenCode CLI</p></nav>
+<p><dfn><a href="glossary/o/opencode.html">OpenCode CLI</a></dfn> is a terminal coding agent that can run an interactive full-screen interface or a headless prompt.</p>
+<section data-level="novice">
+<p>Run <code>opencode</code> in a project directory. It opens a terminal interface where you describe a task and review the agent's proposed actions.</p>
+</section>
+<section data-level="learner">
+<p><strong>Goal:</strong> install OpenCode, configure a provider and run one task</p>
+<ol>
+<li>On Tamlinux, check Mise with <code>mise ls aqua:anomalyco/opencode</code>. Install or update it from the configured tool definition, or verify that <code>opencode --version</code> works.</li>
+<li>Run <code>opencode auth login</code> to configure a provider, then run <code>opencode models</code> to list configured models.</li>
+<li>Change to a repository and run <code>opencode</code>, or pass a directory as <code>opencode ~/code/project</code>.</li>
+<li>Ask for one bounded change, inspect <code>git diff</code>, and run the relevant test.</li>
+</ol>
+<p>Use <code>opencode run "prompt"</code> for automation and <code>opencode -c</code> to continue the latest session.</p>
+</section>
+<section data-level="expert">
+<p>OpenCode uses a shared background service by default. <code>opencode --standalone</code> gives a private server and <code>opencode --server URL</code> connects to an existing server. Use <code>opencode mcp</code> and <code>opencode plugin</code> to manage integrations, and <code>--auto</code> only when explicit tool permissions and the task boundary have been reviewed.</p>
+</section>
+<p><a href="glossary/index.html">All glossary terms</a>; <a href="tamlinux/development/ai-coding-agents.html">Using AI agents for coding</a>.</p>
+</body>
+</html>
