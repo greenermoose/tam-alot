@@ -1,0 +1,45 @@
+W40 FULL CORPUS AUDIT
+
+Date: 2026-12-09
+AI harness: GitHub Copilot CLI 1.0.123
+AI model: Auto
+Continues: W39
+
+GUIDANCE
+
+  Fred: "Review the knowledge corpus in tam-bud and tam-alot.
+  File the results of your review in tam-bud/reviews/ and
+  tam-alot/reviews/."
+
+  Fred selected "Full corpus audit" and then said "commit".
+
+WORK
+
+  - Filed R2-full-corpus-audit.md for Volume 1 and its tooling.
+  - Confirmed that W34 BMFF citation finding F1 is fixed.
+  - Recorded W34 F2 as open: two pages still describe the
+    tam-nut to tam-bud rename as scheduled for 1.0.0.
+  - Recorded one Low finding for retired beginner terminology
+    in the authoring guide.
+  - Verified no private session, transcript or machine-specific
+    strings in the public review record.
+
+VERIFICATION
+
+  - make lint passed.
+  - make lint-review passed.
+  - make corpus-check passed; 2267 pages parsed and rendered,
+    zero broken links.
+  - make check passed repository, unit, lint and docs-reference
+    checks.
+  - The new report uses the established R<n> review template.
+
+FAILED
+
+  - Nothing.
+
+HANDOFF
+
+  - W40 commits only the tam-alot R2 report and this work record.
+  - WHATNOW remains under the existing shared claim and was not
+    changed by this report commit.
