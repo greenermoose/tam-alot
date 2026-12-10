@@ -3,9 +3,18 @@ WHATNOW
 What tam-alot is doing and what comes next. Read this first;
 revise it at the end of every session (work/README-work).
 
-Updated: 2026-12-10, with W41
+Updated: 2026-12-10, with W42
 
 STATE
+
+  Version 0.161.1 on dev. W42 found and fixed the last coverage
+  warning: the AI coding agents page (W39) had a learner section
+  with no <tam-sandbox> worked example, so build-index recorded
+  "missing: worked example" in coverage.json and printed one
+  migration warning. A fixed-sample proposal/test sandbox now
+  teaches the review decision; make lint is clean, make
+  corpus-check passes (2269 pages, 0 broken links), and
+  coverage.json has zero warnings.
 
   Version 0.161.0 on dev. W41 added the Mesa
   explanation page (hardware/architecture/mesa.html)

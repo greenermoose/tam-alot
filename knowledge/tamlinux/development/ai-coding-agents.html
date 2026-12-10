@@ -34,6 +34,46 @@
 <li>Inspect <code>git diff</code>, run the narrowest relevant test, and inspect the test output.</li>
 <li>Commit or reject the result only after the repository instructions and your own review agree.</li>
 </ol>
+<tam-sandbox
+  title="Try it: review an agent's proposal"
+  prompt="you@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="plain"
+  goal="Find the evidence that this proposed change is not ready to commit">
+  <tam-fs>
+    <dir name="/home/alex">
+      <file name="proposal.diff" size="131">--- a/parser.c
++++ b/parser.c
+@@ -12,4 +12,5 @@
+ int parse(const char *s) {
++    if (s == NULL) return 0;
+     return strlen(s);
+ }
+</file>
+      <file name="tests.txt" size="45">test_parse_empty: FAIL
+test_parse_text: PASS
+</file>
+    </dir>
+  </tam-fs>
+  <tam-cmd match="cat proposal.diff" hint="Read what the agent actually changed before judging the goal.">
+    <out>--- a/parser.c
++++ b/parser.c
+@@ -12,4 +12,5 @@
+ int parse(const char *s) {
++    if (s == NULL) return 0;
+     return strlen(s);
+ }
+</out>
+  </tam-cmd>
+  <tam-cmd match="grep FAIL tests.txt" goal="true" hint="The relevant test names the behaviour the change still misses.">
+    <out>test_parse_empty: FAIL</out>
+  </tam-cmd>
+  <tam-init>A proposed parser change and its test output are fixed samples.</tam-init>
+  <tam-hint after="1">A plausible edit is not evidence that the behaviour is fixed.</tam-hint>
+  <tam-hint after="2">The failing test names the case the change should handle.</tam-hint>
+  <tam-fallback>Try cat proposal.diff, then grep FAIL tests.txt.</tam-fallback>
+</tam-sandbox>
+<p>The sandbox uses fixed sample files and output; it does not run an agent or touch your machine. The edit looks reasonable, but a failing test means the task is unfinished: reject the commit and ask for the missing case.</p>
 <h3>Try it</h3>
 <p>Use a scratch repository or an existing low-risk task. Ask the agent to explain a file first; do not ask it to edit until it has named the relevant code and test command.</p>
 <h3>If it goes wrong</h3>

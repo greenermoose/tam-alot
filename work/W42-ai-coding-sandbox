@@ -1,0 +1,55 @@
+W42 AI CODING AGENTS LEARNER SANDBOX, PATCH 0.161.1
+
+Date: 2026-12-10
+AI harness: OpenCode 2.4.3
+AI model: big-pickle
+
+GUIDANCE
+
+  Fred: "Find the root cause of the warning and fix:
+
+  ... tamlinux/tam-alot $ make install
+    materializing corpus...
+    updating glossary indexes...
+    parsing pages (2269 changed / 2269 total)...
+    building corpus indexes...
+  Corpus: 2269 pages, 2269 parsed; indexes current.
+  Learning warnings: 1 level sections need migration; see coverage.json.
+    copying assembled corpus to /home/fred/.local/share/doc/tamlinux/knowledge..."
+
+DONE
+
+  - Root cause: knowledge/tamlinux/development/ai-coding-agents.html
+    (added in W39) has a learner section with Goal, Try it, If it
+    goes wrong and a quiz, but no <tam-sandbox>. The builder sets
+    a section's "sandbox-example" flag only from a <tam-cmd> with a
+    nonempty match attribute and a nonempty <out>; without it the
+    learner anatomy check records "missing: worked example" in
+    build/guide/coverage.json, and the build prints the migration
+    warning. It was the only remaining warning.
+  - Added a learner worked example to that page: a fixed
+    proposal.diff and tests.txt in a plain lesson, with cat and
+    grep commands; the reader finds the failing test that shows the
+    plausible edit is not ready to commit. The prose labels the
+    files and output as fixed samples, not a capture.
+  - Bumped the shared corpus to 0.161.1 (patch): VERSION,
+    knowledge/version, ROADMAP current version line and milestone
+    row.
+  - make lint (page) clean; make corpus-check passes (2269 pages,
+    2269 parsed, 0 broken links) and reports no Learning warnings;
+    coverage.json now has zero warnings.
+
+Checked against: tam-bud tools/build-index.lua learning_metadata
+(sandbox-example detection and learner anatomy list),
+docs/corpus-style.md and docs/corpus-pedagogy.md (worked-example
+rules), tam-alot knowledge/tamlinux/development/ai.html (sandbox
+markup pattern), and the make corpus-check output.
+
+FAILED
+
+  - Nothing.
+
+HANDOFF
+
+  - Rebuild/install on the next authorized run; the warning no
+    longer appears from the assembled corpus. No push requested.
