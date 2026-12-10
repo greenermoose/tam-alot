@@ -2812,6 +2812,7 @@ index.html	bibliography/linux-fbcon.html	neutral-keep
 index.html	bibliography/matrix-spec.html	neutral-keep	
 index.html	bibliography/mdn-indexeddb.html	neutral-keep	
 index.html	bibliography/mdn-web-docs.html	neutral-keep	
+index.html	bibliography/mesa.html	neutral-keep	
 index.html	bibliography/met-origins-writing.html	neutral-keep	
 index.html	bibliography/mongodb-docs.html	neutral-keep	
 index.html	bibliography/mysql-reference.html	neutral-keep	
@@ -4364,6 +4365,7 @@ index.html	hardware/architecture/computer-architecture.html	neutral-keep
 index.html	hardware/architecture/gpu-architecture.html	neutral-keep	
 index.html	hardware/architecture/index.html	neutral-keep	
 index.html	hardware/architecture/instruction-cycle.html	neutral-keep	
+index.html	hardware/architecture/mesa.html	neutral-keep	
 index.html	hardware/diagnostics/hardware-diagnostics.html	neutral-keep	
 index.html	hardware/diagnostics/index.html	neutral-keep	
 index.html	hardware/displays/color-temperature.html	neutral-keep	
@@ -5110,6 +5112,7 @@ terminal/index.html	terminal/ttys-and-virtual-consoles.html	neutral-keep
 terminal/shell/index.html	hardware/architecture/computer-architecture.html	neutral-keep	
 terminal/shell/index.html	hardware/architecture/gpu-architecture.html	neutral-keep	
 terminal/shell/index.html	hardware/architecture/instruction-cycle.html	neutral-keep	
+terminal/shell/index.html	hardware/architecture/mesa.html	neutral-keep	
 terminal/shell/index.html	hardware/diagnostics/hardware-diagnostics.html	neutral-keep	
 terminal/shell/index.html	hardware/displays/computer-graphics.html	neutral-keep	
 terminal/shell/index.html	hardware/foundations/circuits-and-power.html	neutral-keep	

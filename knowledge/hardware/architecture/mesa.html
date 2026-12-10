@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Mesa: the open-source graphics driver collection</title>
+<meta name="topic" content="mesa">
+<meta name="summary" content="How Mesa turns standard graphics APIs into GPU commands, and how it differs from vendor, Windows and macOS driver collections.">
+<meta name="keywords" content="mesa, graphics driver, opengl, vulkan, gallium, radv, anv, nvk, dri, gbm, egl, linux graphics">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="hardware">
+<meta name="parent" content="hardware/architecture/index.html">
+<meta name="prereqs" content="gpu-architecture">
+<meta name="kind" content="explanation">
+<meta name="skills" content="hardware.novice, hardware.learner, hardware.expert">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="hardware/index.html">Hardware</a> / <a href="hardware/architecture/index.html">Computer architecture</a> / Mesa: the open-source graphics driver collection</p></nav>
+
+<p>This page explains what Mesa is, how it turns drawing requests from programs into work for a graphics processor, and how this open-source collection compares with the graphics driver systems used on other platforms.</p>
+<h2>Before this</h2><p><a href="hardware/architecture/gpu-architecture.html">Graphics processing units and CPU-GPU architecture</a></p>
+
+<section data-level="novice">
+<h2>What is Mesa?</h2>
+<p>Mesa is a collection of free, open-source graphics drivers and libraries that let programs draw 3D graphics, windows, and video on Linux and other Unix-like systems without needing a separate driver from the graphics card maker for every application.</p>
+
+<h3>Why it matters</h3>
+<p>When a game, desktop, or 3D program draws on screen, it speaks a standard graphics language such as OpenGL or Vulkan. Mesa provides the translator that understands that language and turns it into instructions the graphics chip can run. Because Mesa is open source and widely shared, one well-maintained code base can support many kinds of graphics hardware.</p>
+
+<h3>How to think about it</h3>
+<p>Think of a graphics card as a skilled worker who speaks only its own machine language. Programs do not speak that language directly; they speak common drawing languages. Mesa is a team of interpreters: each interpreter knows one drawing language and one family of graphics cards. The right interpreter listens to the program and gives the card the exact steps it needs.</p>
+
+<h3>New words</h3>
+<dl>
+<dt>Graphics driver</dt>
+<dd>Software that translates a program's drawing requests into commands a <a href="glossary/g/gpu.html">GPU</a> can execute.</dd>
+<dt><a href="glossary/a/api.html">API</a></dt>
+<dd>Application Programming Interface; a set of rules a program uses to ask another piece of software to do work.</dd>
+<dt>Open source</dt>
+<dd>Software whose source code can be read, changed, and shared under its licence.</dd>
+<dt>Vulkan and OpenGL</dt>
+<dd>Standard graphics APIs. OpenGL is an older, widely supported drawing interface; Vulkan is a newer, lower-level interface that gives programs more direct control.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Mesa in the Linux graphics stack</h2>
+<p><strong>Goal:</strong> you will be able to identify where Mesa sits in the Linux graphics stack, name the files it installs for a Vulkan driver, and distinguish Mesa's user-space role from the kernel graphics driver.</p>
+<p><strong>Before you start:</strong> open a terminal window (<a href="terminal/shell/index.html">The Shell and Streams</a>). The commands in this section only read files and device information; they do not install packages or change system settings.</p>
+<aside class="first-time">
+<p><strong>New to this?</strong> On Linux, graphics work is split. The <a href="glossary/k/kernel.html">kernel</a> driver talks to the hardware and controls memory and permissions. Mesa runs in <a href="glossary/u/user-space.html">user space</a> and translates graphics API calls into command buffers that the kernel driver can submit to the GPU.</p>
+</aside>
+
+<h3>Mental model</h3>
+<pre>
+Application (game, browser, compositor)
+        |
+        |  OpenGL / Vulkan / other API call
+        v
+  Mesa user-space driver
+  (API translation, shader compilation, command building)
+        |
+        |  DRM ioctl / DMA-BUF handle
+        v
+  Linux kernel DRM/KMS driver (for example amdgpu)
+        |
+        v
+      GPU hardware
+</pre>
+
+<h3>Explore: inspect the Mesa Vulkan driver on this system</h3>
+<tam-sandbox
+  title="Try it: inspect the Mesa Vulkan driver on this system"
+  prompt="alex@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="plain"
+  goal="See how a Mesa Vulkan driver is registered and which device node it uses">
+  <tam-cmd match="cat /usr/share/vulkan/icd.d/radeon_icd.json" hint="Read the driver name and library path.">
+    <out>{
+    "ICD": {
+        "api_version": "1.4.354",
+        "library_path": "libvulkan_radeon.so"
+    },
+    "file_format_version": "1.0.1"
+}</out>
+  </tam-cmd>
+  <tam-cmd match="ls -1 /usr/lib/dri | head -5">
+    <out>apple_dri.so
+armada-drm_dri.so
+asahi_dri.so
+crocus_dri.so
+d3d12_dri.so</out>
+  </tam-cmd>
+  <tam-cmd match="drmdevice" goal="true">
+    <out>--- Checking the number of DRM device available ---
+--- Devices reported 1 ---
+--- Retrieving devices information (PCI device revision is ignored) ---
+device[0]
++-> available_nodes 0x05
++-> nodes
+|   +-> nodes[0] /dev/dri/card1
+|   +-> nodes[2] /dev/dri/renderD128
++-> bustype 0000
+|   +-> pci</out>
+  </tam-cmd>
+  <tam-init>Try: cat /usr/share/vulkan/icd.d/radeon_icd.json</tam-init>
+  <tam-hint after="1">The JSON names the Vulkan driver library that the loader will open.</tam-hint>
+  <tam-hint after="2">The output is fixed teaching data; compare it with the commands.</tam-hint>
+  <tam-fallback>Try cat /usr/share/vulkan/icd.d/radeon_icd.json (or type help).</tam-fallback>
+</tam-sandbox>
+<p>The sandbox shows fixed sample output; it does not read or change your system.</p>
+
+<h3>What just happened</h3>
+<ol>
+<li>The Vulkan loader looks in <code>/usr/share/vulkan/icd.d/</code> for small JSON manifests. This manifest says that the driver named by <code>library_path</code> is <code>libvulkan_radeon.so</code>, Mesa's <a href="glossary/r/radv.html">RADV</a> driver for AMD Radeon GPUs.</li>
+<li>The <code>/usr/lib/dri</code> directory holds Mesa driver modules used by OpenGL and related interfaces. One system can have many of them because Mesa ships drivers for many GPU families.</li>
+<li><code>drmdevice</code> shows the kernel-side <a href="glossary/d/drm.html">DRM</a> device nodes. The <code>renderD128</code> node is the render node that user-space drivers such as Mesa use to submit GPU work.</li>
+</ol>
+
+<h3>Try it</h3>
+<p>On your own machine, run <code>ls /usr/share/vulkan/icd.d/</code> and <code>ls /usr/lib/dri | wc -l</code>. Count how many Vulkan driver manifests and DRI modules are present. If you have more than one GPU vendor installed, you may see more than one manifest.</p>
+
+<h3>If it goes wrong</h3>
+<dl>
+<dt><code>/usr/share/vulkan/icd.d/</code> is empty</dt>
+<dd>No Vulkan user-space driver is installed. On a Tamlinux Arch rootstock, the Mesa Vulkan driver package for the GPU family provides this manifest, such as <code>vulkan-radeon</code> for AMD.</dd>
+<dt><code>drmdevice</code> reports no devices</dt>
+<dd>The kernel graphics driver did not bind to the GPU, or you are in an environment without access to <code>/dev/dri</code>. Check that the device exists with <code>ls -l /dev/dri/</code>.</dd>
+<dt>A program uses software rendering</dt>
+<dd>If no hardware driver matches, Mesa can fall back to software renderers such as llvmpipe or lavapipe. That keeps programs working, but it is much slower than using the GPU.</dd>
+</dl>
+
+<aside class="tamlinux">
+<p><strong>On Tamlinux:</strong> Tamlinux uses open-source Linux kernel drivers and Mesa from the Arch rootstock. On the <code>bosgame-tamlinux</code> reference system checked on 2026-12-07, <code>pacman -Qi mesa</code> reported Mesa 1:26.2.5-1, and <code>vulkan-radeon</code> supplied the RADV Vulkan ICD manifest shown above.</p>
+</aside>
+
+<section class="quiz">
+<h3>Check yourself</h3>
+<p>Decide your answer before you reveal it.</p>
+<details class="q">
+<summary><i>Why does Mesa need a kernel DRM driver as well as a Mesa user-space driver?</i></summary>
+<p>Mesa compiles shaders and builds GPU command buffers in user space, but it cannot safely own the hardware by itself. The kernel DRM driver manages memory, permissions, scheduling, and the actual submission of work to the GPU so programs cannot interfere with each other.</p>
+</details>
+<details class="q">
+<summary><i>What does the <code>library_path</code> in a Vulkan ICD JSON file tell the Vulkan loader?</i></summary>
+<p>It names the shared library that implements the Vulkan driver for that installable client driver. The loader opens that library and asks it for the Vulkan functions it provides.</p>
+</details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>Mesa as a driver collection, compared with other stacks</h2>
+
+<h3>Reference: Mesa pieces and neighbouring driver collections</h3>
+<p>Mesa is not one monolithic driver. It is a shared code base containing several API front ends, compiler infrastructure, and hardware drivers. The comparison below separates a driver <em>collection</em> (the set of drivers shipped together) from a driver <em>model</em> (the operating system's rules for how drivers fit).</p>
+<table>
+<tr><th>Stack</th><th>What it is</th><th>Where drivers run</th><th>Typical APIs</th><th>Source/licensing model</th></tr>
+<tr><td>Mesa (Linux/BSD)</td><td>User-space driver collection plus shared compiler/runtime code</td><td>User-space libraries; kernel DRM/KMS handles hardware access</td><td>OpenGL, Vulkan, OpenGL ES, <a href="glossary/e/egl.html">EGL</a>, <a href="glossary/g/gbm.html">GBM</a>, <a href="glossary/v/va-api.html">VA-API</a>/OpenCL via related components</td><td>Open source; core is MIT, with some files under other free licences</td></tr>
+<tr><td>NVIDIA proprietary Linux driver</td><td>Vendor driver stack for NVIDIA GPUs</td><td>Proprietary kernel module plus proprietary user-space libraries</td><td>OpenGL, Vulkan, CUDA, EGL/GBM compatibility layers</td><td>Proprietary; NVIDIA also publishes open kernel modules for newer GPUs, while user space remains separate</td></tr>
+<tr><td>Windows WDDM drivers</td><td>Windows display driver model and vendor driver packages</td><td>Kernel-mode driver (KMD) plus user-mode driver (UMD) per vendor</td><td>Direct3D, DirectX, OpenGL/Vulkan via vendor ICDs</td><td>Vendor-supplied; model defined by Microsoft, implementations usually proprietary</td></tr>
+<tr><td>macOS graphics stack</td><td>Apple platform graphics stack</td><td>System frameworks and drivers managed by macOS</td><td>Metal (primary), plus limited compatibility layers</td><td>Proprietary platform stack; Apple controls driver and API surface</td></tr>
+<tr><td>FreeBSD graphics ports</td><td>Ports/packages that combine LinuxKPI DRM kernel modules and Mesa user space</td><td>Kernel modules (drm-kmod) plus Mesa libraries from ports</td><td>OpenGL, Vulkan, EGL through Mesa where supported</td><td>Open source components packaged for FreeBSD; uses Linux driver code through a compatibility layer</td></tr>
+<tr><td>AMDVLK (discontinued)</td><td>Former AMD open-source Vulkan driver separate from RADV</td><td>User-space Vulkan ICD with kernel amdgpu</td><td>Vulkan</td><td>Open source, but discontinued in 2025; AMD directed users to RADV</td></tr>
+</table>
+
+<h3>How it works</h3>
+<p>Mesa sits mostly in user space. A program calls a graphics API; the loader selects an installable client driver (ICD) or GL driver module; Mesa translates shaders and state into GPU-specific commands; and the kernel DRM driver schedules and submits those commands. The important boundary is that Mesa is not a kernel driver: it needs a kernel driver such as <code>amdgpu</code>, <code>i915</code>/<code>xe</code>, or <code>nouveau</code>.</p>
+<p>Inside Mesa, common work is shared. The Gallium framework provides a common driver architecture for many OpenGL-style drivers, while Vulkan drivers such as <a href="glossary/r/radv.html">RADV</a> (AMD), <a href="glossary/a/anv.html">ANV</a> (Intel), and <a href="glossary/n/nvk.html">NVK</a> (NVIDIA) implement the Vulkan API directly as Mesa drivers. NIR is Mesa's common shader intermediate representation used to optimise and lower shaders before backend code generation. The loader/ABI side is visible in files such as <code>/usr/share/vulkan/icd.d/*.json</code> and <code>/usr/lib/dri/*_dri.so</code>.</p>
+<p>Mesa also contains software paths. llvmpipe, softpipe, lavapipe and similar drivers can render on the CPU when no hardware path is available. These are useful for testing, virtual machines, or recovery, but they are not the same thing as a hardware-accelerated vendor driver.</p>
+
+<h3>Why Tamlinux chose this</h3>
+<p>Tamlinux uses the Linux kernel and the Mesa open-source drivers because they fit the project's goals: inspectable code, normal package updates, and no dependence on vendor-only desktop stacks. On AMD hardware this means the kernel <code>amdgpu</code> driver and Mesa's RADV/radeonsi drivers can be installed as ordinary packages from the Arch rootstock.</p>
+
+<h3>Edge cases and failure modes</h3>
+<ul>
+<li><strong>API/library/driver are different layers.</strong> Vulkan is an API specification; the Vulkan loader finds ICDs; RADV is one Mesa ICD. Saying "install Vulkan" usually means installing a loader and a driver, not replacing the API.</li>
+<li><strong>Conformance is per driver and build.</strong> Mesa implements OpenGL and Vulkan APIs, but conformance is not automatic for every driver/hardware combination. The Mesa project states this explicitly in its licence/disclaimer page.</li>
+<li><strong>Licensing is mostly MIT, not uniform.</strong> Mesa's core code is MIT licensed, but the distribution contains components with other free licences; old GLX client code uses SGI Free Software License B. Avoid calling the whole tree "just MIT" without that qualification.</li>
+<li><strong>Vendor and open drivers can coexist awkwardly.</strong> A system may have multiple ICDs or GL drivers installed. Loader selection, environment variables, or missing kernel modules can make the "wrong" driver appear active.</li>
+<li><strong>Kernel/userspace mismatch breaks acceleration.</strong> A Mesa driver cannot work fully without the matching kernel DRM support, firmware, and device permissions. Symptoms range from missing <code>/dev/dri/renderD*</code> to software fallback.</li>
+</ul>
+
+<section class="quiz">
+<h3>Check yourself</h3>
+<p>Decide your answer before you reveal it.</p>
+<details class="q open">
+<summary>Why is WDDM described as a driver model while Mesa is described as a driver collection?</summary>
+<p>WDDM is Microsoft's Windows architecture that defines how kernel-mode and user-mode display drivers interact with the operating system. Mesa is a body of driver and runtime code that implements graphics APIs on systems such as Linux; it sits inside an OS model (DRM/KMS on Linux) rather than being that OS model itself.</p>
+</details>
+<details class="q open">
+<summary>When AMD discontinued AMDVLK in 2025, what changed for most Linux users?</summary>
+<p>Little in practice, because RADV had already become the default Mesa Vulkan driver for AMD on most Linux systems. The change mainly unified AMD's open-source Vulkan effort around RADV instead of maintaining a separate AMDVLK stack.</p>
+</details>
+</section>
+
+<h3>Sources</h3>
+<ul>
+<li><cite data-ref="mesa"><a href="bibliography/mesa.html">Mesa 3D Graphics Library Documentation</a></cite> &mdash; project overview, systems, history, licence, release process, and source tree.</li>
+<li><cite data-ref="drm-kms"><a href="bibliography/drm-kms.html">Linux DRM/KMS Documentation</a></cite> &mdash; kernel-side DRM, KMS and buffer management interfaces that Mesa drivers use.</li>
+<li><a href="https://docs.mesa3d.org/systems.html">Mesa platforms and drivers (online)</a> &mdash; supported platforms, APIs and hardware drivers.</li>
+<li><a href="https://docs.mesa3d.org/license.html">Mesa license and copyright (online)</a> &mdash; MIT core and component-specific licensing.</li>
+<li><a href="https://github.com/KhronosGroup/Vulkan-Loader/blob/main/docs/LoaderDriverInterface.md">Vulkan Loader Driver Interface (online)</a> &mdash; ICD manifest discovery and loader/driver contract.</li>
+<li><a href="https://learn.microsoft.com/en-us/windows-hardware/drivers/display/windows-vista-display-driver-model-design-guide">Windows Display Driver Model (WDDM) design guide (online)</a> &mdash; Microsoft's kernel-mode/user-mode display driver model.</li>
+<li><a href="https://github.com/freebsd/drm-kmod">FreeBSD drm-kmod (online)</a> and <a href="https://cgit.freebsd.org/ports/tree/graphics/drm-kmod/pkg-descr">FreeBSD drm-kmod port description (online)</a> &mdash; LinuxKPI-based DRM kernel modules used with Mesa on FreeBSD.</li>
+<li><a href="https://www.phoronix.com/news/AMDVLK-Discontinued">AMD discontinues AMDVLK (Phoronix, 2025, online)</a> and <a href="https://github.com/GPUOpen-Drivers/AMDVLK">AMDVLK repository notice (online)</a> &mdash; AMD's 2025 shift to RADV.</li>
+</ul>
+
+<h3>Improve it</h3>
+<p>Compare the active graphics stack on another machine: record which DRM kernel driver is bound, which Vulkan ICD manifests exist, and whether the active renderer is a hardware Mesa driver or a software renderer.</p>
+</section>
+
+<h2>Next</h2><p><a href="hardware/displays/computer-graphics.html">Computer graphics and the rendering pipeline</a> &mdash; see how drawing commands become pixels on screen.</p>
+<h2>Related</h2><ul><li><a href="hardware/architecture/gpu-architecture.html">Graphics processing units and CPU-GPU architecture</a> &mdash; the CPU/GPU split and Linux graphics stack layers.</li><li><a href="desktop/session/compositors.html">How windows appear on your screen</a> &mdash; how a Wayland compositor uses GPU buffers to build the desktop.</li><li><a href="hardware/displays/display-cables.html">Display interfaces, video cables, and connectors</a> &mdash; how completed frames leave the GPU for a monitor.</li></ul>
+
+</body>
+</html>

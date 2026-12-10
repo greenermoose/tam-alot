@@ -157,7 +157,7 @@ crw-rw-rw-+ 1 root render 226, 128 Nov  1 11:00 renderD128</out>
 <table>
 <tr><th>Layer</th><th>Components</th><th>Role</th><th>Address Space</th></tr>
 <tr><td>Application</td><td>Foot, Firefox, Blender, mpv</td><td>Generates visual content; issues <a href="glossary/a/api.html">API</a> draw calls</td><td>User space</td></tr>
-<tr><td>User-space Driver</td><td>Mesa (RadeonSI, <a href="glossary/r/radv.html">RADV</a>, Iris, <a href="glossary/a/anv.html">ANV</a>, <a href="glossary/n/nvk.html">NVK</a>)</td><td>Translates API calls into hardware bytecode; builds command streams</td><td>User space (linked as shared library)</td></tr>
+<tr><td>User-space Driver</td><td><a href="hardware/architecture/mesa.html">Mesa</a> (RadeonSI, <a href="glossary/r/radv.html">RADV</a>, Iris, <a href="glossary/a/anv.html">ANV</a>, <a href="glossary/n/nvk.html">NVK</a>)</td><td>Translates API calls into hardware bytecode; builds command streams</td><td>User space (linked as shared library)</td></tr>
 <tr><td>Window System</td><td>Wayland <a href="glossary/c/compositor.html">Compositor</a> (<a href="glossary/t/tam-pane.html">tam-pane</a>, Sway), <code>wl_surface</code></td><td>Allocates client surfaces; coordinates composited screen scenes</td><td>User space (compositor process)</td></tr>
 <tr><td>Kernel DRM Subsystem</td><td>Direct Rendering Manager (DRM core)</td><td>Arbitrates access to GPU; schedules hardware command queues</td><td>Kernel space (GPL-2.0)</td></tr>
 <tr><td>Kernel Device Driver</td><td><code>amdgpu</code>, <code>i915</code>, <code>xe</code>, <code>nouveau</code>, <code>panfrost</code></td><td>Direct hardware register access, clock gating, interrupt handling</td><td>Kernel space</td></tr>
@@ -178,7 +178,7 @@ crw-rw-rw-+ 1 root render 226, 128 Nov  1 11:00 renderD128</out>
 
 <h3>Why Tamlinux chose this</h3>
 
-<p>Tamlinux builds strictly on open-source Linux kernel drivers and upstream Mesa implementations. Proprietary out-of-tree graphics drivers tie the operating system to specific kernel versions, break during routine rolling updates, and complicate debugging. Using open-source Mesa drivers allows Tamlinux to maintain a lean, stable rootstock where graphics updates retire cleanly alongside system packages.</p>
+<p>Tamlinux builds strictly on open-source Linux kernel drivers and upstream <a href="hardware/architecture/mesa.html">Mesa</a> implementations. Proprietary out-of-tree graphics drivers tie the operating system to specific kernel versions, break during routine rolling updates, and complicate debugging. Using open-source Mesa drivers allows Tamlinux to maintain a lean, stable rootstock where graphics updates retire cleanly alongside system packages.</p>
 
 <h3>Edge cases and failure modes</h3>
 
@@ -211,7 +211,7 @@ crw-rw-rw-+ 1 root render 226, 128 Nov  1 11:00 renderD128</out>
 <ul>
 <li><cite data-ref="real-time-rendering"><a href="bibliography/real-time-rendering.html">Real-Time Rendering</a></cite> &mdash; Akenine-Möller et al. GPU microarchitecture, compute pipelines, and memory hierarchies.</li>
 <li><cite data-ref="drm-kms"><a href="bibliography/drm-kms.html">Linux DRM/KMS Documentation</a></cite> &mdash; Kernel memory managers (GEM/TTM), command submission, and buffer sharing protocols.</li>
-<li><a href="https://docs.mesa3d.org/">Mesa 3D Graphics Library Documentation (online)</a> &mdash; Freedesktop.org. Architecture of open-source OpenGL and Vulkan device drivers.</li>
+<li><cite data-ref="mesa"><a href="bibliography/mesa.html">Mesa 3D Graphics Library Documentation</a></cite> &mdash; Freedesktop.org. Architecture of open-source OpenGL and Vulkan device drivers.</li>
 </ul>
 
 <h3>Improve it</h3>
@@ -220,7 +220,7 @@ crw-rw-rw-+ 1 root render 226, 128 Nov  1 11:00 renderD128</out>
 </section>
 
 <h2>Next</h2><p><a href="hardware/displays/computer-graphics.html">Computer graphics and the rendering pipeline</a> &mdash; learn how geometric primitives are turned into rasterized pixels.</p>
-<h2>Related</h2><ul><li><a href="hardware/displays/display-cables.html">Display interfaces, video cables, and connectors</a> &mdash; discover how the GPU transmits completed frames to physical monitors.</li><li><a href="hardware/displays/display-history.html">Computer displays and the history of visual output</a> &mdash; explore the historical journey from vacuum tubes to touchscreens.</li><li><a href="desktop/session/compositors.html">How windows appear on your screen</a> &mdash; see how Wayland compositors assemble window buffers into a desktop.</li></ul>
+<h2>Related</h2><ul><li><a href="hardware/architecture/mesa.html">Mesa: the open-source graphics driver collection</a> &mdash; how Mesa turns graphics APIs into GPU commands and compares with other driver stacks.</li><li><a href="hardware/displays/display-cables.html">Display interfaces, video cables, and connectors</a> &mdash; discover how the GPU transmits completed frames to physical monitors.</li><li><a href="hardware/displays/display-history.html">Computer displays and the history of visual output</a> &mdash; explore the historical journey from vacuum tubes to touchscreens.</li><li><a href="desktop/session/compositors.html">How windows appear on your screen</a> &mdash; see how Wayland compositors assemble window buffers into a desktop.</li></ul>
 
 </body>
 </html>

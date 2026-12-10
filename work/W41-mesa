@@ -1,0 +1,71 @@
+W41 MESA EXPLANATION PAGE, MINOR 0.161.0
+
+Date: 2026-12-10
+AI harness: OpenCode 2.4.3
+AI model: big-pickle
+
+GUIDANCE
+
+  Fred: add a detailed teaching page about Mesa
+  to the tam-alot corpus, including a comparison
+  with other driver collections. Then "Make it so".
+
+DONE
+
+  - New knowledge/hardware/architecture/mesa.html,
+    titled "Mesa: the open-source graphics driver
+    collection". Novice, learner and expert ladder.
+    The novice section explains drivers and APIs;
+    the learner section walks the Linux graphics
+    stack and reads the Vulkan ICD manifest,
+    /usr/lib/dri and drmdevice in a fixed-output
+    sandbox (read-only commands only); the expert
+    section has a six-row comparison of Mesa,
+    NVIDIA proprietary Linux, Windows WDDM, macOS,
+    FreeBSD ports and the discontinued AMDVLK, plus
+    the API/library/driver/model distinction,
+    licensing qualification and conformance caveats.
+  - Cross-links: architecture hub row, GPU
+    architecture stack table and Related/Sources,
+    and short "Learn more" links from RADV, ANV,
+    NVK, DRM, GBM and EGL.
+  - New knowledge/bibliography/mesa.html citing the
+    official Mesa 3D documentation. Added Mesa rows
+    to bibliography/index.html (author, title,
+    graphics, hardware, advanced and manual views).
+  - volume0-pages.tsv rows for the new pages' links
+    to index.html and for mesa.html's link to
+    terminal/shell/index.html.
+  - Bumped the shared corpus to 0.161.0 (minor):
+    VERSION, knowledge/version, ROADMAP current
+    version line and milestone row.
+  - make lint clean; make lint-review clean; full
+    make corpus-check passes (2269 pages, 0 broken
+    links); standalone Volume 1 assemble --check
+    passes (2219 pages), so cross-volume rows are
+    complete.
+
+Checked against: docs.mesa3d.org (systems, history,
+license, source tree, release calendar, Vulkan
+environment), Khronos Vulkan LoaderDriverInterface,
+Microsoft WDDM design guide, FreeBSD drm-kmod and
+ports pkg-descr, AMDVLK discontinuation notice
+(AMD GPUOpen) and Phoronix 2025 report. Host
+evidence from bosgame-tamlinux checked 2026-12-07:
+mesa 1:26.2.5-1, vulkan-radeon 1:26.2.5-1,
+libdrm 2.4.134-1; radeon_icd.json reports
+libvulkan_radeon.so and api_version 1.4.354;
+/usr/lib/dri has 66 modules; drmdevice shows
+card1 and renderD128.
+
+FAILED
+
+  - Nothing.
+
+HANDOFF
+
+  - Next audit remains per cadence. No push
+    requested. work/W39 is already used by the AI
+    coding harness record, so this session uses
+    W41; the stale W39-mesa claim path was kept but
+    is unused.
