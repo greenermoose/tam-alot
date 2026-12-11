@@ -18,7 +18,6 @@
 
 
 <p>This page explains how the physical parts of a computer are organized to store data and execute instructions.</p>
-<h2>Before this</h2><p><a href="hardware/foundations/digital-logic.html">Digital logic and binary computation</a></p>
 <p>Every digital computer coordinates three primary components: a Central Processing Unit (<a href="glossary/c/cpu.html">CPU</a>) to perform calculations, Primary Memory (<a href="glossary/r/ram.html">RAM</a>) to hold active instructions and data, and Secondary Storage (<a href="glossary/n/nvme.html">NVMe</a>, <a href="glossary/s/ssd.html">SSD</a>, or hard disk) to persist information when powered off. Understanding computer architecture clarifies how data travels across system buses, why cache hierarchies exist, and how instruction set architectures bridge software with silicon.</p>
 
 <section data-level="novice">
@@ -45,6 +44,10 @@
 <section data-level="learner">
 <h2>The computer hardware triad and CPU inspection</h2>
 <p><strong>Goal:</strong> you will be able to identify the primary hardware components of a computer, inspect your processor architecture and cache topology using standard <a href="glossary/c/command.html">commands</a>, and understand the Von Neumann model.</p>
+<h3>Background knowledge</h3>
+<ul>
+<li><a href="hardware/foundations/digital-logic.html">Digital logic and binary computation</a></li>
+</ul>
 <p><strong>Before you start:</strong> open a terminal window (<a href="terminal/shell/index.html">The Shell and Streams</a>). All inspection commands in this section are read-only and require no administrative privileges.</p>
 <aside class="first-time">
 <p><strong>New to this?</strong> The <code>$</code> prompt indicates the shell is ready for a command. Do not type the <code>$</code>. The <code>lscpu</code> command reads hardware data from the Linux kernel without changing any system configuration.</p>
@@ -197,7 +200,7 @@ Node 0 MemUsed:        19610156 kB</out>
 <h3>Check yourself</h3>
 <p>Decide your answer before you reveal it.</p>
 <details class="q open">
-<summary>How does Direct Memory Access (DMA) interact with CPU caches, and what mechanism ensures consistency?</summary>
+<summary><i>How does Direct Memory Access (DMA) interact with CPU caches, and what mechanism ensures consistency?</i></summary>
 <p>When a DMA controller writes data from a storage device directly into DRAM, CPU caches might still hold older, stale versions of those memory addresses. On coherent architectures like modern x86 and <a href="glossary/a/arm.html">ARM</a>, the hardware bus interface snoops DMA transactions and automatically invalidates or updates matching cache lines, ensuring processor cores read fresh data without manual cache flushing.</p>
 </details>
 </section>

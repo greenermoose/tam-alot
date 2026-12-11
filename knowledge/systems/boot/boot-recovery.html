@@ -15,7 +15,6 @@
 <nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="systems/index.html">Systems and administration</a> / <a href="systems/boot/index.html">Startup and boot</a> / When your computer cannot start</p></nav>
 
 <p>This page explains ways to start or repair your computer when its usual startup fails.</p>
-<h2>Before this</h2><p><a href="systems/maintenance/index.html">System Maintenance and Reliability</a> · <a href="systems/storage/hierarchy.html">Files and folders</a></p>
 <p>If the usual startup fails, you may be able to start with a different set of system files or use separate recovery tools. The name shown in a menu does not tell you which problems an option can solve.</p>
 <section data-level="novice">
 <h2>What is a boot recovery route?</h2>
@@ -39,6 +38,11 @@
 <h2>Find the last stage that worked</h2>
 <p><strong>Goal:</strong> you will be able to record a startup symptom and
 choose the next kind of help without changing the system.</p>
+<h3>Background knowledge</h3>
+<ul>
+<li><a href="systems/maintenance/index.html">System Maintenance and Reliability</a></li>
+<li><a href="systems/storage/hierarchy.html">Files and folders</a></li>
+</ul>
 <p><strong>Before you start:</strong> read the <a href="systems/boot/boot.html?level=1">boot chain</a>.
 Use the fictional scenario below; no restart or boot-menu selection is needed.</p>
 <aside class="first-time"><p>A bootloader menu appears
@@ -121,8 +125,8 @@ and approve a single specific operation with a success check.</p>
 <section class="quiz">
 <h3>Check yourself</h3>
 <p>Decide before revealing a model answer.</p>
-<details class="q open"><summary>What evidence would justify “independent rescue route”?</summary><p>Name the failure it avoids and record the separate loader/image/environment, firmware access, storage support and required credentials. A tested external boot can demonstrate startup; it still does not demonstrate that an intended backup restores correctly. State each acceptance boundary.</p></details>
-<details class="q open"><summary>How would you distinguish an image failure from root-state failure without changing both?</summary><p>Preserve the exact error and selected entry, compare documented image/root dependencies, and choose a separately approved diagnostic that changes one suspect dependency. If no safe discriminator exists, retain both explanations and prepare external inspection rather than claiming certainty.</p></details>
+<details class="q open"><summary><i>What evidence would justify “independent rescue route”?</i></summary><p>Name the failure it avoids and record the separate loader/image/environment, firmware access, storage support and required credentials. A tested external boot can demonstrate startup; it still does not demonstrate that an intended backup restores correctly. State each acceptance boundary.</p></details>
+<details class="q open"><summary><i>How would you distinguish an image failure from root-state failure without changing both?</i></summary><p>Preserve the exact error and selected entry, compare documented image/root dependencies, and choose a separately approved diagnostic that changes one suspect dependency. If no safe discriminator exists, retain both explanations and prepare external inspection rather than claiming certainty.</p></details>
 </section>
 
 <h3>Sources</h3><ul><li><a href="https://uefi.org/specifications">UEFI specifications (online)</a>: boot manager and default application names.</li>

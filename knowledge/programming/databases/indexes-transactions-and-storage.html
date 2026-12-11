@@ -122,11 +122,11 @@ Mapping the coast,1999</file>
 <section class="quiz">
 <h3>Check yourself</h3>
 <details class="q open">
-<summary>A read is slow only for queries filtering on one column. What do you inspect first?</summary>
+<summary><i>A read is slow only for queries filtering on one column. What do you inspect first?</i></summary>
 <p>Check the query plan and the column's statistics before adding an index. If the plan already uses an index, look at selectivity, stale statistics, or parameter values; an index is not a universal speed-up.</p>
 </details>
 <details class="q open">
-<summary>Why can a committed transaction still be absent from a dirty page on disk?</summary>
+<summary><i>Why can a committed transaction still be absent from a dirty page on disk?</i></summary>
 <p>The commit may be durable in the write-ahead log while the changed data page remains in the buffer cache. Recovery replays the log to bring the page up to date, which is why log flush order matters.</p>
 </details>
 </section>

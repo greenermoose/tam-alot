@@ -17,7 +17,6 @@
 <nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="terminal/index.html">Terminals and shells</a> / Text screens and terminal windows</p></nav>
 
 <p>TTYs are terminal device interfaces; virtual consoles provide text sessions on the machine itself before a desktop starts.</p>
-<h2>Before this</h2><p><a href="tamlinux/components.html">Understanding the whole system</a> · <a href="desktop/session/compositors.html">How windows appear on your screen</a></p>
 <p>A virtual console is a text screen you can use outside the desktop. A terminal is a place to type and read text; a terminal window works inside the desktop.</p>
 <section data-level="novice">
 <h2>What are TTYs and virtual consoles?</h2>
@@ -38,7 +37,11 @@
 <section data-level="learner">
 <h2>Find the console device</h2>
 <p><strong>Goal:</strong> read a fixed sysfs path for tty0</p>
-<p><strong>Before this:</strong> <a href="tamlinux/components.html">Understanding the whole system</a>.</p>
+<h3>Background knowledge</h3>
+<ul>
+<li><a href="tamlinux/components.html">Understanding the whole system</a></li>
+<li><a href="desktop/session/compositors.html">How windows appear on your screen</a></li>
+</ul>
 <tam-sandbox
   title="Try it: inspect a tty path"
   prompt="you@tamlinux:~ $ "

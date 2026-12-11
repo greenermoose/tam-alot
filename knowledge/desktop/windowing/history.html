@@ -37,7 +37,7 @@
 <section data-level="learner">
 <h2>Follow one idea through time</h2>
 <p><strong>Goal:</strong> you will be able to name the main stages that led from shared screens to today's X11 and Wayland desktops.</p>
-<p><strong>Learner path:</strong> start: <a href="desktop/windowing/history.html?level=2">A short history of windowing systems</a>; next: <a href="desktop/windowing/x11.html?level=2">How X11 draws windows</a>.</p>
+<p><strong>Learner path:</strong> start: A short history of windowing systems; next: <a href="desktop/windowing/x11.html?level=2">How X11 draws windows</a>.</p>
 <h3>Try the idea in a sandbox</h3>
 <tam-sandbox title="Try it: Place the two display systems on a historical timeline"
   prompt="alex@tamlinux:~ $ " cwd="/home/alex" lesson="plain"
@@ -60,7 +60,7 @@
 </dl>
 <aside class="tamlinux"><p><strong>On Tamlinux:</strong> Northern Torch starts <a href="glossary/t/tam-pane.html">tam-pane</a> as its Wayland compositor.</p></aside>
 <section class="quiz"><h3>Check yourself</h3><p>Decide your answer before you reveal it.</p>
-<details class="q"><summary>Why did overlapping windows need a program to manage them?</summary><p>Because more than one program draws into the same screen area. Something must decide which rectangle is on top, where it sits, and where keyboard and mouse events go. X11 called that program a window manager; Wayland folds the job into the compositor.</p></details>
+<details class="q"><summary><i>Why did overlapping windows need a program to manage them?</i></summary><p>Because more than one program draws into the same screen area. Something must decide which rectangle is on top, where it sits, and where keyboard and mouse events go. X11 called that program a window manager; Wayland folds the job into the compositor.</p></details>
 </section>
 </section>
 
@@ -87,7 +87,7 @@
 <li>A desktop environment is not a display protocol. GNOME and KDE can sit above different display systems over time.</li>
 <li>"Client-side decorations" moved title bars into applications and changed what a window manager appears to draw.</li>
 </ul>
-<section class="quiz"><h3>Check yourself</h3><details class="q open"><summary>If a desktop says it supports both X11 and Wayland sessions, what has actually changed between those sessions?</summary><p>Model answer: the display protocol and the process that owns presentation changed, not the applications' wish to show windows. In an X11 session a separate X server and window manager handle drawing and placement. In a Wayland session the compositor does both. The desktop shell and toolkits may stay similar, though toolkits choose different backends. Compatibility layers such as <a href="glossary/x/xwayland.html">XWayland</a> can blur the visible result.</p></details></section>
+<section class="quiz"><h3>Check yourself</h3><details class="q open"><summary><i>If a desktop says it supports both X11 and Wayland sessions, what has actually changed between those sessions?</i></summary><p>Model answer: the display protocol and the process that owns presentation changed, not the applications' wish to show windows. In an X11 session a separate X server and window manager handle drawing and placement. In a Wayland session the compositor does both. The desktop shell and toolkits may stay similar, though toolkits choose different backends. Compatibility layers such as <a href="glossary/x/xwayland.html">XWayland</a> can blur the visible result.</p></details></section>
 <h3>Sources</h3>
 <p>See <cite data-ref="x11-protocol"><a href="bibliography/x11-protocol.html">the X Window System protocol documentation</a></cite>, <cite data-ref="wayland-protocol"><a href="bibliography/wayland-protocol.html">the Wayland protocol</a></cite>, <cite data-ref="windows-docs"><a href="bibliography/windows-docs.html">Windows app documentation</a></cite> and <cite data-ref="apple-docs"><a href="bibliography/apple-docs.html">Apple's macOS documentation</a></cite>.</p>
 </section>

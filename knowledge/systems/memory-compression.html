@@ -18,7 +18,6 @@
 
 
 <p>This page explains one way a computer can make better use of its working memory.</p>
-<h2>Before this</h2><p><a href="tamlinux/development/index.html">Developing Tamlinux</a> · <a href="systems/maintenance/resources.html">How your computer uses its resources</a></p>
 <p>When working memory runs short, a computer can move some information elsewhere. <a href="glossary/z/zram.html">ZRAM</a> compresses information in memory to make room; the benefit depends on the information and the machine.</p>
 
 <section data-level="novice">
@@ -42,6 +41,11 @@
 <section data-level="learner">
 <h2>Inspecting active ZRAM swap</h2>
 <p><strong>Goal:</strong> you will be able to query active compressed RAM swap using <code>zramctl</code>, identify compressed versus uncompressed memory metrics, and recognize when ZRAM is protecting your workstation from disk thrashing.</p>
+<h3>Background knowledge</h3>
+<ul>
+<li><a href="tamlinux/development/index.html">Developing Tamlinux</a></li>
+<li><a href="systems/maintenance/resources.html">How your computer uses its resources</a></li>
+</ul>
 <p><strong>Before you start:</strong> open a terminal (<a href="terminal/shell/index.html">The Shell and Streams</a>). Review basic memory and resource monitoring (<a href="systems/maintenance/resources.html">Resources and Performance</a>). These inspection commands are completely read-only and do not alter system configuration or running processes.</p>
 <aside class="first-time">
 <p>When running diagnostic commands like <code>zramctl</code>, you do not need administrative or root privileges for read queries. The output displays active devices directly in your terminal. If the command displays a single device like <code>/dev/zram0</code> mounted at <code>[SWAP]</code>, compressed in-RAM swap is active and handling memory pressure automatically.</p>
@@ -190,7 +194,7 @@ Disk Swapfile (/swap/swapfile on NVMe/SSD)
 <h3>Check yourself</h3>
 <p>Decide your answer before you reveal it.</p>
 <details class="q open">
-<summary>Why does the kernel's traditional buddy allocator cause unacceptable internal fragmentation for compressed RAM swap?</summary>
+<summary><i>Why does the kernel's traditional buddy allocator cause unacceptable internal fragmentation for compressed RAM swap?</i></summary>
 <p>The standard buddy allocator allocates memory only in power-of-two page chunks (e.g. 4 KiB, 8 KiB). Compressed memory pages produce variable, odd-sized chunks (e.g. 1,420 bytes). Allocating a full 4 KiB page to store 1,420 bytes wastes over 65% of the allocated space as internal fragmentation. <code>zsmalloc</code> solves this by clustering heterogeneous compressed chunks tightly into multi-page objects.</p>
 </details>
 </section>

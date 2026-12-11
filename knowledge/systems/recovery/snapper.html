@@ -15,7 +15,6 @@
 <nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="systems/index.html">Systems and administration</a> / <a href="systems/recovery/index.html">Recovery and rollback</a> / Using Snapper to help recover information</p></nav>
 
 <p>This page explains a tool that records earlier states of stored information so you can recover them.</p>
-<h2>Before this</h2><p><a href="systems/maintenance/index.html">System Maintenance and Reliability</a> · <a href="systems/storage/hierarchy.html">Files and folders</a></p>
 <p>Snapper is a tool for keeping records of earlier states of stored information. The exercises here only inspect information or use a temporary model; they do not create, delete, or restore a real snapshot.</p>
 <section data-level="novice">
 <h2>What are Snapper snapshots?</h2>
@@ -39,6 +38,11 @@
 <h2>Identify the configured subvolume</h2>
 <p><strong>Goal:</strong> you will be able to distinguish a Snapper
 configuration from a snapshot and state what a configuration query proves.</p>
+<h3>Background knowledge</h3>
+<ul>
+<li><a href="systems/maintenance/index.html">System Maintenance and Reliability</a></li>
+<li><a href="systems/storage/hierarchy.html">Files and folders</a></li>
+</ul>
 <p><strong>Before you start:</strong> read the
 <a href="glossary/s/snapshot.html">snapshot definition</a> and
 <a href="systems/recovery/rollback.html?level=1">rollback orientation</a>. Snapper
@@ -157,8 +161,8 @@ restore change. Do not run cleanup, delete or rollback to complete the exercise.
 <section class="quiz">
 <h3>Check yourself</h3>
 <p>Decide before revealing a model answer.</p>
-<details class="q open"><summary>Why can a successful Snapper rollback leave the next boot using another subvolume?</summary><p>The loader may pass an explicit subvolume selector, while classic rollback changes the filesystem default. Inspect both selectors and the provider contract; do not assume one controls the other.</p></details>
-<details class="q open"><summary>How would you assess a proposal to keep only the newest snapshot?</summary><p>Identify which recovery case each retained checkpoint covers, its boot-image dependencies, external backups and later-write policy. Confirm cleanup assignments and shared-space costs. A recent timestamp is not evidence of a known-good or bootable state; keep deletion pending until those needs are satisfied.</p></details>
+<details class="q open"><summary><i>Why can a successful Snapper rollback leave the next boot using another subvolume?</i></summary><p>The loader may pass an explicit subvolume selector, while classic rollback changes the filesystem default. Inspect both selectors and the provider contract; do not assume one controls the other.</p></details>
+<details class="q open"><summary><i>How would you assess a proposal to keep only the newest snapshot?</i></summary><p>Identify which recovery case each retained checkpoint covers, its boot-image dependencies, external backups and later-write policy. Confirm cleanup assignments and shared-space costs. A recent timestamp is not evidence of a known-good or bootable state; keep deletion pending until those needs are satisfied.</p></details>
 </section>
 
 <h3>Sources</h3><ul><li><a href="man:snapper(8)">snapper(8)</a> and <a href="man:snapper-configs(5)">snapper-configs(5)</a>: installed semantics.</li>

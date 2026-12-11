@@ -18,7 +18,6 @@
 
 
 <p>This page explains how computers send data across serial and parallel channels, and how simplex, half-duplex, and full-duplex communication modes operate.</p>
-<h2>Before this</h2><p><a href="hardware/foundations/circuits-and-power.html">Electrical circuits, semiconductors, and power delivery</a> · <a href="hardware/architecture/computer-architecture.html">Computer architecture and hardware systems</a></p>
 <p>At the silicon level, data inside a computer consists of patterns of binary bits. To exchange information between separate chips, expansion cards, or external peripherals, those bits must travel across physical communication channels. Understanding the architectural differences between sending bits one by one (serial) versus sending them side-by-side (parallel), why modern computing abandoned wide parallel ribbon cables for high-speed serial lanes, and how devices coordinate transmission directionality clarifies system interconnect design.</p>
 
 <section data-level="novice">
@@ -44,6 +43,11 @@
 <section data-level="learner">
 <h2>Moving bits: serial vs parallel, and duplex directionality</h2>
 <p><strong>Goal:</strong> you will be able to explain the fundamental difference between serial and parallel channels and identify simplex, half-duplex, and full-duplex communication.</p>
+<h3>Background knowledge</h3>
+<ul>
+<li><a href="hardware/foundations/circuits-and-power.html">Electrical circuits, semiconductors, and power delivery</a></li>
+<li><a href="hardware/architecture/computer-architecture.html">Computer architecture and hardware systems</a></li>
+</ul>
 <p><strong>Before you start:</strong> open a terminal window (<a href="terminal/shell/index.html">The Shell and Streams</a>). The commands in this section query terminal communication settings without modifying system configuration.</p>
 <aside class="first-time">
 <p><strong>New to this?</strong> In everyday computing, "serial" means one after another in a line, while "parallel" means happening at the exact same time side-by-side. The terminal itself acts like a serial communication channel connecting your keyboard and display to running programs.</p>
@@ -200,7 +204,7 @@ intr = ^C; quit = ^\; erase = ^?; kill = ^U; eof = ^D; eol = &lt;undef&gt;;</out
 <h3>Check yourself</h3>
 <p>Decide your answer before you reveal it.</p>
 <details class="q open">
-<summary>How does 8b/10b line encoding prevent receiver clock drift and baseline wander in high-speed serial links?</summary>
+<summary><i>How does 8b/10b line encoding prevent receiver clock drift and baseline wander in high-speed serial links?</i></summary>
 <p>8b/10b encoding maps every 8-bit data byte into a carefully chosen 10-bit symbol. The symbol dictionary guarantees two vital properties: first, it limits the maximum run of consecutive identical bits to five, ensuring frequent voltage transitions so the receiver's Clock Data Recovery (CDR) circuit stays locked to the clock; second, it maintains a running disparity (equal count of 1s and 0s over time), preventing DC charge accumulation on AC-coupling capacitors.</p>
 </details>
 </section>

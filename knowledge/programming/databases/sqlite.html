@@ -118,11 +118,11 @@
 <section class="quiz">
 <h3>Check yourself</h3>
 <details class="q open">
-<summary>An application writes heavily from several threads. Why might SQLite be the wrong tool?</summary>
+<summary><i>An application writes heavily from several threads. Why might SQLite be the wrong tool?</i></summary>
 <p>Writes serialise on a single lock, so throughput will not scale with threads. A client/server engine with row-level concurrency is a better fit; SQLite still suits per-thread private files or mostly-read workloads.</p>
 </details>
 <details class="q open">
-<summary>Why does copying a database file while writes are active need care?</summary>
+<summary><i>Why does copying a database file while writes are active need care?</i></summary>
 <p>The bytes may represent a moment midway through a commit. SQLite's backup interface takes a consistent copy under its own locks, which a raw file copy cannot guarantee.</p>
 </details>
 </section>

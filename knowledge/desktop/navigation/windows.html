@@ -18,8 +18,6 @@
 
 
 <p>This page explains how Tamlinux arranges windows on screen and how you move focus among them.</p>
-<h2>Before this</h2><p><a href="desktop/navigation/index.html">The Tamlinux Desktop</a></p>
-
 <section data-level="novice">
 <h2>What is a window layout?</h2>
 <p>A window is one app's rectangle on the screen. Tamlinux usually <dfn><a href="glossary/t/tiling.html">tiles</a></dfn> windows side by side so they do not stack. You can also float a window so it can overlap others. <dfn><a href="glossary/f/focus.html">Focus</a></dfn> marks which window receives your typing.</p>
@@ -42,6 +40,10 @@
 <section data-level="learner">
 <h2>Move focus and toggle floating</h2>
 <p><strong>Goal:</strong> you will be able to open a practice terminal, toggle floating, and close only that window.</p>
+<h3>Background knowledge</h3>
+<ul>
+<li><a href="desktop/navigation/index.html">The Tamlinux Desktop</a></li>
+</ul>
 
 
 <h3>Try the idea in a sandbox</h3>
@@ -117,7 +119,7 @@
 
 <section class="quiz">
 <h3>Check yourself</h3>
-<details class="q open"><summary>Why do some layout chords call <code>tam-hyprland-*</code> instead of a raw dispatcher?</summary>
+<details class="q open"><summary><i>Why do some layout chords call <code>tam-hyprland-*</code> instead of a raw dispatcher?</i></summary>
 <p>Those actions need extra logic beyond a single compositor dispatch (for example pop-out pin behavior or tiled fullscreen toggles), so a small helper owns the steps.</p></details>
 </section>
 </section>

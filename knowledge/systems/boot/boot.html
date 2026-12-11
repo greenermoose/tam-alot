@@ -15,7 +15,6 @@
 <nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="systems/index.html">Systems and administration</a> / <a href="systems/boot/index.html">Startup and boot</a> / How your computer starts</p></nav>
 
 <p>This page explains what happens when your computer starts and where to look if startup fails.</p>
-<h2>Before this</h2><p><a href="systems/maintenance/index.html">System Maintenance and Reliability</a> · <a href="systems/storage/hierarchy.html">Files and folders</a></p>
 <p>For the names and order of the <a href="systems/boot/boot-phases.html">boot phases</a>, start with the short overview.</p>
 <p>These exercises look at information without changing startup files. This page also describes tools used by the current Arch Linux system; another system may use different tools.</p>
 <section data-level="novice">
@@ -40,6 +39,11 @@
 <h2>Recognize the startup stages</h2>
 <p><strong>Goal:</strong> you will be able to name the last observed boot
 stage and report what remains unknown.</p>
+<h3>Background knowledge</h3>
+<ul>
+<li><a href="systems/maintenance/index.html">System Maintenance and Reliability</a></li>
+<li><a href="systems/storage/hierarchy.html">Files and folders</a></li>
+</ul>
 <p><strong>Before you start:</strong> open a terminal on a working Linux
 session; review <a href="systems/storage/hierarchy.html">filesystem paths</a>.
 The query below only checks whether Linux exposes its <a href="glossary/u/uefi.html">UEFI</a> interface.</p>
@@ -140,8 +144,8 @@ image generation.</p>
 <section class="quiz">
 <h3>Check yourself</h3>
 <p>Decide before revealing a model answer.</p>
-<details class="q open"><summary>How would you investigate a menu entry loading an unexpected kernel?</summary><p>Retain the exact selected entry and running-kernel observation. Verify which EFI program and configuration actually supplied it, then trace the referenced image and generation inputs. Competing explanations include stale generation, a shadowing configuration and selection of another entry; do not rewrite every image to erase the distinction.</p></details>
-<details class="q open"><summary>Why is a signed UKI insufficient to prove recoverability?</summary><p>Signing can establish an artifact trust relationship. It does not preserve root data, supply missing unlock credentials, guarantee compatible modules or retain an independent boot route. Recovery needs those dependencies and a verified retained state.</p></details>
+<details class="q open"><summary><i>How would you investigate a menu entry loading an unexpected kernel?</i></summary><p>Retain the exact selected entry and running-kernel observation. Verify which EFI program and configuration actually supplied it, then trace the referenced image and generation inputs. Competing explanations include stale generation, a shadowing configuration and selection of another entry; do not rewrite every image to erase the distinction.</p></details>
+<details class="q open"><summary><i>Why is a signed UKI insufficient to prove recoverability?</i></summary><p>Signing can establish an artifact trust relationship. It does not preserve root data, supply missing unlock credentials, guarantee compatible modules or retain an independent boot route. Recovery needs those dependencies and a verified retained state.</p></details>
 </section>
 
 <h3>Sources</h3><ul><li><a href="man:mkinitcpio(8)">mkinitcpio(8)</a> and <a href="man:mkinitcpio.conf(5)">mkinitcpio.conf(5)</a>: installed generator semantics.</li>

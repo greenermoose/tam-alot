@@ -122,11 +122,11 @@ WHERE m.name = 'Ada';</file>
 <section class="quiz">
 <h3>Check yourself</h3>
 <details class="q open">
-<summary>A join returned more rows than the member table contained. What is the likely cause?</summary>
+<summary><i>A join returned more rows than the member table contained. What is the likely cause?</i></summary>
 <p>A one-to-many relationship: one member can have several checkouts, so each matching checkout produces a row. Check the key on the many side and add a filter or aggregation if you wanted one row per member.</p>
 </details>
 <details class="q open">
-<summary>Why should a query with user input use bound parameters?</summary>
+<summary><i>Why should a query with user input use bound parameters?</i></summary>
 <p>Binding keeps the input as a value, so characters such as quotes cannot change the statement's structure. Concatenating text lets an attacker feed SQL syntax to the parser, which is the injection failure.</p>
 </details>
 </section>

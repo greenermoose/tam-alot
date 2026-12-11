@@ -18,7 +18,6 @@
 
 
 <p>This page explains how electrical voltages represent binary numbers and how logic gates combine to perform arithmetic and store information.</p>
-<h2>Before this</h2><p><a href="hardware/foundations/circuits-and-power.html">Electrical circuits, semiconductors, and power delivery</a></p>
 <p>At the physical level, digital computers do not manipulate numbers, words, or images directly. They switch millions or billions of microscopic transistors between conductive and non-conductive states, representing binary 1 and 0 as distinct voltage ranges. By connecting transistors into elementary logic gates, circuit designers construct arithmetic logic units (ALUs) that calculate numbers and sequential registers that store state.</p>
 
 <section data-level="novice">
@@ -44,6 +43,10 @@
 <section data-level="learner">
 <h2><a href="glossary/b/binary.html">Binary</a> signals, truth tables, and logic gates</h2>
 <p><strong>Goal:</strong> you will be able to explain how high and low voltages represent binary bits, interpret truth tables for fundamental logic gates (AND, OR, NOT, <a href="glossary/x/xor.html">XOR</a>), and evaluate bitwise logic in the terminal.</p>
+<h3>Background knowledge</h3>
+<ul>
+<li><a href="hardware/foundations/circuits-and-power.html">Electrical circuits, semiconductors, and power delivery</a></li>
+</ul>
 <p><strong>Before you start:</strong> open a terminal window (<a href="terminal/shell/index.html">The Shell and Streams</a>). The shell arithmetic expressions in this section execute purely in memory and modify no files.</p>
 <aside class="first-time">
 <p><strong>New to this?</strong> In digital electronics, a <strong>bit</strong> is the smallest unit of information: either 0 or 1. Computers represent 0 as a low voltage (e.g. 0 volts / ground) and 1 as a higher voltage (e.g. +1.0 V or +3.3 V). The shell lets you test these operations directly using <code>$(( ... ))</code> arithmetic syntax.</p>
@@ -190,7 +193,7 @@ where C is capacitance, V is voltage, f is clock frequency, and alpha is switchi
 <h3>Check yourself</h3>
 <p>Decide your answer before you reveal it.</p>
 <details class="q open">
-<summary>Why does reducing CPU core voltage yield a much greater power reduction than reducing clock frequency alone?</summary>
+<summary><i>Why does reducing CPU core voltage yield a much greater power reduction than reducing clock frequency alone?</i></summary>
 <p>Dynamic power dissipation is proportional to frequency but proportional to the square of voltage (power is proportional to frequency times the square of voltage). Cutting voltage in half reduces power dissipation by a factor of four, making undervolting and dynamic voltage scaling the most potent mechanisms for lowering thermal dissipation and energy consumption.</p>
 </details>
 </section>

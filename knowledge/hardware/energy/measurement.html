@@ -14,7 +14,6 @@
 <nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="hardware/index.html">Hardware</a> / <a href="hardware/energy/index.html">Energy and hardware longevity</a> / How much power your computer uses</p></nav>
 
 <p>This page shows how to see how much electricity your computer's main chip is using, and what keeps it busy.</p>
-<h2>Before this</h2><p><a href="systems/power.html">When your computer rests or sleeps</a> · <a href="systems/maintenance/resources.html">How your computer uses its resources</a></p>
 <p>The <code>tam-meter</code> <a href="glossary/c/command.html">command</a> reads the computer's own sensors. It only reads; it changes nothing and needs no administrator rights.</p>
 
 <section data-level="novice">
@@ -35,6 +34,11 @@
 <section data-level="learner">
 <h2>Take a quick sample, then a careful reading</h2>
 <p><strong>Goal:</strong> you will be able to take a one-off sample, watch power live, and run a settled reading you can compare with a later one.</p>
+<h3>Background knowledge</h3>
+<ul>
+<li><a href="systems/power.html">When your computer rests or sleeps</a></li>
+<li><a href="systems/maintenance/resources.html">How your computer uses its resources</a></li>
+</ul>
 
 <tam-sandbox
   title="Try it: Explore tam-meter output"
@@ -109,7 +113,7 @@
 <section class="quiz">
 <h3>Check yourself</h3>
 <details class="q open">
-<summary>Two readings of the same build differ by 1.5 W in median. What would you check before calling it a regression?</summary>
+<summary><i>Two readings of the same build differ by 1.5 W in median. What would you check before calling it a regression?</i></summary>
 <p>Whether the conditions matched: the same settle time and window, the same displays on, similar busiest processes, and similar memory and swap pressure. If one reading had a browser waking the machine, the difference belongs to that program. Repeat both readings; a stable difference under matched conditions is evidence, one pair is not.</p>
 </details>
 </section>

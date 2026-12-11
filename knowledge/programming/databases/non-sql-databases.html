@@ -120,11 +120,11 @@
 <section class="quiz">
 <h3>Check yourself</h3>
 <details class="q open">
-<summary>When would you keep the relational table instead?</summary>
+<summary><i>When would you keep the relational table instead?</i></summary>
 <p>When the same structured facts are queried in many unplanned ways and must agree across rows. Joins, constraints and a fixed schema then do useful work that a document or key-value design must rebuild in application code.</p>
 </details>
 <details class="q open">
-<summary>Why does a column-family design begin with the query?</summary>
+<summary><i>Why does a column-family design begin with the query?</i></summary>
 <p>Because rows are laid out around a partition key and clustering columns. A query that does not follow that layout may scatter across nodes, so the access pattern is chosen before the data model is fixed.</p>
 </details>
 </section>

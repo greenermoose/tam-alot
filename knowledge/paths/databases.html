@@ -35,7 +35,7 @@ list built-in help with <code>tam help</code>, or search this guide with
 <h3>Checkpoint</h3>
 <p>Answer these before you go on.</p>
 <details class="q">
-<summary>Why not keep every application record in one hand-written file?</summary>
+<summary><i>Why not keep every application record in one hand-written file?</i></summary>
 <p>A file has no schema enforcement, safe concurrent updates or indexed lookup. As records and readers grow, an application must rebuild all three by hand; a database supplies them as its job.</p>
 <p><strong>Expected sandbox state:</strong> No sandbox in this stage; no simulated files or output are expected.</p></details>
 </section>
@@ -49,7 +49,7 @@ list built-in help with <code>tam help</code>, or search this guide with
 <h3>Checkpoint</h3>
 <p>Answer these before you go on.</p>
 <details class="q">
-<summary>An index makes a read fast. What is the price?</summary>
+<summary><i>An index makes a read fast. What is the price?</i></summary>
 <p>Extra storage and extra work on every write, because the index must stay in step with the table. A query plan shows whether the gain is worth it for a particular query.</p>
 <p><strong>Expected sandbox state:</strong> No sandbox in this stage; no simulated files or output are expected.</p></details>
 </section>
@@ -63,7 +63,7 @@ list built-in help with <code>tam help</code>, or search this guide with
 <h3>Checkpoint</h3>
 <p>Answer these before you go on.</p>
 <details class="q">
-<summary>When is SQLite the better fit, and when do you need a server?</summary>
+<summary><i>When is SQLite the better fit, and when do you need a server?</i></summary>
 <p>SQLite fits a local application, a test or a small site with one writer. A server fits concurrent writers, shared access, central backups and role-based administration.</p>
 <p><strong>Expected sandbox state:</strong> No sandbox in this stage; no simulated files or output are expected.</p></details>
 </section>
@@ -77,7 +77,7 @@ list built-in help with <code>tam help</code>, or search this guide with
 <h3>Checkpoint</h3>
 <p>Answer these before you go on.</p>
 <details class="q">
-<summary>What question helps you choose a non-relational store?</summary>
+<summary><i>What question helps you choose a non-relational store?</i></summary>
 <p>Start with how the application will read and write data. Embedded documents suit whole-record access, key-value suits direct lookup, wide columns suit partition-local scale and graphs suit traversals.</p>
 <p><strong>Expected sandbox state:</strong> No sandbox in this stage; no simulated files or output are expected.</p></details>
 </section>
@@ -92,7 +92,7 @@ list built-in help with <code>tam help</code>, or search this guide with
 <h3>Checkpoint</h3>
 <p>Answer these before you go on.</p>
 <details class="q">
-<summary>Is IndexedDB a replacement for a shared server database?</summary>
+<summary><i>Is IndexedDB a replacement for a shared server database?</i></summary>
 <p>No. It belongs to one browser profile on one device. A server database is shared, authorized and backed up centrally; IndexedDB supports an offline or local-first client.</p>
 <p><strong>Expected sandbox state:</strong> No sandbox in this stage; no simulated files or output are expected.</p></details>
 </section>

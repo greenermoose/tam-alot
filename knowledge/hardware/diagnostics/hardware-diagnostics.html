@@ -18,7 +18,6 @@
 
 
 <p>Hardware problems can come from a cable, connector, device or board. Start with safe visual checks, then use software and test tools to narrow the fault.</p>
-<h2>Before this</h2><p><a href="hardware/signals/cables-and-signaling.html">Transmission media: electrical cables, optical fiber, and wireless waves</a> · <a href="networking/communication-protocols.html">Communication protocols, framing, and data rates</a> · <a href="hardware/signals/error-detection-and-correction.html">Error detection, correction, and channel reliability</a></p>
 <p>When a server console stops responding, a network link drops packets, or an industrial sensor goes offline, the fault may lie anywhere from a loosened thumb screw or broken copper core to a blown electrostatic discharge (<a href="glossary/e/esd.html">ESD</a>) protection diode or an incorrect baud rate setting. By approaching hardware problems systematically &mdash; eliminating physical defects first, testing electrical continuity and voltage levels with bench instruments, and diagnosing signal waveforms with oscilloscopes &mdash; you can pinpoint the exact failure point and repair equipment instead of discarding it.</p>
 
 <section data-level="novice">
@@ -42,6 +41,12 @@
 <section data-level="learner">
 <h2>Visual inspection and operating system hardware detection</h2>
 <p><strong>Goal:</strong> you will be able to perform a methodical physical inspection of cables and connectors, verify cable seating, and determine whether the Linux kernel detects plugged communication hardware.</p>
+<h3>Background knowledge</h3>
+<ul>
+<li><a href="hardware/signals/cables-and-signaling.html">Transmission media: electrical cables, optical fiber, and wireless waves</a></li>
+<li><a href="networking/communication-protocols.html">Communication protocols, framing, and data rates</a></li>
+<li><a href="hardware/signals/error-detection-and-correction.html">Error detection, correction, and channel reliability</a></li>
+</ul>
 <p><strong>Before you start:</strong> open a terminal window (<a href="terminal/shell/index.html">The Shell and Streams</a>). Have your suspect cable or USB communication adapter connected to your computer.</p>
 <aside class="first-time">
 <p><strong>New to this?</strong> Before touching any diagnostic software or <a href="glossary/c/command.html">command</a>-line tools, always look at the physical hardware with your eyes and touch it with your hands. Ensure connectors are firmly pushed in until they click or their thumb screws are tightened down. A cable that looks plugged in from across the room may actually be resting 2 millimeters out of its socket.</p>
@@ -208,7 +213,7 @@ crw-rw---- 1 root dialout 188, 0 Nov  1 14:15 /dev/ttyUSB0</out>
 <h3>Check yourself</h3>
 <p>Decide your answer before you reveal it.</p>
 <details class="q open">
-<summary>You are inspecting an RS-232 communication line with an oscilloscope. The signal transitions between +0.2V and +3.1V instead of -9V and +9V, and the remote receiver reports constant framing errors. What is the root cause?</summary>
+<summary><i>You are inspecting an RS-232 communication line with an oscilloscope. The signal transitions between +0.2V and +3.1V instead of -9V and +9V, and the remote receiver reports constant framing errors. What is the root cause?</i></summary>
 <p>The circuit board is transmitting raw 3.3V TTL/CMOS logic levels directly into an RS-232 line without passing through an RS-232 transceiver (such as a MAX3232). True RS-232 receivers require bipolar voltages where a logic 1 is negative (-3V to -15V) and a logic 0 is positive (+3V to +15V). The 0.2V to 3.1V swing never dips into the negative voltage range required for a valid RS-232 Mark state, causing the receiver to see an invalid floating or inverted signal.</p>
 </details>
 </section>

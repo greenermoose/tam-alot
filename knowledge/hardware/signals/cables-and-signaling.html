@@ -18,7 +18,6 @@
 
 
 <p>This page explains the physical transmission media that carry computer data &mdash; electrical copper cables, glass optical fibers, and radiating wireless electromagnetic waves.</p>
-<h2>Before this</h2><p><a href="hardware/foundations/circuits-and-power.html">Electrical circuits, semiconductors, and power delivery</a> · <a href="hardware/signals/serial-and-parallel.html">Serial and parallel communication channels</a></p>
 <p>All digital communications depend on manipulating physical energy across space. Whether transmitting voltage pulses across copper wires, flashing laser beams through strands of purified glass, or radiating high-frequency electromagnetic waves across the atmosphere, each medium is governed by precise physical laws. Understanding how conductors, optical waveguides, and radio antennas operate, how electrical signals become light or radio waves, and how noise and reflections degrade signal integrity allows you to design, deploy, and troubleshoot computer communication systems.</p>
 
 <section data-level="novice">
@@ -42,6 +41,11 @@
 <section data-level="learner">
 <h2>The three media: copper wire, light in glass, and radio waves</h2>
 <p><strong>Goal:</strong> you will be able to describe the three physical media used to carry computer signals &mdash; copper cables, optical fiber, and radio waves &mdash; and explain how signals travel through each.</p>
+<h3>Background knowledge</h3>
+<ul>
+<li><a href="hardware/foundations/circuits-and-power.html">Electrical circuits, semiconductors, and power delivery</a></li>
+<li><a href="hardware/signals/serial-and-parallel.html">Serial and parallel communication channels</a></li>
+</ul>
 <p><strong>Before you start:</strong> open a terminal window (<a href="terminal/shell/index.html">The Shell and Streams</a>). The <a href="glossary/c/command.html">commands</a> in this section query physical network link parameters without altering network connections.</p>
 <aside class="first-time">
 <p><strong>New to this?</strong> Cables are the physical highways of computing. A cable contains one or more insulated conductors surrounded by protective outer jackets. The terminal commands below show how Linux identifies whether an interface is using a physical cable or wireless radio.</p>
@@ -211,7 +215,7 @@ P_rx = P_tx - (alpha * Length + N_connectors * Loss_connector + N_splices * Loss
 <h3>Check yourself</h3>
 <p>Decide your answer before you reveal it.</p>
 <details class="q open">
-<summary>What causes signal reflections at the end of an electrical cable, and how does proper termination prevent them?</summary>
+<summary><i>What causes signal reflections at the end of an electrical cable, and how does proper termination prevent them?</i></summary>
 <p>Signal reflections are caused by an impedance discontinuity &mdash; an abrupt change between the cable's characteristic impedance (<code>Z_0</code>) and the load impedance (<code>Z_L</code>) at the connector. When the propagating electromagnetic wave hits a mismatch, boundary conditions dictate that excess energy must reflect back toward the source (<code>Gamma != 0</code>). Placing a terminating resistor equal to <code>Z_0</code> across the line allows the wave to deposit 100% of its energy as heat in the resistor, completely absorbing the pulse with zero reflected wave.</p>
 </details>
 </section>

@@ -18,7 +18,6 @@
 
 
 <p>This page explains how software is collected, installed, and updated in Tamlinux.</p>
-<h2>Before this</h2><p><a href="systems/maintenance/index.html">System Maintenance and Reliability</a></p>
 <p>Different tools manage different parts of the software. This page explains where each part comes from and how Tamlinux records what it installs.</p>
 
 <section data-level="novice">
@@ -42,6 +41,10 @@
 <section data-level="learner">
 <h2>Query installed packages safely</h2>
 <p><strong>Goal:</strong> you will be able to query an installed package's version and metadata with the native package manager without modifying any system packages.</p>
+<h3>Background knowledge</h3>
+<ul>
+<li><a href="systems/maintenance/index.html">System Maintenance and Reliability</a></li>
+</ul>
 <p><strong>Before you start:</strong> open a terminal. On Arch Linux, <code>pacman</code> is the native package manager. Running query operations (<code>-Q</code>) requires no root or administrative privileges and touches no system files. See <a href="paths/first-steps.html?level=1">First steps</a> if you are new to the <a href="glossary/c/command.html">command</a> line.</p>
 <aside class="first-time">
 <p>A package is a bundle of program files, documentation, and metadata. In <code>pacman</code>, uppercase <code>-Q</code> means "query" what is already installed on your computer. You do not need <code>sudo</code> or <code>pkexec</code> to inspect installed packages.</p>
@@ -154,7 +157,7 @@ User Toolchains (Developer / Agent CLIs) --&gt; Mise (~/.local/share/mise)
 <section class="quiz">
 <h3>Check yourself</h3>
 <details class="q open">
-<summary>How does a Tamlinux source-install rollback differ from a <a href="glossary/b/btrfs.html">Btrfs</a> filesystem snapshot rollback?</summary>
+<summary><i>How does a Tamlinux source-install rollback differ from a <a href="glossary/b/btrfs.html">Btrfs</a> filesystem snapshot rollback?</i></summary>
 <p>A source-install rollback restores only the recorded Tamlinux cultivar files under <code>/usr/</code> to the previous stage without altering rootstock packages or kernel files. A Btrfs snapshot rollback restores the entire snapshotted subvolume, including system configuration, kernel, and pacman databases.</p>
 </details>
 </section>

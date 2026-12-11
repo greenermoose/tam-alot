@@ -35,7 +35,7 @@ list built-in help with <code>tam help</code>, or search this guide with
 <h3>Checkpoint</h3>
 <p>Answer before you go on.</p>
 <details class="q">
-<summary>In X11, is the window manager the same program as the X server?</summary>
+<summary><i>In X11, is the window manager the same program as the X server?</i></summary>
 <p>No. The X server owns the screen and input; the window manager is a client that places and decorates windows. Reread the novice section of How X11 draws windows if that distinction is new.</p>
 <p><strong>Expected sandbox state:</strong> No sandbox in this stage; no simulated files or output are expected.</p></details>
 </section>
@@ -49,7 +49,7 @@ list built-in help with <code>tam help</code>, or search this guide with
 <h3>Checkpoint</h3>
 <p>Answer before you go on.</p>
 <details class="q">
-<summary>Why does a keylogger have less access in a Wayland session than in an X11 session?</summary>
+<summary><i>Why does a keylogger have less access in a Wayland session than in an X11 session?</i></summary>
 <p>The compositor routes input only to the focused client. X11 lets a client with display access request global key events. Reread the Learner section of Why Linux moved from X11 to Wayland.</p>
 <p><strong>Expected sandbox state:</strong> No sandbox in this stage; no simulated files or output are expected.</p></details>
 </section>
@@ -63,7 +63,7 @@ list built-in help with <code>tam help</code>, or search this guide with
 <h3>Checkpoint</h3>
 <p>Answer before you go on.</p>
 <details class="q">
-<summary>A desktop notification never appears, but input and windows work. Which layer would you check first?</summary>
+<summary><i>A desktop notification never appears, but input and windows work. Which layer would you check first?</i></summary>
 <p>The shell or notification service, not the compositor. The compositor is still presenting surfaces and routing input. Reread the Learner section of GNOME, KDE Plasma and other desktops.</p>
 <p><strong>Expected sandbox state:</strong> No sandbox in this stage; no simulated files or output are expected.</p></details>
 </section>
@@ -77,7 +77,7 @@ list built-in help with <code>tam help</code>, or search this guide with
 <h3>Checkpoint</h3>
 <p>Answer before you go on.</p>
 <details class="q">
-<summary>You see both WAYLAND_DISPLAY and DISPLAY in a terminal. What is the safest conclusion?</summary>
+<summary><i>You see both WAYLAND_DISPLAY and DISPLAY in a terminal. What is the safest conclusion?</i></summary>
 <p>Native Wayland clients have a socket, and X11 clients have an address that may be XWayland. Use XDG_SESSION_TYPE and a login-manager query to identify the session. Reread the Learner section of Check your graphical session.</p>
 <p><strong>Expected sandbox state:</strong> No sandbox in this stage; no simulated files or output are expected.</p></details>
 </section>

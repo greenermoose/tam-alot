@@ -61,7 +61,7 @@
 </dl>
 <aside class="tamlinux"><p><strong>On Tamlinux:</strong> the graphical session is Wayland today. X11 programs run through <a href="glossary/x/xwayland.html">XWayland</a>, so seeing <code>DISPLAY</code> does not mean the whole desktop is an X11 session.</p></aside>
 <section class="quiz"><h3>Check yourself</h3><p>Decide your answer before you reveal it.</p>
-<details class="q"><summary>Is the window manager the same thing as the X server?</summary><p>No. The X server owns the screen and input. The window manager is an application that asks the server to place windows and draw frames. On Wayland those jobs are combined inside the compositor instead.</p></details>
+<details class="q"><summary><i>Is the window manager the same thing as the X server?</i></summary><p>No. The X server owns the screen and input. The window manager is an application that asks the server to place windows and draw frames. On Wayland those jobs are combined inside the compositor instead.</p></details>
 </section>
 </section>
 
@@ -88,7 +88,7 @@
 <li>Client-side decoration and compositing extensions blurred the old split between server, window manager and application.</li>
 <li>HiDPI scaling was added through properties and toolkit policy rather than a single core protocol rule.</li>
 </ul>
-<section class="quiz"><h3>Check yourself</h3><details class="q open"><summary>A legacy program opens a window on a Wayland desktop. What is most likely supplying its X11 display?</summary><p>Model answer: XWayland. It runs an X server as a Wayland client, translating X11 requests into surfaces for the Wayland compositor. The program can still behave like an X11 client even though the session type is Wayland; global input and screen-capture rules depend on the compositor and portal policy.</p></details></section>
+<section class="quiz"><h3>Check yourself</h3><details class="q open"><summary><i>A legacy program opens a window on a Wayland desktop. What is most likely supplying its X11 display?</i></summary><p>Model answer: XWayland. It runs an X server as a Wayland client, translating X11 requests into surfaces for the Wayland compositor. The program can still behave like an X11 client even though the session type is Wayland; global input and screen-capture rules depend on the compositor and portal policy.</p></details></section>
 <h3>Sources</h3>
 <p>See <cite data-ref="x11-protocol"><a href="bibliography/x11-protocol.html">the X Window System protocol documentation</a></cite>, <cite data-ref="freedesktop-standards"><a href="bibliography/freedesktop-standards.html">freedesktop.org standards</a></cite> and <cite data-ref="drm-kms"><a href="bibliography/drm-kms.html">Linux DRM/KMS documentation</a></cite>.</p>
 </section>

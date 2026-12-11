@@ -16,8 +16,6 @@
 <nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="hardware/index.html">Hardware</a> / <a href="hardware/architecture/index.html">Computer architecture</a> / Mesa: the open-source graphics driver collection</p></nav>
 
 <p>This page explains what Mesa is, how it turns drawing requests from programs into work for a graphics processor, and how this open-source collection compares with the graphics driver systems used on other platforms.</p>
-<h2>Before this</h2><p><a href="hardware/architecture/gpu-architecture.html">Graphics processing units and CPU-GPU architecture</a></p>
-
 <section data-level="novice">
 <h2>What is Mesa?</h2>
 <p>Mesa is a collection of free, open-source graphics drivers and libraries that let programs draw 3D graphics, windows, and video on Linux and other Unix-like systems without needing a separate driver from the graphics card maker for every application.</p>
@@ -44,6 +42,10 @@
 <section data-level="learner">
 <h2>Mesa in the Linux graphics stack</h2>
 <p><strong>Goal:</strong> you will be able to identify where Mesa sits in the Linux graphics stack, name the files it installs for a Vulkan driver, and distinguish Mesa's user-space role from the kernel graphics driver.</p>
+<h3>Background knowledge</h3>
+<ul>
+<li><a href="hardware/architecture/gpu-architecture.html">Graphics processing units and CPU-GPU architecture</a></li>
+</ul>
 <p><strong>Before you start:</strong> open a terminal window (<a href="terminal/shell/index.html">The Shell and Streams</a>). The commands in this section only read files and device information; they do not install packages or change system settings.</p>
 <aside class="first-time">
 <p><strong>New to this?</strong> On Linux, graphics work is split. The <a href="glossary/k/kernel.html">kernel</a> driver talks to the hardware and controls memory and permissions. Mesa runs in <a href="glossary/u/user-space.html">user space</a> and translates graphics API calls into command buffers that the kernel driver can submit to the GPU.</p>
@@ -182,11 +184,11 @@ device[0]
 <h3>Check yourself</h3>
 <p>Decide your answer before you reveal it.</p>
 <details class="q open">
-<summary>Why is WDDM described as a driver model while Mesa is described as a driver collection?</summary>
+<summary><i>Why is WDDM described as a driver model while Mesa is described as a driver collection?</i></summary>
 <p>WDDM is Microsoft's Windows architecture that defines how kernel-mode and user-mode display drivers interact with the operating system. Mesa is a body of driver and runtime code that implements graphics APIs on systems such as Linux; it sits inside an OS model (DRM/KMS on Linux) rather than being that OS model itself.</p>
 </details>
 <details class="q open">
-<summary>When AMD discontinued AMDVLK in 2025, what changed for most Linux users?</summary>
+<summary><i>When AMD discontinued AMDVLK in 2025, what changed for most Linux users?</i></summary>
 <p>Little in practice, because RADV had already become the default Mesa Vulkan driver for AMD on most Linux systems. The change mainly unified AMD's open-source Vulkan effort around RADV instead of maintaining a separate AMDVLK stack.</p>
 </details>
 </section>

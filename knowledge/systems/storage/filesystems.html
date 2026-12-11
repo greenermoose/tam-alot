@@ -18,8 +18,6 @@
 
 
 <p>This page explains how a computer organizes <a href="glossary/f/file.html">files</a> on a disk and how snapshots help recovery.</p>
-<h2>Before this</h2><p><a href="systems/kernel-and-processes.html">Kernel and processes</a></p>
-
 <section data-level="novice">
 <h2>What does a filesystem keep?</h2>
 <p>A <dfn><a href="glossary/f/filesystem.html">filesystem</a></dfn> is the structure an operating system uses to turn raw storage blocks on a drive into named files, folders, permissions, and—on filesystems like <dfn><a href="glossary/b/btrfs.html">Btrfs</a></dfn>—snapshots.</p>
@@ -39,6 +37,10 @@
 <section data-level="learner">
 <h2>Files live on a filesystem</h2>
 <p><strong>Goal:</strong> you will be able to say what a <dfn><a href="glossary/f/filesystem.html">filesystem</a></dfn> is and that <dfn><a href="glossary/b/btrfs.html">Btrfs</a></dfn> can take snapshots.</p>
+<h3>Background knowledge</h3>
+<ul>
+<li><a href="systems/kernel-and-processes.html">Kernel and processes</a></li>
+</ul>
 <p><strong>Before you start:</strong> read-only <a href="glossary/c/command.html">commands</a> only.</p>
 <aside class="first-time"><p>A filesystem is the rules and structures that turn a disk into named files and directories.</p></aside>
 <h3>Mental model</h3>
@@ -77,7 +79,7 @@
 <h2>Checksums, CoW and evidence</h2>
 <p>Btrfs copy-on-write snapshots and checksums change failure modes: bitrot detection and cheap snapshot creation trade against free-space and balance concerns. Before rollback, inventory Snapper checkpoints and confirm the subvolume layout. Never treat teaching snapshot IDs as live identifiers.</p>
 <section class="quiz"><h3>Check yourself</h3>
-<details class="q open"><summary>Why record the subvolume and checkpoint ID before a rollback?</summary><p><a href="glossary/r/rollback.html">Rollback</a> is targeted. The wrong subvolume or ID can discard the wrong state or miss the intended recovery point.</p></details>
+<details class="q open"><summary><i>Why record the subvolume and checkpoint ID before a rollback?</i></summary><p><a href="glossary/r/rollback.html">Rollback</a> is targeted. The wrong subvolume or ID can discard the wrong state or miss the intended recovery point.</p></details>
 </section>
 </section>
 

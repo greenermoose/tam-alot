@@ -61,7 +61,7 @@
 </dl>
 <aside class="tamlinux"><p><strong>On Tamlinux:</strong> <a href="glossary/t/tam-pane.html">tam-pane</a> is the current Wayland compositor. Northern Torch starts <a href="glossary/t/tam-pane.html">tam-pane</a> as its Wayland compositor.</p></aside>
 <section class="quiz"><h3>Check yourself</h3><p>Decide your answer before you reveal it.</p>
-<details class="q"><summary>Who draws the buttons inside a Wayland application's window: the compositor or the application?</summary><p>The application, using a <a href="glossary/t/toolkit.html">toolkit</a> such as <a href="glossary/g/gtk.html">GTK</a> or <a href="glossary/q/qt.html">Qt</a>. The compositor places the finished surface, combines it with others and routes input. It does not normally draw widget contents.</p></details>
+<details class="q"><summary><i>Who draws the buttons inside a Wayland application's window: the compositor or the application?</i></summary><p>The application, using a <a href="glossary/t/toolkit.html">toolkit</a> such as <a href="glossary/g/gtk.html">GTK</a> or <a href="glossary/q/qt.html">Qt</a>. The compositor places the finished surface, combines it with others and routes input. It does not normally draw widget contents.</p></details>
 </section>
 </section>
 
@@ -90,7 +90,7 @@
 <li>Wayland has no built-in network transparency analogous to X11 forwarding; remote display uses separate protocols.</li>
 <li>Buffer lifetime matters: a client must not reuse a buffer while the compositor still holds it, so toolkits manage release events.</li>
 </ul>
-<section class="quiz"><h3>Check yourself</h3><details class="q open"><summary>A screenshot tool cannot read the whole screen in a Wayland session. Is that a bug in the compositor by default?</summary><p>Model answer: no. Global screen access is deliberately not a basic Wayland right. The compositor exposes screenshot or remote-desktop capability through its own interface or an <a href="glossary/x/xdg-desktop-portal.html">XDG desktop portal</a>, usually with user consent. A tool that assumes it can read the root window, as on X11, needs a different implementation.</p></details></section>
+<section class="quiz"><h3>Check yourself</h3><details class="q open"><summary><i>A screenshot tool cannot read the whole screen in a Wayland session. Is that a bug in the compositor by default?</i></summary><p>Model answer: no. Global screen access is deliberately not a basic Wayland right. The compositor exposes screenshot or remote-desktop capability through its own interface or an <a href="glossary/x/xdg-desktop-portal.html">XDG desktop portal</a>, usually with user consent. A tool that assumes it can read the root window, as on X11, needs a different implementation.</p></details></section>
 <h3>Sources</h3>
 <p>See <cite data-ref="wayland-protocol"><a href="bibliography/wayland-protocol.html">the Wayland protocol</a></cite>, <cite data-ref="freedesktop-standards"><a href="bibliography/freedesktop-standards.html">freedesktop.org standards</a></cite> and <cite data-ref="drm-kms"><a href="bibliography/drm-kms.html">Linux DRM/KMS documentation</a></cite>.</p>
 </section>

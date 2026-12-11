@@ -18,7 +18,6 @@
 
 
 <p>This page traces how computer output evolved from early electrical tubes and paper teletypes to modern touchscreen displays.</p>
-<h2>Before this</h2><p><a href="hardware/displays/computer-graphics.html">Computer graphics and the rendering pipeline</a> · <a href="hardware/architecture/computer-architecture.html">Computer architecture and hardware systems</a></p>
 <p>For the first several decades of electronic computing, screens did not exist. Operators read blinking neon lights, interpreted holes punched into paper tape, or waited for mechanical teleprinters to hammer ink into paper. The journey from those physical marks to cathode-ray tubes, liquid crystals, and touch-sensitive glass represents one of the greatest transformations in human-computer interaction.</p>
 
 <section data-level="novice">
@@ -44,6 +43,11 @@
 <section data-level="learner">
 <h2>The timeline of computer output and inspecting active displays</h2>
 <p><strong>Goal:</strong> you will be able to outline the primary eras of computer output devices and inspect the physical display outputs detected by your Linux system.</p>
+<h3>Background knowledge</h3>
+<ul>
+<li><a href="hardware/displays/computer-graphics.html">Computer graphics and the rendering pipeline</a></li>
+<li><a href="hardware/architecture/computer-architecture.html">Computer architecture and hardware systems</a></li>
+</ul>
 <p><strong>Before you start:</strong> open a terminal window. All <a href="glossary/c/command.html">commands</a> in this section inspect system hardware state without changing your files or display settings.</p>
 <aside class="first-time">
 <p><strong>New to this?</strong> Display hardware attached to your computer is represented by files in the Linux <code>/sys/class/drm/</code> <a href="glossary/d/directory.html">directory</a>. <a href="glossary/d/drm.html">DRM</a> stands for Direct Rendering Manager, the kernel system responsible for managing screens and graphics cards.</p>
@@ -197,11 +201,11 @@ H: Handlers=sysrq kbd event3</out>
 <h3>Check yourself</h3>
 <p>Decide your answer before you reveal it.</p>
 <details class="q open">
-<summary>Why is the Linux Type B (slotted) multi-touch protocol vastly more <a href="glossary/c/cpu.html">CPU</a>-efficient than the Type A protocol?</summary>
+<summary><i>Why is the Linux Type B (slotted) multi-touch protocol vastly more <a href="glossary/c/cpu.html">CPU</a>-efficient than the Type A protocol?</i></summary>
 <p>Under Type A, the hardware transmits every contact coordinate on every single frame, requiring user-space software to perform complex spatial matching algorithms to determine which point corresponds to which finger. Type B performs this tracking in hardware or low-level kernel drivers, transmitting only changed coordinates for active slots and eliminating redundant user-space calculations.</p>
 </details>
 <details class="q open">
-<summary>How does ambient lighting affect the choice between an E-Ink display and an emissive OLED screen?</summary>
+<summary><i>How does ambient lighting affect the choice between an E-Ink display and an emissive OLED screen?</i></summary>
 <p>OLED pixels emit light and can be difficult to read under strong reflections. Electrophoretic E Ink panels reflect ambient light and can retain an image without continuously powering the panel; the rest of the device may still draw power. Readability depends on the panel and lighting.</p>
 </details>
 </section>

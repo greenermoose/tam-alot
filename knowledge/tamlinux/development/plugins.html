@@ -17,8 +17,6 @@
 <nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="tamlinux/index.html">Tamlinux</a> / <a href="tamlinux/development/index.html">Developing Tamlinux</a> / Dock Widgets and Layout</p></nav>
 
 <p>On a session using <code>tam-dock</code>, the dock draws the bar and its widgets. Widget IDs such as <code>fred.clock</code> identify controls in the bar layout and their entries in the shell settings.</p>
-<h2>Before this</h2><p><a href="desktop/navigation/index.html">The Tamlinux Desktop</a></p>
-
 <section data-level="novice">
 <h2>What does the layout control?</h2>
 <p>The layout sets the bar position and places widgets in the left, center, and right sections. Widget-specific settings live in a separate file, so moving the clock can leave its time format as it was.</p>
@@ -27,6 +25,10 @@
 <section data-level="learner">
 <h2>Read a bar layout</h2>
 <p><strong>Goal:</strong> you will be able to read a dock bar layout file and tell where each widget sits.</p>
+<h3>Background knowledge</h3>
+<ul>
+<li><a href="desktop/navigation/index.html">The Tamlinux Desktop</a></li>
+</ul>
 <p>The dock reads <code>$XDG_CONFIG_HOME/tamlinux/shell/layout.json</code>, usually under <code>~/.config</code>. A session can select a different file with <code>TAMLINUX_BAR_LAYOUT</code>. Start by identifying which file the session uses.</p>
 
 <tam-sandbox

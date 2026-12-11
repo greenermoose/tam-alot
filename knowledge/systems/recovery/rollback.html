@@ -17,8 +17,6 @@
 <nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="systems/index.html">Systems and administration</a> / <a href="systems/recovery/index.html">Recovery and rollback</a> / Returning to an earlier working state</p></nav>
 
 <p>This page explains how to return to an earlier working state after a change causes trouble.</p>
-<h2>Before this</h2><p><a href="systems/maintenance/index.html">System Maintenance and Reliability</a> · <a href="systems/storage/hierarchy.html">Files and folders</a> · <a href="terminal/shell/index.html">Giving your computer written instructions</a></p>
-
 <section data-level="novice">
 <h2>What does rollback mean?</h2>
 <p>Different changes may require different recovery steps. A problem can affect software you installed, documents you edited, or the files used to start the computer. Returning one of those does not automatically undo the others.</p>
@@ -40,6 +38,12 @@
 <section data-level="learner">
 <h2>Separate software from your work</h2>
 <p><strong>Goal:</strong> you will be able to distinguish a saved data copy from a return to an earlier software selection.</p>
+<h3>Background knowledge</h3>
+<ul>
+<li><a href="systems/maintenance/index.html">System Maintenance and Reliability</a></li>
+<li><a href="systems/storage/hierarchy.html">Files and folders</a></li>
+<li><a href="terminal/shell/index.html">Giving your computer written instructions</a></li>
+</ul>
 
 
 <p><strong>Before you start:</strong> read <a href="systems/storage/hierarchy.html?level=1">Files and folders</a>. This exercise writes only in a new temporary <a href="glossary/d/directory.html">directory</a>. It makes ordinary copies; it creates no snapshot or software generation.</p>
@@ -165,7 +169,7 @@ ties candidates to revisions and installed outputs and retains the previous pack
 
 <section class="quiz">
 <h3>Check yourself</h3>
-<details class="q open"><summary>Why might changing the default subvolume leave the next boot unchanged?</summary>
+<details class="q open"><summary><i>Why might changing the default subvolume leave the next boot unchanged?</i></summary>
 <p>An explicit subvol or subvolid option can still select another root. Trace actual boot and mount configuration.</p></details>
 </section>
 </section>

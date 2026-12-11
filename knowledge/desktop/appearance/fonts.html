@@ -18,7 +18,6 @@
 
 
 <p>This page explains how text is turned into visible letters on screens, from Linux virtual consoles to graphical desktops. For the full story from the first writing systems to research questions, read the <a href="desktop/typography/index.html">Typography</a> series.</p>
-<h2>Before this</h2><p><a href="terminal/ttys-and-virtual-consoles.html">Text screens and terminal windows</a> · <a href="terminal/terminfo-and-termcap.html">How terminals display text</a></p>
 <p>On <a href="glossary/u/unix.html">Unix</a>-like operating systems, typography is not handled by a single monolithic engine. A small text console uses fixed bitmap grids built into kernel memory, while a graphical desktop coordinates multiple libraries to discover font <a href="glossary/f/file.html">files</a>, shape complex scripts, and draw sharp vector curves on pixel displays. Knowing how this pipeline works allows you to customize your reading environment, troubleshoot missing characters, and write lean desktop software.</p>
 
 <section data-level="novice">
@@ -46,6 +45,11 @@
 <section data-level="learner">
 <h2>From character codes to screen shapes</h2>
 <p><strong>Goal:</strong> you will be able to inspect which font family supplies monospace text in your terminal, locate font files on your system, and test console font changes using read-only <a href="glossary/c/command.html">commands</a>.</p>
+<h3>Background knowledge</h3>
+<ul>
+<li><a href="terminal/ttys-and-virtual-consoles.html">Text screens and terminal windows</a></li>
+<li><a href="terminal/terminfo-and-termcap.html">How terminals display text</a></li>
+</ul>
 <p><strong>Before you start:</strong> open a terminal window. The commands in this section only read information from your font subsystem.</p>
 <aside class="first-time">
 <p>The <code>$</code> at the start of a command line represents your shell prompt. Do not type the <code>$</code>. If a command prints nothing, that usually means no matches were found or the query was completed without error.</p>
@@ -257,15 +261,15 @@ otfinfo -i "$(fc-match -f '%{file}' monospace)"
 <h3>Check yourself</h3>
 <p>Decide your answer before you reveal it.</p>
 <details class="q open">
-<summary>Why does rename-font.py assert that compiled cmap, glyf, and hmtx tables are byte-for-byte identical?</summary>
+<summary><i>Why does rename-font.py assert that compiled cmap, glyf, and hmtx tables are byte-for-byte identical?</i></summary>
 <p>To verify that changing the font&apos;s human-readable name metadata did not alter character codepoint mappings (<code>cmap</code>), vector outline geometry (<code>glyf</code>), or character spacing and advance widths (<code>hmtx</code>), ensuring typographic rendering fidelity is perfectly preserved.</p>
 </details>
 <details class="q open">
-<summary>What advantage does an atomic file exchange (os.replace) have over writing directly to a configuration file?</summary>
+<summary><i>What advantage does an atomic file exchange (os.replace) have over writing directly to a configuration file?</i></summary>
 <p>Writing directly to a file creates an learner state where the file is partially written or empty. If a reader process (like a terminal emulator or editor) reads the file during that window, it crashes or fails to parse. An atomic exchange swaps the directory entry instantaneously, so readers always see either the complete old file or the complete new file.</p>
 </details>
 <details class="q open">
-<summary>How can font subsystem code size be reduced when migrating from Arch Linux to Void Linux?</summary>
+<summary><i>How can font subsystem code size be reduced when migrating from Arch Linux to Void Linux?</i></summary>
 <p>By removing systemd-specific service dependencies, replacing large Python XML parsing scripts with small C utilities or static include files, and standardizing desktop components to query Fontconfig rather than maintaining separate configuration parsers for individual terminal emulators.</p>
 </details>
 </section>

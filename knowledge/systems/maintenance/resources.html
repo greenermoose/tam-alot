@@ -18,7 +18,6 @@
 
 
 <p>This page explains how to understand the work your computer is doing and the resources it uses.</p>
-<h2>Before this</h2><p><a href="systems/storage/hierarchy.html">Files and folders</a></p>
 <p>You can use the examples to learn what your computer is doing and investigate its performance.</p>
 
 <section data-level="novice">
@@ -42,6 +41,10 @@
 <section data-level="learner">
 <h2>Check memory headroom and disk capacity</h2>
 <p><strong>Goal:</strong> you will be able to check available memory and storage headroom without confusing cache with memory exhaustion.</p>
+<h3>Background knowledge</h3>
+<ul>
+<li><a href="systems/storage/hierarchy.html">Files and folders</a></li>
+</ul>
 <p><strong>Before you start:</strong> open a terminal. These commands only read system memory and disk metrics; they do not kill processes or alter storage. See <a href="paths/first-steps.html?level=1">First steps</a> if you are new to the command line.</p>
 <aside class="first-time">
 <p>A terminal is where you type commands. The prompt <code>$</code> means the shell is waiting for input; do not type the <code>$</code>. <code>free</code> reports RAM, and <code>df</code> reports disk space. Silence or plain tables mean the query succeeded.</p>
@@ -179,7 +182,7 @@ Swap:           56Gi       3.0Gi        53Gi</out>
 <section class="quiz">
 <h3>Check yourself</h3>
 <details class="q open">
-<summary>What is the trade-off of compressing swap in RAM via ZRAM?</summary>
+<summary><i>What is the trade-off of compressing swap in RAM via ZRAM?</i></summary>
 <p>ZRAM trades CPU cycles (for compression and decompression) to gain extreme I/O speed and eliminate disk latency. On CPU-bound systems under severe memory pressure, compression CPU overhead can compete with running workloads.</p>
 </details>
 </section>

@@ -162,12 +162,13 @@ Assumes no prior knowledge and no interest in practicing. A gentle introduction 
 
 The only level for active skill practice and hands-on learning.
 1. **Goal:** One can-do sentence ("You will be able to…").
-2. **Learning path:** Start, Back, and Next links (`?level=2`) for the topic's learning path.
-3. **Worked example:** An interactive sandbox with a goal, hints and a short explanation of what the reader discovered.
-4. **Try it:** Practice exercises in a scratch directory for the reader to try.
-5. **If it goes wrong:** Likely errors, what they mean, and recovery steps.
-6. **On Tamlinux:** Specific Tamlinux defaults and conventions.
-7. **Check yourself:** Self-quiz with folded questions and answers explaining why.
+2. **Background knowledge:** A column list of the pages this one assumes, when it builds on earlier pages. Keep it in agreement with the page's `prereqs` metadata. It replaces the former free-standing Before this block.
+3. **Learning path:** Start, Back, and Next links (`?level=2`) for the topic's learning path.
+4. **Worked example:** An interactive sandbox with a goal, hints and a short explanation of what the reader discovered. Required for pages that teach a command; a page that only explains a concept may omit it.
+5. **Try it:** Practice exercises in a scratch directory for the reader to try.
+6. **If it goes wrong:** Likely errors, what they mean, and recovery steps.
+7. **On Tamlinux:** Specific Tamlinux defaults and conventions.
+8. **Check yourself:** Self-quiz with folded questions and answers explaining why.
 
 **Expert (3)**
 
@@ -184,7 +185,9 @@ Reference semantics, internals, and advanced usage.
 Worked examples belong in **Learner (2) only** (D225). Novice text stays
 simple and never carries command-and-output walkthroughs. Use the
 interactive `<tam-sandbox>`: the reader types commands and sees the result
-instead of reading a captured transcript. Full rules live in
+instead of reading a captured transcript. A page that only explains a concept,
+with no command to practise, does not need a sandbox; the build requires one
+for tutorial and how-to pages that teach commands. Full rules live in
 [`corpus-style.md`](corpus-style.md).
 
 - **Teach a decision, not a typing test.** Give one small task with a clear
@@ -240,7 +243,7 @@ a `<details class="q">` inside a `<section class="quiz">`:
 <h3>Check yourself</h3>
 <p>Decide your answer before you reveal it.</p>
 <details class="q">
-<summary>What does <code>|</code> connect?</summary>
+<summary><i>What does <code>|</code> connect?</i></summary>
 <p>The standard output of the command on its left to the standard input of
 the command on its right. It passes a stream of bytes, not files or
 arguments.</p>
@@ -248,6 +251,9 @@ arguments.</p>
 </section>
 ```
 
+- **Italicize the question.** Wrap the whole summary in `<i>` or `<em>`:
+  `<summary><i>…</i></summary>`. The build rejects a `details.q` question that
+  is not italicized, so a folded question stands apart from body text.
 - **Learner question types:** recall, predict the output, scenario ("you see X;
   what do you check first?"), spot the bug, classify ("which layer owns this
   file?"), Parsons problems.

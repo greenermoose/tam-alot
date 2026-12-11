@@ -62,7 +62,7 @@
 </dl>
 <aside class="tamlinux"><p><strong>On Tamlinux:</strong> the active desktop uses <a href="glossary/t/tam-pane.html">tam-pane</a> on Wayland, so a read-only check should show a Wayland session. X11 applications can still run through XWayland.</p></aside>
 <section class="quiz"><h3>Check yourself</h3><p>Decide your answer before you reveal it.</p>
-<details class="q"><summary>You see <code>DISPLAY=:0</code> in a terminal. Is the desktop session X11?</summary><p>Not necessarily. A Wayland desktop that runs XWayland also sets <code>DISPLAY</code> so X11 clients can connect. Check <code>XDG_SESSION_TYPE</code>, <code>WAYLAND_DISPLAY</code> and the login-manager query. On the checked session they identify Wayland even though <code>DISPLAY</code> was present.</p></details>
+<details class="q"><summary><i>You see <code>DISPLAY=:0</code> in a terminal. Is the desktop session X11?</i></summary><p>Not necessarily. A Wayland desktop that runs XWayland also sets <code>DISPLAY</code> so X11 clients can connect. Check <code>XDG_SESSION_TYPE</code>, <code>WAYLAND_DISPLAY</code> and the login-manager query. On the checked session they identify Wayland even though <code>DISPLAY</code> was present.</p></details>
 </section>
 </section>
 
@@ -87,7 +87,7 @@
 <li>XWayland can make an X11 client look native in a screenshot while it remains subject to X11's weaker isolation.</li>
 <li>These commands identify the display path, not the desktop environment or toolkit inside the windows.</li>
 </ul>
-<section class="quiz"><h3>Check yourself</h3><details class="q open"><summary>A script sees both <code>WAYLAND_DISPLAY</code> and <code>DISPLAY</code>. Why should it not treat the second variable as proof that the session is X11?</summary><p>Model answer: because XWayland provides an X11 display inside a Wayland session for compatibility. The session type and login-manager query distinguish the real session. The script should branch on the session type and treat <code>DISPLAY</code> as the address of X11 clients, not as the owner of the screen.</p></details></section>
+<section class="quiz"><h3>Check yourself</h3><details class="q open"><summary><i>A script sees both <code>WAYLAND_DISPLAY</code> and <code>DISPLAY</code>. Why should it not treat the second variable as proof that the session is X11?</i></summary><p>Model answer: because XWayland provides an X11 display inside a Wayland session for compatibility. The session type and login-manager query distinguish the real session. The script should branch on the session type and treat <code>DISPLAY</code> as the address of X11 clients, not as the owner of the screen.</p></details></section>
 <h3>Sources</h3>
 <p>See <cite data-ref="wayland-protocol"><a href="bibliography/wayland-protocol.html">the Wayland protocol</a></cite> and <cite data-ref="x11-protocol"><a href="bibliography/x11-protocol.html">the X Window System protocol documentation</a></cite>.</p>
 </section>

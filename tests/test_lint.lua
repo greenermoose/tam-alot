@@ -72,6 +72,19 @@ S.test("an unlinked first mention is reported; a linked one is clean", function(
     T.eq(#lint.check_page("knowledge/desktop/hints.html", linked, rules), 0)
 end)
 
+S.test("a page does not link to itself and quiz questions are italicized", function()
+    local rules = lint.load_rules()
+    local self_link = page("Window hints", "explanation",
+        '<p><a href="desktop/hints.html">This page</a></p>')
+    T.eq(rules_of(lint.check_page("knowledge/desktop/hints.html", self_link, rules)), "SELF-LINK")
+    local quiz = page("Window hints", "explanation",
+        '<details class="q"><summary>Question?</summary><p>Answer</p></details>')
+    T.eq(rules_of(lint.check_page("knowledge/desktop/hints.html", quiz, rules)), "QUIZ-STYLE")
+    local good = page("Window hints", "explanation",
+        '<details class="q"><summary><i>Question?</i></summary><p>Answer</p></details>')
+    T.eq(#lint.check_page("knowledge/desktop/hints.html", good, rules), 0)
+end)
+
 S.test("main exits 0 on a clean tree and 1 with findings", function()
     T.with_tempdir(function(base)
         local dir = posix.join(base, "knowledge", "glossary", "x")

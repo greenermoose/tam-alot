@@ -18,7 +18,6 @@
 
 
 <p>This page explains the physical cables, electrical connectors, and digital protocols that carry video from a computer to a display.</p>
-<h2>Before this</h2><p><a href="hardware/displays/computer-graphics.html">Computer graphics and the rendering pipeline</a> · <a href="hardware/architecture/gpu-architecture.html">Graphics processing units and CPU-GPU architecture</a></p>
 <p>Connecting a monitor to a computer seems as simple as plugging in a cable. Yet beneath that physical plug lies a complex world of high-speed electronic engineering. Video interfaces have transitioned from analog voltage waveforms to high-bandwidth digital networks transmitting gigabits of packetized data per second. Understanding display connectors ensures you plug cables into the correct ports, choose the right adapters, and achieve full native resolution and refresh rates on your workstation.</p>
 
 <section data-level="novice">
@@ -44,6 +43,11 @@
 <section data-level="learner">
 <h2>Identifying video ports: Motherboards, graphics cards, and cable types</h2>
 <p><strong>Goal:</strong> you will be able to distinguish motherboard video ports from graphics card ports, identify the primary display connector shapes, and check which physical connectors are active on your computer.</p>
+<h3>Background knowledge</h3>
+<ul>
+<li><a href="hardware/displays/computer-graphics.html">Computer graphics and the rendering pipeline</a></li>
+<li><a href="hardware/architecture/gpu-architecture.html">Graphics processing units and CPU-GPU architecture</a></li>
+</ul>
 <p><strong>Before you start:</strong> open a terminal window. All <a href="glossary/c/command.html">commands</a> in this section inspect system hardware ports without making any changes to your computer.</p>
 <aside class="first-time">
 <p><strong>New to this?</strong> Desktop computer towers have two separate areas with video ports on the back: the vertical motherboard I/O panel near the top, and the horizontal expansion slots near the middle or bottom. Dedicated graphics cards always sit in the horizontal expansion slots.</p>
@@ -194,11 +198,11 @@ card1-HDMI-A-1: connected</out>
 <h3>Check yourself</h3>
 <p>Decide your answer before you reveal it.</p>
 <details class="q open">
-<summary>Why does DisplayPort use an AUX channel rather than a simple I2C clock and data wire like VGA and HDMI?</summary>
+<summary><i>Why does DisplayPort use an AUX channel rather than a simple I2C clock and data wire like VGA and HDMI?</i></summary>
 <p>Legacy VGA and HDMI use an I2C bus operating at a slow 100 kHz clock, capable only of reading static EDID blocks. DisplayPort&apos;s AUX channel is an active high-speed (1 Mbps to 720 Mbps) bidirectional link that performs real-time link training, manages dynamic DPCD power states, reports audio formats, and controls sideband devices.</p>
 </details>
 <details class="q open">
-<summary>How does Display Stream Compression (DSC) allow 4K video at 240 Hz across a cable that physically lacks the raw bandwidth for it?</summary>
+<summary><i>How does Display Stream Compression (DSC) allow 4K video at 240 Hz across a cable that physically lacks the raw bandwidth for it?</i></summary>
 <p>DSC is a mathematically low-latency, visually lossless compression algorithm embedded in the GPU display engine and monitor timing controller. It compresses pixel data line-by-line by up to a 3:1 ratio before sending it across the physical DisplayPort cable. The monitor uncompresses the line in hardware in real time with less than a microsecond of latency, allowing higher resolutions and refresh rates over existing physical wiring.</p>
 </details>
 </section>

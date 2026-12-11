@@ -76,9 +76,11 @@ Kinds align with Diátaxis labels in page metadata (`how-to`, `explanation`,
 ## Examples: interactive sandboxes (D225)
 
 The pager can run a simulated shell in a `<tam-sandbox>`. Use it wherever a
-page shows how to use the computer. The reader types commands and sees
-authored output or works on the sandbox's own sample files. A static
-command-and-output transcript is no longer the teaching device.
+page teaches a command or shows how to use the computer. A page that only
+explains a concept, with no command to practise, needs no sandbox. The reader
+types commands and sees authored output or works on the sandbox's own sample
+files. A static command-and-output transcript is no longer the teaching
+device.
 
 - Put every sandbox in the Learner (2) section of the same page. Pages with
   a sandbox declare novice, learner and expert sections.
@@ -102,7 +104,9 @@ sections must not contain sandboxes, goals or quizzes.
 In Learner (2) sections, when they earn their place:
 
 1. One-line **Goal:** ("You will be able to…").
-2. A short **interactive sandbox** that replaces a captured worked example.
+2. A short **interactive sandbox** that replaces a captured worked example on
+   command-practice pages; a concept explanation may instead state the idea
+   and check understanding.
 3. A safe **Try it** in a scratch or reversible setting, when practice helps.
 4. A **Check yourself** question with a folded answer, when a check helps.
 5. Path onward via **Where next** / **See also**, and embedded path links

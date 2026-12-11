@@ -95,7 +95,7 @@
 <dd><code>sshd</code> refuses public-key login if <code>~</code>, <code>~/.ssh</code>, or <code>~/.ssh/authorized_keys</code> is group- or world-writable, preventing local users from injecting keys.</dd>
 </dl>
 <details class="q open">
-<summary>Research frontier: How do hybrid post-quantum key exchanges like <code>mlkem768x25519-sha256</code> protect SSH sessions against Harvest Now, Decrypt Later?</summary>
+<summary><i>Research frontier: How do hybrid post-quantum key exchanges like <code>mlkem768x25519-sha256</code> protect SSH sessions against Harvest Now, Decrypt Later?</i></summary>
 <p>Combining X25519 with <a href="glossary/m/ml-kem.html">ML-KEM</a>-768 in a single key exchange ensures session keys remain confidential unless an adversary breaks both classical ECDH and Module-LWE, thwarting passive capture of today's SSH traffic.</p>
 </details>
 <h3>Sources</h3>

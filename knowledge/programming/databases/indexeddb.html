@@ -137,11 +137,11 @@ req.onsuccess = () =&gt; {
 <section class="quiz">
 <h3>Check yourself</h3>
 <details class="q open">
-<summary>Why must new object stores be created in an upgrade transaction?</summary>
+<summary><i>Why must new object stores be created in an upgrade transaction?</i></summary>
 <p>The version acts as a one-time signal that the schema changed. Confining structural changes there prevents two tabs from reshaping the same stores independently.</p>
 </details>
 <details class="q open">
-<summary>What breaks if you await unrelated work inside an open transaction?</summary>
+<summary><i>What breaks if you await unrelated work inside an open transaction?</i></summary>
 <p>With no pending IndexedDB requests, the transaction auto-commits. The later request then fails because its transaction is already finished; queue the work as requests instead.</p>
 </details>
 </section>

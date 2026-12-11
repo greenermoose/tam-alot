@@ -15,7 +15,6 @@
 <nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="systems/index.html">Systems and administration</a> / When your computer rests or sleeps</p></nav>
 
 <p>This page explains what happens when your computer rests, sleeps, or saves its state before turning off.</p>
-<h2>Before this</h2><p><a href="systems/maintenance/index.html">System Maintenance and Reliability</a> · <a href="systems/maintenance/resources.html">How your computer uses its resources</a></p>
 <p>Turning off the screen, putting the computer to sleep, and saving its state before power-off are different choices. This page explains what each preserves.</p>
 <section data-level="novice">
 <h2>What are blanking, suspend, and hibernation?</h2>
@@ -39,6 +38,11 @@
 <h2>Tell display blanking from system sleep</h2>
 <p><strong>Goal:</strong> you will be able to name the three states and read
 which sleep labels your kernel offers, without putting the machine to sleep.</p>
+<h3>Background knowledge</h3>
+<ul>
+<li><a href="systems/maintenance/index.html">System Maintenance and Reliability</a></li>
+<li><a href="systems/maintenance/resources.html">How your computer uses its resources</a></li>
+</ul>
 <p><strong>Before you start:</strong> use a terminal; the examples only read
 information from the kernel (the operating system's core). See <a href="paths/first-steps.html?level=1">First steps</a>
 for terminal help and <a href="systems/maintenance/resources.html?level=1">resources</a>
@@ -145,8 +149,8 @@ instead of forcing an empty journal query into a verdict.</p>
 and recorded rollback point before changing one parameter. This exercise
 does not change sysfs values, swap, boot parameters or sleep policy.</p>
 <section class="quiz"><h3>Check yourself</h3>
-<details class="q open"><summary>Why might <code>image_size=0</code> fail to fix an allocation error even with abundant disk swap?</summary><p>It asks for a minimal image, rather than guaranteeing sufficient working RAM. Unsavable or unreclaimable memory, zram pressure and allocation requirements can still prevent image preparation. Locate the failing stage and test a specific explanation; disk space and RAM headroom are different budgets.</p></details>
-<details class="q open"><summary>What would a claim of successful hibernation and wake need beyond the available-state list?</summary><p>Evidence of the requested policy, completed image write and restore, working devices and session after resume, and an explicit hardware/configuration scope. Energy and wake-time claims additionally need measurements. One successful cycle does not establish reliability across workloads.</p></details></section>
+<details class="q open"><summary><i>Why might <code>image_size=0</code> fail to fix an allocation error even with abundant disk swap?</i></summary><p>It asks for a minimal image, rather than guaranteeing sufficient working RAM. Unsavable or unreclaimable memory, zram pressure and allocation requirements can still prevent image preparation. Locate the failing stage and test a specific explanation; disk space and RAM headroom are different budgets.</p></details>
+<details class="q open"><summary><i>What would a claim of successful hibernation and wake need beyond the available-state list?</i></summary><p>Evidence of the requested policy, completed image write and restore, working devices and session after resume, and an explicit hardware/configuration scope. Energy and wake-time claims additionally need measurements. One successful cycle does not establish reliability across workloads.</p></details></section>
 <h3>Power and battery management commands</h3>
 <table>
 <tr><th>Command</th><th>Role</th></tr>

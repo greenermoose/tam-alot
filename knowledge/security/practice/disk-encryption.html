@@ -99,7 +99,7 @@
 <dd>Without Secure Boot and measured-boot TPM2 PCR policies (<code>systemd-cryptenroll --tpm2-pcrs=7+11</code>), an attacker with physical access can tamper with the initramfs on the EFI partition to capture the unlock passphrase.</dd>
 </dl>
 <details class="q open">
-<summary>Research frontier: How do confidential-computing SEV-SNP/<a href="glossary/t/tdx.html">TDX</a> memory encryption and hardware inline crypto engines interact with <code>dm-crypt</code>?</summary>
+<summary><i>Research frontier: How do confidential-computing SEV-SNP/<a href="glossary/t/tdx.html">TDX</a> memory encryption and hardware inline crypto engines interact with <code>dm-crypt</code>?</i></summary>
 <p>Hardware inline encryption engines (OPAL / <a href="glossary/n/nvme.html">NVMe</a> crypto) offload XTS from <a href="glossary/c/cpu.html">CPU</a> cores, while confidential VMs bind disk-unlock keys to remote hardware attestation over measured boot quotes.</p>
 </details>
 <h3>Sources</h3>

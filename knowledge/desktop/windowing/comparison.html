@@ -62,7 +62,7 @@ Wayland: clients submit buffers to a compositor</out>
 </dl>
 <aside class="tamlinux"><p><strong>On Tamlinux:</strong> Wayland is the session protocol and XWayland supplies compatibility for older clients. Decisions about future compositor work are recorded in public product plans, not inferred from the presence of <code>DISPLAY</code>.</p></aside>
 <section class="quiz"><h3>Check yourself</h3><p>Decide your answer before you reveal it.</p>
-<details class="q"><summary>Why did removing global input access matter for Linux desktops?</summary><p>Because any X11 client could ask to see keys meant for another window. A desktop is a shared workspace with passwords, chat and banking in separate applications. Wayland makes the compositor the single input router, so observing another client requires an explicit interface or user consent.</p></details>
+<details class="q"><summary><i>Why did removing global input access matter for Linux desktops?</i></summary><p>Because any X11 client could ask to see keys meant for another window. A desktop is a shared workspace with passwords, chat and banking in separate applications. Wayland makes the compositor the single input router, so observing another client requires an explicit interface or user consent.</p></details>
 </section>
 </section>
 
@@ -91,7 +91,7 @@ Wayland: clients submit buffers to a compositor</out>
 <li>Screen-sharing, global shortcuts and input methods needed new negotiated protocols; early Wayland desktops felt incomplete until those arrived.</li>
 <li>A toolkit can hide the display protocol so well that users see the same window on both systems; the underlying fault boundaries remain different.</li>
 </ul>
-<section class="quiz"><h3>Check yourself</h3><details class="q open"><summary>An application works on X11 but cannot capture the screen on Wayland. Give a sound diagnosis without calling it a compositor bug.</summary><p>Model answer: first identify how the application asks for capture. If it reads the X11 root window, that assumption does not exist for native Wayland clients; use the compositor's screenshot mechanism or an <a href="glossary/x/xdg-desktop-portal.html">XDG desktop portal</a> and expect a consent prompt. If it already uses a portal, check that the compositor exposes the portal and that the user approved the request. Only then suspect a compositor fault.</p></details></section>
+<section class="quiz"><h3>Check yourself</h3><details class="q open"><summary><i>An application works on X11 but cannot capture the screen on Wayland. Give a sound diagnosis without calling it a compositor bug.</i></summary><p>Model answer: first identify how the application asks for capture. If it reads the X11 root window, that assumption does not exist for native Wayland clients; use the compositor's screenshot mechanism or an <a href="glossary/x/xdg-desktop-portal.html">XDG desktop portal</a> and expect a consent prompt. If it already uses a portal, check that the compositor exposes the portal and that the user approved the request. Only then suspect a compositor fault.</p></details></section>
 <h3>Sources</h3>
 <p>See <cite data-ref="x11-protocol"><a href="bibliography/x11-protocol.html">the X Window System protocol documentation</a></cite>, <cite data-ref="wayland-protocol"><a href="bibliography/wayland-protocol.html">the Wayland protocol</a></cite> and <cite data-ref="freedesktop-standards"><a href="bibliography/freedesktop-standards.html">freedesktop.org standards</a></cite>.</p>
 </section>

@@ -18,7 +18,6 @@
 
 
 <p>This page explains how Linux receives signals from keyboards, mice, and touchscreens and turns them into events programs can understand.</p>
-<h2>Before this</h2><p><a href="desktop/session/compositors.html">How windows appear on your screen</a> · <a href="terminal/ttys-and-virtual-consoles.html">Text screens and terminal windows</a></p>
 <p>Every time you press a key, slide a mouse, or tap a touchscreen, physical electrical contacts generate hardware interrupts. The kernel processes these signals and passes them through a unified abstraction called the <dfn><a href="glossary/e/evdev.html">evdev</a></dfn> (event device) subsystem. Instead of every application needing proprietary drivers for every keyboard, mouse, and game controller on earth, Linux provides a standardized stream of timestamped event packets. This architecture guarantees that modern <a href="glossary/w/wayland.html">Wayland</a> compositors, terminal emulators, and games handle input safely, predictably, and without background polling daemons.</p>
 
 <section data-level="novice">
@@ -38,6 +37,11 @@
 <section data-level="learner">
 <h2>Discovering input devices on your computer</h2>
 <p><strong>Goal:</strong> you will be able to locate the input device nodes on your system, identify which hardware keyboard and mouse devices are active, and explain how Linux organizes input under <code>/dev/input/</code>.</p>
+<h3>Background knowledge</h3>
+<ul>
+<li><a href="desktop/session/compositors.html">How windows appear on your screen</a></li>
+<li><a href="terminal/ttys-and-virtual-consoles.html">Text screens and terminal windows</a></li>
+</ul>
 <p><strong>Before you start:</strong> open a terminal window. The commands in this section only inspect system state; they do not alter any files or settings.</p>
 <aside class="first-time">
 <p><strong>New to this?</strong> In Linux, hardware devices are represented as special files in the <code>/dev/</code> directory. Input devices live in <code>/dev/input/</code> and are named <code>event0</code>, <code>event1</code>, and so on. For security reasons, regular user accounts cannot eavesdrop on raw keystrokes directly from these files; access is restricted to the <code>root</code> user and the <code>input</code> system group.</p>

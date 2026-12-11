@@ -131,11 +131,11 @@ INSERT INTO people VALUES (1, 'Rae', 'Leeds'), (2, 'Sam', 'York');</file>
 <section class="quiz">
 <h3>Check yourself</h3>
 <details class="q open">
-<summary>Why can a secondary index lookup still touch the clustered index?</summary>
+<summary><i>Why can a secondary index lookup still touch the clustered index?</i></summary>
 <p>Because its leaf entries hold the primary key, not the whole row. Finding the row requires a second lookup in the clustered tree, unless the index covers every requested column.</p>
 </details>
 <details class="q open">
-<summary>Which trade-off sits behind choosing a storage engine?</summary>
+<summary><i>Which trade-off sits behind choosing a storage engine?</i></summary>
 <p>InnoDB buys crash recovery and transactions at the cost of logging, locking and cache memory. An engine without those features can be simpler for work that never needs rollback or concurrent edits.</p>
 </details>
 </section>

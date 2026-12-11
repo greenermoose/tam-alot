@@ -18,8 +18,6 @@
 
 
 <p>This page explains the central program that helps every other program use the computer's hardware.</p>
-<h2>Before this</h2><p><a href="hardware/architecture/computer-architecture.html">Computer architecture and hardware systems</a></p>
-
 <section data-level="novice">
 <h2>What do the kernel and processes do?</h2>
 <p>The <dfn><a href="glossary/k/kernel.html">kernel</a></dfn> is the core of the operating system that talks directly to your hardware and shares <a href="glossary/c/cpu.html">CPU</a> time and memory fairly. Every program you run—your browser, terminal, or desktop bar—runs inside its own isolated <dfn><a href="glossary/p/process.html">process</a></dfn> supervised by the kernel.</p>
@@ -43,6 +41,10 @@
 <section data-level="learner">
 <h2>Meet the kernel and a process</h2>
 <p><strong>Goal:</strong> you will be able to say what a <dfn><a href="glossary/k/kernel.html">kernel</a></dfn> is and name a running <dfn><a href="glossary/p/process.html">process</a></dfn> on your machine.</p>
+<h3>Background knowledge</h3>
+<ul>
+<li><a href="hardware/architecture/computer-architecture.html">Computer architecture and hardware systems</a></li>
+</ul>
 <p><strong>Before you start:</strong> the sandbox below simulates a terminal. Nothing you type changes your system.</p>
 <aside class="first-time"><p>Type at the prompt after the <code>$</code>; do not type the dollar sign. Press Return or Enter to run a line, and Esc to close the sandbox.</p></aside>
 <h3>Mental model</h3>
@@ -113,7 +115,7 @@
 <p>Each CPU core runs whichever task the scheduler selected and stays in user mode until a system call, exception or interrupt changes the mode. The kernel then executes in that task's context or in interrupt context. On return it checks the need-reschedule flag; timer interrupts and wakeups can cause <code>__schedule()</code> and a context switch instead of a direct return to the previous task. The idle loop runs only when no task is runnable. The kernel's work therefore appears as short pieces spread across processes, not as one program you can follow from top to bottom. See <a href="systems/interrupts/index.html">Interrupts</a> for the two pages on that path.</p>
 <p><strong>Explore:</strong> compare <code>ps</code> output with <code>/proc/PID/exe</code> for a long-running process after a package update of the same name.</p>
 <section class="quiz"><h3>Check yourself</h3>
-<details class="q open"><summary>Why can an updated on-disk binary leave a running process on old code?</summary><p>The process keeps its mapped executable pages until it exits and is started again. Path lookup for a new start can see the new file while the old PID still runs the previous mapping.</p></details>
+<details class="q open"><summary><i>Why can an updated on-disk binary leave a running process on old code?</i></summary><p>The process keeps its mapped executable pages until it exits and is started again. Path lookup for a new start can see the new file while the old PID still runs the previous mapping.</p></details>
 </section>
 <p><strong>Sources:</strong> <code>proc(5)</code>, Linux documentation; <a href="systems/operating-systems/kernels.html">kernel designs</a>.</p>
 </section>

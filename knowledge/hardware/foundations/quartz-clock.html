@@ -16,7 +16,6 @@
 <nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="hardware/index.html">Hardware</a> / <a href="hardware/foundations/index.html">Physical foundations</a> / How a quartz crystal keeps time for a computer</p></nav>
 
 <p>This page explains how a tiny slice of quartz becomes the steady metronome a computer counts on, and how that one beat turns into seconds, timer ticks, and processor clocks.</p>
-<h2>Before this</h2><p><a href="hardware/foundations/circuits-and-power.html">Electrical circuits, semiconductors, and power delivery</a></p>
 <p>A computer needs a beat to count. Software cannot measure time by itself: it needs something physical that repeats at a fixed rate. Quartz gives it that beat, cheaply and reliably.</p>
 
 <section data-level="novice">
@@ -42,6 +41,10 @@
 <section data-level="learner">
 <h2>From vibration to seconds and gigahertz</h2>
 <p><strong>Goal:</strong> you will be able to trace the path from a vibrating crystal to the seconds your clock shows and the gigahertz your processor runs at.</p>
+<h3>Background knowledge</h3>
+<ul>
+<li><a href="hardware/foundations/circuits-and-power.html">Electrical circuits, semiconductors, and power delivery</a></li>
+</ul>
 <p><strong>Before you start:</strong> the commands below only read your system. They change nothing.</p>
 <h3>The three stages</h3>
 <p>First, the crystal and its oscillator circuit agree on one frequency. A common watch-style crystal vibrates 32,768 times per second. That number is 2 to the 15th power, so a chain of 15 divide-by-two circuits turns it into exactly one pulse per second, which is why it is popular for timekeeping.</p>
@@ -114,7 +117,7 @@
 <section class="quiz">
 <h3>Check yourself</h3>
 <details class="q open">
-<summary>Why can multiplying a 20 ppm crystal to 3 GHz still leave the CPU hundreds of hertz off, and why does nobody notice in everyday use?</summary>
+<summary><i>Why can multiplying a 20 ppm crystal to 3 GHz still leave the CPU hundreds of hertz off, and why does nobody notice in everyday use?</i></summary>
 <p>The 20 ppm error multiplies with the frequency: 3 GHz times 20 ppm is 60 kHz of absolute error, so cycle counting alone cannot keep wall-clock time. Nobody notices because the operating system continuously steers the software clock against steadier references, using the fast counter only to interpolate between corrections.</p>
 </details>
 </section>

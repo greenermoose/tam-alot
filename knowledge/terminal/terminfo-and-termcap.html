@@ -17,8 +17,6 @@
 <nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="terminal/index.html">Terminals and shells</a> / How terminals display text</p></nav>
 
 <p>Terminfo and termcap describe what a terminal can do, so full-screen programs can draw text without hard-coding one terminal.</p>
-<h2>Before this</h2><p><a href="tamlinux/components.html">Understanding the whole system</a> · <a href="terminal/ttys-and-virtual-consoles.html">Text screens and terminal windows</a></p>
-
 <section data-level="novice">
 <h2>How do terminals describe their capabilities?</h2>
 <p>Different terminal programs support different colors, cursor movements, and special keys. Linux stores a small <a href="glossary/d/database.html">database</a> of terminal descriptions—called <em>terminfo</em>—so full-screen programs can look up what your terminal understands instead of guessing.</p>
@@ -38,7 +36,11 @@
 <section data-level="learner">
 <h2>Read the terminal name and size</h2>
 <p><strong>Goal:</strong> interpret a fixed TERM report and capability lookup</p>
-<p><strong>Before this:</strong> <a href="tamlinux/components.html">Understanding the whole system</a>.</p>
+<h3>Background knowledge</h3>
+<ul>
+<li><a href="tamlinux/components.html">Understanding the whole system</a></li>
+<li><a href="terminal/ttys-and-virtual-consoles.html">Text screens and terminal windows</a></li>
+</ul>
 <tam-sandbox
   title="Try it: read a terminal report"
   prompt="you@tamlinux:~ $ "

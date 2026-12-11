@@ -18,7 +18,6 @@
 
 
 <p>Signals can change while traveling through a cable or radio link. Checksums, error-correcting codes and retransmission help detect or repair damaged data.</p>
-<h2>Before this</h2><p><a href="networking/communication-protocols.html">Communication protocols, framing, and data rates</a> · <a href="hardware/foundations/digital-logic.html">Digital logic and binary computation</a></p>
 <p>In a purely theoretical world, a wire conveys 1s and 0s with mathematical perfection. In the physical universe, conductors pass through electromagnetic fields, radio waves encounter atmospheric moisture, and microscopic thermal fluctuations agitate electrons inside semiconductors. Communication engineering assumes that every physical medium is inherently hostile and lossy. By appending structured redundant bits to messages &mdash; ranging from simple parity bits to multi-dimensional Cyclic Redundancy Checks and Forward Error Correction codes &mdash; computers detect errors immediately or reconstruct damaged data in flight without retransmission.</p>
 
 <section data-level="novice">
@@ -42,6 +41,11 @@
 <section data-level="learner">
 <h2>Noise, corrupted bits, and parity verification</h2>
 <p><strong>Goal:</strong> you will be able to explain how physical noise flips bits on communication lines, and calculate even and odd parity bits to detect single-bit errors.</p>
+<h3>Background knowledge</h3>
+<ul>
+<li><a href="networking/communication-protocols.html">Communication protocols, framing, and data rates</a></li>
+<li><a href="hardware/foundations/digital-logic.html">Digital logic and binary computation</a></li>
+</ul>
 <p><strong>Before you start:</strong> open a terminal window (<a href="terminal/shell/index.html">The Shell and Streams</a>). The <a href="glossary/c/command.html">commands</a> in this section run standard Python one-liners to calculate parity on <a href="glossary/a/ascii.html">ASCII</a> text.</p>
 <aside class="first-time">
 <p><strong>New to this?</strong> Think of a parity bit like a quick count verification. If you pack a box with three apples and write "odd number of apples" on the outside tape, the recipient opens the box and counts them. If they count four apples (or two), they instantly know something went wrong during shipment, even without knowing which apple was damaged.</p>
@@ -225,7 +229,7 @@ BER = Errored_Bits / Total_Bits_Transmitted
 <h3>Check yourself</h3>
 <p>Decide your answer before you reveal it.</p>
 <details class="q open">
-<summary>If a code has a minimum Hamming distance of d_min = 5, how many bit errors can it guarantee to correct, and how many can it guarantee to detect?</summary>
+<summary><i>If a code has a minimum Hamming distance of d_min = 5, how many bit errors can it guarantee to correct, and how many can it guarantee to detect?</i></summary>
 <p>Using the Hamming distance formulas:
 1. To correct <code>t</code> errors, <code>d_min &gt;= 2*t + 1</code>. With <code>d_min = 5</code>, <code>2*t + 1 &lt;= 5</code> gives <code>t = 2</code>. The code can guarantee correction of up to 2 bit errors.
 2. If used for detection only, <code>d_min &gt;= e + 1</code> gives <code>e = 4</code>. The code can guarantee detection of up to 4 bit errors without correction.</p>

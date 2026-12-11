@@ -15,7 +15,6 @@
 <nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="systems/index.html">Systems and administration</a> / <a href="systems/maintenance/index.html">System Maintenance and Reliability</a> / How a Linux host knows the time</p></nav>
 
 <p>This page explains where a Linux computer gets the date and time you see, from its battery-powered clock through the running system clock to time zones and network correction.</p>
-<h2>Before this</h2><p><a href="hardware/foundations/quartz-clock.html">How a quartz crystal keeps time for a computer</a></p>
 <p>Your computer's sense of time is a stack of three answers: a clock that runs while the power is off, a clock that runs while the system is up, and a translation of that raw count into your town's local time. Each layer fixes a weakness of the one below.</p>
 
 <section data-level="novice">
@@ -41,6 +40,10 @@
 <section data-level="learner">
 <h2>Read your machine's time without changing it</h2>
 <p><strong>Goal:</strong> you will be able to read the current time in worldwide and local form, and tell which layer each answer comes from.</p>
+<h3>Background knowledge</h3>
+<ul>
+<li><a href="hardware/foundations/quartz-clock.html">How a quartz crystal keeps time for a computer</a></li>
+</ul>
 <p><strong>Before you start:</strong> every command here only reads. Nothing below changes your clock, your time zone, or any service.</p>
 <h3>The three commands</h3>
 <p><code>date</code> shows the system's current local time. <code>date -u</code> shows the same instant in worldwide time (UTC), so comparing the two reveals your time-zone offset. <code>timedatectl</code> summarizes the whole stack: local time, worldwide time, the hardware clock, the time zone, and whether network synchronization is active. <code>hwclock --show --utc</code> reads the battery clock directly, though containers and some virtual machines hide it.</p>
@@ -112,7 +115,7 @@
 <section class="quiz">
 <h3>Check yourself</h3>
 <details class="q open">
-<summary>Why does the kernel offer both CLOCK_REALTIME and CLOCK_MONOTONIC instead of one true clock?</summary>
+<summary><i>Why does the kernel offer both CLOCK_REALTIME and CLOCK_MONOTONIC instead of one true clock?</i></summary>
 <p>Because wall time must be correctable and elapsed time must be unbreakable. Correcting the calendar (NTP slew, manual set, leap second) necessarily moves REALTIME, which would corrupt timeouts and measurements; MONOTONIC gives programs a second handle that only ever moves forward at a steady rate.</p>
 </details>
 </section>

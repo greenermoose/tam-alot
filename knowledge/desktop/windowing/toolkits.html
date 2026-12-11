@@ -61,7 +61,7 @@
 </dl>
 <aside class="tamlinux"><p><strong>On Tamlinux:</strong> the shell uses <a href="glossary/q/quickshell.html">tam-twig</a> and Ta, with QML describing its panels and controls. Many applications use GTK or Qt; web-based applications use <a href="glossary/e/electron.html">Electron</a> or a browser engine.</p></aside>
 <section class="quiz"><h3>Check yourself</h3><p>Decide your answer before you reveal it.</p>
-<details class="q"><summary>A KDE application and a GTK application show different buttons on the same Wayland session. Is the compositor responsible?</summary><p>No. Each toolkit draws its own widgets inside the application's surface. The compositor places those surfaces, combines them and routes input. Different widget appearance is a toolkit and theme matter.</p></details>
+<details class="q"><summary><i>A KDE application and a GTK application show different buttons on the same Wayland session. Is the compositor responsible?</i></summary><p>No. Each toolkit draws its own widgets inside the application's surface. The compositor places those surfaces, combines them and routes input. Different widget appearance is a toolkit and theme matter.</p></details>
 </section>
 </section>
 
@@ -87,7 +87,7 @@
 <li>Accessibility and input methods depend on both toolkit bridges and compositor or platform services.</li>
 <li>Web-based applications may look consistent across systems but notice more differences in native settings and permissions.</li>
 </ul>
-<section class="quiz"><h3>Check yourself</h3><details class="q open"><summary>Why can a toolkit be portable across X11 and Wayland without changing the application's button code?</summary><p>Model answer: the application talks to a widget API, and the toolkit implements that API over one or more display backends. The backend handles surfaces, events and buffers for X11 or Wayland. Widget layout and callbacks stay the same, though some platform-specific features need negotiation.</p></details></section>
+<section class="quiz"><h3>Check yourself</h3><details class="q open"><summary><i>Why can a toolkit be portable across X11 and Wayland without changing the application's button code?</i></summary><p>Model answer: the application talks to a widget API, and the toolkit implements that API over one or more display backends. The backend handles surfaces, events and buffers for X11 or Wayland. Widget layout and callbacks stay the same, though some platform-specific features need negotiation.</p></details></section>
 <h3>Sources</h3>
 <p>See <cite data-ref="gnome-docs"><a href="bibliography/gnome-docs.html">GNOME developer documentation</a></cite>, <cite data-ref="kde-docs"><a href="bibliography/kde-docs.html">KDE developer documentation</a></cite> and <cite data-ref="qt-docs"><a href="bibliography/qt-docs.html">Qt documentation</a></cite>.</p>
 </section>

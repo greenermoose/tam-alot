@@ -14,7 +14,6 @@
 <nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="systems/index.html">Systems and administration</a> / <a href="systems/boot/index.html">Startup and boot</a> / Why startup took as long as it did</p></nav>
 
 <p>This page shows how to find out where the time went between pressing the power button and being ready to work.</p>
-<h2>Before this</h2><p><a href="systems/boot/boot-phases.html">Boot phases</a> · <a href="systems/maintenance/logs.html">Reading messages about what happened</a></p>
 <p>The <code>tam-boot</code> <a href="glossary/c/command.html">command</a> reads the record the system keeps of each startup and explains it. It only reads; it changes nothing and needs no administrator rights.</p>
 
 <section data-level="novice">
@@ -36,6 +35,11 @@
 <section data-level="learner">
 <h2>Read a startup report</h2>
 <p><strong>Goal:</strong> you will be able to read a <code>tam-boot</code> report, separate machine time from waiting time, and look at an earlier startup.</p>
+<h3>Background knowledge</h3>
+<ul>
+<li><a href="systems/boot/boot-phases.html">Boot phases</a></li>
+<li><a href="systems/maintenance/logs.html">Reading messages about what happened</a></li>
+</ul>
 
 <tam-sandbox
   title="Try it: Explore tam-boot output"
@@ -118,7 +122,7 @@
 <section class="quiz">
 <h3>Check yourself</h3>
 <details class="q open">
-<summary>A pause of 1.4 s sits between a clock-watchdog message and a graphics-driver message. What do you do before blaming either?</summary>
+<summary><i>A pause of 1.4 s sits between a clock-watchdog message and a graphics-driver message. What do you do before blaming either?</i></summary>
 <p>Treat the pair as a location, not a verdict. Compare the same gap across several boots with <code>tam-boot -1</code>, <code>-2</code> and so on; a gap that moves or vanishes is likely timing noise. If it is stable, read the full kernel log around it with <code>journalctl -k -b</code> and look for the driver that was initializing, then change one thing at a time with a recorded way back.</p>
 </details>
 </section>

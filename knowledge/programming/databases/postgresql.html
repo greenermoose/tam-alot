@@ -121,11 +121,11 @@ admin: can add members</file>
 <section class="quiz">
 <h3>Check yourself</h3>
 <details class="q open">
-<summary>A reporting query blocks writes and table size keeps growing. What do you check?</summary>
+<summary><i>A reporting query blocks writes and table size keeps growing. What do you check?</i></summary>
 <p>Look for long-running transactions holding back vacuum, then check index usage and statistics. A snapshot held open is a common reason dead versions cannot be reclaimed; the fix is to shorten transactions, not to guess at hardware.</p>
 </details>
 <details class="q open">
-<summary>Why does a busy service need a connection pool?</summary>
+<summary><i>Why does a busy service need a connection pool?</i></summary>
 <p>Each PostgreSQL connection consumes a server process and a slot. A pool reuses a bounded set of connections so bursts of web requests do not exceed the limit or spend time on repeated setup.</p>
 </details>
 </section>

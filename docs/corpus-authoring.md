@@ -20,9 +20,12 @@ page principally teaches, then cross-link other subjects. Do not duplicate a
 lesson to place it in a second section. Keep task and learning-path navigation
 separate from canonical ownership.
 
-Use Before this for actual prerequisites, Next for recommended continuation,
-Related for other useful branches, and Sources and further reading for evidence
-and deeper study. Keep prerequisite metadata and visible links in agreement.
+Use a Background knowledge list at the top of the Learner section for actual
+prerequisites, Next for recommended continuation, Related for other useful
+branches, and Sources and further reading for evidence and deeper study. Keep
+prerequisite metadata and visible links in agreement. Do not put a separate
+prerequisite block in the shared text outside the level sections; a page never
+links to itself.
 Keywords include ordinary phrasing, acronyms, and synonyms; they power Search,
 not a separate catalog. Glossary entries live in `glossary/<initial>/`, or in
 `glossary/numeric/` when the title begins with a digit, and link back to
@@ -187,7 +190,9 @@ Apply the same slug treatment to any other character that cannot appear in a
 topic slug.
 
 Mark a term's first use with a glossary link, optionally inside `<dfn>`.
-Every `<dfn>` must contain a working link under `glossary/`; definitions
+Every `<dfn>` on a content page must contain a working link under
+`glossary/`; a glossary page's own definition is the exception, because
+the page must not link to itself. Definitions
 themselves can use ordinary headings and paragraphs. The linter's
 `FIRST-MENTION` rule (`make lint`) enforces this for the curated terms in
 `tam-bud/tools/first-mention-terms.tsv`: each term's first prose mention
@@ -309,9 +314,13 @@ Readers see the text that `tam show` renders, not the HTML.
 - In the All view the first heading of each tagged section receives its level
   label automatically. Do not hand-type `Novice:`, `Learner:`, `Beginner:`,
   `Intermediate:` or `Expert:` prefixes; the linter rejects them.
-- `details.q` requires a `summary` question and a nonempty answer body. Answers
-  start folded in the pager; pipe output collects them under `Answers` at the
-  enclosing section's end. See the pedagogy contract for other fold classes.
+- `details.q` requires a `summary` question and a nonempty answer body, and the
+  question must be italicized: `<summary><i>Question?</i></summary>` (rule
+  `QUIZ-STYLE`). Answers start folded in the pager; pipe output collects them
+  under `Answers` at the enclosing section's end. See the pedagogy contract for
+  other fold classes.
+- No page links to itself (rule `SELF-LINK`). Link another page, or write the
+  name as plain text.
 - `pre[data-risk]` renders the risk labels from the pedagogy contract. The
   linter requires `system` or `boot` for privileged commands, package installs
   and removals, and boot tools. These labels describe examples; no command is

@@ -18,7 +18,6 @@
 
 
 <p>This page explains how Nix builds software and how Home Manager uses Nix to create the software and settings in your home <a href="glossary/d/directory.html">directory</a>.</p>
-<h2>Before this</h2><p><a href="systems/packages/packaging.html">How software is delivered</a></p>
 <p>Tamlinux uses these tools to deliver its desktop. You do not need to know them to use Tamlinux, but knowing them makes updates, rollbacks and configuration changes much easier to understand.</p>
 
 <section data-level="novice">
@@ -46,6 +45,10 @@
 <section data-level="learner">
 <h2>Software that is kept, not overwritten</h2>
 <p><strong>Goal:</strong> you will be able to follow an installed command to its place in the Nix store and explain what a Home Manager generation is, using only read-only commands.</p>
+<h3>Background knowledge</h3>
+<ul>
+<li><a href="systems/packages/packaging.html">How software is delivered</a></li>
+</ul>
 <p><strong>Before you start:</strong> open a terminal. Every command in this section only reads information; it installs nothing and changes no files. If a terminal is new to you, read <a href="paths/first-steps.html?level=1">First steps</a> first.</p>
 <aside class="first-time">
 <p>The <code>$</code> at the start of a line is the shell prompt. Type the part after it and press Enter; do not type the <code>$</code>. A read-only command usually prints its answer and returns to the prompt. If a command prints nothing at all, that is often normal. Your paths, dates and hashes will differ from the examples because they identify your own installation.</p>
@@ -407,15 +410,15 @@ nix why-depends .#packages.x86_64-linux.tam .#packages.x86_64-linux.libtam
 <section class="quiz">
 <h3>Check yourself</h3>
 <details class="q open">
-<summary>Why does Tamlinux pin <code>nixpkgs</code> and Home Manager to exact commits instead of following their stable branches?</summary>
+<summary><i>Why does Tamlinux pin <code>nixpkgs</code> and Home Manager to exact commits instead of following their stable branches?</i></summary>
 <p>A branch is a moving name. Pinning a commit makes the input identical on every machine and at every later build, so a recorded assembly identifies the exact bytes. Following a branch would make the same description produce different results over time and would break the link between a candidate and its evidence.</p>
 </details>
 <details class="q open">
-<summary>What breaks if two components in one Home Manager generation come from different product revisions?</summary>
+<summary><i>What breaks if two components in one Home Manager generation come from different product revisions?</i></summary>
 <p>The generation can mix a shell, plugin set and command set that were never tested together. Interfaces, environment variables and file layouts may disagree. Tamlinux asserts that the revisions match so the build fails early instead of producing a plausible but inconsistent session.</p>
 </details>
 <details class="q open">
-<summary>When is a direct <code>home-manager switch</code> from a checkout appropriate, and when is it not?</summary>
+<summary><i>When is a direct <code>home-manager switch</code> from a checkout appropriate, and when is it not?</i></summary>
 <p>It is appropriate for a developer testing a local change in a disposable environment, with the old generation retained. It is not appropriate as product delivery: Tamlinux product software must arrive through a recorded <code>tamlinux-packages</code> assembly selected by <code>tam-deploy</code>, so the installed bytes and their provenance are known.</p>
 </details>
 </section>

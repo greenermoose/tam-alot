@@ -18,7 +18,6 @@
 
 
 <p>This page explains how computers create, store, and display visual images on a screen.</p>
-<h2>Before this</h2><p><a href="hardware/architecture/computer-architecture.html">Computer architecture and hardware systems</a> · <a href="desktop/appearance/themes.html">Color systems, displays and desktop theming</a></p>
 <p>At its heart, computer graphics bridges abstract mathematical models and physical light emitted by a monitor. Whether rendering a terminal window, a vector font, or a three-dimensional landscape, the computer converts visual descriptions into numbers stored in memory. Understanding this rendering pipeline reveals how pixels are formed, why framebuffers are fundamental, and how modern graphics software coordinates with hardware accelerators.</p>
 
 <section data-level="novice">
@@ -44,6 +43,11 @@
 <section data-level="learner">
 <h2>Pixels, screen resolution, and framebuffers</h2>
 <p><strong>Goal:</strong> you will be able to explain what a pixel is, identify your screen resolution and color depth, and inspect your system framebuffer using read-only terminal <a href="glossary/c/command.html">commands</a>.</p>
+<h3>Background knowledge</h3>
+<ul>
+<li><a href="hardware/architecture/computer-architecture.html">Computer architecture and hardware systems</a></li>
+<li><a href="desktop/appearance/themes.html">Color systems, displays and desktop theming</a></li>
+</ul>
 <p><strong>Before you start:</strong> open a terminal window (<a href="terminal/shell/index.html">The Shell and Streams</a>). All commands in this section only read system information and make no changes to your computer.</p>
 <aside class="first-time">
 <p><strong>New to this?</strong> The <code>$</code> character represents your command-line prompt. Type only the words that follow the prompt and press Enter. If a path begins with <code>/sys/</code>, it refers to a virtual filesystem where the Linux kernel presents hardware details as readable text files.</p>
@@ -216,11 +220,11 @@ lrwxrwxrwx 1 root root 0 Nov  1 11:00 fb0 -&gt; ../../devices/pci0000:00/0000:00
 <h3>Check yourself</h3>
 <p>Decide your answer before you reveal it.</p>
 <details class="q open">
-<summary>Why does pitch (stride) matter when writing software rasterizers or direct-to-framebuffer utilities?</summary>
+<summary><i>Why does pitch (stride) matter when writing software rasterizers or direct-to-framebuffer utilities?</i></summary>
 <p>If software assumes that scanlines are tightly packed (width &times; bytes per pixel) without accounting for pitch padding, calculating pixel addresses using simple multiplication will introduce an offset on every row. By row 10, pixels will shift horizontally, turning the rendered image into an illegible diagonal smear.</p>
 </details>
 <details class="q open">
-<summary>How does atomic modesetting in the Linux kernel prevent invalid display configurations?</summary>
+<summary><i>How does atomic modesetting in the Linux kernel prevent invalid display configurations?</i></summary>
 <p>In legacy KMS, setting resolution, CRTCs, and planes required individual ioctl system calls that executed sequentially. If one parameter failed halfway through, the display was left corrupted. Atomic modesetting (<code>DRM_IOCTL_MODE_ATOMIC_COMMIT</code>) validates the entire state change in one transaction: it either applies all plane, framebuffer, and timing changes synchronously at the next V-Blank, or rolls back cleanly with zero visual disruption.</p>
 </details>
 </section>

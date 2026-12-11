@@ -126,11 +126,11 @@
 <section class="quiz">
 <h3>Check yourself</h3>
 <details class="q open">
-<summary>Why does batching resolvers matter more than a fast single query?</summary>
+<summary><i>Why does batching resolvers matter more than a fast single query?</i></summary>
 <p>A selection that repeats one field across many items can issue one backend call per item. Batching collects the keys and performs one call, turning twenty round trips into one; improving each individual call barely helps.</p>
 </details>
 <details class="q open">
-<summary>Where does caching become difficult, and what is the usual answer?</summary>
+<summary><i>Where does caching become difficult, and what is the usual answer?</i></summary>
 <p>Responses vary with the selection text and variables, so a plain URL cache key misses or mixes results. Keys must include the query and variables, or the service can use persisted queries with stable identifiers.</p>
 </details>
 </section>

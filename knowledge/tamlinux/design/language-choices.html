@@ -17,8 +17,6 @@
 <nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="tamlinux/index.html">Tamlinux</a> / <a href="tamlinux/design/index.html">Design and philosophy</a> / Systems programming philosophy and language choices</p></nav>
 
 <p>Language choice affects binary size, dependencies, startup and how easily a program can be inspected by people and automated tools.</p>
-<h2>Before this</h2><p><a href="programming/c/c17.html">The C17 programming language and portable systems code</a> · <a href="tamlinux/design/philosophy.html">Philosophy: Free Software, Open Standards, and Efficiency</a></p>
-
 <section data-level="novice">
 <h2>Why does language choice matter in Tamlinux?</h2>
 <p>When you use an operating system, the programs you run every day &mdash; such as text editors, guide readers, launchers, and system monitors &mdash; are written in different programming languages. Some languages include large automated background machinery, while others compile straight to bare-metal instructions. In Tamlinux, core utilities are written in standard C17 so they start quickly and keep computing fast and responsive. Tamlinux <code>tam-*</code> utility programs follow the <strong>Tamlinux Five</strong> performance target: they start and exit in 5 milliseconds and use under 5 megabytes of memory.</p>
@@ -45,6 +43,11 @@
 <section data-level="learner">
 <h2>Compare two binary footprints</h2>
 <p><strong>Goal:</strong> read a fixed size report for a Tamlinux utility and a small reference program</p>
+<h3>Background knowledge</h3>
+<ul>
+<li><a href="programming/c/c17.html">The C17 programming language and portable systems code</a></li>
+<li><a href="tamlinux/design/philosophy.html">Philosophy: Free Software, Open Standards, and Efficiency</a></li>
+</ul>
 
 <tam-sandbox
   title="Try it: compare sample sizes"

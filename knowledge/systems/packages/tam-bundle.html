@@ -17,7 +17,6 @@
 
 
 <p>This page explains <code>tam-bundle</code>, a small program that installs a set of files as one unit and can put the previous set back in a moment.</p>
-<h2>Before this</h2><p><a href="systems/packages/packaging.html">How software is delivered</a> · <a href="systems/packages/nix.html">How Nix and Home Manager work</a></p>
 <p><code>tam-bundle</code> is a transitional Tamlinux delivery tool. Tamlinux has retired Nix and Home Manager and is now moving from <code>tam-bundle</code> to direct <code>make</code> and <code>make install</code> source installs from pinned <a href="glossary/g/git.html">Git</a> clones, keeping <code>tam-bundle</code> available for migration and recovery on hosts with earlier bundle installs.</p>
 
 <section data-level="novice">
@@ -43,6 +42,11 @@
 <section data-level="learner">
 <h2>Switch between two versions and back</h2>
 <p><strong>Goal:</strong> you will be able to seal two small bundles, switch a private slot between them, roll back, and ask which bundle installed a file.</p>
+<h3>Background knowledge</h3>
+<ul>
+<li><a href="systems/packages/packaging.html">How software is delivered</a></li>
+<li><a href="systems/packages/nix.html">How Nix and Home Manager work</a></li>
+</ul>
 <p><strong>Before you start:</strong> this section needs the <code>tam-bundle</code> command, which no Tamlinux release installs yet. Check with <code>command -v tam-bundle</code>. If it prints nothing, read the example without running it; the program is built from the public <code>tamlinux-tools</code> repository. Everything here happens inside a temporary folder that you own, so it needs no administrator rights and changes nothing else on your computer.</p>
 <aside class="first-time">
 <p>The <code>$</code> at the start of a line is the prompt; type what follows it. <code>mktemp -d</code> makes a new, empty, private folder and prints its name. The line beginning <code>tb()</code> defines a short shell function, so that <code>tb switch v1</code> means <code>tam-bundle --slot "$d/slot" --state "$d/state" switch v1</code>: every command then works in the temporary folder.</p>
@@ -222,15 +226,15 @@ tam-bundle switch /var/tmp/tamlinux-0.7.0
 <section class="quiz">
 <h3>Check yourself</h3>
 <details class="q open">
-<summary>Why is the intent file removed last, rather than first?</summary>
+<summary><i>Why is the intent file removed last, rather than first?</i></summary>
 <p>Its presence is what tells a later command that a switch may be incomplete. Combined with the live tree's own <code>BUNDLE</code>, it decides whether to undo or finish. Removing it first would leave a crash between the exchange and the bookkeeping with no record that bookkeeping was owed.</p>
 </details>
 <details class="q open">
-<summary>What would break if <code>tam-bundle</code> itself were shipped inside the product bundle it installs?</summary>
+<summary><i>What would break if <code>tam-bundle</code> itself were shipped inside the product bundle it installs?</i></summary>
 <p>A bundle with a broken <code>tam-bundle</code> could switch in, after which the tool needed to roll it back would be the broken one. Shipping it in a separate native package keeps the rollback path independent of what it rolls back.</p>
 </details>
 <details class="q open">
-<summary>Why are components built with <code>PREFIX</code> set to <code>current</code> rather than to their kept or staging path?</summary>
+<summary><i>Why are components built with <code>PREFIX</code> set to <code>current</code> rather than to their kept or staging path?</i></summary>
 <p>Paths compiled into a program then always point at the live location. A kept tree is only ever used after it has been exchanged back into <code>current/</code>, so its compiled paths are correct again at that moment, and nothing needs rewriting on rollback.</p>
 </details>
 </section>

@@ -18,7 +18,6 @@
 
 
 <p>This page explains graphical sign-in screens and how they differ from text console login.</p>
-<h2>Before this</h2><p><a href="tamlinux/components.html">Understanding the whole system</a> · <a href="desktop/session/compositors.html">How windows appear on your screen</a></p>
 <p>SDDM is a display manager: a program that shows a sign-in screen and starts a desktop. Many systems, including current Tamlinux cultivars, sign in on a text screen instead and start the desktop only when asked.</p>
 <section data-level="novice">
 <h2>What is a display manager?</h2>
@@ -39,6 +38,11 @@
 <section data-level="learner">
 <h2>Recognize the login route</h2>
 <p><strong>Goal:</strong> distinguish a graphical sign-in from a text console login.</p>
+<h3>Background knowledge</h3>
+<ul>
+<li><a href="tamlinux/components.html">Understanding the whole system</a></li>
+<li><a href="desktop/session/compositors.html">How windows appear on your screen</a></li>
+</ul>
 <p><strong>Before you start:</strong> read <a href="glossary/v/virtual-console.html">virtual console</a> and <a href="glossary/t/terminal.html">terminal</a>. The examples only read information.</p>
 <aside class="first-time"><p><strong>New to this?</strong> A console is a full-screen text interface. A prompt asks for input; a password normally does not appear as you type. Do not type the leading dollar sign in examples.</p></aside>
 <h3>Mental model</h3>
@@ -70,7 +74,7 @@
 <h2>Configuration and failure boundaries</h2>
 <p>Where SDDM is installed, it reads vendor drop-ins in <code>/usr/lib/sddm/sddm.conf.d/</code>, administrator drop-ins in <code>/etc/sddm.conf.d/</code>, then <code>/etc/sddm.conf</code>; later settings override earlier ones. Consult the installed <code>sddm.conf(5)</code> and inspect the selected session entry instead of assuming a fixed session command. The native greeter has username, session and password controls; packaged defaults do not choose a local account or enable automatic login. <a href="glossary/a/authentication.html">Authentication</a> uses <a href="glossary/p/pam.html">PAM</a> and session registration may use logind. A greeter, authentication, session launch and compositor are separate failure points.</p>
 <p>Do not restart SDDM as an exploratory check: a restart can end graphical sessions. Capture the relevant status and journal first, keep an independent recovery route, and follow a reviewed procedure for any login change.</p>
-<section class="quiz"><h3>Check yourself</h3><details class="q open"><summary>A greeter accepts credentials but the desktop does not appear. What evidence separates authentication from session launch?</summary><p>Compare authentication and session journal messages, the registered session, and the selected session entry. An accepted password alone does not establish a successful desktop launch.</p></details></section>
+<section class="quiz"><h3>Check yourself</h3><details class="q open"><summary><i>A greeter accepts credentials but the desktop does not appear. What evidence separates authentication from session launch?</i></summary><p>Compare authentication and session journal messages, the registered session, and the selected session entry. An accepted password alone does not establish a successful desktop launch.</p></details></section>
 </section>
 <h2>Next</h2><p><a href="desktop/session/compositors.html">Compositors and windowing</a> &mdash; <a href="glossary/w/wayland.html">Wayland</a> compositors: <a href="glossary/t/tam-pane.html">tam-pane</a> on Tamlinux.</p>
 <h2>Related</h2><ul><li><a href="terminal/ttys-and-virtual-consoles.html">TTYs and virtual consoles</a> &mdash; <a href="glossary/t/terminal.html">Terminal</a> architecture, virtual terminals (VTs), PTYs, and seat handover.</li><li><a href="programming/interfaces/toolkits.html">Desktop shell and UI toolkits</a> &mdash; <a href="glossary/q/quickshell.html">Quickshell</a>, <a href="glossary/q/qml.html">QML</a>, and the Tamlinux shell.</li><li><a href="systems/recovery/recovery.html">Emergency disaster recovery</a> &mdash; Virtual consoles, Magic SysRq <a href="glossary/r/reisub.html">REISUB</a>, and chroot repair.</li><li><a href="index.html">Guide index</a> &mdash; Return to the overarching Tamlinux User Guide.</li></ul>
