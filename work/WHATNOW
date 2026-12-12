@@ -3,9 +3,20 @@ WHATNOW
 What tam-alot is doing and what comes next. Read this first;
 revise it at the end of every session (work/README-work).
 
-Updated: 2026-12-10, with W42
+Updated: 2026-12-12, with W43
 
 STATE
+
+  Version 0.161.1 on dev. W43 changed the corpus style rules and
+  fixed the Volume 0 single-volume build. Prerequisite blocks are
+  now a Background knowledge list in the learner section, no page
+  links to itself, concept pages need no sandbox, and expandable
+  quiz questions are italic. A single-volume build keeps the words
+  of a declared cross-volume link as plain text, and the linter no
+  longer demands a link to a target declared in the other volume
+  and absent from the build. Plain make corpus-check in tam-bud
+  passes (62 pages); the combined check passes (2269 pages); make
+  lint is clean in both corpora.
 
   Version 0.161.1 on dev. W42 found and fixed the last coverage
   warning: the AI coding agents page (W39) had a learner section
@@ -128,6 +139,9 @@ WATCH OUT
     example" heading passes with zero warnings. Judge
     worked examples against corpus-pedagogy D225, not
     against the warning count (W30).
+  - A single-volume build replaces a declared cross-volume link
+    with its inner text. FIRST-MENTION does not require that
+    projected mention to link when the target is absent.
   - New bibliography entries need no
     bibliography/index.html rows (established precedent);
     keep each entry's section id equal to its file name.

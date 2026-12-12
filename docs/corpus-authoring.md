@@ -213,6 +213,10 @@ the exact entry link on the spec number:
 <cite data-ref="spec-3gpp-23-040"><a href="glossary/numeric/3gpp.html">3GPP</a> <a href="bibliography/spec-3gpp-23-040.html">TS 23.040</a></cite>
 ```
 
+A single-volume build strips a link whose target is declared in the other
+volume's manifest. The linter treats that absent target as unavailable, so
+the build does not require the projected plain-text mention to link.
+
 A glossary page whose title is only an acronym must read
 `ACRONYM (Meaning)`, unless
 `tam-bud/tools/glossary-title-allowlist.tsv` records it as a product, format
