@@ -3,9 +3,13 @@ WHATNOW
 What tam-alot is doing and what comes next. Read this first;
 revise it at the end of every session (work/README-work).
 
-Updated: 2026-12-12, with W43
+Updated: 2026-12-13, with Bear Swamp 0.8.0 prep
 
 STATE
+
+  Northern Torch is closing at Tamlinux 0.7.27 and Bear Swamp (0.8.0)
+  preparation has started. Bear Swamp milestone 0.8.5 (M6) will add concise
+  older-Mac installation guide pages to the offline Guide corpus.
 
   Version 0.161.1 on dev. W43 changed the corpus style rules and
   fixed the Volume 0 single-volume build. Prerequisite blocks are
