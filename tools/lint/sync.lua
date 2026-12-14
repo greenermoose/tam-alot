@@ -15,11 +15,15 @@
 
 local script_dir = (debug.getinfo(1, "S").source:match("^@?(.*)/[^/]+$") or ".")
 local tools_dir = script_dir:match("^(.*)/[^/]+$") or ".."
-package.path = tools_dir .. "/?.lua;" .. tools_dir .. "/lib/?.lua;" .. package.path
+local home = os.getenv("HOME") or ""
+package.path = tools_dir .. "/?.lua;" .. tools_dir .. "/lib/?.lua;"
+    .. tools_dir .. "/../../libtam/lua/?.lua;"
+    .. home .. "/.local/share/tamlinux/lua/?.lua;/usr/share/tamlinux/lua/?.lua;"
+    .. package.path
 
-local posix = require("posix")
-local proc = require("proc")
-local cli = require("cli")
+local posix = require("tam.posix")
+local proc = require("tam.proc")
+local cli = require("tam.cli")
 local lint = require("lint")
 
 local M = {}

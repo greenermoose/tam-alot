@@ -19,9 +19,13 @@
 
 local script_path = debug.getinfo(1, "S").source:match("^@(.*)$") or (arg and arg[0]) or ""
 local script_dir = script_path:match("^(.*)/[^/]+$") or "."
-package.path = script_dir .. "/lib/?.lua;" .. script_dir .. "/?.lua;" .. package.path
+local home = os.getenv("HOME") or ""
+package.path = script_dir .. "/lib/?.lua;" .. script_dir .. "/?.lua;"
+    .. script_dir .. "/../../libtam/lua/?.lua;"
+    .. home .. "/.local/share/tamlinux/lua/?.lua;/usr/share/tamlinux/lua/?.lua;"
+    .. package.path
 
-local posix = require("posix")
+local posix = require("tam.posix")
 script_path = posix.realpath(script_path) or posix.abspath(script_path)
 script_dir = script_path:match("^(.*)/[^/]+$") or "."
 

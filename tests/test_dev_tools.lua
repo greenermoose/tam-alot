@@ -3,9 +3,13 @@
 
 local script_source = debug.getinfo(1, "S").source:match("^@(.*)$") or (arg and arg[0]) or "."
 local script_dir = script_source:match("^(.*)/[^/]+$") or "."
-package.path = script_dir .. "/../tools/?.lua;" .. script_dir .. "/../tools/lib/?.lua;" .. package.path
+local home = os.getenv("HOME") or ""
+package.path = script_dir .. "/../tools/?.lua;" .. script_dir .. "/../tools/lib/?.lua;"
+    .. script_dir .. "/../../libtam/lua/?.lua;"
+    .. home .. "/.local/share/tamlinux/lua/?.lua;/usr/share/tamlinux/lua/?.lua;"
+    .. package.path
 
-local posix = require("posix")
+local posix = require("tam.posix")
 local vendor = script_dir .. "/vendor"
 package.path = vendor .. "/?/init.lua;" .. vendor .. "/?.lua;" .. package.path
 local T = require("tam_test")
@@ -196,7 +200,7 @@ S.test("dev.corpus build_assemble_cmd supports cache_dir, only, deleted, base_kn
 end)
 
 S.test("proc.run with stream=true captures output", function()
-    local proc = require("proc")
+    local proc = require("tam.proc")
     local res = proc.run({ "sh", "-c", "printf 'hello-stream\\n'" }, { stream = true })
     T.eq(res.code, 0)
     T.eq(res.stdout, "hello-stream\n")
@@ -204,7 +208,7 @@ end)
 
 S.test("assemble-corpus --base-knowledge overlays packaged Volume 0 while local Volume 1 wins and honors --deleted", function()
     local assemble = require("assemble-corpus")
-    local json = require("json")
+    local json = require("tam.json")
     T.with_tempdir(function(base)
         local alot = posix.join(base, "tam-alot")
         local pkg = posix.join(base, "pkg-knowledge")

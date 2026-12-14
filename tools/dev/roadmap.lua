@@ -1,7 +1,7 @@
 -- dev/roadmap.lua: Staged text edits and ROADMAP history row management
 local utils = require("dev.utils")
-local posix = require("posix")
-local re = require("re")
+local posix = require("tam.posix")
+local re = require("tam.re")
 
 local M = {}
 

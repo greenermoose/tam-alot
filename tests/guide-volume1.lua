@@ -5,10 +5,14 @@
 
 local script_dir = (debug.getinfo(1, "S").source:match("^@?(.*)/[^/]+$") or ".")
 local root = script_dir:match("^(.*)/[^/]+$") or "."
-package.path = root .. "/tools/lib/?.lua;" .. package.path
+local home = os.getenv("HOME") or ""
+package.path = root .. "/tools/lib/?.lua;"
+    .. root .. "/../libtam/lua/?.lua;"
+    .. home .. "/.local/share/tamlinux/lua/?.lua;/usr/share/tamlinux/lua/?.lua;"
+    .. package.path
 
-local posix = require("posix")
-local proc = require("proc")
+local posix = require("tam.posix")
+local proc = require("tam.proc")
 
 local reader = arg[1]
 if not reader or reader == "" then

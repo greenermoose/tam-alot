@@ -1,8 +1,8 @@
 -- dev/git.lua: Git subprocess helper
 local utils = require("dev.utils")
 local constants = require("dev.constants")
-local proc = require("proc")
-local posix = require("posix")
+local proc = require("tam.proc")
+local posix = require("tam.posix")
 
 local M = {}
 

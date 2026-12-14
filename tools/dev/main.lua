@@ -5,8 +5,8 @@ local claim = require("dev.claim")
 local version = require("dev.version")
 local corpus = require("dev.corpus")
 local steps = require("dev.steps")
-local cli = require("cli")
-local posix = require("posix")
+local cli = require("tam.cli")
+local posix = require("tam.posix")
 
 local M = {}
 

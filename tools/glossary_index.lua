@@ -1,9 +1,9 @@
 -- glossary_index.lua: Generate glossary index pages and check/fix misplaced glossary term pages.
 local bit = require("bit")
-local posix = require("posix")
-local re = require("re")
+local posix = require("tam.posix")
+local re = require("tam.re")
 local html = require("html")
-local proc = require("proc")
+local proc = require("tam.proc")
 
 local M = {}
 

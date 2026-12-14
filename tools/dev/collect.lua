@@ -2,9 +2,9 @@
 local utils = require("dev.utils")
 local constants = require("dev.constants")
 local git = require("dev.git")
-local posix = require("posix")
-local proc = require("proc")
-local json = require("json")
+local posix = require("tam.posix")
+local proc = require("tam.proc")
+local json = require("tam.json")
 
 local M = {}
 

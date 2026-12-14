@@ -4,11 +4,15 @@
 -- the merged version, then updates and commits only inside tam-alot.
 
 local script_dir = (debug.getinfo(1, "S").source:match("^@?(.*)/[^/]+$") or ".")
-package.path = script_dir .. "/?.lua;" .. script_dir .. "/lib/?.lua;" .. package.path
+local home = os.getenv("HOME") or ""
+package.path = script_dir .. "/?.lua;" .. script_dir .. "/lib/?.lua;"
+    .. script_dir .. "/../../libtam/lua/?.lua;"
+    .. home .. "/.local/share/tamlinux/lua/?.lua;/usr/share/tamlinux/lua/?.lua;"
+    .. package.path
 
-local posix = require("posix")
-local cli = require("cli")
-local proc = require("proc")
+local posix = require("tam.posix")
+local cli = require("tam.cli")
+local proc = require("tam.proc")
 local version_sync = require("version_sync")
 
 local M = {}

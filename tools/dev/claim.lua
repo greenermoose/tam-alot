@@ -1,7 +1,7 @@
 -- dev/claim.lua: tam-work claim lifecycle
 local utils = require("dev.utils")
-local proc = require("proc")
-local posix = require("posix")
+local proc = require("tam.proc")
+local posix = require("tam.posix")
 local C = posix.C
 
 local M = {}

@@ -1,8 +1,14 @@
 -- dev/corpus.lua: Corpus build and link validation
+local script_dir = (debug.getinfo(1, "S").source:match("^@?(.*)/[^/]+$") or ".")
+local home = os.getenv("HOME") or ""
+package.path = script_dir .. "/../../../libtam/lua/?.lua;"
+    .. home .. "/.local/share/tamlinux/lua/?.lua;/usr/share/tamlinux/lua/?.lua;"
+    .. package.path
+
 local utils = require("dev.utils")
-local posix = require("posix")
-local proc = require("proc")
-local json = require("json")
+local posix = require("tam.posix")
+local proc = require("tam.proc")
+local json = require("tam.json")
 local corpus_pipeline = require("corpus_pipeline")
 
 local M = {}

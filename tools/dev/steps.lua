@@ -4,8 +4,8 @@ local constants = require("dev.constants")
 local git = require("dev.git")
 local claim = require("dev.claim")
 local corpus = require("dev.corpus")
-local posix = require("posix")
-local proc = require("proc")
+local posix = require("tam.posix")
+local proc = require("tam.proc")
 local C = posix.C
 
 local M = {}

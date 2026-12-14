@@ -1,6 +1,6 @@
 -- dev/utils.lua: Utility functions and timing counters for dev modules
 local constants = require("dev.constants")
-local posix = require("posix")
+local posix = require("tam.posix")
 local C = posix.C
 
 local M = {}

@@ -20,7 +20,7 @@
 -- Spans with placeholders (<x>, *, ..., UPPER-CASE names such as PAGE.html)
 -- and spans containing spaces other than make commands are not paths.
 
-local posix = require("posix")
+local posix = require("tam.posix")
 
 local M = {}
 

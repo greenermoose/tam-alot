@@ -3,7 +3,7 @@ local utils = require("dev.utils")
 local git = require("dev.git")
 local claim = require("dev.claim")
 local roadmap = require("dev.roadmap")
-local posix = require("posix")
+local posix = require("tam.posix")
 
 local M = {}
 

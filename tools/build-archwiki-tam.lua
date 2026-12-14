@@ -10,21 +10,21 @@
 
 local script_source = debug.getinfo(1, "S").source:match("^@(.*)$") or (arg and arg[0]) or "."
 local script_dir = script_source:match("^(.*)/[^/]+$") or "."
-local tam_bud_src = os.getenv("TAM_BUD_SRC")
-local fallback_lib = (tam_bud_src and tam_bud_src ~= "")
-    and (tam_bud_src .. "/tools/lib")
-    or (script_dir .. "/../../tam-bud/tools/lib")
-package.path = script_dir .. "/lib/?.lua;" .. fallback_lib .. "/?.lua;" .. package.path
+local home = os.getenv("HOME") or ""
+package.path = script_dir .. "/lib/?.lua;"
+    .. script_dir .. "/../../libtam/lua/?.lua;"
+    .. home .. "/.local/share/tamlinux/lua/?.lua;/usr/share/tamlinux/lua/?.lua;"
+    .. package.path
 
 local ffi = require("ffi")
 local bit = require("bit")
-local posix = require("posix")
-local re = require("re")
-local json = require("json")
+local posix = require("tam.posix")
+local re = require("tam.re")
+local json = require("tam.json")
 local html = require("html")
 local gzip = require("gzip")
-local proc = require("proc")
-local cli = require("cli")
+local proc = require("tam.proc")
+local cli = require("tam.cli")
 
 local C = posix.C
 local SCRIPT_PATH = posix.realpath(script_source) or posix.abspath(script_source)
