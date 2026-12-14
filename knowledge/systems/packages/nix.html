@@ -357,7 +357,7 @@ in {
 <li>If the change is wrong, use <code>home-manager rollback</code> or select the previous generation. Keep the old generation until the new one has survived normal use.</li>
 </ol>
 
-<p>For Tamlinux product delivery, the last steps are owned by <code>tam-deploy</code>. It selects the recorded assembly, verifies that the installed shell, plugins and commands resolve into that assembly's packages, and reports the generation. Do not substitute a direct <code>home-manager switch</code> from a checkout for that recorded selection. Development builds are for testing and are removed after the deploy that delivers the pinned version.</p>
+<p>Tamlinux uses Grow to install a recorded delivery built from pinned source revisions. Check the active version with <code>tam grow status</code>.</p>
 
 <h3>Why Tamlinux chose this</h3>
 
@@ -419,7 +419,7 @@ nix why-depends .#packages.x86_64-linux.tam .#packages.x86_64-linux.libtam
 </details>
 <details class="q open">
 <summary><i>When is a direct <code>home-manager switch</code> from a checkout appropriate, and when is it not?</i></summary>
-<p>It is appropriate for a developer testing a local change in a disposable environment, with the old generation retained. It is not appropriate as product delivery: Tamlinux product software must arrive through a recorded <code>tamlinux-packages</code> assembly selected by <code>tam-deploy</code>, so the installed bytes and their provenance are known.</p>
+<p>Use a disposable environment for local experiments. Grow verifies the staged files against their manifest before installation.</p>
 </details>
 </section>
 
@@ -440,6 +440,6 @@ nix why-depends .#packages.x86_64-linux.tam .#packages.x86_64-linux.libtam
 </section>
 
 <h2>Next</h2><p><a href="systems/packages/packaging.html">Software packaging and delivery</a> &mdash; how current Tamlinux separates pacman, Make source installs, and Mise.</p>
-<h2>Related</h2><ul><li><a href="tamlinux/development/package-versions.html">Keeping track of software versions</a> &mdash; see how a candidate records exact component revisions.</li><li><a href="systems/recovery/rollback.html">Returning to an earlier working state</a> &mdash; match a generation rollback to the layer that changed.</li><li><a href="systems/operating-systems/declarative.html">Describing how a system should be set up</a> &mdash; compare Nix and Home Manager with NixOS and Guix.</li><li><a href="systems/packages/tam-bundle.html">How tam-bundle installs and rolls back files</a> &mdash; the planned replacement for Tamlinux's own files, in development.</li></ul>
+<h2>Related</h2><ul><li><a href="tamlinux/development/package-versions.html">Keeping track of software versions</a> &mdash; see how a candidate records exact component revisions.</li><li><a href="systems/recovery/rollback.html">Returning to an earlier working state</a> &mdash; match a generation rollback to the layer that changed.</li><li><a href="systems/operating-systems/declarative.html">Describing how a system should be set up</a> &mdash; compare Nix and Home Manager with NixOS and Guix.</li><li><a href="systems/recovery/rollback.html">Returning to an earlier working state</a> &mdash; the planned replacement for Tamlinux's own files, in development.</li></ul>
 </body>
 </html>

@@ -15,7 +15,7 @@ GUIDANCE
     building corpus indexes...
   Corpus: 2269 pages, 2269 parsed; indexes current.
   Learning warnings: 1 level sections need migration; see coverage.json.
-    copying assembled corpus to /home/fred/.local/share/doc/tamlinux/knowledge..."
+    copying assembled corpus to ~/.local/share/doc/tamlinux/knowledge..."
 
 DONE
 

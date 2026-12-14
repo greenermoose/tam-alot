@@ -135,7 +135,6 @@ glossary/b/bud.html	glossary/h/host.html	neutral-keep
 glossary/b/bud.html	systems/power.html	neutral-keep	
 glossary/b/bud.html	tamlinux/components.html	neutral-keep	
 glossary/b/bud.html	tamlinux/design/terminology.html	neutral-keep	
-glossary/b/bundle.html	systems/packages/tam-bundle.html	neutral-keep	
 glossary/b/index.html	glossary/b/backlight.html	neutral-keep	
 glossary/b/index.html	glossary/b/backscatter.html	neutral-keep	
 glossary/b/index.html	glossary/b/bandgap.html	neutral-keep	
@@ -299,7 +298,6 @@ glossary/c/command.html	systems/mobile-communications/texting/how-a-phone-joins-
 glossary/c/command.html	systems/packages/commands.html	neutral-keep	
 glossary/c/command.html	systems/packages/nix.html	neutral-keep	
 glossary/c/command.html	systems/packages/packaging.html	neutral-keep	
-glossary/c/command.html	systems/packages/tam-bundle.html	neutral-keep	
 glossary/c/command.html	systems/recovery/checkpoint.html	neutral-keep	
 glossary/c/command.html	systems/recovery/recovery.html	neutral-keep	
 glossary/c/command.html	systems/recovery/rollback.html	neutral-keep	
@@ -466,7 +464,6 @@ glossary/d/directory.html	programming/efficiency.html	neutral-keep
 glossary/d/directory.html	programming/scripting.html	neutral-keep	
 glossary/d/directory.html	systems/boot/boot.html	neutral-keep	
 glossary/d/directory.html	systems/packages/nix.html	neutral-keep	
-glossary/d/directory.html	systems/packages/tam-bundle.html	neutral-keep	
 glossary/d/directory.html	systems/recovery/rollback.html	neutral-keep	
 glossary/d/directory.html	systems/storage/archives.html	neutral-keep	
 glossary/d/directory.html	systems/storage/drives.html	neutral-keep	
@@ -4631,7 +4628,6 @@ index.html	systems/packages/commands.html	neutral-keep
 index.html	systems/packages/index.html	neutral-keep	
 index.html	systems/packages/nix.html	neutral-keep	
 index.html	systems/packages/packaging.html	neutral-keep	
-index.html	systems/packages/tam-bundle.html	neutral-keep	
 index.html	systems/persistence-and-failures.html	neutral-keep	
 index.html	systems/power.html	neutral-keep	
 index.html	systems/recovery/checkpoint.html	neutral-keep	
@@ -4860,7 +4856,6 @@ systems/index.html	systems/packages/commands.html	neutral-keep
 systems/index.html	systems/packages/index.html	neutral-keep	
 systems/index.html	systems/packages/nix.html	neutral-keep	
 systems/index.html	systems/packages/packaging.html	neutral-keep	
-systems/index.html	systems/packages/tam-bundle.html	neutral-keep	
 systems/index.html	systems/persistence-and-failures.html	neutral-keep	
 systems/index.html	systems/power.html	neutral-keep	
 systems/index.html	systems/recovery/checkpoint.html	neutral-keep	

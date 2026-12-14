@@ -3,15 +3,18 @@ WHATNOW
 What tam-alot is doing and what comes next. Read this first;
 revise it at the end of every session (work/README-work).
 
-Updated: 2026-12-13, with Bear Swamp 0.8.0 prep
+Updated: 2026-12-14, with W44
 
 STATE
+
+  Retired the bundle tutorial and pointed readers to Grow recovery.
+  Volume checks and the combined Guide tests passed.
 
   Northern Torch is closing at Tamlinux 0.7.27 and Bear Swamp (0.8.0)
   preparation has started. Bear Swamp milestone 0.8.5 (M6) will add concise
   older-Mac installation guide pages to the offline Guide corpus.
 
-  Version 0.161.1 on dev. W43 changed the corpus style rules and
+  Version 0.161.2 on dev. W43 changed the corpus style rules and
   fixed the Volume 0 single-volume build. Prerequisite blocks are
   now a Background knowledge list in the learner section, no page
   links to itself, concept pages need no sandbox, and expandable
@@ -22,7 +25,7 @@ STATE
   passes (62 pages); the combined check passes (2269 pages); make
   lint is clean in both corpora.
 
-  Version 0.161.1 on dev. W42 found and fixed the last coverage
+  Version 0.161.2 on dev. W42 found and fixed the last coverage
   warning: the AI coding agents page (W39) had a learner section
   with no <tam-sandbox> worked example, so build-index recorded
   "missing: worked example" in coverage.json and printed one
