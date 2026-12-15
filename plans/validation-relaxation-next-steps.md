@@ -1,5 +1,7 @@
 # Plan: Fix Remaining Test Failures
 
+**Status:** Done. The tests named below live in tam-bud and `test_build_index.lua` passes there (checked 2026-12-15).
+
 ## Current State
 - 6 of 120 tests failing in `make corpus-tool-tests`
 - All failures are in `tests/test_build_index.lua`
