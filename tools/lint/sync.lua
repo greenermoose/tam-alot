@@ -1,7 +1,7 @@
-#!/usr/bin/env luajit
+#!/usr/bin/env lua
 -- lint/sync.lua: refresh or check tam-alot's copy of the corpus linter.
 --
--- Usage: luajit tools/lint/sync.lua [--check] --bud DIR
+-- Usage: lua tools/lint/sync.lua [--check] --bud DIR
 --
 -- Copies tam-bud's tools/lint-corpus.lua verbatim into
 -- tools/vendor/lint-corpus/ and regenerates tools/lint/rules.json by running
@@ -59,7 +59,7 @@ function M.generate(bud)
     end
 
     local head = git(bud, "rev-parse", "HEAD") or "unknown"
-    local dirty = git(bud, "status", "--porcelain", "--", unpack(M.BUD_SOURCES))
+    local dirty = git(bud, "status", "--porcelain", "--", table.unpack(M.BUD_SOURCES))
     if dirty and dirty ~= "" then head = head .. " (with uncommitted changes)" end
     local manifest = posix.read_file(posix.join(bud, "source-build.json")) or ""
     local libtam = manifest:match('"libtam_revision"%s*:%s*"([0-9a-f]+)"') or "unknown"
@@ -99,7 +99,7 @@ function M.write(want)
 end
 
 local USAGE = [[
-Usage: luajit tools/lint/sync.lua [--check] --bud DIR
+Usage: lua tools/lint/sync.lua [--check] --bud DIR
 
 Refresh tam-alot's vendored corpus linter and rules snapshot from a tam-bud
 checkout, or with --check only report whether they are current.

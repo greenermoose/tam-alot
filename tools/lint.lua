@@ -1,7 +1,7 @@
-#!/usr/bin/env luajit
+#!/usr/bin/env lua
 -- lint.lua: tam-alot's corpus linter.
 --
--- Usage: luajit tools/lint.lua [--root DIR] [--review] [PAGE ...]
+-- Usage: lua tools/lint.lua [--root DIR] [--review] [PAGE ...]
 --
 -- Checks tam-alot's pages with the same rules as tam-bud, without needing a
 -- tam-bud or libtam checkout. The rule engine is a verbatim copy of tam-bud's

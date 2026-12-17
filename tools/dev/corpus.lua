@@ -63,14 +63,14 @@ function M.build_assemble_cmd(root, bud_path, output_dir, opts)
     local cmd
     if bud_path then
         cmd = {
-            "luajit",
+            "lua",
             posix.join(bud_path, "tools", "assemble-corpus.lua"),
             "--output", output_dir,
             "--alot", root,
         }
     else
         cmd = {
-            "luajit",
+            "lua",
             posix.join(root, "tools", "assemble-corpus.lua"),
             "--output", output_dir,
         }
@@ -199,7 +199,7 @@ function M.step_build_and_test(root, changes, bud_path, tam_path)
 
     print("Running repository checks...")
     io.stdout:flush()
-    local repo_cmd = { "luajit", posix.join(root, "tools", "check-repo.lua") }
+    local repo_cmd = { "lua", posix.join(root, "tools", "check-repo.lua") }
     if bud_path and bud_path ~= "" then
         repo_cmd[#repo_cmd + 1] = "--bud"
         repo_cmd[#repo_cmd + 1] = bud_path

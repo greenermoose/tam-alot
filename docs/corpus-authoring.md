@@ -200,7 +200,7 @@ on a content page must link to its glossary page. Index, glossary and
 bibliography pages are not content pages. Keep the curated list short: add
 a term only when every page that uses it can meet the rule. A second,
 broader list in `tam-bud/tools/first-mention-terms-extended.tsv` is checked
-only in review mode (`make lint-review`, `luajit tools/lint-corpus.lua
+only in review mode (`make lint-review`, `lua tools/lint-corpus.lua
 --review`): the long list is the union of both files, and review findings
 name the file that lists the term. When review flags a term used in a
 different sense (such as tape-format LTO on a storage page), spell the

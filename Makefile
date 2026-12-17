@@ -27,7 +27,8 @@
 #   9. Push to origin/dev
 #  10. Finish
 
-LUAJIT  ?= luajit
+LUA     ?= lua
+CORPUS_LUA ?= $(or $(shell command -v tam-moon 2>/dev/null),$(LUA))
 PREFIX  ?= $(HOME)/.local
 DATADIR ?= $(PREFIX)/share/doc/tamlinux/knowledge
 BUILD   ?= build
@@ -39,8 +40,8 @@ TAM_READER ?=
 PREVIEW_READER = $(or $(TAM_READER),$(shell command -v tam 2>/dev/null))
 
 ASSEMBLE_CMD = $(if $(and $(BUD),$(wildcard $(BUD)/tools/assemble-corpus.lua)),\
-	$(LUAJIT) "$(BUD)/tools/assemble-corpus.lua" --alot "$(CURDIR)" --cache-dir "$(CACHE_DIR)",\
-	$(LUAJIT) tools/assemble-corpus.lua --cache-dir "$(CACHE_DIR)" $(if $(BASE_KNOWLEDGE),--base-knowledge "$(BASE_KNOWLEDGE)"))
+	$(CORPUS_LUA) "$(BUD)/tools/assemble-corpus.lua" --alot "$(CURDIR)" --cache-dir "$(CACHE_DIR)",\
+	$(CORPUS_LUA) tools/assemble-corpus.lua --cache-dir "$(CACHE_DIR)" $(if $(BASE_KNOWLEDGE),--base-knowledge "$(BASE_KNOWLEDGE)"))
 
 .DEFAULT_GOAL := help
 
@@ -78,28 +79,28 @@ help:
 check: check-repo test lint
 
 test:
-	@$(LUAJIT) tests/vendor/tam_test/run.lua \
+	@$(LUA) tests/vendor/tam_test/run.lua \
 		tests/test_archwiki_preprocess.lua \
 		tests/test_version_sync.lua \
 		tests/test_dev_tools.lua \
 		tests/test_lint.lua \
 		tests/test_doc_refs.lua
-	@$(LUAJIT) tools/lib/test_lib.lua
+	@$(LUA) tools/lib/test_lib.lua
 
 check-repo:
-	@$(LUAJIT) tools/check-repo.lua $(if $(BUD),--bud "$(BUD)")
+	@$(LUA) tools/check-repo.lua $(if $(BUD),--bud "$(BUD)")
 
 lint:
-	@$(LUAJIT) tools/lint.lua $(PAGES)
+	@$(CORPUS_LUA) tools/lint.lua $(PAGES)
 
 lint-review:
-	@$(LUAJIT) tools/lint.lua --review $(PAGES)
+	@$(CORPUS_LUA) tools/lint.lua --review $(PAGES)
 
 lint-sync:
-	@$(LUAJIT) tools/lint/sync.lua --bud "$(BUD)"
+	@$(LUA) tools/lint/sync.lua --bud "$(BUD)"
 
 lint-sync-check:
-	@$(LUAJIT) tools/lint/sync.lua --check --bud "$(BUD)"
+	@$(LUA) tools/lint/sync.lua --check --bud "$(BUD)"
 
 corpus build:
 	@$(ASSEMBLE_CMD) --output "$(BUILD)/guide"
@@ -109,7 +110,7 @@ corpus-check:
 		SKIP_COVERAGE_CHECK=1 $(ASSEMBLE_CMD) $(foreach p,$(PAGES),--only "$(p)") --check --reader "$(PREVIEW_READER)" --output "$(BUILD)/guide"; \
 	else \
 		$(ASSEMBLE_CMD) --output "$(BUILD)/guide"; \
-		$(LUAJIT) -e 'package.path = "tools/?.lua;tools/lib/?.lua;" .. package.path; require("dev.corpus").validate_links("$(BUILD)/guide")'; \
+		$(LUA) -e 'package.path = "tools/?.lua;tools/lib/?.lua;" .. package.path; require("dev.corpus").validate_links("$(BUILD)/guide")'; \
 	fi
 
 corpus-check-all:
@@ -117,9 +118,9 @@ corpus-check-all:
 		CORPUS_CACHE=0 SKIP_COVERAGE_CHECK=1 $(ASSEMBLE_CMD) --check --reader "$(PREVIEW_READER)" --output "$(BUILD)/guide"; \
 	else \
 		CORPUS_CACHE=0 $(ASSEMBLE_CMD) --output "$(BUILD)/guide"; \
-		$(LUAJIT) -e 'package.path = "tools/?.lua;tools/lib/?.lua;" .. package.path; require("dev.corpus").validate_links("$(BUILD)/guide")'; \
+		$(LUA) -e 'package.path = "tools/?.lua;tools/lib/?.lua;" .. package.path; require("dev.corpus").validate_links("$(BUILD)/guide")'; \
 	fi
-	@$(LUAJIT) tools/check-repo.lua $(if $(BUD),--bud "$(BUD)")
+	@$(LUA) tools/check-repo.lua $(if $(BUD),--bud "$(BUD)")
 
 preview: corpus
 	@test -n "$(PAGE)" || { printf '%s\n' 'Usage: make preview PAGE=<path-or-topic>' >&2; exit 1; }
@@ -127,7 +128,7 @@ preview: corpus
 	@TAM_KNOWLEDGE_DIR="$(abspath $(BUILD)/guide)" "$(PREVIEW_READER)" show "$(PAGE)"
 
 tldr-index:
-	@$(LUAJIT) tools/build-tldr-index.lua
+	@$(LUA) tools/build-tldr-index.lua
 
 audit-glossary:
 	@bash tools/audit-glossary.sh $(if $(BUD),--bud "$(BUD)")
@@ -179,7 +180,7 @@ clean:
 	@rm -rf "$(BUILD)"
 
 dev:
-	@$(LUAJIT) tools/dev.lua $(if $(DRY_RUN),--dry-run) $(if $(PREFIX),--prefix "$(PREFIX)") $(if $(BUD),--bud "$(BUD)")
+	@$(LUA) tools/dev.lua $(if $(DRY_RUN),--dry-run) $(if $(PREFIX),--prefix "$(PREFIX)") $(if $(BUD),--bud "$(BUD)")
 
 update:
-	@$(LUAJIT) tools/update.lua $(if $(DRY_RUN),--dry-run) $(if $(PUSH),--push) $(if $(NO_PUSH),--no-push) $(if $(BUD),--bud "$(BUD)") $(if $(MINOR),--minor) $(if $(MAJOR),--major) $(if $(SUMMARY),--summary "$(SUMMARY)")
+	@$(LUA) tools/update.lua $(if $(DRY_RUN),--dry-run) $(if $(PUSH),--push) $(if $(NO_PUSH),--no-push) $(if $(BUD),--bud "$(BUD)") $(if $(MINOR),--minor) $(if $(MAJOR),--major) $(if $(SUMMARY),--summary "$(SUMMARY)")

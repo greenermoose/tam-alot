@@ -1,4 +1,4 @@
-#!/usr/bin/env luajit
+#!/usr/bin/env lua
 -- Self-test suite for corpus-specific helpers in tam-alot/tools/lib/
 local dir = arg[0]:match("^(.*)/[^/]+$") or "."
 local home = os.getenv("HOME") or ""

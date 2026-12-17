@@ -1,4 +1,4 @@
-#!/usr/bin/env luajit
+#!/usr/bin/env lua
 -- dev.lua: Interactive developer loop for committing, testing, and installing tam-alot corpus edits.
 --
 -- Runs the corpus-lane workflow:

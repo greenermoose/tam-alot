@@ -1,4 +1,4 @@
-#!/usr/bin/env luajit
+#!/usr/bin/env lua
 -- update.lua: Single-command corpus version bump and commit for tam-alot.
 -- Reads sibling tam-bud/knowledge/version read-only (if present) to compute
 -- the merged version, then updates and commits only inside tam-alot.
@@ -110,13 +110,13 @@ end
 function M.commit_changes(root, files, summary, new_version)
     local add_args = { "add", "--" }
     for i = 1, #files do add_args[#add_args + 1] = files[i] end
-    M.run_git(root, unpack(add_args))
+    M.run_git(root, table.unpack(add_args))
 
     local subject = (summary and summary ~= "") and summary or ("Corpus version " .. new_version)
     local body = "Bump corpus version to " .. new_version
     local commit_args = { "commit", "-m", subject, "-m", body, "--" }
     for i = 1, #files do commit_args[#commit_args + 1] = files[i] end
-    M.run_git(root, unpack(commit_args))
+    M.run_git(root, table.unpack(commit_args))
 
     local sha = M.run_git(root, "rev-parse", "--short", "HEAD").stdout:match("%S+")
     print("Committed " .. sha .. ": " .. subject)

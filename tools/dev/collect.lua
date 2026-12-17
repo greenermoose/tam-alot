@@ -225,7 +225,7 @@ function M.step_collect_changes(root, claim_state, dry_run, changes)
         local args = { "diff", "--stat", "HEAD", "--" }
         for i = 1, #tracked do args[#args + 1] = tracked[i] end
         args[#args + 1] = { check = false }
-        local stat_res = git.run_git(root, unpack(args))
+        local stat_res = git.run_git(root, table.unpack(args))
         if utils.trim(stat_res.stdout) ~= "" then
             print((stat_res.stdout:gsub("%s+$", "")))
         end
@@ -257,7 +257,7 @@ function M.step_collect_changes(root, claim_state, dry_run, changes)
                 local args = { "diff", "HEAD", "--" }
                 for i = 1, #tracked do args[#args + 1] = tracked[i] end
                 args[#args + 1] = { check = false }
-                local d_res = git.run_git(root, unpack(args))
+                local d_res = git.run_git(root, table.unpack(args))
                 if d_res.stdout and d_res.stdout ~= "" then
                     diff_chunks[#diff_chunks + 1] = d_res.stdout
                 end

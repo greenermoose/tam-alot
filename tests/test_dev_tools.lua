@@ -1,4 +1,4 @@
-#!/usr/bin/env luajit
+#!/usr/bin/env lua
 -- test_dev_tools.lua: Unit tests for tools/dev/* and tools/check-repo.lua.
 
 local script_source = debug.getinfo(1, "S").source:match("^@(.*)$") or (arg and arg[0]) or "."
@@ -89,13 +89,13 @@ S.test("dev.version next_versions and dev.corpus build_assemble_cmd", function()
     T.eq(m, "0.153.0")
 
     local cmd_bud = dev_corpus.build_assemble_cmd("/alot", "/bud", "/out")
-    T.eq(cmd_bud, { "luajit", "/bud/tools/assemble-corpus.lua", "--output", "/out", "--alot", "/alot" })
+    T.eq(cmd_bud, { "lua", "/bud/tools/assemble-corpus.lua", "--output", "/out", "--alot", "/alot" })
 
     local cmd_solo = dev_corpus.build_assemble_cmd("/alot", nil, "/out")
-    T.eq(cmd_solo, { "luajit", "/alot/tools/assemble-corpus.lua", "--output", "/out" })
+    T.eq(cmd_solo, { "lua", "/alot/tools/assemble-corpus.lua", "--output", "/out" })
 
     local cmd_check = dev_corpus.build_assemble_cmd("/alot", "/bud", "/out", { check = true, reader = "/usr/bin/tam" })
-    T.eq(cmd_check, { "luajit", "/bud/tools/assemble-corpus.lua", "--output", "/out", "--alot", "/alot", "--check", "--reader", "/usr/bin/tam" })
+    T.eq(cmd_check, { "lua", "/bud/tools/assemble-corpus.lua", "--output", "/out", "--alot", "/alot", "--check", "--reader", "/usr/bin/tam" })
 end)
 
 S.test("assemble-corpus picks higher semver across bud and alot", function()
@@ -188,7 +188,7 @@ S.test("dev.corpus build_assemble_cmd supports cache_dir, only, deleted, base_kn
         reader = "/usr/bin/tam",
     })
     T.eq(cmd, {
-        "luajit", "/alot/tools/assemble-corpus.lua",
+        "lua", "/alot/tools/assemble-corpus.lua",
         "--output", "/out",
         "--base-knowledge", "/usr/share/doc/tamlinux/knowledge",
         "--cache-dir", "/alot/build/corpus-cache/packaged-base",

@@ -1,4 +1,4 @@
-#!/usr/bin/env luajit
+#!/usr/bin/env lua
 -- check-repo.lua: Repository consistency checks for tam-alot.
 -- Validates VERSION, knowledge/version, ROADMAP.md sync, knowledge/ layout,
 -- and that the guidance docs name only make targets and files that exist.

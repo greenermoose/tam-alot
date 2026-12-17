@@ -1,4 +1,4 @@
-#!/usr/bin/env luajit
+#!/usr/bin/env lua
 -- test_doc_refs.lua: Unit tests for tools/doc_refs.lua (the doc drift check).
 
 local script_source = debug.getinfo(1, "S").source:match("^@(.*)$") or (arg and arg[0]) or "."
@@ -29,7 +29,7 @@ end
 -- fixture with its own target and file.
 local function fixture(base)
     local alot, bud = posix.join(base, "alot"), posix.join(base, "bud")
-    write(alot, "Makefile", "LUAJIT ?= luajit\n.PHONY: lint\nlint:\n\t@true\n")
+    write(alot, "Makefile", "LUA ?= lua\n.PHONY: lint\nlint:\n\t@true\n")
     write(alot, "tools/lint.lua", "")
     write(alot, "docs/other.md", "")
     write(bud, "Makefile", "corpus-and-test:\n\t@true\n")

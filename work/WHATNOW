@@ -3,9 +3,16 @@ WHATNOW
 What tam-alot is doing and what comes next. Read this first;
 revise it at the end of every session (work/README-work).
 
-Updated: 2026-12-14, with W44
+Updated: 2026-12-16, with W45
 
 STATE
+
+  W45 ported tam-alot (Makefile, corpus tools, tests, vendored
+  tam_test, vendored linter, and docs/corpus-authoring.md) from LuaJIT
+  to Lua 5.5 so every script runs unchanged under stock lua 5.5.1 and
+  tam-moon (CORPUS_LUA selects tam-moon when present). find-51-habits
+  reports 0 sure hits; make check and make lint-sync-check pass under
+  both runners.
 
   Retired the bundle tutorial and pointed readers to Grow recovery.
   Volume checks and the combined Guide tests passed.

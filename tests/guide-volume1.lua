@@ -1,4 +1,4 @@
-#!/usr/bin/env luajit
+#!/usr/bin/env lua
 -- guide-volume1.lua: Standalone Volume 1 reader verification for tam-alot.
 -- Invoked by corpus_pipeline.lua during `make corpus-check BUD=` against the
 -- assembled standalone Volume 1 tree.
@@ -16,7 +16,7 @@ local proc = require("tam.proc")
 
 local reader = arg[1]
 if not reader or reader == "" then
-    io.stderr:write("guide-volume1.lua: usage: luajit tests/guide-volume1.lua <tam-binary>\n")
+    io.stderr:write("guide-volume1.lua: usage: lua tests/guide-volume1.lua <tam-binary>\n")
     os.exit(2)
 end
 

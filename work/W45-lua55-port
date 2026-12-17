@@ -1,0 +1,40 @@
+W45 PORT TAM-ALOT FROM LUAJIT TO LUA 5.5
+
+Date: 2026-12-16
+AI harness: Antigravity 1.5.32
+AI model: gemini-4-neon
+Commits: the commit that adds this record
+Continues: W44
+Transcript: Retained privately by the author.
+
+
+GUIDANCE
+
+  Port tam-alot's Makefile, corpus tools, tests, vendored tam_test,
+  vendored linter, and authoring docs from LuaJIT 2.1 to Lua 5.5 so
+  every script runs unchanged under stock lua 5.5.1 (with ffi.so/bit.so)
+  and tam-moon.
+
+
+DONE
+
+  - Updated Makefile from LUAJIT ?= luajit to LUA ?= lua, and added
+    CORPUS_LUA ?= $(or $(shell command -v tam-moon 2>/dev/null),$(LUA))
+    for corpus assembly and linting.
+  - Fixed all 12 sure Lua 5.1 habits across tools/build-index.lua,
+    tools/dev/collect.lua, tools/dev/steps.lua, tools/lint/sync.lua,
+    and tools/update.lua.
+  - Updated tools/dev/corpus.lua, tools/corpus_pipeline.lua,
+    tools/glossary_index.lua, tools/lint.lua, docs/corpus-authoring.md,
+    tests/, and shebangs to Lua 5.5.
+  - Synced tests/vendor/tam_test from libtam and refreshed
+    tools/vendor/lint-corpus/ and tools/lint/rules.json via
+    make lint-sync from ported tam-bud.
+  - Rollback revision: 48f96a6.
+
+
+VERIFIED
+
+  - find-51-habits: 0 sure hits across all 39 Lua files.
+  - make check lint-sync-check: pass under /usr/bin/lua and
+    tam-moon 0.7.0.

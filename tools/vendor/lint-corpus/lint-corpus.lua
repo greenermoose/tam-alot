@@ -1,4 +1,4 @@
-#!/usr/bin/env luajit
+#!/usr/bin/env lua
 -- Check the knowledge corpus for defects a script can catch.
 --
 -- Usage: lint-corpus.lua [--root DIR] [PAGE ...]
@@ -27,14 +27,9 @@ end
 
 local DIR = script_dir()
 local LIB_PATH = DIR .. "/lib/?.lua"
+local TAM_PATHS = DIR .. "/../../libtam/lua/?.lua;" .. (os.getenv("HOME") and (os.getenv("HOME") .. "/.local/share/tamlinux/lua/?.lua;") or "") .. "/usr/share/tamlinux/lua/?.lua"
 if not package.path:find(LIB_PATH, 1, true) then
-    local home = os.getenv("HOME") or ""
-    package.path = LIB_PATH .. ";"
-        .. DIR .. "/../../lib/?.lua;"
-        .. DIR .. "/../../libtam/lua/?.lua;"
-        .. DIR .. "/../../../../libtam/lua/?.lua;"
-        .. home .. "/.local/share/tamlinux/lua/?.lua;/usr/share/tamlinux/lua/?.lua;"
-        .. package.path
+    package.path = LIB_PATH .. ";" .. TAM_PATHS .. ";" .. package.path
 end
 
 local posix = require("tam.posix")
