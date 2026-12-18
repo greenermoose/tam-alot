@@ -1,0 +1,38 @@
+W46 ADOPT TAM-IDOL 1.8.1 STANDARD
+
+Date: 2026-12-18
+AI harness: Antigravity 1.6.0
+AI model: Gemini 4 Neon
+Commits: the commit that adds this record
+Continues: W45
+Transcript: Retained privately by the author.
+
+
+GUIDANCE
+
+  Bring tam-alot up to the tam-idol 1.8.1 standard on dev without
+  bumping VERSION: rename non-standard records, adopt the Make script
+  timing standard (tools/make-timer.lua and Makefile wiring), and
+  update README and work records.
+
+
+DONE
+
+  - Renamed non-standard records:
+    - bugs/make-dev-validation-errors.md -> bugs/B1-make-dev-validation-errors.md
+    - plans/validation-relaxation-next-steps.md -> plans/P05-validation-relaxation-next-steps.md
+    - reviews/validation-relaxation-report.md -> reviews/R3-validation-relaxation-report.md
+  - Added tools/make-timer.lua from tam-idol and wired Makefile with
+    TIMING ?= 1, export TIMING, RUN_SESSION, and RUN_STAGE on developer
+    targets while keeping interactive dev, update, and preview prompts
+    outside timed stages.
+  - Updated README to "Follows the tam-idol 1.8.1 standard." and
+    updated work/WHATNOW.
+
+
+VERIFIED
+
+  - idol-check: tam-alot: follows the tam-idol 1.8.1 standard.
+  - make check (with LUA_CPATH for local ffi.so): Check repo, Unit
+    tests, Library tests, and Lint pages all pass with timing summary.
+  - make TIMING=0 test: passes without durations or summary table.

@@ -3,9 +3,16 @@ WHATNOW
 What tam-alot is doing and what comes next. Read this first;
 revise it at the end of every session (work/README-work).
 
-Updated: 2026-12-16, with W45
+Updated: 2026-12-18, with W46
 
 STATE
+
+  W46 brought tam-alot up to the tam-idol 1.8.1 standard on dev:
+  renamed non-standard bug/plan/review records to B1, P05, and R3,
+  added tools/make-timer.lua and wired Makefile to the Make script
+  timing standard (TIMING ?= 1, keeping interactive dev/update/preview
+  outside timed stages), and updated README. idol-check reports
+  tam-idol 1.8.1 compliance; make check and make TIMING=0 test pass.
 
   W45 ported tam-alot (Makefile, corpus tools, tests, vendored
   tam_test, vendored linter, and docs/corpus-authoring.md) from LuaJIT

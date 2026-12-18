@@ -29,6 +29,13 @@
 
 LUA     ?= lua
 CORPUS_LUA ?= $(or $(shell command -v tam-moon 2>/dev/null),$(LUA))
+TIMING  ?= 1
+export TIMING
+
+MAKE_TIMER  := $(if $(wildcard $(CURDIR)/tools/make-timer.lua),$(LUA) $(CURDIR)/tools/make-timer.lua,)
+RUN_SESSION  = $(if $(MAKE_TIMER),$(MAKE_TIMER) session,)
+RUN_STAGE    = $(if $(MAKE_TIMER),$(MAKE_TIMER) run,sh -c 'shift; exec "$$@"' _)
+
 PREFIX  ?= $(HOME)/.local
 DATADIR ?= $(PREFIX)/share/doc/tamlinux/knowledge
 BUILD   ?= build
@@ -45,9 +52,13 @@ ASSEMBLE_CMD = $(if $(and $(BUD),$(wildcard $(BUD)/tools/assemble-corpus.lua)),\
 
 .DEFAULT_GOAL := help
 
-.PHONY: help check test check-repo corpus build corpus-check corpus-check-all preview tldr-index \
-        audit-glossary install install-corpus-dev uninstall-corpus clean dev update \
-        lint lint-sync lint-sync-check
+.PHONY: help check _check test _test check-repo _check-repo corpus build _corpus \
+        corpus-check _corpus-check corpus-check-all _corpus-check-all preview \
+        tldr-index _tldr-index audit-glossary _audit-glossary \
+        install _install install-corpus-dev _install-corpus-dev \
+        uninstall-corpus _uninstall-corpus clean _clean dev update \
+        lint _lint lint-review _lint-review lint-sync _lint-sync \
+        lint-sync-check _lint-sync-check
 
 help:
 	@printf 'tam-alot - Tamlinux Guide Volume 1\n\n'
@@ -73,54 +84,84 @@ help:
 	@printf '  dev             Run interactive developer loop (tools/dev.lua)\n'
 	@printf '  update          Bump and commit corpus version (tools/update.lua)\n\n'
 	@printf 'Variables:\n'
-	@printf '  PREFIX=$(PREFIX)   BUD=$(or $(BUD),(none))   BUILD=$(BUILD)\n'
+	@printf '  PREFIX=$(PREFIX)   BUD=$(or $(BUD),(none))   BUILD=$(BUILD)   TIMING=$(TIMING)\n'
 	@printf '  DRY_RUN=1  MINOR=1  MAJOR=1  SUMMARY="..."  PUSH=1  NO_PUSH=1\n'
 
-check: check-repo test lint
+check:
+	+@$(RUN_SESSION) "tam-alot: check" $(MAKE) --no-print-directory _check
+
+_check: _check-repo _test _lint
 
 test:
-	@$(LUA) tests/vendor/tam_test/run.lua \
+	+@$(RUN_SESSION) "tam-alot: test" $(MAKE) --no-print-directory _test
+
+_test:
+	@$(RUN_STAGE) "Unit tests (tests/)" $(LUA) tests/vendor/tam_test/run.lua \
 		tests/test_archwiki_preprocess.lua \
 		tests/test_version_sync.lua \
 		tests/test_dev_tools.lua \
 		tests/test_lint.lua \
 		tests/test_doc_refs.lua
-	@$(LUA) tools/lib/test_lib.lua
+	@$(RUN_STAGE) "Library tests (tools/lib/)" $(LUA) tools/lib/test_lib.lua
 
 check-repo:
-	@$(LUA) tools/check-repo.lua $(if $(BUD),--bud "$(BUD)")
+	+@$(RUN_SESSION) "tam-alot: check-repo" $(MAKE) --no-print-directory _check-repo
+
+_check-repo:
+	@$(RUN_STAGE) "Check repo" $(LUA) tools/check-repo.lua $(if $(BUD),--bud "$(BUD)")
 
 lint:
-	@$(CORPUS_LUA) tools/lint.lua $(PAGES)
+	+@$(RUN_SESSION) "tam-alot: lint" $(MAKE) --no-print-directory _lint
+
+_lint:
+	@$(RUN_STAGE) "Lint pages" $(CORPUS_LUA) tools/lint.lua $(PAGES)
 
 lint-review:
-	@$(CORPUS_LUA) tools/lint.lua --review $(PAGES)
+	+@$(RUN_SESSION) "tam-alot: lint-review" $(MAKE) --no-print-directory _lint-review
+
+_lint-review:
+	@$(RUN_STAGE) "Lint pages (review)" $(CORPUS_LUA) tools/lint.lua --review $(PAGES)
 
 lint-sync:
-	@$(LUA) tools/lint/sync.lua --bud "$(BUD)"
+	+@$(RUN_SESSION) "tam-alot: lint-sync" $(MAKE) --no-print-directory _lint-sync
+
+_lint-sync:
+	@$(RUN_STAGE) "Sync vendored linter" $(LUA) tools/lint/sync.lua --bud "$(BUD)"
 
 lint-sync-check:
-	@$(LUA) tools/lint/sync.lua --check --bud "$(BUD)"
+	+@$(RUN_SESSION) "tam-alot: lint-sync-check" $(MAKE) --no-print-directory _lint-sync-check
+
+_lint-sync-check:
+	@$(RUN_STAGE) "Check vendored linter sync" $(LUA) tools/lint/sync.lua --check --bud "$(BUD)"
 
 corpus build:
-	@$(ASSEMBLE_CMD) --output "$(BUILD)/guide"
+	+@$(RUN_SESSION) "tam-alot: corpus" $(MAKE) --no-print-directory _corpus
+
+_corpus:
+	@$(RUN_STAGE) "Assemble corpus" $(ASSEMBLE_CMD) --output "$(BUILD)/guide"
 
 corpus-check:
+	+@$(RUN_SESSION) "tam-alot: corpus-check" $(MAKE) --no-print-directory _corpus-check
+
+_corpus-check:
 	@if [ -n "$(PREVIEW_READER)" ]; then \
-		SKIP_COVERAGE_CHECK=1 $(ASSEMBLE_CMD) $(foreach p,$(PAGES),--only "$(p)") --check --reader "$(PREVIEW_READER)" --output "$(BUILD)/guide"; \
+		$(RUN_STAGE) "Assemble and check corpus" env SKIP_COVERAGE_CHECK=1 $(ASSEMBLE_CMD) $(foreach p,$(PAGES),--only "$(p)") --check --reader "$(PREVIEW_READER)" --output "$(BUILD)/guide"; \
 	else \
-		$(ASSEMBLE_CMD) --output "$(BUILD)/guide"; \
-		$(LUA) -e 'package.path = "tools/?.lua;tools/lib/?.lua;" .. package.path; require("dev.corpus").validate_links("$(BUILD)/guide")'; \
+		$(RUN_STAGE) "Assemble corpus" $(ASSEMBLE_CMD) --output "$(BUILD)/guide" && \
+		$(RUN_STAGE) "Validate links" $(LUA) -e 'package.path = "tools/?.lua;tools/lib/?.lua;" .. package.path; require("dev.corpus").validate_links("$(BUILD)/guide")'; \
 	fi
 
 corpus-check-all:
+	+@$(RUN_SESSION) "tam-alot: corpus-check-all" $(MAKE) --no-print-directory _corpus-check-all
+
+_corpus-check-all:
 	@if [ -n "$(PREVIEW_READER)" ]; then \
-		CORPUS_CACHE=0 SKIP_COVERAGE_CHECK=1 $(ASSEMBLE_CMD) --check --reader "$(PREVIEW_READER)" --output "$(BUILD)/guide"; \
+		$(RUN_STAGE) "Assemble and check corpus (uncached)" env CORPUS_CACHE=0 SKIP_COVERAGE_CHECK=1 $(ASSEMBLE_CMD) --check --reader "$(PREVIEW_READER)" --output "$(BUILD)/guide"; \
 	else \
-		CORPUS_CACHE=0 $(ASSEMBLE_CMD) --output "$(BUILD)/guide"; \
-		$(LUA) -e 'package.path = "tools/?.lua;tools/lib/?.lua;" .. package.path; require("dev.corpus").validate_links("$(BUILD)/guide")'; \
+		$(RUN_STAGE) "Assemble corpus (uncached)" env CORPUS_CACHE=0 $(ASSEMBLE_CMD) --output "$(BUILD)/guide" && \
+		$(RUN_STAGE) "Validate links" $(LUA) -e 'package.path = "tools/?.lua;tools/lib/?.lua;" .. package.path; require("dev.corpus").validate_links("$(BUILD)/guide")'; \
 	fi
-	@$(LUA) tools/check-repo.lua $(if $(BUD),--bud "$(BUD)")
+	@$(RUN_STAGE) "Check repo" $(LUA) tools/check-repo.lua $(if $(BUD),--bud "$(BUD)")
 
 preview: corpus
 	@test -n "$(PAGE)" || { printf '%s\n' 'Usage: make preview PAGE=<path-or-topic>' >&2; exit 1; }
@@ -128,12 +169,21 @@ preview: corpus
 	@TAM_KNOWLEDGE_DIR="$(abspath $(BUILD)/guide)" "$(PREVIEW_READER)" show "$(PAGE)"
 
 tldr-index:
-	@$(LUA) tools/build-tldr-index.lua
+	+@$(RUN_SESSION) "tam-alot: tldr-index" $(MAKE) --no-print-directory _tldr-index
+
+_tldr-index:
+	@$(RUN_STAGE) "Rebuild tldr index" $(LUA) tools/build-tldr-index.lua
 
 audit-glossary:
-	@bash tools/audit-glossary.sh $(if $(BUD),--bud "$(BUD)")
+	+@$(RUN_SESSION) "tam-alot: audit-glossary" $(MAKE) --no-print-directory _audit-glossary
+
+_audit-glossary:
+	@$(RUN_STAGE) "Audit glossary" bash tools/audit-glossary.sh $(if $(BUD),--bud "$(BUD)")
 
 install:
+	+@$(RUN_SESSION) "tam-alot: install" $(MAKE) --no-print-directory _install
+
+_install:
 	@if [ -z "$(DESTDIR)" ]; then \
 		resolved=$$(realpath -m "$(PREFIX)"); \
 		if [ "$$resolved" = "/usr/local" ]; then \
@@ -142,9 +192,12 @@ install:
 		fi; \
 	fi
 	@mkdir -p "$(DESTDIR)$(DATADIR)"
-	@$(ASSEMBLE_CMD) --output "$(DESTDIR)$(DATADIR)"
+	@$(RUN_STAGE) "Install corpus" $(ASSEMBLE_CMD) --output "$(DESTDIR)$(DATADIR)"
 
 install-corpus-dev:
+	+@$(RUN_SESSION) "tam-alot: install-corpus-dev" $(MAKE) --no-print-directory _install-corpus-dev
+
+_install-corpus-dev:
 	@if [ -z "$(DESTDIR)" ]; then \
 		resolved=$$(realpath -m "$(PREFIX)"); \
 		if [ "$$resolved" = "/usr/local" ]; then \
@@ -153,7 +206,7 @@ install-corpus-dev:
 		fi; \
 	fi
 	@mkdir -p "$(DESTDIR)$(DATADIR)"
-	@$(ASSEMBLE_CMD) --output "$(DESTDIR)$(DATADIR)"
+	@$(RUN_STAGE) "Install dev corpus" $(ASSEMBLE_CMD) --output "$(DESTDIR)$(DATADIR)"
 	@if [ -z "$(DESTDIR)" ]; then \
 		tam_bin=$$(command -v tam 2>/dev/null || true); \
 		if [ -n "$$tam_bin" ]; then \
@@ -167,6 +220,9 @@ install-corpus-dev:
 	fi
 
 uninstall-corpus:
+	+@$(RUN_SESSION) "tam-alot: uninstall-corpus" $(MAKE) --no-print-directory _uninstall-corpus
+
+_uninstall-corpus:
 	@if [ -z "$(DESTDIR)" ]; then \
 		resolved=$$(realpath -m "$(PREFIX)"); \
 		if [ "$$resolved" = "/usr/local" ]; then \
@@ -174,10 +230,13 @@ uninstall-corpus:
 			exit 1; \
 		fi; \
 	fi
-	rm -rf "$(DESTDIR)$(DATADIR)"
+	@$(RUN_STAGE) "Uninstall corpus" rm -rf "$(DESTDIR)$(DATADIR)"
 
 clean:
-	@rm -rf "$(BUILD)"
+	+@$(RUN_SESSION) "tam-alot: clean" $(MAKE) --no-print-directory _clean
+
+_clean:
+	@$(RUN_STAGE) "Remove build output" rm -rf "$(BUILD)"
 
 dev:
 	@$(LUA) tools/dev.lua $(if $(DRY_RUN),--dry-run) $(if $(PREFIX),--prefix "$(PREFIX)") $(if $(BUD),--bud "$(BUD)")
