@@ -3,7 +3,7 @@ WHATNOW
 What tam-alot is doing and what comes next. Read this first;
 revise it at the end of every session (work/README-work).
 
-Updated: 2026-12-18, with W46
+Updated: 2026-12-18, with W47
 
 STATE
 
@@ -24,9 +24,10 @@ STATE
   Retired the bundle tutorial and pointed readers to Grow recovery.
   Volume checks and the combined Guide tests passed.
 
-  Northern Torch is closing at Tamlinux 0.7.27 and Bear Swamp (0.8.0)
-  preparation has started. Bear Swamp milestone 0.8.5 (M6) will add concise
-  older-Mac installation guide pages to the offline Guide corpus.
+  Tamlinux 0.8.5 is in Run with Guide 0.165.0 and the older Mac
+  installation help in Volume 0. Tamlinux 0.8.6 is in Test with the
+  combined Guide 0.166.4 from this repository. The 0.166.3 number
+  in the notes matches Volume 0 alone.
 
   Version 0.161.2 on dev. W43 changed the corpus style rules and
   fixed the Volume 0 single-volume build. Prerequisite blocks are
