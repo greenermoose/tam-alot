@@ -201,7 +201,7 @@ lrwxrwxrwx 1 root root 0 Nov  1 11:00 fb0 -&gt; ../../devices/pci0000:00/0000:00
 
 <h3>Why Tamlinux chose this</h3>
 
-<p>Tamlinux avoids monolithic graphics drivers and proprietary display servers. By building upon Linux Direct Rendering Manager (DRM) atomic modesetting, Mesa open-source user-space drivers, and standard Wayland presentation protocols, Tamlinux ensures that window surfaces are isolated from each other for security while eliminating screen tearing. Fred prioritized open standards so that the exact same rendering stack operates consistently from lightweight laptops to multi-monitor workstations.</p>
+<p>Tamlinux avoids monolithic graphics drivers and proprietary display servers. By building upon Linux Direct Rendering Manager (DRM) atomic modesetting, Mesa open-source user-space drivers, and standard Wayland presentation protocols, Tamlinux isolates window surfaces from each other for security and uses display protocols designed to avoid screen tearing. Open standards let the same rendering stack operate consistently from lightweight laptops to multi-monitor workstations.</p>
 
 <h3>Edge cases and failure modes</h3>
 
