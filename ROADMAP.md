@@ -2,7 +2,7 @@
 
 Tam-alot owns Volume 1 of the offline Tamlinux Guide.
 
-- **Current version:** `0.166.6` (branch `dev`)
+- **Current version:** `0.166.7` (branch `dev`)
 - **Progress:** Volume 1 established; C17 correction done; S1 allowlisted; S3 hybrid complete; S4 actionable tail done; M5 checker hardening done; M6 batches 1 and 2 done; all P02 milestones M1–M6 done and P02 closed (2026-12-07).
 - **Versioning:** VERSION continues the corpus version series.
 
@@ -63,6 +63,7 @@ Tam-alot owns Volume 1 of the offline Tamlinux Guide.
 | 0.166.4 | Port the corpus tools and tests from LuaJIT to Lua 5.5 (Plan 73) | **Done** (2026-12-18) |
 | 0.166.5 | Fix small consistency and sourcing issues (example account, stale level terms, neutral example, unsourced intent claims) | **Done** (2026-12-19) |
 | 0.166.6 | Make matter-and-energy a true zero-prerequisite on-ramp for the atoms-to-bits path | **Done** (2026-12-19) |
+| 0.166.7 | Fix path skill metadata mismatches for build-and-contribute and c17-systems | **Done** (2026-12-19) |
 | 0.161.1 | Add the missing learner sandbox to the AI coding agents page, clearing the last coverage warning | **Done** (2026-12-10) |
 
 ## How a milestone is done
