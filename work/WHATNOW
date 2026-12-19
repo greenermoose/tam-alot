@@ -24,10 +24,8 @@ STATE
   Retired the bundle tutorial and pointed readers to Grow recovery.
   Volume checks and the combined Guide tests passed.
 
-  Tamlinux 0.8.5 is in Run with Guide 0.165.0 and the older Mac
-  installation help in Volume 0. Tamlinux 0.8.6 is in Test with the
-  combined Guide 0.166.4 from this repository. The 0.166.3 number
-  in the notes matches Volume 0 alone.
+  Tamlinux 0.8.7 is in Run with the combined Guide 0.166.4 from this
+  repository. The 0.166.3 number in the notes matches Volume 0 alone.
 
   Version 0.161.2 on dev. W43 changed the corpus style rules and
   fixed the Volume 0 single-volume build. Prerequisite blocks are
