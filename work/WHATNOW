@@ -3,21 +3,26 @@ WHATNOW
 What tam-alot is doing and what comes next. Read this first;
 revise it at the end of every session (work/README-work).
 
-Updated: 2026-12-19, with W48
+Updated: 2026-12-20, with W51
 
 STATE
 
-  Version 0.166.9 on dev. W49 completed Phase B: synced the vendored
-  linter from tam-bud's hardened corpus checks and fixed the real
-  defects the stricter lint surfaced (beginner wording replaced with
-  novice/new-user wording, escaped build-flag quotes in the tam
-  development page, and empty Explore sections given read-only tam-cmd
-  examples across hardware, boot, logs, power, recovery and patches).
+  Phase B (W49, 0.166.9) synced the vendored linter from tam-bud's
+  hardened corpus checks and fixed the real defects the stricter
+  lint surfaced (beginner wording replaced with novice/new-user
+  wording, escaped build-flag quotes in the tam development page,
+  and empty Explore sections given read-only tam-cmd examples
+  across hardware, boot, logs, power, recovery and patches).
 
   Phase C1 (W50, 0.167.0) made research practice a real entry point:
   the tutorial now teaches claim/evidence/reproduction/assumptions, and
   a new Research practice path connects it to build-and-contribute and
   diagnosis.
+
+  W51 (0.167.1) took the first C2 slice: modular arithmetic now has
+  sourced expert content on residues, inverses and fields, real commands
+  with matching output in its worked example, and a link from the
+  cryptography foundations page.
 
   The remaining plan, agreed with Fred as "Everything, in
   sequence", is Phase C2 (sourced expert claims/placeholders/empty
@@ -145,20 +150,14 @@ STATE
 
 NEXT
 
-  1. Phase B: add checks in tam-bud's corpus lane for
-     malformed attributes, skill-cell level mismatch,
-     cited repository paths that no longer exist, retired
-     vocabulary, dishonest sample labels and empty Explore
-     blocks. Each check needs a failing fixture and a pass
-     on the repaired corpus; sync the vendored linter here.
-  2. Phase C1: build a staged research-practice path and
-     add research cells to the skills map, starting from
-     the orphan research/practice.html.
-  3. Phase C2-C4: replace expert placeholders such as
-     security/modular-arithmetic.html, source numeric
-     claims, fix advanced path contracts and cover the
+  1. Phase C2 (remaining): replace other thin expert placeholders
+     (for example programming/c-fluency.html or
+     systems/virtual-memory.html) with sourced detail, and give
+     empty Explore blocks in programming/*/index.html real
+     read-only examples. One small slice per session.
+  2. Phase C3-C4: fix advanced path contracts and cover the
      remaining curriculum gaps.
-  4. Next scheduled audit per cadence (about ten new or
+  3. Next scheduled audit per cadence (about ten new or
      changed pages, or monthly).
 
 WAITING FOR FRED

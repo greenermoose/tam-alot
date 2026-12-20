@@ -1,0 +1,58 @@
+W51 MODULAR ARITHMETIC EXPERT CONTENT
+
+Date: 2026-12-20
+AI harness: opencode 2.5.0
+AI model: opencode/big-pickle
+Commits: the commit adding this record
+Continues: W50
+
+GUIDANCE
+
+  Fred: "continue the agreed “Everything, in sequence” corpus
+  plan at Phase C2 (sourced expert claims / thin expert
+  placeholders / empty Explore blocks). Do one small C2 slice
+  only, then stop."
+  Fred: "Fix knowledge/security/modular-arithmetic.html as the
+  C2 slice: replace the placeholder Expert reference with
+  accurate, sourced/defensible expert content (modular
+  reduction, inverses/gcd condition, finite-field intuition as
+  needed for crypto path), improve novice/learner clarity, and
+  make the worked example honest (no fake commands/output
+  presented as real; use a real runnable command with matching
+  output or clearly label invented teaching example per corpus
+  rules)."
+
+DONE
+
+  Phase C2 slice. Replaced the expert placeholder on
+  knowledge/security/modular-arithmetic.html with precise
+  reduction, inverse/gcd and field content, cited the existing
+  Katz-Lindell and Boneh-Shoup entries, and added an expert open
+  question. Reworked the novice text, added a learner Background
+  knowledge list, and replaced the invented mod-add/mod-inv
+  commands with real shell arithmetic and awk commands whose
+  output was run and matches. Linked the page from
+  cryptography-foundations.html so the crypto path can reach it.
+  Corpus 0.167.1.
+
+VERIFIED
+
+  Ran the worked commands here: printf '%s\n' $(( (7 + 8) % 12 ))
+  prints 3; the awk inverse search prints 5; awk -3 % 12 is -3.
+  Checked against: awk --version (GNU Awk 5.4.1),
+  bibliography/katz-lindell.html, bibliography/boneh-shoup.html,
+  glossary/p/prime.html, glossary/g/gf.html.
+  make lint, make check-repo, make check and make corpus-check
+  passed.
+
+FAILED
+
+  Nothing.
+
+HANDOFF
+
+  First C2 slice is done; stop at the phase boundary as asked.
+  Next candidate: another thin expert placeholder, for example
+  programming/c-fluency.html or systems/virtual-memory.html, or
+  an empty Explore block in programming/*/index.html. WHATNOW
+  carries the full sequence.

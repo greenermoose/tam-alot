@@ -3,75 +3,104 @@
 <head>
 <title>Modular arithmetic</title>
 <meta name="topic" content="modular-arithmetic">
-<meta name="summary" content="Modular arithmetic and finite fields for cryptography">
-<meta name="keywords" content="modular arithmetic, finite field, cryptography, crypto">
+<meta name="summary" content="Remainders, modular inverses and the finite-field idea used in cryptography">
+<meta name="keywords" content="modular arithmetic, modulo, remainder, modulus, inverse, gcd, finite field, cryptography">
 <meta name="level" content="novice, learner, expert">
 <meta name="track" content="security">
 <meta name="parent" content="security/index.html">
 <meta name="prereqs" content="command-line-fluency">
 <meta name="kind" content="tutorial">
-<meta name="skills" content="networking.learner, networking.expert">
+<meta name="skills" content="cryptography.learner, cryptography.expert">
 </head>
 <body>
 <nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="security/index.html">Security</a> / Modular arithmetic</p></nav>
 
-<p>Modular arithmetic wraps numbers around a modulus; finite fields add inverses.</p>
+<p>Modular arithmetic keeps the remainder after division by a chosen number. Cryptography uses those remainders to build operations that are easy to do and hard to undo without the right key.</p>
 
 <section data-level="novice">
 <h2>What is a modulus?</h2>
-<p>After reaching the modulus, counting wraps to zero.</p>
+<p>Choose a positive number called the modulus. Count from zero up to one less than that number, then begin again at zero. On a clock with twelve positions, five hours after ten o'clock is three o'clock.</p>
 <h3>Why it matters</h3>
-<p>It underlies hashes, ciphers and checksums.</p>
+<p>Fixed-size unsigned numbers in a computer wrap around when they pass their largest value. Ciphers use the same idea: they replace large numbers with their remainders, so the arithmetic stays inside a known range.</p>
 <h3>How to think about it</h3>
-<p>Like a clock with 12 hours.</p>
+<p>A clock face is the usual picture. The remainder is what is left after division: fifteen divided by twelve leaves three, so fifteen behaves like three when the modulus is twelve.</p>
 <h3>New words</h3>
 <dl>
-<dt>Modulus</dt><dd>The number at which values wrap.</dd>
-<dt>Inverse</dt><dd>A value that undoes multiplication modulo n.</dd>
+<dt>Modulus</dt><dd>The positive number you divide by; values wrap when they reach it.</dd>
+<dt>Remainder</dt><dd>The amount left over after division by the modulus.</dd>
+<dt>Inverse</dt><dd>A number that undoes multiplication under the modulus, when one exists.</dd>
 </dl>
 </section>
 
 <section data-level="learner">
-<h2>Compute modulo</h2>
-<p><strong>Goal:</strong> you will be able to compute (a+b) mod n and find an inverse.</p>
+<h2>Compute modulo and undo a multiplication</h2>
+<p><strong>Goal:</strong> you will be able to reduce a sum modulo n and find a multiplicative inverse when one exists.</p>
+<h3>Background knowledge</h3>
+<ul><li><a href="paths/command-line-fluency.html">Command-line fluency</a> for the shell and <code>awk</code> commands used below.</li></ul>
 <h3>Worked example</h3>
+<p>Both commands below are real shell commands, and each prints exactly the output shown in a terminal. The sandbox is a fixed replay of that output; it does not run anything on your system.</p>
 <tam-sandbox
-  title="Worked example: wrap around a modulus and undo it"
+  title="Worked example: wrap a sum and find an inverse"
   prompt="alex@tamlinux:~ $ "
   cwd="/home/alex"
   lesson="plain"
-  goal="Compute (7+8) mod 12, then find the inverse of 5 mod 12">
-  <tam-fs>
-<dir name="/home/alex">
-  <file name="clock.txt" size="120">sample modulus card (teaching sample)
-modulus 12: values run 0 to 11, then wrap to 0</file>
-</dir>
-  </tam-fs>
-  <tam-cmd match="cat clock.txt" hint="Past 11, counting wraps back to 0."><out>sample modulus card (teaching sample)</out><out>modulus 12: values run 0 to 11, then wrap to 0</out></tam-cmd>
-  <tam-cmd match="mod-add 7 8 12" hint="15 is past 11; wrap it."><out>15 wraps to 3 mod 12 (sample)</out></tam-cmd>
-  <tam-cmd match="mod-inv 5 12" goal="true" hint="5 times 5 is 25; wrap 25 mod 12."><out>inverse of 5 mod 12 is 5, since 25 wraps to 1 (sample)</out></tam-cmd>
-  <tam-init>Try: cat clock.txt, then mod-add 7 8 12, then mod-inv 5 12</tam-init>
-  <tam-hint after="1">The outputs are samples; on your machine run the same sums with python3 and compare.</tam-hint>
-  <tam-hint after="2">An inverse undoes multiplication: candidate times 5 must wrap to 1.</tam-hint>
-  <tam-fallback>Try cat clock.txt, mod-add 7 8 12 or mod-inv 5 12 (or type help).</tam-fallback>
+  goal="Reduce (7+8) modulo 12, then find the inverse of 5 modulo 12">
+  <tam-cmd match="printf &#x27;%s\n&#x27; $(( (7 + 8) % 12 ))" hint="15 divided by 12 leaves 3.">
+    <out>3</out>
+  </tam-cmd>
+  <tam-cmd match="awk &#x27;BEGIN { for (x = 1; x &lt; 12; x++) if ((5 * x) % 12 == 1) { print x; exit } }&#x27;" goal="true" hint="Try each candidate from 1 to 11 and stop at the one whose product leaves 1.">
+    <out>5</out>
+  </tam-cmd>
+  <tam-init>Try: printf '%s\n' $(( (7 + 8) % 12 ))</tam-init>
+  <tam-hint after="1">The remainder of 15 mod 12 is 3; the wrap happens once.</tam-hint>
+  <tam-hint after="2">5 times 5 is 25, and 25 leaves 1 when divided by 12.</tam-hint>
+  <tam-fallback>Try the two commands above (or type help).</tam-fallback>
 </tam-sandbox>
-<p>The outputs are samples; on your machine compute the same sums with <code>python3</code> and compare.</p>
+<h3>What just happened</h3>
+<p>The shell's <code>$(( ... ))</code> arithmetic evaluated the sum, and the <code>%</code> operator kept its remainder. The <code>awk</code> program tested candidates 1 through 11 and printed the first whose product with 5 leaves 1: five is the inverse of five modulo twelve.</p>
 <h3>Try it</h3>
-<p>Find the remainder of 7 + 8 modulo 12, then find a number whose product with 5 has remainder 1 modulo 12.</p>
+<p>Change the <code>awk</code> program to use 6 instead of 5 and see what the loop finds. Then use modulus 7 with 3, predict the answer before running it, and check that the product leaves 1.</p>
 <h3>If it goes wrong</h3>
-<p>If your candidate inverse fails, check the remainder of the product. If the number and modulus share a factor greater than 1, no inverse exists.</p>
+<p>If no candidate makes the remainder 1, the two numbers share a factor greater than 1 and no inverse exists. In a real terminal, keep the <code>awk</code> program inside single quotes so the shell passes it as one argument.</p>
 <section class="quiz">
 <h3>Check yourself</h3>
 <details class="q">
 <summary><i>Why does 6 have no multiplicative inverse modulo 12?</i></summary>
 <p>Every product of 6 and an integer leaves a remainder of 0 or 6 modulo 12. An inverse would have to leave a remainder of 1.</p>
 </details>
+<details class="q">
+<summary><i>What does the first command print, and why?</i></summary>
+<p>It prints 3. The sum is 15; subtracting 12 once leaves 3, the remainder in the range 0 through 11.</p>
+</details>
 </section>
 </section>
 
 <section data-level="expert">
-<h2>Expert reference</h2>
-<p>Precise semantics, internals and edge cases for this topic.</p>
+<h2>Residues and reduction</h2>
+<p><strong>Reference:</strong> for an integer <code>n &gt; 1</code>, every integer <code>a</code> can be written as <code>a = q·n + r</code> with unique integers <code>q</code> and <code>r</code> where <code>0 ≤ r &lt; n</code>. The value <code>r</code> is the canonical residue of <code>a</code> modulo <code>n</code>. Two integers are congruent modulo <code>n</code>, written <code>a ≡ b (mod n)</code>, exactly when <code>n</code> divides <code>a − b</code>; they then share the same canonical residue.</p>
+<p>In the C family and in <code>awk</code>, <code>%</code> is a remainder operator that keeps the sign of the dividend: <code>-3 % 12</code> evaluates to <code>-3</code>, not the canonical residue 9. When a negative result must lie in <code>0..n-1</code>, add <code>n</code> and reduce again.</p>
+<h2>Inverses and the gcd condition</h2>
+<p>An integer <code>u</code> is a multiplicative inverse of <code>a</code> modulo <code>n</code> when <code>a·u ≡ 1 (mod n)</code>. Such a <code>u</code> exists if and only if <code>gcd(a,n) = 1</code>, and it is unique modulo <code>n</code>. The extended Euclidean algorithm returns integers <code>x</code> and <code>y</code> with <code>a·x + n·y = gcd(a,n)</code>; when the gcd is 1, <code>x mod n</code> is the inverse. Here <code>gcd(5,12) = 1</code> and <code>5·5 ≡ 1 (mod 12)</code>, while <code>gcd(6,12) = 6</code>: multiples of 6 reduce only to 0 or 6 modulo 12, so 6 has no inverse.</p>
+<h2>Why primes give a field</h2>
+<p>When the modulus is a <a href="glossary/p/prime.html">prime</a> <code>p</code>, every nonzero residue is coprime with <code>p</code>, so every nonzero element has an inverse. With addition and multiplication reduced modulo <code>p</code>, the <code>p</code> residues form a <a href="glossary/g/gf.html">finite field</a>, written <code>ℤ/pℤ</code> or <code>GF(p)</code>. That is the setting for Diffie–Hellman and for elliptic curves over prime fields. A composite modulus does not give a field: residues that share a factor with <code>n</code> are zero divisors, so they cannot be inverted and can multiply to zero. A finite field of order <code>p^k</code> also exists, but its elements are polynomials modulo an irreducible polynomial, not the integers modulo <code>p^k</code>: <code>ℤ/p^kℤ</code> is not a field for <code>k &gt; 1</code>.</p>
+<h2>Check yourself</h2>
+<details class="q open">
+<summary><i>A cipher picks modulus 15 and asks you to divide by 3. What goes wrong?</i></summary>
+<p>Because <code>gcd(3,15) = 3</code>, 3 has no inverse modulo 15 and <code>3·5 ≡ 0 (mod 15)</code>. Division by nonzero values is not always possible, so the arithmetic is not a field; a field needs a prime modulus or a proper prime-power field construction.</p>
+</details>
+<h2>Sources and further reading</h2>
+<ul>
+<li><cite data-ref="katz-lindell"><a href="bibliography/katz-lindell.html">Introduction to Modern Cryptography</a></cite> — number theory behind congruences, inverses and the groups used in public-key schemes.</li>
+<li><cite data-ref="boneh-shoup"><a href="bibliography/boneh-shoup.html">A Graduate Course in Applied Cryptography</a></cite> — algebraic setting for Diffie–Hellman, elliptic curves and finite-field arithmetic in AES.</li>
+<li><a href="security/cryptography/cryptography-foundations.html">Foundations of Cryptography</a> for how this arithmetic enters security definitions.</li>
+</ul>
 </section>
+
+<h2>Where next</h2>
+<ul>
+<li><a href="security/cryptography/cryptography-foundations.html">Foundations of Cryptography</a></li>
+<li><a href="paths/cryptography-and-quantum-safety.html">Cryptography and quantum safety</a></li>
+<li><a href="glossary/g/gf.html">GF (finite field)</a></li>
+</ul>
 </body>
 </html>
