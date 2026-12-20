@@ -7,24 +7,27 @@ Updated: 2026-12-19, with W48
 
 STATE
 
-  Version 0.166.8 on dev. W48 completed Phase A of the corpus
-  reliability plan: corrected the authority table to the current
-  tam-pane desktop and owning programs' keybinding docs, removed
-  deleted Hyprland source paths and the retired focus helper from
-  three desktop pages, closed the long-open bud-rename and retired
-  "beginner" findings, repaired the skills map's 32 malformed ids
-  and its mismatched level links and can-do targets, labelled the
-  research sandbox files as invented examples, and replaced a
-  python3 example whose output did not match with a shell printf
-  that does. The build-and-contribute capstone no longer exposes
-  internal path-claim wording or a stale capture claim.
+  Version 0.166.9 on dev. W49 completed Phase B: synced the vendored
+  linter from tam-bud's hardened corpus checks and fixed the real
+  defects the stricter lint surfaced (beginner wording replaced with
+  novice/new-user wording, escaped build-flag quotes in the tam
+  development page, and empty Explore sections given read-only tam-cmd
+  examples across hardware, boot, logs, power, recovery and patches).
 
   The remaining plan, agreed with Fred as "Everything, in
-  sequence", is Phase B (checker hardening in tam-bud's corpus
-  lane), Phase C (depth program: research practice, sourced
+  sequence", is Phase C (depth program: research practice, sourced
   expert claims, advanced path contracts, then the curriculum
   gaps) and Phase D (records and handoff). Do not start a phase
   without Fred's direction; stop at each phase boundary.
+
+  W48 (0.166.8) completed Phase A: corrected the authority table to the
+  current tam-pane desktop and owning programs' keybinding docs, removed
+  deleted Hyprland source paths and the retired focus helper from three
+  desktop pages, closed the long-open bud-rename and retired "beginner"
+  findings, repaired the skills map's malformed ids and mismatched level
+  links/can-do targets, labelled the research sandbox files as invented
+  examples, and replaced python3 samples whose output did not match with
+  shell commands that do.
 
   W46 brought tam-alot up to the tam-idol 1.8.1 standard on dev:
   renamed non-standard bug/plan/review records to B1, P05, and R3,

@@ -153,11 +153,9 @@ recovery assumption. A snapshot can preserve crash-consistent filesystem data
 without application-level consistency. Booted read-only state may use an overlay;
 identify where writes go and preserve them before leaving it. Same-device
 snapshots do not survive device loss and are not independent backups.</p>
-<h3>Explore</h3><p>Using a paper inventory, trace one snapshot from config
-and metadata to provider entry, image and root selection. Write separate checks
-for snapshot existence, menu generation, boot access and persistent restoration.
-Identify the evidence and rollback point needed before any future retention or
-restore change. Do not run cleanup, delete or rollback to complete the exercise.</p>
+<h3>Explore</h3><p>List Snapper configurations and existing snapshots in read-only mode before considering any retention or rollback change.</p>
+<tam-cmd match="snapper">snapper list-configs 2>/dev/null | head -n 20</tam-cmd>
+<tam-cmd match="snapper">snapper -c root list 2>/dev/null | head -n 15</tam-cmd>
 <section class="quiz">
 <h3>Check yourself</h3>
 <p>Decide before revealing a model answer.</p>

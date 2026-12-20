@@ -226,11 +226,9 @@ checkpoint churn while guaranteeing a safe, tested route back.</p>
 
 <h3>Explore</h3>
 
-<p>Inspect the integrity of a candidate transaction or checkpoint manifest
-using standard verification utilities:</p>
-
-
-<p>Verifying recorded digests before initiating state restoration ensures that rollback targets have not suffered silent corruption or partial writes.</p>
+<p>Inspect a checksum manifest format and verify a real file against it. This shows how a checkpoint can prove its contents before restore.</p>
+<tam-cmd match="sha256sum">printf 'hello
+' &gt; /tmp/tam-checkpoint-demo &amp;&amp; sha256sum /tmp/tam-checkpoint-demo</tam-cmd>
 
 <section class="quiz">
 <h3>Check yourself</h3>

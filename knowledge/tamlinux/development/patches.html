@@ -122,7 +122,8 @@ hyprland	0.56.2-4.1	extra/0.56.2-4	ok</out>
 
 <h3>Explore</h3>
 
-<p>Inspect the detailed metadata of a carried package to verify its build origin and patch release suffix:</p>
+<p>Inspect an installed package's metadata to see its version, build origin, and files. Replace the package name with one you carry.</p>
+<tam-cmd match="pacman">pacman -Qi filesystem 2>/dev/null | head -n 20</tam-cmd>
 
 <h3>Sources</h3>
 

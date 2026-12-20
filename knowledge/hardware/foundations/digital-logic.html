@@ -186,6 +186,7 @@ where C is capacitance, V is voltage, f is clock frequency, and alpha is switchi
 <h3>Explore</h3>
 
 <p>Inspect CPU clock frequencies across active cores using the sysfs interface:</p>
+<tam-cmd match="grep">grep -E 'processor|cpu MHz|model name' /proc/cpuinfo | head -n 12</tam-cmd>
 
 
 

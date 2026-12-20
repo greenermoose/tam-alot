@@ -197,6 +197,7 @@ intr = ^C; quit = ^\; erase = ^?; kill = ^U; eof = ^D; eol = &lt;undef&gt;;</out
 <h3>Explore</h3>
 
 <p>Inspect active Linux serial driver statistics and error counters across physical hardware ports:</p>
+<tam-cmd match="cat">cat /proc/tty/driver/serial 2>/dev/null | head -n 20</tam-cmd>
 
 
 

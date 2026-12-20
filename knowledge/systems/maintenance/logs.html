@@ -131,7 +131,8 @@ journalctl -b -u systemd-journald.service -n 2 --no-pager
 <p>Rate limiting, retention, unavailable disks and unflushed writes can leave gaps. Wall-clock adjustments complicate time matching; compare monotonic timestamps within the same boot using <code>-o short-monotonic</code> when needed. Broad scans and continuous follow mode add work and noise. Prefer a bounded query, then widen it deliberately.</p>
 <p>Keep evidence before proposing a storage change. Vacuuming removes archived journal files and cannot be undone without a separate copy; it is not a diagnostic step. Nothing in this lesson changes retention or requests cleanup.</p>
 <h3>Explore</h3>
-<p>For a known event, write two explanations, the evidence each predicts and a bounded query that could contradict each one. Distinguish an absent message from a message that explicitly reports failure. Do not trigger a crash to fill an evidence gap.</p>
+<p>Practice a bounded query. Pick one service and read only its recent entries, then note what the absence of a message would mean.</p>
+<tam-cmd match="journalctl">journalctl -b -n 20 --no-pager</tam-cmd>
 <section class="quiz"><h3>Check yourself</h3>
 <details class="q"><summary><i>Why is “the last error before the crash caused it” an incomplete conclusion?</i></summary><p>The last retained message may be unrelated, delayed, or followed by messages that were never flushed. Correlate component state, timestamps and a discriminating prediction. State what remains unknown and what observation would change the explanation.</p></details>
 </section>

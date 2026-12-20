@@ -136,11 +136,9 @@ a convincing image in the underlying directory. <a href="glossary/e/encryption.h
 parameters can make a byte-valid image unusable. Broader fallback images cost
 space and build time; generation may also exhaust a small ESP. Avoid repeated
 regeneration while the target and capacity are unknown.</p>
-<h3>Explore</h3><p>On paper, trace one provider update from package archive
-through hooks to image, loader and root. List the evidence required at each
-edge. Before any future system change, retain a verified rollback point and
-later writes, then authorize one specific operation. This lesson performs no
-image generation.</p>
+<h3>Explore</h3><p>Read the active boot entries and kernel command line on the live system. Then trace one entry back to the package archive on paper.</p>
+<tam-cmd match="bootctl">bootctl list 2>/dev/null | head -n 20</tam-cmd>
+<tam-cmd match="cat">cat /proc/cmdline</tam-cmd>
 <section class="quiz">
 <h3>Check yourself</h3>
 <p>Decide before revealing a model answer.</p>

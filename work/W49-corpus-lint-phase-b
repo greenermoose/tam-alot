@@ -1,0 +1,29 @@
+W49 CORPUS LINT PHASE B
+
+Date: 2026-12-20
+AI harness: opencode 2.5.0
+AI model: opencode/big-pickle
+Commits: the commit adding this record
+
+GUIDANCE
+
+  Fred: "Proceed with Phase B."
+  Fred: "do 1 first, then 2"
+
+DONE
+
+  Synced the vendored corpus linter from tam-bud after Phase B checker
+  hardening there (escaped attribute quotes, retired source/rename-note
+  paths, sample-vs-real-log wording, beginner/progressive-depths
+  vocabulary, skills-map level/link mismatch, and Explore sections with
+  no command or sandbox). Fixed the real defects the stricter lint
+  surfaced: replaced beginner wording with novice/new-user wording in
+  glossary and vi/networking pages, fixed escaped build-flag quotes in
+  the tam development page, and added read-only tam-cmd examples to
+  empty Explore sections in hardware, boot, logs, power, recovery and
+  patches pages. Corpus 0.166.9.
+
+VERIFIED
+
+  tam-bud: lua tests/test_lint_corpus.lua passed.
+  tam-alot: make lint passed after the fixes and lint-sync.

@@ -141,13 +141,9 @@ old hibernation image that still describes their earlier state. Resume needs
 a compatible, intact storage and boot path. The image preserves a session;
 it does not replace independent data backups.</p>
 <h3>Explore</h3>
-<p>Prepare a read-only failure matrix with four rows: image allocation,
-image write, image load and device restore. For each, name one observation
-that locates failure there and one competing explanation. Record unknowns
-instead of forcing an empty journal query into a verdict.</p>
-<p>Any later system-changing trial needs its own agreed procedure, saved work
-and recorded rollback point before changing one parameter. This exercise
-does not change sysfs values, swap, boot parameters or sleep policy.</p>
+<p>Read the platform's reported sleep states and the current swap/image capacity. Do not change any value.</p>
+<tam-cmd match="cat">cat /sys/power/state 2>/dev/null || echo "no /sys/power/state"</tam-cmd>
+<tam-cmd match="swapon">swapon --show 2>/dev/null || echo "no swap configured"</tam-cmd>
 <section class="quiz"><h3>Check yourself</h3>
 <details class="q open"><summary><i>Why might <code>image_size=0</code> fail to fix an allocation error even with abundant disk swap?</i></summary><p>It asks for a minimal image, rather than guaranteeing sufficient working RAM. Unsavable or unreclaimable memory, zram pressure and allocation requirements can still prevent image preparation. Locate the failing stage and test a specific explanation; disk space and RAM headroom are different budgets.</p></details>
 <details class="q open"><summary><i>What would a claim of successful hibernation and wake need beyond the available-state list?</i></summary><p>Evidence of the requested policy, completed image write and restore, working devices and session after resume, and an explicit hardware/configuration scope. Energy and wake-time claims additionally need measurements. One successful cycle does not establish reliability across workloads.</p></details></section>

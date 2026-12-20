@@ -207,7 +207,8 @@ P_rx = P_tx - (alpha * Length + N_connectors * Loss_connector + N_splices * Loss
 
 <h3>Explore</h3>
 
-<p>Inspect raw kernel Wi-Fi link statistics and signal attenuation (<a href="glossary/r/rssi.html">RSSI</a> in dBm) in real time:</p>
+<p>Inspect active link state for a wireless interface (signal and bitrate):</p>
+<tam-cmd match="iw">iw dev 2>/dev/null | head -n 20</tam-cmd>
 
 
 

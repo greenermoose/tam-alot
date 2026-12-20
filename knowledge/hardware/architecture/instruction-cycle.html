@@ -165,6 +165,7 @@ stepping	: 1</out>
 <h3>Explore</h3>
 
 <p>Inspect the microarchitectural CPU model and stepping details:</p>
+<tam-cmd match="lscpu">lscpu | grep -E 'Model name|Stepping|Flags' | head -n 6</tam-cmd>
 
 
 

@@ -91,8 +91,8 @@ Tamlinux cultivar 0.6.22</out>
 <tr><th>Component / Flag</th><th>Value or Path</th><th>Mechanism</th><th>Function</th></tr>
 <tr><td>Compiler dialect</td><td><code>-std=c17</code></td><td>ISO C17 standard</td><td>Enforces portable C semantics without <a href="glossary/g/gnu.html">GNU</a> extensions</td></tr>
 <tr><td>Warning policy</td><td><code>-Wall -Wextra -Wpedantic</code></td><td>Strict compiler warnings</td><td>Treats questionable constructs and portability violations as errors</td></tr>
-<tr><td>Baked-in datadir</td><td><code>-DTAM_DATADIR=\"$(DATADIR)\"</code></td><td>Preprocessor macro</td><td>Fallback path to installed documentation corpus when unconfigured</td></tr>
-<tr><td><a href="glossary/b/build.html">Build</a> identifier</td><td><code>-DTAM_BUILD=\"$(TAM_BUILD_ID)\"</code></td><td>Git describe hash</td><td>Embeds exact commit revision into binary version strings</td></tr>
+<tr><td>Baked-in datadir</td><td><code>-DTAM_DATADIR=&quot;$(DATADIR)&quot;</code></td><td>Preprocessor macro</td><td>Fallback path to installed documentation corpus when unconfigured</td></tr>
+<tr><td><a href="glossary/b/build.html">Build</a> identifier</td><td><code>-DTAM_BUILD=&quot;$(TAM_BUILD_ID)&quot;</code></td><td>Git describe hash</td><td>Embeds exact commit revision into binary version strings</td></tr>
 <tr><td>libtam linkage</td><td>Static <code>libtam.a</code></td><td>Foundational C library</td><td>Provides dynamic strings, safe filesystem I/O, terminal dimensions, and portal helpers</td></tr>
 <tr><td>zlib linkage</td><td><code>-lz</code></td><td>Shared compression library</td><td>Decompresses GNU Info <code>.info.gz</code> documents in memory</td></tr>
 <tr><td>ncurses linkage</td><td><code>-lncursesw</code></td><td>Wide-character terminal library</td><td>Underlying terminal I/O and capability management; see <a href="programming/interfaces/ncurses.html">ncurses</a></td></tr>
