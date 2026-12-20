@@ -3,8 +3,8 @@
 <head>
 <title>Organizing windows and screens</title>
 <meta name="topic" content="workspaces">
-<meta name="summary" content="Workspace navigation, scratchpad, and multi-display movement">
-<meta name="keywords" content="workspaces, workspace, monitors, displays, scratchpad, monitor, multi monitor">
+<meta name="summary" content="Workspace navigation, compositor-owned tag state and multi-display movement">
+<meta name="keywords" content="workspaces, workspace, monitors, displays, scratchpad, monitor, multi monitor, tag, tam-pane, compositor state">
 <meta name="level" content="novice, learner, expert">
 <meta name="track" content="desktop">
 <meta name="parent" content="desktop/navigation/index.html">
@@ -42,20 +42,21 @@
 <p>Use the active bindings from Meta + K if you have overrides. The example below uses the packaged US <a href="glossary/q/qwerty.html">QWERTY</a> number-row bindings.</p>
 
 <h3>Try the idea in a sandbox</h3>
-<tam-sandbox title="Try it: Check the active desktop layout"
+<tam-sandbox title="Try it: Check the active desktop mode"
   prompt="alex@tamlinux:~ $ " cwd="/home/alex" lesson="plain"
-  goal="Check the active desktop layout">
+  goal="Check the active desktop mode">
   <tam-cmd match="tam-desktop-mode" goal="true">
-    <out>Sample: current workspace layout is tiled</out>
+    <out>Sample: windows</out>
   </tam-cmd>
   <tam-init>Try: tam-desktop-mode</tam-init>
   <tam-hint after="1">A workspace is a compositor-managed group of windows.</tam-hint>
   <tam-hint after="2">Moving focus and moving a window are different actions.</tam-hint>
   <tam-fallback>Try the command shown above (or type help).</tam-fallback>
 </tam-sandbox>
-<p>The output is fixed teaching data; the sandbox does not inspect or alter your system.</p>
+<p>The sample output is one of the three desktop modes, <code>tamlinux</code>, <code>mac</code> or <code>windows</code>; it is fixed teaching data, not a reading from your machine. The mode decides how number keys map to workspaces across monitors. The sandbox does not inspect or alter your system.</p>
 <h3>What just happened</h3>
 <ol>
+<li>The command reported the active desktop mode; it did not change anything.</li>
 <li>A workspace switch changes which group you are viewing.</li>
 <li>A window move changes which group contains the focused window.</li>
 <li>Recording the start point gives a specific undo step.</li>
@@ -87,8 +88,31 @@
 </section>
 </section>
 <section data-level="expert">
-<h2>Expert reference</h2>
-<p>Workspace state belongs to the compositor; applications do not own placement.</p>
+<h2>Who owns workspace state</h2>
+<p><strong>Reference:</strong> On Tamlinux, <a href="glossary/t/tam-pane.html">tam-pane</a> keeps the state that a workspace represents. A window carries a tag mask; a monitor shows the windows whose masks meet its current tag set. Tags 1 through 9 are bits of a 32-bit mask, and each monitor's tag view holds two slots, the current set and the previous set, so "go back" is a compositor operation. Neither a window's tag mask nor a monitor's view is data that an application owns or sets for itself.</p>
+<h2>How it works</h2>
+<p>tam-pane publishes each monitor's nine tags as a per-monitor group of workspaces through <code>ext-workspace-v1</code>. The workspaces are named 1 through 9, their IDs come from the output name and tag, and the published mask is the host's actual view. A shell can stage activation or deactivation requests, but a commit hands them to the compositor as one callback; tam-pane applies workspace changes through the same desktop policy used by key bindings. Session lock suppresses those controls.</p>
+<p>The compositor's desktop mode coordinates which tags each output shows: in coordinated modes the selection is applied across monitors, while the independent-view mode leaves each monitor's own tag view in charge. External workspace handles still address a real tag when a set of workspaces is spread across outputs. Focus is remembered per tag, with a shared slot for a view that shows several tags at once, and the scratchpad is held by the compositor rather than by an application.</p>
+<h2>Edge cases</h2>
+<p>An empty tag view, or a request to show the view already shown, changes nothing; toggling a tag that would leave the view empty is refused. When an output disappears, tam-pane parks its view and layout slots under the output name so a reconnected output can return as it was, while the workspace entries for the removed output are dropped. A window that leaves a monitor is detached from that monitor's focus slots and layout trees.</p>
+<h2>Read the live state</h2>
+<p>From a running session, <code>tam-pane msg tags</code> is read-only. Its reply gives one line per monitor with the current <code>view</code>, the <code>prev_view</code>, the <code>occupied</code> mask built from mapped windows, and <code>focused</code>. The numbers are tag masks, not workspace names. The reply below is a labelled teaching sample of the format, not a reading from your machine:</p>
+<pre data-risk="read-only">OK
+tag	monitor=DP-1	view=2	prev_view=2	occupied=2	focused=1
+END</pre>
+<h2>Check yourself</h2>
+<section class="quiz">
+<details class="q open">
+<summary><i>A panel asks tam-pane to activate workspace 3 while a key binding asks it to show workspace 4. Why can't the panel decide the result on its own?</i></summary>
+<p>The panel only sends protocol requests. tam-pane owns the monitor's tag view and desktop policy, so it chooses which request changes the view, then publishes the resulting mask back to subscribers. Activation is a request, not a transfer of ownership.</p>
+</details>
+</section>
+<h2>Sources and further reading</h2>
+<p>The claims above follow tam-pane's own design records: <code>include/tam-pane/tags.h</code> and <code>arch/data-structures.md</code> for the tag model, <code>include/tam-pane/workspace.h</code> and <code>src/workspace.c</code> for desktop mode, and <code>arch/wire-desktop-shell.md</code> and <code>arch/native-cutover.md</code> for the published workspace protocol. These are source files in the public tam-pane repository, not pages in this Guide.</p>
+<ul>
+<li><cite data-ref="wayland-protocol"><a href="bibliography/wayland-protocol.html">Wayland Protocol Documentation</a></cite> — the core protocol and extension model that carries workspace state to shells and panels.</li>
+<li><a href="glossary/t/tam-pane.html">tam-pane</a> and <a href="desktop/session/compositors.html">How windows appear on your screen</a> — the compositor that owns this state and how it starts.</li>
+</ul>
 </section>
 <h2>Next</h2>
 <p><a href="desktop/tasks/index.html">Using Tamlinux</a> collects everyday tasks;

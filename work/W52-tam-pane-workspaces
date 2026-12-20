@@ -1,0 +1,67 @@
+W52 TAM-PANE WORKSPACE EXPERT CONTENT
+
+Date: 2026-12-20
+AI harness: opencode 2.5.0
+AI model: opencode/big-pickle
+Commits: the commit adding this record
+Continues: W51
+
+GUIDANCE
+
+  Fred: "Continue the agreed "Everything, in sequence" corpus
+  plan at Phase C2. Do one small slice only, then stop: expand
+  the one-sentence expert section in
+  knowledge/desktop/navigation/workspaces.html into sourced
+  expert content about how the compositor owns workspace
+  state, using tam-pane's own documentation as authority.
+  Improve novice/learner clarity if needed, and keep every
+  example honest (real runnable command with matching output,
+  or clearly labelled teaching sample). If a directly linked
+  page needs a minimal correctness fix, claim it too."
+
+DONE
+
+  Phase C2 slice. Replaced the one-sentence expert section on
+  knowledge/desktop/navigation/workspaces.html with the tag-mask
+  model (tags 1-9 as bits, two-slot view), ext-workspace
+  publication per monitor, compositor-controlled commits and
+  desktop mode, per-tag focus and compositor-held scratchpad,
+  and the empty-view, parked-output and detach edge cases.
+  Named the tam-pane source files on the page and added an
+  open expert question and a Wayland bibliography citation.
+  Corrected the learner sample: tam-desktop-mode prints a
+  desktop mode (tamlinux, mac or windows), not a layout named
+  "tiled"; the sample is now labelled as teaching data and the
+  goal says desktop mode.
+  Added a tam-pane workspace-state row to the authority table
+  in docs/corpus-authoring.md. Corpus 0.167.2 in VERSION,
+  knowledge/version and ROADMAP, with a milestone row.
+
+VERIFIED
+
+  Checked against: tam-pane/include/tam-pane/tags.h,
+  arch/data-structures.md, include/tam-pane/workspace.h,
+  src/workspace.c, arch/wire-desktop-shell.md,
+  arch/native-cutover.md, arch/protocols.md, and tam-twig's
+  tam-desktop-mode helper for VALID_MODES. Ran read-only
+  tam-pane msg tags: its reply has view, prev_view, occupied
+  and focused fields per monitor, which the labelled teaching
+  sample mirrors. Ran tam-desktop-mode: it prints "windows".
+  make preview PAGE=desktop/navigation/workspaces renders the
+  expert section cleanly. make lint, make check-repo, make
+  check and make corpus-check pass; corpus-check reports 2274
+  pages and no broken links.
+
+FAILED
+
+  Nothing. No directly linked page needed a correctness fix;
+  checked the workspace and focus glossary pages, the
+  tam-bud meta-key page, the task, skills and bibliography
+  hubs, and the other linked glossary terms.
+
+HANDOFF
+
+  Second C2 slice is done; stop at the phase boundary as asked.
+  Next candidate: desktop/apps/browser.html, whose expert
+  section is thin; then desktop/apps/web-apps.html and
+  desktop/commands.html. WHATNOW carries the sequence.

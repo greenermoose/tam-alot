@@ -3,7 +3,7 @@ WHATNOW
 What tam-alot is doing and what comes next. Read this first;
 revise it at the end of every session (work/README-work).
 
-Updated: 2026-12-20, with W51
+Updated: 2026-12-20, with W52
 
 STATE
 
@@ -23,6 +23,12 @@ STATE
   sourced expert content on residues, inverses and fields, real commands
   with matching output in its worked example, and a link from the
   cryptography foundations page.
+
+  W52 (0.167.2) took the second C2 slice: the workspaces expert
+  section now explains tam-pane's tag-mask state, per-monitor
+  workspace publication, compositor-controlled changes and edge
+  cases from tam-pane's own design records. The learner sample
+  now reports a real desktop mode and says it is teaching data.
 
   The remaining plan, agreed with Fred as "Everything, in
   sequence", is Phase C2 (sourced expert claims/placeholders/empty
@@ -151,11 +157,10 @@ STATE
 NEXT
 
   1. Phase C2 (remaining): expand thin expert sections with sourced
-     detail, starting with desktop/navigation/workspaces.html (one
-     sentence today; source from tam-pane's own documentation).
-     Other thin expert sections are in desktop/apps/browser.html,
+     detail, starting with desktop/apps/browser.html, then
      desktop/apps/web-apps.html and desktop/commands.html. One
-     small slice per session.
+     small slice per session; source claims from the owning
+     component's own documentation.
   2. Phase C3-C4: fix advanced path contracts and cover the
      remaining curriculum gaps.
   3. Next scheduled audit per cadence (about ten new or
