@@ -2,7 +2,7 @@
 
 Tam-alot owns Volume 1 of the offline Tamlinux Guide.
 
-- **Current version:** `0.166.9` (branch `dev`)
+- **Current version:** `0.167.0` (branch `dev`)
 - **Progress:** Volume 1 established; C17 correction done; S1 allowlisted; S3 hybrid complete; S4 actionable tail done; M5 checker hardening done; M6 batches 1 and 2 done; all P02 milestones M1–M6 done and P02 closed (2026-12-07).
 - **Versioning:** VERSION continues the corpus version series.
 
@@ -66,6 +66,7 @@ Tam-alot owns Volume 1 of the offline Tamlinux Guide.
 | 0.166.7 | Fix path skill metadata mismatches for build-and-contribute and c17-systems | **Done** (2026-12-19) |
 | 0.166.8 | Correct stale source authority, retired desktop wording, skills-map links and teaching samples | **Done** (2026-12-19) |
 | 0.166.9 | Sync hardened lint and fix surfaced wording, attr, and empty Explore defects | **Done** (2026-12-20) |
+| 0.167.0 | Add a real research-practice tutorial and connect it from a new path | **Done** (2026-12-20) |
 | 0.161.1 | Add the missing learner sandbox to the AI coding agents page, clearing the last coverage warning | **Done** (2026-12-10) |
 
 ## How a milestone is done

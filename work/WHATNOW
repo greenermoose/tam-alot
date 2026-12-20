@@ -14,11 +14,16 @@ STATE
   development page, and empty Explore sections given read-only tam-cmd
   examples across hardware, boot, logs, power, recovery and patches).
 
+  Phase C1 (W50, 0.167.0) made research practice a real entry point:
+  the tutorial now teaches claim/evidence/reproduction/assumptions, and
+  a new Research practice path connects it to build-and-contribute and
+  diagnosis.
+
   The remaining plan, agreed with Fred as "Everything, in
-  sequence", is Phase C (depth program: research practice, sourced
-  expert claims, advanced path contracts, then the curriculum
-  gaps) and Phase D (records and handoff). Do not start a phase
-  without Fred's direction; stop at each phase boundary.
+  sequence", is Phase C2 (sourced expert claims/placeholders/empty
+  Explore blocks), C3 (advanced path contracts/lenses), C4 (remaining
+  curriculum gaps) and Phase D (records and handoff). Stop at each
+  phase boundary for Fred's direction.
 
   W48 (0.166.8) completed Phase A: corrected the authority table to the
   current tam-pane desktop and owning programs' keybinding docs, removed

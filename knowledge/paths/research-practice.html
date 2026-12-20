@@ -1,0 +1,41 @@
+<!DOCTYPE html><html><head>
+<title>Research practice</title>
+<meta name="topic" content="path-research-practice">
+<meta name="summary" content="Evaluate claims with evidence, reproduce results, and record what remains unknown.">
+<meta name="keywords" content="path, research, evidence, reproduction, claims, assumptions, research-practice-path">
+<meta name="level" content="expert">
+<meta name="track" content="paths">
+<meta name="parent" content="paths/index.html">
+<meta name="kind" content="path">
+<meta name="skills" content="software.expert, contributing.expert">
+<meta name="path-category" content="improve-work">
+<meta name="path-order" content="4">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="paths/index.html">Learn step by step</a> / Research practice</p></nav>
+
+<p>These readings help you test a technical claim before you trust it, repeat it, or build on it.</p>
+<p><strong>Outcome:</strong> After this path, you can separate a claim from its evidence, reproduce a result with recorded inputs, and name what would change your conclusion.</p>
+<p><strong>Prerequisites:</strong> <a href="paths/command-line-fluency.html">Command-line fluency</a></p>
+<p><strong>Time:</strong> About 30 minutes, including checkpoints and the capstone.</p>
+<aside class="note"><p><strong>If you're stuck:</strong> read the
+<a href="help/manuals.html">program manuals</a> with <code>tam man &lt;command&gt;</code>,
+list built-in help with <code>tam help</code>, or search this guide with
+<code>tam search -- &lt;term&gt;</code>.</p></aside>
+<h2>Stage 1: Name the claim</h2>
+<p>Read <a href="research/practice.html?level=1">Research practice</a> at the first level. Write the claim as one sentence. Then write the evidence as an observation you could check.</p>
+<section class="quiz"><h3>Check yourself</h3><details class="q"><summary><i>Why is "it seems faster" weak evidence?</i></summary><p>It does not name what was measured, under which conditions, or compared with what. A claim needs an observation that another person can check.</p><p><strong>Expected sandbox state:</strong> No sandbox in this stage; no simulated files or output are expected.</p></details></section>
+<h2>Stage 2: Reproduce before trusting</h2>
+<p>Read <a href="research/practice.html?level=2">Research practice</a> at the middle level and run its worked example. Then read <a href="systems/maintenance/logs.html?level=2">Logs</a> and notice the same rule: a missing record is not the same as a recorded failure.</p>
+<section class="quiz"><h3>Check yourself</h3><details class="q"><summary><i>If two pages repeat the same benchmark number, how many measurements do you have?</i></summary><p>One measurement. Repetition copies the report; reproduction repeats the observation.</p><p><strong>Expected sandbox state:</strong> No sandbox in this stage; no simulated files or output are expected.</p></details></section>
+<h2>Stage 3: Record assumptions and limits</h2>
+<p>Read <a href="research/practice.html?level=3">Research practice</a> at the deepest level. Then read <a href="tamlinux/development/contributing.html?level=3">contributing to Tamlinux</a> and apply the same discipline to a change: state the problem, the evidence, the test, and what remains unverified.</p>
+<section class="quiz"><h3>Check yourself</h3><details class="q"><summary><i>What should you do when a result depends on an assumption you did not test?</i></summary><p>State the assumption and its scope. Do not present the result as stronger than the evidence that supports it.</p><p><strong>Expected sandbox state:</strong> No sandbox in this stage; no simulated files or output are expected.</p></details></section>
+<h2>Capstone</h2>
+<p>Pick one claim from a page in this guide. Write four lines: the claim, the evidence or source, one assumption, and one observation that would make you revise the claim. If the evidence is missing, mark the claim unverified instead of filling the gap with a guess.</p>
+<details class="solution"><p>A good answer names a specific observation, not a feeling. For example: claim "package X is installed"; evidence "the package manager reports it installed"; assumption "the reported package is the one on PATH"; disconfirming observation "the command resolves to a different binary in <code>~/.local/bin</code>".</p></details>
+<h2>Next paths</h2>
+<p><a href="paths/build-and-contribute.html?level=3">Build and contribute</a>; <a href="paths/diagnose-from-principles.html?level=3">Diagnose from first principles</a>; <a href="paths/index.html">all goal paths</a>.</p>
+
+<h2>Sources and further reading</h2>
+<p>See the <a href="bibliography/index.html">bibliography</a> for external sources and background reading.</p>
+</body></html>

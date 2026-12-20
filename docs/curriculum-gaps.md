@@ -11,7 +11,7 @@ research-level mastery. Existing skill mappings are coverage claims only.
 | Cryptography | Work through modular arithmetic, probability, finite fields, security games, and lattice assumptions before encountering their advanced use | Junior-high mathematics to explicit mathematical foundations; Cryptography and quantum safety |
 | Systems | Reason through virtual memory, scheduling, concurrency, persistence, and failure models with substantive worked cases | Processes, storage, architecture; How software runs and Rescue |
 | Programming | Build fluency in C before advanced compilation, linking, and sanitizer analysis | Expressions, types, functions, pointers, lifetime; Systems programming in C11 |
-| Research practice | Evaluate evidence, reproduce results, distinguish a model from its assumptions, and identify open questions | Domain-specific foundations and primary-source reading; all advanced paths |
+| Research practice | Evaluate evidence, reproduce results, distinguish a model from its assumptions, and identify open questions | Domain-specific foundations and primary-source reading; all advanced paths. A starter tutorial and path now exist; deeper domain-specific reproduction exercises and primary-source case studies remain. |
 
 Do not solve these gaps by adding more acronyms or declaring a short definition
 an expert treatment. Each future lesson needs a clear capability, prerequisites,

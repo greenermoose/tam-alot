@@ -15,25 +15,27 @@
 <body>
 <nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="tamlinux/index.html">Tamlinux</a> / Research practice</p></nav>
 
-<p>Research practice is checking claims against evidence and reproducing results.</p>
+<p>Research practice is the habit of testing claims against evidence. A claim is what someone says is true. Evidence is what you can observe, measure, or trace to a source.</p>
 
 <section data-level="novice">
 <h2>What is evidence?</h2>
-<p>Evidence is an observation that supports or refutes a claim.</p>
+<p>A useful claim can be checked. “This command fixed the problem” is a claim. The command output, the log entry, or the file it changed is evidence.</p>
 <h3>Why it matters</h3>
-<p>It prevents accepting unsupported statements.</p>
+<p>Without evidence, a confident answer and a wrong answer can look the same. Evidence lets you decide what to trust and what to test again.</p>
 <h3>How to think about it</h3>
-<p>Like testing a hypothesis in science.</p>
+<p>Treat a technical claim like a measurement, not a rumour. Ask: what was observed, where was it observed, and what would prove it wrong?</p>
 <h3>New words</h3>
 <dl>
-<dt>Reproduction</dt><dd>Re-running a study to confirm its result.</dd>
-<dt>Assumption</dt><dd>A statement taken as true without proof.</dd>
+<dt>Claim</dt><dd>A statement that may be true or false.</dd>
+<dt>Evidence</dt><dd>An observation, measurement, or source record that supports or weakens a claim.</dd>
+<dt>Reproduction</dt><dd>Running the same check again to see whether the result still appears.</dd>
+<dt>Assumption</dt><dd>Something the claim depends on but does not prove.</dd>
 </dl>
 </section>
 
 <section data-level="learner">
 <h2>Practice evaluation</h2>
-<p><strong>Goal:</strong> you will be able to state one claim, its evidence and one open question.</p>
+<p><strong>Goal:</strong> you will be able to separate a claim from its evidence and name one open question.</p>
 <h3>Worked example</h3>
 <tam-sandbox
   title="Worked example: separate a claim from its evidence"
@@ -43,27 +45,27 @@
   goal="State one claim, its evidence, and one open question">
   <tam-fs>
 <dir name="/home/alex">
-  <file name="claim.txt" size="120">sample claim (teaching sample)
+  <file name="claim.txt" size="120">sample claim (teaching example)
 A verified Purge leaves no recoverable data on the drive.</file>
-  <file name="evidence.txt" size="150">sample recovery-test log (teaching sample)
+  <file name="evidence.txt" size="150">sample recovery-test record (teaching example)
 recovery scan after purge plus verify: 0 files found</file>
-  <file name="notes.txt" size="150">sample open question (teaching sample)
+  <file name="notes.txt" size="150">sample open question (teaching example)
 does the verify step cover hidden areas on this model?</file>
 </dir>
   </tam-fs>
-  <tam-cmd match="cat claim.txt" hint="One sentence that can be checked."><out>sample claim (teaching sample)</out><out>A verified Purge leaves no recoverable data on the drive.</out></tam-cmd>
-  <tam-cmd match="cat evidence.txt" hint="Evidence is a measurement, not a restatement."><out>sample recovery-test log (teaching sample)</out><out>recovery scan after purge plus verify: 0 files found</out></tam-cmd>
-  <tam-cmd match="cat notes.txt" goal="true" hint="Name one observation that would make you revise the claim."><out>sample open question (teaching sample)</out><out>does the verify step cover hidden areas on this model?</out></tam-cmd>
+  <tam-cmd match="cat claim.txt" hint="One sentence that can be checked."><out>sample claim (teaching example)</out><out>A verified Purge leaves no recoverable data on the drive.</out></tam-cmd>
+  <tam-cmd match="cat evidence.txt" hint="Evidence is a measurement, not a restatement."><out>sample recovery-test record (teaching example)</out><out>recovery scan after purge plus verify: 0 files found</out></tam-cmd>
+  <tam-cmd match="cat notes.txt" goal="true" hint="Name one observation that would make you revise the claim."><out>sample open question (teaching example)</out><out>does the verify step cover hidden areas on this model?</out></tam-cmd>
   <tam-init>Try: cat claim.txt, cat evidence.txt, then cat notes.txt</tam-init>
   <tam-hint after="1">The files are invented teaching examples, not a real log or readings from your machine.</tam-hint>
   <tam-hint after="2">Two articles citing the same measurement give one measurement, not two.</tam-hint>
   <tam-fallback>Try cat claim.txt, cat evidence.txt or cat notes.txt (or type help).</tam-fallback>
 </tam-sandbox>
-<p>The files are invented teaching examples, not a real log or readings from your machine.</p>
+<p>The files are invented teaching examples, not a real log or readings from your machine. The point is the structure: claim, evidence, open question.</p>
 <h3>Try it</h3>
-<p>Choose a claim from a page you are reading. Write down the specific evidence that supports it and one observation that would make you revise it.</p>
+<p>Choose a claim from a page you are reading. Write down the specific evidence that supports it, the assumption it depends on, and one observation that would make you revise it.</p>
 <h3>If it goes wrong</h3>
-<p>If the evidence only restates the claim, look for the underlying measurement or source. Mark the claim unverified while the evidence is missing.</p>
+<p>If the evidence only restates the claim, look for the underlying measurement, command output, or primary source. If you cannot find it, mark the claim unverified instead of repeating it as fact.</p>
 <section class="quiz">
 <h3>Check yourself</h3>
 <details class="q">
@@ -74,12 +76,17 @@ does the verify step cover hidden areas on this model?</file>
 </section>
 
 <section data-level="expert">
-<h2>Expert reference</h2>
-<p>Define a claim, its evidence, and its assumptions. Reproduce with the same inputs and compare. Identify open questions and failure modes. Use primary sources and record provenance.</p>
+<h2>Evaluate, reproduce, and limit the claim</h2>
+<p>At the deepest level, research practice is a small audit. State the claim precisely. Identify the evidence and where it came from. Record the assumptions: inputs, version, environment, model, and scope. Then ask what result would count against the claim.</p>
+<h3>Reproduction</h3>
+<p>A reproduced result uses the same inputs and method and reaches the same observation. If the method changes, say so. A different method can support the claim, but it is not the same reproduction.</p>
 <h3>Trade-offs</h3>
-<p>More rigor costs time; less rigor risks false conclusions.</p>
+<p>More rigor costs time: you read primary sources, keep notes, and rerun checks. Less rigor is faster but makes it easy to mistake a guess, a summary, or a model output for evidence.</p>
 <h3>Check yourself</h3>
-<details class="q open"><summary><i>What makes a result trustworthy?</i></summary><p>Independent reproduction, disclosed assumptions, and clear scope.</p></details>
+<details class="q open"><summary><i>What makes a result trustworthy enough to act on?</i></summary><p>Its evidence is visible, its assumptions are stated, and the result has been reproduced or checked against a primary source within the scope you care about. When those conditions are missing, record the uncertainty before acting.</p></details>
 </section>
+
+<h2>Sources and further reading</h2>
+<p>See the <a href="bibliography/index.html">bibliography</a> for external sources and background reading. For command output as evidence, compare with <a href="systems/maintenance/logs.html">logs</a> and the <a href="paths/diagnose-from-principles.html">diagnosis path</a>.</p>
 </body>
 </html>

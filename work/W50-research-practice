@@ -1,0 +1,25 @@
+W50 RESEARCH PRACTICE PATH
+
+Date: 2026-12-20
+AI harness: opencode 2.5.0
+AI model: opencode/big-pickle
+Commits: the commit adding this record
+
+GUIDANCE
+
+  Fred: "do 1 first, then 2"
+
+DONE
+
+  Phase C1. Reworked research/practice.html from a thin placeholder into
+  a tutorial that teaches claim, evidence, reproduction, assumption and
+  open question, with an invented-example sandbox. Added a new
+  knowledge/paths/research-practice.html path, linked it from
+  build-and-contribute and diagnose-from-principles, and narrowed the
+  curriculum-gaps note so it records the remaining research-practice gap
+  instead of implying no material exists. Corpus 0.167.0.
+
+VERIFIED
+
+  make lint passed.
+  make corpus-check passed (2274 pages, 0 broken links).
