@@ -15,10 +15,10 @@
 <tam-sandbox title="Try it: Compare frame intervals at a higher refresh rate"
   prompt="alex@tamlinux:~ $ " cwd="/home/alex" lesson="plain"
   goal="Compare frame intervals at a higher refresh rate">
-  <tam-cmd match="python3 -c &quot;print(round(1000 / 120, 1))&quot;" goal="true">
+  <tam-cmd match="awk &#x27;BEGIN { printf &quot;%.1f ms per 120 Hz frame\n&quot;, 1000/120 }&#x27;" goal="true">
     <out>8.3 ms per 120 Hz frame</out>
   </tam-cmd>
-  <tam-init>Try: python3 -c "print(round(1000 / 120, 1))"</tam-init>
+  <tam-init>Try: awk 'BEGIN { printf "%.1f ms per 120 Hz frame\n", 1000/120 }'</tam-init>
   <tam-hint after="1">A higher rate means less time between frames.</tam-hint>
   <tam-hint after="2">This does not say how quickly a pixel changes state.</tam-hint>
   <tam-fallback>Try the command shown above (or type help).</tam-fallback>

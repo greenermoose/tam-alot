@@ -68,17 +68,17 @@ to confirm it quickly.
 | `tam` subcommands, options, aliases | `tam --help` from the dev build; `tam-bud/src/tam.c` | older pages, the README |
 | Planned or stub `tam` verbs, `check` IDs | `tam-bud/src/install.c` and its help text | |
 | Command and corpus versions | `tam-bud/src/version.h` (`TAM_COMMAND_VERSION`); `knowledge/version` in either repository | remembered numbers |
-| Make targets, compiler flags | `Makefile` | |
+| Make targets, compiler flags | `Makefile` in the repository that owns the target | |
 | Example output | run the command and paste what it prints | output written from memory |
-| Keybindings | `tamlinux` repository: `keys/keybindings.md` and `src/desktop/session/hypr/tamlinux/bindings/*.lua`; readers can open `tam-menu-keybindings` | the live desktop (personal overrides), Omarchy or Hyprland defaults |
-| `tam-*` commands and their options | `tamlinux` repository: `src/commands/<name>/`; standalone tools in `tamlinux-tools/src/` | the old `commands/<name>/` path |
-| Bootloader, initramfs and rescue-media behavior | The UEFI specification and the relevant bootloader, image-generator or live-media manual; use the product repository for Tamlinux-specific configuration | menu labels, another distribution's defaults |
-| Login, session entry, SDDM | `tamlinux` repository: `src/desktop/session/` and `tests/` (PAM and session expectations); `tamlinux-packages` repository: `docs/session-runtime.md`, `docs/console-startup.md` | the old `desktop/native/integration/` and `docs/sddm-cutover.md` paths |
-| Tamlinux versions, candidate letters, stages | `tamlinux` repository: `VERSIONING.md`, `VERSION` | |
-| Packaging, pins, deployment | `tamlinux-packages` repository: `contracts/`, `deliveries/`, `docs/deployment.md`, `docs/README`; pinned Git sources built with `make` and `make install` | Nix, Home Manager, `tam-bundle`, `flake.nix` |
+| Keybindings | `tam-idol/keys/keybindings.md` for the shared standard, and the owning program's `keys/keybindings.md`, for example `tam-twig/keys/keybindings.md` | the live desktop (personal overrides), Hyprland, Quickshell, Omarchy defaults, or retired `session/hypr/...` paths |
+| `tam-*` commands and their options | `src/commands/<name>/` in the owning component repository, for example `tam-stem/src/commands/` or `tam-twig/src/commands/`; `tam-bud/src/` for `tam` itself | the old `commands/<name>/` path, or an assumed single repository |
+| Bootloader, initramfs and rescue-media behavior | The UEFI specification and the relevant bootloader, image-generator or live-media manual; Tamlinux-specific configuration in `tam-bud/grow/` and `tamlinux/deliveries/` | menu labels, another distribution's defaults |
+| Login, session entry | In the `tamlinux` repository's component repos: `tam-twig/src/desktop/` and `tam-twig/tests/`; `tamlinux/deliveries/` for recorded session components | the old `desktop/native/integration/`, `src/desktop/session/` and `docs/sddm-cutover.md` paths |
+| Tamlinux versions, candidate letters, stages | `tamlinux` repository: `VERSIONING.md`, `VERSION`, `deliveries/` | remembered numbers |
+| Packaging, pins, deployment | `tamlinux/components.lock`, `tamlinux/deliveries/`, `tam-bud/grow/` and its contracts; pinned Git sources built with `make` and `make install` | Nix, Home Manager, `tam-bundle`, `flake.nix`, `tamlinux-packages` paths |
 | Installed package versions | `pacman -Q <package>`; say which system you checked | |
-| Base-system and compositor direction | `tamlinux` repository: `plans/P03-base-operating-system.md`, `plans/P30-theme-system.md` and `plans/P33-northern-torch.md`; the released desktop is Arch/Hyprland, `tam-pane` is in Northern Torch trials and is the planned replacement, and Sway/wlroots are not planned | the old `P3-base-operating-system.md` path |
-| Which other operating systems Tamlinux watches, their roles, and Tam 2.0 microkernel research | `tamlinux` repository: `plans/P17-operating-system-horizons.md`; always written as research or planned | a project's own claims about Tamlinux, remembered roles |
+| Base-system and compositor direction | In the `tamlinux` repository: `README` (Desktop line), `plans/P33-northern-torch.md` (complete), `plans/P34-bear-swamp.md` and `ROADMAP.md`; the released desktop is Arch with `tam-pane` and `tam-dock`, while Hyprland and Quickshell are retired | calling `tam-pane` a trial, naming Hyprland as the released compositor, or naming Sway/wlroots as a Tamlinux plan |
+| Base-system trials on other rootstocks | `tamlinux/plans/P03-base-operating-system.md`; write a candidate rootstock as a trial or plan, never as current Tamlinux | remembered roles, an outside project's claims about Tamlinux, or microkernel research with no public source |
 | Third-party tool flags | the tool's `--help` or manual page; if the tool is not installed, say it is optional and name its package | |
 | How agents work on Tamlinux | each repository's `AGENTS.md`; `tam-work --help` | |
 

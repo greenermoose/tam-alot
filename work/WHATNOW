@@ -3,9 +3,28 @@ WHATNOW
 What tam-alot is doing and what comes next. Read this first;
 revise it at the end of every session (work/README-work).
 
-Updated: 2026-12-18, with W47
+Updated: 2026-12-19, with W48
 
 STATE
+
+  Version 0.166.8 on dev. W48 completed Phase A of the corpus
+  reliability plan: corrected the authority table to the current
+  tam-pane desktop and owning programs' keybinding docs, removed
+  deleted Hyprland source paths and the retired focus helper from
+  three desktop pages, closed the long-open bud-rename and retired
+  "beginner" findings, repaired the skills map's 32 malformed ids
+  and its mismatched level links and can-do targets, labelled the
+  research sandbox files as invented examples, and replaced a
+  python3 example whose output did not match with a shell printf
+  that does. The build-and-contribute capstone no longer exposes
+  internal path-claim wording or a stale capture claim.
+
+  The remaining plan, agreed with Fred as "Everything, in
+  sequence", is Phase B (checker hardening in tam-bud's corpus
+  lane), Phase C (depth program: research practice, sourced
+  expert claims, advanced path contracts, then the curriculum
+  gaps) and Phase D (records and handoff). Do not start a phase
+  without Fred's direction; stop at each phase boundary.
 
   W46 brought tam-alot up to the tam-idol 1.8.1 standard on dev:
   renamed non-standard bug/plan/review records to B1, P05, and R3,
@@ -118,9 +137,21 @@ STATE
 
 NEXT
 
-  1. W34 finding F2 (bud-rename wording) as Develop
-     work, when Fred wants it. Next audit per cadence
-     (about ten new or changed pages, or monthly).
+  1. Phase B: add checks in tam-bud's corpus lane for
+     malformed attributes, skill-cell level mismatch,
+     cited repository paths that no longer exist, retired
+     vocabulary, dishonest sample labels and empty Explore
+     blocks. Each check needs a failing fixture and a pass
+     on the repaired corpus; sync the vendored linter here.
+  2. Phase C1: build a staged research-practice path and
+     add research cells to the skills map, starting from
+     the orphan research/practice.html.
+  3. Phase C2-C4: replace expert placeholders such as
+     security/modular-arithmetic.html, source numeric
+     claims, fix advanced path contracts and cover the
+     remaining curriculum gaps.
+  4. Next scheduled audit per cadence (about ten new or
+     changed pages, or monthly).
 
 WAITING FOR FRED
 

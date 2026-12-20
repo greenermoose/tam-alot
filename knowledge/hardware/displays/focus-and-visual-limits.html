@@ -15,10 +15,10 @@
 <tam-sandbox title="Try it: Estimate how apparent angle changes with distance"
   prompt="alex@tamlinux:~ $ " cwd="/home/alex" lesson="plain"
   goal="Estimate how apparent angle changes with distance">
-  <tam-cmd match="python3 -c &quot;print(round(2 * 1000 / 600, 2))&quot;" goal="true">
+  <tam-cmd match="awk &#x27;BEGIN { printf &quot;%.2f milliradians\n&quot;, 2*1000/600 }&#x27;" goal="true">
     <out>3.33 milliradians</out>
   </tam-cmd>
-  <tam-init>Try: python3 -c "print(round(2 * 1000 / 600, 2))"</tam-init>
+  <tam-init>Try: awk 'BEGIN { printf "%.2f milliradians\n", 2*1000/600 }'</tam-init>
   <tam-hint after="1">The same object occupies a smaller angle farther away.</tam-hint>
   <tam-hint after="2">This is a geometry estimate, not a vision test.</tam-hint>
   <tam-fallback>Try the command shown above (or type help).</tam-fallback>

@@ -20,7 +20,7 @@
 <section data-level="novice">
 <h2>How the Guide teaches</h2>
 
-<p>The tam knowledge corpus is the built-in reference and learning guide for Tamlinux. Instead of splitting documentation into separate manuals for beginners and advanced readers, each topic presents progressive depths on a single page.</p>
+<p>The tam knowledge corpus is the built-in reference and learning guide for Tamlinux. Instead of splitting documentation into separate manuals for novices and experienced readers, each topic presents progressive reading levels on a single page.</p>
 
 <aside class="first-time">
 <p>If you are new to the Guide, use the spacebar or down arrow to scroll, press <code>0</code> through <code>3</code> to change your reading lens, and press <code>q</code> to exit.</p>
@@ -28,7 +28,7 @@
 
 <h3>Why it matters</h3>
 
-<p>Detailed technical manuals often overwhelm beginners with options and internal architecture, while introductory guides frustrate experienced users by omitting edge cases. A unified page allows readers to choose their lens and learn at their own pace.</p>
+<p>Detailed technical manuals often overwhelm novices with options and internal architecture, while introductory guides frustrate experienced readers by omitting edge cases. A unified page allows readers to choose their lens and learn at their own pace.</p>
 
 <aside class="peek">
 <p>Under the hood, reading levels are filtered dynamically in C by <code>src/depth.c</code> based on your active lens.</p>
@@ -109,7 +109,7 @@
 <tr><td><code>details.hint</code></td><td>Hint</td><td>Progressive task clues</td></tr>
 <tr><td><code>aside.first-time</code></td><td>New to this?</td><td>Folded novice terminal guidance</td></tr>
 <tr><td><code>aside.tamlinux</code></td><td>On Tamlinux:</td><td>Highlights where Tamlinux differs from standard Linux</td></tr>
-<tr><td><code>aside.peek</code></td><td>Peek under the hood:</td><td>Links a beginner simplification to expert internals</td></tr>
+<tr><td><code>aside.peek</code></td><td>Peek under the hood:</td><td>Links a novice simplification to expert internals</td></tr>
 </table>
 
 <h3>Markup patterns: folds and asides</h3>
@@ -142,7 +142,7 @@
 
 <h4>5. Peek under the hood (aside.peek)</h4>
 
-<p>Connect beginner simplifications to underlying system internals, source <a href="glossary/f/file.html">files</a>, or architecture with <code>&lt;aside class="peek"&gt;</code>.</p>
+<p>Connect novice simplifications to underlying system internals, source <a href="glossary/f/file.html">files</a>, or architecture with <code>&lt;aside class="peek"&gt;</code>.</p>
 
 <p><strong>How it renders:</strong> In both the pager and piped mode, <code>src/render.c</code> automatically injects a bold <strong>Peek under the hood:</strong> heading block above the paragraph. It is rendered inline as a static callout block linking conceptual explanations to implementation details.</p>
 

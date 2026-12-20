@@ -54,10 +54,10 @@ conduction band (electrons free to flow)
 <tam-sandbox title="Try it: Relate power to energy over time"
   prompt="alex@tamlinux:~ $ " cwd="/home/alex" lesson="plain"
   goal="Relate power to energy over time">
-  <tam-cmd match="python3 -c &quot;print(5 * 60)&quot;" goal="true">
+  <tam-cmd match="printf &#x27;%s joules\n&#x27; &quot;$((5 * 60))&quot;" goal="true">
     <out>300 joules</out>
   </tam-cmd>
-  <tam-init>Try: python3 -c "print(5 * 60)"</tam-init>
+  <tam-init>Try: printf '%s joules\n' "$((5 * 60))"</tam-init>
   <tam-hint after="1">Power is energy transferred each second.</tam-hint>
   <tam-hint after="2">Five watts for sixty seconds transfers 300 joules.</tam-hint>
   <tam-fallback>Try the command shown above (or type help).</tam-fallback>

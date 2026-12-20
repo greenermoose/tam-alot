@@ -1,0 +1,57 @@
+W48 CORPUS RELIABILITY PASS
+
+Date: 2026-12-19
+AI harness: opencode 2.5.0
+AI model: opencode/big-pickle
+Commits: the commit adding this record
+
+GUIDANCE
+
+  Fred: "make the knowledge corpus ... a more reliable and helpful
+  resource to every reader no matter what level of experience they have
+  with computers and software engineering"
+  Fred: "clear and accurate and not misleading or confusing"
+  Fred: "empower a reader to reach a PhD-level understand of their
+  computer and Tamlinux system, such that they can understand and
+  improve it if they so choose"
+  Asked which scope to cover first, Fred chose "Everything, in sequence".
+  Fred: "make it so"
+
+DONE
+
+  Phase A of the agreed plan. Corrected the authority table in
+  docs/corpus-authoring.md: the released desktop is Arch with tam-pane
+  and tam-dock, Hyprland and Quickshell are retired, and keybinding
+  authority is the owning program's keys/keybindings.md under the
+  tam-idol standard rather than a deleted session/hypr tree. Removed
+  references to that deleted tree and to tam-hyprland-focus-app from
+  three desktop pages. Closed the two long-open R2 findings by naming
+  tam-bud as the current bud package and removing the retired
+  "beginner"/"depths" vocabulary from the authoring guide. Repaired
+  the skills map: 32 malformed id attributes, an Expert row linking at
+  level 2, and rows whose reading did not teach the stated can-do.
+  Added accounts.expert to the authentication page that covers PAM.
+  Labelled the research sandbox files as invented teaching examples
+  and replaced five python3 examples whose printed output did not
+  match the lesson (matter-and-energy and four display/energy pages)
+  with shell printf and awk commands that print exactly the shown
+  output. Removed internal path-claim wording and a stale capture
+  claim from the build-and-contribute capstone. Corpus 0.166.8.
+
+  Verified source claims against the product repositories: P33 marks
+  Northern Torch complete, the tam-twig and tam-stem command trees
+  hold the focus and input helpers, and keys/keybindings.md is the
+  shared standard.
+
+FAILED
+
+  The clarity audit reported that paths/index.html is missing; the
+  page lives in Volume 0 and is assembled into the Guide, so all 45
+  links resolve in corpus-check. No change needed.
+  Phases B, C and D remain: checker hardening, the depth program and
+  follow-on records.
+
+HANDOFF
+
+  See WHATNOW. The corpus version is 0.166.8; no stage moved, no
+  install or push was made.

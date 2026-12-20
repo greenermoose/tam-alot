@@ -15,10 +15,10 @@
 <tam-sandbox title="Try it: Convert a refresh rate into time per frame"
   prompt="alex@tamlinux:~ $ " cwd="/home/alex" lesson="plain"
   goal="Convert a refresh rate into time per frame">
-  <tam-cmd match="python3 -c &quot;print(round(1000 / 60, 1))&quot;" goal="true">
+  <tam-cmd match="awk &#x27;BEGIN { printf &quot;%.1f ms per 60 Hz frame\n&quot;, 1000/60 }&#x27;" goal="true">
     <out>16.7 ms per 60 Hz frame</out>
   </tam-cmd>
-  <tam-init>Try: python3 -c "print(round(1000 / 60, 1))"</tam-init>
+  <tam-init>Try: awk 'BEGIN { printf "%.1f ms per 60 Hz frame\n", 1000/60 }'</tam-init>
   <tam-hint after="1">One second contains 1000 milliseconds.</tam-hint>
   <tam-hint after="2">Divide that time by the number of refreshes per second.</tam-hint>
   <tam-fallback>Try the command shown above (or type help).</tam-fallback>

@@ -41,10 +41,10 @@
 <tam-sandbox title="Try it: Estimate yearly energy for a constant 20 W load"
   prompt="alex@tamlinux:~ $ " cwd="/home/alex" lesson="plain"
   goal="Estimate yearly energy for a constant 20 W load">
-  <tam-cmd match="python3 -c &quot;print(round(20 * 24 * 365 / 1000, 1))&quot;" goal="true">
+  <tam-cmd match="awk &#x27;BEGIN { printf &quot;%.1f kWh per year\n&quot;, 20*24*365/1000 }&#x27;" goal="true">
     <out>175.2 kWh per year</out>
   </tam-cmd>
-  <tam-init>Try: python3 -c "print(round(20 * 24 * 365 / 1000, 1))"</tam-init>
+  <tam-init>Try: awk 'BEGIN { printf "%.1f kWh per year\n", 20*24*365/1000 }'</tam-init>
   <tam-hint after="1">Multiply watts by hours, then convert watt-hours to kilowatt-hours.</tam-hint>
   <tam-hint after="2">This estimate assumes the load runs all year.</tam-hint>
   <tam-fallback>Try the command shown above (or type help).</tam-fallback>
