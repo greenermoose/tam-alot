@@ -150,11 +150,12 @@ STATE
 
 NEXT
 
-  1. Phase C2 (remaining): replace other thin expert placeholders
-     (for example programming/c-fluency.html or
-     systems/virtual-memory.html) with sourced detail, and give
-     empty Explore blocks in programming/*/index.html real
-     read-only examples. One small slice per session.
+  1. Phase C2 (remaining): expand thin expert sections with sourced
+     detail, starting with desktop/navigation/workspaces.html (one
+     sentence today; source from tam-pane's own documentation).
+     Other thin expert sections are in desktop/apps/browser.html,
+     desktop/apps/web-apps.html and desktop/commands.html. One
+     small slice per session.
   2. Phase C3-C4: fix advanced path contracts and cover the
      remaining curriculum gaps.
   3. Next scheduled audit per cadence (about ten new or

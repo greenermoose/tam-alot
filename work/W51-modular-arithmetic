@@ -52,7 +52,10 @@ FAILED
 HANDOFF
 
   First C2 slice is done; stop at the phase boundary as asked.
-  Next candidate: another thin expert placeholder, for example
-  programming/c-fluency.html or systems/virtual-memory.html, or
-  an empty Explore block in programming/*/index.html. WHATNOW
-  carries the full sequence.
+  Checked candidates: c-fluency and virtual-memory expert sections
+  are substantive; programming Explore blocks are populated tables.
+  Next candidate: desktop/navigation/workspaces.html, whose expert
+  section is a single sentence; source it from tam-pane's own
+  documentation. Other thin expert sections are in
+  desktop/apps/browser.html, desktop/apps/web-apps.html and
+  desktop/commands.html. WHATNOW carries the full sequence.
