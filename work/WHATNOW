@@ -3,7 +3,7 @@ WHATNOW
 What tam-alot is doing and what comes next. Read this first;
 revise it at the end of every session (work/README-work).
 
-Updated: 2026-12-21, with W57
+Updated: 2026-12-21, with W58
 
 STATE
 
@@ -67,6 +67,18 @@ STATE
   with read-only checks, edge cases and open questions. Removed
   the stale tam-restart-hyprsunset reference (no such command in
   source) from commands.html and the linked night-light task.
+
+  W58 (0.169.4) took the sixth C2 slice: the screenshots/
+  recording expert cluster on desktop/commands.html now
+  documents tam-capture-screenshot, tam-capture-region,
+  tam-capture-text, tam-capture-screenrecording and
+  tam-capture-edit from owning tam-twig commands, with a
+  read-only --status check, edge cases and open questions.
+  opencode drafted the section and ran out of tokens
+  before verifying or committing; Muse took over its
+  claim on Fred's instruction, verified the draft against
+  source (correcting tam-capture-text cancel behaviour),
+  and finished the slice.
 
   The remaining plan, agreed with Fred as "Everything, in
   sequence", is Phase C2 (sourced expert claims/placeholders/empty

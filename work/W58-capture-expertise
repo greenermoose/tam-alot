@@ -1,0 +1,56 @@
+W58 CAPTURE EXPERTISE
+
+Date: 2026-12-21
+AI harness: Muse Code 1.5.1 (finishing opencode draft)
+AI model: muse-ember-1.1; draft by opencode/big-pickle
+Commits: the commit adding this record
+Continues: W57
+
+GUIDANCE
+
+  Fred: "opencode ran out of tokens working on the knowledge
+  corpus in tam-alot. Investigate what it was doing, take over
+  its work claims, and finish what it started." opencode had
+  claimed the screenshots/recording cluster in
+  knowledge/desktop/commands.html (corpus 0.169.4) and left
+  the edit, version bump and roadmap row uncommitted, with
+  no W record and WHATNOW untouched.
+
+DONE
+
+  Sixth C2 slice. Verified opencode's drafted expert section
+  on screenshots and recording in knowledge/desktop/
+  commands.html against the owning tam-twig commands and
+  kept it, with one correction: tam-capture-text exits
+  quietly when the picker is cancelled, so no-selection is
+  not an error; finding no words is. The stray
+  "Test tam binary detection" line after the closing html
+  tag is removed in the same edit. Bumped corpus to
+  0.169.4 and added a roadmap row. Released opencode's
+  dead claim on Fred's instruction and claimed the same
+  paths to finish.
+
+VERIFIED
+
+  Checked against: tam-twig/src/commands/
+  tam-capture-screenshot, tam-capture-region,
+  tam-capture-text, tam-capture-screenrecording and
+  tam-capture-edit. Observed read-only state:
+  tam-capture-screenrecording --status printed nothing
+  and exited 1 with no recording active, matching the
+  page sample. PNG and OCR glossary targets exist in
+  this volume. Ran: make lint, make check-repo,
+  make check, make corpus-check (pass; 2276 pages,
+  checks passed).
+
+FAILED
+
+  Nothing. opencode stopped before verifying, writing
+  this record, revising WHATNOW or committing.
+
+HANDOFF
+
+  C2 slice done; stop at the phase boundary as WHATNOW
+  directs. Next candidate: continue C2 on remaining thin
+  desktop/commands expert clusters only if Fred asks for
+  another slice; otherwise move to C3/C4 per sequence.
