@@ -267,9 +267,29 @@ not its subject matter. Its expert section shows each part this way:
 
 A page about a Tamlinux component also needs owning source paths at a
 named commit and failures shown with their log evidence. The
-mathematical exemplar cannot show those. Until a Tamlinux-component
-exemplar exists (P08), use the sourced expert clusters on
-`desktop/commands.html` from P06 C2 as the model for those parts.
+mathematical exemplar cannot show those.
+`knowledge/desktop/navigation/workspaces.html` is the Tamlinux-component
+exemplar (W69, corpus 0.171.0, authored pending non-author review and
+Fred's acceptance). Copy its approach for those parts:
+
+- Reference: tam-pane's tag-mask table — tag numbers, masks, the
+  two-slot view, layout/focus slots and the desktop selector — each
+  row tied to the owning function in `tags.h`/`workspace.c`.
+- Mechanism: requests from bindings, window operations and shell
+  commits, set-mode mapping, and publication through
+  `ext_workspace_manager_v1`, all from tam-pane source at a named
+  commit, plus where the state lives (inside the compositor process)
+  and the read-only `tam-pane msg tags` check.
+- Quantities: predicted masks, slot counts, the parked-monitor and
+  staged-request caps, then a dated `msg tags` measurement on a named
+  host with the decode shown.
+- Failure catalog: refusals pinned in tam-pane's tag tests, lock-gated
+  commits, parked-output eviction with the journal line quoted from
+  tam-pane's monitor source, and the shared slot 0 surprise.
+
+Until W69 passes its non-author review, the sourced expert clusters
+on `desktop/commands.html` from P06 C2 remain the model for those
+parts.
 
 ## Worked examples
 

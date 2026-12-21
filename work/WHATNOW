@@ -3,7 +3,7 @@ WHATNOW
 What tam-alot is doing and what comes next. Read this first;
 revise it at the end of every session (work/README-work).
 
-Updated: 2026-12-21, with W68
+Updated: 2026-12-21, with W69
 
 STATE
 
@@ -211,13 +211,23 @@ STATE
   2026; the sentence now states dated facts citing Lu
   2026, whose published factors the reviewer multiplied
   back to N. Verdict: pass with that correction, subject
-  to Fred's acceptance. PH06 remaining: the
-  Tamlinux-component exemplar, then the slice brief.
+  to Fred's acceptance.
+
+  W69 (0.171.0) authored the Tamlinux-component exemplar: the
+  workspaces expert section rewritten to the standard around
+  tam-pane's tag-mask model at commit b2214e4 (reference table,
+  commit-gated ext-workspace publication, predicted quantities
+  against a dated msg tags measurement, failure catalog with
+  the parked-output journal line), plus the pedagogy annotated
+  map. Novice/learner unchanged. It has not passed its required
+  non-author review yet. PH06 remaining: that review, Fred's
+  acceptance of W68 and W69, then the slice brief.
 
   P06 is closed (W64). PH06 (P08) items 1-3 are
   done and the exemplar is deepened (W67). The
-  Tamlinux-component exemplar and the slice brief
-  remain. C3 is part of P21 and C4 is replaced by
+  Tamlinux-component exemplar is authored (W69) and
+  awaits its non-author review; the slice brief
+  remains. C3 is part of P21 and C4 is replaced by
   P09-P20.
 
   W48 (0.166.8) completed Phase A: corrected the authority table to the
@@ -286,11 +296,16 @@ NEXT
   1. Fred acceptance of the W68 review (or a fresh
      session's spot-check of its RSA-260 correction),
      closing the W67 exemplar as passed.
-  2. PH06 (P08): the Tamlinux-component exemplar
-     (candidate: tam-pane's tag-mask model, from
-     the W52 workspaces material), then the slice
-     brief with its reviewer checklist.
-  3. Next scheduled audit per cadence (about ten new or
+  2. Non-author review of the W69 Tamlinux-component
+     exemplar by a fresh session (different model
+     preferred, or Fred): rerun msg tags outside the
+     sandbox, the Lua decoder and lock_state, recompute
+     the numbers, check source claims at tam-pane
+     b2214e4, name reviewer and verdict. Then Fred's
+     acceptance of W69.
+  3. PH06 (P08): the slice brief with its reviewer
+     checklist.
+  4. Next scheduled audit per cadence (about ten new or
      changed pages, or monthly).
 
 WAITING FOR FRED

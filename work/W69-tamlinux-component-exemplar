@@ -1,0 +1,100 @@
+W69 TAMLINUX-COMPONENT EXEMPLAR (AUTHORED, REVIEW PENDING)
+
+Date: 2026-12-21
+AI harness: Muse Code
+AI model: muse-ember-1.1
+Reviewer machine: bosgame-tamlinux (running tam-pane 0.8.47)
+Commits: the commit adding this record
+Continues: W68
+
+GUIDANCE
+
+  Fred: "Do the next work slice to improve the knowledge corpus in
+  tam-alot." Planned (see the plan agreed in-session) as PH06's
+  next item in P08 and WHATNOW NEXT item 2: the
+  Tamlinux-component exemplar, with tam-pane's tag-mask model as
+  the named candidate. One slice: expert section only, then stop
+  for a non-author review. The slice brief is the following slice.
+
+VERDICT
+
+  Authored, not yet passed. The standard requires a named
+  non-author reviewer who reruns every command and recomputes
+  every number; this session is the author, so the exemplar
+  counts as done only after that review and Fred's acceptance
+  (with the W68 acceptance still pending alongside it).
+
+DONE
+
+  - knowledge/desktop/navigation/workspaces.html: expert section
+    rewritten to the standard (reference table, mechanism,
+    quantities, trade-offs, failure catalog, advanced usage,
+    check yourself, sources/open problems/improve it). Novice
+    and learner sections unchanged (diff starts at the expert
+    section). Corpus 0.171.0 in VERSION, knowledge/version and
+    ROADMAP, with a milestone row.
+  - docs/corpus-pedagogy.md: annotated map for the component
+    exemplar, with the C2 clusters kept as the model until W69
+    passes review.
+  - plans/P08-foundations-and-measurement.md and ROADMAP.md:
+    item recorded as authored, review and slice brief remaining.
+
+FAILED
+
+  - make check-repo failed once on two bare tam-pane source
+    paths in the new pedagogy map (they resolve against
+    tam-alot/tam-bud); reworded without backticked relative
+    paths. It then passes.
+  - tam-pane msg tags inside the agent sandbox fails to connect
+    (Operation not permitted on the compositor socket); rerun
+    outside the sandbox it succeeds. Recorded here so the
+    reviewer does not rediscover it.
+
+VERIFIED
+
+  Against tam-pane source at commit b2214e4 (HEAD when claimed):
+  include/tam-pane/tags.h and src/tags.c (masks, two-slot view,
+  refusals), src/workspace.c (selector, set-mode mapping,
+  commit path), src/client.c (visibility and its scratchpad /
+  pinned-floating exceptions, set-tags focus clearing),
+  src/bindings.c tag actions, src/ipc.c build_tags (OK/END
+  framing, no-arguments guard), src/wire/workspaces.c
+  (ext_workspace_manager_v1, stable ids DP-1:2 style, 256 staged
+  request cap), src/native_scene.c (publish_tags, commit
+  callback, locked guard), src/monitor.c (parking, cap 8, the
+  "output removed; its tags and layouts are kept" log line),
+  tests/test_tags.c (refusals pinned), UPSTREAM.md (dwm via dwl,
+  MangoWM 5ba74a95), arch/data-structures.md and protocols.md.
+
+  Measured 2026-12-21 on bosgame-tamlinux, tam-pane 0.8.47
+  running: tam-pane msg tags printed DP-1 view=2 prev_view=128,
+  DP-2 view=1 prev_view=64, HDMI-A-1 view=4 prev_view=256, each
+  occupied=view. Decoded: tags 2/8, 1/7, 3/9 — every mask a
+  single power of two, as predicted. tam-pane msg lock_state
+  printed locked=0. A rerun minutes later showed the same views
+  with focused=1 moved to HDMI-A-1, which is why the page labels
+  its capture dated.
+
+  Rerun as printed: the page's Lua one-liner, extracted from the
+  HTML with entities decoded, prints 3,5 / 1..9 / 0 exactly and
+  its asserts pass. Recomputed: 511 = nine tags, 20 & 18 = 16
+  (visible), set-mode fold of tag 7 at width 3 = bit 3 on
+  output index 0.
+
+  make lint (page and full), make check-repo and make
+  corpus-check pass (2283 pages, 31s). make preview PAGE=
+  desktop/navigation/workspaces renders the expert section
+  cleanly (7 model answers).
+
+HANDOFF
+
+  - Fresh non-author session (different model preferred, or
+    Fred): review the workspaces expert section against
+    docs/corpus-pedagogy.md. Rerun tam-pane msg tags (outside
+    the agent sandbox), the Lua decoder and lock_state; recompute
+    511, 20 & 18 and the set-mode fold; check each source claim
+    at tam-pane b2214e4; say what an expert would expect that is
+    missing. Name the reviewer and verdict in this record's
+    successor (or amend here) before PH06 closes.
+  - Fred: acceptance of W68 still pending; W69 acceptance follows
+    its review. Then the slice brief (P08 last item).
