@@ -3,7 +3,7 @@ WHATNOW
 What tam-alot is doing and what comes next. Read this first;
 revise it at the end of every session (work/README-work).
 
-Updated: 2026-12-20, with W52
+Updated: 2026-12-20, with W53
 
 STATE
 
@@ -29,6 +29,11 @@ STATE
   workspace publication, compositor-controlled changes and edge
   cases from tam-pane's own design records. The learner sample
   now reports a real desktop mode and says it is teaching data.
+
+  W53 (0.168.0), outside the C2 sequence at Fred's request, added
+  a Virtio-gpu glossary page (2D scanout, VirGL, Venus, DRM native
+  context, virtio-vga) with inbound links from the QEMU, virtual
+  machine, VFIO, VGA, hypervisor and virtualization pages.
 
   The remaining plan, agreed with Fred as "Everything, in
   sequence", is Phase C2 (sourced expert claims/placeholders/empty

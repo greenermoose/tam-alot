@@ -1,0 +1,74 @@
+W53 VIRTIO-GPU GLOSSARY PAGE
+
+Date: 2026-12-20
+AI harness: Muse Code
+AI model: muse-ember-1.1
+Commits: the commit adding this record
+Continues: W52
+
+GUIDANCE
+
+  Fred supplied the source material and asked for a glossary
+  page in tam-alot's knowledge corpus about Virtio graphics,
+  with the new knowledge linked to other related pages.
+  A plan was agreed first (named for virtio-gpu, with
+  "virtio graphics" carried in the keywords), then Fred said
+  "go".
+
+DONE
+
+  New glossary page knowledge/glossary/v/virtio-gpu.html
+  (topic glossary-virtio-gpu) beside vga, vfio and
+  virtual-machine: novice explains paravirtual in plain
+  words; learner covers the 2D scanout flow with a guest to
+  host diagram, the guest virtio_gpu DRM driver and
+  CONFIG_DRM_VIRTIO_GPU, guest-side drawing (Pixman,
+  llvmpipe), virtio-gpu-pci versus virtio-vga and the -gl
+  variants, plus one quiz; expert covers VirGL, Venus with
+  blob resources, DRM native context, the virglrenderer and
+  rutabaga_gfx backends, the not-passthrough contrast with
+  VFIO, QEMU's trusted-guests warning, and what virtio-gpu
+  would and would not prove for Tamlinux. A hub row was
+  added to knowledge/glossary/v/index.html.
+
+  Inbound links: qemu.html now links its existing virtio-gpu
+  mention; virtual-machine.html, vfio.html, vga.html and
+  hypervisor.html each gained a Learn more entry in context;
+  systems/virtualization.html gained one sentence linking
+  virtio-gpu beside its virtio-blk/virtio-net text. OpenGL,
+  Vulkan, VirGL, Venus and wayvnc stay plain text: no
+  glossary pages for them exist. No bibliography entry was
+  added and no spec document is named on the page. Corpus
+  0.168.0 in VERSION, knowledge/version and ROADMAP, with a
+  milestone row. All links stay inside tam-alot, so no
+  volume manifest row was needed.
+
+VERIFIED
+
+  Checked against: Fred's supplied material, the QEMU
+  virtio-gpu documentation (QEMU-project.gitlab.io, device
+  variants, backends, CONFIG_DRM_VIRTIO_GPU, trusted-guests
+  warning), tam-pane/arch/backend.md (DRM session, KMS
+  outputs), and the neighbouring glossary pages vga.html,
+  vfio.html and virtual-machine.html for anatomy. Confirmed
+  no virtio-gpu page exists in tam-bud's glossary, so the
+  assembler sees no duplicate path. make preview renders
+  every level cleanly (2275 pages). make lint on all eight
+  touched pages and make corpus-check pass (2275 pages
+  parsed, rendered and checked). tam explain finds the page
+  for both "virtio-gpu" and "virtio graphics".
+
+FAILED
+
+  Nothing. One broad search for existing virtio-gpu usage
+  swept in staged build copies under tamlinux/scratch and
+  was terminated once its one useful result (the qemu.html
+  mention) was in hand; no file was read from those copies
+  for content.
+
+HANDOFF
+
+  Done in one slice as planned. The agreed Phase C2
+  sequence in WHATNOW is unchanged: next candidate is
+  desktop/apps/browser.html expert content. Stop there for
+  Fred's direction.

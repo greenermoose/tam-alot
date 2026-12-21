@@ -2,7 +2,7 @@
 
 Tam-alot owns Volume 1 of the offline Tamlinux Guide.
 
-- **Current version:** `0.167.2` (branch `dev`)
+- **Current version:** `0.168.0` (branch `dev`)
 - **Progress:** Volume 1 established; C17 correction done; S1 allowlisted; S3 hybrid complete; S4 actionable tail done; M5 checker hardening done; M6 batches 1 and 2 done; all P02 milestones M1–M6 done and P02 closed (2026-12-07).
 - **Versioning:** VERSION continues the corpus version series.
 
@@ -69,6 +69,7 @@ Tam-alot owns Volume 1 of the offline Tamlinux Guide.
 | 0.167.0 | Add a real research-practice tutorial and connect it from a new path | **Done** (2026-12-20) |
 | 0.167.1 | Replace the modular-arithmetic expert placeholder with sourced residue, inverse and field content, and make its worked example real and honestly labelled | **Done** (2026-12-20) |
 | 0.167.2 | Source the workspaces expert section from tam-pane's own design records and make the desktop-mode sample honest | **Done** (2026-12-20) |
+| 0.168.0 | New Virtio-gpu glossary page (paravirtual graphics: 2D scanout, VirGL, Venus, DRM native context, virtio-vga) with links from QEMU, virtual machine, VFIO, VGA, hypervisor and virtualization pages | **Done** (2026-12-20) |
 | 0.161.1 | Add the missing learner sandbox to the AI coding agents page, clearing the last coverage warning | **Done** (2026-12-10) |
 
 ## How a milestone is done
