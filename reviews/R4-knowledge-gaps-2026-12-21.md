@@ -1,4 +1,53 @@
-# Tamlinux knowledge corpus — major gaps against its goal
+# R4: Knowledge corpus gaps against the PhD-level goal
+
+- **Date:** 2026-12-21
+- **Reviewer:** not recorded; committed by Fred in `66a2e7e` as
+  `plans/tam-alot-gaps-2026-12-21.md` and moved here unchanged below the
+  line. Checked and annotated by Claude Code (Claude Opus 5.5) the same day.
+- **Revision:** `dev` at `ed65d11`, corpus 0.169.4
+- **Scope:** Volume 1 (tam-alot `knowledge/`, 2,209 pages) only. Volume 0
+  (tam-bud, 67 pages: install, help, desktop navigation and session, and
+  10 `tamlinux/` pages) was not counted.
+
+## Summary
+
+The review's direction holds: the corpus is broad in glossary and formats,
+thin on Tamlinux itself, research method, data survival, the senses,
+accessibility and input, programming craft and operations, and has no way
+to show mastery. Its gaps became phases PH06–PH20 in `ROADMAP.md` (plans
+P07–P22). Several specific claims were wrong on checking; they are listed
+next, and the original text is kept as written.
+
+## Corrections found on checking (2026-12-21)
+
+1. **`tamlinux/install.html` exists.** It is a Volume 0 page in tam-bud,
+   with `install-blockers`, `graphics-blockers`, `no-network`,
+   `storage-stall`, `container`, `about` and `developer` beside it. The
+   Tamlinux section is about 29 pages across both volumes, not 19.
+   Gap 1 stands in substance, but much of its fix is tam-bud work.
+2. **The "not-in-tree" link targets are Volume 0 pages.** `command`,
+   `file`, `terminal`, `directory`, `tty`, `rootstock`, `scion` and `bud`
+   glossary pages all exist in tam-bud and are declared in
+   `knowledge/volume0-pages.tsv`. The combined `make corpus-check` reports
+   no broken links.
+3. **Glossary entries for rootstock, scion, bud, cultivar, host and fruit
+   all exist** (the first three in tam-bud, the rest here).
+4. **Mention counts are not reproducible as stated.** A case-insensitive
+   file count over Volume 1 gives PipeWire 23 (a glossary page exists),
+   WireGuard 18, nftables 17, eBPF 11, SANE 7, fwupd 6. The ratios that
+   matter (no dedicated teaching page) mostly still hold.
+5. **"Licensing/copyright: 0 mentions" is wrong.** 48 Volume 1 pages
+   mention copyright and a GPL-3 glossary page exists. There is still no
+   page that teaches licensing, which is the real gap.
+6. **Python is not "the workstation's automation language".** Tamlinux
+   scripts are Lua 5.5 and Tamlinux repositories carry no Python; W48
+   replaced python3 samples whose output did not match. Python is a
+   language readers meet, not one Tamlinux is built with (see P16).
+7. **The index files it cites** (`tamlinux-knowledge-index-2026-12-21.*`)
+   are in no repository, so the baseline cannot be regenerated; P08 makes
+   the measurement reproducible.
+
+---
 
 Goal (Fred, 2026-12-21): empower a reader to become a PhD-level expert about
 anything they want to know about their Tamlinux workstation.

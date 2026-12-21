@@ -1,0 +1,47 @@
+# P21 · PH19 Mastery architecture and currency
+
+**Status:** Not started (corpus `0.169.7`). Takes in P06's Phase C3
+(advanced path contracts and lenses), pending Fred.
+
+## Goal
+
+"Expert" becomes something a reader can check, and the Guide stays true
+over time.
+
+## Versions
+
+Assigned at landing. Work items:
+
+- Competency map: novice, learner and expert competencies for every
+  area, with pages mapped to them, so gaps show by construction. Starts
+  from the skills registry in tam-bud.
+- Prerequisites as data, with paths checked against them; the four paths
+  with no inbound link linked or retired.
+- Placement and assessment: an entry diagnostic per path, capstones with
+  rubrics, a teach-it-back step.
+- Currency: dated claims, a re-check schedule, `revisions.json` on every
+  page, a stale-page report.
+- Depth sweep: the next 100 substantive pages after P11.
+- Orphans: the 91 pages with no inbound link linked, merged or retired.
+
+## Acceptance
+
+- Every substantive page maps to at least one competency.
+- Every path has prerequisites, a placement entry and a capstone with a
+  rubric; no orphan paths.
+- `revisions.json` covers every page and the stale-page report runs.
+- Fewer than ten orphan pages, each with a recorded reason.
+- `make lint` and `make corpus-check` pass.
+
+## Dependencies
+
+None added. Tool changes are Lua 5.5 in tam-bud.
+
+## Risks
+
+- Assessment that rewards recall. Capstones ask for made or measured
+  work.
+
+## Open points
+
+- None yet.

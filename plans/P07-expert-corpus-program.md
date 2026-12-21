@@ -1,0 +1,99 @@
+# P07 · Program: a corpus that can make a PhD-level expert
+
+**Status:** Not started (corpus `0.169.7`). Proposed 2026-12-21; Fred has
+not yet accepted the phase order.
+
+## Goal
+
+Empower a reader to become a PhD-level expert about anything they want to
+know about their Tamlinux workstation (Fred, 2026-12-21). This plan holds
+the rules every phase P08–P22 shares; each phase has its own plan.
+
+Sources: review R4 (`reviews/R4-knowledge-gaps-2026-12-21.md`) and the
+milestone plan Fred committed in `66a2e7e`
+(`plans/tam-alot-plan-2026-12-21.md`, folded into P07–P22 and removed;
+read it with `git show 66a2e7e:plans/tam-alot-plan-2026-12-21.md`).
+
+## Baseline
+
+Volume 1 at `ed65d11` (0.169.4): 2,209 pages, about 829,000 words, 438
+substantive (non-glossary, non-bibliography) pages; median expert section
+370 words on substantive pages; 314 sandbox pages, 370 quiz pages, 91 pages
+with no inbound link, `revisions.json` covering 1,947 pages. Volume 0 (67
+pages in tam-bud) was not counted. These numbers came from an index that is
+not in any repository; P08 regenerates them reproducibly and replaces them.
+
+## Phase order
+
+| Phase | Plan | Work | Depends on |
+| --- | --- | --- | --- |
+| PH06 | P08 | Foundations and measurement | P06 C2 |
+| PH07 | P09 | Tamlinux user core | PH06 |
+| PH08 | P10 | Tamlinux builder core | PH07 |
+| PH09 | P11 | Expert-depth pilot: 50 central pages | PH06 |
+| PH10 | P12 | Research method, statistics, measurement | PH06 |
+| PH11 | P13 | Data survival | PH07 |
+| PH12 | P14 | Senses: audio, printing, scanning, cameras | PH07 |
+| PH13 | P15 | Accessibility, input methods, locale | PH07, PH12 |
+| PH14 | P16 | Programming craft | PH08 |
+| PH15 | P17 | Systems depth | PH09 |
+| PH16 | P18 | Network and security operations | PH09 |
+| PH17 | P19 | Creation and office workflows | PH12 |
+| PH18 | P20 | Foundations: mathematics, law, history, people | PH10 |
+| PH19 | P21 | Mastery architecture and currency | PH09–PH18 |
+| PH20 | P22 | Release gate for 1.0.0 | all |
+
+Phases with no dependency between them may run at the same time in
+separate claims. Tamlinux itself comes first because it is the corpus's
+reason to exist and its thinnest part; the depth pilot and research method
+run beside it because they raise every later phase.
+
+## Versions
+
+The corpus keeps its existing rule (AGENTS.md): tam-bud and tam-alot share
+one version series; new pages bump minor, fixes bump patch, set by hand in
+the same commit as the work. Phases do **not** reserve version numbers:
+other sessions take minors in the shared series at any time (0.168.0 and
+0.169.0 were such pages), so a reserved 0.170.0 would collide. A phase is
+closed at whatever version lands its last item, and the ROADMAP row
+records that version. 1.0.0 is not a number an agent sets; see P22.
+
+## Rules for every slice
+
+1. One slice, one claim. Claim only the paths the slice edits, in every
+   repository it touches; commit only those paths.
+2. A slice is 3–8 new pages or one deepened cluster. Split bigger work
+   before starting.
+3. Find the owning volume first. Install, help, desktop navigation and
+   session, and the `tamlinux/` index live in tam-bud; that is tam-bud
+   work with its own claim.
+4. Start from `docs/templates/` and follow `docs/corpus-authoring.md`,
+   `docs/corpus-style.md` and `docs/corpus-pedagogy.md`. Declare only the
+   levels a page needs; do not pad.
+5. Source Tamlinux claims from the owning component at a named commit, as
+   C2 did. Date or cite any claim that can rot (versions, defaults,
+   support status), preferring specifications, RFCs, man pages and papers.
+6. Teaching examples run as shown and print what the page says, in shell
+   or Lua 5.5. Label invented data as invented.
+7. Define every new term: link an existing glossary page or add one. The
+   glossary grows only for terms the new material uses.
+8. Before committing: `make lint` and `make corpus-check` here; a version
+   bump; a `work/` record; AI trailers per `AI-BLAME.md`.
+9. A second agent or Fred reviews each slice against its phase's
+   acceptance list; a phase closes when Fred accepts it.
+
+## What this program does not do
+
+- No glossary bulk; breadth is not the bottleneck.
+- No rewrite of the strong clusters (typography, image formats, email,
+  texting, media sanitization, databases, cryptography theory) except
+  where the depth work reaches them.
+- No calendar dates; phases are ordered and closed by their acceptance
+  lists.
+- Word-count targets are indicators a reviewer reads, never the test.
+
+## Open points
+
+- Fred to accept or change the phase order, and whether P06's C3 and C4
+  move into this program.
+- What 1.0.0 means for a version series shared with tam-bud (P22).

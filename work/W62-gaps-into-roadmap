@@ -1,0 +1,51 @@
+W62 GAPS REVIEW INTO ROADMAP AND PLANS
+
+Date: 2026-12-21
+AI harness: Claude Code 2.1.353
+AI model: claude-opus-5-5
+Commits: the commit adding this record
+Continues: W61
+
+GUIDANCE
+
+  Fred: "Review the gaps and plan documents that were prepared today
+  for tam-alot. Consider them carefully, then update the ROADMAP and
+  plans for tam-alot. Decide what to do with these two documents
+  after you're done."
+
+DONE
+
+  Checked the gaps document against both volumes. Its direction holds,
+  but it counted Volume 1 only: tamlinux/install.html and its blocker
+  pages exist in tam-bud; the "not-in-tree" link targets are declared
+  Volume 0 glossary pages; the rootstock/scion/bud/cultivar/host/fruit
+  glossary entries all exist; copyright is named on 48 pages (no page
+  teaches licensing); Python is not Tamlinux's automation language;
+  several mention counts do not reproduce; the cited index files are in
+  no repository.
+
+  Changed the milestone plan where it conflicted with the repository:
+  no reserved minor versions (the series is shared with tam-bud and
+  other sessions take minors), gates are make lint and make
+  corpus-check here, Volume 0 work is tam-bud work, word counts are
+  indicators not gates, 1.0.0 needs Fred's Release.
+
+  The gaps document is now review R4, unchanged below a header that
+  lists the corrections. The plan document is folded into P07 (program
+  rules, phase order) and P08-P22 (one plan per phase) and removed; it
+  stays readable at 66a2e7e. The plan agreed in W48 (Phases A-D) is
+  written down as P06. ROADMAP moves the post-P02 rows out of the
+  closed PH03 into PH04 (additions, no plan) and PH05 (P06), in
+  version order, and lists PH06-PH20. docs/curriculum-gaps.md points
+  at R4 and P07 and names the C17 path correctly. No page or version
+  changed.
+
+FAILED
+
+  Nothing.
+
+HANDOFF
+
+  Fred to accept or change the phase order in P07 and the open points
+  in P06, P13, P16 and P22. The next slice is still C2's Input devices
+  cluster.

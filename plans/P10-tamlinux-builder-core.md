@@ -1,0 +1,49 @@
+# P10 · PH08 Tamlinux builder core
+
+**Status:** Not started (corpus `0.169.7`).
+
+## Goal
+
+A reader can build, extend and debug Tamlinux itself.
+
+## Versions
+
+Assigned at landing. Work items, each checked against its repository at a
+named commit:
+
+- **tam-pane architecture.** Protocols implemented and planned, surface
+  and tag internals, input and output paths, failure modes.
+- **Ta (tam-atom) toolkit.** Widget model, layout, rendering, text,
+  accessibility hooks, and one complete example application.
+- **tam-last terminal.** Architecture, keys, configuration, control
+  surface. This creates the topic (no page names it today).
+- **Lua scripting surface.** Lua 5.5 written to run unchanged on 5.4
+  where the module standard says so, the API, errors and sandboxing.
+- **Plugin API.** Beyond the dock-widget page: lifecycle, permissions,
+  versions, publishing, and one plugin built end to end.
+- **Building and debugging Tamlinux.** Grow, `make` and `make install`,
+  the Develop loop, logs, diagnosis, and a patch that gets accepted.
+
+## Acceptance
+
+- Pages for tam-pane, Ta, tam-last, the Lua surface and the plugin API
+  meet the P08 depth standard.
+- Every named API or configuration surface matches the code at the named
+  commit; differences are fixed in the code or the page.
+- The example application and the example plugin build by following the
+  page.
+- `make lint` and `make corpus-check` pass.
+
+## Dependencies
+
+None added.
+
+## Risks
+
+- Fast-moving components (tam-pane, tam-atom). Pin each page to a commit
+  and say so on the page.
+
+## Open points
+
+- Whether component pages live here or in each component's own repo
+  with the Guide linking to them.

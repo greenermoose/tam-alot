@@ -3,7 +3,8 @@
 Tam-alot owns Volume 1 of the offline Tamlinux Guide.
 
 - **Current version:** `0.169.7` (branch `dev`)
-- **Progress:** Volume 1 established; C17 correction done; S1 allowlisted; S3 hybrid complete; S4 actionable tail done; M5 checker hardening done; M6 batches 1 and 2 done; all P02 milestones M1–M6 done and P02 closed (2026-12-07).
+- **Progress:** PH01–PH04 done. PH05 (P06, corpus reliability) is in progress: Phases A, B and C1 done, C2 has the Input devices cluster left. PH06–PH20 (P07–P22) are proposed from review R4 (2026-12-21) and await Fred's acceptance of the order.
+- **Goal (Fred, 2026-12-21):** empower a reader to become a PhD-level expert about anything they want to know about their Tamlinux workstation.
 - **Versioning:** VERSION continues the corpus version series.
 
 ## Phase summary
@@ -13,6 +14,9 @@ Tam-alot owns Volume 1 of the offline Tamlinux Guide.
 | PH01 | 0.151.0 | Establish Volume 1 | [P01-volume-one.md](plans/P01-volume-one.md) | **Done** |
 | PH02 | 0.149.x–0.150.x | Complete tutorial pages | (this phase) | **Done** |
 | PH03 | 0.152.x–0.157.x | Improve Volume 1 quality and coverage | [P02-volume-one-improvement.md](plans/P02-volume-one-improvement.md) | **Done** |
+| PH04 | 0.158.0–0.166.7 | Additions after P02 | (none) | **Done** |
+| PH05 | 0.166.8– | Corpus reliability and sourced depth | [P06-corpus-reliability.md](plans/P06-corpus-reliability.md) | In progress |
+| PH06–PH20 | assigned at landing | Program to the PhD-level goal | [P07-expert-corpus-program.md](plans/P07-expert-corpus-program.md) and P08–P22 | Proposed |
 
 ## Phases and milestones
 
@@ -54,16 +58,29 @@ Tam-alot owns Volume 1 of the offline Tamlinux Guide.
 | 0.152.5 | Wordsmithed the tam-atom glossary page | **Done** (2026-12-06) |
 | 0.152.6 | Allowlist JPEG 2000 and JPEG XL as format names; all 7 remaining bare titles allowlisted | **Done** (2026-12-07) |
 | 0.157.2 | W34 F1: cite ISO 14496-12 and ISO 23008-12 on the BMFF glossary page; Sources list extended | **Done** (2026-12-07) |
+
+### Phase PH04: Additions after P02 (0.158.0–0.166.7)
+
+Pages and fixes that landed between plans; no phase plan.
+
+| Version | Milestone | Status |
+| --- | --- | --- |
 | 0.158.0 | New Profile-Guided Optimization glossary page; links from compiler, GCC and toolchains; Writing optimized code section on toolchains | **Done** (2026-12-07) |
 | 0.159.0 | New RTL, UB, LTO, GIMPLE and SIMPLE glossary pages with links; first-mention checks split into a daily short list plus a review-only extended list (`make lint-review`) | **Done** (2026-12-07) |
 | 0.159.1 | Compositor sweep: 30 Volume 1 pages now name tam-pane, not Hyprland, as the Tamlinux Wayland compositor; UWSM marked retired; `tam-pane msg` replaces `hyprctl` in Tamlinux lessons | **Done** (2026-12-07) |
 | 0.160.0 | New GLES2 (OpenGL ES 2.0) glossary page with Khronos specification source; links from EGL and tam-pane | **Done** (2026-12-07) |
 | 0.161.0 | New Mesa explanation page on how the open-source graphics driver collection turns APIs into GPU commands, compared with vendor, Windows, macOS and FreeBSD stacks; links from GPU architecture, RADV, ANV, NVK, DRM, GBM and EGL; bibliography entry | **Done** (2026-12-10) |
+| 0.161.1 | Add the missing learner sandbox to the AI coding agents page, clearing the last coverage warning | **Done** (2026-12-10) |
 | 0.161.2 | Retire bundle recovery instructions | **Done** (2026-12-14) |
 | 0.166.4 | Port the corpus tools and tests from LuaJIT to Lua 5.5 (Plan 73) | **Done** (2026-12-18) |
 | 0.166.5 | Fix small consistency and sourcing issues (example account, stale level terms, neutral example, unsourced intent claims) | **Done** (2026-12-19) |
 | 0.166.6 | Make matter-and-energy a true zero-prerequisite on-ramp for the atoms-to-bits path | **Done** (2026-12-19) |
 | 0.166.7 | Fix path skill metadata mismatches for build-and-contribute and c17-systems | **Done** (2026-12-19) |
+
+### Phase PH05: Corpus reliability and sourced depth (0.166.8–) — [P06-corpus-reliability.md](plans/P06-corpus-reliability.md)
+
+| Version | Milestone | Status |
+| --- | --- | --- |
 | 0.166.8 | Correct stale source authority, retired desktop wording, skills-map links and teaching samples | **Done** (2026-12-19) |
 | 0.166.9 | Sync hardened lint and fix surfaced wording, attr, and empty Explore defects | **Done** (2026-12-20) |
 | 0.167.0 | Add a real research-practice tutorial and connect it from a new path | **Done** (2026-12-20) |
@@ -75,10 +92,39 @@ Tam-alot owns Volume 1 of the offline Tamlinux Guide.
 | 0.169.2 | Source the web-apps expert section from the owning tam-stem commands: install/remove launcher flow, icon and Exec handling, tam-launch-webapp resolution and focus wrapper; make learner samples honest | **Done** (2026-12-21) |
 | 0.169.3 | Source the session-control/notification cluster on the desktop commands page (notification send/silencing, clipboard shell, lock, idle, nightlight) from owning commands; remove stale tam-restart-hyprsunset reference and fix the linked night-light task row | **Done** (2026-12-21) |
 | 0.169.4 | Source the screenshots/recording expert cluster on the desktop commands page from owning tam-twig capture commands; remove the stray marker after the closing HTML tag | **Done** (2026-12-21) |
-| 0.161.1 | Add the missing learner sandbox to the AI coding agents page, clearing the last coverage warning | **Done** (2026-12-10) |
 | 0.169.5 | Source the Sound expert cluster on the desktop commands page from owning tam-stem audio commands (volume and mute-toggle debounce, sink resolution through DSP sinks, output switching, microphone mute, audio restart and USB recovery); label the Sound sandbox output as fixed teaching data | **Done** (2026-12-21) |
 | 0.169.6 | Source the Bluetooth expert cluster on the desktop commands page from owning tam-stem commands (rfkill-persisted power state, device pair/connect/forget semantics, radio-block recovery); correct the tam-restart-bluetooth rows on the commands and Bluetooth task pages, which described a service restart the command does not perform | **Done** (2026-12-21) |
 | 0.169.7 | Source the Displays and text size expert cluster on the desktop commands page from owning tam-stem commands (focused-monitor backend routing: brightnessctl, DDC and Apple helpers; DPMS off/on; read-only captures; text-size lockstep across shell, GTK and terminals with snapshot restore); label the Displays sandbox output as fixed teaching data | **Done** (2026-12-21) |
+| next | Phase C2: source the Input devices cluster of desktop/commands.html, closing C2 and P06 | Not started |
+
+### Phases PH06–PH20: Program to the PhD-level goal — [P07-expert-corpus-program.md](plans/P07-expert-corpus-program.md)
+
+Proposed 2026-12-21 from review R4; Fred has not yet accepted the order.
+Versions are assigned when work lands, under the shared-series rule
+(P07, Versions); no number is reserved. Dependencies are in P07.
+
+| Phase | Goal | Plan | Status |
+| --- | --- | --- | --- |
+| PH06 | Foundations and measurement: metrics from the build, checked cross-volume links, expert-depth standard | [P08](plans/P08-foundations-and-measurement.md) | Not started |
+| PH07 | Tamlinux user core: install, tags and monitor sets, keybinding and command reference, upgrade and rollback | [P09](plans/P09-tamlinux-user-core.md) | Not started |
+| PH08 | Tamlinux builder core: tam-pane, Ta, tam-last, Lua surface, plugin API, building Tamlinux | [P10](plans/P10-tamlinux-builder-core.md) | Not started |
+| PH09 | Expert-depth pilot on 50 central pages | [P11](plans/P11-expert-depth-pilot.md) | Not started |
+| PH10 | Research method, statistics and measurement | [P12](plans/P12-research-method.md) | Not started |
+| PH11 | Data survival: backup, restore drills, sync, secrets and accounts | [P13](plans/P13-data-survival.md) | Not started |
+| PH12 | Senses: audio, printing, scanning, cameras | [P14](plans/P14-senses-audio-print-scan.md) | Not started |
+| PH13 | Accessibility, input methods and locale | [P15](plans/P15-accessibility-input-locale.md) | Not started |
+| PH14 | Programming craft: Git, debugging, build systems, packaging, IPC, testing | [P16](plans/P16-programming-craft.md) | Not started |
+| PH15 | Systems depth: kernel, filesystems, systemd, boot trust, power, tracing | [P17](plans/P17-systems-depth.md) | Not started |
+| PH16 | Network and security operations | [P18](plans/P18-network-security-operations.md) | Not started |
+| PH17 | Creation and office workflows | [P19](plans/P19-creation-and-office.md) | Not started |
+| PH18 | Foundations: mathematics, law, history, people | [P20](plans/P20-foundations-math-law-history.md) | Not started |
+| PH19 | Mastery architecture and currency (takes in P06 C3) | [P21](plans/P21-mastery-and-currency.md) | Not started |
+| PH20 | Release gate for 1.0.0, on Fred's Release | [P22](plans/P22-release-gate.md) | Not started |
+
+Supporting plans, all done: [P03](plans/P03-refactor-dev-lua.md) (dev.lua
+refactor), [P04](plans/P04-makefile-and-scripts-cleanup.md) (Makefile and
+scripts), [P05](plans/P05-validation-relaxation-next-steps.md) (validation
+relaxation).
 
 ## How a milestone is done
 
