@@ -3,7 +3,7 @@ WHATNOW
 What tam-alot is doing and what comes next. Read this first;
 revise it at the end of every session (work/README-work).
 
-Updated: 2026-12-21, with W60
+Updated: 2026-12-21, with W61
 
 STATE
 
@@ -99,6 +99,20 @@ STATE
   desktop/tasks/bluetooth.html were corrected from
   "Restart the Bluetooth service".
 
+  W61 (0.169.7) took the ninth C2 slice: the Displays and
+  text size expert cluster on desktop/commands.html now
+  documents tam-brightness-display (focused-monitor
+  backend routing over brightnessctl, DDC and the Apple
+  helper, the no-argument percentage print, the +5%
+  one-percent rule near the bottom, the lock that drops
+  overlapping steps, and DPMS off/on) and
+  tam-display-text-size (one 9-20 px number across shell,
+  GTK and terminal settings, snapshotted and restored on
+  failure) from owning tam-stem commands, with read-only
+  checks, edge cases and open questions. The Displays
+  sandbox output is labelled fixed teaching data. No
+  learner row disagreed with the source.
+
   The remaining plan, agreed with Fred as "Everything, in
   sequence", is Phase C2 (sourced expert claims/placeholders/empty
   Explore blocks), C3 (advanced path contracts/lenses), C4 (remaining
@@ -169,10 +183,10 @@ STATE
 NEXT
 
   1. Phase C2 (remaining): expand thin expert sections with sourced
-     detail in the remaining clusters of desktop/commands.html
-     (Displays and text size, Input devices), in page
-     order, or the next thin page. One small slice per session;
-     source claims from the owning component's own documentation.
+     detail in the remaining cluster of desktop/commands.html
+     (Input devices), in page order, or the next thin page.
+     One small slice per session; source claims from the
+     owning component's own documentation.
   2. Phase C3-C4: fix advanced path contracts and cover the
      remaining curriculum gaps.
   3. Next scheduled audit per cadence (about ten new or

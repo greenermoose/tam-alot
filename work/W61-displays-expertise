@@ -1,0 +1,76 @@
+W61 DISPLAYS AND TEXT SIZE EXPERTISE
+
+Date: 2026-12-21
+AI harness: Muse Code
+AI model: muse-ember-1.1
+Commits: the version commit adding the page edits, and the
+commit adding this record
+Continues: W60
+
+GUIDANCE
+
+  Fred: "Do the next work slice to improve the knowledge
+  corpus in tam-alot." A plan was presented (Displays and
+  text size cluster next by page order, one slice, source
+  only from the owning tam-stem commands, read-only checks
+  only, no push without Fred's word) and Fred replied:
+  "go".
+
+DONE
+
+  Ninth C2 slice. Sourced the Displays and text size expert
+  cluster in knowledge/desktop/commands.html from the
+  owning tam-stem commands: focused-monitor resolution and
+  backend routing (brightnessctl for built-in panels, DDC
+  over ddcutil VCP 0x10 for external monitors, the native
+  Apple helper through pkexec), the no-argument percentage
+  print, relative and absolute steps with the +5% / 5%-
+  one-percent rule near the bottom, the non-blocking lock
+  that silently drops overlapping steps, DPMS off/on, and
+  text size as one 9-20 px number driving the shell base
+  size, the quantized GTK factor and the terminal font,
+  snapshotted through tam-settings-preserve and restored
+  on failure. Labelled the Displays sandbox output as
+  fixed teaching data. Bumped the corpus to 0.169.7 with a
+  roadmap row. No page text disagreed with the source, so
+  no learner row was corrected.
+
+VERIFIED
+
+  Checked against: tam-stem/src/commands/
+  tam-brightness-display/tam-brightness-display,
+  tam-stem/src/commands/tam-brightness-display-ddc/
+  tam-brightness-display-ddc, tam-stem/src/commands/
+  tam-brightness-display-apple/tam-brightness-display-
+  apple, tam-stem/src/commands/tam-display-text-size/
+  tam-display-text-size, tam-stem/src/commands/
+  tam-hw-display/tam-hw-display, tam-twig/src/commands/
+  tam-monitor-focused/tam-monitor-focused, tam-twig/src/
+  commands/tam-monitor-focused-apple/tam-monitor-focused-
+  apple, tam-twig/src/commands/tam-osd/tam-osd. Observed
+  read-only state on bosgame-tamlinux:
+  tam-display-text-size printed 12 px, factor 1.0 and 9 pt
+  with exit 0; tam-monitor-focused printed HDMI-A-1 and
+  tam-brightness-display printed nothing and exited 1,
+  the external monitor not answering over DDC. Glossary
+  targets Backlight, DDC and DPMS exist in this volume.
+  Ran: make lint (edited page, then full corpus), make
+  check-repo, make check, make corpus-check (pass; 2276
+  pages, checks passed). No state-changing brightness or
+  text-size command was run.
+
+FAILED
+
+  The first brightness observation inside the sandbox
+  printed nothing and exited 1. Re-run outside the
+  sandbox it still exited 1, now for the recorded reason:
+  the focused external monitor did not answer the DDC
+  brightness query. The page samples the exit honestly
+  rather than a percentage from another machine.
+
+HANDOFF
+
+  C2 slice done; stop at the phase boundary as WHATNOW
+  directs. Next candidate in page order: the Input
+  devices expert cluster on desktop/commands.html, if
+  Fred asks; otherwise C3/C4 per sequence.
