@@ -1,0 +1,210 @@
+W74 TAGS, WORKSPACES AND MONITOR SETS (P09 / PH07 SECOND SLICE)
+
+Date: 2026-12-21
+AI harness: Muse Code
+AI model: muse-ember-1.1
+Commits: the commits adding this record
+Continues: W73
+
+SLICE HEADER (docs/corpus-slice-brief.md)
+
+- Goal: a reader can switch a whole set of tags across
+  every monitor at once, move one window between tags,
+  and tell a monitor-set switch from a single-screen
+  switch and from the desktop-mode helper's styles.
+- Plan item: plans/P09-tamlinux-user-core.md, "Tags,
+  workspaces and monitor sets" (PH07 second item, in
+  P09 order Fred accepted 2026-12-21; WHATNOW NEXT
+  item 2 and the W73 handoff name it next).
+- Claim: tam-alot scopes
+  knowledge/desktop/navigation/workspaces.html,
+  knowledge/volume0-pages.tsv, VERSION,
+  knowledge/version, ROADMAP.md,
+  plans/P09-tamlinux-user-core.md, work/W74-monitor-sets,
+  work/WHATNOW; tam-bud scopes knowledge/version,
+  ROADMAP.md, knowledge/volume1-pages.tsv (only if a
+  manifest row changes).
+- Owning volume: Volume 1 (tam-alot) for
+  workspaces.html, the only page deepened here. Its
+  parent hub and the Meta key page stay in tam-bud and
+  are not edited unless a new cross-volume link needs
+  a manifest row.
+- Pages: knowledge/desktop/navigation/workspaces.html
+  only: novice gains the screen-set idea, learner
+  gains a whole-set worked example and honest sandbox,
+  expert gains measured monitor-set readings and one
+  failure-catalog entry. One deepened cluster, no new
+  page (the brief's 3-8 pages or one cluster).
+- Acceptance items: P09 Acceptance for this item
+  (every linking page resolves; make lint and make
+  corpus-check pass in both volumes; no Tamlinux
+  concept named lacks a page). Fred's acceptance of
+  W68 and W71 still closes PH06 and is not presumed
+  here; it does not block this item.
+- Templates: the page already exists as a
+  novice/learner/expert ladder modelled on
+  docs/templates/ladder.html (W69/W71 exemplar);
+  levels stay exactly novice, learner, expert.
+- Sources: tam-pane at b2214e4 (still HEAD when
+  claimed): src/workspace.c (selector, set_tags,
+  tp_desktop_count, tp_desktop_cycle, default set
+  mode), src/bindings.c (TP_ACT_TAG_VIEW, TAG_MOVE,
+  TAG_BACK actions), src/ipc.c (build_desktop,
+  build_tags, desktop cycle), include/tam-pane/
+  workspace.h. Installed tam-desktop-mode helper
+  0.5.1 (/usr/lib/tamlinux/current/share/tamlinux/
+  workspaces/tam-desktop-mode, read directly: its
+  tamlinux/mac/windows styles are a separate layer,
+  and outside the windows style it puts tam-pane
+  into independent mode) and its status output.
+  Live measured readings below.
+- Links: hrefs root-relative, no cross-page
+  fragments. Any new cross-volume link gets a
+  neutral-keep row here in volume0-pages.tsv (or in
+  tam-bud's volume1-pages.tsv for the reverse).
+- Terms: workspace links the existing glossary page.
+  Compositor "tag" is not linked to glossary/t/tag
+  (that entry is the image-metadata sense); the page
+  defines its own sense in plain words. No new
+  glossary page in this slice.
+- Version: shared series, re-read at commit time;
+  expected minor step above 0.172.1 for a deepened
+  cluster (W73 precedent).
+
+AUTHOR CHECKS
+
+Expert standard (docs/corpus-pedagogy.md, "Expert (3)"):
+
+- [x] Reference: desktop reply fields decoded in
+  the Quantities measured paragraph; selection
+  counts floor(9/width) with the measured width 3.
+- [x] Mechanism: selector modes at b2214e4 were
+  already in the W69 section; the helper layer and
+  its independent-mode placement are the addition.
+- [x] Quantities: measured desktop reading dated
+  2026-12-21 on bosgame-tamlinux (below); the
+  msg tags reading stands from W69/W71.
+- [x] Trade-offs: W69 section stands; new paragraph
+  names the helper layer against compositor sets.
+- [x] Failure catalog: helper-mode entry added with
+  the S-versus-O distinguishing check.
+- [x] Advanced usage: decoder rerun unchanged;
+  desktop reading is the new reference example.
+- [x] Check yourself: learner quiz gains the
+  whole-set prediction question.
+- [x] Close: helper source named in the page's
+  Sources paragraph where its claims are made.
+
+Honesty rules:
+
+- [x] Every number and command checked as printed,
+  run outside the sandbox (Wayland socket).
+- [x] Sandbox output labelled fixed teaching data;
+  measured blocks labelled measured with host/date.
+- [x] No Python anywhere in this slice.
+
+Northstar checks:
+
+- [x] Kind/levels fit: how-to ladder, unchanged.
+- [x] Keywords gain monitor set, screen set, set
+  mode; the prose carries the same words.
+- [x] Status words: measured claims dated; no
+  literal Meta+N chord is claimed anywhere.
+- [x] Link, not restate: no generic recipe added;
+  Tamlinux set mode is written in full.
+- [x] Warnings before guarded steps in Try it: the
+  one-screen and mode-letter guard opens Try it.
+- [x] Retiring pages: not applicable.
+
+DONE
+
+  - knowledge/desktop/navigation/workspaces.html:
+    novice gains a "Switching every screen at
+    once" section plus Tag and Monitor set words;
+    learner Goal widened, sandbox now reads
+    tam-pane msg desktop instead of the conflated
+    tam-desktop-mode sample, Try it gains the
+    whole-set switch with its guard first, two new
+    failure branches and one quiz question; expert
+    gains the measured msg desktop reading, the
+    helper-layer trade-off paragraph and failure
+    entry, and the helper in Sources. Novice and
+    learner wording from W52/W69 otherwise stands.
+  - Corpus 0.173.0 in tam-alot VERSION and
+    knowledge/version, tam-bud knowledge/version,
+    and both ROADMAPs with milestone rows; P09
+    status updated. Re-read at commit time: all
+    three version files still 0.172.1, so the
+    minor step sits above the shared head.
+  - No new cross-volume links, so neither manifest
+    changed; the tam-bud claim is held only for
+    its version file and ROADMAP row.
+
+FAILED
+
+  Nothing failed in the checks. Two honest gaps:
+  (1) no checkout source for the installed
+  tam-desktop-mode helper was found in tam-stem,
+  tam-bud or tamlinux (its W24 record is old);
+  the slice read the installed helper 0.5.1
+  directly and says so on the page. A reviewer
+  with the owning checkout should confirm the
+  independent-mode claim against source.
+  (2) There is no compositor-tag glossary entry;
+  glossary/t/tag is the image-metadata sense.
+  The page defines its own sense and says so.
+  A glossary page for the compositor tag is a
+  candidate for a later slice, not this one.
+
+VERIFIED
+
+  tam-alot: make lint (page and full) clean;
+  make corpus-check passed (2283 pages);
+  make preview PAGE=desktop/navigation/workspaces
+  renders all levels cleanly. tam-bud: make
+  corpus-check TAM_ALOT_SRC=../tam-alot passed
+  (2283 pages, manifests passed).
+  Run outside the sandbox on 2026-12-21 on
+  bosgame-tamlinux: tam-pane msg version printed
+  version=0.8.47; msg desktop printed exactly
+  desktop S 3 3 7 0 with output lines DP-2 1,
+  DP-1 1, HDMI-A-1 1 (window lines follow, as the
+  page says); msg tags matched the W69 block;
+  msg binds lists number-key tag views 1-9,
+  Meta+Shift moves, Meta+Ctrl+Shift toggles and
+  Meta+Tab tag back, and no desktop-cycle bind;
+  tam-desktop-mode status printed windows; the
+  Lua decoder printed 3,5 / 1..9 / 0 with asserts.
+  Recomputed: floor(9/3)=3 selections; occupied
+  7 = 1+2+4 from the window tags 2,1,4,2 in the
+  same reply; selection 1 maps to views 1,2,4 by
+  output index.
+  Checked against: tam-pane src/workspace.c,
+  src/bindings.c, src/ipc.c (build_desktop,
+  build_tags), include/tam-pane/workspace.h at
+  b2214e4; installed tam-desktop-mode 0.5.1
+  (VALID_MODES, tam_pane_desktop_mode,
+  ensure_tam_pane_independent); live msg version,
+  desktop, tags, binds and helper status.
+
+HANDOFF
+
+  - Fresh non-author session (different model
+    preferred, or Fred): review against
+    docs/corpus-slice-brief.md. Rerun msg desktop,
+    msg tags, msg binds and the decoder outside
+    the sandbox; recompute the desktop fields;
+    confirm the helper claim against its owning
+    checkout if one can be found. Name the
+    reviewer and verdict below before P09 item
+    2 counts as done.
+  - Fred: acceptance of W68 and W71 still closes
+    PH06; W74 acceptance follows its review.
+  - Next: PH07 next item (keybindings and
+    configuration reference), briefed likewise.
+  - Corpus 0.173.0 on dev in both repos; not
+    pushed, per WHATNOW's watch-out.
+
+REVIEWER BLOCK
+
+- Reviewer: pending (fresh non-author session).

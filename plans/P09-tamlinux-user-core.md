@@ -1,6 +1,6 @@
 # P09 · PH07 Tamlinux user core
 
-**Status:** In progress. Install, deepened landed at corpus `0.172.0` (W73) and passed non-author review with corrections at `0.172.1`; subject to Fred's acceptance. Remaining items below are not started.
+**Status:** In progress. Install, deepened landed at corpus `0.172.0` (W73) and passed non-author review with corrections at `0.172.1`; subject to Fred's acceptance. Tags, workspaces and monitor sets authored at corpus `0.173.0` (W74), non-author review pending. Remaining items below are not started.
 
 ## Goal
 
@@ -20,8 +20,15 @@ Assigned at landing. Work items, each sourced from the owning repository:
   blocker pages link back to its verification and recovery sections.
 - **Tags, workspaces and monitor sets.** The tag model, applied tags,
   window sets and whole-set switching across monitors (Meta+N selects a
-  monitor set, not a workspace number), with worked examples. Builds on
-  the W52 workspaces section.
+  monitor set, not a workspace number — Meta plus a number, in set mode),
+  with worked examples. Builds on the W52 workspaces section.
+  **Authored at 0.173.0 (W74), review pending:** the workspaces page
+  novice section teaches monitor sets, the learner section gains a
+  whole-set worked example and guarded Try it with a measured
+  `msg desktop` sandbox sample, and the expert section gains the
+  measured desktop reading and the desktop-mode helper layer. No literal
+  Meta+N chord exists; on the measured host `msg binds` lists no
+  desktop-cycle binding, only number-key tag views and Meta+Tab back.
 - **Keybindings and configuration reference.** Generated or checked
   against each component's `keys/keybindings.md` and shipped defaults;
   file locations, overrides, reset.
