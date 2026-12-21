@@ -2,7 +2,7 @@
 
 Tam-alot owns Volume 1 of the offline Tamlinux Guide.
 
-- **Current version:** `0.169.5` (branch `dev`)
+- **Current version:** `0.169.6` (branch `dev`)
 - **Progress:** Volume 1 established; C17 correction done; S1 allowlisted; S3 hybrid complete; S4 actionable tail done; M5 checker hardening done; M6 batches 1 and 2 done; all P02 milestones M1–M6 done and P02 closed (2026-12-07).
 - **Versioning:** VERSION continues the corpus version series.
 
@@ -77,6 +77,7 @@ Tam-alot owns Volume 1 of the offline Tamlinux Guide.
 | 0.169.4 | Source the screenshots/recording expert cluster on the desktop commands page from owning tam-twig capture commands; remove the stray marker after the closing HTML tag | **Done** (2026-12-21) |
 | 0.161.1 | Add the missing learner sandbox to the AI coding agents page, clearing the last coverage warning | **Done** (2026-12-10) |
 | 0.169.5 | Source the Sound expert cluster on the desktop commands page from owning tam-stem audio commands (volume and mute-toggle debounce, sink resolution through DSP sinks, output switching, microphone mute, audio restart and USB recovery); label the Sound sandbox output as fixed teaching data | **Done** (2026-12-21) |
+| 0.169.6 | Source the Bluetooth expert cluster on the desktop commands page from owning tam-stem commands (rfkill-persisted power state, device pair/connect/forget semantics, radio-block recovery); correct the tam-restart-bluetooth rows on the commands and Bluetooth task pages, which described a service restart the command does not perform | **Done** (2026-12-21) |
 
 ## How a milestone is done
 
