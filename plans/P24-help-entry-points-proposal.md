@@ -53,8 +53,8 @@ Assigned at landing, if accepted. Work items:
 
 ## Set aside, with reasons
 
-- Vale for prose lint: it would add a new non-Lua tool beside `make
-  lint`. Grow the Lua linter instead.
+- Vale for prose lint. Decided by Fred, 2026-12-21: new style rules go
+  in the existing Lua linter; no new tools or dependencies (P07).
 - Microsoft's style guide as the base voice: `docs/corpus-style.md` is
   approved and changes only on Fred's word. It already names Microsoft
   and Google as inputs to read.

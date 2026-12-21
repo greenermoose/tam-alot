@@ -88,8 +88,10 @@ FAILED
 
 DECISIONS
 
-  None by Fred yet. P24 and the P09 first-week audience are open
-  points for him.
+  Fred, 2026-12-21, after asking what Vale is: "New style rules should
+  go in the existing Lua linter. No new tools or dependencies."
+  Recorded in P07 Decisions and P24. P24 and the P09 first-week
+  audience remain open points for him.
 
 HANDOFF
 

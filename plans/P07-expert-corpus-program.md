@@ -132,6 +132,9 @@ records that version. 1.0.0 is not a number an agent sets; see P22.
   together (P22).
 - Decided by Fred, 2026-12-21: P23 (hardware depth) is accepted as PH21,
   after PH09, beside PH15, and before PH19 and PH20.
+- Decided by Fred, 2026-12-21: new style rules go in the existing Lua
+  linter (rule data in tam-bud, synced here with `make lint-sync`). No
+  new tools or dependencies, so no Vale.
 
 ## Open points
 
