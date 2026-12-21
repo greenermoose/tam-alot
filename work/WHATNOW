@@ -117,7 +117,9 @@ STATE
   roadmap: the gaps document is review R4 (with corrections), the
   W48 plan is written down as P06, and the program to Fred's
   PhD-level goal is P07 with one plan per phase in P08-P22
-  (ROADMAP PH06-PH20). Proposed; Fred has not accepted the order.
+  (ROADMAP PH06-PH20). Fred accepted the order and settled the
+  open points the same day (see the Decisions in P06, P07, P13,
+  P16 and P22).
 
   The remaining plan, agreed with Fred as "Everything, in
   sequence", is Phase C2 (sourced expert claims/placeholders/empty
@@ -193,16 +195,13 @@ NEXT
      (Input devices), in page order, or the next thin page.
      One small slice per session; source claims from the
      owning component's own documentation.
-  2. At the P06 boundary, ask Fred to accept the P07 phase order
-     and the moves of C3 into P21 and C4 into P09-P20. Then start
-     PH06 (P08, foundations and measurement).
+  2. When C2 is done, P06 closes on Fred's acceptance; then start
+     PH06 (P08, foundations and measurement). C3 is now part of
+     P21 and C4 is replaced by P09-P20.
   3. Next scheduled audit per cadence (about ten new or
      changed pages, or monthly).
 
 WAITING FOR FRED
-
-  - P07 phase order; open points in P06, P13 (backup default),
-    P16 (Python framing) and P22 (what 1.0.0 covers).
 
   - Review of AGENTS.md and 0.152.2 (from W14).
 

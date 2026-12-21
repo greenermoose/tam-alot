@@ -44,8 +44,14 @@ FAILED
 
   Nothing.
 
+DECISIONS
+
+  Fred answered the five open points the same day: the P07 phase
+  order stands; C3 moves to P21 and C4 is replaced by P09-P20;
+  Tamlinux has no backup tool yet; Python is taught as a language
+  readers meet; 1.0.0 covers both volumes and the tam reader. Each
+  is written into its plan as a dated decision.
+
 HANDOFF
 
-  Fred to accept or change the phase order in P07 and the open points
-  in P06, P13, P16 and P22. The next slice is still C2's Input devices
-  cluster.
+  The next slice is still C2's Input devices cluster.

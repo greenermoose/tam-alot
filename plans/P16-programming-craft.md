@@ -41,6 +41,11 @@ None added.
   scripted in Lua 5.5 and its repositories carry no Python; teach Python
   as a language readers meet, with Lua and shell as Tamlinux's own.
 
+## Decisions
+
+- Decided by Fred, 2026-12-21: Python is taught as a language readers meet; Lua 5.5
+  and shell are Tamlinux's own scripting languages.
+
 ## Open points
 
-- Fred to confirm the Python framing above.
+- None.

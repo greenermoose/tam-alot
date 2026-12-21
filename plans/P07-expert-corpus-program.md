@@ -1,7 +1,7 @@
 # P07 · Program: a corpus that can make a PhD-level expert
 
-**Status:** Not started (corpus `0.169.7`). Proposed 2026-12-21; Fred has
-not yet accepted the phase order.
+**Status:** Not started (corpus `0.169.7`). Phase order accepted by
+Fred, 2026-12-21.
 
 ## Goal
 
@@ -92,8 +92,14 @@ records that version. 1.0.0 is not a number an agent sets; see P22.
   lists.
 - Word-count targets are indicators a reviewer reads, never the test.
 
+## Decisions
+
+- Decided by Fred, 2026-12-21: the phase order above stands.
+- Decided by Fred, 2026-12-21: P06's C3 moves into P21 and C4 is replaced by the topic
+  phases P09–P20.
+- Decided by Fred, 2026-12-21: 1.0.0 covers both volumes and the `tam` reader
+  together (P22).
+
 ## Open points
 
-- Fred to accept or change the phase order, and whether P06's C3 and C4
-  move into this program.
-- What 1.0.0 means for a version series shared with tam-bud (P22).
+- None.

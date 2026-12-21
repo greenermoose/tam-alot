@@ -1,7 +1,7 @@
 # P21 · PH19 Mastery architecture and currency
 
 **Status:** Not started (corpus `0.169.7`). Takes in P06's Phase C3
-(advanced path contracts and lenses), pending Fred.
+(advanced path contracts and lenses), as Fred decided on 2026-12-21.
 
 ## Goal
 

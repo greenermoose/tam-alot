@@ -37,7 +37,12 @@ None added.
 
 - Declaring done by count. The audit and trials decide, not the metrics.
 
+## Decisions
+
+- Decided by Fred, 2026-12-21: 1.0.0 covers both volumes and the `tam` reader
+  together, since they share one version series. The gate's audit and
+  trials therefore include Volume 0 and the reader.
+
 ## Open points
 
-- tam-bud shares the version series: does 1.0.0 cover both volumes and
-  the `tam` reader together? Fred to decide.
+- None.

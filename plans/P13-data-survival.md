@@ -40,10 +40,15 @@ None added.
 ## Risks
 
 - Inventing a Tamlinux default that does not exist. Teach the general
-  practice unless a shipped Tamlinux tool is named in its source.
+  practice; Tamlinux has no backup tool yet.
 - Pages that name one person's setup. Keep examples generic.
+
+## Decisions
+
+- Decided by Fred, 2026-12-21: Tamlinux ships and recommends no backup tool yet. The
+  pages teach the practice and compare tools, and name none as the
+  Tamlinux default.
 
 ## Open points
 
-- Does Tamlinux ship or recommend a backup tool? Fred to decide; until
-  then the pages recommend none as a default.
+- None.

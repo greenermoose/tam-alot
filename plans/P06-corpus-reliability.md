@@ -38,8 +38,11 @@ None added or removed.
 - C2 sessions overlap other sessions' version bumps; re-read VERSION and
   ROADMAP before committing (WHATNOW, WATCH OUT).
 
+## Decisions
+
+- Decided by Fred, 2026-12-21: C3 moves to P21 and C4 is replaced by P09–P20, as in
+  the table above.
+
 ## Open points
 
-- Fred to confirm the moves of C3 and C4 above (proposed 2026-12-21,
-  when R4 and the program plan P07 were folded in). Until he does, C3 and
-  C4 still stand as he agreed them.
+- None.

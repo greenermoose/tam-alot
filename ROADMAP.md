@@ -3,7 +3,7 @@
 Tam-alot owns Volume 1 of the offline Tamlinux Guide.
 
 - **Current version:** `0.169.7` (branch `dev`)
-- **Progress:** PH01–PH04 done. PH05 (P06, corpus reliability) is in progress: Phases A, B and C1 done, C2 has the Input devices cluster left. PH06–PH20 (P07–P22) are proposed from review R4 (2026-12-21) and await Fred's acceptance of the order.
+- **Progress:** PH01–PH04 done. PH05 (P06, corpus reliability) is in progress: Phases A, B and C1 done, C2 has the Input devices cluster left. PH06–PH20 (P07–P22) come from review R4; Fred accepted their order on 2026-12-21.
 - **Goal (Fred, 2026-12-21):** empower a reader to become a PhD-level expert about anything they want to know about their Tamlinux workstation.
 - **Versioning:** VERSION continues the corpus version series.
 
@@ -16,7 +16,7 @@ Tam-alot owns Volume 1 of the offline Tamlinux Guide.
 | PH03 | 0.152.x–0.157.x | Improve Volume 1 quality and coverage | [P02-volume-one-improvement.md](plans/P02-volume-one-improvement.md) | **Done** |
 | PH04 | 0.158.0–0.166.7 | Additions after P02 | (none) | **Done** |
 | PH05 | 0.166.8– | Corpus reliability and sourced depth | [P06-corpus-reliability.md](plans/P06-corpus-reliability.md) | In progress |
-| PH06–PH20 | assigned at landing | Program to the PhD-level goal | [P07-expert-corpus-program.md](plans/P07-expert-corpus-program.md) and P08–P22 | Proposed |
+| PH06–PH20 | assigned at landing | Program to the PhD-level goal | [P07-expert-corpus-program.md](plans/P07-expert-corpus-program.md) and P08–P22 | Not started |
 
 ## Phases and milestones
 
@@ -99,7 +99,8 @@ Pages and fixes that landed between plans; no phase plan.
 
 ### Phases PH06–PH20: Program to the PhD-level goal — [P07-expert-corpus-program.md](plans/P07-expert-corpus-program.md)
 
-Proposed 2026-12-21 from review R4; Fred has not yet accepted the order.
+From review R4; order accepted by Fred on 2026-12-21. 1.0.0 covers both
+volumes and the `tam` reader.
 Versions are assigned when work lands, under the shared-series rule
 (P07, Versions); no number is reserved. Dependencies are in P07.
 
