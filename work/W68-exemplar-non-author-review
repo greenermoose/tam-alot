@@ -1,0 +1,135 @@
+W68 NON-AUTHOR REVIEW OF THE W67 EXEMPLAR
+
+Date: 2026-12-21
+AI harness: Muse Code
+AI model: muse-ember-1.1
+Reviewer machine: bosgame-tamlinux, AMD Ryzen 7 5700U, kernel
+7.3.5-arch1-1.1, OpenSSL 4.1.1, Lua 5.5.1, gawk 5.4.1, gcc 16.2.1
+Commits: the commit adding this record
+Reviews: W67 (Claude Code 2.1.353, claude-opus-5-5), corpus 0.170.0
+
+GUIDANCE
+
+  Fred: "Do the next work slice to improve the knowledge corpus in
+  tam-alot." Planned as the first item in WHATNOW's NEXT list: a
+  non-author review of the W67 exemplar against the revised standard
+  in docs/corpus-pedagogy.md, by a fresh session preferably another
+  model, rerunning every command and checking the claims W67 lists
+  as unrefetched. This session (Muse Code, muse-ember-1.1) is not
+  the W67 author, so it qualifies.
+
+VERDICT
+
+  Pass with one correction applied. Every command, number and
+  unrefetched claim checked out except one undated superlative in
+  Open problems: "The largest RSA challenge number factored with
+  it is RSA-250 (829 bits, 2020)" no longer holds. RSA-260
+  (862 bits) was factored in September 2026. The sentence now
+  states dated facts and cites the report in place, with a new
+  bibliography entry. Because the reviewer applied that correction,
+  the corrected exemplar counts as passed subject to Fred's
+  acceptance (or a fresh session's spot-check of the correction);
+  the evidence for it is recorded below so that check is cheap.
+
+DONE
+
+  - Checked all seven expert-standard parts plus the close:
+    Reference (the % table), Mechanism (Bezout and the workstation
+    layers), Quantities, Trade-offs, Failure catalog (ten
+    entries), Advanced usage, Check yourself (five folded model
+    answers), Sources/open problems/Improve it.
+  - Fixed the one defect: the RSA-250 superlative above, in
+    knowledge/security/modular-arithmetic.html (expert section
+    only), plus a new bibliography entry for the RSA-260 report.
+    Novice and learner sections untouched (W67's own diff was a
+    single hunk starting at the expert section; W68 edits are in
+    the expert close only).
+  - Corpus 0.170.1 in VERSION, knowledge/version and ROADMAP.
+
+FAILED
+
+  - Nothing failed to run. Two publisher pages (AMS, SIAM) return
+    403 to the fetcher, and perl's BigInt module is not installed;
+    both are noted under VERIFIED with the fallback evidence used.
+
+VERIFIED
+
+  Commands, run exactly as printed (entities decoded):
+  - Learner sandbox: sum prints 3, inverse search prints 5.
+  - Operator table: bash -3 % 12 = -3 and 2**63 wraps to
+    -9223372036854775808; a C17 program compiled for the check
+    prints -3; awk prints -3 and 2^53+1 as 9007199254740992;
+    Lua 5.5 prints 9 for %, -3 for math.fmod, and
+    maxinteger+1 == mininteger is true.
+  - Workstation layer commands reproduce the page exactly on
+    this machine: adx, aes, bmi2, pclmulqdq; three gcm(aes)
+    drivers generic-gcm-aesni-avx, generic-gcm-aesni, gcm-aes-lib.
+  - Advanced awk: 17/100 prints "53 1"; 6/12 prints "no inverse:
+    gcd is 6" and exits 1; the Mersenne variant under plain awk
+    prints 1221736132493915904 17179869184 (wrong, as the page
+    says) and under gawk -M prints 2217090678635848435 1, whose
+    product mod 2^61-1 independently recomputes to 1.
+  - Lua powmod prints 1, 1, 4 under both lua5.5 and tam-moon;
+    openssl prime agrees on 1000003, 2^61-1, 561 and 15.
+  - openssl speed -seconds 2 rsa2048 repeated 2026-12-21 on this
+    Ryzen 7 5700U / OpenSSL 4.1.1: 2103 sign/s (0.476 ms) and
+    71637 verify/s (signature row 2071 / 71456); keygen rows
+    43 ms and 37 ms. The page's 2096 / 71476, ratio 34, and
+    32-47 ms keygen range all hold within run noise.
+
+  Numbers, recomputed (Lua 5.5 script):
+  - phi(12) coprime residues 1, 5, 7, 11 (count 4); 32 word
+    products for 2048-bit; 2^256 = 1.16e77 trials; Lame bound
+    1.44*256 = 368.6 so "no more than 370 steps" holds;
+    floor(sqrt(maxinteger)) = 3037000499, so n at most
+    3037000500 as the page states, and 3037000500 squared wraps
+    to -9223372036709301616; CRT equivalents 3072/4 = 768,
+    prediction ratio about 45, measured ratio 71476/2096 = 34.1,
+    0.48 ms and 14 microseconds conversions; 3*5 = 0 (mod 15);
+    561 = 3*11*17; exponent 1000002 has 20 bits; q-1 for
+    ML-KEM: 3329-1 = 3328 = 2^8*13.
+
+  W67's unrefetched claims, now checked against primary sources:
+  - Heninger 2012 percentages: the paper abstract gives RSA
+    private keys for 0.50% of TLS hosts and 0.03% of SSH hosts,
+    exactly as the page states (USENIX/author PDF).
+  - GNFS constant: (64/9)^(1/3) = 1.9230, recomputed; the page's
+    exp(1.923 ...) form matches.
+  - RSA-250: factored 28 February 2020 (829 bits) checks out,
+    but the "largest" superlative is stale: RSA-260 (862 bits)
+    was factored on 3 September 2026 (Lu, Cognition, 2026-09-09).
+    Reviewer multiplied the published factors back to N with a
+    Lua 5.5 bigint script: product equals RSA-260 exactly.
+    The page sentence is corrected as described above.
+  - SP 800-57 strengths: Table 2 of the official PDF rates
+    RSA k=2048 at 112 bits and ECC f=256-383 at 128 bits, as
+    the page states; the text also says a 2048-bit RSA key
+    cannot provide more than 112 bits.
+  - ML-KEM q: FIPS 203 states q is the prime 3329 = 2^8*13+1,
+    as the page states.
+  - Lua manual section 3.4.1 is Arithmetic Operators (checked
+    in the fetched manual). The Montgomery, Kocher and Shor
+    DOIs resolve to their publishers (AMS Mathematics of
+    Computation 44(170), Springer, SIAM); the AMS and SIAM
+    pages refuse the fetcher with 403, so resolution, not
+    full text, is what was verified there.
+
+  Other checks:
+  - At least two primary sources cited in place: counted nine
+    in-place primary cites (Lua manual, Montgomery, RFC 8017,
+    FIPS 197, SP 800-57, Heninger, Kocher, Shor, NIST PQC).
+  - "Tamlinux's own repositories contain no modular-
+    exponentiation code": bounded search for powmod/modpow/
+    modexp/modular exponentiation in tam-bud/src, tam-stem/src
+    and both tools/ trees found nothing. Not an exhaustive
+    all-repo proof.
+  - make lint (page and full), make check and corpus-check
+    pass; corpus-check renders 2283 pages (one more than W67:
+    the new bibliography entry).
+
+HANDOFF
+
+  - Fred: accept or spot-check the RSA-260 correction; on
+    acceptance the W67 exemplar counts as passed and PH06's
+    remaining items are the Tamlinux-component exemplar, then
+    the slice brief.

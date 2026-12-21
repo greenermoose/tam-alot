@@ -2,8 +2,8 @@
 
 Tam-alot owns Volume 1 of the offline Tamlinux Guide.
 
-- **Current version:** `0.170.0` (branch `dev`)
-- **Progress:** PH01–PH05 done (P06 closed on Fred's acceptance of C2, 2026-12-21). PH06 (P08, foundations and measurement) is in progress: the metrics baseline landed at 0.169.9 (W64), checked cross-volume manifests at 0.169.10 (W65), and the expert-depth standard at 0.169.11 (W66). W67 (0.170.0) deepened its exemplar and tightened the standard after review. A Tamlinux-component exemplar and the slice brief remain. Fred accepted PH21 (P23, hardware depth) on 2026-12-21. PH07–PH20 (P09–P22) come from review R4; Fred accepted their order on 2026-12-21.
+- **Current version:** `0.170.1` (branch `dev`)
+- **Progress:** PH01–PH05 done (P06 closed on Fred's acceptance of C2, 2026-12-21). PH06 (P08, foundations and measurement) is in progress: the metrics baseline landed at 0.169.9 (W64), checked cross-volume manifests at 0.169.10 (W65), and the expert-depth standard at 0.169.11 (W66). W67 (0.170.0) deepened its exemplar and tightened the standard after review; W68 (0.170.1) reviewed it by a non-author session, correcting one stale RSA-250 superlative. A Tamlinux-component exemplar and the slice brief remain. Fred accepted PH21 (P23, hardware depth) on 2026-12-21. PH07–PH20 (P09–P22) come from review R4; Fred accepted their order on 2026-12-21.
 - **Goal (Fred, 2026-12-21):** empower a reader to become a PhD-level expert about anything they want to know about their Tamlinux workstation.
 - **Versioning:** VERSION continues the corpus version series.
 
@@ -104,7 +104,8 @@ Pages and fixes that landed between plans; no phase plan.
 | --- | --- | --- |
 | 0.169.10 | Checked cross-volume manifests: tam-bud `tools/check-volume-manifests.lua` (Lua 5.5, unit tests) enforces both manifests in tam-alot `make check` and tam-bud `corpus-check` with `TAM_ALOT_SRC`; 165 wrong-volume rows and 8 stale sources removed, 34 undeclared links declared; standalone Volume 1 build verified passing and kept | **Done** (2026-12-21, W65) |
 | 0.169.11 | Expert-depth standard in `docs/corpus-pedagogy.md` (mechanism, quantities, trade-offs, failure catalog, primary sources, open problems, folded model answers; reviewer-judged, never word-count-gated) with `knowledge/security/modular-arithmetic.html` rewritten to it as the exemplar | **Done** (2026-12-21, W66) |
-| 0.170.0 | Exemplar deepened after review: workstation grounding (instructions, kernel crypto drivers, libraries), a `%` semantics table across shell, C17, awk and Lua 5.5, predicted against measured RSA costs, the RSA trapdoor, field failures with their papers, self-checking examples, and genuine open problems; six primary-source bibliography entries. Standard gains workstation grounding, predict-then-measure, primary sources cited in place, every command and number checked, a named reviewer, and an annotated exemplar map | Awaiting non-author review (W67) |
+| 0.170.0 | Exemplar deepened after review: workstation grounding (instructions, kernel crypto drivers, libraries), a `%` semantics table across shell, C17, awk and Lua 5.5, predicted against measured RSA costs, the RSA trapdoor, field failures with their papers, self-checking examples, and genuine open problems; six primary-source bibliography entries. Standard gains workstation grounding, predict-then-measure, primary sources cited in place, every command and number checked, a named reviewer, and an annotated exemplar map | Reviewed by non-author in W68; see 0.170.1 |
+| 0.170.1 | Non-author review of the W67 exemplar (W68): every command rerun as printed, every number recomputed, W67's unrefetched claims checked against primary sources; one stale undated RSA-250 superlative corrected (RSA-260 factored September 2026) with a Lu 2026 bibliography entry | Awaiting Fred acceptance |
 
 ### Phases PH06–PH20: Program to the PhD-level goal — [P07-expert-corpus-program.md](plans/P07-expert-corpus-program.md)
 
@@ -115,7 +116,7 @@ Versions are assigned when work lands, under the shared-series rule
 
 | Phase | Goal | Plan | Status |
 | --- | --- | --- | --- |
-| PH06 | Foundations and measurement: metrics from the build, checked cross-volume links, expert-depth standard | [P08](plans/P08-foundations-and-measurement.md) | In progress (metrics baseline at 0.169.9, W64; manifests checked at 0.169.10, W65; expert-depth standard at 0.169.11, W66; exemplar deepened at 0.170.0, W67; Tamlinux-component exemplar and slice brief remain) |
+| PH06 | Foundations and measurement: metrics from the build, checked cross-volume links, expert-depth standard | [P08](plans/P08-foundations-and-measurement.md) | In progress (metrics baseline at 0.169.9, W64; manifests checked at 0.169.10, W65; expert-depth standard at 0.169.11, W66; exemplar deepened at 0.170.0, W67 and reviewed at 0.170.1, W68; Tamlinux-component exemplar and slice brief remain) |
 | PH07 | Tamlinux user core: install, tags and monitor sets, keybinding and command reference, upgrade and rollback | [P09](plans/P09-tamlinux-user-core.md) | Not started |
 | PH08 | Tamlinux builder core: tam-pane, Ta, tam-last, Lua surface, plugin API, building Tamlinux | [P10](plans/P10-tamlinux-builder-core.md) | Not started |
 | PH09 | Expert-depth pilot on 50 central pages | [P11](plans/P11-expert-depth-pilot.md) | Not started |

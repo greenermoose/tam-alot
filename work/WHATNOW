@@ -3,7 +3,7 @@ WHATNOW
 What tam-alot is doing and what comes next. Read this first;
 revise it at the end of every session (work/README-work).
 
-Updated: 2026-12-21, with W67
+Updated: 2026-12-21, with W68
 
 STATE
 
@@ -199,6 +199,21 @@ STATE
   (PH21, hardware depth) was proposed, and Fred
   accepted it the same day.
 
+  W68 (0.170.1) is the non-author review of the W67
+  exemplar by a fresh Muse session (muse-ember-1.1, not
+  the W67 author). Every command was rerun as printed,
+  every number recomputed, and W67's unrefetched claims
+  checked against primary sources: Heninger percentages,
+  the GNFS constant, SP 800-57 strengths (Table 2) and
+  ML-KEM q = 3329 (FIPS 203) all hold. One defect: the
+  undated "largest factored is RSA-250" superlative went
+  stale when RSA-260 (862 bits) was factored in September
+  2026; the sentence now states dated facts citing Lu
+  2026, whose published factors the reviewer multiplied
+  back to N. Verdict: pass with that correction, subject
+  to Fred's acceptance. PH06 remaining: the
+  Tamlinux-component exemplar, then the slice brief.
+
   P06 is closed (W64). PH06 (P08) items 1-3 are
   done and the exemplar is deepened (W67). The
   Tamlinux-component exemplar and the slice brief
@@ -268,11 +283,9 @@ STATE
 
 NEXT
 
-  1. Non-author review of the W67 exemplar against
-     the revised standard in docs/corpus-pedagogy.md
-     by a fresh session, preferably another model,
-     or by Fred. The reviewer reruns every command
-     and checks the claims W67 lists as unrefetched.
+  1. Fred acceptance of the W68 review (or a fresh
+     session's spot-check of its RSA-260 correction),
+     closing the W67 exemplar as passed.
   2. PH06 (P08): the Tamlinux-component exemplar
      (candidate: tam-pane's tag-mask model, from
      the W52 workspaces material), then the slice

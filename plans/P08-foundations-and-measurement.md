@@ -11,9 +11,12 @@ note was stale). The expert-depth standard landed 2026-12-21 (W66,
 corpus 0.169.11): `docs/corpus-pedagogy.md` states it and
 `knowledge/security/modular-arithmetic.html` is the exemplar, passed
 by a non-author review. A review of that exemplar in W67 (corpus 0.170.0)
-found it short of the standard and deepened it; W67 needs its own
-non-author review. The slice-brief and Tamlinux-component exemplar
-items remain.
+found it short of the standard and deepened it. A non-author
+review in W68 (corpus 0.170.1) reran every command, recomputed
+every number and checked W67's unrefetched claims against primary
+sources; one stale undated RSA-250 superlative was corrected
+(RSA-260, 862 bits, factored September 2026). The slice-brief and
+Tamlinux-component exemplar items remain.
 
 ## Goal
 
@@ -68,6 +71,18 @@ Assigned at landing (P07). Work items:
   command is checked. The reviewer must be named and must rerun the
   checks. An annotated map of the exemplar is in
   `docs/corpus-pedagogy.md`. Novice and learner sections are unchanged.
+- **Exemplar reviewed. (Done at 0.170.1, W68.)** A fresh Muse
+  session (muse-ember-1.1), not the W67 author, reviewed the deepened
+  exemplar against the standard: every printed command rerun and
+  matched, every number recomputed, and the claims W67 listed as
+  unrefetched verified in primary sources (Heninger percentages, GNFS
+  constant, SP 800-57 Table 2 strengths, ML-KEM `q` in FIPS 203, Lua
+  manual section numbers). One defect: the undated claim that RSA-250
+  was the largest challenge number factored had gone stale (RSA-260,
+  862 bits, September 2026, factors independently multiplied back to
+  `N`); the sentence now states dated facts citing a new Lu 2026
+  bibliography entry. Verdict: pass with that correction, subject to
+  Fred's acceptance.
 - **Tamlinux-component exemplar.** Rewrite one Tamlinux component page
   to the standard as a second exemplar, so P09 and P10 have a model
   for what the mathematical page cannot show: owning source paths at a
