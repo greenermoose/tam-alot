@@ -94,8 +94,9 @@ reference, not a teaching section)
 - [x] Mechanism: where each value lives (PipeWire
   default sink, kernel rfkill block, compositor
   gamma, Stay Awake state file, three lockstep
-  settings files); three silent helpers named
-  with their compensating check.
+  settings files); four silent helpers named
+  with their compensating check (count fixed at
+  review, below).
 - [x] Quantities: volume +-5 percent and 250 ms
   mute debounce, brightness 5 percent / 1 percent
   near the bottom clamped 1-100, text size 9-20 px
@@ -182,14 +183,58 @@ CHECKED AGAINST
 
 REVIEWER BLOCK
 
-- Reviewer: pending. A fresh non-author session
-  must rerun every printed command form, recheck
-  every shortcut against tam-pane.lua at 844b0d2,
-  recompute or re-trace every quantity, and make
-  the expert-missing pass before this slice is
-  done. Verdict and corrections land here at the
-  version they are applied in. Fred's acceptance
-  closes the item.
+- Reviewer: fresh non-author Muse session
+  (muse-ember-1.1, not the author session),
+  2026-12-21, bosgame-tamlinux. Tam-twig HEAD
+  verified 844b0d2.
+- [x] Every printed command rerun: all eight
+  read-only forms in the sandbox matched the
+  record's account (text-size three lines;
+  nightlight/idle JSON; bluetooth is-on and
+  recording --status silent exit 1; clipboard
+  status "dock is not running" exit 1, and
+  silent exit 0 under -q; audio sink empty name
+  exit 0; brightness silent exit 1).
+- [x] Every shortcut rechecked: all 20 unique
+  chords in the hub table and expert section
+  present in tam-pane.lua at 844b0d2 with the
+  printed actions; no chord bound differently.
+  The Meta+Shift+H / Meta+Ctrl+N absence finding
+  confirmed, with the completeness note that the
+  notifications task page also prints Meta+N and
+  Meta+Shift+N, equally absent from the defaults
+  (follow-up should source or correct all four).
+- [x] Every quantity re-traced: all five spot-
+  checked in owning source (volume 5%/250 ms,
+  brightness 5%/1% clamp 1-100, text size 9-20
+  anchored 12, night light 6000/4000 K,
+  bluetooth wait 2 s).
+- [x] Expert-missing pass done; gaps noted, not
+  blocking: secondary chords (Alt+Print,
+  Meta+Print, Meta+Ctrl+Print, precise-step and
+  max/min shift chords, keyboard-light cycle);
+  two masked-absent-session reads (nightlight
+  --status fallback JSON exit 0, empty audio sink
+  exit 0); no clipboard/output-location/idle
+  quantities; no consolidated exit-status table.
+  Primary sources sit in the closing list with
+  in-place citation delegated to linked clusters.
+- Verdict: pass with corrections. Five applied
+  at corpus 0.177.1: (1) failure-catalog row 1
+  now separates tam-shell's dock-down silence
+  under -q from reporting a call a running dock
+  cannot serve; (2) hub keyboard row pairs the
+  backlight keys with tam-brightness-keyboard
+  and marks the touchpad toggle as having no
+  shipped chord, intro claim reworded; (3) hub
+  notifications row qualifies the announcement
+  as future (toggle errors today); (4) brightness
+  quantity carries the exactly-5-percent up/down
+  asymmetry; (5) silent-helper count harmonised
+  to four in mechanism, quiz and this record.
+  Author re-verified (1) in tam-shell source
+  (fail() vs lost()) before applying. Subject to
+  Fred acceptance.
 
 DONE WHEN
 

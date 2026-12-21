@@ -1,6 +1,6 @@
 # P09 · PH07 Tamlinux user core
 
-**Status:** In progress. Install, deepened landed at corpus `0.172.0` (W73) and passed non-author review with corrections at `0.172.1`; subject to Fred's acceptance. Tags, workspaces and monitor sets authored at corpus `0.173.0` (W74) and accepted by Fred on 2026-12-21. Keybindings and configuration reference authored at corpus `0.174.0` (W75), awaiting non-author review and Fred acceptance. Tam command family reference authored at corpus `0.175.0` (W76), awaiting non-author review and Fred acceptance. Upgrade and rollback authored at corpus `0.176.0` (W77), awaiting non-author review and Fred acceptance. Everyday workflows authored at corpus `0.177.0` (W78), awaiting non-author review and Fred acceptance. Remaining items below are not started.
+**Status:** In progress. Install, deepened landed at corpus `0.172.0` (W73) and passed non-author review with corrections at `0.172.1`; subject to Fred's acceptance. Tags, workspaces and monitor sets authored at corpus `0.173.0` (W74) and accepted by Fred on 2026-12-21. Keybindings and configuration reference authored at corpus `0.174.0` (W75), awaiting non-author review and Fred acceptance. Tam command family reference authored at corpus `0.175.0` (W76), awaiting non-author review and Fred acceptance. Upgrade and rollback authored at corpus `0.176.0` (W77), awaiting non-author review and Fred acceptance. Everyday workflows authored at corpus `0.177.0` (W78) and reviewed pass with corrections at `0.177.1`; subject to Fred's acceptance. Remaining items below are not started.
 
 ## Goal
 
@@ -71,6 +71,7 @@ Assigned at landing. Work items, each sourced from the owning repository:
   replaced with the record/change/re-read/restore pattern, where state
   lives, quantities, trade-offs, a failure catalog keyed to task pages,
   and folded answers. No new page; no task page rewritten.
+  Reviewed pass with corrections at 0.177.1.
 - **First-week path.** One short, linear path for a new recipient or
   tester, from first login to daily use: the desktop model, files,
   network, getting help and reporting a problem, backup, and what does
