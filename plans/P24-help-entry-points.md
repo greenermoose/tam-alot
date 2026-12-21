@@ -102,7 +102,11 @@ repository in C or Lua 5.5, with no new runtime dependency.
 
 ## Open points
 
+Fred left both open on 2026-12-21, to be decided when their work starts.
+
 - How a help link is spelled: a freedesktop `help:` URI, `tam:` names
   like `tam:topics`, or plain Guide paths. (The middle path settled that
   `tam` opens them and that the one search lives in `tam` first.)
-- Where do tester questions go, so that answers become pages?
+  Decide when stage 1 starts.
+- Where do tester questions go, so that answers become pages? Decide
+  with the GitLab move and public beta at 0.10.
