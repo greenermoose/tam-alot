@@ -1,7 +1,7 @@
 # P07 · Program: a corpus that can make a PhD-level expert
 
-**Status:** Not started (corpus `0.169.7`). Phase order accepted by
-Fred, 2026-12-21.
+**Status:** In progress (corpus `0.170.0`): PH06 (P08) is under way.
+Phase order accepted by Fred, 2026-12-21. PH21 (P23) proposed in W67.
 
 ## Goal
 
@@ -42,11 +42,17 @@ not in any repository; P08 regenerates them reproducibly and replaces them.
 | PH18 | P20 | Foundations: mathematics, law, history, people | PH10 |
 | PH19 | P21 | Mastery architecture and currency | PH09–PH18 |
 | PH20 | P22 | Release gate for 1.0.0 | all |
+| PH21 | P23 | Hardware depth (proposed in W67, not yet accepted) | PH09 |
 
 Phases with no dependency between them may run at the same time in
 separate claims. Tamlinux itself comes first because it is the corpus's
 reason to exist and its thinnest part; the depth pilot and research method
 run beside it because they raise every later phase.
+
+PH21 (P23) is a proposal, not part of the accepted order. The goal
+covers hardware as well as software, and no accepted phase teaches the
+devices themselves. If Fred accepts it, PH19 and PH20 also depend on
+it.
 
 ## Versions
 
@@ -74,13 +80,19 @@ records that version. 1.0.0 is not a number an agent sets; see P22.
    C2 did. Date or cite any claim that can rot (versions, defaults,
    support status), preferring specifications, RFCs, man pages and papers.
 6. Teaching examples run as shown and print what the page says, in shell
-   or Lua 5.5. Label invented data as invented.
+   or Lua 5.5. Label invented data as invented. Expert sections ground
+   the topic on the workstation: the hardware, kernel interface,
+   library or Tamlinux component that does the work, with a read-only
+   command that shows it. Model new expert sections on the exemplar
+   named in `docs/corpus-pedagogy.md`.
 7. Define every new term: link an existing glossary page or add one. The
    glossary grows only for terms the new material uses.
 8. Before committing: `make lint` and `make corpus-check` here; a version
    bump; a `work/` record; AI trailers per `AI-BLAME.md`.
 9. A second agent or Fred reviews each slice against its phase's
-   acceptance list; a phase closes when Fred accepts it.
+   acceptance list. The reviewer is named in the slice's record,
+   reruns its commands and arithmetic, and has not seen the author's
+   reasoning. A phase closes when Fred accepts it.
 
 ## What this program does not do
 
@@ -102,4 +114,5 @@ records that version. 1.0.0 is not a number an agent sets; see P22.
 
 ## Open points
 
-- None.
+- For Fred: accept or reject PH21 (P23, hardware depth) and its place
+  in the order.

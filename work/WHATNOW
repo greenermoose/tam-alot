@@ -3,7 +3,7 @@ WHATNOW
 What tam-alot is doing and what comes next. Read this first;
 revise it at the end of every session (work/README-work).
 
-Updated: 2026-12-21, with W66
+Updated: 2026-12-21, with W67
 
 STATE
 
@@ -180,9 +180,29 @@ STATE
   and the re-review passed. Novice and learner
   sections are unchanged.
 
+  W67 (0.170.0) reviewed Muse's W63-W66 work at
+  Fred's request. W63-W65 hold up. The W66 exemplar
+  fell short of its own standard: it cited textbooks
+  only, never showed where the arithmetic runs on the
+  workstation, left out the RSA trapdoor, had an awk
+  example that failed silently above 2^53 and no
+  measurement, and claimed nothing was open. W67
+  rewrote its expert section: a % semantics table,
+  instructions to kernel drivers to libraries, RSA
+  costs predicted and then measured, a ten-entry
+  failure catalog, self-checking examples and dated
+  open problems. It added six primary-source
+  bibliography entries. The standard gained
+  workstation grounding, predict-then-measure,
+  primary sources cited in place, checked numbers and
+  commands, a named reviewer and an exemplar map. P23
+  (PH21, hardware depth) is proposed.
+
   P06 is closed (W64). PH06 (P08) items 1-3 are
-  done; item 4 remains: the slice-brief template.
-  C3 is part of P21 and C4 is replaced by P09-P20.
+  done and the exemplar is deepened (W67). The
+  Tamlinux-component exemplar and the slice brief
+  remain. C3 is part of P21 and C4 is replaced by
+  P09-P20.
 
   W48 (0.166.8) completed Phase A: corrected the authority table to the
   current tam-pane desktop and owning programs' keybinding docs, removed
@@ -247,16 +267,22 @@ STATE
 
 NEXT
 
-  1. PH06 (P08) item 4: the slice-brief template
-     in docs/ (claim, owning volume, pages,
-     acceptance items, commands) that the next
-     phases use. C3 is now part of P21 and C4 is
-     replaced by
-     P09-P20.
-  2. Next scheduled audit per cadence (about ten new or
+  1. Non-author review of the W67 exemplar against
+     the revised standard in docs/corpus-pedagogy.md
+     by a fresh session, preferably another model,
+     or by Fred. The reviewer reruns every command
+     and checks the claims W67 lists as unrefetched.
+  2. PH06 (P08): the Tamlinux-component exemplar
+     (candidate: tam-pane's tag-mask model, from
+     the W52 workspaces material), then the slice
+     brief with its reviewer checklist.
+  3. Next scheduled audit per cadence (about ten new or
      changed pages, or monthly).
 
 WAITING FOR FRED
+
+  - Accept or reject P23 (PH21, hardware depth)
+    and its place in the phase order (W67).
 
   - Review of AGENTS.md and 0.152.2 (from W14).
 

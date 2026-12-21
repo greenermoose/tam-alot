@@ -180,9 +180,17 @@ as far as the topic honestly allows:
 
 1. **Reference:** Precise semantics, option, flag, and descriptor tables.
 2. **Mechanism:** How it works — internals, authoritative kernel/system
-   interfaces, specs, and source paths, step by step.
+   interfaces, specs, and source paths, step by step. Include **where it
+   runs on the workstation**: the hardware feature, kernel interface,
+   library or Tamlinux component that does the work, with a read-only
+   command that shows it on the reader's own machine. Even a
+   mathematical topic lives somewhere in the hardware and software.
 3. **Quantities:** Sizes, counts, costs and limits, stated as numbers:
    how large, how many, how long, what overflows or runs out first.
+   Where you can, predict a number from the mechanism, then measure it
+   with a command the reader can repeat. Give the hardware, software
+   version and date of the measurement, and explain any gap between
+   the prediction and the result.
 4. **Trade-offs:** The real alternatives compared, what each one costs,
    and when each choice wins. Name the choice Tamlinux made, if any.
 5. **Failure catalog:** Edge cases and failure modes as a catalog —
@@ -198,8 +206,12 @@ Close the section with **Sources, open problems & Improve it:** primary
 or authoritative sources (specifications, papers, the discipline's
 standard texts, and owning source code for Tamlinux claims), the genuine
 open problems or practical frontier, and public contribution links.
+Textbooks orient the reader, but they are secondary sources. Give at
+least two primary sources (a specification, standard, original paper,
+manual or owning source file) and cite each one where its claim is
+made, not only in the closing list.
 
-Three rules keep the standard honest:
+Four rules keep the standard honest:
 
 - **Judge substance, not length.** Word counts are indicators a reviewer
   reads, never targets. Padding a section to reach a number fails
@@ -210,10 +222,54 @@ Three rules keep the standard honest:
   genuinely unsettled. Where the underlying theory is settled, say so
   and name the practical frontier instead (cost, safety, deployment).
   Never invent an open problem to fill the block.
+- **Every number and command is checked.** Run each command exactly as
+  printed (after decoding entities) and compare its output with the
+  page. Recompute each number from the page's own figures or find it in
+  the cited source. An example that can fail silently (overflow,
+  rounding, a missing gcd check) prints a self-check.
 - **A second reader pass.** The author checks the section against this
   list; a reviewer who is not the author passes it against the same list
-  before the slice is called done. Tamlinux claims trace to the owning
-  component at a named commit, as everywhere in the corpus.
+  before the slice is called done. The reviewer is a fresh session that
+  has not seen the author's reasoning, and preferably a different model
+  or Fred. The reviewer reruns the commands and arithmetic, and also
+  asks what an expert would expect to find that is missing. Name the
+  reviewer (tool and model, or Fred) and its findings in the session
+  record. Tamlinux claims trace to the owning component at a named
+  commit, as everywhere in the corpus.
+
+### The exemplar
+
+`knowledge/security/modular-arithmetic.html` is the reference example
+of the standard (rewritten in W66, deepened in W67). Copy its approach,
+not its subject matter. Its expert section shows each part this way:
+
+- Reference: a table of what `%` means in shell, C17, `awk` and Lua 5.5,
+  and where each one stops being exact.
+- Mechanism: Bézout's identity explains why the gcd condition holds.
+  "Where this arithmetic runs on your workstation" goes from processor
+  instructions to kernel crypto drivers to libraries, with two
+  read-only commands.
+- Quantities: a predicted cost of RSA operations set against an
+  `openssl speed` measurement, with hardware, version and date, and the
+  gap explained.
+- Trade-offs: each setting with what it gives and what it costs, plus
+  the choice Tamlinux made (Lua's floored `%`).
+- Failure catalog: symptom, cause and check, including failures that
+  happened in the field (shared RSA primes, timing leaks), each with
+  its paper.
+- Advanced usage: examples that check their own answers, and a run that
+  shows a silent failure being caught.
+- Check yourself: questions that ask for diagnosis and prediction, not
+  recall.
+- Close: textbooks and primary sources kept apart; open problems that
+  are genuinely open (whether factoring is hard, quantum timelines),
+  each dated where it can go stale.
+
+A page about a Tamlinux component also needs owning source paths at a
+named commit and failures shown with their log evidence. The
+mathematical exemplar cannot show those. Until a Tamlinux-component
+exemplar exists (P08), use the sourced expert clusters on
+`desktop/commands.html` from P06 C2 as the model for those parts.
 
 ## Worked examples
 

@@ -1,0 +1,105 @@
+W67 REVIEW AND DEEPEN THE EXPERT-STANDARD EXEMPLAR
+
+Date: 2026-12-21
+AI harness: Claude Code 2.1.353
+AI model: claude-opus-5-5
+Commits: the commit adding this record
+
+GUIDANCE
+
+  Fred: "Review muse's work in tam-alot. Take special care to review
+  the expert page that is being used as an exemplar. Improve it if you
+  think it should be improved. Make sure that the exemplar is actually
+  a great example that AI agents can use to improve their results when
+  writing new corpus pages. Make any other improvements to the corpus
+  and course corrections to the roadmap and plans for it that you feel
+  are warranted to achieve the goal of empowering readers to obtain a
+  PhD-level understanding of their Tamlinux workstation, including
+  both hardware and software aspects."
+
+REVIEW OF MUSE'S WORK (W63-W66)
+
+  W63-W65 records, versions and plan updates are consistent with the
+  commits; make check and corpus-check pass on them. The findings are
+  all in W66's exemplar and its review:
+
+  - Sources: two textbooks only. The standard asks for primary
+    sources and P11 requires two; the exemplar could not pass the
+    pilot it was meant to model.
+  - No workstation grounding. Nothing showed where the arithmetic runs
+    (instructions, kernel drivers, libraries) or how to see it. For a
+    corpus about the reader's own machine, that is the part agents
+    most need modelled.
+  - RSA trade-off: correct after the W66 fix but missing the reason
+    the ring is used (the hidden factorization is the trapdoor), in
+    one run-on sentence.
+  - Failure catalog missed the page's own hazard: awk computes in
+    doubles, so the advanced example was silently wrong above 2^53.
+    No field failures (shared primes, timing leaks).
+  - Quantities: no measurement, no exponentiation cost.
+  - Open problems: "no known open problem" overstated what is
+    settled; whether factoring and discrete log are hard, and when
+    quantum computers arrive, are open. Shor and post-quantum were
+    absent although the page links the quantum-safety path.
+  - Process: W66 does not name its non-author reviewer, and that
+    review passed a page with the gaps above.
+
+DONE
+
+  - Rewrote the expert section of
+    knowledge/security/modular-arithmetic.html: a % semantics table
+    (shell, C17, awk, Lua 5.5), Bezout as the mechanism for the gcd
+    condition, "where this arithmetic runs on your workstation" with
+    two read-only commands, Lame's bound, the Lua n^2 limit, square-
+    and-multiply and CRT costs predicted against an openssl speed
+    measurement, the trapdoor, Montgomery and Barrett reduction,
+    Tamlinux's choice (Lua's floored %), a ten-entry failure catalog,
+    self-checking awk and Lua examples, five diagnostic questions,
+    and dated open problems. Novice and learner sections unchanged.
+  - Six bibliography entries: montgomery-1985, kocher-1996-timing,
+    heninger-2012-weak-keys, shor-1997, lua-5-5-manual,
+    nist-sp-800-57.
+  - docs/corpus-pedagogy.md: workstation grounding in Mechanism,
+    predict-then-measure in Quantities, two primary sources cited in
+    place, a fourth rule (every number and command checked), a named
+    fresh-session reviewer, and an annotated map of the exemplar with
+    a pointer to the P06 C2 clusters for Tamlinux-component parts.
+  - Plans: P08 gains the W67 item and a Tamlinux-component exemplar
+    item, and the slice brief gains a reviewer checklist. P11 balances
+    the 50 across Tamlinux, hardware and systems pages and tightens
+    primary sources. P07 adds the grounding and reviewer rules, and
+    P23 (PH21, hardware depth) is proposed: R4 and P07-P22 teach no
+    hardware device as a subject. ROADMAP updated. Corpus 0.170.0.
+
+FAILED
+
+  - Nothing failed. The first pass of the command extractor used a
+    const for-loop variable (Lua 5.5) and was fixed.
+
+VERIFIED
+
+  - Ran every pre block on the page after decoding entities, plus the
+    variants the prose describes: 53 1; no inverse: gcd is 6 (exit
+    1); 1221736132493915904 17179869184 under awk and
+    2217090678635848435 1 under gawk -M (cross-checked with perl
+    bigint); 1 1 4 from lua5.5 and tam-moon.
+  - -3 % 12 under bash, awk, a C17 program and Lua 5.5 (% and
+    math.fmod); 2^53 + 1 in awk; 3037000500^2 in Lua.
+  - /proc/cpuinfo flags and /proc/crypto gcm(aes) drivers on an AMD
+    Ryzen 7 5700U, kernel 7.3.5. openssl speed -seconds 2 rsa2048
+    with OpenSSL 4.1.1: 2096 sign/s, 71476 verify/s.
+  - openssl prime for 1000003 and 2^61-1. DOIs and URLs for the new
+    bibliography entries resolve to the named venues. Lua 5.5 manual
+    section 3.4.1 is Arithmetic Operators.
+  - Claims from memory, not re-fetched: Heninger 2012 percentages,
+    GNFS constant, RSA-250 date, SP 800-57 strengths, ML-KEM q.
+    A reviewer should check them against the cited sources.
+  - make lint, make check and make corpus-check passed (2282 pages).
+
+HANDOFF
+
+  - The rewrite needs a non-author review against the revised
+    standard before the exemplar counts as passed. The reviewer must
+    be a fresh session and preferably a different model, or Fred.
+  - Fred to decide on P23 (PH21) and its place in the order.
+  - P08 remaining: Tamlinux-component exemplar, then the slice brief.

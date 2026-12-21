@@ -14,6 +14,10 @@ Assigned at landing. Work items:
 
 - **Choose the 50.** By inbound links, path membership and centrality,
   from the P08 metrics; publish the list and reasons in a `work/` record.
+  Centrality alone favours theory pages that many glossary entries link
+  to. Make sure the 50 include Tamlinux component pages, hardware pages
+  and systems pages, so the pilot tests the standard on every kind of
+  page, and model each batch on the matching P08 exemplar.
 - **Deepen in five batches of ten.** Each batch one slice, to the P08
   standard.
 - **Before and after.** Report the depth metrics for the 50.
@@ -21,7 +25,10 @@ Assigned at landing. Work items:
 ## Acceptance
 
 - All 50 pass the standard on review by someone other than the author.
-- Each cites at least two primary sources.
+- Each cites at least two primary sources (textbooks do not count),
+  each cited where its claim is made.
+- Each expert section shows where its topic runs on the workstation,
+  with a read-only command.
 - Novice and learner sections do not regress; sandboxes stay in learner,
   quizzes stay intact.
 - Indicator, not gate: median expert section on the 50 well above the

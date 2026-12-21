@@ -1,6 +1,6 @@
 # P08 · PH06 Foundations and measurement
 
-**Status:** In progress (corpus `0.169.11`). Metrics baseline landed
+**Status:** In progress (corpus `0.170.0`). Metrics baseline landed
 2026-12-21 (W64): build-index writes `metrics.json`, `make metrics`
 in tam-bud prints it, and W64 reconciles it against R4/P07. Cross-volume
 manifests checked landed 2026-12-21 (W65): tam-bud's
@@ -10,7 +10,10 @@ standalone Volume 1 build was verified (it passes; the earlier "broken"
 note was stale). The expert-depth standard landed 2026-12-21 (W66,
 corpus 0.169.11): `docs/corpus-pedagogy.md` states it and
 `knowledge/security/modular-arithmetic.html` is the exemplar, passed
-by a non-author review. The slice-brief item remains.
+by a non-author review. A review of that exemplar in W67 (corpus 0.170.0)
+found it short of the standard and deepened it; W67 needs its own
+non-author review. The slice-brief and Tamlinux-component exemplar
+items remain.
 
 ## Goal
 
@@ -49,16 +52,44 @@ Assigned at landing (P07). Work items:
   rewritten to it as the exemplar; the first non-author review failed
   the draft (an RSA correctness error and a missing Improve it block),
   both were fixed, and the re-review passed.
+- **Exemplar deepened. (Done at 0.170.0, W67.)** Claude Code reviewed
+  the W66 exemplar for fitness as a model for agents and found it short
+  of the standard. Its only sources were two textbooks, so it fell
+  short of P11's two primary sources. It never showed where the
+  arithmetic runs on a workstation. Its RSA trade-off omitted the
+  trapdoor, which is the reason the ring is used. Its awk example
+  failed silently above 2^53, a failure its own catalog missed. It had
+  no measured quantity, and its "no open problem" overstated what is
+  settled: whether factoring is hard and when quantum computers arrive
+  are both open. W67 rewrote the expert section to fix each of these and
+  added six bibliography entries. It also added four things to the
+  standard: workstation grounding, predict-then-measure, at least two
+  primary sources cited in place, and the rule that every number and
+  command is checked. The reviewer must be named and must rerun the
+  checks. An annotated map of the exemplar is in
+  `docs/corpus-pedagogy.md`. Novice and learner sections are unchanged.
+- **Tamlinux-component exemplar.** Rewrite one Tamlinux component page
+  to the standard as a second exemplar, so P09 and P10 have a model
+  for what the mathematical page cannot show: owning source paths at a
+  named commit, the component's configuration and IPC surface,
+  failures with their journal or log evidence, and a measured
+  quantity. A good candidate is tam-pane's tag-mask model, because the
+  workspaces expert section (W52) already holds sourced material.
+  Review it as for the first exemplar.
 - **Slice brief.** A short template in `docs/` (claim, owning volume,
-  pages, acceptance items, commands) that the next phases use.
+  pages, acceptance items, commands) that the next phases use. Include
+  a reviewer checklist taken from the standard's parts and rules: rerun
+  every command, recompute every number, list the primary sources, and
+  say what an expert would expect that is missing.
 
 ## Acceptance
 
 - One command regenerates the metrics; the baseline is recorded.
 - The manifests are checked by a command that runs in `make check` or
   `make corpus-check`, or the record says why not.
-- The standard and its exemplar page are published; the exemplar passes
-  review against it.
+- The standard and both exemplar pages (mathematical and Tamlinux
+  component) are published, and each passes review against it by a
+  named reviewer who is not the author.
 - `make lint` and `make corpus-check` pass.
 
 ## Dependencies
@@ -73,4 +104,4 @@ if rule data changes.
 
 ## Open points
 
-- None yet.
+- None.
