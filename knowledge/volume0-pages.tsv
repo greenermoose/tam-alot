@@ -102,7 +102,8 @@ desktop/navigation/hotkeys.html	desktop/navigation/bar.html	neutral-keep
 desktop/navigation/hotkeys.html	desktop/navigation/transition.html	neutral-keep	
 desktop/navigation/hotkeys.html	desktop/navigation/windows.html	neutral-keep	
 desktop/navigation/hotkeys.html	desktop/session/config.html	neutral-keep	
-desktop/navigation/hotkeys.html	paths/desktop-basics.html	neutral-keep	
+desktop/navigation/hotkeys.html	paths/desktop-basics.html	neutral-keep
+desktop/navigation/hotkeys.html	paths/everyday-desktop.html	neutral-keep	
 desktop/navigation/hotkeys.html	terminal/shell/tools.html	neutral-keep	
 desktop/navigation/index.html	desktop/appearance/theming.html	neutral-keep	
 desktop/navigation/index.html	desktop/displays.html	neutral-keep	
@@ -144,7 +145,8 @@ desktop/tasks/index.html	desktop/tasks/faq.html	neutral-keep
 desktop/tasks/index.html	desktop/tasks/keyboard-touchpad.html	neutral-keep	
 desktop/tasks/index.html	desktop/tasks/lock-and-idle.html	neutral-keep	
 desktop/tasks/index.html	desktop/tasks/night-light.html	neutral-keep	
-desktop/tasks/index.html	desktop/tasks/notifications.html	neutral-keep	
+desktop/tasks/index.html	desktop/tasks/notifications.html	neutral-keep
+desktop/tasks/index.html	paths/everyday-desktop.html	neutral-keep	
 desktop/tasks/screenshots.html	desktop/apps/editor.html	neutral-keep	
 desktop/tasks/screenshots.html	desktop/apps/media.html	neutral-keep	
 desktop/tasks/screenshots.html	desktop/commands.html	neutral-keep	

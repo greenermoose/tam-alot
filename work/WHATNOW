@@ -3,7 +3,7 @@ WHATNOW
 What tam-alot is doing and what comes next. Read this first;
 revise it at the end of every session (work/README-work).
 
-Updated: 2026-12-21, with W77
+Updated: 2026-12-21, with W78
 
 STATE
 
@@ -329,6 +329,24 @@ STATE
   rows. Awaiting non-author review and Fred
   acceptance.
 
+  W78 (0.177.0) authored PH07's sixth slice
+  (P09, everyday workflows): the Volume 0 tasks
+  hub gains an at-a-glance table (default
+  shortcut, owning command, read-only check per
+  task, shortcuts from tam-twig 844b0d2 defaults);
+  the Volume 1 everyday-desktop path's stub
+  expert section is replaced with the
+  record/change/re-read/restore pattern, where
+  state lives, quantities, trade-offs, a failure
+  catalog keyed to the task pages, and folded
+  answers. No new page and no task page rewritten.
+  One finding recorded, not fixed here: the
+  notifications task page's Meta+Shift+H and
+  Meta+Ctrl+N chords do not appear in the shipped
+  tam-twig defaults at 844b0d2, so the hub map
+  omits notification chords. Awaiting non-author
+  review and Fred acceptance.
+
   P06 is closed (W64). PH06 (P08) items 1-3 are
   done and the exemplar is deepened (W67). The
   Tamlinux-component exemplar is authored (W69) and
@@ -400,13 +418,14 @@ STATE
 
 NEXT
 
-  1. PH07 (P09) next item in order (everyday
-     workflows), briefed on
+  1. PH07 (P09) next item in order (first-week
+     path), briefed on
      docs/corpus-slice-brief.md; claim tam-bud too for
      pages that live there. W75 (keybindings and
      configuration reference, 0.174.0), W76 (tam
-     command family reference, 0.175.0), and W77
-     (upgrade and rollback, 0.176.0) are authored
+     command family reference, 0.175.0), W77
+     (upgrade and rollback, 0.176.0), and W78
+     (everyday workflows, 0.177.0) are authored
      and await non-author review and Fred acceptance;
      none blocks the next item.
   2. P24's two open points are deferred by Fred to when

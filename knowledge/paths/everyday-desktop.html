@@ -177,10 +177,62 @@ terminal font: 9 pt</out></tam-cmd>
 </section>
 
 <section data-level="expert">
-<h2>Desktop task map</h2>
+<h2>How the everyday tasks fit together</h2>
 
-<p>Use the linked stages for capture and clipboard, sound and wireless devices, display hardware, and input controls. Each task should leave the machine as it found it: capture and paste into scratch space, then close without saving; change night light with the same control you used to turn it on.</p>
+<h3>Reference: one pattern, nine tasks</h3>
+<p>Each stage above is one task page, and each task page drives the same small helpers whether you use its shortcut, its panel, or its command line. The pattern that makes the stages safe to experiment with is always the same:</p>
+<ol>
+<li><strong>Record</strong> the current value with the task's read-only check.</li>
+<li><strong>Change one thing</strong> with the panel, chord, or command named on the task page.</li>
+<li><strong>Read again</strong> with the same check, and compare against what you recorded.</li>
+<li><strong>Restore</strong> with the same control, then read once more. Where a task leaves an artefact instead of a setting — a screenshot file, a copied item — restore means closing the scratch copy and removing what you made.</li>
+</ol>
+<p>The hub at <a href="desktop/tasks/index.html">Everyday desktop tasks</a> tabulates each task's default shortcut, owning command, and read-only check in one place; <a href="desktop/commands.html">Desktop commands</a> documents how each helper works underneath. This section adds what neither tabulation carries: why the pattern works, where it silently does not, and how the tasks fail.</p>
 
+<h3>Mechanism: where the state lives</h3>
+<p>The values these checks print are not arguments in a file you edit. They are live session state: the default audio sink in PipeWire, the radio block in the kernel, the gamma ramp in the compositor, a state file for Stay Awake, three settings files driven in lockstep for text size. That is why step 3 works — the read-only check asks the same owner the control just changed, so agreement between the two readings is evidence the change landed, and disagreement localises the fault to the owner that did not move.</p>
+<p>Three helpers act without reporting back, and the pattern has to compensate. The Stay Awake toggle (<code>Meta + Ctrl + I</code>) is silent, so <code>tam-toggle-idle status</code> is the only confirmation. <code>tam-bluetooth-device</code> discards its pairing and connection output, so a failed pair looks exactly like a successful one until you check the panel or <code>bluetoothctl devices</code>. Brightness steps take a non-blocking lock: a second step while one is still running exits 0 and does nothing, so a press that seems ignored has not failed — read the level, then press again.</p>
+
+<h3>Quantities worth knowing</h3>
+<ul>
+<li>Volume keys move the output by 5 percent (<code>raise</code>/<code>lower</code>); an explicit <code>+N</code>/<code>-N</code> steps by <code>N</code> percent, clamped to 0–100. A mute toggle seen twice within 250 ms counts once.</li>
+<li>Brightness keys step by 5 percent, except within 5 percent of the bottom, where they step by 1 percent so the low end stays reachable; targets clamp to 1–100 percent.</li>
+<li>Text size is one integer from 9 to 20 px, anchored so 12 px is the default everywhere; <code>reset</code> removes the override instead of writing 12 back.</li>
+<li>Night light counts as on below 6000 K; turning it on sets 4000 K and turning it off resets the gamma ramp.</li>
+<li><code>tam-bluetooth-power on</code> waits up to 2 seconds for a controller to report powered before asking BlueZ directly.</li>
+</ul>
+
+<h3>Trade-offs: panel, chord, or command</h3>
+<p>Panels and chords are for hands: immediate, reversible, and visible. Commands are for scripts and for proof: the same helpers accept arguments, print exit statuses, and can be recorded with the read-only checks around them, which is what the capstone's before-and-after readings rely on. Nothing is gained in capability by choosing one door over the other — they reach the same helper — but a change made from a panel can only be verified by reading state afterwards, while a command's exit status is part of the evidence. One apparent exception is Bluetooth power: <code>bluetoothctl power off</code> on its own lasts only until the next boot, while <code>tam-bluetooth-power off</code> sets the persistent kernel radio block, so the Tamlinux command is the durable form of the same intent.</p>
+
+<h3>Failure catalog</h3>
+<table>
+<tr><th>Symptom</th><th>Likely cause</th><th>Check that separates them</th></tr>
+<tr><td>A panel or toggle does nothing, or a command says the dock is not running</td><td>The shell that owns the panel is not running or not responding; capture, lock, and night light likewise need a running compositor session</td><td>Run the task's read-only check: <code>tam-shell clipboard status</code> failing quietly with <code>-q</code> still reports a call the dock cannot serve. Then follow <a href="desktop/tasks/clipboard.html">Finding something you copied earlier</a></td></tr>
+<tr><td><code>tam-brightness-display</code> prints nothing</td><td>The display backend cannot answer — an external monitor over DDC that does not reply, for example</td><td>Exit status 1 with no output means exactly that; the level is unchanged. See <a href="desktop/tasks/displays.html">Arranging your screens and changing brightness</a></td></tr>
+<tr><td>Volume keys move a level, but sound still comes from the wrong place</td><td>The resolved sink is a tuning filter chain with nothing downstream, so steps land on the filter instead of the physical output</td><td><code>tam-audio-output-sink</code> prints the sink actually used; switch away from the tuning sink with <code>tam-audio-output-switch</code>. See <a href="desktop/tasks/audio.html">Changing the volume and choosing speakers or headphones</a></td></tr>
+<tr><td>Pairing appeared to succeed, but the device never connects</td><td><code>tam-bluetooth-device</code> discards pairing output, so an out-of-range failure is silent</td><td><code>tam-bluetooth-power is-on; echo exit=$?</code> separates radio-off (exit 1) from device-level failure; then check <code>bluetoothctl devices</code>. See <a href="desktop/tasks/bluetooth.html">Connecting Bluetooth headphones or a mouse</a></td></tr>
+<tr><td>Silencing notifications errors instead of toggling</td><td>The command contract exists, but the dock route it calls is not provided yet — planned work, not a setting you missed</td><td><code>tam-toggle-notification-silencing</code> expects <code>on</code> or <code>off</code> back from the shell; anything else is an error. See <a href="desktop/tasks/notifications.html">Reading and dismissing notifications</a> and the Session control cluster in <a href="desktop/commands.html">Desktop commands</a></td></tr>
+<tr><td>A screenshot or recording produced nothing</td><td>The region picker was cancelled, which exits without copying or saving anything; a recording helper also refuses to start while another capture holds its lock</td><td><code>tam-capture-screenrecording --status</code> prints nothing and exits 1 when it owns no running recorder. See <a href="desktop/tasks/screenshots.html">Taking a screenshot or recording the screen</a></td></tr>
+<tr><td>The touchpad toggle does not survive, or nothing happens</td><td>The toggle remembers a disabled device in a state file under a retired compositor's path, and on the current compositor nothing reads that file back</td><td>There is no read-only state query; treat the on-screen display as the only report and see the Input devices cluster in <a href="desktop/commands.html">Desktop commands</a></td></tr>
+</table>
+
+<h3>Advanced usage: the four readings as a script</h3>
+<p>The capstone's four read-only commands are independent processes with machine-readable answers, so the record-change-restore loop composes into a short script unchanged: print the four values, make one change, print them again, and diff the two runs. Exit-status-only checks need <code>echo exit=$?</code> appended, because their output is empty by design — <code>tam-bluetooth-power is-on</code> and <code>tam-capture-screenrecording --status</code> both report solely through the status. That is the whole technique: any everyday task whose helper has a read-only form can be driven and verified this way without a panel.</p>
+
+<h2>Check yourself</h2>
+<section class="quiz">
+<details class="q"><summary><i>Why does re-reading with the same check prove more than watching the panel change?</i></summary><p>The check asks the owner of the state (PipeWire, the kernel radio block, the compositor, the settings files) rather than the surface that sent the request, so agreement separates "the control responded" from "the state actually moved".</p><p><strong>Expected sandbox state:</strong> No sandbox in this expert section; no simulated files or output are expected.</p></details>
+<details class="q"><summary><i>A brightness key press seems ignored. Failed, or not?</i></summary><p>Not necessarily: overlapping steps are dropped silently with exit status 0 by the non-blocking lock. Read the level with <code>tam-brightness-display</code>; if it moved, the press landed, and if not, press again.</p><p><strong>Expected sandbox state:</strong> No sandbox in this expert section; no simulated files or output are expected.</p></details>
+<details class="q"><summary><i>Which everyday actions hide their outcome, and what compensates for each?</i></summary><p>Stay Awake (silent toggle — compensate with <code>tam-toggle-idle status</code>), Bluetooth pairing (<code>tam-bluetooth-device</code> discards output — compensate with the panel or <code>bluetoothctl devices</code>), and the touchpad toggle (no state query — the on-screen display is the only report).</p><p><strong>Expected sandbox state:</strong> No sandbox in this expert section; no simulated files or output are expected.</p></details>
+</section>
+
+<h2>Sources, open problems and further reading</h2>
+<p>Helper mechanisms, quantities, and failure behaviour are documented cluster by cluster in <a href="desktop/commands.html">Desktop commands</a>, from the owning sources in <code>tam-stem/src/commands/</code> (<code>tam-audio-output-volume</code>, <code>tam-audio-output-sink</code>, <code>tam-audio-output-switch</code>, <code>tam-bluetooth-power</code>, <code>tam-bluetooth-device</code>, <code>tam-brightness-display</code>, <code>tam-display-text-size</code>, <code>tam-toggle-idle</code>, <code>tam-toggle-input-device</code>, <code>tam-toggle-notification-silencing</code>) and <code>tam-twig/src/commands/</code> (<code>tam-capture-screenshot</code>, <code>tam-capture-screenrecording</code>, <code>tam-shell</code>, <code>tam-system-lock</code>, <code>tam-toggle-nightlight</code>). Default shortcuts are from <code>src/desktop/session/tam-pane.lua</code> in tam-twig at commit <code>844b0d2</code>, as checked on the <a href="desktop/navigation/hotkeys.html">keybindings and configuration reference</a>.</p>
+<h3>Open problems and the practical frontier</h3>
+<p>No open problem hides in the pattern itself. The practical frontier is the two helpers without a read-only form: notification silencing, whose dock delivery is planned, and the touchpad toggle, whose persisted state nothing reads back on the current compositor. When either lands, its row in the hub table gains a check and the pattern covers all nine tasks.</p>
+<h3>Improve it</h3>
+<p>If a task page gains a read-only check this section does not name, add it to the hub table and to the pattern's step 1 examples in the same change; the map is only useful while every row's check can actually be run.</p>
 </section>
 
 <h2>Next paths</h2>

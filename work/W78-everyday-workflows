@@ -1,0 +1,212 @@
+W78 EVERYDAY WORKFLOWS (P09 / PH07 SIXTH SLICE)
+
+Date: 2026-12-21
+AI harness: Muse Code
+AI model: muse-ember-1.1
+Commits: the commits adding this record
+Continues: W77
+
+SLICE HEADER (docs/corpus-slice-brief.md)
+
+- Goal: a reader can find, for any everyday
+  desktop task, the default shortcut, the command
+  underneath, and the read-only check that shows
+  the current value -- and can run the same
+  record / change one thing / re-read / restore
+  loop on every task without opening a terminal
+  first or editing a file.
+- Plan item: plans/P09-tamlinux-user-core.md,
+  "Everyday workflows" (PH07 sixth item, in P09
+  order; WHATNOW NEXT item 1 and the W77 handoff
+  name it next). W75, W76 and W77 non-author
+  reviews are still pending and do not block it.
+- Claim: tam-alot scopes
+  knowledge/paths/everyday-desktop.html,
+  knowledge/volume0-pages.tsv, VERSION,
+  knowledge/version, ROADMAP.md, P09,
+  work/W78-everyday-workflows, work/WHATNOW;
+  tam-bud scopes knowledge/desktop/tasks/index.html,
+  knowledge/volume1-pages.tsv, knowledge/version,
+  ROADMAP.md. New cross-volume links:
+  desktop/tasks/index.html ->
+  desktop/commands.html and
+  paths/everyday-desktop.html (rows in tam-bud
+  volume1-pages.tsv), paths/everyday-desktop.html
+  -> desktop/tasks/index.html and
+  desktop/navigation/hotkeys.html (rows in
+  tam-alot volume0-pages.tsv), all neutral-keep.
+- Owning volumes: desktop/tasks/index.html is
+  Volume 0 (tam-bud); paths/everyday-desktop.html
+  is Volume 1 (tam-alot). One deepened cluster of
+  two existing pages; no new page. The nine task
+  pages keep their content; this slice links them
+  into one way of working instead of duplicating
+  them, as P09's item words it.
+- Pages: tam-bud knowledge/desktop/tasks/index.html
+  (novice hub gains an "Everyday controls at a
+  glance" table: task, default shortcut, owning
+  command, read-only check; plus pointers to
+  Desktop commands and the guided path);
+  tam-alot knowledge/paths/everyday-desktop.html
+  (expert section replaces its two-sentence stub:
+  the record/change/re-read/restore pattern, where
+  state lives, silent helpers, quantities,
+  trade-offs, a seven-row failure catalog keyed
+  to task pages, advanced usage, folded answers,
+  sources and practical frontier. Novice and
+  learner sections unchanged).
+- Templates: existing pages deepened in place
+  (hub = single-table kind; path = path.html
+  anatomy retained). Declared levels unchanged:
+  hub stays novice shared text; the path keeps
+  novice/learner/expert, and only the expert
+  section grows.
+- Sources: shortcuts from
+  tam-twig/src/desktop/session/tam-pane.lua at
+  844b0d2 (Meta+Ctrl+a/b/c/d/i/j/l/v, Print,
+  Alt+Print, Meta+Print, Meta+Ctrl+Print,
+  XF86Audio*, XF86MonBrightness*, XF86KbdBrightness*);
+  helper mechanisms, quantities and failure
+  behaviour from the W55-W63 expert clusters on
+  desktop/commands.html, themselves sourced from
+  tam-stem/src/commands/ and tam-twig/src/commands/
+  at their W63-era commits; notifications delivery
+  status from that page's session cluster
+  (dock route reported not provided yet, planned).
+- Links: root-relative, no leading slash, no
+  ../, no fragment to another page. Same-volume
+  task-page links need no manifest rows.
+- Terms: no new glossary page; every term used
+  already has one (used sparingly, linked only
+  where the pre-existing text linked it).
+- Version: minor step 0.176.0 -> 0.177.0 (deepened
+  cluster, W73-W77 precedent), set in the same
+  commits in both repositories. Re-read at commit
+  time: both heads still at 0.176.0, no W78 taken.
+
+AUTHOR CHECKS (expert standard, for the path's
+new expert section; the hub table is a checked
+reference, not a teaching section)
+
+- [x] Reference: the record/change/re-read/restore
+  pattern as four numbered steps; hub table rows
+  name precise shortcuts, commands and checks.
+- [x] Mechanism: where each value lives (PipeWire
+  default sink, kernel rfkill block, compositor
+  gamma, Stay Awake state file, three lockstep
+  settings files); three silent helpers named
+  with their compensating check.
+- [x] Quantities: volume +-5 percent and 250 ms
+  mute debounce, brightness 5 percent / 1 percent
+  near the bottom clamped 1-100, text size 9-20 px
+  anchored at 12, night light on below 6000 K /
+  4000 K on, Bluetooth power wait 2 s. All from
+  the sourced commands.html clusters; no new
+  measurement claimed.
+- [x] Trade-offs: panel/chord vs command line
+  (same helper, different evidence); bluetoothctl
+  power off vs tam-bluetooth-power off (rfkill
+  persistence across reboot).
+- [x] Failure catalog: seven rows, symptom /
+  cause / separating check, each ending at the
+  task page or cluster that owns the fix.
+- [x] Advanced usage: the four readings as a
+  composable script loop; exit-status-only checks
+  explained.
+- [x] Check yourself: three folded questions
+  (why re-read proves more than the panel, the
+  dropped brightness step, the three silent
+  actions and their compensations), each with an
+  expected-sandbox-state line added after
+  corpus-check's anatomy gate asked for it.
+- [x] Close: Sources paragraph naming owning
+  source files and the defaults commit, cited in
+  place via Desktop commands and the hotkeys
+  reference; practical frontier named (the two
+  helpers without a read-only form); Improve it
+  says how the map stays runnable.
+- [x] Every number and command checked: quantities
+  traced to desktop/commands.html clusters
+  (W55-W63, themselves source-checked); shortcuts
+  traced to tam-pane.lua at 844b0d2; read-only
+  forms run 2026-12-21 on bosgame-tamlinux
+  (below). No invented output printed: neither
+  page quotes machine values, only check forms
+  and exit-status meanings.
+- [x] Northstar items: kinds and levels fit;
+  task names in the hub table are the words a
+  reader searches; planned delivery stated as
+  planned (notifications); generic panel/key
+  lore linked, not restated; no page retired.
+
+FINDING RECORDED, NOT FIXED HERE
+
+  The notifications task page
+  (desktop/tasks/notifications.html) and the
+  everyday-desktop path's learner quiz name
+  Meta+Shift+H (history) and Meta+Ctrl+N
+  (silencing) chords. Neither chord appears in
+  tam-twig/src/desktop/session/tam-pane.lua at
+  844b0d2 (the shipped defaults the W75 checker
+  verifies); they may be bound by the shell or
+  dock elsewhere, which this slice did not trace.
+  The hub map therefore prints no notification
+  shortcut ("See the task page"). A follow-up
+  slice should either source those chords or
+  correct the task page.
+
+CHECKED AGAINST
+
+  tam-twig/src/desktop/session/tam-pane.lua at
+  844b0d2 (bind lines for clipboard, capture,
+  audio, bluetooth, display, idle, lock, night
+  light, brightness and volume keys; Meta+Shift
+  list confirming no Meta+Shift+h);
+  tam-bud/knowledge/desktop/navigation/hotkeys.html
+  (W75 reference, same commit);
+  tam-alot/knowledge/desktop/commands.html expert
+  clusters (W57-W63 checks, quantities, edge
+  cases); read-only runs on bosgame-tamlinux,
+  2026-12-21, inside the agent sandbox (no
+  Wayland socket, no dock): tam-display-text-size
+  printed its three lines; tam-toggle-nightlight
+  --status and tam-toggle-idle status printed
+  their JSON shapes; tam-bluetooth-power is-on
+  exited 1 silently (no adapter in the sandbox);
+  tam-capture-screenrecording --status printed
+  nothing and exited 1 (matches the commands.html
+  reading); tam-shell clipboard status reported
+  the dock not running (exit 1); tam-audio-output-sink
+  printed an empty name with exit 0 in the sandbox,
+  so no sink value is quoted anywhere.
+
+REVIEWER BLOCK
+
+- Reviewer: pending. A fresh non-author session
+  must rerun every printed command form, recheck
+  every shortcut against tam-pane.lua at 844b0d2,
+  recompute or re-trace every quantity, and make
+  the expert-missing pass before this slice is
+  done. Verdict and corrections land here at the
+  version they are applied in. Fred's acceptance
+  closes the item.
+
+DONE WHEN
+
+- [x] make lint passes in tam-alot (full run).
+- [x] make corpus-check passes in tam-alot with
+  both volumes assembled (2284 pages; the three
+  anatomy warnings on the new expert quiz were
+  fixed and the check rerun clean).
+- [x] make check passes in tam-alot (check-repo,
+  unit tests, lint, cross-volume manifests, W75
+  keybinding reference); tam-bud
+  make corpus-check with TAM_ALOT_SRC passes
+  (2284 pages, checks passed).
+- [x] Version files and ROADMAP lines agree in
+  both repositories (0.177.0).
+- [x] This record written and WHATNOW revised.
+- [x] Commits carry only claimed paths, on dev,
+  with Co-authored-by / AI-Tool / AI-Model
+  trailers. No stage word, tag, or push to test
+  or main is part of a slice.
