@@ -1,9 +1,8 @@
 # P23 · PH21 Hardware depth: the machine on the desk
 
-**Status:** Proposed (corpus `0.170.0`), awaiting Fred's decision. Not
-in the phase order Fred accepted on 2026-12-21. Written in W67 because
-the goal includes the workstation's hardware, and R4 and P07–P22 do not
-cover it as a subject.
+**Status:** Not started (corpus `0.170.0`). Accepted by Fred on
+2026-12-21. Written in W67 because the goal includes the workstation's
+hardware, and R4 and P07–P22 do not cover it as a subject.
 
 ## Goal
 
@@ -86,6 +85,10 @@ alternative first.
 
 ## Open points
 
-- For Fred: accept this phase, and where it goes in the order. The
-  proposal is after PH09 (P11), beside PH15 (P17), and before PH19
-  (P21) and the release gate.
+- None.
+
+## Decisions
+
+- Decided by Fred, 2026-12-21: P23 is accepted as PH21, in the place
+  proposed: after PH09 (P11), beside PH15 (P17), and before PH19 (P21)
+  and PH20 (P22).

@@ -1,7 +1,7 @@
 # P07 · Program: a corpus that can make a PhD-level expert
 
 **Status:** In progress (corpus `0.170.0`): PH06 (P08) is under way.
-Phase order accepted by Fred, 2026-12-21. PH21 (P23) proposed in W67.
+Phase order accepted by Fred, 2026-12-21. PH21 (P23) added on Fred's acceptance, 2026-12-21.
 
 ## Goal
 
@@ -40,19 +40,19 @@ not in any repository; P08 regenerates them reproducibly and replaces them.
 | PH16 | P18 | Network and security operations | PH09 |
 | PH17 | P19 | Creation and office workflows | PH12 |
 | PH18 | P20 | Foundations: mathematics, law, history, people | PH10 |
-| PH19 | P21 | Mastery architecture and currency | PH09–PH18 |
+| PH19 | P21 | Mastery architecture and currency | PH09–PH18, PH21 |
 | PH20 | P22 | Release gate for 1.0.0 | all |
-| PH21 | P23 | Hardware depth (proposed in W67, not yet accepted) | PH09 |
+| PH21 | P23 | Hardware depth | PH09 |
 
 Phases with no dependency between them may run at the same time in
 separate claims. Tamlinux itself comes first because it is the corpus's
 reason to exist and its thinnest part; the depth pilot and research method
 run beside it because they raise every later phase.
 
-PH21 (P23) is a proposal, not part of the accepted order. The goal
-covers hardware as well as software, and no accepted phase teaches the
-devices themselves. If Fred accepts it, PH19 and PH20 also depend on
-it.
+PH21 (P23) was added after the first order was accepted, because the
+goal covers hardware as well as software and no earlier phase teaches
+the devices themselves. It runs beside PH15 (P17), and PH19 and PH20
+depend on it.
 
 ## Versions
 
@@ -111,8 +111,9 @@ records that version. 1.0.0 is not a number an agent sets; see P22.
   phases P09–P20.
 - Decided by Fred, 2026-12-21: 1.0.0 covers both volumes and the `tam` reader
   together (P22).
+- Decided by Fred, 2026-12-21: P23 (hardware depth) is accepted as PH21,
+  after PH09, beside PH15, and before PH19 and PH20.
 
 ## Open points
 
-- For Fred: accept or reject PH21 (P23, hardware depth) and its place
-  in the order.
+- None.

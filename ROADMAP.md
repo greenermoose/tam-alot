@@ -3,7 +3,7 @@
 Tam-alot owns Volume 1 of the offline Tamlinux Guide.
 
 - **Current version:** `0.170.0` (branch `dev`)
-- **Progress:** PH01–PH05 done (P06 closed on Fred's acceptance of C2, 2026-12-21). PH06 (P08, foundations and measurement) is in progress: the metrics baseline landed at 0.169.9 (W64), checked cross-volume manifests at 0.169.10 (W65), and the expert-depth standard at 0.169.11 (W66). W67 (0.170.0) deepened its exemplar and tightened the standard after review. A Tamlinux-component exemplar and the slice brief remain. PH21 (P23, hardware depth) is proposed and awaits Fred's decision. PH07–PH20 (P09–P22) come from review R4; Fred accepted their order on 2026-12-21.
+- **Progress:** PH01–PH05 done (P06 closed on Fred's acceptance of C2, 2026-12-21). PH06 (P08, foundations and measurement) is in progress: the metrics baseline landed at 0.169.9 (W64), checked cross-volume manifests at 0.169.10 (W65), and the expert-depth standard at 0.169.11 (W66). W67 (0.170.0) deepened its exemplar and tightened the standard after review. A Tamlinux-component exemplar and the slice brief remain. Fred accepted PH21 (P23, hardware depth) on 2026-12-21. PH07–PH20 (P09–P22) come from review R4; Fred accepted their order on 2026-12-21.
 - **Goal (Fred, 2026-12-21):** empower a reader to become a PhD-level expert about anything they want to know about their Tamlinux workstation.
 - **Versioning:** VERSION continues the corpus version series.
 
@@ -130,7 +130,7 @@ Versions are assigned when work lands, under the shared-series rule
 | PH18 | Foundations: mathematics, law, history, people | [P20](plans/P20-foundations-math-law-history.md) | Not started |
 | PH19 | Mastery architecture and currency (takes in P06 C3) | [P21](plans/P21-mastery-and-currency.md) | Not started |
 | PH20 | Release gate for 1.0.0, on Fred's Release | [P22](plans/P22-release-gate.md) | Not started |
-| PH21 | Hardware depth: processor, memory, storage devices, buses, firmware, sensors and the devices people touch | [P23](plans/P23-hardware-depth.md) | Proposed (W67); awaiting Fred |
+| PH21 | Hardware depth: processor, memory, storage devices, buses, firmware, sensors and the devices people touch | [P23](plans/P23-hardware-depth.md) | Not started (accepted by Fred, 2026-12-21) |
 
 Supporting plans, all done: [P03](plans/P03-refactor-dev-lua.md) (dev.lua
 refactor), [P04](plans/P04-makefile-and-scripts-cleanup.md) (Makefile and

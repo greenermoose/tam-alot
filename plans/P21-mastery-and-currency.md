@@ -35,7 +35,7 @@ Assigned at landing. Work items:
 
 ## Dependencies
 
-None added. Tool changes are Lua 5.5 in tam-bud.
+None added. Follows PH09–PH18 and PH21 (P23, hardware depth). Tool changes are Lua 5.5 in tam-bud.
 
 ## Risks
 
