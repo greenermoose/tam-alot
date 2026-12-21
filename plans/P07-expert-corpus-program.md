@@ -136,6 +136,9 @@ records that version. 1.0.0 is not a number an agent sets; see P22.
 - Decided by Fred, 2026-12-21: P24 (help entry points) is accepted as
   PH22 on the middle path: `tam` first, after PH07, then one program at
   a time.
+- Decided by Fred, 2026-12-21: no translation before 1.0.0. Pages are
+  written to be translation-ready (`docs/corpus-authoring.md`), and
+  translation is revisited after 1.0.0.
 - Decided by Fred, 2026-12-21: new style rules go in the existing Lua
   linter (rule data in tam-bud, synced here with `make lint-sync`). No
   new tools or dependencies, so no Vale.

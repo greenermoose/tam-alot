@@ -97,12 +97,12 @@ repository in C or Lua 5.5, with no new runtime dependency.
   that `tam show` opens, and one search that also finds commands and
   keys) after the Tamlinux pages in P09 exist, then extend it one
   program at a time.
+- Decided by Fred, 2026-12-21: no translation before 1.0.0; pages are
+  translation-ready only (P07).
 
 ## Open points
 
 - How a help link is spelled: a freedesktop `help:` URI, `tam:` names
   like `tam:topics`, or plain Guide paths. (The middle path settled that
   `tam` opens them and that the one search lives in `tam` first.)
-- Translation before 1.0.0, or translation-ready only (the northstar's
-  default: ready only)?
 - Where do tester questions go, so that answers become pages?

@@ -91,6 +91,18 @@ documentation):
   down: install, recovery, networking and backup or restore. The local
   Arch Wiki is optional and may be absent.
 
+## Writing so pages can be translated later
+
+The Guide is English until after 1.0.0, but pages are written so a
+translation could be made from them without rewriting:
+
+- Put words in the page text, never only inside an image or diagram.
+- Do not point by position ("above", "below", "on the left"). Name the
+  section or link it.
+- Write link text that makes sense on its own; never "click here" or
+  "this page".
+- Use one term for one concept, the one the glossary uses.
+
 ## Where facts live
 
 | Claim | Authority | Not |
