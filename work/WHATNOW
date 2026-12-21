@@ -3,7 +3,7 @@ WHATNOW
 What tam-alot is doing and what comes next. Read this first;
 revise it at the end of every session (work/README-work).
 
-Updated: 2026-12-21, with W75
+Updated: 2026-12-21, with W76
 
 STATE
 
@@ -294,6 +294,24 @@ STATE
   siblings are present. Awaiting non-author
   review and Fred acceptance.
 
+  W76 (0.175.0) authored PH07's fourth slice
+  (P09, tam command family reference):
+  help/tam.html (Volume 0) expert now carries
+  checked guide and system subcommand tables
+  (21 --verbose lines, 23 dispatch verbs),
+  global options and environment, the measured
+  0/1/2/3 exit-code contract, a failure catalog
+  (including tam man ls exiting 1 while
+  man -w ls resolves, cause not separated),
+  trade-offs and folded answers, all checked
+  at tam-bud 3bcc9e8. The learner --version
+  sandbox now shows the four-line form. Volume 1
+  desktop/commands.html points to it, and the
+  developer page's inventory rows for look/
+  inspect, install and upgrade were corrected
+  against the same source. Awaiting non-author
+  review and Fred acceptance.
+
   P06 is closed (W64). PH06 (P08) items 1-3 are
   done and the exemplar is deepened (W67). The
   Tamlinux-component exemplar is authored (W69) and
@@ -365,13 +383,14 @@ STATE
 
 NEXT
 
-  1. PH07 (P09) next item in order (tam command
-     family reference), briefed on
+  1. PH07 (P09) next item in order (upgrade and
+     rollback), briefed on
      docs/corpus-slice-brief.md; claim tam-bud too for
      pages that live there. W75 (keybindings and
-     configuration reference) is authored at 0.174.0
-     and awaits non-author review and Fred acceptance;
-     that does not block the next item.
+     configuration reference, 0.174.0) and W76 (tam
+     command family reference, 0.175.0) are authored
+     and await non-author review and Fred acceptance;
+     neither blocks the next item.
   2. P24's two open points are deferred by Fred to when
      their work starts: help-link spelling with PH22
      stage 1 (after PH07), tester questions with the

@@ -1,6 +1,6 @@
 # P09 · PH07 Tamlinux user core
 
-**Status:** In progress. Install, deepened landed at corpus `0.172.0` (W73) and passed non-author review with corrections at `0.172.1`; subject to Fred's acceptance. Tags, workspaces and monitor sets authored at corpus `0.173.0` (W74) and accepted by Fred on 2026-12-21. Keybindings and configuration reference authored at corpus `0.174.0` (W75), awaiting non-author review and Fred acceptance. Remaining items below are not started.
+**Status:** In progress. Install, deepened landed at corpus `0.172.0` (W73) and passed non-author review with corrections at `0.172.1`; subject to Fred's acceptance. Tags, workspaces and monitor sets authored at corpus `0.173.0` (W74) and accepted by Fred on 2026-12-21. Keybindings and configuration reference authored at corpus `0.174.0` (W75), awaiting non-author review and Fred acceptance. Tam command family reference authored at corpus `0.175.0` (W76), awaiting non-author review and Fred acceptance. Remaining items below are not started.
 
 ## Goal
 
@@ -46,6 +46,13 @@ Assigned at landing. Work items, each sourced from the owning repository:
 - **tam command family reference.** User-facing commands, flags, exit
   codes, scripting contract; finishes what C2 began on
   `desktop/commands.html`.
+  **Authored at 0.175.0 (W76):** `help/tam.html` (Volume 0) expert
+  gains checked guide/system subcommand tables, global options and
+  environment, and the measured 0/1/2/3 exit-code contract at tam-bud
+  `3bcc9e8`; learner version sandbox and host-command list corrected;
+  Volume 1 `desktop/commands.html` points to it, and the developer
+  page's subcommand inventory rows were corrected against the same
+  source.
 - **Upgrade and rollback.** Cultivar and component versions, candidates
   and the Test, Run and Release stages as a reader meets them, and
   returning to an earlier working state.

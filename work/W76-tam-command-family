@@ -1,0 +1,206 @@
+W76 TAM COMMAND FAMILY REFERENCE (P09 / PH07 FOURTH SLICE)
+
+Date: 2026-12-21
+AI harness: Muse Code
+AI model: muse-ember-1.1
+Commits: the commits adding this record
+Continues: W75
+
+SLICE HEADER (docs/corpus-slice-brief.md)
+
+- Goal: a reader can look up any tam subcommand --
+  its form, options, environment and folklore-free
+  exit codes -- and trust the table because every
+  row was checked against the shipped source and
+  the measured binary.
+- Plan item: plans/P09-tamlinux-user-core.md,
+  "tam command family reference" (PH07 fourth
+  item, in P09 order; WHATNOW NEXT item 1 and
+  the W75 handoff name it next).
+- Claim: tam-alot scopes desktop/commands.html,
+  tamlinux/development/tam.html,
+  volume0-pages.tsv, VERSION, knowledge/version,
+  ROADMAP.md, P09, work/W76-tam-command-family,
+  work/WHATNOW; tam-bud scopes help/tam.html,
+  knowledge/version, ROADMAP.md,
+  volume1-pages.tsv. New cross-volume links:
+  desktop/commands.html -> help/tam.html (row in
+  volume0-pages.tsv) and help/tam.html ->
+  tamlinux/development/tam.html (row added to
+  volume1-pages.tsv), both neutral-keep.
+- Owning volumes: help/tam.html is Volume 0
+  (tam-bud); commands.html and the developer
+  tam.html are Volume 1 (tam-alot). One deepened
+  cluster across both, no new page.
+- Pages: tam-bud knowledge/help/tam.html
+  (learner: four-line --version sandbox, host
+  command list; expert: subcommand tables,
+  options and environment, exit codes, choosing,
+  failure catalog, advanced usage, folded
+  answers, open problems);
+  tam-alot knowledge/desktop/commands.html
+  (one pointer paragraph);
+  tam-alot knowledge/tamlinux/development/tam.html
+  (inventory rows for look/inspect, install and
+  upgrade corrected; missing verbs go, whatis,
+  archwiki, wipe, grow, chop, rollback,
+  uninstall, run added).
+- Templates: all three pages already exist with
+  declared levels; levels unchanged.
+- Sources: tam-bud src/tam.c, src/corpus.c,
+  src/man.c at 3bcc9e8; TAM_COMMAND_VERSION
+  0.96.0 in src/version.h; tam --verbose and
+  every subcommand's --help from a build of
+  3bcc9e8 (make command); measured exit codes
+  on bosgame-tamlinux, 2026-12-21.
+- Terms: no new glossary page. No new term in
+  this slice lacks an existing page.
+- Version: minor step to 0.175.0 in both
+  repositories (higher head was tam-bud corpus
+  0.174.1), re-read at commit time.
+
+AUTHOR CHECKS
+
+Expert standard (docs/corpus-pedagogy.md):
+
+- [x] Reference: guide and system subcommand
+  tables with forms; options/environment table;
+  exit-code table.
+- [x] Mechanism: string dispatch in src/tam.c
+  returning handler status; corpus-root
+  resolution in src/corpus.c; independent
+  command/corpus/library/cultivar versions.
+- [x] Quantities: 21 --verbose command lines,
+  23 dispatch verbs, counted from the built
+  binary and the source at 3bcc9e8 and dated
+  on the page. No performance numbers claimed.
+- [x] Trade-offs: show/search/explain; pager/
+  pipe/JSON/terse; tldr/man/info/archwiki/ask;
+  look/check.
+- [x] Failure catalog: uneven --help (exit 2),
+  exit 3 vs exit 1 show misses, stale corpus
+  root, ask with no local model (exit 2),
+  measured tam man ls miss, mutating verbs run
+  as checks.
+- [x] Advanced usage: exit-code branching
+  snippet, run as printed with two topic words.
+- [x] Check yourself: two folded questions
+  (exit 3 vs 1; stale corpus line).
+- [x] Close: sources named on the page with
+  commit; open problems named (verbose omits
+  install/rollback/uninstall/run/welcome;
+  man-by-name failure unexplained).
+
+Honesty rules:
+
+- [x] Every exit code measured as printed or
+  read in source (TAM_EXIT_FAILURE 1,
+  TAM_EXIT_USAGE 2, TAM_EXIT_NOT_FOUND 3 in
+  src/tam.c). Every subcommand form taken from
+  --verbose or that verb's --help at 3bcc9e8.
+- [x] Invented data labelled: the learner
+  --version sandbox is fixed teaching data,
+  as its following paragraph already states.
+- [x] No Python anywhere.
+
+Northstar checks:
+
+- [x] Kind and levels fit; help/tam.html meta
+  already declares novice, learner, expert.
+- [x] Keywords already carry tam, show, search,
+  man, info, help.
+- [x] Stale claims corrected in place: learner
+  --version sandbox (0.86.0/0.164.0, two lines)
+  and the developer inventory rows for
+  inspect, install and upgrade.
+- [x] Retiring pages: not applicable.
+
+DISAGREEMENTS NOTED (corpus-authoring rule)
+
+- tam --verbose lists hi aliases as "hello,
+  hi"; dispatch in src/tam.c also accepts
+  welcome. The page lists all three from
+  dispatch and records the omission as an
+  open problem.
+- tam --verbose omits install, rollback,
+  uninstall and run; dispatch and each verb's
+  own --help include them. Listed on the page
+  from those sources; omission recorded.
+
+DONE
+
+  - help/tam.html expert (was one sentence):
+    full reference per the checks above.
+  - help/tam.html learner: --version sandbox
+    in the current four-line form; go/look/
+    check added to the open-and-find list.
+  - commands.html: pointer to the tam command
+    reference with its manifest row.
+  - Developer inventory: three wrong rows
+    corrected, nine missing verbs added,
+    against the same pinned source.
+  - Corpus 0.175.0 in both version files and
+    both ROADMAPs; P09 status updated.
+
+FAILED
+
+  - First combined corpus-check failed on
+    SUBCOMMAND: a literal invented flag in
+    the exit-code table was read as a tam
+    subcommand. Rephrased to a generic
+    unrecognized argument; rerun passes.
+  - tam man ls --pipe and tam man 1 ls --pipe
+    exit 1 ("no manual page found") with both
+    the dev build and the installed tam,
+    while man -w ls prints
+    /usr/share/man/man1/ls.1.gz. Cause not
+    separated in this slice; recorded on the
+    page as measured and untested there.
+
+VERIFIED
+
+  tam-alot: make lint clean (page-limited and
+  full); make corpus-check passed (2283
+  pages, standalone); make check-repo passes.
+  tam-bud: make corpus-check
+  TAM_ALOT_SRC=../tam-alot passed (2283
+  pages, manifests included);
+  make check-repo passes.
+  Measured on bosgame-tamlinux, 2026-12-21,
+  dev build at 3bcc9e8: exit 0 for
+  tam where /usr/bin/bash and
+  tam search --pipe permissions; exit 1 for
+  search/explain misses, show path miss,
+  where /no/such/path, man ls; exit 2 for
+  unrecognized argument, too many arguments,
+  tam hi/show/help --help forms, ask with no
+  local model; exit 3 for
+  tam show zzz-no-topic --pipe. The advanced
+  usage snippet was run as printed with a
+  missing and a known topic word.
+  Checked against: tam-bud src/tam.c,
+  src/corpus.c, src/man.c, src/version.h at
+  3bcc9e8; tam --verbose and 23 subcommand
+  --help texts from make command build;
+  man -w ls on this host.
+
+HANDOFF
+
+  - Fresh non-author session (different
+    model preferred, or Fred): review
+    against docs/corpus-slice-brief.md.
+    Rerun both corpus-checks and the exit
+    probes; recount --verbose lines and
+    dispatch verbs at 3bcc9e8; check the
+    corpus-root and man claims against
+    src/corpus.c and src/man.c; expert-
+    missing pass on the developer inventory.
+  - Next: PH07 next item (upgrade and
+    rollback), briefed likewise. W75 review
+    also still pending; neither blocks it.
+  - Corpus 0.175.0 on dev in both repos;
+    not pushed.
+
+REVIEWER BLOCK
+
+- Reviewer: pending non-author review.

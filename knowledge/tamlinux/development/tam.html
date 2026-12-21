@@ -111,11 +111,20 @@ Tamlinux cultivar 0.6.22</out>
 <tr><td><code>tam man [SEC] PAGE</code></td><td>Manual Pages</td><td>Interactive roff manual page reader with active hyperlinked cross-references.</td></tr>
 <tr><td><code>tam info [MAN [NODE]]</code></td><td>GNU Info</td><td>Native Texinfo documentation browser with hyperlinked node menus and key navigation.</td></tr>
 <tr><td><code>tam tldr [CMD]</code></td><td>tldr Pages</td><td>Curated offline command-example pages from <code>tldr-pages</code> with hyperlinked references and index browsing.</td></tr>
-<tr><td><code>tam inspect</code></td><td>Host Inspection</td><td>Read-only inspection of host hardware, <a href="glossary/c/cpu.html">CPU</a>, <a href="glossary/r/ram.html">RAM</a>, storage mounts, <a href="glossary/d/drm.html">DRM</a> graphics, and packages.</td></tr>
+<tr><td><code>tam look</code></td><td>Host Inspection</td><td>Read-only inspection of host hardware, <a href="glossary/c/cpu.html">CPU</a>, <a href="glossary/r/ram.html">RAM</a>, storage mounts, <a href="glossary/d/drm.html">DRM</a> graphics, and packages; also available as <code>tam inspect</code>, with <code>--json</code> output and <code>--check [ID]</code> contract checks.</td></tr>
 <tr><td><code>tam check [ID]</code></td><td>Health Assessment</td><td>Evaluates workstation health findings against the versioned offline Check Contract.</td></tr>
 <tr><td><code>tam ask QUESTION</code></td><td>Grounded AI</td><td>Grounded query interface to local <a href="glossary/l/llm.html">LLM</a> servers (e.g. Ollama) with mandatory citations.</td></tr>
-<tr><td><code>tam install</code></td><td>Installation</td><td>Installation framework overview; <code>plan</code>, <code>apply</code> and <code>verify</code> are planned. Inspection is <code>tam inspect</code>.</td></tr>
-<tr><td><code>tam upgrade</code></td><td>Source discovery</td><td>Checks Development, Test, Run and paired Release versions. GitHub checks use bounded <a href="glossary/h/https.html">HTTPS</a> only when explicitly requested.</td></tr>
+<tr><td><code>tam install</code></td><td>Installation</td><td>Alias surface for <code>tam grow</code>, with working granular verbs <code>check</code>, <code>deps</code>, <code>build</code>, <code>apply</code>, <code>verify</code>, and <code>status</code> (checked against <code>tam install --help</code> at tam-bud <code>3bcc9e8</code>).</td></tr>
+<tr><td><code>tam upgrade</code></td><td>Source discovery</td><td>Checks Development, Test, Run and Release source metadata over bounded <a href="glossary/h/https.html">HTTPS</a>; <code>--apply</code> builds and switches the tracked stage after interactive confirmation.</td></tr>
+<tr><td><code>tam go</code></td><td>Activity menu</td><td>Searchable task and program menu in the terminal (also <code>tam start</code>); opening it never starts graphics.</td></tr>
+<tr><td><code>tam whatis</code></td><td>Topic Guides</td><td>Alias of <code>tam explain</code> for looking up one topic guide.</td></tr>
+<tr><td><code>tam archwiki</code></td><td>Arch Wiki</td><td>Offline Arch Wiki pages with hyperlinked references, when a local copy is installed.</td></tr>
+<tr><td><code>tam wipe</code></td><td>Live-USB drives</td><td>Purges approved internal drives from the live USB; <code>--list</code> only shows detected storage.</td></tr>
+<tr><td><code>tam grow</code></td><td>Installation</td><td>Installs a Tamlinux scion, current cultivar by default or a named one with <code>--cultivar</code>; granular <code>check</code>, <code>deps</code>, <code>build</code>, <code>delivery</code>, <code>apply</code>, <code>verify</code>, <code>rollback</code>, and <code>status</code> verbs.</td></tr>
+<tr><td><code>tam chop</code></td><td>Rootstock cut</td><td>Stump-cuts a host back to a bare rootstock; dry run by default, <code>--apply</code> executes.</td></tr>
+<tr><td><code>tam rollback</code></td><td>Recovery</td><td>Rolls the active cultivar back to the previous installed version, optionally by digest.</td></tr>
+<tr><td><code>tam uninstall</code></td><td>Removal</td><td>Removes the installed scion; <code>--self</code> also removes the tam binary and bud docs.</td></tr>
+<tr><td><code>tam run</code></td><td>Cultivar commands</td><td>Launches a command from the installed cultivar.</td></tr>
 <tr><td><code>tam switch STAGE</code></td><td>Source selection</td><td>Builds an exact source and pinned libtam pair under the user development prefix after an interactive preview; permits explicit stage downgrades.</td></tr>
 <tr><td><code>tam switch --rollback</code></td><td>Recovery</td><td>Restores the prior local source generation or verified packaged fallback without network access.</td></tr>
 </table>
