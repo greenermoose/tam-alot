@@ -3,7 +3,7 @@ WHATNOW
 What tam-alot is doing and what comes next. Read this first;
 revise it at the end of every session (work/README-work).
 
-Updated: 2026-12-21, with W55
+Updated: 2026-12-21, with W56
 
 STATE
 
@@ -50,6 +50,14 @@ STATE
   resolution, desktop-entry to argv mapping, tam-app launch,
   private-flag detection and tam-pane focus, sourced from the
   owning commands. The learner argv sample is now honest.
+
+  W56 (0.169.2) took the fourth C2 slice: the web-apps expert
+  section now explains the personal launcher/icon install flow,
+  URL/name validation, desktop-entry Exec/quoting, tam-launch-webapp
+  browser resolution and --app launch, the focus-or-launch wrapper,
+  and removal by Exec-pattern scan, sourced from the owning
+  tam-stem commands. The learner samples are honest fixed teaching
+  data.
 
   The remaining plan, agreed with Fred as "Everything, in
   sequence", is Phase C2 (sourced expert claims/placeholders/empty
@@ -147,8 +155,7 @@ STATE
   entries under Sources; make lint clean, corpus-check
   passes (2250 pages, 0 broken links).
 
-  Version 0.157.1 on dev, even with origin/dev (Fred
-  pushed dcb0d74). W34 ran the first cadence audit
+  Version 0.157.1 on dev. W34 ran the first cadence audit
   since 2026-12-02: read-only report, lint clean,
   corpus-check passes (2250 pages, 0 broken links), 2
   Low findings (BMFF spec cites, bud-rename wording).
@@ -178,9 +185,9 @@ STATE
 NEXT
 
   1. Phase C2 (remaining): expand thin expert sections with sourced
-     detail, starting with desktop/apps/web-apps.html, then
-     desktop/commands.html. One small slice per session; source
-     claims from the owning component's own documentation.
+     detail, starting with desktop/commands.html. One small slice per
+     session; source claims from the owning component's own
+     documentation.
   2. Phase C3-C4: fix advanced path contracts and cover the
      remaining curriculum gaps.
   3. Next scheduled audit per cadence (about ten new or
@@ -197,10 +204,10 @@ WATCH OUT
     across tam-bud and tam-alot, and the version series
     is shared with tam-bud.
   - Another session can bump the shared version and W record
-    numbers mid-session (W55 saw 0.169.0 at commit time, not
-    the 0.167.2 it read first). Re-read VERSION,
-    knowledge/version, ROADMAP and work/ just before
-    committing, and keep a patch bump above the head.
+    numbers mid-session (W55/W56 saw later versions at commit time
+    than when read). Re-read VERSION, knowledge/version, ROADMAP
+    and work/ just before committing, and keep a patch bump above
+    the head.
   - Do not edit tools/vendor/lint-corpus/ or
     tools/lint/rules.json by hand. Change rules in
     tam-bud, then run make lint-sync.

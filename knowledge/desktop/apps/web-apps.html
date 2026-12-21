@@ -51,7 +51,7 @@
   lesson="plain"
   goal="Explore grep output">
   <tam-cmd match="grep -l &#x27;tam-launch-webapp&#x27; ~/.local/share/applications/*.desktop 2&gt;/dev/null || echo &quot;No web apps installed&quot;" goal="true" hint="Look for the value that answers the task.">
-    <out>Sample: the simulated command completed.</out>
+    <out>Sample (fixed teaching data): /home/alex/.local/share/applications/My App.desktop</out>
   </tam-cmd>
   <tam-init>Try: grep -l 'tam-launch-webapp' ~/.local/share/applications/*.desktop 2&gt;/dev/null || echo "No web apps installed"</tam-init>
   <tam-hint after="1">Read the output and connect it to the task above.</tam-hint>
@@ -67,7 +67,7 @@
   lesson="plain"
   goal="Explore tam-webapp-install output">
   <tam-cmd match="tam-webapp-install &quot;My App&quot; &quot;https://example.org&quot; &quot;web-browser&quot;" goal="true" hint="Look for the value that answers the task.">
-    <out>Sample: the simulated command completed.</out>
+    <out>Sample (fixed teaching data): the command would create a personal launcher named "My App" for https://example.org.</out>
   </tam-cmd>
   <tam-init>Try: tam-webapp-install "My App" "https://example.org" "web-browser"</tam-init>
   <tam-hint after="1">Read the output and connect it to the task above.</tam-hint>
@@ -83,7 +83,7 @@
   lesson="plain"
   goal="Explore tam-webapp-remove output">
   <tam-cmd match="tam-webapp-remove &quot;My App&quot;" goal="true" hint="Look for the value that answers the task.">
-    <out>Sample: the simulated command completed.</out>
+    <out>Sample (fixed teaching data): the command would remove the personal launcher named "My App".</out>
   </tam-cmd>
   <tam-init>Try: tam-webapp-remove "My App"</tam-init>
   <tam-hint after="1">Read the output and connect it to the task above.</tam-hint>
@@ -122,7 +122,45 @@
 </section>
 <section data-level="expert">
 <h2>Reference and system behavior</h2>
-<p>A web app runs in a browser profile and can store site data locally. Its permissions and origin determine which browser APIs it can use.</p>
+<p><strong>Reference:</strong> Tamlinux web apps are small personal desktop launchers, not a separate runtime. The owning helpers in <code>tam-stem/src/commands/</code> are <code>tam-webapp-install</code> (create the launcher and icon), <code>tam-webapp-remove</code> (find and remove it), <code>tam-launch-webapp</code> (resolve the default browser and open the <a href="glossary/u/url.html">URL</a> as an app window), and <code>tam-launch-or-focus-webapp</code> (focus an existing matching window or launch one).</p>
+<table>
+<tr><td><strong>tam-webapp-install</strong></td><td><code>[name url icon-ref [custom-exec] [mime-types]]</code></td><td>Writes a personal <code>.desktop</code> launcher and icon; prompts interactively when arguments are missing. Preserves prior launcher state with <code>tam-settings-preserve launcher-install</code> before writing.</td></tr>
+<tr><td><strong>tam-webapp-remove</strong></td><td><code>[name]</code></td><td>Scans for owned web-app launchers and removes the selected one, its icon copies, and refreshes the desktop database. Uses <code>tam-menu-select</code> when no name is given.</td></tr>
+<tr><td><strong>tam-launch-webapp</strong></td><td><code>&lt;url&gt; [flags...]</code></td><td>Resolves the default browser through <code>tam-browser-command</code> and starts it as <code>--app="URL"</code> via <code>tam-app</code>.</td></tr>
+<tr><td><strong>tam-launch-or-focus-webapp</strong></td><td><code>&lt;window-pattern&gt; &lt;url-and-flags...&gt;</code></td><td>Builds a <code>tam-launch-webapp</code> command and delegates to <code>tam-launch-or-focus</code>.</td></tr>
+</table>
+
+<h2>What install writes</h2>
+<p><code>tam-webapp-install</code> creates a launcher in <code>~/.local/share/applications/&lt;Name&gt;.desktop</code> (the <a href="glossary/h/home-directory.html">home directory</a> applications folder). The name is used as the file name and is rejected if it contains <code>/</code>, so a bad or misplaced value cannot escape that directory or become a path the remover cannot address. The URL is normalized by adding <code>https://</code> only when it has no scheme; it is rejected if it contains whitespace or if its scheme is not HTTP or <a href="glossary/h/https.html">HTTPS</a>.</p>
+<p>The icon reference can be an <code>http(s)</code> URL (downloaded), an existing local file (copied), or a bare icon name from installed icon themes; the historical <code>name.png</code> form is also accepted as a theme/icon name. Downloaded or copied icons are placed under <code>~/.local/share/icons/hicolor/256x256/apps/</code> and the hicolor icon cache is updated. In interactive mode with no icon argument, the command tries to fetch a site icon first (apple-touch-icon from the page, then <code>/apple-touch-icon.png</code>, then Google&rsquo;s favicon service) before prompting.</p>
+<p>The default Exec is <code>tam-launch-webapp "&lt;URL&gt;"</code>, where the URL is quoted as one desktop-entry Exec argument and the whole line is then escaped for desktop-entry file syntax. A custom fourth argument is treated as a complete Exec command line and receives file-syntax escaping, not URL-argument quoting. The file is written atomically to a temporary file, marked executable, then moved into place. Its fields include <code>Type=Application</code>, <code>Terminal=false</code>, <code>StartupNotify=true</code>, and an optional <code>MimeType=</code> line when a fifth argument is supplied.</p>
+
+<h2>How launch resolves and runs</h2>
+<p><code>tam-launch-webapp</code> reads the default web browser desktop-entry ID with <code>xdg-settings get default-web-browser</code> (with <code>BROWSER</code> cleared). It accepts the installed Chromium-family desktop IDs it knows; any other value falls back to <code>chromium.desktop</code>. It then asks <code>tam-browser-command</code> for that entry&rsquo;s JSON argument vector, turns it into command arguments, and runs <code>tam-app -- &lt;browser argv&gt; --app="URL" &lt;extra flags...&gt;</code> under <code>setsid</code>. For the browser-resolution details, see <a href="desktop/apps/browser.html">Opening the web browser and setting your default</a>.</p>
+<p><code>tam-launch-or-focus-webapp</code> is a thin wrapper: it shell-quotes a <code>tam-launch-webapp</code> command for the supplied URL and flags, then executes <code>tam-launch-or-focus</code> with the window pattern and that launch command. It is the focus-or-launch path used when a web app should reuse an existing matching window.</p>
+
+<h2>How removal finds the right launcher</h2>
+<p><code>tam-webapp-remove</code> scans <code>~/.local/share/applications/</code> for <code>.desktop</code> files whose <code>Exec=</code> line contains <code>tam-launch-webapp</code>. That pattern also matches older inherited launchers that still use the same launcher command. It keeps the found file paths, so removal deletes the actual indexed file rather than rebuilding a path from the displayed name. With no argument it presents a sorted picker through <code>tam-menu-select</code>; with an argument it uses the given name.</p>
+<p>Before deleting, it rejects unsafe names (path separators, dot/dot-dot, or control characters), looks up the indexed desktop file for that name, and records the removal with <code>tam-settings-preserve launcher-remove</code>. It then removes the desktop file and matching icon files from the hicolor icon directory and the older applications icon directory. If <code>TAMLINUX_REMOVE_NOTIFY</code> is not <code>false</code>, it sends a notification, and it refreshes the desktop database.</p>
+
+<h2>Security and edge cases</h2>
+<p>A web app runs inside the selected browser profile. It can store site data locally, and the site origin plus browser permissions control what web APIs it can use; private browsing is a browser feature, not a property of the launcher itself. Install or removal changes only personal launcher/icon files in your home directory, but it still changes what your menu can launch, so the command names and URL should be checked before use.</p>
+<p>Common failures are deliberate: a name containing <code>/</code>, a URL with whitespace or a non-http(s) scheme, an icon download failure, or a desktop file that already exists as a symlink or non-regular file. Removal fails if no owned web-app entry matches the selected name. If a web app opens in an unexpected browser or fails to start, the default-browser resolution described on the browser page is the first place to inspect.</p>
+
+<h2>Check yourself</h2>
+<section class="quiz">
+<details class="q open">
+<summary><i>Why does <code>tam-webapp-install</code> refuse a name containing <code>/</code> instead of sanitizing it?</i></summary>
+<p>The name becomes a file name under <code>~/.local/share/applications/</code>. A slash would create nested directories or escape the intended location, leaving a launcher that <code>tam-webapp-remove</code> cannot find by the original name. Refusing is safer than silently creating a different launcher than the one requested.</p>
+</details>
+<details class="q open">
+<summary><i>After installing a web app, where is the browser decision made when you launch it?</i></summary>
+<p>The desktop entry runs <code>tam-launch-webapp</code>, which reads the XDG default browser, resolves that desktop entry to an argv through <code>tam-browser-command</code>, and starts the browser with <code>--app=URL</code>. The launcher stores the target URL and Exec; the browser choice comes from the system default at launch time.</p>
+</details>
+</section>
+
+<h2>Authority in the source tree</h2>
+<p>These claims come from the owning commands in <code>tam-stem/src/commands/</code>: <code>tam-webapp-install</code>, <code>tam-webapp-remove</code>, <code>tam-launch-webapp</code> and <code>tam-launch-or-focus-webapp</code>. Browser default and desktop-entry argv resolution are documented on <a href="desktop/apps/browser.html">Opening the web browser and setting your default</a> and sourced from its own commands.</p>
 </section>
 <h2>Next</h2><p><a href="desktop/apps/browser.html">Opening the web browser</a> &mdash; inspect or switch the underlying default browser.</p>
 <h2>Related</h2><ul><li><a href="systems/packages/commands.html">Package and update commands</a> &mdash; installing and removing full native software packages.</li></ul>

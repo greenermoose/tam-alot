@@ -1,0 +1,51 @@
+W56 WEB APP HELPER EXPERT CONTENT
+
+Date: 2026-12-21
+AI harness: opencode 2.5.0
+AI model: opencode/big-pickle
+Commits: the commit adding this record
+Continues: W55
+
+GUIDANCE
+
+  Fred: "Do the next C2 work slice for the knowledge corpus in tam-alot."
+  After the plan, Fred said: "make it so".
+
+DONE
+
+  Fourth C2 slice. Replaced the one-sentence expert section on
+  knowledge/desktop/apps/web-apps.html with sourced Tamlinux
+  behaviour for the web-app helpers: tam-webapp-install writes a
+  personal desktop launcher and icon (name validation, URL
+  normalization/scheme checks, icon resolution/fetch locations,
+  default Exec quoting, custom Exec handling, atomic write and
+  preserved launcher state); tam-launch-webapp resolves the default
+  browser through tam-browser-command and launches --app via tam-app
+  (with the browser-page link for resolver details); tam-launch-or-
+  focus-webapp delegates focus-or-launch; tam-webapp-remove scans by
+  Exec pattern, preserves/removes launcher and icons, refreshes the
+  desktop database and may notify. Added edge cases, two open expert
+  questions and an authority line. Made the learner sandboxes honest
+  fixed teaching samples. Bumped corpus to 0.169.2 and added the
+  roadmap milestone.
+
+VERIFIED
+
+  Checked against: tam-stem/src/commands/tam-webapp-install,
+  tam-stem/src/commands/tam-webapp-remove,
+  tam-stem/src/commands/tam-launch-webapp and
+  tam-stem/src/commands/tam-launch-or-focus-webapp. Confirmed linked
+  pages/targets exist (desktop/apps/browser.html,
+  desktop/apps/index.html, systems/packages/commands.html, glossary
+  default-handler/XDG/command/home-directory/URL/HTTPS entries).
+  make lint, make check-repo, make check and make corpus-check pass;
+  corpus-check reports 2276 pages and no broken links.
+
+FAILED
+
+  Nothing.
+
+HANDOFF
+
+  C2 slice done; stop at the phase boundary as WHATNOW directs.
+  Next candidate: desktop/commands.html. Then C3-C4.
