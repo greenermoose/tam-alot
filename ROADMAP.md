@@ -2,8 +2,8 @@
 
 Tam-alot owns Volume 1 of the offline Tamlinux Guide.
 
-- **Current version:** `0.169.7` (branch `dev`)
-- **Progress:** PH01–PH04 done. PH05 (P06, corpus reliability) is in progress: Phases A, B and C1 done, C2 has the Input devices cluster left. PH06–PH20 (P07–P22) come from review R4; Fred accepted their order on 2026-12-21.
+- **Current version:** `0.169.8` (branch `dev`)
+- **Progress:** PH01–PH04 done. PH05 (P06, corpus reliability) is in progress: Phases A, B and C1 done, C2 done at 0.169.8 (Input devices cluster, the last one), awaiting Fred's acceptance to close P06. PH06–PH20 (P07–P22) come from review R4; Fred accepted their order on 2026-12-21.
 - **Goal (Fred, 2026-12-21):** empower a reader to become a PhD-level expert about anything they want to know about their Tamlinux workstation.
 - **Versioning:** VERSION continues the corpus version series.
 
@@ -95,7 +95,7 @@ Pages and fixes that landed between plans; no phase plan.
 | 0.169.5 | Source the Sound expert cluster on the desktop commands page from owning tam-stem audio commands (volume and mute-toggle debounce, sink resolution through DSP sinks, output switching, microphone mute, audio restart and USB recovery); label the Sound sandbox output as fixed teaching data | **Done** (2026-12-21) |
 | 0.169.6 | Source the Bluetooth expert cluster on the desktop commands page from owning tam-stem commands (rfkill-persisted power state, device pair/connect/forget semantics, radio-block recovery); correct the tam-restart-bluetooth rows on the commands and Bluetooth task pages, which described a service restart the command does not perform | **Done** (2026-12-21) |
 | 0.169.7 | Source the Displays and text size expert cluster on the desktop commands page from owning tam-stem commands (focused-monitor backend routing: brightnessctl, DDC and Apple helpers; DPMS off/on; read-only captures; text-size lockstep across shell, GTK and terminals with snapshot restore); label the Displays sandbox output as fixed teaching data | **Done** (2026-12-21) |
-| next | Phase C2: source the Input devices cluster of desktop/commands.html, closing C2 and P06 | Not started |
+| 0.169.8 | Source the Input devices expert cluster on the desktop commands page from the owning tam-stem command (kind/action parsing before any lookup, toggle by state-file existence, tam-hw device-name lookup and control-character rejection, off guarded by the compositor call and then remembered, on clearing the persisted state first and not checking the compositor call), with read-only checks; correct the touchpad persistence and helper claims on the linked keyboard-and-touchpad task page | **Done** (2026-12-21; awaiting Fred's acceptance to close C2/P06) |
 
 ### Phases PH06–PH20: Program to the PhD-level goal — [P07-expert-corpus-program.md](plans/P07-expert-corpus-program.md)
 

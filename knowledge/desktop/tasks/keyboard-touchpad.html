@@ -50,7 +50,7 @@
 <ol>
 <li>The touchpad key called <code>tam-toggle-input-device touchpad</code>.</li>
 <li>The command found the touchpad by name and told the compositor to ignore it.</li>
-<li>The disabled state is remembered, so the touchpad stays off across a reload until you turn it back on.</li>
+<li>The command tries to remember the disabled device name in a state file, so a later toggle knows which way to switch. On the current desktop that memory does not reliably survive a reload — see the expert section of <a href="desktop/commands.html">desktop commands</a>.</li>
 <li>The keybinding list is generated from the same bindings that are active now.</li>
 </ol>
 <h3>Try it</h3>
@@ -72,7 +72,7 @@
 <h3>If it goes wrong</h3>
 <dl>
 <dt>Nothing happens when you press the touchpad key</dt>
-<dd>The computer may have no touchpad, or the key may be assigned to something else. Run <code>tam-hw-touchpad</code> to check. If it prints a name, run <code>tam-toggle-input-device touchpad on</code> to turn the device back on.</dd>
+<dd>The computer may have no touchpad, or the key may be assigned to something else. Run <code>tam-pane msg devices</code> to list the connected input devices and check whether a touchpad is among them. The toggle command asks a <code>tam-hw-touchpad</code> helper for the device name, but that helper was not found on the machine used to check this page, so the command can report that no touchpad device was found even when one is present — see the expert section of <a href="desktop/commands.html">desktop commands</a>.</dd>
 <dt>The pointer still moves after you disable the touchpad</dt>
 <dd>A mouse or trackpoint may be moving it. The touchpad key controls only the touchpad.</dd>
 <dt>Keyboard backlight keys do nothing</dt>
@@ -89,7 +89,7 @@
 </details>
 <details class="q">
 <summary><i>Does turning the touchpad off last until the next reboot?</i></summary>
-<p>The disabled state is stored, so it lasts across a reload and a reboot until you turn the touchpad back on.</p>
+<p>Do not rely on it. The command writes the device name to a state file, but that file belongs to the retired Hyprland setup and nothing on the current tam-pane desktop reads it back — and the toggle command currently cannot find its touchpad helper on this machine. See the expert section of <a href="desktop/commands.html">desktop commands</a>.</p>
 </details>
 </section>
 </section>
