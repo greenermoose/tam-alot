@@ -3,7 +3,7 @@ WHATNOW
 What tam-alot is doing and what comes next. Read this first;
 revise it at the end of every session (work/README-work).
 
-Updated: 2026-12-20, with W53
+Updated: 2026-12-20, with W54
 
 STATE
 
@@ -34,6 +34,16 @@ STATE
   a Virtio-gpu glossary page (2D scanout, VirGL, Venus, DRM native
   context, virtio-vga) with inbound links from the QEMU, virtual
   machine, VFIO, VGA, hypervisor and virtualization pages.
+
+  W54 (0.169.0), also outside the C2 sequence at Fred's request,
+  added a Compose key glossary page: Multi_key sequences and the
+  system Compose table, personal XCompose entries, dead keys,
+  emoji search and code-point entry as contrasts, who runs the
+  matcher on Wayland, and Tamlinux's own fallback (the session's
+  compose:caps default and the tam-input input method). Inbound
+  links from the compositor, keymap and Unicode glossary pages
+  and the input page; hub row and a neutral-keep manifest row in
+  tam-bud.
 
   The remaining plan, agreed with Fred as "Everything, in
   sequence", is Phase C2 (sourced expert claims/placeholders/empty

@@ -1,0 +1,72 @@
+W54 COMPOSE KEY GLOSSARY PAGE
+
+Date: 2026-12-20
+AI harness: Muse Code
+AI model: muse-ember-1.1
+Commits: the commits adding this record (tam-alot and tam-bud)
+Continues: W53
+
+GUIDANCE
+
+  Fred supplied source material on the Compose key mechanism
+  and asked for a glossary page in tam-alot's knowledge corpus.
+  A plan was agreed first, then Fred said "go". The plan
+  assumed no server-side input-method handling in tam-pane;
+  write-up found tam-twig's tam-input instead, and the page
+  says so.
+
+DONE
+
+  New glossary page knowledge/glossary/c/compose-key.html
+  (topic glossary-compose-key) beside compositor: novice
+  covers press-and-release sequences with the heart, smiley
+  and pile-of-poo examples; learner covers Multi_key and the
+  XKB compose options, the system Compose table, dead keys,
+  personal XCompose entries, and the emoji-search and
+  code-point-entry contrasts, plus one quiz; expert covers
+  the four-state matcher, the prefix constraint, who runs it
+  on Wayland, recent GTK text-input reliance, Tamlinux's
+  tam-input fallback with its compiled-in table and sensitive
+  field bypass, and the distinction from tam-pane's chord
+  composer. Inbound links: compositor.html, keymap.html and
+  unicode.html Learn more lists, and one sentence on the
+  compose:caps session default in desktop/input.html. Hub
+  row in tam-bud's glossary/c/index.html and a neutral-keep
+  row in tam-bud's volume1-pages.tsv. Corpus 0.169.0.
+
+VERIFIED
+
+  Checked against: Fred's supplied material; this host's
+  /usr/share/X11/locale/en_US.UTF-8/Compose (the <3, :),
+  poo, L L A P and dead_acute examples are all present);
+  tam-twig/src/desktop/session/tam-pane.lua (compose:caps
+  default, input-method selection, tam-input spawn);
+  tam-twig/src/desktop/input/input.c (tam-input runs the
+  libtam matcher over input-method-v2, sensitive fields
+  bypass); libtam/src/tam_keymap_compose.c (compiled table
+  from layouts/compose, single code point results);
+  tam-pane/src/input/keyboard.c and src/chord.c (Multi_key
+  detection and chord-composer passthrough); neighbouring
+  glossary pages for anatomy. The GTK wording is kept
+  general ("recent GTK releases") because the fetched
+  sources were secondary summaries, not GTK's own notes.
+  No compose page existed in either volume. make lint on
+  the five touched pages passes; make preview renders
+  every level cleanly (2276 pages, before the version
+  bump).
+
+FAILED
+
+  One web fetch of a secondary GTK summary was rate
+  limited; the claim was softened instead of asserted.
+  One read of tam-twig's input.c used a wrong relative
+  path and was retried with the correct one.
+
+HANDOFF
+
+  Done in one slice as planned. A commit adding this
+  record cannot name its own hash; see git log. The agreed
+  Phase C2 sequence in WHATNOW is unchanged. tam-input's
+  table is compiled in, so personal XCompose entries do
+  not affect it; the page states this. Stop there for
+  Fred's direction.
