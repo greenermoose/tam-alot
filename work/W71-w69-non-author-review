@@ -1,0 +1,94 @@
+W71 NON-AUTHOR REVIEW OF THE W69 EXEMPLAR
+
+Date: 2026-12-21
+AI harness: Muse Code 1.5.1
+AI model: muse-ember-1.1
+Reviewer machine: bosgame-tamlinux, Lua 5.5.1, tam-pane
+0.8.47 running
+Commits: the commit adding this record
+Reviews: W69 (Muse Code, muse-ember-1.1), corpus 0.171.0
+
+GUIDANCE
+
+  Fred: "Do the next work slice to improve the knowledge corpus in
+  tam-alot." Planned and approved in-session as WHATNOW NEXT
+  item 2: the non-author review of the W69 Tamlinux-component
+  exemplar. This session is fresh and is not the W69 author
+  session. It is the same model as the author (muse-ember-1.1);
+  the standard prefers a different model or Fred, so that
+  preference is unmet and disclosed here. Fred's acceptance
+  remains the gate either way.
+
+VERDICT
+
+  Pass with corrections applied (0.171.1). One factual error
+  (the msg desktop argument guard), two wrong citation
+  locations, one missing qualifier, and two expert gaps
+  (occupied undefined, set-mode bit count) were corrected.
+  Everything else checked out. Subject to Fred's acceptance,
+  alongside W68's. The slice brief is the next slice.
+
+DONE
+
+  - knowledge/desktop/navigation/workspaces.html: desktop
+    guard sentence corrected (desktop expects select or
+    cycle; only lock_state shares the no-arguments guard);
+    TP_TAG_SLOTS cited to tags.h and TP_PARKED_MONITORS_MAX
+    to monitor.h; scratchpad visibility qualified to its own
+    monitor; occupied defined as the union build_tags
+    computes; set-mode selection-bit count added
+    (floor(9/width); tag 9 unreachable with four outputs).
+    Corpus 0.171.1 in VERSION, knowledge/version, ROADMAP.
+  - docs/corpus-pedagogy.md, plans/P08-foundations-and-
+    measurement.md and ROADMAP.md: exemplar recorded as
+    reviewed (W71), pending Fred acceptance.
+
+FAILED
+
+  Nothing failed. The tam-pane msg commands ran outside the
+  agent sandbox from the first attempt (Wayland socket), as
+  W69 recorded. `msg desktop extra` was probed once to test
+  the guard claim; it changed nothing (error before any
+  state change).
+
+VERIFIED
+
+  Rerun as printed 2026-12-21: Lua decoder prints 3,5 /
+  1..9 / 0, asserts pass. tam-pane msg tags (13:06 -05:00,
+  bosgame-tamlinux, 0.8.47) printed the page's three lines
+  exactly (decoded 2/8, 1/7, 3/9); lock_state printed
+  locked=0 with its extra fields; desktop listed desktop,
+  outputs and windows; tags with an argument gave the exact
+  "command takes no arguments". Recomputed: 511 = 2^9-1,
+  20 & 18 = 16, tag 7 folds to bit 3 at width 3, bit 3 at
+  index 0 is tag 7.
+
+  Source claims at tam-pane b2214e4 (still HEAD): tags.h/c
+  masks, refusals, slots; workspace.c selector, set_tags,
+  tp_desktop_tag fold, select/back guards, mode default and
+  save warning; client.c visibility exceptions and set_tags;
+  bindings.c on the selected monitor; ipc.c build_tags
+  OK/END framing, occupied union, no-arguments guard;
+  wire/workspaces.c REQUEST_LIMIT 256, stable ids, staged
+  then commit-only application, locked staging and commit
+  dropped; security_policy.c ext_workspace_manager_v1
+  privileged; native_scene.c publish_tags and commit guard;
+  monitor.c parking cap 8, oldest evicted, journal line
+  verbatim, new monitor starts on tag 1; lua_rules.c tag
+  assignment; tests/test_tags.c pins; UPSTREAM.md MangoWM
+  5ba74a95. W69's diff is one hunk in the expert section;
+  novice and learner unchanged.
+
+  Expert-missing pass, noted not fixed: tp_tags_first (the
+  singular tag Lua events report for a multi-tag window) is
+  not named on the page. It does not affect any claim made.
+
+  make lint (page and full), make check-repo and make
+  corpus-check pass (2283 pages, 39s); make preview renders
+  the expert section with its 4 folded model answers.
+
+HANDOFF
+
+  - Fred: acceptance of W71 (and the pending W68) closes
+    both exemplar reviews; then the PH06 slice brief.
+  - Corpus 0.171.1 on dev; commit not pushed.

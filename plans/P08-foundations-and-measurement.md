@@ -1,6 +1,6 @@
 # P08 · PH06 Foundations and measurement
 
-**Status:** In progress (corpus `0.170.0`). Metrics baseline landed
+**Status:** In progress (corpus `0.171.1`). Metrics baseline landed
 2026-12-21 (W64): build-index writes `metrics.json`, `make metrics`
 in tam-bud prints it, and W64 reconciles it against R4/P07. Cross-volume
 manifests checked landed 2026-12-21 (W65): tam-bud's
@@ -16,8 +16,14 @@ review in W68 (corpus 0.170.1) reran every command, recomputed
 every number and checked W67's unrefetched claims against primary
 sources; one stale undated RSA-250 superlative was corrected
 (RSA-260, 862 bits, factored September 2026). The Tamlinux-component
-exemplar was authored in W69 (corpus 0.171.0), pending its non-author
-review; the slice-brief item remains.
+exemplar was authored in W69 (corpus 0.171.0) and reviewed by a
+non-author session in W71 (corpus 0.171.1): every printed command
+rerun, every number recomputed, source claims checked at tam-pane
+`b2214e4`; pass with corrections (the `msg desktop` argument
+guard, two citation locations, the scratchpad own-monitor
+qualifier, a definition of `occupied`, and the set-mode
+selection-bit count), subject to Fred's acceptance. The
+slice-brief item remains.
 
 ## Goal
 
@@ -84,8 +90,8 @@ Assigned at landing (P07). Work items:
   `N`); the sentence now states dated facts citing a new Lu 2026
   bibliography entry. Verdict: pass with that correction, subject to
   Fred's acceptance.
-- **Tamlinux-component exemplar. (Authored at 0.171.0, W69; review
-  pending.)** `knowledge/desktop/navigation/workspaces.html` rewritten
+- **Tamlinux-component exemplar. (Authored at 0.171.0, W69; reviewed
+  at 0.171.1, W71.)** `knowledge/desktop/navigation/workspaces.html` rewritten
   to the standard around tam-pane's tag-mask model, from tam-pane
   source at commit `b2214e4`: reference table tied to the owning
   functions, mechanism from bindings through set-mode mapping to
@@ -96,8 +102,9 @@ Assigned at landing (P07). Work items:
   parked-output journal line from `src/monitor.c`, self-checking
   advanced usage, and folded model answers. Novice and learner
   sections unchanged. `docs/corpus-pedagogy.md` gains the annotated
-  map. Remaining for this item: the non-author review (rerun every
-  command, recompute every number) and Fred's acceptance, alongside
+  map. The non-author review (W71) reran every command, recomputed
+  every number and checked each source claim at `b2214e4`; verdict
+  pass with corrections, subject to Fred's acceptance, alongside
   the W68 acceptance, before PH06 can close.
 - **Slice brief.** A short template in `docs/` (claim, owning volume,
   pages, acceptance items, commands) that the next phases use. Include

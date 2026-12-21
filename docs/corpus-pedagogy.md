@@ -269,8 +269,9 @@ A page about a Tamlinux component also needs owning source paths at a
 named commit and failures shown with their log evidence. The
 mathematical exemplar cannot show those.
 `knowledge/desktop/navigation/workspaces.html` is the Tamlinux-component
-exemplar (W69, corpus 0.171.0, authored pending non-author review and
-Fred's acceptance). Copy its approach for those parts:
+exemplar (W69, corpus 0.171.0; reviewed by a non-author session in
+W71, corpus 0.171.1 — pass with corrections, subject to Fred's
+acceptance). Copy its approach for those parts:
 
 - Reference: tam-pane's tag-mask table — tag numbers, masks, the
   two-slot view, layout/focus slots and the desktop selector — each
@@ -287,7 +288,7 @@ Fred's acceptance). Copy its approach for those parts:
   commits, parked-output eviction with the journal line quoted from
   tam-pane's monitor source, and the shared slot 0 surprise.
 
-Until W69 passes its non-author review, the sourced expert clusters
+Until Fred accepts the W71 review, the sourced expert clusters
 on `desktop/commands.html` from P06 C2 remain the model for those
 parts.
 
