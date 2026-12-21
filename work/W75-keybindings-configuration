@@ -1,0 +1,193 @@
+W75 KEYBINDINGS AND CONFIGURATION REFERENCE (P09 / PH07 THIRD SLICE)
+
+Date: 2026-12-21
+AI harness: Muse Code
+AI model: muse-ember-1.1
+Commits: the commits adding this record
+Continues: W74
+
+SLICE HEADER (docs/corpus-slice-brief.md)
+
+- Goal: a reader can look up any packaged chord, find
+  where defaults, overrides and reset live, and trust
+  the reference because it is checked against the
+  shipped files.
+- Plan item: plans/P09-tamlinux-user-core.md,
+  "Keybindings and configuration reference" (PH07
+  third item, in P09 order; WHATNOW NEXT item 1 and
+  the W74 handoff name it next).
+- Claim: tam-alot scopes config.html, Makefile,
+  VERSION, knowledge/version, ROADMAP.md, P09,
+  work/W75-keybindings-configuration, work/WHATNOW;
+  tam-bud scopes hotkeys.html, knowledge/version,
+  ROADMAP.md, tools/check-keybinding-reference.lua,
+  tests/test_keybinding_reference.lua,
+  tests/test_build_index.lua, Makefile. No manifest
+  row changed: the config page's link to hotkeys
+  already has a neutral-keep row.
+- Owning volumes: hotkeys.html is Volume 0
+  (tam-bud); config.html is Volume 1 (tam-alot).
+  One deepened cluster across both, no new page.
+- Pages: tam-bud knowledge/desktop/navigation/
+  hotkeys.html (learner aside corrected; expert
+  gains counts, reference table, load order,
+  override replacement, reset, failure catalog);
+  tam-alot knowledge/desktop/session/config.html
+  (learner snapshot path corrected; expert gains
+  locations table, publish/preserve/reset,
+  trade-off, failure catalog, quiz).
+- Templates: both pages already exist as
+  novice/learner/expert ladders; levels unchanged.
+  hotkeys skills meta gains desktop.expert to
+  match its declared levels.
+- Sources: tam-twig src/desktop/session/
+  tam-pane.lua at 844b0d2 (151 keyboard binds,
+  5 mouse binds, counted by executing it under
+  a stub); tam-pane src/lua_bindings.c at
+  b2214e4 (bind_list_set replaces same-chord
+  entries); tam-idol keys/keybindings.md at
+  86a0030 (shared standard); tam-stem
+  initialize.lua, tam-session-init and
+  tam-settings-preserve at d147e90; tam-twig
+  session-owner.lua at 844b0d2 (runs theme and
+  session init).
+- Terms: no new glossary page. Keybinding and
+  Meta links already exist.
+- Version: minor step 0.173.0 to 0.174.0 in
+  both repositories, re-read at commit time.
+
+AUTHOR CHECKS
+
+Expert standard (docs/corpus-pedagogy.md):
+
+- [x] Reference: chord table by group on
+  hotkeys; locations table on config.
+- [x] Mechanism: clear_binds then defaults
+  then includes; publish-once seeding;
+  preserve-before-mutate contract.
+- [x] Quantities: 151 keyboard and 5 mouse
+  binds counted by execution, not line
+  counting (57 of them loop-generated);
+  checker pins both numbers.
+- [x] Trade-offs: one defaults file against
+  per-topic files; publish-once against
+  always-current defaults.
+- [x] Failure catalog: dead/wrong chord,
+  stalled reload, terminal clipboard,
+  broken setting, missing snapshot,
+  symlinked parent.
+- [x] Advanced usage: tam-menu-keybindings
+  --print; preserve listing by time.
+- [x] Check yourself: reset questions with
+  folded answers on both pages.
+- [x] Close: sources named on both pages
+  with commits; currency named as the
+  practical frontier, checked by tool.
+
+Honesty rules:
+
+- [x] Every chord and count machine-checked
+  against the shipped defaults (below).
+  Every command run as printed or read in
+  its owning source.
+- [x] No Python anywhere; checker and tests
+  are Lua 5.5.
+
+Northstar checks:
+
+- [x] Kind and levels fit; skills meta on
+  hotkeys corrected to match.
+- [x] Keywords already carry the search
+  words (keybindings, config, defaults).
+- [x] Stale claims corrected in place: the
+  old per-topic binding file list and the
+  wrong snapshot directory.
+- [x] Retiring pages: not applicable.
+
+DONE
+
+  - hotkeys.html: learner aside now names
+    the one defaults file; expert regains
+    counts, a 39-row representative chord
+    table, load order with replacement
+    semantics, reset steps, trade-off,
+    failure catalog, print-mode check and a
+    reset quiz question.
+  - config.html: snapshot path corrected to
+    settings-recovery/; expert gains the
+    locations table, publish-once and
+    preserve mechanisms, reset procedures,
+    trade-off, failure catalog and quiz.
+  - New tam-bud checker executes the shipped
+    defaults under a stub tp and verifies
+    every chord and both counts on the
+    hotkeys page; unit tests (8) pass, and
+    the build-index fixture stub list
+    registers the new test. tam-alot gains
+    a conditional keybindings target in
+    make check (needs tam-bud and tam-twig
+    siblings, like manifests).
+  - Corpus 0.174.0 in both version files
+    and both ROADMAPs; P09 status updated.
+
+FAILED
+
+  - make corpus-tool-tests in tam-bud
+    reports 3 test_lint_corpus failures
+    (LEVEL-PREFIX, SKILLS-MAP, SOURCE-PATH
+    expectations). Both the test and the
+    lint engine are untouched by this
+    slice and already disagree at HEAD
+    (engine emits "retired source path,
+    helper, or stale rename note"); left
+    for the lint owners, noted here only.
+  - Live tam-pane msg binds on this host
+    prints 197 bind lines against the
+    shipped 156 entries: the difference is
+    this host's macro and override binds,
+    which is why the page keys counts to
+    the shipped file, not the live map.
+
+VERIFIED
+
+  tam-alot: make lint clean (page and
+  full); make corpus-check passed (2283
+  pages); make keybindings passes.
+  tam-bud: make corpus-check
+  TAM_ALOT_SRC=../tam-alot passed
+  (manifests included); new checker unit
+  tests pass; test_build_index.lua passes
+  after registering the stub.
+  Outside the sandbox on 2026-12-21 on
+  bosgame-tamlinux: tam-pane msg version
+  printed version=0.8.47; msg binds lists
+  Meta+k spawn tam-menu-keybindings among
+  the shipped chords; tam-settings-
+  preserve --help printed the usage the
+  config page states; settings-recovery
+  holds kind.randomsuffix snapshot dirs.
+  Checked against: tam-twig tam-pane.lua
+  and session-owner.lua at 844b0d2,
+  tam-pane lua_bindings.c at b2214e4,
+  tam-idol keybindings.md at 86a0030,
+  tam-stem initialize.lua and the two
+  commands at d147e90, live msg binds.
+
+HANDOFF
+
+  - Fresh non-author session (different
+    model preferred, or Fred): review
+    against docs/corpus-slice-brief.md.
+    Rerun make keybindings and both
+    corpus-checks; rerun msg binds
+    outside the sandbox; check the
+    replacement and reset claims against
+    bind_list_set and the include order.
+  - Next: PH07 next item (tam command
+    family reference), briefed likewise.
+  - Corpus 0.174.0 on dev in both repos;
+    not pushed.
+
+REVIEWER BLOCK
+
+- Reviewer: pending non-author review.

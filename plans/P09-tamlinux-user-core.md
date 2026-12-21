@@ -1,6 +1,6 @@
 # P09 · PH07 Tamlinux user core
 
-**Status:** In progress. Install, deepened landed at corpus `0.172.0` (W73) and passed non-author review with corrections at `0.172.1`; subject to Fred's acceptance. Tags, workspaces and monitor sets authored at corpus `0.173.0` (W74) and accepted by Fred on 2026-12-21. Remaining items below are not started.
+**Status:** In progress. Install, deepened landed at corpus `0.172.0` (W73) and passed non-author review with corrections at `0.172.1`; subject to Fred's acceptance. Tags, workspaces and monitor sets authored at corpus `0.173.0` (W74) and accepted by Fred on 2026-12-21. Keybindings and configuration reference authored at corpus `0.174.0` (W75), awaiting non-author review and Fred acceptance. Remaining items below are not started.
 
 ## Goal
 
@@ -32,6 +32,17 @@ Assigned at landing. Work items, each sourced from the owning repository:
 - **Keybindings and configuration reference.** Generated or checked
   against each component's `keys/keybindings.md` and shipped defaults;
   file locations, overrides, reset.
+  **Authored at 0.174.0 (W75):** the Volume 0 hotkeys expert section
+  gains a chord reference table plus counts (151 keyboard binds, 5 mouse
+  binds at tam-twig `844b0d2`), load order, override replacement in
+  `bind_list_set` and reset by removal plus reload; the Volume 1
+  configuration expert section gains file locations, publish-once
+  defaults from `tam-session-init`, settings-recovery snapshots from
+  `tam-settings-preserve`, and reset procedures. A new mechanical
+  checker (`tools/check-keybinding-reference.lua` in tam-bud, unit tests
+  included) executes the shipped defaults under a stub and verifies
+  every chord and count on the hotkeys page; tam-alot `make check` runs
+  it when the tam-bud and tam-twig siblings are present.
 - **tam command family reference.** User-facing commands, flags, exit
   codes, scripting contract; finishes what C2 began on
   `desktop/commands.html`.

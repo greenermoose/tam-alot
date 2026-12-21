@@ -128,7 +128,7 @@
 <dt>Web links open in an unexpected program</dt>
 <dd>Re-run <code>tam-default-browser</code> with your desired browser name to refresh XDG mime associations.</dd>
 <dt>Settings change broke an application configuration</dt>
-<dd>Check <code>~/.local/state/tamlinux/</code> for preserved snapshots created by <code>tam-settings-preserve</code>.</dd>
+<dd>Check <code>~/.local/state/tamlinux/settings-recovery/</code> for preserved snapshots created by <code>tam-settings-preserve</code>.</dd>
 </dl>
 
 <aside class="tamlinux">
@@ -160,6 +160,45 @@
 <tr><td><code>tam-settings-preserve</code></td><td><a href="glossary/s/snapshot.html">Snapshot</a> user files and state before settings mutations to provide rollback</td></tr>
 </table>
 <p>Desktop applications launch via standard XDG desktop files. <code>tam-browser-command</code> parses Exec strings according to the desktop entry specification, allowing clean invocation without shell interpolation risks.</p>
+
+<h3>Where files live, and who writes them</h3>
+<table>
+<tr><th>Location</th><th>What lives there</th><th>Who writes it</th></tr>
+<tr><td><code>~/.config/tam-pane/init.lua</code> and <code>~/.config/tamlinux/tam-pane/</code></td><td>Personal compositor overrides: your own chords, monitor choices, idle and macro files</td><td>You, and <code>tam-macro</code> for generated macros</td></tr>
+<tr><td><code>~/.config/&lt;application&gt;/</code> (for example <code>alacritty/alacritty.toml</code>, <code>micro/bindings.json</code>, <code>mimeapps.list</code>)</td><td>Per-application configuration, seeded from packaged defaults</td><td><code>tam-session-init</code> publishes a default only when the file is absent; after that it is yours</td></tr>
+<tr><td><code>~/.local/state/tamlinux/settings-recovery/</code></td><td>Pre-change snapshots, one <code>&lt;kind&gt;.XXXXXX</code> directory per mutation, each with a <code>manifest.json</code></td><td><code>tam-settings-preserve</code>, called by helpers before they change a setting</td></tr>
+<tr><td><code>~/.local/state/tamlinux/current/theme/</code></td><td>The active theme's files, including the theme's compositor file</td><td>The theme machinery, at session initialization</td></tr>
+</table>
+<p>With <code>XDG_CONFIG_HOME</code> or <code>XDG_STATE_HOME</code> set, the config and state roots move with them; the paths above name the usual homes.</p>
+
+<h3>How defaults are published, preserved, and reset</h3>
+<p><strong>Publish once, never overwrite.</strong> At session initialization the session owner runs <code>tam-session-init</code>, which executes <code>initialize.lua</code> in tam-stem: it writes only files that do not exist yet (an existing file or link always wins, and publishing refuses a destination whose parent is a symlink). A packaged improvement to a default therefore reaches a fresh account automatically, but an existing account keeps its copy until it is deleted. To reset one published default, delete your copy and let the next session initialization publish the packaged one again.</p>
+<p><strong>Preserve before mutating.</strong> Helpers that change a critical setting first call <code>tam-settings-preserve KIND --file PATH --value KEY VALUE</code>. It creates a private snapshot directory under <code>settings-recovery/</code> (mode 700), copies each requested file preserving its mode and times, records where each file came from and whether it existed, and writes a <code>manifest.json</code> (schema 1: the kind, the files, and the observed values). It prints the snapshot directory only after every requested item is saved; a failure exits non-zero and prints no directory, so a caller holding no path made no snapshot.</p>
+<p><strong>Reset compositor chords.</strong> Personal bindings live in the files named in the first table row. Removing one and reloading (Meta + Shift + R) re-registers the packaged chord; the <a href="desktop/navigation/hotkeys.html">Desktop hotkeys</a> page covers that load order in full.</p>
+
+<h3>Trade-off: publish-once against always-current defaults</h3>
+<p>Publishing absent-only means a system update can never clobber your edited configuration, and there is always a packaged copy to fall back to by deletion. The cost is the mirror image: fixed defaults do not heal an existing account on their own, so "reset that setting" means deleting the file and re-initializing the session, not waiting for the next update.</p>
+
+<h3>Failure catalog</h3>
+<ul>
+<li><strong>A settings change broke an application.</strong> Cause: usually the mutation itself, not the snapshot. Check: restore from the newest snapshot under <code>settings-recovery/</code> — its <code>manifest.json</code> names the original paths and whether each file existed before.</li>
+<li><strong>A deleted default did not come back.</strong> Cause: publishing runs at session initialization, and only for absent files. Check: log out and back in (or run <code>tam-session-init</code>), and confirm the file is truly absent — a leftover link counts as existing and wins.</li>
+<li><strong>No snapshot exists for a change.</strong> Cause: the helper that made the change either failed before <code>tam-settings-preserve</code> printed a directory, or never called it. Check: the helper's exit path — no printed snapshot path means no completed preservation.</li>
+<li><strong>Publishing failed outright.</strong> Cause: a destination parent is a symlink, which publishing refuses. Check: replace the symlinked directory with a real one, then re-run <code>tam-session-init</code>.</li>
+</ul>
+
+<h3>Advanced usage</h3>
+<p>Read-only checks: <code>tam-settings-preserve --help</code> prints its usage, and listing <code>~/.local/state/tamlinux/settings-recovery/</code> shows the snapshots helpers have taken (names are a kind plus a random suffix, so order them by time, not by name). <code>tam-session-init</code> is idempotent by construction: running it again publishes only what is still absent.</p>
+
+<section class="quiz">
+<h3>Check yourself</h3>
+<details class="q"><summary><i>How do you reset one published application default to the packaged version?</i></summary>
+<p>Delete your copy under <code>~/.config/</code> and let the next session initialization republish it: publishing writes only absent files, so nothing overwrites your copy while it exists.</p></details>
+<details class="q"><summary><i>What does a settings-recovery snapshot record?</i></summary>
+<p>A <code>manifest.json</code> (schema 1) naming the snapshot kind, each saved file's original path and whether it existed, and the observed key/value pairs — saved in a mode-700 directory whose path is printed only once every item is preserved.</p></details>
+</section>
+
+<p><strong>Sources.</strong> Publishing rules are from <code>initialize.lua</code> and the <code>tam-session-init</code> and <code>tam-settings-preserve</code> commands in tam-stem at commit <code>d147e90</code>, run by the session owner in tam-twig at commit <code>844b0d2</code>; compositor override files are the includes in tam-twig's shipped defaults (see <a href="desktop/navigation/hotkeys.html">Desktop hotkeys</a>).</p>
 </section>
 
 <h2>Next</h2><p><a href="desktop/navigation/hotkeys.html">Desktop hotkeys</a> — system chords and keyboard customization.</p>

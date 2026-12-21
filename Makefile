@@ -40,6 +40,7 @@ PREFIX  ?= $(HOME)/.local
 DATADIR ?= $(PREFIX)/share/doc/tamlinux/knowledge
 BUILD   ?= build
 BUD     ?= $(wildcard ../tam-bud)
+TWIG    ?= $(wildcard ../tam-twig)
 BASE_KNOWLEDGE ?= $(if $(BUD),,$(if $(wildcard /usr/share/doc/tamlinux/knowledge/index.html),/usr/share/doc/tamlinux/knowledge))
 CACHE_MODE = $(if $(BUD),combined,$(if $(BASE_KNOWLEDGE),packaged-base,alot))
 CACHE_DIR = $(BUILD)/corpus-cache/$(CACHE_MODE)
@@ -58,14 +59,16 @@ ASSEMBLE_CMD = $(if $(and $(BUD),$(wildcard $(BUD)/tools/assemble-corpus.lua)),\
         install _install install-corpus-dev _install-corpus-dev \
         uninstall-corpus _uninstall-corpus clean _clean dev update \
         lint _lint lint-review _lint-review lint-sync _lint-sync \
-        lint-sync-check _lint-sync-check manifests _manifests
+        lint-sync-check _lint-sync-check manifests _manifests \
+        keybindings _keybindings
 
 help:
 	@printf 'tam-alot - Tamlinux Guide Volume 1\n\n'
 	@printf 'Targets:\n'
 	@printf '  help            Show this help (default)\n'
-	@printf '  check           Run check-repo, unit tests, lint and cross-volume manifest check\n'
+	@printf '  check           Run check-repo, unit tests, lint, manifest and keybinding checks\n'
 	@printf '  manifests       Check volume0-pages.tsv against Volume 0 (needs $$BUD)\n'
+	@printf '  keybindings     Check hotkeys page chords/counts against shipped tam-twig defaults (needs $$BUD, $$TWIG)\n'
 	@printf '  test            Run unit tests (tests/ and tools/lib/)\n'
 	@printf '  check-repo      Validate versions, layout and doc references\n'
 	@printf '  lint            Lint tam-alot pages (PAGES=<page> ... to limit)\n'
@@ -91,7 +94,7 @@ help:
 check:
 	+@$(RUN_SESSION) "tam-alot: check" $(MAKE) --no-print-directory _check
 
-_check: _check-repo _test _lint _manifests
+_check: _check-repo _test _lint _manifests _keybindings
 
 manifests:
 	+@$(RUN_SESSION) "tam-alot: manifests" $(MAKE) --no-print-directory _manifests
@@ -101,6 +104,16 @@ _manifests:
 		$(RUN_STAGE) "Cross-volume manifests" $(CORPUS_LUA) "$(BUD)/tools/check-volume-manifests.lua" --bud "$(abspath $(BUD))" --alot "$(CURDIR)"; \
 	else \
 		printf '%s\n' 'tam-alot: cross-volume manifest check skipped (no tam-bud checkout)'; \
+	fi
+
+keybindings:
+	+@$(RUN_SESSION) "tam-alot: keybindings" $(MAKE) --no-print-directory _keybindings
+
+_keybindings:
+	@if [ -n "$(BUD)" ] && [ -n "$(TWIG)" ] && [ -f "$(BUD)/tools/check-keybinding-reference.lua" ] && [ -f "$(TWIG)/src/desktop/session/tam-pane.lua" ]; then \
+		$(RUN_STAGE) "Keybinding reference" $(CORPUS_LUA) "$(BUD)/tools/check-keybinding-reference.lua" --defaults "$(TWIG)/src/desktop/session/tam-pane.lua" --page "$(BUD)/knowledge/desktop/navigation/hotkeys.html"; \
+	else \
+		printf '%s\n' 'tam-alot: keybinding reference check skipped (no tam-bud or tam-twig checkout)'; \
 	fi
 
 test:
