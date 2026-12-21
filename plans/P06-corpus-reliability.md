@@ -1,8 +1,8 @@
 # P06 · Corpus reliability and sourced depth (Phases A–D)
 
-**Status:** In progress (corpus `0.169.8`, branch `dev`). Phases A, B and
-C1 done; C2 is done (the Input devices cluster, the last one, at 0.169.8),
-awaiting Fred's acceptance to close the phase. This plan writes down the plan agreed in
+**Status:** Closed (corpus `0.169.8`, branch `dev`). Phases A, B and
+C1 done; C2 is done (the Input devices cluster, the last one, at 0.169.8).
+Fred accepted the C2 close on 2026-12-21, and PH06 (P08) follows. This plan writes down the plan agreed in
 W48, which until now lived only in `work/WHATNOW`.
 
 ## Goal
@@ -17,7 +17,7 @@ before the corpus grows (Fred, 2026-12-19: "Everything, in sequence").
 | A | Correct stale authority, retired desktop wording, skills map, teaching samples (W48) | 0.166.8 | Done |
 | B | Sync the hardened linter and fix what it surfaced (W49) | 0.166.9 | Done |
 | C1 | Research practice tutorial and path (W50) | 0.167.0 | Done |
-| C2 | Source thin expert sections from the owning component, one cluster per session (W51–W63) | 0.167.1–0.169.8 | **Done** at 0.169.8 (Input devices cluster is the last one), awaiting Fred's acceptance |
+| C2 | Source thin expert sections from the owning component, one cluster per session (W51–W63) | 0.167.1–0.169.8 | **Done** at 0.169.8 (Input devices cluster is the last one); closed on Fred's acceptance 2026-12-21 |
 | C3 | Advanced path contracts and lenses | — | Moved to P21 (PH19) |
 | C4 | Remaining curriculum gaps (`docs/curriculum-gaps.md`) | — | Replaced by the topic phases P09–P20, from review R4 |
 | D | Records and handoff | — | Done at each phase close from now on, not as a separate phase |
@@ -31,6 +31,7 @@ before the corpus grows (Fred, 2026-12-19: "Everything, in sequence").
 - `make lint` and `make corpus-check` pass; the version is bumped with
   the work.
 - Fred accepts the phase. Stop at the phase boundary for his direction.
+  (Accepted 2026-12-21; P08 follows under P07.)
 
 ## Dependencies
 
