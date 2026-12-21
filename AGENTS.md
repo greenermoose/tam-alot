@@ -34,11 +34,17 @@ rejected; link a whole page.
 Links between the volumes are recorded in two manifests:
 `knowledge/volume0-pages.tsv` (Volume 0 pages that tam-alot links to) and
 `tam-bud/knowledge/volume1-pages.tsv` (the reverse). Add a row,
-classification `neutral-keep`, when you add a new cross-volume link. No
-current check enforces them: they are read only by a Volume 1 build without
-tam-bud, and that build is broken for other reasons (see `work/WHATNOW`).
-In that build, a link to a page that does not exist yet is also reported as
-an "undeclared cross-volume link".
+classification `neutral-keep`, when you add a new cross-volume link.
+tam-bud's `tools/check-volume-manifests.lua` enforces both manifests
+against the actual pages: it runs in tam-alot's `make check` (target
+`manifests`, needs the tam-bud sibling) and in tam-bud's `make
+corpus-check` when `TAM_ALOT_SRC` is set. Every row must name real pages
+in the right volumes and, for `neutral-keep`, a real link; every actual
+cross-volume link needs a row, except links a standalone Volume 1 build
+satisfies itself (`index.html` and the generated glossary indexes).
+The standalone Volume 1 build passes `make corpus-check` without
+tam-bud (verified 2026-12-21, W65); in that build, a link to a page that
+does not exist yet is reported as an "undeclared cross-volume link".
 
 ## Claim before you edit
 

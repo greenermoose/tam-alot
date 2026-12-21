@@ -246,7 +246,14 @@ duplicate. Check both `knowledge/` trees before creating a page, and
 glossary terms especially, which are spread over both. Record a new link
 between the volumes in `knowledge/volume0-pages.tsv` (Volume 0 pages that
 tam-alot links to) or `tam-bud/knowledge/volume1-pages.tsv` (the reverse),
-classification `neutral-keep`.
+classification `neutral-keep`. tam-bud's `tools/check-volume-manifests.lua`
+enforces both manifests (tam-alot `make check`, target `manifests`;
+tam-bud `make corpus-check` with `TAM_ALOT_SRC`): each row must name real
+pages in the right volumes and, for `neutral-keep`, a real link, and each
+actual cross-volume link needs a row. Links to targets a standalone
+Volume 1 build provides itself — the synthesized `index.html` and the
+generated glossary indexes — need no row. A `remove-link` row records a
+link that must stay absent.
 
 Search and navigation are derived from the pages at build time. The builder
 reads body text, headings and explicit `id` / `name` anchors from each page's

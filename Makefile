@@ -58,13 +58,14 @@ ASSEMBLE_CMD = $(if $(and $(BUD),$(wildcard $(BUD)/tools/assemble-corpus.lua)),\
         install _install install-corpus-dev _install-corpus-dev \
         uninstall-corpus _uninstall-corpus clean _clean dev update \
         lint _lint lint-review _lint-review lint-sync _lint-sync \
-        lint-sync-check _lint-sync-check
+        lint-sync-check _lint-sync-check manifests _manifests
 
 help:
 	@printf 'tam-alot - Tamlinux Guide Volume 1\n\n'
 	@printf 'Targets:\n'
 	@printf '  help            Show this help (default)\n'
-	@printf '  check           Run check-repo, unit tests and lint\n'
+	@printf '  check           Run check-repo, unit tests, lint and cross-volume manifest check\n'
+	@printf '  manifests       Check volume0-pages.tsv against Volume 0 (needs $$BUD)\n'
 	@printf '  test            Run unit tests (tests/ and tools/lib/)\n'
 	@printf '  check-repo      Validate versions, layout and doc references\n'
 	@printf '  lint            Lint tam-alot pages (PAGES=<page> ... to limit)\n'
@@ -90,7 +91,17 @@ help:
 check:
 	+@$(RUN_SESSION) "tam-alot: check" $(MAKE) --no-print-directory _check
 
-_check: _check-repo _test _lint
+_check: _check-repo _test _lint _manifests
+
+manifests:
+	+@$(RUN_SESSION) "tam-alot: manifests" $(MAKE) --no-print-directory _manifests
+
+_manifests:
+	@if [ -n "$(BUD)" ] && [ -f "$(BUD)/tools/check-volume-manifests.lua" ]; then \
+		$(RUN_STAGE) "Cross-volume manifests" $(CORPUS_LUA) "$(BUD)/tools/check-volume-manifests.lua" --bud "$(abspath $(BUD))" --alot "$(CURDIR)"; \
+	else \
+		printf '%s\n' 'tam-alot: cross-volume manifest check skipped (no tam-bud checkout)'; \
+	fi
 
 test:
 	+@$(RUN_SESSION) "tam-alot: test" $(MAKE) --no-print-directory _test

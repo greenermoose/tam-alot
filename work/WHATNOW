@@ -3,7 +3,7 @@ WHATNOW
 What tam-alot is doing and what comes next. Read this first;
 revise it at the end of every session (work/README-work).
 
-Updated: 2026-12-21, with W64
+Updated: 2026-12-21, with W65
 
 STATE
 
@@ -151,11 +151,26 @@ STATE
   back on tam-pane. C2 is complete; P06 closes on
   Fred's acceptance.
 
-  P06 is closed (W64). PH06 (P08) item 1 is done;
-  items 2-4 remain: checked cross-volume manifests,
-  the expert-depth standard with one exemplar page,
-  and the slice-brief template. C3 is part of P21
-  and C4 is replaced by P09-P20.
+  W65 (0.169.10) took PH06's second slice (P08
+  item 2): tam-bud's tools/check-volume-manifests.lua
+  now enforces both cross-volume manifests in
+  tam-alot make check (the manifests target) and in
+  tam-bud corpus-check when TAM_ALOT_SRC is set.
+  Landing cleanup removed 165 wrong-volume rows
+  from volume0-pages.tsv (targets that now live in
+  Volume 1), removed 8 stale sources from
+  volume1-pages.tsv (one row dropped outright), and
+  declared 34 undeclared links. The standalone
+  Volume 1 build passes make corpus-check without
+  tam-bud (2221 pages), so it is kept; the earlier
+  "broken" notes in AGENTS.md and WHATNOW were
+  stale and are corrected.
+
+  P06 is closed (W64). PH06 (P08) items 1-2 are
+  done; items 3-4 remain: the expert-depth standard
+  with one exemplar page, and the slice-brief
+  template. C3 is part of P21 and C4 is replaced
+  by P09-P20.
 
   W48 (0.166.8) completed Phase A: corrected the authority table to the
   current tam-pane desktop and owning programs' keybinding docs, removed
@@ -220,13 +235,13 @@ STATE
 
 NEXT
 
-  1. PH06 (P08) item 2: checked cross-volume
-     manifests (fix or retire the standalone
-     Volume 1 build first), unless Fred directs
-     otherwise. P08 items 3-4 follow in P08's
-     order. C3 is now part of P21 and C4 is
-     replaced by P09-P20.
-  3. Next scheduled audit per cadence (about ten new or
+  1. PH06 (P08) item 3: the expert-depth standard
+     in docs/corpus-pedagogy.md with one exemplar
+     page rewritten to it, unless Fred directs
+     otherwise. P08 item 4 (slice brief) follows.
+     C3 is now part of P21 and C4 is replaced by
+     P09-P20.
+  2. Next scheduled audit per cadence (about ten new or
      changed pages, or monthly).
 
 WAITING FOR FRED
@@ -249,7 +264,11 @@ WATCH OUT
     tam-bud, then run make lint-sync.
   - In a standalone build, a link to a page that does not
     exist yet is reported as an "undeclared cross-volume
-    link".
+    link". The standalone build itself passes (W65).
+  - The two assemble-corpus.lua copies have diverged
+    (tam-alot's carries the synthesized standalone
+    index). The manifest checker reads both source
+    trees directly and depends on neither copy.
   - Never push dev without Fred's confirmation if
     unrequested.
   - The audit still counts S1's 7 bare titles and S3's

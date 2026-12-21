@@ -1,0 +1,104 @@
+W65 CHECKED CROSS-VOLUME MANIFESTS (PH06/P08 SECOND SLICE)
+
+Date: 2026-12-21
+AI harness: Muse Code
+AI model: muse-ember-1.1
+Commits: the checker commit in tam-bud and the
+manifest/record commit in tam-alot
+Continues: W64
+
+GUIDANCE
+
+  Fred: "Do the next work slice to improve the
+  knowledge corpus in tam-alot." A plan was
+  presented (PH06/P08 item 2: checked cross-volume
+  manifests, tam-bud checker, cleanup of both
+  manifests, standalone build settled) and Fred
+  replied: "go".
+
+DONE
+
+  Took PH06's second slice (P08 item 2): tam-bud's
+  new tools/check-volume-manifests.lua (Lua 5.5)
+  enforces both cross-volume manifests against the
+  actual pages. Every row must name real pages in
+  the right volumes and, for neutral-keep, a real
+  link; remove-link rows must have no link; every
+  actual cross-volume link needs a neutral-keep
+  row, except links a standalone Volume 1 build
+  provides itself (the synthesized index.html and
+  the generated glossary indexes, mirroring
+  assemble-corpus.lua). The anchor extraction uses
+  assemble's own LINK_RE pattern. Gates: tam-bud
+  make corpus-check runs it when TAM_ALOT_SRC is
+  set; tam-alot make check runs it as the
+  manifests stage (skipped with a note when no
+  tam-bud sibling exists). Unit tests in
+  tam-bud/tests/test_volume_manifests.lua cover
+  the clean case and each error class; the
+  test_build_index make-fixture file lists gained
+  the new tool and test (the W64 lesson).
+  Bumped the shared corpus series to 0.169.10
+  (tam-alot VERSION, knowledge/version and
+  ROADMAP; tam-bud's knowledge/version stays at
+  0.166.8, as in W54/W64).
+
+CLEANUP AT LANDING
+
+  Before cleanup the checker reported 207 errors
+  on the real corpus: 165 wrong-volume rows in
+  volume0-pages.tsv (18 targets that now live in
+  Volume 1, e.g. tamlinux/components.html), 8
+  stale neutral-keep sources in
+  volume1-pages.tsv (mostly tamlinux/install.html,
+  whose page no longer mentions the targets; one
+  row dropped outright), and 34 undeclared links
+  (26 desktop/graphics breadcrumbs to
+  desktop/index.html, plus help/manuals.html,
+  paths/index.html, tamlinux/index.html and
+  desktop/tasks/screenshots.html pairs). All are
+  fixed; the checker now passes with zero errors.
+
+STANDALONE BUILD
+
+  P08 said to fix or retire the standalone Volume
+  1 build first. It is neither broken nor in need
+  of retirement: BUD=/nonexistent make
+  corpus-check in tam-alot passes (2221 pages)
+  before and after this slice. The stale "broken
+  for other reasons" notes in AGENTS.md and
+  WHATNOW are corrected. Note the two
+  assemble-corpus.lua copies have diverged
+  (tam-alot's carries the synthesized index); the
+  checker reads both source trees directly and
+  depends on neither copy.
+
+VERIFIED
+
+  tam-bud: test_volume_manifests OK,
+  test_build_index OK, make check-repo passes,
+  make corpus-check TAM_ALOT_SRC=../tam-alot
+  passes (2276 pages; Cross-volume manifests
+  stage green). tam-alot: make check passes
+  (check-repo, unit tests, lint, manifests
+  stage), make corpus-check passes (2276 pages),
+  standalone corpus-check passes (2221 pages).
+  Host bosgame-tamlinux.
+
+FAILED
+
+  make corpus-tool-tests in tam-bud fails on the
+  same 3 pre-existing test_lint_corpus
+  expectations W64 recorded (LEVEL-PREFIX/VOCAB
+  wording, m2 skills-map flag, m4 SOURCE-PATH
+  wording) from 23dee3b's lint hardening; those
+  files were not touched here. Left as a finding,
+  not fixed in this slice.
+
+HANDOFF
+
+  P08 items 3-4 remain, in P08's order: the
+  expert-depth standard in docs/corpus-pedagogy.md
+  with one exemplar page rewritten to it, and the
+  slice-brief template. Next slice is item 3
+  unless Fred directs otherwise.
