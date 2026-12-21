@@ -34,8 +34,11 @@ Assigned at landing. Work items, each sourced from the owning repository:
   tester, from first login to daily use: the desktop model, files,
   network, getting help and reporting a problem, backup, and what does
   not work yet. It links existing pages in order and adds only the glue
-  between them; it is not a second copy of those pages. (Proposed by the
-  2026-12-21 documentation northstar, W70; audience is an open point.)
+  between them; it is not a second copy of those pages. It serves both
+  readers from a shared core, then branches: testers get what to try,
+  what is known broken and how to report a problem; recipients get
+  gentler extra steps. (From the 2026-12-21 documentation northstar,
+  W70; audience decided by Fred, below.)
 - **Troubleshooting keyed to messages.** For the journal lines and error
   messages a Tamlinux reader actually meets (from `tam-pane`, install and
   `tam check`), a troubleshooting page that quotes the message, gives the
@@ -63,8 +66,11 @@ None added.
   from source; date what cannot be checked.
 - Half the section is tam-bud's; claim there too.
 
+## Decisions
+
+- Decided by Fred, 2026-12-21: the first-week path is for both
+  refurbished-laptop recipients and testers, with a shared core.
+
 ## Open points
 
 - Who runs the install walkthrough, and on which host.
-- Who the first-week path is for: refurbished-laptop recipients,
-  testers, or both with a shared core (the northstar's default: both).
