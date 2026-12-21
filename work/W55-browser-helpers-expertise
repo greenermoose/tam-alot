@@ -1,0 +1,86 @@
+W55 BROWSER HELPER EXPERT CONTENT
+
+Date: 2026-12-21
+AI harness: opencode 2.5.0
+AI model: opencode/big-pickle
+Commits: the commit adding this record
+Continues: W52
+
+GUIDANCE
+
+  Fred: "Continue the agreed "Everything, in sequence" corpus
+  plan at Phase C2. Do one small slice only, then stop: expand
+  the one-sentence expert section in
+  knowledge/desktop/apps/browser.html into sourced expert
+  content about how Tamlinux's browser helpers resolve the
+  default browser, map its desktop entry to an argv and launch
+  it, using the owning commands in tam-stem/src/commands/ as
+  authority (tam-default-browser, tam-browser-command,
+  tam-launch-browser, and tam-cmd-present for detection).
+  Describe current Tamlinux behaviour; do not present Omarchy
+  as a dependency. Improve novice/learner clarity if needed,
+  and keep every example honest (real runnable command with
+  matching output, or clearly labelled teaching sample).
+  If a directly linked page needs a minimal correctness fix,
+  claim it too."
+
+  Fred then asked to prep for the next session and said he may
+  close this session.
+
+DONE
+
+  Third C2 slice. Replaced the one-sentence expert section on
+  knowledge/desktop/apps/browser.html with a four-helper
+  reference table, XDG default resolution and the short-name
+  mapping, the reversible setting through tam-settings-preserve,
+  desktop-entry search order and field-code to argv rules,
+  tam-app launch paths, private-flag detection, tam-pane focus,
+  reproducible read-only checks and edge cases. Added two open
+  expert questions and named the owning source files. The
+  learner tam-browser-command sandbox now shows ["chromium"]
+  as a labelled sample instead of a generic completion line.
+  Corpus 0.169.1 in VERSION, knowledge/version and ROADMAP,
+  with a milestone row.
+
+VERSION AND RECORD NUMBER
+
+  Fred asked for 0.167.2 to 0.167.3 and a W53 record. While
+  this session read its sources, other sessions committed W53
+  (0.168.0) and W54 (0.169.0), so the head was already 0.169.0.
+  Bumped a patch to 0.169.1 rather than downgrading, and used
+  W55 for the record. No authority-table row was needed:
+  docs/corpus-authoring.md already points tam-* command claims
+  at src/commands/<name>/ in the owning component repository.
+
+VERIFIED
+
+  Checked against: tam-stem/src/commands/tam-default-browser,
+  tam-browser-command (and its tests), tam-launch-browser and
+  tam-cmd-present. Ran tam-default-browser (chromium),
+  tam-browser-command chromium.desktop (["chromium"]),
+  tam-browser-command firefox.desktop
+  (["/usr/lib/firefox/firefox"]), tam-browser-command
+  no-such.desktop (unavailable error, exit 1), and
+  tam-cmd-present with present and absent names (exit 0 and 1).
+  The page's read-only pre blocks reproduce those readings; the
+  sandbox argv is labelled as a sample. make lint,
+  make check-repo, make check and make corpus-check pass;
+  corpus-check reports 2276 pages and no broken links. make
+  preview and a piped tam show render the expert section and
+  its table cleanly.
+
+FAILED
+
+  Nothing. The first lint run flagged the first "MIME" mention;
+  it now links to glossary/m/mime.html and lint is clean. No
+  directly linked page needed a correctness fix; checked the
+  XDG, MIME, default-handler, make, URL, HTTP and HTTPS glossary
+  links, the applications hub, web-apps and clipboard pages,
+  and the bibliography index and freedesktop entry.
+
+HANDOFF
+
+  Third C2 slice is done; stop at the phase boundary as asked.
+  Next candidate: desktop/apps/web-apps.html, whose expert
+  section is thin; then desktop/commands.html. WHATNOW carries
+  the sequence.

@@ -52,7 +52,7 @@
   goal="Explore tam-default-browser output">
   <tam-cmd match="tam-default-browser" hint="Look for the value that answers the task."></tam-cmd>
   <tam-cmd match="tam-browser-command chromium.desktop" goal="true">
-    <out>Sample: the simulated command completed.</out>
+    <out>Sample: the entry resolves to argv ["chromium"].</out>
   </tam-cmd>
   <tam-init>Try: tam-default-browser</tam-init>
   <tam-hint after="1">Read the output and connect it to the task above.</tam-hint>
@@ -107,8 +107,58 @@
 </section>
 </section>
 <section data-level="expert">
-<h2>Reference and system behavior</h2>
-<p>A browser keeps site data in a profile and validates secure web connections through certificates. Private windows isolate some local history, but do not make a connection anonymous.</p>
+<h2>The four helpers and what each one owns</h2>
+<p><strong>Reference:</strong> Tamlinux splits browser handling across four small helpers in <code>tam-stem/src/commands/</code>. <code>tam-default-browser</code> reads or writes the <a href="glossary/x/xdg.html">XDG</a> default-web-browser setting. <code>tam-browser-command</code> turns one desktop-entry ID into a JSON argument vector (argv) without running anything. <code>tam-launch-browser</code> joins the two, chooses a private-mode flag and starts the browser. <code>tam-cmd-present</code> only answers whether named executables are on <code>PATH</code>.</p>
+<table>
+<tr><td><strong>tam-default-browser</strong></td><td>No argument, or one short browser name</td><td>Prints the short name, or sets the XDG handler and sends a notification. Read-only with no argument.</td></tr>
+<tr><td><strong>tam-browser-command</strong></td><td>One <code>name.desktop</code> ID</td><td>Prints a JSON argv on standard output; never executes it.</td></tr>
+<tr><td><strong>tam-launch-browser</strong></td><td><code>[--private] [url...]</code></td><td>Resolves, then starts the browser through <code>tam-app</code>.</td></tr>
+<tr><td><strong>tam-cmd-present</strong></td><td>One or more executable names</td><td>Exit 0 if all are present, exit 1 at the first one that is not. No output either way.</td></tr>
+</table>
+
+<h2>How the default is resolved</h2>
+<p>With no argument, <code>tam-default-browser</code> calls <code>env -u BROWSER xdg-settings get default-web-browser</code>, then maps the returned desktop-entry ID to a short name: <code>chromium.desktop</code> to <code>chromium</code>, <code>google-chrome.desktop</code> to <code>chrome</code>, <code>brave-browser.desktop</code> to <code>brave</code>, <code>brave-origin.desktop</code> to <code>brave-origin</code>, <code>microsoft-edge.desktop</code> to <code>edge</code>, <code>firefox.desktop</code> to <code>firefox</code>, and <code>zen.desktop</code> to <code>zen</code>. An ID outside that list is printed unchanged. Clearing <code>BROWSER</code> for the query stops an inherited value from standing in for the configured default.</p>
+<p>With a short name, the helper saves the previous value with <code>tam-settings-preserve default-browser</code> in both <code>mimeapps.list</code> locations, sets the matching desktop-entry ID with <code>xdg-settings set default-web-browser</code>, and sends a notification. The saved value is what makes the change reversible: pass that earlier short name back to restore it. An unsupported name is a usage error and leaves the default untouched.</p>
+
+<h2>From desktop entry to argv</h2>
+<p><code>tam-browser-command</code> is the only helper that reads a desktop-entry file. It accepts exactly one ID of the form <code>name.desktop</code> and searches, in order, <code>XDG_DATA_HOME</code> (default <code>~/.local/share</code>), each <code>XDG_DATA_DIRS</code> directory (default <code>/usr/local/share:/usr/share</code>), and <code>~/.nix-profile/share</code> as a compatibility fallback. It stops at the first matching file.</p>
+<p>The file needs a <code>[Desktop Entry]</code> section with <code>Type=Application</code> (the default), must not be hidden, and must carry <code>Exec</code>. The helper splits <code>Exec</code> into tokens, honouring quotes and backslash escapes, then translates desktop-entry field codes: file and URL placeholders (<code>%f</code>, <code>%F</code>, <code>%u</code>, <code>%U</code>, <code>%d</code>, <code>%D</code>, <code>%n</code>, <code>%N</code>, <code>%v</code>, <code>%m</code>) are dropped, <code>%i</code> becomes <code>--icon</code> followed by the <code>Icon</code> value, <code>%c</code> becomes <code>Name</code>, <code>%k</code> becomes the file's path, and <code>%%</code> becomes a literal percent. An unquoted reserved shell character, an unfinished quote or any other field code is an error, as is an argv whose first token is empty or contains <code>=</code>. The result is a JSON array of strings on standard output; the helper never launches the browser.</p>
+
+<h2>Launch, private mode and focus</h2>
+<p><code>tam-launch-browser</code> repeats the read-only query and falls back to <code>xdg-mime query default x-scheme-handler/https</code> when the result is empty. It passes the desktop-entry ID to <code>tam-browser-command</code>, turns the JSON into one shell argument per element, and starts <code>tam-app</code> through <code>systemd-run --user</code>, or through <code>setsid</code> when <code>TAM_SESSION_INIT=openrc</code>.</p>
+<p>The private flag is chosen by feature detection, not from the browser's name: the resolved executable is run with <code>--help</code> and a result containing <code>MOZ_LOG</code> selects <code>--private-window</code>. Otherwise an executable whose name contains <code>edge</code> gets <code>--inprivate</code>, and everything else gets <code>--incognito</code>. Every other argument is passed through, and the first one that is not <code>--private</code> is remembered as the URL. Private mode changes what a browser keeps locally; it does not make the connection anonymous.</p>
+<p>When a URL was given, the helper focuses the browser after launch. In a tam-pane session it sends <code>tam-pane msg dispatch focus_app</code> with the executable's base name; the older <code>HYPRLAND_INSTANCE_SIGNATURE</code> branch calls <code>tam-pane-focus-app</code> when that variable is set. Both focus steps are best effort: a failure is ignored so the browser still opens.</p>
+
+<h2>Read-only checks you can reproduce</h2>
+<p>These resolve the chain without opening a window. The output below was captured on a host with both desktop entries installed; the argv strings on your machine reflect the entries installed there.</p>
+<pre data-risk="read-only">$ tam-browser-command chromium.desktop
+["chromium"]
+$ tam-browser-command firefox.desktop
+["/usr/lib/firefox/firefox"]</pre>
+<p>The short Chromium entry resolves to the command <code>chromium</code>; the Firefox entry carries an absolute executable path. Both arrays are what <code>tam-launch-browser</code> would pass to <code>tam-app</code> before adding a private flag or URL.</p>
+<pre data-risk="read-only">$ tam-cmd-present chromium firefox; echo $?
+0
+$ tam-cmd-present chromium no-such-browser; echo $?
+1</pre>
+<p><code>tam-cmd-present</code> prints nothing, so its exit status is the whole answer. A missing desktop entry fails differently: <code>tam-browser-command no-such.desktop</code> writes <code>tam-browser-command: desktop entry is unavailable: no-such.desktop</code> to standard error and exits 1.</p>
+
+<h2>Edge cases</h2>
+<p>A failed default query makes <code>tam-launch-browser</code> try the HTTPS <a href="glossary/m/mime.html">MIME</a> handler before giving up. A hidden entry, one that is not an application, or one missing <code>Exec</code> is rejected; so is an argv whose first token is empty or looks like <code>KEY=value</code>. An unresolved default, a failed <code>tam-browser-command</code>, or an executable missing from <code>PATH</code> in the OpenRC branch stops the launch. Because the private flag is detected from <code>--help</code> text, an upstream change to that text can change the flag chosen. Detection by <code>tam-cmd-present</code> is about executables on <code>PATH</code>, not about which desktop entries are installed.</p>
+
+<h2>Check yourself</h2>
+<section class="quiz">
+<details class="q open">
+<summary><i>A terminal link opens Firefox but the desktop shortcut opens Chromium. Which layer holds the answer, and what would you inspect first?</i></summary>
+<p>The shortcut may be bound to a different command, or <code>BROWSER</code> may point elsewhere. Both helpers clear <code>BROWSER</code> when they query <code>xdg-settings</code>, so the XDG default is the authority for link handling. Inspect <code>tam-default-browser</code> first, then run <code>tam-browser-command</code> with the desktop-entry ID it implies, and compare the argv strings.</p>
+</details>
+<details class="q open">
+<summary><i>Why is <code>tam-browser-command</code> a separate step instead of reading the desktop file inside <code>tam-launch-browser</code>?</i></summary>
+<p>The resolver can be tested and reused without starting a browser: it validates the ID, searches the XDG directories, translates field codes and emits a JSON argv. The launcher only consumes that argv, adds a private flag or URL, and starts <code>tam-app</code>.</p>
+</details>
+</section>
+
+<h2>Authority in the source tree</h2>
+<p>These claims come from the owning commands in <code>tam-stem/src/commands/</code>: <code>tam-default-browser</code>, <code>tam-browser-command</code> and its tests, <code>tam-launch-browser</code> and <code>tam-cmd-present</code>. For the wider desktop interop background, see the <a href="bibliography/freedesktop-standards.html">freedesktop.org specifications</a> entry.</p>
 </section>
 <h2>Next</h2><p><a href="desktop/apps/web-apps.html">Web apps in your menu</a> &mdash; open a single web service in its own focused window.</p>
 <h2>Related</h2><ul><li><a href="desktop/tasks/clipboard.html">Clipboard history</a> &mdash; paste copied URLs reliably.</li></ul>

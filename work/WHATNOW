@@ -3,7 +3,7 @@ WHATNOW
 What tam-alot is doing and what comes next. Read this first;
 revise it at the end of every session (work/README-work).
 
-Updated: 2026-12-20, with W54
+Updated: 2026-12-21, with W55
 
 STATE
 
@@ -44,6 +44,12 @@ STATE
   links from the compositor, keymap and Unicode glossary pages
   and the input page; hub row and a neutral-keep manifest row in
   tam-bud.
+
+  W55 (0.169.1) took the third C2 slice: the browser expert
+  section now explains the four tam-stem helpers, XDG default
+  resolution, desktop-entry to argv mapping, tam-app launch,
+  private-flag detection and tam-pane focus, sourced from the
+  owning commands. The learner argv sample is now honest.
 
   The remaining plan, agreed with Fred as "Everything, in
   sequence", is Phase C2 (sourced expert claims/placeholders/empty
@@ -172,10 +178,9 @@ STATE
 NEXT
 
   1. Phase C2 (remaining): expand thin expert sections with sourced
-     detail, starting with desktop/apps/browser.html, then
-     desktop/apps/web-apps.html and desktop/commands.html. One
-     small slice per session; source claims from the owning
-     component's own documentation.
+     detail, starting with desktop/apps/web-apps.html, then
+     desktop/commands.html. One small slice per session; source
+     claims from the owning component's own documentation.
   2. Phase C3-C4: fix advanced path contracts and cover the
      remaining curriculum gaps.
   3. Next scheduled audit per cadence (about ten new or
@@ -191,6 +196,11 @@ WATCH OUT
     root-relative, pages and glossary terms are split
     across tam-bud and tam-alot, and the version series
     is shared with tam-bud.
+  - Another session can bump the shared version and W record
+    numbers mid-session (W55 saw 0.169.0 at commit time, not
+    the 0.167.2 it read first). Re-read VERSION,
+    knowledge/version, ROADMAP and work/ just before
+    committing, and keep a patch bump above the head.
   - Do not edit tools/vendor/lint-corpus/ or
     tools/lint/rules.json by hand. Change rules in
     tam-bud, then run make lint-sync.
