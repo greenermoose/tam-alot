@@ -263,8 +263,9 @@ STATE
   from Grow at c259d25, with a measured status reading
   (three retained generations). The four blocker pages
   link back; the cultivar first-mention manifest row was
-  added in tam-bud. Authored; the non-author review is
-  still pending, so the slice is not yet done.
+  added in tam-bud. A fresh non-author session reviewed
+  it (pass with corrections, applied at 0.172.1);
+  subject to Fred's acceptance, alongside W68/W71.
 
   P06 is closed (W64). PH06 (P08) items 1-3 are
   done and the exemplar is deepened (W67). The
@@ -343,10 +344,10 @@ NEXT
      closing the W67 exemplar as passed, and of the
      W71 review of the W69 exemplar (same model as the
      W69 author, disclosed in W71).
-  2. Non-author review of W73 (fresh session, reviewer
-     block in its record) — the slice is not done until
-     it lands. Then PH07 (P09) next item in order (tags,
-     workspaces and monitor sets), briefed likewise.
+  2. PH07 (P09) next item in order (tags, workspaces
+     and monitor sets), briefed on
+     docs/corpus-slice-brief.md; claim tam-bud too for
+     pages that live there.
   3. P24's two open points are deferred by Fred to when
      their work starts: help-link spelling with PH22
      stage 1 (after PH07), tester questions with the

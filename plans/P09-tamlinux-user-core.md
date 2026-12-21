@@ -1,6 +1,6 @@
 # P09 · PH07 Tamlinux user core
 
-**Status:** In progress. Install, deepened landed at corpus `0.172.0` (W73, authored; non-author review pending). Remaining items below are not started.
+**Status:** In progress. Install, deepened landed at corpus `0.172.0` (W73) and passed non-author review with corrections at `0.172.1`; subject to Fred's acceptance. Remaining items below are not started.
 
 ## Goal
 
@@ -15,7 +15,7 @@ Assigned at landing. Work items, each sourced from the owning repository:
 - **Install, deepened.** `tamlinux/install.html` and its blocker pages
   are in tam-bud: add verification and recovery from a failed install
   there, and the learner and expert depth here.
-  **Done at 0.172.0 (W73), subject to non-author review:** install.html
+  **Done at 0.172.0 (W73), reviewed pass-with-corrections at 0.172.1:** install.html
   is a novice/learner/expert ladder sourced from Grow at `c259d25`;
   blocker pages link back to its verification and recovery sections.
 - **Tags, workspaces and monitor sets.** The tag model, applied tags,

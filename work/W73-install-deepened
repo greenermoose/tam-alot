@@ -176,18 +176,212 @@ VERIFIED
 
 HANDOFF
 
-  - Authored slice only: the non-author review block
-    below is still pending, so W73/PH07-item-1 is not
-    done until a fresh session fills it.
+  - Review landed (block below): pass with corrections,
+    applied at 0.172.1 (see CORRECTIONS APPLIED).
+    Subject to Fred's acceptance, alongside W68/W71.
   - Fred: acceptance of W68 and W71 still closes PH06;
     the installed-status discrepancy in FAILED wants a
     developer look when convenient.
-  - Next: fresh-session review of W73, then PH07 next
-    item (tags, workspaces and monitor sets).
-  - Corpus 0.172.0 on dev in both repos; not pushed,
+  - Next: PH07 next item (tags, workspaces and monitor
+    sets), briefed likewise.
+  - Corpus 0.172.1 on dev in both repos; not pushed,
     per WHATNOW's watch-out on unrequested dev pushes.
 
 REVIEWER BLOCK
 
-- Reviewer: pending (fresh non-author session, named here
-  when it lands; this slice is not done until it exists).
+- Reviewer: Muse Code (muse-ember-1.1), fresh non-author
+  session, 2026-12-21, bosgame-tamlinux. I did not write
+  this slice.
+
+- [x] Commands rerun as printed, output compared:
+  Installed `tam grow verify` printed exactly
+  "Tamlinux scion verification passed (permissions,
+  cursor, version notes, terminal, browser, user units,
+  prerequisites)." (exit 0). Checkout
+  `lua -E grow/main.lua status --root /` from tam-bud,
+  run outside the sandbox, printed the quoted five
+  lines (exit 0); a clean `git archive c259d25` tree
+  with the sibling libtam gave the identical five
+  lines, so the neighbour's uncommitted grow edits in
+  the tam-bud tree are not what made it pass. Diffing
+  the page's measured block against that output shows
+  one byte-level difference: correction 1 below.
+  Spot-check `lua -E grow/main.lua help` printed
+  "Installation help. It needs no network." then
+  topics 1-4, the bud/materials and guided-install
+  headings, and 5-7 (exit 0), as the failure catalog's
+  last entry claims. Installed `tam grow status`
+  corroborates the author's FAILED note: it printed
+  the first three status lines, then "tam grow:
+  retained manifest missing or modified:
+  /var/lib/tamlinux/manifests/4517ce5c...json" and
+  exited 1 (see correction 7).
+- [x] Numbers recomputed: the three measured digests
+  are each 64 lowercase hex characters and their first
+  12 characters are exactly the retained-list entries
+  (a5986ad91af7, e4a54db8ad57, 4517ce5c32b5). Floor
+  0.7.27 is `manifest.floor` in manifest.lua at
+  c259d25, and `supported()` accepts 0.7.27 and newer.
+  The verify cap is in `permission_problems()` in
+  verify.lua: inside the per-file loop, when the
+  problems list reaches 20 it appends "... (more
+  permission errors omitted)" and breaks, so 20
+  problem lines plus the omission line in the usual
+  all-file-fault case (earlier runtime/symlink
+  problems count toward the 20). `prune()` retains
+  the set {current, previous, anchor} across version
+  trees, integration trees and manifests, which is
+  three trees on the measured host but conditional
+  in general: correction 3.
+- [x] Primary sources checked at c259d25 where each
+  claim is made: transaction.lua (current/start/
+  complete/prune/anchor/verify_retained, M.run
+  recovery dispatch), verify.lua (verify_root order:
+  permission, cursor, notes, terminal, browser, man,
+  clipboard, units, runtime prerequisites, session),
+  main.lua (do_status, do_recovery, pkexec path,
+  verify pass line and root refusal, rootstock
+  gates), guide.lua (recovery_guidance steps 1-5),
+  sources.lua (source_error shape, three sources),
+  manifest.lua (floor, verified_stage digest),
+  preflight.lua (pending messages), serve defaults
+  8079/19418 (shared text), docs/install-help.txt.
+  Tamlinux claims trace to those functions except
+  the attributions in corrections 2, 4, 5 and 6.
+  Commit c5891b0 touches only the claimed tam-bud
+  paths; each blocker page links back to
+  tamlinux/install.html; the cultivar row in
+  volume1-pages.tsv gains tamlinux/install.html as
+  neutral-keep; all three version files read
+  0.172.0. Lint: tam-bud lint-corpus on the five
+  pages clean (exit 0, silent); tam-alot
+  `make lint` passed.
+- [x] Expert-missing pass (gaps; none changes the
+  verdict except as listed under Corrections):
+  `resume` with nothing pending fails in complete()
+  ("no pending source installation") and is not
+  catalogued; the state lock (locked(): flock
+  LOCK_EX|LOCK_NB on var/lib/tamlinux/lock) and its
+  contention failure are not mentioned; retained
+  generations are counted but never sized in bytes;
+  the internal `tam grow transaction ...` form and
+  its `--live-recovery` flag (what pkexec actually
+  runs) are not in the reference table;
+  check-sources --skip-sigs/--json forms are not
+  mentioned; the read-only JSON state record
+  (transaction status returns current/previous/
+  anchor plus the pending record) would let an
+  expert see the pending direction the page says
+  status hides; "restaged" in the retained-manifest
+  entry names no concrete verb; what uninstall
+  leaves behind (state directory, removed links)
+  is not stated; explicit rollback --digest to the
+  anchor is possible but the Q4 wording leaves that
+  to inference.
+
+CORRECTIONS (apply to tamlinux/install.html; sources
+are tam-bud Grow at c259d25 unless stated):
+
+1. Measured and advanced-usage blocks (the two
+   "<pre>" status blocks): "Anchor 0.7.27:  4517..."
+   has two spaces after the colon. The command
+   prints one: do_status() in main.lua prints
+   "Anchor " .. manifest.floor .. ": " .. digest.
+   Both reruns above show one space. (The sandbox
+   <out> line already has one space and is correct.)
+2. Reference table, uninstall row: "Installation:
+   uninstall() asserts no pending record" is the
+   wrong function. uninstall() contains no pending
+   assert (it start()s to nil, then prune({})); the
+   refusal "resume or roll back the pending
+   installation before uninstalling" is asserted in
+   transaction.lua M.run's uninstall branch (the
+   install refusal likewise lives in M.run/preview).
+3. "prune() retains exactly three generations" and
+   Quantities "prune() keeps 3 trees": three only
+   when an anchor is retained. prune() keeps names
+   equal to current/previous/anchor across the
+   retained sets, and anchor is nil (recorded as
+   json null, printed "not retained" by do_status)
+   until a retained copy's version equals the floor
+   0.7.27; a machine that never installed the floor
+   version retains two trees. Qualify the Mechanism,
+   Quantities and check-yourself wording (and the
+   learner hint "Three retained trees are expected"
+   is true only of the sandbox's developer machine).
+4. Live-recovery privilege (Reference paragraph and
+   failure catalog): "requires root approval at a
+   console (check_console())" merges three separate
+   mechanisms. pkexec re-invocation is in main.lua
+   do_recovery(); "live recovery requires root
+   approval" is the uid==0 assert in transaction.lua
+   M.run; check_console() asserts instead that no
+   login session is a graphical type ("end the
+   graphical session before installing"). Split the
+   attributions.
+5. Rootstock gates: on Alpine and Void only chop
+   and pack-media stop with the "not ready"
+   messages at c259d25 (main.lua stock gate); other
+   actions proceed. The catalog sentence reads as
+   if Alpine/Void actions in general stop. Narrow
+   it (Gentoo: only preflight and status run, as
+   stated, is correct).
+6. Mechanism, Switch: "start() first verifies the
+   retained old tree and the new stage against their
+   manifests" overstates start(). At c259d25,
+   retain() runs verified_stage() on the new stage
+   before start(); preview() verify_retained()s the
+   old tree; start() itself anchor()s, check_switch()
+   fingerprints placed integration files and the
+   runtime target, then writes pending.json; the
+   retained-tree fingerprint of the new copy is
+   verify_retained(new) inside switch_files() during
+   complete(). Reword to that sequence.
+7. Learner Try it and Advanced usage promise the
+   installed status output unconditionally ("You
+   should now see the same five field lines";
+   "tam grow status prints the same five fields").
+   On this host installed `tam grow status` exits 1
+   with "retained manifest missing or modified" for
+   the anchor digest (quoted above): do_status()
+   calls anchor(), which verify_retained()s the
+   anchor before printing its line. Qualify both
+   sentences with the anchor-verification condition
+   (the expert catalog already covers the symptom)
+   so the learner steps do not contradict the
+   measured host.
+
+- Verdict: pass with corrections (1-7 above).
+  Corrections land in a later corpus version under
+  the author's hand; PH07 item 3 still needs Fred's
+  acceptance. The author's FAILED disclosure about
+  installed status is corroborated and honestly
+  handled in the expert section; correction 7 is
+  only about the learner promise.
+
+CORRECTIONS APPLIED (0.172.1, author)
+
+  All seven applied and re-verified against c259d25:
+  (1) both measured blocks now one space after the
+  Anchor colon; (2) uninstall pending assert credited
+  to M.run's branch; (3) anchor retention qualified
+  as conditional everywhere (Mechanism, Quantities,
+  trade-offs, learner quiz/hint, open problems);
+  (4) live recovery split into pkexec (do_recovery),
+  root assert (M.run) and check_console graphical-
+  session refusal, in reference text and catalog;
+  (5) Alpine/Void gates narrowed to chop/pack-media;
+  (6) Switch sequence reworded (retain/verified_stage,
+  preview verify_retained, check_switch, switch_files);
+  (7) learner Try-it and advanced-usage status promises
+  qualified by the anchor fingerprint condition. The
+  reviewer's uncatalogued resume-with-nothing-pending
+  failure was also added to the failure catalog.
+  Remaining expert-missing gaps (retained trees sized
+  trees, state flock, internal transaction form,
+  check-sources --skip-sigs/--json, JSON state record
+  for the pending direction, restage verb naming,
+  uninstall residue, explicit anchor rollback) are
+  recorded above as gaps for later slices, per the
+  reviewer block; none blocks this verdict.
+  Patch bump 0.172.0 -> 0.172.1 in both repos.
