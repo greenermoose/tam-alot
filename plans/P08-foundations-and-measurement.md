@@ -1,6 +1,7 @@
 # P08 · PH06 Foundations and measurement
 
-**Status:** In progress (corpus `0.171.1`). Metrics baseline landed
+**Status:** Done. Closed on Fred's acceptance of W68 and W71
+(2026-12-21). Metrics baseline landed
 2026-12-21 (W64): build-index writes `metrics.json`, `make metrics`
 in tam-bud prints it, and W64 reconciles it against R4/P07. Cross-volume
 manifests checked landed 2026-12-21 (W65): tam-bud's
@@ -22,10 +23,10 @@ rerun, every number recomputed, source claims checked at tam-pane
 `b2214e4`; pass with corrections (the `msg desktop` argument
 guard, two citation locations, the scratchpad own-monitor
 qualifier, a definition of `occupied`, and the set-mode
-selection-bit count), subject to Fred's acceptance. The
+selection-bit count); Fred accepted it on 2026-12-21. The
 slice brief landed 2026-12-21 (W72, corpus 0.171.2), PH06's last
-work item; Fred accepted W68 on 2026-12-21, and PH06 closes when
-he accepts W71.
+work item; Fred accepted W68 and W71 on 2026-12-21, closing
+PH06.
 
 ## Goal
 
@@ -106,8 +107,8 @@ Assigned at landing (P07). Work items:
   sections unchanged. `docs/corpus-pedagogy.md` gains the annotated
   map. The non-author review (W71) reran every command, recomputed
   every number and checked each source claim at `b2214e4`; verdict
-  pass with corrections, subject to Fred's acceptance before
-  PH06 can close (Fred accepted W68 on 2026-12-21).
+  pass with corrections; Fred accepted it on 2026-12-21,
+  closing PH06 together with W68.
 - **Slice brief. (Done at 0.171.2, W72.)** A short template in `docs/` (claim, owning volume,
   pages, acceptance items, commands) that the next phases use. Include
   a reviewer checklist taken from the standard's parts and rules: rerun

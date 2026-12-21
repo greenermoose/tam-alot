@@ -280,9 +280,8 @@ STATE
   done and the exemplar is deepened (W67). The
   Tamlinux-component exemplar is authored (W69) and
   reviewed (W71, pass with corrections); Fred
-  accepted W68 on 2026-12-21 and his acceptance of
-  W71 remains; the slice brief has landed (W72), so
-  that acceptance is all that closes PH06. C3 is part of P21 and C4 is replaced by
+  accepted W68 and W71 on 2026-12-21 and the slice
+  brief has landed (W72), so PH06 is closed. C3 is part of P21 and C4 is replaced by
   P09-P20.
 
   W48 (0.166.8) completed Phase A: corrected the authority table to the
@@ -348,21 +347,17 @@ STATE
 
 NEXT
 
-  1. Fred acceptance of the W71 review of the W69
-     exemplar (same model as the W69 author, disclosed
-     in W71), closing PH06. Fred accepted W68 on
-     2026-12-21.
-  2. Non-author review of W74 (fresh session, rerun
+  1. Non-author review of W74 (fresh session, rerun
      msg desktop/tags/binds outside the sandbox),
      then PH07 (P09) next item in order (keybindings
      and configuration reference), briefed on
      docs/corpus-slice-brief.md; claim tam-bud too for
      pages that live there.
-  3. P24's two open points are deferred by Fred to when
+  2. P24's two open points are deferred by Fred to when
      their work starts: help-link spelling with PH22
      stage 1 (after PH07), tester questions with the
      0.10 move. Neither blocks PH07.
-  4. Next scheduled audit per cadence (about ten new or
+  3. Next scheduled audit per cadence (about ten new or
      changed pages, or monthly).
 
 WAITING FOR FRED

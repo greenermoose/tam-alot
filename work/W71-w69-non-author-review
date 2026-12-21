@@ -92,3 +92,11 @@ HANDOFF
   - Fred: acceptance of W71 (and the pending W68) closes
     both exemplar reviews; then the PH06 slice brief.
   - Corpus 0.171.1 on dev; commit not pushed.
+
+ACCEPTANCE
+
+  Fred accepted on 2026-12-21, in reply to a summary of
+  what W71 needed from him: "I accept it." The W69
+  exemplar as corrected by this review counts as
+  passed. With W68 accepted the same day and the slice
+  brief landed (W72), PH06 is closed.
