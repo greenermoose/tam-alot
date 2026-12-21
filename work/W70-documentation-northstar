@@ -90,8 +90,12 @@ DECISIONS
 
   Fred, 2026-12-21, after asking what Vale is: "New style rules should
   go in the existing Lua linter. No new tools or dependencies."
-  Recorded in P07 Decisions and P24. P24 and the P09 first-week
-  audience remain open points for him.
+  Recorded in P07 Decisions and P24.
+
+  Fred, 2026-12-21, choosing among yes, no and a middle path for P24:
+  "middle path". P24 became PH22 (renamed plans/P24-help-entry-points.md):
+  tam alone first, after PH07, then other programs one at a time. Its
+  remaining open points and the P09 first-week audience stay open.
 
 HANDOFF
 

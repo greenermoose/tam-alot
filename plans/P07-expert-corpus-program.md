@@ -16,7 +16,7 @@ read it with `git show 66a2e7e:plans/tam-alot-plan-2026-12-21.md`).
 The documentation northstar of the same date
 (`git show 428bd1e:plans/tamlinux-documentation-northstar.md`) was
 folded into `docs/corpus-authoring.md`, P08, P09, P21, P22 and the
-proposal P24, and removed (W70); its three research reports are in
+P24, and removed (W70); its three research reports are in
 `ideas/`.
 
 The northstar put the goal's operational half this way: expertise is
@@ -53,6 +53,7 @@ not in any repository; P08 regenerates them reproducibly and replaces them.
 | PH19 | P21 | Mastery architecture and currency | PH09–PH18, PH21 |
 | PH20 | P22 | Release gate for 1.0.0 | all |
 | PH21 | P23 | Hardware depth | PH09 |
+| PH22 | P24 | Help entry points, starting with `tam` | PH07 |
 
 Phases with no dependency between them may run at the same time in
 separate claims. Tamlinux itself comes first because it is the corpus's
@@ -132,6 +133,9 @@ records that version. 1.0.0 is not a number an agent sets; see P22.
   together (P22).
 - Decided by Fred, 2026-12-21: P23 (hardware depth) is accepted as PH21,
   after PH09, beside PH15, and before PH19 and PH20.
+- Decided by Fred, 2026-12-21: P24 (help entry points) is accepted as
+  PH22 on the middle path: `tam` first, after PH07, then one program at
+  a time.
 - Decided by Fred, 2026-12-21: new style rules go in the existing Lua
   linter (rule data in tam-bud, synced here with `make lint-sync`). No
   new tools or dependencies, so no Vale.

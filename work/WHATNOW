@@ -226,9 +226,9 @@ STATE
   W70 folded the 2026-12-21 documentation northstar into
   docs/corpus-authoring.md (status words, what the Guide writes
   and what it links, generated reference, retiring pages) and
-  P07, P08, P09, P21 and P22, and added the proposal P24 (help
-  entry points and program documentation, outside the phase
-  order). The northstar was removed after 428bd1e recorded it;
+  P07, P08, P09, P21 and P22, and added P24 (help entry points),
+  which Fred accepted as PH22 on the middle path: tam first,
+  after PH07, then one program at a time. The northstar was removed after 428bd1e recorded it;
   its three reports are in ideas/. No page or version changed.
 
   P06 is closed (W64). PH06 (P08) items 1-3 are
@@ -313,9 +313,8 @@ NEXT
      acceptance of W69.
   3. PH06 (P08): the slice brief with its reviewer
      checklist.
-  4. Fred's answer on P24 (help entry points) and on the
-     P09 first-week path audience. Nothing in P24 is claimed
-     until he accepts it.
+  4. Fred's answers on the P09 first-week path audience and
+     P24's open points. PH22 (P24) stage 1 starts after PH07.
   5. Next scheduled audit per cadence (about ten new or
      changed pages, or monthly).
 

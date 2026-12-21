@@ -1,9 +1,8 @@
-# P24 · Proposal: help entry points and program documentation
+# P24 · PH22 Help entry points and program documentation
 
-**Status:** Proposed, not started (corpus `0.171.0`). Not in the phase
-order. It joins ROADMAP only if Fred accepts it. Most of its work is in
-other repositories, and those parts need his word before anyone claims
-them.
+**Status:** Not started (corpus `0.171.0`). Accepted in principle by
+Fred on 2026-12-21 as the middle path (see Decisions): it starts with
+`tam` alone, after P09, and reaches other programs one at a time.
 
 ## Goal
 
@@ -19,7 +18,15 @@ was set aside.
 
 ## Versions
 
-Assigned at landing, if accepted. Work items:
+Assigned at landing. Work items, in two stages.
+
+**Stage 1: `tam` alone, after P09 (PH07).** The first two items
+below, built in tam-bud with a tam-bud claim.
+
+**Stage 2: other programs, one at a time.** The remaining items. Each
+program, and each change to the tam-idol standard, is its own slice
+that Fred schedules.
+
 
 - **Stable page names for help links.** One way for a program, an
   error message or a setting to name a Guide page, resolved offline by
@@ -66,11 +73,14 @@ Assigned at landing, if accepted. Work items:
 
 ## Acceptance
 
-Set when Fred accepts the proposal, item by item.
+- Stage 1: a Guide page can be named by a stable name that `tam show`
+  opens offline, and `tam search` finds commands and keybindings as well
+  as pages, both covered by tests in tam-bud.
+- Stage 2: set for each program when Fred schedules it.
 
 ## Dependencies
 
-None until accepted. Each accepted item is built in its owning
+None added (P07: no new tools or dependencies). Each accepted item is built in its owning
 repository in C or Lua 5.5, with no new runtime dependency.
 
 ## Risks
@@ -80,9 +90,16 @@ repository in C or Lua 5.5, with no new runtime dependency.
 - Generated reference that nobody reads. Generate only what a Guide page
   or a help key actually shows.
 
+## Decisions
+
+- Decided by Fred, 2026-12-21: the middle path. Help reaches into the
+  programs in principle, but late: start with `tam` alone (page names
+  that `tam show` opens, and one search that also finds commands and
+  keys) after the Tamlinux pages in P09 exist, then extend it one
+  program at a time.
+
 ## Open points
 
-- Does Fred want this program at all, and in which Tamlinux version?
 - How are help links named, and who resolves them (the northstar's
   default: define the names now, `tam` resolves them first)?
 - Is one search a `tam` feature first and a desktop binding later (the
