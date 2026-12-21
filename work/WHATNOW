@@ -3,7 +3,7 @@ WHATNOW
 What tam-alot is doing and what comes next. Read this first;
 revise it at the end of every session (work/README-work).
 
-Updated: 2026-12-21, with W65
+Updated: 2026-12-21, with W66
 
 STATE
 
@@ -166,11 +166,23 @@ STATE
   "broken" notes in AGENTS.md and WHATNOW were
   stale and are corrected.
 
-  P06 is closed (W64). PH06 (P08) items 1-2 are
-  done; items 3-4 remain: the expert-depth standard
-  with one exemplar page, and the slice-brief
-  template. C3 is part of P21 and C4 is replaced
-  by P09-P20.
+  W66 (0.169.11) took PH06's third slice (P08
+  item 3): docs/corpus-pedagogy.md now states the
+  expert standard (mechanism, quantities,
+  trade-offs, failure catalog, primary sources,
+  open problems, folded model answers), judged by
+  a non-author reviewer and never gated by word
+  counts, and knowledge/security/
+  modular-arithmetic.html is rewritten to it as
+  the exemplar. The first non-author review
+  failed the draft (an RSA correctness error and
+  a missing Improve it block); both were fixed
+  and the re-review passed. Novice and learner
+  sections are unchanged.
+
+  P06 is closed (W64). PH06 (P08) items 1-3 are
+  done; item 4 remains: the slice-brief template.
+  C3 is part of P21 and C4 is replaced by P09-P20.
 
   W48 (0.166.8) completed Phase A: corrected the authority table to the
   current tam-pane desktop and owning programs' keybinding docs, removed
@@ -235,11 +247,11 @@ STATE
 
 NEXT
 
-  1. PH06 (P08) item 3: the expert-depth standard
-     in docs/corpus-pedagogy.md with one exemplar
-     page rewritten to it, unless Fred directs
-     otherwise. P08 item 4 (slice brief) follows.
-     C3 is now part of P21 and C4 is replaced by
+  1. PH06 (P08) item 4: the slice-brief template
+     in docs/ (claim, owning volume, pages,
+     acceptance items, commands) that the next
+     phases use. C3 is now part of P21 and C4 is
+     replaced by
      P09-P20.
   2. Next scheduled audit per cadence (about ten new or
      changed pages, or monthly).

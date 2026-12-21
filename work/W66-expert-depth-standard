@@ -1,0 +1,48 @@
+W66 EXPERT-DEPTH STANDARD AND EXEMPLAR
+
+Date: 2026-12-21
+AI harness: Muse Code 1.5.1
+AI model: muse-ember-1.1
+Commits: the commit adding this record
+
+GUIDANCE
+
+  Fred: "Do the next work slice to improve the knowledge corpus in
+  tam-alot."
+  Fred: "go" (approving the plan for this slice)
+
+DONE
+
+  - PH06/P08 item 3: docs/corpus-pedagogy.md now states the expert
+    standard (mechanism, quantities, trade-offs, failure catalog,
+    primary sources, open problems, folded model answers), judged
+    by a non-author reviewer and never gated by word counts.
+  - knowledge/security/modular-arithmetic.html rewritten to the
+    standard as the exemplar: quantities, three-way trade-off,
+    five-entry failure catalog, extended-Euclid advanced example,
+    honest open-problems block, second folded model answer and an
+    Improve it close. Novice and learner sections unchanged.
+    Corpus 0.169.11.
+
+FAILED
+
+  - First non-author review returned FAIL: the RSA trade-off
+    rationale misstated why decryption works, and the closing
+    block lacked Improve it. Both were defects in the draft, were
+    fixed, and the re-review passed all standard items.
+
+VERIFIED
+
+  - Ran the page's awk example as printed: prints 53; 17*53 mod
+    100 is 1. Checked the RSA exponent arithmetic modulo p-1 and
+    q-1, and the totient count modulo 12 by enumeration.
+  - Checked against: docs/corpus-style.md, bibliography
+    katz-lindell and boneh-shoup, glossary prime, gf, rsa and
+    side-channel. GNU Awk 5.4.1.
+  - make lint, make check and make corpus-check passed (2276
+    pages rendered and checked).
+
+HANDOFF
+
+  - P08 item 4 remains: the slice-brief template in docs/. It is
+    NEXT 1 in WHATNOW. PH06 closes only when Fred accepts it.

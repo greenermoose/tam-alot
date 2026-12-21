@@ -53,7 +53,8 @@ Two rules are Tamlinux's own:
   supplies membership; the reader supplies Back and Next controls dynamically.
   A page can belong to several paths without being copied.
 - Do not call levels "depths" or "routes". Boot pages keep "fallback route"
-  and "rescue route" for their own meaning.
+  and "rescue route" for their own meaning. The P08 programme name
+  "expert-depth standard" names a writing standard, not a level.
 
 ## What each level means
 
@@ -172,13 +173,47 @@ The only level for active skill practice and hands-on learning.
 
 **Expert (3)**
 
-Reference semantics, internals, and advanced usage.
+Reference semantics, internals, and advanced usage. An expert section is
+done when it carries all seven parts of the expert standard below
+(called the expert-depth standard in P08 and the roadmap),
+as far as the topic honestly allows:
+
 1. **Reference:** Precise semantics, option, flag, and descriptor tables.
-2. **How it works:** Internals, authoritative kernel/system interfaces, specs, and source paths.
-3. **Advanced usage examples:** Complex commands and script patterns shown for reference and illustration (not framed as student practice exercises).
-4. **Edge cases and failure modes:** Concurrency, performance, resource limits, and signal handling.
-5. **Check yourself:** Deep trade-off and diagnostic questions with model reasoning.
-6. **Sources & Improve it:** Primary references and public contribution links.
+2. **Mechanism:** How it works — internals, authoritative kernel/system
+   interfaces, specs, and source paths, step by step.
+3. **Quantities:** Sizes, counts, costs and limits, stated as numbers:
+   how large, how many, how long, what overflows or runs out first.
+4. **Trade-offs:** The real alternatives compared, what each one costs,
+   and when each choice wins. Name the choice Tamlinux made, if any.
+5. **Failure catalog:** Edge cases and failure modes as a catalog —
+   symptom, cause, and the check that separates them. Concurrency,
+   performance, resource limits, and signal handling belong here.
+6. **Advanced usage examples:** Complex commands and script patterns
+   shown for reference and illustration (not framed as student practice
+   exercises).
+7. **Check yourself:** Deep trade-off and diagnostic questions with
+   folded model answers — one sound line of reasoning, not the only one.
+
+Close the section with **Sources, open problems & Improve it:** primary
+or authoritative sources (specifications, papers, the discipline's
+standard texts, and owning source code for Tamlinux claims), the genuine
+open problems or practical frontier, and public contribution links.
+
+Three rules keep the standard honest:
+
+- **Judge substance, not length.** Word counts are indicators a reviewer
+  reads, never targets. Padding a section to reach a number fails
+  review. Leave out a part only when it would be empty or false on this
+  topic, never to save effort — and say so in the session record for
+  the change.
+- **Open means open.** Name an open problem only where the question is
+  genuinely unsettled. Where the underlying theory is settled, say so
+  and name the practical frontier instead (cost, safety, deployment).
+  Never invent an open problem to fill the block.
+- **A second reader pass.** The author checks the section against this
+  list; a reviewer who is not the author passes it against the same list
+  before the slice is called done. Tamlinux claims trace to the owning
+  component at a named commit, as everywhere in the corpus.
 
 ## Worked examples
 

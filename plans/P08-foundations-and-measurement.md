@@ -1,13 +1,16 @@
 # P08 · PH06 Foundations and measurement
 
-**Status:** In progress (corpus `0.169.10`). Metrics baseline landed
+**Status:** In progress (corpus `0.169.11`). Metrics baseline landed
 2026-12-21 (W64): build-index writes `metrics.json`, `make metrics`
 in tam-bud prints it, and W64 reconciles it against R4/P07. Cross-volume
 manifests checked landed 2026-12-21 (W65): tam-bud's
 `tools/check-volume-manifests.lua` enforces both manifests in tam-alot
 `make check` and tam-bud `corpus-check` with `TAM_ALOT_SRC`, and the
 standalone Volume 1 build was verified (it passes; the earlier "broken"
-note was stale). The expert-depth standard and slice-brief items remain.
+note was stale). The expert-depth standard landed 2026-12-21 (W66,
+corpus 0.169.11): `docs/corpus-pedagogy.md` states it and
+`knowledge/security/modular-arithmetic.html` is the exemplar, passed
+by a non-author review. The slice-brief item remains.
 
 ## Goal
 
@@ -38,10 +41,14 @@ Assigned at landing (P07). Work items:
   "broken" notes in AGENTS.md and WHATNOW are corrected. Cleanup at
   landing: 165 wrong-volume rows and 8 stale sources removed, 34
   undeclared links declared.
-- **Expert-depth standard.** Add to `docs/corpus-pedagogy.md` what an
-  expert section carries: mechanism, quantities, trade-offs, a failure
-  catalog, primary sources, open problems, folded model answers. Rewrite
-  one page to it as the exemplar.
+- **Expert-depth standard. (Done at 0.169.11, W66.)** Added to
+  `docs/corpus-pedagogy.md` what an expert section carries: mechanism,
+  quantities, trade-offs, a failure catalog, primary sources, open
+  problems, folded model answers — judged by a non-author reviewer,
+  never gated by word counts. `knowledge/security/modular-arithmetic.html`
+  rewritten to it as the exemplar; the first non-author review failed
+  the draft (an RSA correctness error and a missing Improve it block),
+  both were fixed, and the re-review passed.
 - **Slice brief.** A short template in `docs/` (claim, owning volume,
   pages, acceptance items, commands) that the next phases use.
 

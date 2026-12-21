@@ -83,17 +83,45 @@
 <p>An integer <code>u</code> is a multiplicative inverse of <code>a</code> modulo <code>n</code> when <code>a·u ≡ 1 (mod n)</code>. Such a <code>u</code> exists if and only if <code>gcd(a,n) = 1</code>, and it is unique modulo <code>n</code>. The extended Euclidean algorithm returns integers <code>x</code> and <code>y</code> with <code>a·x + n·y = gcd(a,n)</code>; when the gcd is 1, <code>x mod n</code> is the inverse. Here <code>gcd(5,12) = 1</code> and <code>5·5 ≡ 1 (mod 12)</code>, while <code>gcd(6,12) = 6</code>: multiples of 6 reduce only to 0 or 6 modulo 12, so 6 has no inverse.</p>
 <h2>Why primes give a field</h2>
 <p>When the modulus is a <a href="glossary/p/prime.html">prime</a> <code>p</code>, every nonzero residue is coprime with <code>p</code>, so every nonzero element has an inverse. With addition and multiplication reduced modulo <code>p</code>, the <code>p</code> residues form a <a href="glossary/g/gf.html">finite field</a>, written <code>ℤ/pℤ</code> or <code>GF(p)</code>. That is the setting for Diffie–Hellman and for elliptic curves over prime fields. A composite modulus does not give a field: residues that share a factor with <code>n</code> are zero divisors, so they cannot be inverted and can multiply to zero. A finite field of order <code>p^k</code> also exists, but its elements are polynomials modulo an irreducible polynomial, not the integers modulo <code>p^k</code>: <code>ℤ/p^kℤ</code> is not a field for <code>k &gt; 1</code>.</p>
+<h2>Quantities: what the numbers cost</h2>
+<p>Euler's totient φ(n) — the count of residues modulo n that are coprime to n — is exactly the count of residues that have inverses. Modulo 12 that count is 4 of the 12 residues (1, 5, 7 and 11); modulo a prime p it is p−1 of the p residues — every nonzero residue. Trying each candidate in turn, as the learner example does, costs up to n trials: trivial for n = 12, hopeless for a 256-bit modulus, where the count of trials is about 10<sup>77</sup>. The extended Euclidean algorithm replaces that search with O(log n) divisions on numbers no larger than the inputs — hundreds of divisions at most at 256-bit size.</p>
+<p>Size also governs multiplication. Two residues below n multiply to a value below n², so a 256-bit modulus needs a 512-bit intermediate before reduction. A 64-bit word overflows long before that; real implementations multiply and reduce in pieces, or use a wider intermediate type where one exists.</p>
+<h2>Trade-offs: prime fields, binary fields, and rings</h2>
+<p>Three settings cover most uses, and they trade capability against cost. A prime field GF(p) gives every nonzero element an inverse, which Diffie–Hellman and elliptic-curve schemes rely on; the cost is multi-precision integer multiplication and reduction. A binary field GF(2<sup>k</sup>) stores elements as k-bit strings and multiplies them as polynomials, reducing modulo a fixed irreducible polynomial — AES uses x<sup>8</sup>+x<sup>4</sup>+x<sup>3</sup>+x+1 over GF(2), and its field GF(2<sup>8</sup>) has exactly 256 byte-sized elements, which suits table- and hardware-driven byte ciphers; prime-field elliptic curves do not translate to it unchanged. A composite ring such as the integers modulo an <a href="glossary/r/rsa.html">RSA</a> modulus n = p·q gives up inverses in general — only residues coprime to n are invertible — and in exchange supports RSA decryption, which inverts every residue, coprime to n or not, because the exponent identity holds modulo p−1 and modulo q−1, so by Fermat's little theorem exponentiation undoes itself modulo each factor, and hence modulo n. Practical RSA pads messages before exponentiation for security, not for correctness: textbook RSA is malleable, so without padding anyone can transform a ciphertext into one for a related message. Pick the setting whose inverses you actually need.</p>
+<h2>Failure catalog</h2>
+<ul>
+<li><strong>An inverse search finds nothing.</strong> Cause: <code>gcd(a,n) &gt; 1</code>, so no inverse exists (6 modulo 12). Check: compute the gcd first; it separates this from a programming error.</li>
+<li><strong>A negative remainder appears.</strong> Cause: <code>%</code> in C and <code>awk</code> keeps the sign of the dividend, so <code>-3 % 12</code> is −3, not the canonical residue 9. Check: add n and reduce again when the range 0..n−1 is required.</li>
+<li><strong>A product wraps to a wrong residue.</strong> Cause: the unreduced product a·b was computed in a fixed-width type narrower than 2·(bits of n) and overflowed. Check: the intermediate must hold n²; at 256-bit n that is 512 bits.</li>
+<li><strong>Two nonzero residues multiply to zero.</strong> Cause: zero divisors modulo a composite — <code>3·5 ≡ 0 (mod 15)</code>. Nonzero does not mean invertible outside a field. Check: each factor shares a factor with n.</li>
+<li><strong>Z/p<sup>k</sup>Z is treated as a field.</strong> Cause: residues sharing the factor p have no inverse for any k &gt; 1. Check: a prime-power field is built from polynomials modulo an irreducible polynomial, not from integers modulo p<sup>k</sup>.</li>
+</ul>
+<h2>Advanced usage: inversion without searching</h2>
+<p>The extended Euclidean algorithm finds an inverse directly, with no trial loop. This <code>awk</code> program keeps track of the coefficient of 17 that the extended algorithm maintains — the value that becomes the inverse when the gcd is 1 — while running Euclid's algorithm on 17 and 100, and prints the inverse of 17 modulo 100. It is valid here because <code>gcd(17,100) = 1</code>; for inputs that are not coprime it would print a wrong value, so check the gcd first (see the failure catalog):</p>
+<pre data-risk="read-only">awk 'BEGIN { a=17; n=100; x0=0; x1=1; aa=a; nn=n;
+while (aa &gt; 1) { q=int(nn/aa); t=aa; aa=nn%aa; nn=t;
+t=x1; x1=x0-q*x1; x0=t }
+if (x1 &lt; 0) x1+=n; print x1 }'</pre>
+<p>It prints <code>53</code>, and indeed <code>17·53 = 901 ≡ 1 (mod 100)</code>. The loop runs O(log n) times — a number that grows with the number of digits of the modulus, not with the modulus itself — which is what makes inversion practical at cryptographic sizes.</p>
 <h2>Check yourself</h2>
 <details class="q open">
 <summary><i>A cipher picks modulus 15 and asks you to divide by 3. What goes wrong?</i></summary>
 <p>Because <code>gcd(3,15) = 3</code>, 3 has no inverse modulo 15 and <code>3·5 ≡ 0 (mod 15)</code>. Division by nonzero values is not always possible, so the arithmetic is not a field; a field needs a prime modulus or a proper prime-power field construction.</p>
 </details>
-<h2>Sources and further reading</h2>
+<details class="q open">
+<summary><i>Why does AES not simply work with residues modulo 257?</i></summary>
+<p>Modulo 257 has 257 residues, 0 through 256, and 256 does not fit in a byte. GF(2<sup>8</sup>) has exactly 256 elements, each one byte, with polynomial arithmetic over GF(2); the byte-per-element fit is what the cipher's tables and hardware paths are built around. A prime field is the better tool where its size matches the job, as in prime-field elliptic curves — the trade-off is fit and cost, not correctness.</p>
+</details>
+<h2>Sources, open problems and further reading</h2>
 <ul>
 <li><cite data-ref="katz-lindell"><a href="bibliography/katz-lindell.html">Introduction to Modern Cryptography</a></cite> — number theory behind congruences, inverses and the groups used in public-key schemes.</li>
 <li><cite data-ref="boneh-shoup"><a href="bibliography/boneh-shoup.html">A Graduate Course in Applied Cryptography</a></cite> — algebraic setting for Diffie–Hellman, elliptic curves and finite-field arithmetic in AES.</li>
 <li><a href="security/cryptography/cryptography-foundations.html">Foundations of Cryptography</a> for how this arithmetic enters security definitions.</li>
 </ul>
+<h3>Open problems and the practical frontier</h3>
+<p>The arithmetic itself has no known open problem: reduction, the gcd condition for inverses, and the field constructions above are complete and settled. The practical frontier is implementation: field arithmetic must run in constant time and resist <a href="glossary/s/side-channel.html">side-channel</a> leakage — information revealed by running time or memory-access patterns rather than by the result — because a program whose running time or memory access reveals which branch an inverse took can leak the secret it was meant to protect. A second open caveat sits under the applications rather than the arithmetic: schemes such as Diffie–Hellman rest on the unproven assumption that the discrete logarithm problem (recovering an exponent x from g<sup>x</sup> modulo a prime) is hard. That assumption is widely tested but not proved, and designing schemes that survive its failure is an active research area.</p>
+<h3>Improve it</h3>
+<p>This page is maintained in the public <a href="https://github.com/greenermoose/tam-alot">tam-alot repository</a>. Corrections and sourced additions — a missing failure mode, a measured quantity, a better primary source — are welcome as contributions there.</p>
 </section>
 
 <h2>Where next</h2>
