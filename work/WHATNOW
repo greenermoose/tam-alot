@@ -3,7 +3,7 @@ WHATNOW
 What tam-alot is doing and what comes next. Read this first;
 revise it at the end of every session (work/README-work).
 
-Updated: 2026-12-21, with W62
+Updated: 2026-12-21, with W63
 
 STATE
 
@@ -121,11 +121,28 @@ STATE
   open points the same day (see the Decisions in P06, P07, P13,
   P16 and P22).
 
-  The remaining plan, agreed with Fred as "Everything, in
-  sequence", is Phase C2 (sourced expert claims/placeholders/empty
-  Explore blocks), C3 (advanced path contracts/lenses), C4 (remaining
-  curriculum gaps) and Phase D (records and handoff). Stop at each
-  phase boundary for Fred's direction.
+  W63 (0.169.8) took the tenth and last C2 slice: the
+  Input devices expert cluster on desktop/commands.html
+  now documents tam-toggle-input-device from the owning
+  tam-stem command (kind/action validation before any
+  lookup, toggle by state-file existence, tam-hw device
+  name lookup and rejection, off guarded by the
+  compositor call, on clearing persisted state first
+  and not checking the call), with a usage-only
+  read-only check. Source disagreed with the linked
+  keyboard-touchpad task page, whose persistence and
+  tam-hw-touchpad claims were corrected in the same
+  slice: the command still applies state through the
+  retired Hyprland hyprctl path, the tam-hw helpers
+  are not installed, and nothing reads its state file
+  back on tam-pane. C2 is complete; P06 closes on
+  Fred's acceptance.
+
+  The remaining plan is Fred's acceptance to close
+  P06, then PH06 (P08, foundations and measurement)
+  under P07. C3 is part of P21 and C4 is replaced by
+  P09-P20. Stop at the phase boundary for Fred's
+  direction.
 
   W48 (0.166.8) completed Phase A: corrected the authority table to the
   current tam-pane desktop and owning programs' keybinding docs, removed
@@ -190,13 +207,10 @@ STATE
 
 NEXT
 
-  1. Phase C2 (remaining): expand thin expert sections with sourced
-     detail in the remaining cluster of desktop/commands.html
-     (Input devices), in page order, or the next thin page.
-     One small slice per session; source claims from the
-     owning component's own documentation.
-  2. When C2 is done, P06 closes on Fred's acceptance; then start
-     PH06 (P08, foundations and measurement). C3 is now part of
+  1. Stop here for Fred's acceptance of the C2 close
+     (W63, 0.169.8). P06 closes on that acceptance.
+  2. On acceptance, start PH06 (P08, foundations and
+     measurement) under P07. C3 is now part of
      P21 and C4 is replaced by P09-P20.
   3. Next scheduled audit per cadence (about ten new or
      changed pages, or monthly).

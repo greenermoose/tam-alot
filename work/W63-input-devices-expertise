@@ -1,0 +1,107 @@
+W63 INPUT DEVICES EXPERTISE
+
+Date: 2026-12-21
+AI harness: Muse Code
+AI model: muse-ember-1.1
+Commits: the version commit adding the page edits, and the
+commit adding this record
+Continues: W62
+
+GUIDANCE
+
+  Fred: "do the next work slice of the knowledge corpus
+  in tam-alot." A plan was presented (Input devices
+  cluster next, closing C2 and P06; corpus-only honest
+  sourcing from the owning tam-stem command; no porting
+  or fixing the command; read-only checks only, no
+  state-changing toggle run; no push without Fred's
+  word) and Fred replied: "go".
+
+DONE
+
+  Tenth and last C2 slice. Sourced the Input devices
+  expert cluster in knowledge/desktop/commands.html
+  from the owning tam-stem command: kind and action
+  validated before any lookup (usage, exit 1), toggle
+  keying off the disabled-name state file's existence
+  rather than live compositor state, the tam-hw-<kind>
+  device-name lookup with empty and control-character
+  rejection and backslash/quote escaping, off
+  snapshotting then stopping on a failed compositor
+  call before writing the state file, and on deleting
+  the state file before requiring a device (so a
+  disable cannot wedge) while not checking the
+  compositor call at all. Labelled the Input sandbox
+  output as fixed teaching data. Bumped the corpus to
+  0.169.8 with a roadmap row; P06 now records C2 done,
+  awaiting Fred's acceptance to close the phase.
+
+  Source disagreed with the linked task page, so it
+  was corrected in the same slice: desktop/tasks/
+  keyboard-touchpad.html said the disabled state is
+  remembered across a reload and a reboot (learner
+  step and quiz answer) and told the reader to run
+  tam-hw-touchpad to check for a touchpad. Neither
+  holds on the current desktop: the command applies
+  state through hyprctl/hl.device from the retired
+  Hyprland setup, tam-hw-touchpad and
+  tam-hw-touchscreen are not installed, tam-pane's
+  devices list is read-only, and no reader of the
+  state file exists in the sources checked. The
+  learner step, the troubleshooting entry (now
+  tam-pane msg devices) and the quiz answer were
+  corrected; the disagreement is carried on the page
+  as open questions (port the command to tam-pane
+  with real tam-hw helpers, or retire it with its
+  keybindings; check the enable call as disable
+  does). The commands-page learner rows still state
+  the command contract; the expert cluster states
+  the current reality.
+
+VERIFIED
+
+  Checked against: tam-stem/src/commands/
+  tam-toggle-input-device/tam-toggle-input-device,
+  tam-stem/src/commands/tam-settings-preserve/
+  tam-settings-preserve, tam-twig/src/commands/
+  tam-osd/tam-osd, tam-pane/src/ipc.c (build_devices),
+  tam-twig/tests/test_retained_helpers.lua (the
+  tam-hw-touchpad stub). Searched tam-stem/src,
+  tam-twig/src and tam-pane/src plus tam-pane/arch
+  for hl.device and disabled-input-device: only the
+  toggle command itself matches; no reader of the
+  state file was found. Observed read-only state on
+  bosgame-tamlinux (outside the sandbox):
+  tam-hw-touchpad, tam-hw-touchscreen and hyprctl
+  not found on PATH; tam-toggle-input-device with
+  no argument and with a bad kind printed usage and
+  exited 1; tam-pane msg devices listed eight
+  devices (seven keyboards, one pointer) and named
+  no touchpad or touchscreen; the
+  toggles/hypr state directory does not exist. No
+  device name is recorded here or on the page.
+  Glossary targets Touchpad, Touchscreen and
+  Compositor exist in this volume. Ran: make lint
+  (edited pages, then full corpus), make preview
+  PAGE=desktop/commands, make check-repo, make
+  check, make corpus-check (pass; 2276 pages,
+  checks passed). No on/off/toggle form was run.
+
+FAILED
+
+  The first tam-pane msg devices observation inside
+  the sandbox failed with "Operation not permitted"
+  connecting to the compositor socket. Re-run
+  outside the sandbox it listed the devices above.
+  The overall exit status of that probe was the
+  final ls of the absent state directory, which is
+  the expected absence recorded in VERIFIED.
+
+HANDOFF
+
+  C2 is complete; P06 closes on Fred's acceptance.
+  Stop at the phase boundary as WHATNOW and P06
+  direct. Next on acceptance: PH06 (P08,
+  foundations and measurement) under P07. The
+  port-or-retire question for tam-toggle-input-
+  device is Fred's to settle outside this slice.
