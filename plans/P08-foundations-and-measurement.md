@@ -23,7 +23,8 @@ rerun, every number recomputed, source claims checked at tam-pane
 guard, two citation locations, the scratchpad own-monitor
 qualifier, a definition of `occupied`, and the set-mode
 selection-bit count), subject to Fred's acceptance. The
-slice-brief item remains.
+slice brief landed 2026-12-21 (W72, corpus 0.171.2), PH06's last
+work item; PH06 closes when Fred accepts W68 and W71.
 
 ## Goal
 
@@ -106,7 +107,7 @@ Assigned at landing (P07). Work items:
   every number and checked each source claim at `b2214e4`; verdict
   pass with corrections, subject to Fred's acceptance, alongside
   the W68 acceptance, before PH06 can close.
-- **Slice brief.** A short template in `docs/` (claim, owning volume,
+- **Slice brief. (Done at 0.171.2, W72.)** A short template in `docs/` (claim, owning volume,
   pages, acceptance items, commands) that the next phases use. Include
   a reviewer checklist taken from the standard's parts and rules: rerun
   every command, recompute every number, list the primary sources, and

@@ -1,0 +1,99 @@
+W72 SLICE BRIEF (P08 LAST ITEM)
+
+Date: 2026-12-21
+AI harness: Muse Code
+AI model: muse-ember-1.1
+Commits: the commit adding this record
+Continues: W71
+
+GUIDANCE
+
+  Fred: "Do the next work slice to improve the knowledge corpus in
+  tam-alot." Planned in-session before starting: WHATNOW NEXT item
+  2, the PH06 slice brief (P08), drafted before Fred's acceptance
+  of the W68 and W71 reviews, following the W71 precedent (the
+  W69 review proceeded while W68's acceptance was pending).
+  Acceptance still closes PH06; drafting the brief does not.
+
+DONE
+
+  - docs/corpus-slice-brief.md (new): the template later phases
+    fill into each slice's work record. Slice header fields
+    (goal, plan item, claim scopes per repository, owning
+    volume, pages at 3-8 or one deepened cluster, acceptance
+    items, templates and declared levels, sources at a named
+    commit with a Checked against line, cross-volume manifest
+    rows, glossary terms, version bump re-read at commit time).
+    Author checks: the seven expert-standard parts and the
+    close (at least two primary sources cited in place), the
+    honesty rules (judge substance not length, open means open,
+    every number and command checked as printed, second reader
+    pass), and the northstar checks the linter cannot make
+    (kind and levels fit, searchable title and keywords,
+    planned/proposed/untested/measured words, link-not-restate
+    for generic configuration, warnings before steps with the
+    outcome each step should show, retiring superseded pages).
+    Reviewer block: a fresh non-author session named by tool
+    and model reruns every command, recomputes every number,
+    lists the primary sources, and records what an expert
+    would expect that is missing. Done-when commands included.
+  - plans/P08-foundations-and-measurement.md: slice-brief item
+    marked done at 0.171.2; status line records PH06's last
+    work item landed, closure awaiting Fred's acceptance.
+  - ROADMAP.md: Current version 0.171.2, Progress line and the
+    PH06 phase-summary row updated, 0.171.2 milestone row added.
+  - VERSION and knowledge/version bumped 0.171.1 -> 0.171.2 in
+    the same commit (patch step; docs deliverable, no new page).
+  - work/WHATNOW revised: W72 in STATE, NEXT now leads with
+    Fred's acceptances (closing PH06), then PH07's first slice
+    from P09 briefed on the new template; P24's open points
+    recorded as deferred by Fred to when their work starts.
+
+FAILED
+
+  Nothing failed. One WHATNOW edit anchor missed its first
+  match and was reapplied against the exact lines; no content
+  was lost. The tick-off audit caught one real gap before it
+  shipped: the header said Goal where P08 specifies acceptance
+  items, so an Acceptance items field was added.
+
+VERIFIED
+
+  Tick-off audit 2026-12-21: every item in P08's slice-brief
+  text (claim, owning volume, pages, acceptance items,
+  commands, reviewer rerun/recompute/primary-sources/
+  expert-missing, and the six northstar checks) and every part
+  and rule of the expert standard in docs/corpus-pedagogy.md
+  lines 174-238 is present in the brief by name, checked with
+  grep after the Acceptance items fix.
+
+  make lint passes full (5.24s, no findings). make corpus-check
+  passes: 2283 pages parsed and rendered, checks passed
+  (39.61s). make check-repo passes: Knowledge structure OK,
+  Doc references OK, Lint copy current with tam-bud; the
+  version agreement across VERSION, knowledge/version and
+  ROADMAP holds. fred-tamlinux-status --check exited 0 before
+  the slice (records current). Re-read at commit time:
+  tam-alot 0.171.1 -> 0.171.2, tam-bud knowledge/version
+  0.166.8, so the patch step sits above the shared head; no
+  other session bumped during the slice. No page, manifest,
+  tam-bud, or rule-data file changed, so no lint-sync.
+
+  Checked against: plans/P08-foundations-and-measurement.md
+  (slice-brief item, Acceptance), plans/P07-expert-corpus-
+  program.md (rules for every slice), docs/corpus-pedagogy.md
+  lines 174-238 and the exemplar map, docs/corpus-authoring.md
+  (status words, what the Guide writes and links, search,
+  retiring pages), work/W68, work/W70, work/W71, work/WHATNOW
+  NEXT and WATCH OUT.
+
+HANDOFF
+
+  - Fred: acceptance of W68 and W71 closes PH06. Everything
+    else in PH06 is landed.
+  - Next slice needs no Fred step: PH07 (P09) first slice in
+    item order (install deepened, first listed), briefed on
+    docs/corpus-slice-brief.md, with a tam-bud claim for the
+    pages that live there.
+  - Corpus 0.171.2 on dev; commit not pushed, per WHATNOW's
+    watch-out on unrequested dev pushes.
