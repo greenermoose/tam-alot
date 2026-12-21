@@ -13,6 +13,16 @@ Sources: review R4 (`reviews/R4-knowledge-gaps-2026-12-21.md`) and the
 milestone plan Fred committed in `66a2e7e`
 (`plans/tam-alot-plan-2026-12-21.md`, folded into P07–P22 and removed;
 read it with `git show 66a2e7e:plans/tam-alot-plan-2026-12-21.md`).
+The documentation northstar of the same date
+(`git show 428bd1e:plans/tamlinux-documentation-northstar.md`) was
+folded into `docs/corpus-authoring.md`, P08, P09, P21, P22 and the
+proposal P24, and removed (W70); its three research reports are in
+`ideas/`.
+
+The northstar put the goal's operational half this way: expertise is
+worth little if the reader cannot find it at the moment of confusion,
+trust it to match the installed version, or reach it with the network
+down. Every phase keeps those three conditions.
 
 ## Baseline
 
@@ -103,6 +113,15 @@ records that version. 1.0.0 is not a number an agent sets; see P22.
 - No calendar dates; phases are ordered and closed by their acceptance
   lists.
 - Word-count targets are indicators a reviewer reads, never the test.
+- No second documentation home. A future website or wiki shows the
+  Guide's pages; it does not hold pages of its own that can disagree
+  with the installed Guide.
+- No accounts, sign-in, points, badges, streaks or chat assistant in
+  front of a person. Progress, if the reader keeps any, stays on the
+  machine.
+- No restating generic configuration the Arch Wiki covers
+  (`docs/corpus-authoring.md`, "What the Guide writes and what it
+  links").
 
 ## Decisions
 

@@ -103,7 +103,14 @@ Assigned at landing (P07). Work items:
   pages, acceptance items, commands) that the next phases use. Include
   a reviewer checklist taken from the standard's parts and rules: rerun
   every command, recompute every number, list the primary sources, and
-  say what an expert would expect that is missing.
+  say what an expert would expect that is missing. Add the checks from
+  the 2026-12-21 documentation northstar (W70) that the linter cannot
+  make: the page's kind and declared levels fit what it does; title and
+  keywords use the words a reader would search for; claims carry
+  planned, proposed, untested or measured where they need it; generic
+  configuration is linked, not restated; warnings come before steps,
+  and each step says what the reader should now see; superseded pages
+  are retired as `docs/corpus-authoring.md` describes.
 
 ## Acceptance
 

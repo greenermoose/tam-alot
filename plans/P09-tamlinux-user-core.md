@@ -30,6 +30,16 @@ Assigned at landing. Work items, each sourced from the owning repository:
   returning to an earlier working state.
 - **Everyday workflows.** Link the existing desktop task pages into a
   Tamlinux way of working instead of duplicating them.
+- **First-week path.** One short, linear path for a new recipient or
+  tester, from first login to daily use: the desktop model, files,
+  network, getting help and reporting a problem, backup, and what does
+  not work yet. It links existing pages in order and adds only the glue
+  between them; it is not a second copy of those pages. (Proposed by the
+  2026-12-21 documentation northstar, W70; audience is an open point.)
+- **Troubleshooting keyed to messages.** For the journal lines and error
+  messages a Tamlinux reader actually meets (from `tam-pane`, install and
+  `tam check`), a troubleshooting page that quotes the message, gives the
+  cause and the fix, and is found by searching the message text.
 
 ## Acceptance
 
@@ -39,6 +49,8 @@ Assigned at landing. Work items, each sourced from the owning repository:
 - The keybinding reference is checked mechanically against the shipped
   files.
 - No Tamlinux concept named in the section lacks a page or glossary entry.
+- The first-week path is walked end to end on a real install, and every
+  step's check holds.
 - `make lint` and `make corpus-check` pass in both volumes touched.
 
 ## Dependencies
@@ -54,3 +66,5 @@ None added.
 ## Open points
 
 - Who runs the install walkthrough, and on which host.
+- Who the first-week path is for: refurbished-laptop recipients,
+  testers, or both with a shared core (the northstar's default: both).

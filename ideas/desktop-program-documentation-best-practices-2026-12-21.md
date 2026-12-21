@@ -1,5 +1,15 @@
 # Documentation for Desktops and Individual Programs
 
+> Research report received 2026-12-21 and kept unchanged below this note.
+> Its verdicts are research judgments, not Tamlinux decisions: what was
+> adopted is in docs/corpus-authoring.md, P07-P09, P21, P22 and the P24
+> proposal (W70). Some sources are aggregators or AI-written summaries,
+> so recheck a claim at its primary source before relying on it. Its
+> Tamlinux figures are approximate: on 2026-12-21 there were 24 tam-*
+> repositories, two with no program (tam-alot, tam-idol), and 45 path
+> pages in Volume 1. GitLab Pages and a 0.170.0 documentation stage are
+> not Tamlinux decisions.
+
 **Prepared for Fred — 2026-12-21**
 Companion to *Linux Distribution Documentation: Wikis, Handbooks, and Built-In Help* (same date).
 

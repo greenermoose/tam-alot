@@ -1,5 +1,15 @@
 # How Apple and Microsoft Handle Documentation and User Help
 
+> Research report received 2026-12-21 and kept unchanged below this note.
+> Its verdicts are research judgments, not Tamlinux decisions: what was
+> adopted is in docs/corpus-authoring.md, P07-P09, P21, P22 and the P24
+> proposal (W70). Some sources are aggregators or AI-written summaries,
+> so recheck a claim at its primary source before relying on it. Its
+> Tamlinux figures are approximate: on 2026-12-21 there were 24 tam-*
+> repositories, two with no program (tam-alot, tam-idol), and 45 path
+> pages in Volume 1. GitLab Pages and a 0.170.0 documentation stage are
+> not Tamlinux decisions.
+
 **Prepared for Fred — 2026-12-21**
 Third companion report, after Linux distributions and desktops/programs. Question: what do Apple and Microsoft do, and which ideas are worth taking (for Tamlinux)?
 

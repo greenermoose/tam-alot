@@ -51,4 +51,18 @@ HOW DEEP THESE NOTES GO
 
 IN THIS REPOSITORY
 
+  One file per surveyed project, from the 2026-11-26 survey, with
+  synthesis.md drawing them together.
+
+  Three cross-project documentation reports from 2026-12-21, kept as
+  received under a short note:
+
+    linux-distro-documentation-report-2026-12-21.md
+    desktop-program-documentation-best-practices-2026-12-21.md
+    apple-microsoft-documentation-ideas-2026-12-21.md
+
+  They were the evidence for the documentation northstar of the same
+  date, which W70 folded into the guides and plans and removed. Read
+  the northstar with git show 428bd1e:plans/tamlinux-documentation-northstar.md
+
   See the repository README and roadmap for current work.

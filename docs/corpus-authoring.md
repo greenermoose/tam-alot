@@ -53,6 +53,12 @@ to confirm it quickly.
 - **Anything not built yet is marked planned.** If a command's own help lists
   a verb under "Planned", the page says planned too. The same applies to the
   target base system and a future compositor.
+- **Say how a claim is known when it is not plain fact.** Use one of four
+  words in the page text: *planned* (not built), *proposed* (not decided),
+  *untested* (built, but not tried on real hardware or a real install), or
+  *measured* (with the host and the date). Never present a proposal as a
+  decision, or a sandbox or stub run as a hardware result. State what does
+  not work in the page itself, not in a footnote.
 - **Do not write history that no source records.** "Tamlinux evaluated and
   rejected X" needs a decision that says so.
 - **When sources disagree, do not choose.** Write what is certain, and report
@@ -60,6 +66,30 @@ to confirm it quickly.
 - **List what you checked** in the session record's `Checked against:` line,
   for example `bindings/tiling.lua, src/install.c, tam --help`. Sources do not
   appear on the page.
+
+## What the Guide writes and what it links
+
+The released Tamlinux desktop runs on an Arch rootstock, and the Arch Wiki
+already documents generic Linux configuration well and keeps it current.
+Restating that material here creates pages that go stale. So (for a page
+about another rootstock, read "the Arch Wiki" as that rootstock's own
+documentation):
+
+- **Write in full** everything specific to Tamlinux: install and recovery,
+  the desktop model (tags, sets, monitors), every `tam-*` program, the Lua
+  surface, building and packaging, and how Tamlinux differs from plain
+  Arch.
+- **Teach in depth** what an expert on the workstation must understand,
+  as the phase plans require. Explaining how a thing works is teaching,
+  not duplication.
+- **Link, do not restate,** generic configuration recipes that the Arch
+  Wiki or a program's own manual covers: link the page, and say in a
+  sentence what Tamlinux changes, if anything. Mark an Arch Wiki link
+  with `data-doc-source="archwiki"` so it works offline when the local
+  copy is installed (see "Optional host documentation" below).
+- **Summarise locally anyway** what a reader needs when the network is
+  down: install, recovery, networking and backup or restore. The local
+  Arch Wiki is optional and may be absent.
 
 ## Where facts live
 
@@ -85,6 +115,14 @@ to confirm it quickly.
 
 If a claim you need is not in this table, find its source the same way and
 add a row here in the same change.
+
+Where a list on a page can be produced or checked from its authority
+(command options from `--help`, keybindings from `keys/keybindings.md`,
+configuration defaults from the shipped files), generate it or add a
+check that compares the two. A hand-copied list with no check will drift
+from the program; treat one as a defect to fix, not a page to maintain.
+Hand-write what the source cannot say: concepts, reasons, trade-offs and
+how to learn the thing.
 
 ## The public boundary
 
@@ -364,6 +402,18 @@ Readers see the text that `tam show` renders, not the HTML.
 8. Write the session record under `work/README-work` and commit only your
    paths. Installation is a separately instructed workflow; a content change
    or closed plan does not authorize a deployment.
+
+## Moving, merging or retiring a page
+
+An outdated page misleads readers more than a missing one. When a page is
+superseded, retire it rather than leave it to go stale:
+
+1. Move what is still true into the surviving page, and add the old title
+   and the names readers used for it to that page's keywords, so Search
+   still finds it.
+2. Repoint every inbound link, including manifest rows in both volumes.
+3. Say in the session record which path went where. The reader has no
+   redirects yet, so an old path stops resolving once the page is gone.
 
 ## Rebuilding after commits
 

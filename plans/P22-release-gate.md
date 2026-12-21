@@ -27,6 +27,8 @@ Work items:
 - Reader trials finish capstones in at least five areas.
 - No unclassified broken links; fewer than ten orphans, each with a
   reason; `revisions.json` on every page.
+- The search questions (P21) return their pages first, and no Tamlinux
+  page is flagged stale against the candidate's version.
 - Fred's "Release" for the exact candidate. No agent sets 1.0.0.
 
 ## Dependencies

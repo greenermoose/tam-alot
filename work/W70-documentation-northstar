@@ -1,0 +1,97 @@
+W70 DOCUMENTATION NORTHSTAR INTO GUIDES AND PLANS
+
+Date: 2026-12-21
+AI harness: Claude Code 2.1.353
+AI model: claude-opus-5-5
+Commits: 428bd1e (the four files as received) and the commit adding
+  this record
+Continues: W69
+
+GUIDANCE
+
+  Fred: "Consider the documentation northstar doc in tam-alot/plans/.
+  Carefully consider how much of that applies to Tamlinux and whether
+  we should adopt these principles. Decide how to incorporate the ideas
+  from this document into the Tamlinux repos, which files to update in
+  existing repos, and what to do with the original northstar document
+  when you're done."
+
+  Fred then placed the northstar's three companion reports in plans/.
+
+DONE
+
+  Read the northstar and its three reports against tam-alot's guides
+  (authoring, style, pedagogy), P07-P23, tam-bud's documentation
+  plans and the decision summary.
+
+  Most of the northstar is already Tamlinux practice under other
+  names: one offline Guide read by tam, novice/learner/expert levels on
+  one page, Diataxis kinds kept separate from levels, the sourcing
+  rule, sandboxes, keywords and search boost, paths, the metrics
+  baseline, currency (P21) and the 1.0.0 gate (P22).
+
+  Adopted, where each belongs:
+
+  - docs/corpus-authoring.md: four status words (planned, proposed,
+    untested, measured); a section on what the Guide writes in full and
+    what it links (document the Tamlinux delta, teach in depth, link
+    generic Arch Wiki configuration with data-doc-source, summarise
+    offline-critical material anyway); generate or check reference
+    lists against their authority; how to move, merge or retire a page.
+  - P07: the goal's three conditions (found at the moment of
+    confusion, version-matched, offline), and three "does not do" rules
+    (no second documentation home; no accounts, gamification or chat
+    funnel; no restated Arch configuration).
+  - P08: the slice-brief reviewer checklist takes the northstar
+    checklist items the linter cannot check.
+  - P09: a first-week path and troubleshooting pages keyed to real
+    messages, with the audience as an open point.
+  - P21 and P22: a fixed search-question check, and Tamlinux pages
+    re-checked against their shipping version.
+  - P24 (new, proposed only, not in the phase order): help page names,
+    messages that name a page, one search over pages, commands, keys and
+    settings, contextual help keys, a per-program documentation minimum
+    for tam-idol, a diagnostics bundle, report-a-problem and reader
+    release notes. It lists the northstar's open points that need Fred.
+
+  Set aside (reasons in P24): Vale (a new non-Lua tool beside make
+  lint); Microsoft style as the base voice (corpus-style.md is approved
+  and changes only on Fred's word); GitLab Pages and GitLab for tester
+  questions (undecided; the move is at 0.10, the website at 1.0); the
+  northstar's 0.170.0-1.0.0 stage numbers (0.170.0 and 0.171.0 already
+  landed for other work, and P07 forbids reserved versions).
+
+  One tension is noted, not changed. The northstar's "boring toolchain,
+  trivial reader" principle cuts against the October decision that tam
+  renders the Guide natively. The decision stands. The pages are plain
+  HTML that any text browser reads, which keeps what the principle
+  protects.
+
+  The original: committed unchanged in 428bd1e with its reports, then
+  folded and removed, following the W62 precedent for the plan
+  document. The three reports moved to ideas/ with a short header note
+  (verdicts are not decisions, weak sources, approximate Tamlinux
+  figures), and ideas/README-ideas lists them.
+
+  No page, version, tam-idol or tam-bud file changed. tam-bud had
+  another session's uncommitted work and was left alone.
+
+  Checked against: tam-alot docs/corpus-*.md, plans/P07-P23,
+  ideas/synthesis.md, ideas/diataxis.md; tam-bud docs/plans
+  (offline-guide, optional-documentation, external-links,
+  help-message-redesign); tam --help; the decision summary; counts of
+  tam-* checkouts (24) and Volume 1 path pages (45).
+
+FAILED
+
+  Nothing.
+
+DECISIONS
+
+  None by Fred yet. P24 and the P09 first-week audience are open
+  points for him.
+
+HANDOFF
+
+  WHATNOW NEXT is unchanged apart from a new item: Fred's answer on
+  P24.
