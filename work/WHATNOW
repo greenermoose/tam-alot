@@ -3,7 +3,7 @@ WHATNOW
 What tam-alot is doing and what comes next. Read this first;
 revise it at the end of every session (work/README-work).
 
-Updated: 2026-12-21, with W59
+Updated: 2026-12-21, with W60
 
 STATE
 
@@ -88,6 +88,17 @@ STATE
   read-only sink check, edge cases and open questions. The
   Sound sandbox output is now labelled fixed teaching data.
 
+  W60 (0.169.6) took the eighth C2 slice: the Bluetooth
+  expert cluster on desktop/commands.html now documents
+  tam-bluetooth-power, tam-bluetooth-device and
+  tam-restart-bluetooth from owning tam-stem commands,
+  with a read-only is-on check, edge cases and open
+  questions. tam-restart-bluetooth does not restart any
+  service (it only clears the rfkill block), so its
+  reference rows on desktop/commands.html and
+  desktop/tasks/bluetooth.html were corrected from
+  "Restart the Bluetooth service".
+
   The remaining plan, agreed with Fred as "Everything, in
   sequence", is Phase C2 (sourced expert claims/placeholders/empty
   Explore blocks), C3 (advanced path contracts/lenses), C4 (remaining
@@ -159,7 +170,7 @@ NEXT
 
   1. Phase C2 (remaining): expand thin expert sections with sourced
      detail in the remaining clusters of desktop/commands.html
-     (Bluetooth, Displays and text size, Input devices), in page
+     (Displays and text size, Input devices), in page
      order, or the next thin page. One small slice per session;
      source claims from the owning component's own documentation.
   2. Phase C3-C4: fix advanced path contracts and cover the

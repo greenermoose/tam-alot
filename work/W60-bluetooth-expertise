@@ -1,0 +1,74 @@
+W60 BLUETOOTH EXPERTISE
+
+Date: 2026-12-21
+AI harness: Muse Code 1.5.1
+AI model: muse-ember-1.1
+Commits: the version commit adding the page edits, and the
+commit adding this record
+Continues: W59
+
+GUIDANCE
+
+  Fred: "Do the next work slice to improve the knowledge
+  corpus in tam-alot." A plan was presented (Bluetooth
+  cluster first by page order, one slice, source only from
+  tam-stem, read-only checks only, no push without Fred's
+  word) and Fred replied: "go".
+
+DONE
+
+  Eighth C2 slice. Sourced the Bluetooth expert cluster in
+  knowledge/desktop/commands.html from the owning tam-stem
+  commands: the rfkill soft block as the persisted power
+  state (saved by systemd-rfkill under
+  /var/lib/systemd/rfkill and restored at boot, where
+  BlueZ never saves Powered), power on waiting on any
+  controller with a direct bluetoothctl fallback, is-on as
+  a silent exit-status check, device actions with power-on
+  first (except disconnect), trust on pair/connect, and
+  discarded output with swallowed failures. Labelled the
+  Bluetooth sandbox examples as fixed teaching data.
+
+  Source disagreed with the pages, so the pages were
+  corrected in the same slice: tam-restart-bluetooth does
+  not restart the Bluetooth service. It only runs rfkill
+  unblock and lists the radio state. The reference rows on
+  desktop/commands.html and desktop/tasks/bluetooth.html
+  said "Restart the Bluetooth service"; both now describe
+  clearing the radio block. The disagreement is recorded
+  here per the authoring sourcing rule; the expert cluster
+  carries it as an open question (rename the command, or
+  extend it to restart bluetoothd). Bumped the corpus to
+  0.169.6 with a roadmap row.
+
+VERIFIED
+
+  Checked against: tam-stem/src/commands/
+  tam-bluetooth-power/tam-bluetooth-power,
+  tam-stem/src/commands/tam-bluetooth-device/
+  tam-bluetooth-device, tam-stem/src/commands/
+  tam-restart-bluetooth/tam-restart-bluetooth. Observed
+  read-only state on bosgame-tamlinux (run outside the
+  sandbox, which cannot reach the system D-Bus):
+  tam-bluetooth-power is-on printed nothing and exited 0;
+  bluetoothctl list showed one controller. No controller
+  address is recorded here or on the page. Ran: make lint
+  (both edited pages, then the full corpus), make
+  check-repo, make check, make corpus-check (pass; 2276
+  pages, checks passed).
+
+FAILED
+
+  The first read-only observation inside the sandbox
+  failed with "Failed to connect to system D-Bus", so
+  is-on reported exit 1 for the wrong reason. Re-run
+  outside the sandbox it exited 0, matching the page
+  sample. No state-changing Bluetooth command was run.
+
+HANDOFF
+
+  C2 slice done; stop at the phase boundary as WHATNOW
+  directs. Next candidates in page order: the Displays
+  and text-size and Input devices expert clusters on
+  desktop/commands.html, one slice each if Fred asks;
+  otherwise C3/C4 per sequence.
