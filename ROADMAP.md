@@ -76,7 +76,7 @@ Tam-alot owns Volume 1 of the offline Tamlinux Guide.
 | 0.169.3 | Source the session-control/notification cluster on the desktop commands page (notification send/silencing, clipboard shell, lock, idle, nightlight) from owning commands; remove stale tam-restart-hyprsunset reference and fix the linked night-light task row | **Done** (2026-12-21) |
 | 0.169.4 | Source the screenshots/recording expert cluster on the desktop commands page from owning tam-twig capture commands; remove the stray marker after the closing HTML tag | **Done** (2026-12-21) |
 | 0.161.1 | Add the missing learner sandbox to the AI coding agents page, clearing the last coverage warning | **Done** (2026-12-10) |
-| 0.169.5 | Update corpus to 0.169.5 | **Done** (2026-12-21) |
+| 0.169.5 | Source the Sound expert cluster on the desktop commands page from owning tam-stem audio commands (volume and mute-toggle debounce, sink resolution through DSP sinks, output switching, microphone mute, audio restart and USB recovery); label the Sound sandbox output as fixed teaching data | **Done** (2026-12-21) |
 
 ## How a milestone is done
 

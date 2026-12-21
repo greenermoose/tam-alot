@@ -3,7 +3,7 @@ WHATNOW
 What tam-alot is doing and what comes next. Read this first;
 revise it at the end of every session (work/README-work).
 
-Updated: 2026-12-21, with W58
+Updated: 2026-12-21, with W59
 
 STATE
 
@@ -80,6 +80,14 @@ STATE
   source (correcting tam-capture-text cancel behaviour),
   and finished the slice.
 
+  W59 (0.169.5) took the seventh C2 slice: the Sound
+  expert cluster on desktop/commands.html now documents
+  tam-audio-output-volume, tam-audio-output-sink,
+  tam-audio-output-switch, tam-audio-input-mute and
+  tam-restart-audio from owning tam-stem commands, with a
+  read-only sink check, edge cases and open questions. The
+  Sound sandbox output is now labelled fixed teaching data.
+
   The remaining plan, agreed with Fred as "Everything, in
   sequence", is Phase C2 (sourced expert claims/placeholders/empty
   Explore blocks), C3 (advanced path contracts/lenses), C4 (remaining
@@ -150,9 +158,10 @@ STATE
 NEXT
 
   1. Phase C2 (remaining): expand thin expert sections with sourced
-     detail in other clusters of desktop/commands.html (or next thin
-     page). One small slice per session; source claims from the owning
-     component's own documentation.
+     detail in the remaining clusters of desktop/commands.html
+     (Bluetooth, Displays and text size, Input devices), in page
+     order, or the next thin page. One small slice per session;
+     source claims from the owning component's own documentation.
   2. Phase C3-C4: fix advanced path contracts and cover the
      remaining curriculum gaps.
   3. Next scheduled audit per cadence (about ten new or

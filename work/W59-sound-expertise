@@ -1,0 +1,73 @@
+W59 SOUND EXPERTISE
+
+Date: 2026-12-21
+AI harness: Muse Code 1.5.1
+AI model: muse-ember-1.1
+Commits: the version commit adding the page edit, and the
+commit adding this record
+Continues: W58
+
+GUIDANCE
+
+  Fred: "Do the next work slice to improve the knowledge
+  corpus in tam-alot." A plan was presented (Sound cluster
+  first by page order, one slice, source only from tam-stem,
+  read-only checks only, no push without Fred's word) and
+  Fred replied: "go".
+
+DONE
+
+  Seventh C2 slice. Sourced the Sound expert cluster in
+  knowledge/desktop/commands.html from the owning tam-stem
+  commands: volume steps (+5/-5, explicit +N/-N clamped to
+  0-100, step unmutes first, 250 ms mute-toggle debounce),
+  sink resolution through a DSP tuning sink to the physical
+  output (with the idle-sink fallback), output rotation
+  (available-port filter, tuning-fronted sink skipped,
+  default set through the set-default helper moving only
+  application streams), microphone mute with the keyboard
+  mute light, and tam-restart-audio (service restart with
+  forced fallback, session-owned request path, and the
+  stuck-USB detection/reset recovery). Added read-only
+  checks, edge cases and open questions, and labelled the
+  Sound sandbox output as fixed teaching data. Bumped the
+  corpus to 0.169.5 with a roadmap row.
+
+VERIFIED
+
+  Checked against: tam-stem/src/commands/
+  tam-audio-output-volume/tam-audio-output-volume,
+  tam-stem/src/commands/tam-audio-output-sink/
+  tam-audio-output-sink, tam-stem/src/commands/
+  tam-audio-output-switch/tam-audio-output-switch,
+  tam-stem/src/commands/tam-audio-output-set-default/
+  tam-audio-output-set-default, tam-stem/src/commands/
+  tam-audio-tuning/tam-audio-tuning,
+  tam-stem/src/commands/tam-audio-input-mute/
+  tam-audio-input-mute, tam-stem/src/commands/
+  tam-brightness-keyboard-mute/tam-brightness-keyboard-mute,
+  tam-stem/src/commands/tam-restart-audio/tam-restart-audio,
+  tam-twig/src/commands/tam-osd/tam-osd. Observed read-only
+  state (run outside the sandbox, which cannot reach the
+  PulseAudio socket): tam-audio-output-sink printed
+  alsa_output.pci-0000_05_00.1.hdmi-stereo; pactl reported
+  that sink at 53 percent, unmuted. PipeWire and DSP
+  glossary targets exist in this volume. Ran: make lint,
+  make check-repo, make check, make corpus-check.
+
+FAILED
+
+  make update auto-committed the page edit together with
+  the 0.169.5 version bump (1f63934), without AI trailers
+  and with a placeholder roadmap row. The roadmap row text
+  is corrected in the commit adding this record; the
+  version commit itself was left as the tool made it. No
+  state-changing audio command was run.
+
+HANDOFF
+
+  C2 slice done; stop at the phase boundary as WHATNOW
+  directs. Next candidates in page order: the Bluetooth,
+  Displays/text-size and Input devices expert clusters on
+  desktop/commands.html, one slice each if Fred asks;
+  otherwise C3/C4 per sequence.
