@@ -207,4 +207,14 @@ HANDOFF
 
 REVIEWER BLOCK
 
-- Reviewer: pending (fresh non-author session).
+- Reviewer: none separate. Fred accepted the slice
+  directly (below), in place of a fresh-session
+  review; the two FAILED gaps above (helper source
+  checkout, compositor-tag glossary entry) stay open
+  as recorded there.
+
+ACCEPTANCE
+
+  Fred accepted on 2026-12-21: "I accept W74". PH07's
+  second P09 item counts as passed on his acceptance;
+  no corpus version change for this record.
