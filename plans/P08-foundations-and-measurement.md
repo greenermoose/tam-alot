@@ -24,7 +24,8 @@ guard, two citation locations, the scratchpad own-monitor
 qualifier, a definition of `occupied`, and the set-mode
 selection-bit count), subject to Fred's acceptance. The
 slice brief landed 2026-12-21 (W72, corpus 0.171.2), PH06's last
-work item; PH06 closes when Fred accepts W68 and W71.
+work item; Fred accepted W68 on 2026-12-21, and PH06 closes when
+he accepts W71.
 
 ## Goal
 
@@ -89,8 +90,8 @@ Assigned at landing (P07). Work items:
   was the largest challenge number factored had gone stale (RSA-260,
   862 bits, September 2026, factors independently multiplied back to
   `N`); the sentence now states dated facts citing a new Lu 2026
-  bibliography entry. Verdict: pass with that correction, subject to
-  Fred's acceptance.
+  bibliography entry. Verdict: pass with that correction; Fred
+  accepted it on 2026-12-21, so the exemplar counts as passed.
 - **Tamlinux-component exemplar. (Authored at 0.171.0, W69; reviewed
   at 0.171.1, W71.)** `knowledge/desktop/navigation/workspaces.html` rewritten
   to the standard around tam-pane's tag-mask model, from tam-pane
@@ -105,8 +106,8 @@ Assigned at landing (P07). Work items:
   sections unchanged. `docs/corpus-pedagogy.md` gains the annotated
   map. The non-author review (W71) reran every command, recomputed
   every number and checked each source claim at `b2214e4`; verdict
-  pass with corrections, subject to Fred's acceptance, alongside
-  the W68 acceptance, before PH06 can close.
+  pass with corrections, subject to Fred's acceptance before
+  PH06 can close (Fred accepted W68 on 2026-12-21).
 - **Slice brief. (Done at 0.171.2, W72.)** A short template in `docs/` (claim, owning volume,
   pages, acceptance items, commands) that the next phases use. Include
   a reviewer checklist taken from the standard's parts and rules: rerun

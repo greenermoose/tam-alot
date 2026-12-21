@@ -210,8 +210,9 @@ STATE
   stale when RSA-260 (862 bits) was factored in September
   2026; the sentence now states dated facts citing Lu
   2026, whose published factors the reviewer multiplied
-  back to N. Verdict: pass with that correction, subject
-  to Fred's acceptance.
+  back to N. Verdict: pass with that correction; Fred
+  accepted it on 2026-12-21, so the exemplar counts as
+  passed.
 
   W69 (0.171.0) authored the Tamlinux-component exemplar: the
   workspaces expert section rewritten to the standard around
@@ -278,10 +279,10 @@ STATE
   P06 is closed (W64). PH06 (P08) items 1-3 are
   done and the exemplar is deepened (W67). The
   Tamlinux-component exemplar is authored (W69) and
-  reviewed (W71, pass with corrections); Fred's
-  acceptance of W68 and W71 remains; the slice brief
-  has landed (W72), so acceptance is all that closes
-  PH06. C3 is part of P21 and C4 is replaced by
+  reviewed (W71, pass with corrections); Fred
+  accepted W68 on 2026-12-21 and his acceptance of
+  W71 remains; the slice brief has landed (W72), so
+  that acceptance is all that closes PH06. C3 is part of P21 and C4 is replaced by
   P09-P20.
 
   W48 (0.166.8) completed Phase A: corrected the authority table to the
@@ -347,11 +348,10 @@ STATE
 
 NEXT
 
-  1. Fred acceptance of the W68 review (or a fresh
-     session's spot-check of its RSA-260 correction),
-     closing the W67 exemplar as passed, and of the
-     W71 review of the W69 exemplar (same model as the
-     W69 author, disclosed in W71).
+  1. Fred acceptance of the W71 review of the W69
+     exemplar (same model as the W69 author, disclosed
+     in W71), closing PH06. Fred accepted W68 on
+     2026-12-21.
   2. Non-author review of W74 (fresh session, rerun
      msg desktop/tags/binds outside the sandbox),
      then PH07 (P09) next item in order (keybindings
