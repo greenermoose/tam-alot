@@ -100,10 +100,9 @@ repository in C or Lua 5.5, with no new runtime dependency.
 
 ## Open points
 
-- How are help links named, and who resolves them (the northstar's
-  default: define the names now, `tam` resolves them first)?
-- Is one search a `tam` feature first and a desktop binding later (the
-  northstar's default), or a desktop feature from the start?
+- How a help link is spelled: a freedesktop `help:` URI, `tam:` names
+  like `tam:topics`, or plain Guide paths. (The middle path settled that
+  `tam` opens them and that the one search lives in `tam` first.)
 - Translation before 1.0.0, or translation-ready only (the northstar's
   default: ready only)?
 - Where do tester questions go, so that answers become pages?
