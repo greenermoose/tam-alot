@@ -1,0 +1,193 @@
+W73 INSTALL DEEPENED (P09 / PH07 FIRST SLICE)
+
+Date: 2026-12-21
+AI harness: Muse Code
+AI model: muse-ember-1.1
+Commits: the commits adding this record
+Continues: W72
+
+SLICE HEADER (docs/corpus-slice-brief.md)
+
+- Goal: a reader can verify a Tamlinux install and recover from a
+  failed or interrupted one from the Guide alone.
+- Plan item: plans/P09-tamlinux-user-core.md, "Install, deepened"
+  (PH07 first item, in P09 order Fred accepted 2026-12-21).
+- Claim: tam-bud scopes knowledge/tamlinux/install.html,
+  install-blockers.html, storage-stall.html, no-network.html,
+  graphics-blockers.html, knowledge/volume1-pages.tsv,
+  knowledge/version, ROADMAP.md; tam-alot scopes work/W73-*,
+  work/WHATNOW, VERSION, knowledge/version, ROADMAP.md,
+  plans/P09-tamlinux-user-core.md, knowledge/volume0-pages.tsv.
+- Owning volume: Volume 0 (tam-bud) for every page in the install
+  cluster; this record, WHATNOW, P09 and the tam-alot version
+  files are tam-alot work.
+- Pages: tamlinux/install.html (deepened to novice+learner+
+  expert ladder), plus cross-reference touches on the four
+  blocker pages only where the failure catalog sends readers.
+- Acceptance items: P09 Acceptance (every page linking to an
+  install page resolves; make lint and make corpus-check pass
+  in both volumes touched). The scripted install walkthrough
+  is P09's open point (who runs it, on which host) and is not
+  this slice; no bare-metal install is run here.
+- Templates: ladder (docs/templates/ladder.html) for
+  install.html, modelled on knowledge/desktop/navigation/
+  workspaces.html (W69/W71 exemplar). Declared levels exactly
+  novice, learner, expert.
+- Sources: tam-bud grow at commit
+  c259d25ce0d37d6cfe561c9066696ee5265e4124:
+  grow/lua/tam_grow/verify.lua (verify_root
+  checks and the 20-problem permission cap), transaction.lua
+  (active.json current/previous/anchor, pending.json
+  from/to, prune keeps 3, complete/start), main.lua
+  (status fields, verify pass line, recovery dispatch),
+  sources.lua (three source paths, source-verification
+  failure shape), guide.lua (recovery guidance per step),
+  preflight.lua (rootstock gates), manifest.lua (floor
+  0.7.27). docs/install-help.txt as secondary check.
+- Links: new cross-volume links get neutral-keep manifest
+  rows; hrefs root-relative, no fragments to other pages.
+- Terms: scion and cultivar first mentions link existing
+  glossary pages; no new glossary page unless a term this
+  slice uses lacks one.
+- Version: shared series, re-read at commit time; expected
+  minor step above 0.171.2 for deepened pages.
+
+AUTHOR CHECKS (ticked 2026-12-21 by the author)
+
+Expert standard (docs/corpus-pedagogy.md, "Expert (3)"):
+- [x] Reference: state/command table (active/pending
+  records, status, verify, resume, rollback, uninstall,
+  check-sources) tied to owning functions.
+- [x] Mechanism: stage, switch (pending record), prune;
+  verify_root check order; where it runs (state dir,
+  retained trees) with read-only status/verify.
+- [x] Quantities: 3 retained generations predicted from
+  prune(), 64-char digests shortened to 12, verify cap
+  20 + omission line; measured 2026-12-21 on
+  bosgame-tamlinux from the checkout (status) and the
+  installed tam (verify pass line), gap explained
+  (listing order carries no ranking).
+- [x] Trade-offs: resume vs rollback, verify unprivileged
+  vs elevated, 3 generations vs disk, three source paths.
+- [x] Failure catalog: pending refusals, unfinished
+  transaction in verify, no previous digest, already-at-
+  digest, wrong rollback target, retained-manifest
+  damage, live-recovery approval, rootstock gates,
+  pre-transaction blockers.
+- [x] Advanced usage: the read-only recovery decision.
+- [x] Check yourself: expert folded answers (open
+  details per the W69 exemplar) plus learner quiz.
+- [x] Close: Sources, open problems & Improve it; five
+  primary Grow sources at c259d25 cited in place;
+  open problems named only as practical frontier.
+
+Honesty rules:
+- [x] Substance judged, never length (page grew because
+  the topic carries it; no word target was set).
+- [x] Every number/command checked as printed: installed
+  tam grow verify passed with the quoted line; checkout
+  lua -E grow/main.lua status --root / passed outside
+  the sandbox with the quoted five lines; digests are
+  64 hex, prefixes 12 (recomputed from the measured
+  output). Sandbox output labelled fixed teaching data.
+- [x] No Python anywhere in this slice.
+
+Northstar checks:
+- [x] Kind/levels fit: how-to ladder, levels declared
+  exactly novice, learner, expert; blockers stay novice
+  single-level references (no padding).
+- [x] Searchable title/keywords: verify, rollback,
+  resume, recovery, status, scion added as words in
+  prose and keywords.
+- [x] Status words: measured claims dated with host;
+  nothing planned is presented as fact (Gentoo gate
+  stated as pending in source).
+- [x] Link-not-restate: generic blocker material stays
+  on its own pages and is linked; offline recovery is
+  summarised locally.
+- [x] Warnings before guarded steps; each learner step
+  says what the reader should now see.
+- [x] Retiring pages: not applicable (nothing retired).
+
+DONE
+
+  - tam-bud knowledge/tamlinux/install.html rewritten
+    as a ladder: shared offline steps kept, novice
+    section added, learner section with sandbox, Try it
+    and quiz, expert section to the standard above.
+  - The four blocker pages (install-blockers,
+    storage-stall, no-network, graphics-blockers) each
+    link back to its verification/recovery coverage.
+  - tam-bud knowledge/volume1-pages.tsv: cultivar row
+    gains tamlinux/install.html as a neutral-keep source.
+  - Shared version 0.172.0 in tam-alot VERSION and
+    knowledge/version, tam-bud knowledge/version, and
+    both ROADMAPs; P09 and PH07 roadmap rows updated;
+    WHATNOW revised. Re-read at commit time: tam-alot
+    0.171.2, tam-bud corpus 0.166.8, so the minor step
+    sits above the shared head.
+
+FAILED
+
+  Nothing failed in the checks. Two honest gaps found
+  and handled in the page, not discovered by review:
+  (1) the installed tam grow status on this host failed
+  with "retained manifest missing or modified" for the
+  anchor digest, while the checkout invocation at
+  c259d25 passed outside the sandbox — sources disagree,
+  so the page quotes only the checkout-measured output
+  (labelled as such), describes installed status fields
+  from do_status(), and catalogues the retained-manifest
+  symptom with its distinguishing check. Reported here
+  for Fred/developer follow-up; not fixed in this slice.
+  (2) Inside the agent sandbox, checkout status fails
+  at the /usr ownership check (sandbox view); outside
+  the sandbox it passes. Reviewer: run status outside
+  the sandbox.
+
+VERIFIED
+
+  tam-bud: lua tools/lint-corpus.lua on the five pages
+  clean; full lint-corpus clean; make corpus-check
+  TAM_ALOT_SRC=../tam-alot passed after the manifest
+  row (2283 pages; first run caught the missing row).
+  tam-alot: make lint full clean; make corpus-check
+  passed (2283 pages). make corpus rebuilt and
+  tam show tamlinux/install.html --pipe rendered the
+  new sections. Commands rerun as printed (see FAILED
+  for status). tam-alot make check-repo passes (version
+  agreement across VERSION, knowledge/version, ROADMAP);
+  tam-bud make check-repo fails only on a neighbouring
+  session's uncommitted command-version bump (src/
+  version.h 0.96.0 without its ROADMAP command rows),
+  not on this slice's corpus rows — re-run it once that
+  work lands.
+
+  Checked against: tam-bud grow/lua/tam_grow/verify.lua,
+  transaction.lua, main.lua, guide.lua, sources.lua,
+  manifest.lua, preflight.lua at c259d25; docs/
+  install-help.txt; tam-alot docs/corpus-authoring.md,
+  corpus-style.md, corpus-pedagogy.md (Expert standard
+  and section anatomy), docs/corpus-slice-brief.md,
+  docs/templates/ladder.html, workspaces.html exemplar
+  (W69/W71); live: tam grow verify (installed, pass),
+  lua -E grow/main.lua status --root / and help
+  (checkout, outside sandbox).
+
+HANDOFF
+
+  - Authored slice only: the non-author review block
+    below is still pending, so W73/PH07-item-1 is not
+    done until a fresh session fills it.
+  - Fred: acceptance of W68 and W71 still closes PH06;
+    the installed-status discrepancy in FAILED wants a
+    developer look when convenient.
+  - Next: fresh-session review of W73, then PH07 next
+    item (tags, workspaces and monitor sets).
+  - Corpus 0.172.0 on dev in both repos; not pushed,
+    per WHATNOW's watch-out on unrequested dev pushes.
+
+REVIEWER BLOCK
+
+- Reviewer: pending (fresh non-author session, named here
+  when it lands; this slice is not done until it exists).

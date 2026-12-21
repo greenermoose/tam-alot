@@ -2,8 +2,8 @@
 
 Tam-alot owns Volume 1 of the offline Tamlinux Guide.
 
-- **Current version:** `0.171.2` (branch `dev`)
-- **Progress:** PH01–PH05 done (P06 closed on Fred's acceptance of C2, 2026-12-21). PH06 (P08, foundations and measurement) is in progress: the metrics baseline landed at 0.169.9 (W64), checked cross-volume manifests at 0.169.10 (W65), and the expert-depth standard at 0.169.11 (W66). W67 (0.170.0) deepened its exemplar and tightened the standard after review; W68 (0.170.1) reviewed it by a non-author session, correcting one stale RSA-250 superlative. The Tamlinux-component exemplar was authored at 0.171.0 (W69) and reviewed by a non-author session at 0.171.1 (W71, pass with corrections, subject to Fred's acceptance); the slice brief landed at 0.171.2 (W72), PH06's last work item, so Fred's acceptance of W68 and W71 is all that closes PH06. Fred accepted PH21 (P23, hardware depth) on 2026-12-21, and PH22 (P24, help entry points, starting with `tam` after PH07) on the same day. PH07–PH20 (P09–P22) come from review R4; Fred accepted their order on 2026-12-21.
+- **Current version:** `0.172.0` (branch `dev`)
+- **Progress:** PH01–PH05 done (P06 closed on Fred's acceptance of C2, 2026-12-21). PH06 (P08, foundations and measurement) is in progress: the metrics baseline landed at 0.169.9 (W64), checked cross-volume manifests at 0.169.10 (W65), and the expert-depth standard at 0.169.11 (W66). W67 (0.170.0) deepened its exemplar and tightened the standard after review; W68 (0.170.1) reviewed it by a non-author session, correcting one stale RSA-250 superlative. The Tamlinux-component exemplar was authored at 0.171.0 (W69) and reviewed by a non-author session at 0.171.1 (W71, pass with corrections, subject to Fred's acceptance); the slice brief landed at 0.171.2 (W72), PH06's last work item, so Fred's acceptance of W68 and W71 is all that closes PH06. Fred accepted PH21 (P23, hardware depth) on 2026-12-21, and PH22 (P24, help entry points, starting with `tam` after PH07) on the same day. PH07–PH20 (P09–P22) come from review R4; Fred accepted their order on 2026-12-21. PH07's first slice (install deepened, W73) landed at 0.172.0, authored ahead of its non-author review.
 - **Goal (Fred, 2026-12-21):** empower a reader to become a PhD-level expert about anything they want to know about their Tamlinux workstation.
 - **Versioning:** VERSION continues the corpus version series.
 
@@ -120,7 +120,7 @@ Versions are assigned when work lands, under the shared-series rule
 | Phase | Goal | Plan | Status |
 | --- | --- | --- | --- |
 | PH06 | Foundations and measurement: metrics from the build, checked cross-volume links, expert-depth standard | [P08](plans/P08-foundations-and-measurement.md) | In progress (metrics baseline at 0.169.9, W64; manifests checked at 0.169.10, W65; expert-depth standard at 0.169.11, W66; exemplar deepened at 0.170.0, W67 and reviewed at 0.170.1, W68; Tamlinux-component exemplar authored at 0.171.0, W69, reviewed at 0.171.1, W71 (pass with corrections, subject to Fred acceptance); slice brief landed at 0.171.2, W72 — awaits Fred acceptance of W68 and W71) |
-| PH07 | Tamlinux user core: install, tags and monitor sets, keybinding and command reference, upgrade and rollback | [P09](plans/P09-tamlinux-user-core.md) | Not started |
+| PH07 | Tamlinux user core: install, tags and monitor sets, keybinding and command reference, upgrade and rollback | [P09](plans/P09-tamlinux-user-core.md) | In progress (install deepened at 0.172.0, W73) |
 | PH08 | Tamlinux builder core: tam-pane, Ta, tam-last, Lua surface, plugin API, building Tamlinux | [P10](plans/P10-tamlinux-builder-core.md) | Not started |
 | PH09 | Expert-depth pilot on 50 central pages | [P11](plans/P11-expert-depth-pilot.md) | Not started |
 | PH10 | Research method, statistics and measurement | [P12](plans/P12-research-method.md) | Not started |
@@ -136,6 +136,12 @@ Versions are assigned when work lands, under the shared-series rule
 | PH20 | Release gate for 1.0.0, on Fred's Release | [P22](plans/P22-release-gate.md) | Not started |
 | PH21 | Hardware depth: processor, memory, storage devices, buses, firmware, sensors and the devices people touch | [P23](plans/P23-hardware-depth.md) | Not started (accepted by Fred, 2026-12-21) |
 | PH22 | Help entry points: `tam` first, then one program at a time | [P24](plans/P24-help-entry-points.md) | Not started (accepted by Fred, 2026-12-21) |
+
+### Phase PH07: Tamlinux user core (in progress) — [P09-tamlinux-user-core.md](plans/P09-tamlinux-user-core.md)
+
+| Version | Milestone | Status |
+| --- | --- | --- |
+| 0.172.0 | Install, deepened (W73): `tamlinux/install.html` (Volume 0) gains novice, learner and expert sections on verification (`tam grow verify`) and recovery from a failed or interrupted install (`resume`, `rollback`, `uninstall`, `status`), sourced from Grow at `c259d25` — reference and mechanism, three retained generations against a measured status reading (2026-12-21, `bosgame-tamlinux`), trade-offs, failure catalog and folded answers; the four blocker pages link back; cultivar first-mention manifest row added | Authored; awaiting non-author review |
 
 Supporting plans, all done: [P03](plans/P03-refactor-dev-lua.md) (dev.lua
 refactor), [P04](plans/P04-makefile-and-scripts-cleanup.md) (Makefile and
