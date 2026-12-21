@@ -3,7 +3,7 @@ WHATNOW
 What tam-alot is doing and what comes next. Read this first;
 revise it at the end of every session (work/README-work).
 
-Updated: 2026-12-21, with W76
+Updated: 2026-12-21, with W77
 
 STATE
 
@@ -312,6 +312,23 @@ STATE
   against the same source. Awaiting non-author
   review and Fred acceptance.
 
+  W77 (0.176.0) authored PH07's fifth slice
+  (P09, upgrade and rollback): new Volume 0
+  tamlinux/upgrade.html ladder separating the
+  four independent version numbers (command,
+  corpus, libtam, cultivar), the Development/
+  Test/Run/Release stage table, and tam
+  upgrade/tam switch semantics from
+  bin/tam-upgrade at tam-bud 30f0237 (bounded
+  check constants, refusal catalog, measured
+  transport failure in a restricted shell),
+  with the offline per-user command-generation
+  rollback kept distinct from Grow scion
+  rollback. Hub row, install-page pointer, and
+  a Volume 1 recovery pointer with manifest
+  rows. Awaiting non-author review and Fred
+  acceptance.
+
   P06 is closed (W64). PH06 (P08) items 1-3 are
   done and the exemplar is deepened (W67). The
   Tamlinux-component exemplar is authored (W69) and
@@ -383,14 +400,15 @@ STATE
 
 NEXT
 
-  1. PH07 (P09) next item in order (upgrade and
-     rollback), briefed on
+  1. PH07 (P09) next item in order (everyday
+     workflows), briefed on
      docs/corpus-slice-brief.md; claim tam-bud too for
      pages that live there. W75 (keybindings and
-     configuration reference, 0.174.0) and W76 (tam
-     command family reference, 0.175.0) are authored
+     configuration reference, 0.174.0), W76 (tam
+     command family reference, 0.175.0), and W77
+     (upgrade and rollback, 0.176.0) are authored
      and await non-author review and Fred acceptance;
-     neither blocks the next item.
+     none blocks the next item.
   2. P24's two open points are deferred by Fred to when
      their work starts: help-link spelling with PH22
      stage 1 (after PH07), tester questions with the

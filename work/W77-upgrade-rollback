@@ -1,0 +1,199 @@
+W77 UPGRADE AND ROLLBACK (P09 / PH07 FIFTH SLICE)
+
+Date: 2026-12-21
+AI harness: Muse Code
+AI model: muse-ember-1.1
+Commits: the commits adding this record
+Continues: W76
+
+SLICE HEADER (docs/corpus-slice-brief.md)
+
+- Goal: a reader can tell which version moved when
+  Tamlinux changes -- cultivar, component, command
+  and corpus versions are four different numbers --
+  follow the Development, Test, Run and Release
+  stages as they meet them, check for an upgrade
+  with tam upgrade --check, and return to an
+  earlier working state by the right rollback for
+  the thing that changed.
+- Plan item: plans/P09-tamlinux-user-core.md,
+  "Upgrade and rollback" (PH07 fifth item, in
+  P09 order; WHATNOW NEXT item 1 and the W75/W76
+  handoffs name it next). W75 and W76 non-author
+  reviews are still pending and do not block it.
+- Claim: tam-alot scopes
+  knowledge/systems/recovery/rollback.html,
+  knowledge/volume0-pages.tsv, VERSION,
+  knowledge/version, ROADMAP.md, P09,
+  work/W77-upgrade-rollback, work/WHATNOW;
+  tam-bud scopes knowledge/tamlinux/upgrade.html,
+  knowledge/tamlinux/install.html,
+  knowledge/tamlinux/index.html,
+  knowledge/volume1-pages.tsv, knowledge/version,
+  ROADMAP.md. New cross-volume links:
+  systems/recovery/rollback.html ->
+  tamlinux/upgrade.html (row in tam-alot
+  volume0-pages.tsv) and tamlinux/upgrade.html ->
+  systems/recovery/rollback.html and
+  glossary/c/cultivar.html (rows in tam-bud
+  volume1-pages.tsv), all neutral-keep.
+- Owning volumes: tamlinux/upgrade.html is new
+  in Volume 0 (tam-bud), beside install.html; no
+  page of that path exists in either volume.
+  systems/recovery/rollback.html is Volume 1
+  (tam-alot). One deepened cluster; the install
+  page keeps the Grow transaction mechanism and
+  this page links it instead of restating it.
+- Pages: tam-bud knowledge/tamlinux/upgrade.html
+  (new ladder: novice versions/stages, learner
+  sandbox on tam --version with read-only checks,
+  expert reference tables for tam upgrade and
+  tam switch, mechanism, quantities, trade-offs,
+  failure catalog, advanced usage, folded
+  answers, open problems);
+  tam-bud knowledge/tamlinux/install.html (one
+  pointer to the upgrade page from its expert
+  close); tam-bud knowledge/tamlinux/index.html
+  (hub row);
+  tam-alot knowledge/systems/recovery/rollback.html
+  (one pointer sentence in its expert section).
+- Templates: ladder.html for the new page;
+  declared levels novice, learner, expert.
+- Sources: tam-bud bin/tam-upgrade (2631 lines)
+  and src/upgrade.c, src/tam.c dispatch at
+  30f0237c9af26fbf01fcad86eb12e0a9e09c1829;
+  tamlinux VERSIONING.md branch/stage table and
+  tamlinux-private LIFECYCLE.md stage meanings
+  (public page wording only, no private names);
+  installed tam 0.96.0 for measured output.
+- Terms: no new glossary page. Cultivar, scion,
+  rollback and rollback point already have
+  pages; link them on first mention.
+- Version: minor step to 0.176.0 in both
+  repositories (shared head was 0.175.0 when
+  claimed), re-read at commit time.
+
+AUTHOR CHECKS
+
+Expert standard (docs/corpus-pedagogy.md):
+
+- [x] Reference: tam upgrade / tam switch
+  option tables; stage-to-branch table.
+- [x] Mechanism: C dispatch to the tam-upgrade
+  helper beside the command; check resolves
+  stage metadata; apply/switch builds a managed
+  generation under ~/.local and flips opt/tam/
+  current after confirmation; rollback is
+  offline from local receipts.
+- [x] Quantities: four version numbers in
+  tam --version; helper bounds (1 MiB body,
+  32 KiB headers, 30 s check timeout, 30 min
+  source operation, 100 MiB source tree);
+  stage and branch counts.
+- [x] Trade-offs: check vs apply vs explicit
+  switch; tracked stage vs named channel;
+  pinned Release pair vs tam switch release
+  with --version/--corpus-version; source
+  generation rollback vs Grow scion rollback.
+- [x] Failure catalog: transport failures in
+  check, combined-option refusals, non-
+  interactive refusals, pinned Release,
+  would-downgrade and same-version-different-
+  revision refusals, missing helper and
+  missing fallback.
+- [x] Advanced usage: a read-only check, then
+  the confirmation preview that apply shows.
+- [x] Check yourself: two folded questions.
+- [x] Close: sources named on the page with
+  commit; practical frontier, no invented
+  open problem.
+
+Honesty rules:
+
+- [x] Every command run as printed;
+  transport-failure measurement labelled with
+  its network-restricted shell.
+- [x] Sandbox output is fixed teaching data
+  from a real tam --version reading, labelled.
+- [x] No Python anywhere.
+
+Northstar checks:
+
+- [x] Kind and levels fit: how-to ladder.
+- [x] Keywords carry upgrade, switch, stage,
+  candidate, rollback, cultivar.
+- [x] Claims carry measured/planned words
+  where they are not plain fact.
+
+DONE
+
+  - tamlinux/upgrade.html (new Volume 0 ladder):
+    four version numbers, stage table, tam
+    upgrade/tam switch reference, mechanism,
+    quantities, trade-offs, failure catalog,
+    advanced usage, folded answers, sources.
+  - Hub row in tamlinux/index.html; pointer in
+    install.html Where next; pointer sentence
+    in Volume 1 systems/recovery/rollback.html;
+    manifest rows both directions (cultivar,
+    rollback, recovery target, bibliography hub).
+  - Corpus 0.176.0 in both version files and
+    both ROADMAPs; P09 status updated.
+
+FAILED
+
+  - First tam-bud corpus-check failed only at
+    the manifests stage: the new page's
+    bibliography footer link had no neutral-keep
+    row. Added tamlinux/upgrade.html to the
+    bibliography/index.html row in tam-bud
+    volume1-pages.tsv; rerun passes.
+  - tam upgrade --check in this shell fails
+    transport for all four stages (network-
+    restricted shell), exit 1. Recorded on the
+    page as measured under that restriction;
+    the connected-machine block shape is from
+    M.check_stages() source, not measured here.
+
+VERIFIED
+
+  tam-alot: make lint clean (full); make
+  corpus-check passed (2284 pages, standalone
+  assembly with tam-bud); make check passes
+  (check-repo, unit tests, lint, manifests,
+  keybinding reference); make check-repo passes.
+  tam-bud: lint-corpus.lua clean (full and
+  --review on the new page; nonexistent-file
+  probe confirms it reads its arguments);
+  make corpus-check TAM_ALOT_SRC=../tam-alot
+  passed (2284 pages rendered, manifests
+  included); make check-repo passes.
+  Measured on bosgame-tamlinux, 2026-12-21,
+  installed tam 0.96.0 (dev ab586e8): tam
+  --version four lines exit 0; tam upgrade
+  --help and tam switch --help usage exit 0;
+  tam upgrade --check transport failures,
+  exit 1. Rendered the assembled page with
+  tam show --pipe from build/guide: levels,
+  sandbox, and tables read correctly.
+  Checked against: tam-bud bin/tam-upgrade,
+  src/upgrade.c, src/tam.c at 30f0237;
+  tamlinux VERSIONING.md at 64cb862;
+  tam --version/--help/--check outputs above.
+
+HANDOFF
+
+  - Fresh non-author session (different model
+    preferred, or Fred): review against
+    docs/corpus-slice-brief.md. Rerun tam
+    --version and both --help texts; recount
+    helper bounds and stage list at the pinned
+    commit; check the two rollbacks are not
+    conflated; expert-missing pass.
+  - Next: PH07 next item (everyday workflows).
+    W75 and W76 reviews also still pending;
+    neither blocks it.
+
+REVIEWER BLOCK
+
+- Reviewer: pending non-author review.

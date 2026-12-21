@@ -1,6 +1,6 @@
 # P09 · PH07 Tamlinux user core
 
-**Status:** In progress. Install, deepened landed at corpus `0.172.0` (W73) and passed non-author review with corrections at `0.172.1`; subject to Fred's acceptance. Tags, workspaces and monitor sets authored at corpus `0.173.0` (W74) and accepted by Fred on 2026-12-21. Keybindings and configuration reference authored at corpus `0.174.0` (W75), awaiting non-author review and Fred acceptance. Tam command family reference authored at corpus `0.175.0` (W76), awaiting non-author review and Fred acceptance. Remaining items below are not started.
+**Status:** In progress. Install, deepened landed at corpus `0.172.0` (W73) and passed non-author review with corrections at `0.172.1`; subject to Fred's acceptance. Tags, workspaces and monitor sets authored at corpus `0.173.0` (W74) and accepted by Fred on 2026-12-21. Keybindings and configuration reference authored at corpus `0.174.0` (W75), awaiting non-author review and Fred acceptance. Tam command family reference authored at corpus `0.175.0` (W76), awaiting non-author review and Fred acceptance. Upgrade and rollback authored at corpus `0.176.0` (W77), awaiting non-author review and Fred acceptance. Remaining items below are not started.
 
 ## Goal
 
@@ -56,6 +56,13 @@ Assigned at landing. Work items, each sourced from the owning repository:
 - **Upgrade and rollback.** Cultivar and component versions, candidates
   and the Test, Run and Release stages as a reader meets them, and
   returning to an earlier working state.
+  **Authored at 0.176.0 (W77):** new Volume 0
+  `tamlinux/upgrade.html` ladder (the four independent version
+  numbers, stage table, `tam upgrade`/`tam switch` reference from
+  `bin/tam-upgrade` at tam-bud `30f0237`, failure catalog) separating
+  the offline per-user command-generation rollback from Grow scion
+  rollback; hub, install-page, and Volume 1 recovery pointers with
+  manifest rows.
 - **Everyday workflows.** Link the existing desktop task pages into a
   Tamlinux way of working instead of duplicating them.
 - **First-week path.** One short, linear path for a new recipient or
