@@ -44,6 +44,9 @@ None added.
 - Decided by Fred, 2026-12-21: 1.0.0 covers both volumes and the `tam` reader
   together, since they share one version series. The gate's audit and
   trials therefore include Volume 0 and the reader.
+- Decided by Fred, 2026-12-21: the gate requires the P21 search
+  questions to pass and no Tamlinux page to be out of date for the
+  candidate's version (added in W70).
 
 ## Open points
 

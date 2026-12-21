@@ -51,6 +51,14 @@ None added. Follows PH09–PH18 and PH21 (P23, hardware depth). Tool changes are
 - Assessment that rewards recall. Capstones ask for made or measured
   work.
 
+## Decisions
+
+- Decided by Fred, 2026-12-21: keep the search-question check and the
+  re-check of Tamlinux pages against their shipping version (added in
+  W70), in this plan and in the 1.0.0 gate (P22).
+
 ## Open points
 
-- None yet.
+- What counts as out of date for a Tamlinux page. `revisions.json`
+  records when a page changed, not whether it is still true; define the
+  test when this phase starts.
