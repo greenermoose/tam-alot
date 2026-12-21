@@ -1,6 +1,9 @@
 # P08 · PH06 Foundations and measurement
 
-**Status:** Not started (corpus `0.169.7`).
+**Status:** In progress (corpus `0.169.9`). Metrics baseline landed
+2026-12-21 (W64): build-index writes `metrics.json`, `make metrics`
+in tam-bud prints it, and W64 reconciles it against R4/P07. The
+manifests, expert-depth standard and slice-brief items remain.
 
 ## Goal
 
@@ -11,7 +14,7 @@ show what it changed, and give agents one depth standard to write to.
 
 Assigned at landing (P07). Work items:
 
-- **Metrics from the build.** Extend tam-bud's `build-index` output (it
+- **Metrics from the build. (Done at 0.169.9, W64.)** Extend tam-bud's `build-index` output (it
   already writes `coverage.json`) with per-section page, word, per-level
   word, sandbox, quiz, orphan and source counts, in Lua 5.5. One make
   target prints the table. Record the baseline in a `work/` record and

@@ -3,7 +3,7 @@ WHATNOW
 What tam-alot is doing and what comes next. Read this first;
 revise it at the end of every session (work/README-work).
 
-Updated: 2026-12-21, with W63
+Updated: 2026-12-21, with W64
 
 STATE
 
@@ -121,6 +121,19 @@ STATE
   open points the same day (see the Decisions in P06, P07, P13,
   P16 and P22).
 
+  W64 (0.169.9) closed P06 on Fred's acceptance and
+  took PH06's first slice (P08 item 1): tam-bud's
+  build-index now writes metrics.json on every
+  corpus build (per-section page, word, per-level,
+  sandbox, quiz, orphan and citation counts), and
+  `make metrics` in tam-bud prints the table.
+  Combined baseline: 2276 pages, 833935 words,
+  475 substantive pages, 329 sandbox pages, 15
+  orphans. W64 reconciles the method against
+  R4/P07 (Volume 1 alone reproduces R4's 2209
+  pages, 438 substantive and 314 sandbox pages
+  exactly). Counts are reported, never gated.
+
   W63 (0.169.8) took the tenth and last C2 slice: the
   Input devices expert cluster on desktop/commands.html
   now documents tam-toggle-input-device from the owning
@@ -138,11 +151,11 @@ STATE
   back on tam-pane. C2 is complete; P06 closes on
   Fred's acceptance.
 
-  The remaining plan is Fred's acceptance to close
-  P06, then PH06 (P08, foundations and measurement)
-  under P07. C3 is part of P21 and C4 is replaced by
-  P09-P20. Stop at the phase boundary for Fred's
-  direction.
+  P06 is closed (W64). PH06 (P08) item 1 is done;
+  items 2-4 remain: checked cross-volume manifests,
+  the expert-depth standard with one exemplar page,
+  and the slice-brief template. C3 is part of P21
+  and C4 is replaced by P09-P20.
 
   W48 (0.166.8) completed Phase A: corrected the authority table to the
   current tam-pane desktop and owning programs' keybinding docs, removed
@@ -207,11 +220,12 @@ STATE
 
 NEXT
 
-  1. Stop here for Fred's acceptance of the C2 close
-     (W63, 0.169.8). P06 closes on that acceptance.
-  2. On acceptance, start PH06 (P08, foundations and
-     measurement) under P07. C3 is now part of
-     P21 and C4 is replaced by P09-P20.
+  1. PH06 (P08) item 2: checked cross-volume
+     manifests (fix or retire the standalone
+     Volume 1 build first), unless Fred directs
+     otherwise. P08 items 3-4 follow in P08's
+     order. C3 is now part of P21 and C4 is
+     replaced by P09-P20.
   3. Next scheduled audit per cadence (about ten new or
      changed pages, or monthly).
 

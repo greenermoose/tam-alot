@@ -2,8 +2,8 @@
 
 Tam-alot owns Volume 1 of the offline Tamlinux Guide.
 
-- **Current version:** `0.169.8` (branch `dev`)
-- **Progress:** PH01–PH04 done. PH05 (P06, corpus reliability) is in progress: Phases A, B and C1 done, C2 done at 0.169.8 (Input devices cluster, the last one), awaiting Fred's acceptance to close P06. PH06–PH20 (P07–P22) come from review R4; Fred accepted their order on 2026-12-21.
+- **Current version:** `0.169.9` (branch `dev`)
+- **Progress:** PH01–PH05 done (P06 closed on Fred's acceptance of C2, 2026-12-21). PH06 (P08, foundations and measurement) is in progress: the metrics baseline landed at 0.169.9 (W64); checked cross-volume manifests, the expert-depth standard and the slice brief remain. PH07–PH20 (P09–P22) come from review R4; Fred accepted their order on 2026-12-21.
 - **Goal (Fred, 2026-12-21):** empower a reader to become a PhD-level expert about anything they want to know about their Tamlinux workstation.
 - **Versioning:** VERSION continues the corpus version series.
 
@@ -15,7 +15,7 @@ Tam-alot owns Volume 1 of the offline Tamlinux Guide.
 | PH02 | 0.149.x–0.150.x | Complete tutorial pages | (this phase) | **Done** |
 | PH03 | 0.152.x–0.157.x | Improve Volume 1 quality and coverage | [P02-volume-one-improvement.md](plans/P02-volume-one-improvement.md) | **Done** |
 | PH04 | 0.158.0–0.166.7 | Additions after P02 | (none) | **Done** |
-| PH05 | 0.166.8– | Corpus reliability and sourced depth | [P06-corpus-reliability.md](plans/P06-corpus-reliability.md) | In progress |
+| PH05 | 0.166.8–0.169.8 | Corpus reliability and sourced depth | [P06-corpus-reliability.md](plans/P06-corpus-reliability.md) | **Done** |
 | PH06–PH20 | assigned at landing | Program to the PhD-level goal | [P07-expert-corpus-program.md](plans/P07-expert-corpus-program.md) and P08–P22 | Not started |
 
 ## Phases and milestones
@@ -95,7 +95,8 @@ Pages and fixes that landed between plans; no phase plan.
 | 0.169.5 | Source the Sound expert cluster on the desktop commands page from owning tam-stem audio commands (volume and mute-toggle debounce, sink resolution through DSP sinks, output switching, microphone mute, audio restart and USB recovery); label the Sound sandbox output as fixed teaching data | **Done** (2026-12-21) |
 | 0.169.6 | Source the Bluetooth expert cluster on the desktop commands page from owning tam-stem commands (rfkill-persisted power state, device pair/connect/forget semantics, radio-block recovery); correct the tam-restart-bluetooth rows on the commands and Bluetooth task pages, which described a service restart the command does not perform | **Done** (2026-12-21) |
 | 0.169.7 | Source the Displays and text size expert cluster on the desktop commands page from owning tam-stem commands (focused-monitor backend routing: brightnessctl, DDC and Apple helpers; DPMS off/on; read-only captures; text-size lockstep across shell, GTK and terminals with snapshot restore); label the Displays sandbox output as fixed teaching data | **Done** (2026-12-21) |
-| 0.169.8 | Source the Input devices expert cluster on the desktop commands page from the owning tam-stem command (kind/action parsing before any lookup, toggle by state-file existence, tam-hw device-name lookup and control-character rejection, off guarded by the compositor call and then remembered, on clearing the persisted state first and not checking the compositor call), with read-only checks; correct the touchpad persistence and helper claims on the linked keyboard-and-touchpad task page | **Done** (2026-12-21; awaiting Fred's acceptance to close C2/P06) |
+| 0.169.8 | Source the Input devices expert cluster on the desktop commands page from the owning tam-stem command (kind/action parsing before any lookup, toggle by state-file existence, tam-hw device-name lookup and control-character rejection, off guarded by the compositor call and then remembered, on clearing the persisted state first and not checking the compositor call), with read-only checks; correct the touchpad persistence and helper claims on the linked keyboard-and-touchpad task page | **Done** (2026-12-21; P06 closed on Fred's acceptance) |
+| 0.169.9 | Corpus metrics from the build (PH06/P08 first slice): build-index writes `metrics.json` with per-section page, word, per-level, sandbox, quiz, orphan and citation counts; tam-bud `make metrics` prints the table; baseline recorded in W64 with reconciliation against R4/P07 | **Done** (2026-12-21) |
 
 ### Phases PH06–PH20: Program to the PhD-level goal — [P07-expert-corpus-program.md](plans/P07-expert-corpus-program.md)
 
@@ -106,7 +107,7 @@ Versions are assigned when work lands, under the shared-series rule
 
 | Phase | Goal | Plan | Status |
 | --- | --- | --- | --- |
-| PH06 | Foundations and measurement: metrics from the build, checked cross-volume links, expert-depth standard | [P08](plans/P08-foundations-and-measurement.md) | Not started |
+| PH06 | Foundations and measurement: metrics from the build, checked cross-volume links, expert-depth standard | [P08](plans/P08-foundations-and-measurement.md) | In progress (metrics baseline at 0.169.9, W64) |
 | PH07 | Tamlinux user core: install, tags and monitor sets, keybinding and command reference, upgrade and rollback | [P09](plans/P09-tamlinux-user-core.md) | Not started |
 | PH08 | Tamlinux builder core: tam-pane, Ta, tam-last, Lua surface, plugin API, building Tamlinux | [P10](plans/P10-tamlinux-builder-core.md) | Not started |
 | PH09 | Expert-depth pilot on 50 central pages | [P11](plans/P11-expert-depth-pilot.md) | Not started |

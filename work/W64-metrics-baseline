@@ -1,0 +1,130 @@
+W64 METRICS BASELINE (PH06/P08 FIRST SLICE)
+
+Date: 2026-12-21
+AI harness: Muse Code
+AI model: muse-ember-1.1
+Commits: the P06-close commit in tam-alot, the metrics
+commit in tam-bud, and the version commit adding this
+record in tam-alot
+Continues: W63
+
+GUIDANCE
+
+  Fred: "Do the next work slice of the tam-alot
+  knowledge corpus." A plan was presented (close P06
+  on Fred's acceptance, then the first PH06 slice:
+  P08 metrics from the build, tam-bud tool work, no
+  corpus pages, no stage moves) and Fred replied:
+  "go".
+
+DONE
+
+  Closed P06 on Fred's acceptance of the C2 close
+  (W63, 0.169.8). Took PH06's first slice (P08
+  item 1): tam-bud's build-index now writes
+  metrics.json on every corpus build, computed from
+  the documents it already parses, in both the
+  reference build and corpus_pipeline (cache schema
+  6). make metrics in tam-bud regenerates and prints
+  the table (tools/report-corpus-metrics.lua).
+  Counts are reported, never gated (P08 risk note).
+  Bumped the shared corpus series to 0.169.9.
+
+BASELINE (combined Guide, 2026-12-21)
+
+  Regenerate: tam-bud `make metrics
+  TAM_ALOT_SRC=../tam-alot`, or tam-alot
+  `make corpus-check` then tam-bud
+  `lua tools/report-corpus-metrics.lua
+  ../tam-alot/build/guide/metrics.json`.
+  Both paths printed identical numbers.
+
+  TOTAL 2276 pages, 833935 words; novice 130667,
+  learner 273748, expert 249208; sandbox 329 pages,
+  quiz 1477 pages, orphans 15, cited 308 pages
+  (890 citations). Substantive (not glossary or
+  bibliography): 475 pages, 413748 words. Median
+  expert section: 84 words over pages that have
+  one, 310 on substantive pages with one.
+  Per-section rows and orphan paths are in
+  metrics.json. Glossary is the largest section
+  (1485 pages, 386509 words); desktop is the
+  largest substantive section (105 pages,
+  118723 words); tamlinux has 28 pages,
+  17417 words.
+
+RECONCILIATION WITH P07/R4
+
+  P07's baseline counted Volume 1 only, at
+  0.169.4 (ed65d11), from an index in no
+  repository. Recomputed over Volume 1 alone
+  with this method (scratch probe, same code):
+  2209 pages, 795847 words, glossary 1455,
+  bibliography 316, substantive 438 pages and
+  395567 words, sandbox 314 pages, orphans 89,
+  median expert (substantive, with one) 330.
+
+  - Pages, glossary, bibliography, substantive
+    counts and sandbox pages (314) match R4/P07
+    exactly: the method reproduces the lost
+    index where R4's method is recoverable.
+  - Words differ: 795847 here against R4's
+    ~829000 (substantive agrees closely:
+    395567 against ~400000). R4's word count
+    method is unrecoverable; this count is
+    search-text tokens (script/style excluded).
+    Treat R4's total as approximate.
+  - Quiz: 1442 Volume 1 pages here against
+    R4's 370. 370 is exactly the count excluding
+    glossary and bibliography pages (1072 of the
+    quiz pages are glossary self-tests). The
+    combined figure is 1477.
+  - Orphans: 89 Volume 1 pages here against
+    P07's 91; the paths subset matches R4
+    exactly (4 of 44 paths; 4 of 46 combined).
+    In the combined Guide only 15 pages have no
+    inbound href from another page, because
+    Volume 0 hubs link most Volume 1 glossary
+    terms. Orphan = no href target from any
+    other page (self-links and external schemes
+    excluded).
+  - Median expert: 330 here (Volume 1
+    substantive pages that have an expert
+    section) against R4's 370; R4's population
+    and text span are unrecoverable. Combined:
+    310.
+
+VERIFIED
+
+  tam-bud: lua tools/lib/test.lua on
+  test_corpus_metrics, test_build_index,
+  test_corpus_pipeline, test_component_coverage
+  and test_glossary_index all pass; make
+  check-repo passes; make metrics with
+  TAM_ALOT_SRC=../tam-alot prints the table
+  above. tam-alot: make corpus-check passes
+  (2276 pages, checks passed) and prints the
+  same numbers from its build/guide/metrics.json.
+  Host bosgame-tamlinux.
+
+FAILED
+
+  make corpus-tool-tests in tam-bud fails on 3
+  pre-existing test_lint_corpus expectations
+  (LEVEL-PREFIX/VOCAB wording, m2 skills-map
+  flag, m4 SOURCE-PATH wording) from 23dee3b's
+  lint hardening; those files were not touched
+  here. Left as a finding, not fixed in this
+  slice. The first test_build_index run also
+  failed because its make-fixture file lists did
+  not yet include the new tool/test; fixed by
+  adding them there and reran green.
+
+HANDOFF
+
+  P08 items 2-4 remain, in P08's order: checked
+  cross-volume manifests (fix or retire the
+  standalone Volume 1 build first), the
+  expert-depth standard with one exemplar page,
+  and the slice-brief template. Next slice is
+  item 2 unless Fred directs otherwise.
