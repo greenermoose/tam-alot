@@ -58,6 +58,7 @@
 <tr><td><code>tam-notification-send "Headline" "Description" --exec program arg</code></td><td>Show a notification that runs a program when clicked</td></tr>
 <tr><td><code>tam-toggle-notification-silencing</code></td><td>Silence notifications, or turn them back on</td></tr>
 </table>
+<p><code>tam-shell clipboard</code> also accepts <code>summon</code>, <code>hide</code>, <code>clear</code> and <code>status</code>. For <code>tam-notification-send</code>, <code>--exec</code> comes last and takes the command as separate words (not one quoted string).</p>
 <tam-sandbox title="Try it: tam-notification-send &quot;Tea is ready&quot; &quot;Take the ket"
   prompt="alex@tamlinux:~ $ " cwd="/home/alex" lesson="plain"
   goal="Read the sample and identify the command effect">
@@ -196,7 +197,6 @@ terminal font: 9 pt</out>
 <tr><th>Command</th><th>What it does</th></tr>
 <tr><td><code>tam-toggle-nightlight</code></td><td>Turn the warm colour filter on or off</td></tr>
 <tr><td><code>tam-toggle-nightlight --status</code></td><td>Print whether the filter is on and its temperature</td></tr>
-<tr><td><code>tam-restart-hyprsunset</code></td><td>Restart the night-light program</td></tr>
 </table>
 <tam-sandbox title="Try it: tam-toggle-nightlight --status"
   prompt="alex@tamlinux:~ $ " cwd="/home/alex" lesson="plain"
@@ -220,6 +220,33 @@ terminal font: 9 pt</out>
 <section data-level="expert">
 <h2>Reference and safety</h2>
 <p>The reference tables list packaged Tamlinux helpers and their effects. Some commands change live session state; confirm the target and save work before using them outside this simulated lesson.</p>
+
+<h2>Session control and notifications: how the helpers work</h2>
+<p><strong>Reference:</strong> This cluster is owned by small commands in <code>tam-stem/src/commands/</code> and <code>tam-twig/src/commands/</code>. The commands below change session state or send desktop requests; the examples on this page are fixed teaching data.</p>
+<table>
+<tr><th>Command</th><th>Owns</th><th>Behaviour (from source)</th></tr>
+<tr><td><strong>tam-notification-send</strong></td><td>Notification request</td><td>Parses options (<code>--app-name</code>, <code>-g/--glyph</code>, <code>-u/--urgency</code>, <code>-i/--icon</code>, <code>-t/--expire-time</code>, <code>-r/--replace-id</code>, <code>-p/--print-id</code>, <code>--image</code>; also <code>--flag=value</code>), then takes a headline and an optional description (a description starting with <code>-</code> is treated as text unless it is a known flag). <code>--exec</code> comes last and consumes the remaining words as the click command argv; it must be present and non-empty, and a single word containing spaces is rejected (use separate words). The command calls <code>org.freedesktop.Notifications.Notify</code> via <code>busctl --user</code> (not <code>notify-send</code>) with hints including urgency, optional <code>tamlinux-glyph</code>, optional <code>image-path</code>, and optional <code>tamlinux-exec-argv</code> (NUL-delimited JSON). <code>-r</code> replaces an existing notification id; <code>-p</code> prints the returned id.</td></tr>
+<tr><td><strong>tam-toggle-notification-silencing</strong></td><td>Do Not Disturb toggle</td><td>Runs <code>tam-shell notifications toggleDnd</code> and expects <code>on</code> or <code>off</code>. It then sends a low-urgency notification announcing the new state. An unexpected state is an error.</td></tr>
+<tr><td><strong>tam-shell clipboard ...</strong></td><td>Clipboard panel / history request</td><td><code>tam-shell</code> routes <code>clipboard toggle|summon|hide|clear|status</code> to <code>tam-dock clipboard ...</code>. With <code>-q</code> it fails quietly when the dock is missing or not responding; a call the dock cannot serve is still reported.</td></tr>
+<tr><td><strong>tam-system-lock</strong></td><td>Screen lock</td><td>Runs <code>tam-pane msg lock</code> and returns its exit status. It then tries a best-effort 1Password lock (flock/timeout) when 1Password is running; lock-helper failures do not fail the command.</td></tr>
+<tr><td><strong>tam-toggle-idle</strong></td><td>Stay Awake state</td><td>State file is <code>$TAMLINUX_STAY_AWAKE_FILE</code> when it is an absolute safe path, otherwise <code>${XDG_STATE_HOME:-~/.local/state}/tamlinux/stay-awake</code>. <code>stay-awake</code> creates the file; <code>allow-idle</code> removes it; <code>toggle</code> flips it. <code>status</code> prints JSON with <code>enabled</code> (Stay Awake enabled), <code>class</code> and <code>tooltip</code> (the next action). The other modes print <code>disabled</code>/<code>enabled</code> for idle locking and record the choice through <code>tam-settings-preserve idle</code>.</td></tr>
+<tr><td><strong>tam-toggle-nightlight</strong></td><td>Night-light temperature</td><td>Reads the current temperature from <code>tam-pane msg gamma</code>. Temperatures below 6000 are treated as on; toggling on runs <code>tam-pane msg dispatch gamma 4000</code>, toggling off runs <code>tam-pane msg dispatch gamma reset</code>. It then refreshes the shell nightlight indicator with <code>tam-shell -q nightlight refresh</code>. <code>--status</code> prints JSON <code>{"enabled":...,"temperature":...}</code> without changing state.</td></tr>
+</table>
+
+<h2>Read-only checks you can reproduce</h2>
+<p>These commands report state without changing it. Output depends on the running session.</p>
+<pre data-risk="read-only">$ tam-toggle-idle status
+{"enabled":false,"class":"disabled","tooltip":"Stay Awake"}
+$ tam-toggle-nightlight --status
+{"enabled":false,"temperature":6500}
+$ tam-shell clipboard status
+closed 300</pre>
+<p>The idle <code>enabled</code> field means Stay Awake is enabled. Night-light temperature and clipboard status are reported by the running session services.</p>
+
+<h2>Edge cases and open questions</h2>
+<p><code>tam-notification-send</code> rejects unknown options, missing option values, invalid urgency/ids/timeouts, and a malformed <code>--exec</code> form; the body may begin with <code>-</code> when it is not a known option. <code>tam-toggle-notification-silencing</code> depends on <code>tam-shell notifications toggleDnd</code>; in the current tam-shell source that notifications route is reported as not provided by tam-dock yet (planned in tam-twig P07), so the command contract exists but delivery depends on the running dock service. <code>tam-system-lock</code> and <code>tam-toggle-nightlight</code> depend on a running <code>tam-pane</code> session. There is no separate <code>tam-restart-hyprsunset</code> command in current Tamlinux source; night light is controlled through <code>tam-toggle-nightlight</code> and <code>tam-pane</code> gamma.</p>
+<p><strong>Open questions.</strong> When P07 lands, should the notifications expert section name the dock-owned DND/history surface explicitly? Should clipboard status/count fields be documented as a stable interface once tam-dock exposes them?</p>
+<p><strong>Source:</strong> <code>tam-stem/src/commands/tam-notification-send/tam-notification-send</code>, <code>tam-stem/src/commands/tam-toggle-notification-silencing/tam-toggle-notification-silencing</code>, <code>tam-stem/src/commands/tam-toggle-idle/tam-toggle-idle</code>, <code>tam-twig/src/commands/tam-shell/tam-shell</code>, <code>tam-twig/src/commands/tam-system-lock/tam-system-lock</code>, <code>tam-twig/src/commands/tam-toggle-nightlight/tam-toggle-nightlight</code>.</p>
 </section>
 <h2>Next</h2><p><a href="desktop/tasks/screenshots.html">Taking a screenshot or recording the screen</a></p>
 <h2>Related</h2><ul><li><a href="desktop/tasks/clipboard.html">Finding something you copied earlier</a></li><li><a href="desktop/tasks/audio.html">Changing the volume and choosing speakers or headphones</a></li><li><a href="desktop/tasks/bluetooth.html">Connecting Bluetooth headphones or a mouse</a></li><li><a href="desktop/tasks/displays.html">Arranging your screens and changing brightness</a></li><li><a href="desktop/tasks/lock-and-idle.html">Locking the screen and keeping it awake</a></li><li><a href="desktop/tasks/night-light.html">Making the screen warmer at night</a></li></ul>

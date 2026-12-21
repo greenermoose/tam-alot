@@ -3,7 +3,7 @@ WHATNOW
 What tam-alot is doing and what comes next. Read this first;
 revise it at the end of every session (work/README-work).
 
-Updated: 2026-12-21, with W56
+Updated: 2026-12-21, with W57
 
 STATE
 
@@ -58,6 +58,15 @@ STATE
   and removal by Exec-pattern scan, sourced from the owning
   tam-stem commands. The learner samples are honest fixed teaching
   data.
+
+  W57 (0.169.3) took the fifth C2 slice: the session-control/
+  notification cluster on desktop/commands.html now documents
+  tam-notification-send, tam-toggle-notification-silencing,
+  tam-shell clipboard, tam-system-lock, tam-toggle-idle and
+  tam-toggle-nightlight from owning tam-stem/tam-twig commands,
+  with read-only checks, edge cases and open questions. Removed
+  the stale tam-restart-hyprsunset reference (no such command in
+  source) from commands.html and the linked night-light task.
 
   The remaining plan, agreed with Fred as "Everything, in
   sequence", is Phase C2 (sourced expert claims/placeholders/empty
@@ -126,68 +135,12 @@ STATE
   0 broken links), standalone Volume 1 check passes
   (2219 pages).
 
-  Version 0.160.0 on dev. W38 added the GLES2
-  (OpenGL ES 2.0) glossary page and a Khronos
-  specification bibliography entry, linked the
-  page from EGL and tam-pane, and bumped the
-  minor version; make lint clean, corpus-check
-  passes (2258 pages, 0 broken links).
-
-  Version 0.159.0 on dev. W37 defined five
-  compiler glossary terms (RTL, UB, LTO,
-  GIMPLE, SIMPLE), linked them from GCC and
-  mentioning pages, and split first-mention
-  checks into a daily short list plus a
-  review-only extended list (make
-  lint-review); make lint clean, corpus-check
-  passes (2256 pages, 0 broken links).
-
-  Version 0.158.0 on dev. W36 added the
-  Profile-Guided Optimization glossary page, linked it
-  from compiler, GCC and toolchains, added a Writing
-  optimized code section to toolchains, and bumped the
-  minor version; make lint clean, corpus-check passes
-  (2251 pages, 0 broken links).
-
-  Version 0.157.2 on dev. W35 fixed W34 F1: the BMFF
-  expert paragraph cites ISO 14496-12 and ISO 23008-12
-  with the <cite data-ref> pattern and lists both
-  entries under Sources; make lint clean, corpus-check
-  passes (2250 pages, 0 broken links).
-
-  Version 0.157.1 on dev. W34 ran the first cadence audit
-  since 2026-12-02: read-only report, lint clean,
-  corpus-check passes (2250 pages, 0 broken links), 2
-  Low findings (BMFF spec cites, bud-rename wording).
-  No version bump. W33 closed P02 and P03
-  on paper: P02 plan carries Status Done (0.157.1); P03
-  recorded Done with the P04 delta (dev/exec.lua folded
-  into tools/lib/proc.lua, 10 modules plus facade; the
-  1,676-line STOP precondition is spent).
-
-  Version 0.157.1 on dev. W32 ran the first live make dev
-  trial on P02 closeout rows (progress line, PH02/PH03
-  Done, spent 0.150.x row retired; 0.152.2 still Awaiting
-  Fred): preflight through commit pass, d5d7d49 landed, no
-  version bump (docs-only). Install failed only on the
-  agent sandbox (writes outside the workspace denied); a
-  /tmp-prefix install works, stage removed. make lint,
-  make check and full make corpus-check pass (2250 pages,
-  0 broken links).
-
-  Version 0.157.1 on dev. W31 did P02 M6 batch 2:
-  converted the 13 remaining static worked examples to
-  interactive sandboxes (switching, modular-arithmetic,
-  practice, 10 media-sanitization); make lint, make
-  check and full make corpus-check (2250 pages) pass.
-  M6 is done; the lifecycle exemption stands.
-
 NEXT
 
   1. Phase C2 (remaining): expand thin expert sections with sourced
-     detail, starting with desktop/commands.html. One small slice per
-     session; source claims from the owning component's own
-     documentation.
+     detail in other clusters of desktop/commands.html (or next thin
+     page). One small slice per session; source claims from the owning
+     component's own documentation.
   2. Phase C3-C4: fix advanced path contracts and cover the
      remaining curriculum gaps.
   3. Next scheduled audit per cadence (about ten new or
@@ -250,3 +203,6 @@ WATCH OUT
     reason; check tam-work status before re-claiming.
   - make dev commits carry no AI trailers yet; add them
     only if the loop learns trailers (W32 finding).
+  - tam-shell currently reports notifications as not provided by
+    tam-dock (P07); keep notification-command prose honest about
+    command contract vs running service (W57).

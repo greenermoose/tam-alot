@@ -1,0 +1,62 @@
+W57 SESSION CONTROL AND NOTIFICATION CLUSTER
+
+Date: 2026-12-21
+AI harness: opencode
+AI model: opencode/big-pickle
+Commits: the commit adding this record
+Continues: W56
+
+GUIDANCE
+
+  Fred: "Do the next C2 slice in tam-alot: source the
+  session-control/notification cluster in
+  knowledge/desktop/commands.html (tam-notification-send,
+  tam-toggle-notification-silencing, tam-shell clipboard/notifications,
+  tam-system-lock, tam-toggle-idle, tam-toggle-nightlight); verify/fix
+  the tam-restart-hyprsunset reference from source; keep it to that
+  cluster; update version/roadmap/W record/WHATNOW; run
+  lint/check/check-repo/corpus-check." Fred confirmed fixing the same
+  stale tam-restart-hyprsunset row on the linked
+  desktop/tasks/night-light.html page.
+
+DONE
+
+  Fifth C2 slice. Sourced the session-control/notification cluster in
+  knowledge/desktop/commands.html from owning commands and added an
+  expert section covering contracts, state/transport, read-only checks,
+  edge cases and open questions. Kept learner examples as fixed teaching
+  data. Clarified tam-notification-send --exec argv form and tam-shell
+  clipboard subcommands. Removed the stale tam-restart-hyprsunset row
+  (no such command exists in tam-stem/tam-twig/tam-pane source) from
+  commands.html and from desktop/tasks/night-light.html, and added a
+  minimal night-light expert note that control is via tam-toggle-nightlight
+  and tam-pane gamma. Bumped corpus to 0.169.3 and added a roadmap row.
+
+VERIFIED
+
+  Checked against: tam-stem/src/commands/tam-notification-send/tam-notification-send,
+  tam-stem/src/commands/tam-toggle-notification-silencing/tam-toggle-notification-silencing,
+  tam-stem/src/commands/tam-toggle-idle/tam-toggle-idle,
+  tam-twig/src/commands/tam-shell/tam-shell,
+  tam-twig/src/commands/tam-system-lock/tam-system-lock,
+  tam-twig/src/commands/tam-toggle-nightlight/tam-toggle-nightlight,
+  tam-twig/src/main.c (clipboard route), tam-twig/src/bar-widgets.c
+  (notifications toggleDnd/dndState callers), and tam-twig plan P07
+  context. Confirmed tam-restart-hyprsunset absent from tam-stem/tam-twig/
+  tam-pane source (rg). Observed read-only state commands:
+  tam-toggle-idle status -> {"enabled":false,"class":"disabled","tooltip":"Stay Awake"};
+  tam-toggle-nightlight --status -> {"enabled":false,"temperature":6500};
+  tam-shell clipboard status -> "closed 300".
+  Ran: make lint, make check-repo, make check, make corpus-check
+  (pass; 2276 pages, 0 broken links).
+
+FAILED
+
+  Nothing.
+
+HANDOFF
+
+  C2 slice done; stop at the phase boundary as WHATNOW directs.
+  Next candidate: continue C2 on remaining thin desktop/commands expert
+  clusters only if Fred asks for another slice; otherwise move to C3/C4
+  per sequence.

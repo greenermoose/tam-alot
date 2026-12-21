@@ -2,7 +2,7 @@
 
 Tam-alot owns Volume 1 of the offline Tamlinux Guide.
 
-- **Current version:** `0.169.2` (branch `dev`)
+- **Current version:** `0.169.3` (branch `dev`)
 - **Progress:** Volume 1 established; C17 correction done; S1 allowlisted; S3 hybrid complete; S4 actionable tail done; M5 checker hardening done; M6 batches 1 and 2 done; all P02 milestones M1–M6 done and P02 closed (2026-12-07).
 - **Versioning:** VERSION continues the corpus version series.
 
@@ -73,6 +73,7 @@ Tam-alot owns Volume 1 of the offline Tamlinux Guide.
 | 0.169.0 | New Compose key glossary page (Multi_key sequences, the Compose table, XCompose, dead keys, and who runs the matcher on Wayland, including tam-input) with links from the compositor, keymap and Unicode glossary pages and the input page; hub row and manifest row in tam-bud | **Done** (2026-12-20) |
 | 0.169.1 | Source the browser helper expert section from the owning tam-stem commands: default-browser resolution, desktop-entry to argv mapping, launch and private-mode detection; make the learner argv sample honest | **Done** (2026-12-21) |
 | 0.169.2 | Source the web-apps expert section from the owning tam-stem commands: install/remove launcher flow, icon and Exec handling, tam-launch-webapp resolution and focus wrapper; make learner samples honest | **Done** (2026-12-21) |
+| 0.169.3 | Source the session-control/notification cluster on the desktop commands page (notification send/silencing, clipboard shell, lock, idle, nightlight) from owning commands; remove stale tam-restart-hyprsunset reference and fix the linked night-light task row | **Done** (2026-12-21) |
 | 0.161.1 | Add the missing learner sandbox to the AI coding agents page, clearing the last coverage warning | **Done** (2026-12-10) |
 
 ## How a milestone is done

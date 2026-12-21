@@ -99,14 +99,13 @@
 </section>
 <section data-level="expert">
 <h2>Reference and system behavior</h2>
-<p>A night-light filter changes the display color transform in the compositor. It affects rendered pixels, not the color data saved in an image.</p>
+<p>A night-light filter changes the display color transform in the compositor. It affects rendered pixels, not the color data saved in an image. Tamlinux controls it through <code>tam-toggle-nightlight</code> and <code>tam-pane</code> gamma; there is no separate hyprsunset restart command.</p>
 <h2>Night-light commands</h2>
 <table>
 <tr><th>Command or keys</th><th>What it does</th></tr>
 <tr><td><code>Meta + Ctrl + J</code></td><td>Turn the warm filter on or off</td></tr>
 <tr><td><code>tam-toggle-nightlight</code></td><td>Same as the keys</td></tr>
 <tr><td><code>tam-toggle-nightlight --status</code></td><td>Print whether the filter is on and its temperature</td></tr>
-<tr><td><code>tam-restart-hyprsunset</code></td><td>Restart the night-light program if it stops responding</td></tr>
 </table>
 </section>
 <h2>Next</h2><p><a href="desktop/tasks/displays.html">Arranging your screens</a> &mdash; brightness and text size.</p>
