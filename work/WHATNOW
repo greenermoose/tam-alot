@@ -3,9 +3,12 @@ WHATNOW
 What tam-alot is doing and what comes next. Read this first;
 revise it at the end of every session (work/README-work).
 
-Updated: 2026-12-21, with W83
+Updated: 2026-12-21, with W84
 
 STATE
+
+  W84 planned a keyboard exercise in P15 alongside Tamlinux P40.
+  No corpus or schedule change. Use verified defaults before authoring.
 
   Phase B (W49, 0.166.9) synced the vendored linter from tam-bud's
   hardened corpus checks and fixed the real defects the stricter

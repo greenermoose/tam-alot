@@ -126,7 +126,7 @@ Versions are assigned when work lands, under the shared-series rule
 | PH10 | Research method, statistics and measurement | [P12](plans/P12-research-method.md) | Not started |
 | PH11 | Data survival: backup, restore drills, sync, secrets and accounts | [P13](plans/P13-data-survival.md) | Not started |
 | PH12 | Senses: audio, printing, scanning, cameras | [P14](plans/P14-senses-audio-print-scan.md) | Not started |
-| PH13 | Accessibility, input methods and locale | [P15](plans/P15-accessibility-input-locale.md) | Not started |
+| PH13 | Accessibility, input methods and locale, including proposed one-handed keyboard and macro lessons | [P15](plans/P15-accessibility-input-locale.md) | Not started |
 | PH14 | Programming craft: Git, debugging, build systems, packaging, IPC, testing | [P16](plans/P16-programming-craft.md) | Not started |
 | PH15 | Systems depth: kernel, filesystems, systemd, boot trust, power, tracing | [P17](plans/P17-systems-depth.md) | Not started |
 | PH16 | Network and security operations | [P18](plans/P18-network-security-operations.md) | Not started |

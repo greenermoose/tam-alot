@@ -1,0 +1,25 @@
+W84 KEYBOARD LESSON PLAN
+
+Date: 2026-12-21
+AI harness: Codex 0.179.0
+AI model: gpt-6.3-astra
+
+GUIDANCE
+
+  Fred (excerpt): "Consider how to unify how we do key chords and
+  macros. Update plans and roadmaps for affected repos."
+  Fred: "Looks good. Commit your work."
+
+DONE
+
+  Proposed a P15 lesson based on verified defaults, with personal
+  entries kept local. No page or corpus version changed.
+
+FAILED
+
+  Nothing.
+
+HANDOFF
+
+  Fred approved committing the plan. Verify P40 gestures before
+  changing the Guide.

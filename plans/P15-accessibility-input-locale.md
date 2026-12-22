@@ -30,6 +30,17 @@ Assigned at landing. Work items:
   blocker filed in the owning repository or fixed.
 - `make lint` and `make corpus-check` pass.
 
+## Proposed keyboard lesson (Tamlinux P40)
+
+Teach the chord composer, Compose characters and named text macros
+with one keyboard-only exercise. Insert a sample signature by held
+chord, sequential entry and search. Add abbreviation and cancellation
+examples when supported. Compare a native editor, a terminal prompt
+and an external engine. Explain clipboard effects and how to inspect
+a conflict. Check examples against the tested default catalog and the
+actual session map. Keep personal entries local to tam-keys. Publish
+only gestures that pass in the documented version.
+
 ## Dependencies
 
 None added.
