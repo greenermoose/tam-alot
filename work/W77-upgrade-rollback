@@ -219,3 +219,9 @@ REVIEWER BLOCK
   (3) The helper does need ffi, bit, curl and Git. (4)
   libtam can move with a command upgrade. (5) Release
   reads unavailable; a connected reading was added.
+
+ACCEPTANCE
+
+  Fred accepted this slice on 2026-12-22, reading the 0.185.2
+  build in the reader. The page documents the plain-text
+  --check stage fault; update it when tam-upgrade is fixed.
