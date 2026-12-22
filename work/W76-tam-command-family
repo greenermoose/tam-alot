@@ -226,3 +226,8 @@ REVIEWER BLOCK
   open problem is gone. The author's restricted shell is
   the likely reason but was not tested. (3) ask "with no
   output" prints a message; now "with no answer".
+
+ACCEPTANCE
+
+  Fred accepted this slice on 2026-12-22, reading the 0.185.2
+  build in the reader.
