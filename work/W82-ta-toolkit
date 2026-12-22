@@ -188,3 +188,8 @@ REVIEWER BLOCK
 - Verdict: pass with one correction, applied at 0.185.2:
   ui.h has 17 widget-creating functions, not 15 (layer
   popup and table cell were left out).
+
+ACCEPTANCE
+
+  Fred accepted this slice on 2026-12-22, reading the 0.185.2
+  build in the reader.
