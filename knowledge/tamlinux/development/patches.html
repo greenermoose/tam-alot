@@ -51,24 +51,22 @@
   prompt="you@tamlinux:~ $ "
   cwd="/home/alex"
   lesson="flags"
-  goal="Print two fixed patched package rows">
+  goal="Print a fixed patched package row">
    <tam-fs>
     <dir name="/home/alex">
       <file name="notes.txt" size="20">Practice notes.</file>
     </dir>
   </tam-fs>
-   <tam-cmd match="pacman -Q aquamarine hyprland" goal="true" hint="The decimal release suffix marks a locally patched build.">
-    <out>aquamarine 0.15.1-1.1
-hyprland 0.56.2-4.1</out>
+   <tam-cmd match="pacman -Q linux" goal="true" hint="The decimal release suffix marks a locally patched build.">
+    <out>linux 7.3.5.arch1-1.1</out>
   </tam-cmd>
   <tam-cmd match="cat /var/lib/local-patches-upstream/status" hint="The verdict shows whether the local patch is still ahead of upstream.">
-    <out>aquamarine	0.15.1-1.1	extra/0.15.1-1	ok
-hyprland	0.56.2-4.1	extra/0.56.2-4	ok</out>
+    <out>linux	7.3.5.arch1-1.1	core/7.3.5.arch1-1	ok</out>
   </tam-cmd>
   <tam-init>A fixed table shows package names, local versions and upstream comparisons.</tam-init>
    <tam-hint after="1">The decimal release suffix marks a locally patched build.</tam-hint>
   <tam-hint after="2">The verdict shows whether the local patch is still ahead of upstream.</tam-hint>
-  <tam-fallback>Type pacman -Q aquamarine hyprland, or type help.</tam-fallback>
+  <tam-fallback>Type pacman -Q linux, or type help.</tam-fallback>
 </tam-sandbox>
 <h3>What just happened</h3>
 <p>The local version suffix distinguishes a carried patch from the upstream package. The output shown in this sandbox is a sample from fixed teaching data, not a reading from your machine. The status verdict tells you when a patch should be retired; it does not authorise removing it by hand.</p>

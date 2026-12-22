@@ -203,4 +203,26 @@ HANDOFF
 
 REVIEWER BLOCK
 
-- Reviewer: pending non-author review.
+- Reviewer: Claude Code (claude-sonnet-5-6), 2026-12-21,
+  bosgame-tamlinux. Not the author session or model.
+- Rerun: exit codes (search and explain miss 1, path miss 1,
+  stable-ID miss 3, unrecognized argument and the four
+  --help forms 2, ask 2, where 0 and 1), check --terse,
+  the advanced-usage snippet with a missing and a known
+  word, and --help for every other verb.
+- Recomputed: 21 --verbose command lines; 23 primary
+  verbs from the dispatch in src/tam.c. tam-bud src/ is
+  unchanged since 3bcc9e8 apart from src/version.h.
+- Sources checked: src/tam.c, src/corpus.c, src/man.c.
+- Expert-missing pass: no corpus-root fallback beyond the
+  three named (XDG_DATA_DIRS and others) is on the page;
+  not needed for the failure it explains.
+- Verdict: pass with corrections, applied at 0.185.2.
+  (1) The verbs omitted from --verbose no longer include
+  help, which the list shows. (2) The tam man ls failure
+  did not reproduce: the same source exits 0 in an
+  ordinary shell. The entry now gives the child-process
+  cause as a possibility and a separating check, and the
+  open problem is gone. The author's restricted shell is
+  the likely reason but was not tested. (3) ask "with no
+  output" prints a message; now "with no answer".

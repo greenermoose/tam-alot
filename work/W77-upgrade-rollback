@@ -196,4 +196,26 @@ HANDOFF
 
 REVIEWER BLOCK
 
-- Reviewer: pending non-author review.
+- Reviewer: Claude Code (claude-sonnet-5-6), 2026-12-21,
+  bosgame-tamlinux. Not the author session or model.
+- Rerun: tam upgrade --check (now with a network, exit 0),
+  --check --json, the refusals for --apply --check, --apply
+  --json, version flags on a non-Release switch, and
+  rollback without a terminal, from a build of 51ec932.
+  Not run: apply, switch or rollback at a terminal.
+- Recomputed: the helper's size, time and stage constants
+  in bin/tam-upgrade, unchanged since 30f0237.
+- Sources checked: bin/tam-upgrade, src/upgrade.c,
+  tamlinux VERSIONING.md at 64cb862.
+- Expert-missing pass: the page does not show the --json
+  document's shape; noted, not added.
+- Verdict: pass with corrections, applied at 0.185.2.
+  (1) "Selected stage: unknown" was explained as "no stage
+  recorded". The plain-text check reads only
+  TAM_UPGRADE_STAGE, so it prints unknown even with a
+  recorded stage; --json reads the receipt. This is a
+  tam-upgrade bug, reported and not fixed here. (2) The
+  Development row said a reader upgrade cannot select it.
+  (3) The helper does need ffi, bit, curl and Git. (4)
+  libtam can move with a command upgrade. (5) Release
+  reads unavailable; a connected reading was added.

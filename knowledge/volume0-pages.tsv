@@ -2580,7 +2580,6 @@ glossary/s/shell.html	tamlinux/components.html	neutral-keep
 glossary/s/stream.html	bibliography/rfc9293.html	neutral-keep	
 glossary/s/stream.html	desktop/apps/media.html	neutral-keep	
 glossary/s/stream.html	desktop/tasks/audio.html	neutral-keep	
-glossary/s/stream.html	desktop/tasks/notifications.html	neutral-keep	
 glossary/s/stream.html	programming/ai/local-inference.html	neutral-keep	
 glossary/s/stream.html	programming/databases/very-large-data-sets.html	neutral-keep	
 glossary/t/index.html	glossary/t/table.html	neutral-keep	
@@ -5050,3 +5049,4 @@ tamlinux/troubleshooting.html	tamlinux/development/plugin-api.html	neutral-keep
 tamlinux/index.html	tamlinux/development/building-debugging.html	neutral-keep	
 tamlinux/install.html	tamlinux/development/building-debugging.html	neutral-keep	
 tamlinux/troubleshooting.html	tamlinux/development/building-debugging.html	neutral-keep	
+tamlinux/troubleshooting.html	paths/first-week.html	neutral-keep	

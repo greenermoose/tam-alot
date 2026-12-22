@@ -199,26 +199,18 @@ CHECKED AGAINST
 
 REVIEWER BLOCK
 
-- Reviewer: pending -- a fresh non-author session
-  fills this block (rerun every printed command,
-  recompute line counts, cell arithmetic, glyph-cache
-  and wire limits at 605ce22, recount bound globals
-  from on_global, expert-missing pass over what a
-  terminal builder needs; key-press claims need a live
-  session or tests/test_session_keys.c).
-
-DONE WHEN
-
-- [x] make lint passes (page-scoped while writing; full
-  run in make check).
-- [x] make corpus-check passes in tam-alot with both
-  volumes assembled (2289 pages, 2 parsed); make check
-  passes in tam-alot (check-repo, unit tests, full
-  lint, cross-volume manifests, keybinding reference).
-- [x] Version files and ROADMAP lines agree in both
-  repositories (0.182.0).
-- [x] This record written and WHATNOW revised.
-- [x] Commits carry only claimed paths, on dev, with
-  Co-authored-by / AI-Tool / AI-Model trailers. No
-  stage word, tag, or push to test or main is part of
-  a slice.
+- Reviewer: Claude Code (claude-sonnet-5-6), 2026-12-21,
+  bosgame-tamlinux. Not the author session or model.
+- Rerun: --version, -l list, readelf, the missing
+  runtime directory error; a build of 605ce22 (1,207,792
+  bytes) and tests/headless.sh against tam-pane, all
+  eight checks ok. Not run: a visible window.
+- Recomputed: every line count, the 28-byte cell and its
+  screen and scrollback products, wire, parser, cache and
+  scrollback caps; shortcut handling in src/main.c.
+- Expert-missing pass: mouse reporting modes are not
+  described. Noted, not added.
+- Verdict: pass with corrections, applied at 0.185.2.
+  (1) "Ctrl+C at a shell prompt closes the window" is
+  false. (2) The notification policy did not say that
+  nothing serves notifications. (3) Two garbled phrases.

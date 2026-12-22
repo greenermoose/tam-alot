@@ -140,25 +140,22 @@ CHECKED AGAINST
 
 REVIEWER BLOCK
 
-- Reviewer: pending -- a fresh non-author session
-  fills this block (rerun every printed command,
-  recompute the 250 ms and 5 s quantities from
-  source, expert-missing pass over messages a
-  reader meets that this page lacks).
-
-DONE WHEN
-
-- [x] make lint passes (tam-bud lint-corpus on the
-  page; tam-alot make check runs full lint).
-- [x] make corpus-check passes in tam-alot with both
-  volumes assembled (2286 pages, zero coverage
-  warnings) and in tam-bud with TAM_ALOT_SRC.
-- [x] make check passes in tam-alot (manifests,
-  keybindings, check-repo, unit tests).
-- [x] Version files and ROADMAP lines agree in both
-  repositories (0.179.0).
-- [x] This record written and WHATNOW revised.
-- [x] Commits carry only claimed paths, on dev, with
-  Co-authored-by / AI-Tool / AI-Model trailers. No
-  stage word, tag, or push to test or main is part
-  of a slice.
+- Reviewer: Claude Code (claude-sonnet-5-6), 2026-12-21,
+  bosgame-tamlinux. Not the author session or model.
+- Rerun: tam check (14 checks), unknown ID (exit 1),
+  graphics_card (pass, with a device, in an ordinary
+  shell), --terse, man -w against tam man, journalctl -t
+  tam-pane. The install and upgrade messages were matched
+  to Grow and tam-upgrade source, not provoked.
+- Recomputed: the 250 ms warning threshold (server.c) and
+  5 s connect deadline (tam-pane-output.c); tam-pane src/
+  and include/ are unchanged since b2214e4.
+- Expert-missing pass: tam-shell's "tam-dock does not
+  provide ... yet" is a message readers will meet and is
+  not listed. Added to the notifications page instead,
+  noted here as a candidate entry.
+- Verdict: pass with corrections, applied at 0.185.2.
+  (1) The tam man ls failure did not reproduce (see the
+  W76 review); the entry now uses a name with no manual
+  and the open problem is gone. (2) One quiz question was
+  garbled.

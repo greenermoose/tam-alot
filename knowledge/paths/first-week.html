@@ -70,16 +70,16 @@ list built-in help with <code>tam help</code>, or search this guide with
 <h2>Stage 6: Help and reporting a problem</h2>
 <ol>
 <li><a href="help/documentation.html?level=1">Finding and navigating documentation</a> — help inside the Guide: search, history, and the reading levels. When a Guide page is not enough, <a href="help/manuals.html?level=1">Finding instructions for programs</a> gives you the manual page for any command with <code>tam man &lt;command&gt;</code>.</li>
-<li><a href="paths/diagnose-from-principles.html?level=1">Diagnose from principles</a> — when something is wrong, how to narrow it down before asking anyone.</li>
+<li><a href="tamlinux/troubleshooting.html?level=1">Tamlinux messages and what to do</a> — when a program stops with words you do not recognise, find those words and the check that goes with them before asking anyone.</li>
 </ol>
 <p>When you report a problem, include: what you did, the path of the page or file involved, what you expected, what happened instead, and any message exactly as printed. A clear report helps the person receiving it more than a deadline does.</p>
 
-<section class="quiz"><h3>Check yourself</h3><details class="q"><summary><i>Notification silencing errors instead of toggling. Is your machine misconfigured?</i></summary><p>No. As of corpus 0.177.1 the dock route the command calls is not provided yet; the <a href="paths/everyday-desktop.html?level=1">Everyday desktop tasks</a> page states this in its failure catalog. Check the linked page for the current state before reporting it as new.</p><p><strong>Expected sandbox state:</strong> No sandbox in this stage; no simulated files or output are expected.</p></details></section>
+<section class="quiz"><h3>Check yourself</h3><details class="q"><summary><i>Notification silencing errors instead of toggling. Is your machine misconfigured?</i></summary><p>No. Tamlinux has no notification service yet, so nothing is shown or silenced; the <a href="paths/everyday-desktop.html?level=1">Everyday desktop tasks</a> page states this in its failure catalog. Check the linked page for the current state before reporting it as new.</p><p><strong>Expected sandbox state:</strong> No sandbox in this stage; no simulated files or output are expected.</p></details></section>
 
 <h2>What does not work yet</h2>
-<p>Read these limits before trusting a setting. Each one is stated where it is owned; this path only collects them, dated at corpus 0.177.1.</p>
-<p><strong>Notification silencing:</strong> the toggle exists, but its delivery to the shell is planned work, not a setting you missed. See the failure catalog in <a href="paths/everyday-desktop.html?level=1">Everyday desktop tasks</a>.</p>
-<p><strong>Touchpad toggle state:</strong> the command remembers an off state that nothing reads back on the current compositor, so a reboot does not restore it. See <a href="desktop/tasks/index.html?level=1">Everyday desktop tasks</a> (the task hub) and its linked task page.</p>
+<p>Read these limits before trusting a setting. Each one is stated where it is owned; this path only collects them, checked at corpus 0.185.2.</p>
+<p><strong>Notifications:</strong> no notification is shown or stored yet, so do not rely on a pop-up for a low battery or a finished job. The service is planned work, not a setting you missed. See <a href="desktop/tasks/notifications.html?level=1">Reading and dismissing notifications</a>.</p>
+<p><strong>Touchpad switch:</strong> no shortcut is bound to it and the command behind it fails, so the touchpad cannot be turned off from Tamlinux yet. See <a href="desktop/tasks/index.html?level=1">Everyday desktop tasks</a> (the task hub) and its linked task page.</p>
 <p><strong>Install and hardware blockers:</strong> memory, offline media and login problems (<a href="tamlinux/install-blockers.html?level=1">Memory, offline media, and login blockers</a>), startup stalls with an internal drive error (<a href="tamlinux/storage-stall.html?level=1">Startup stalls with an internal drive error</a>), and graphics limits (<a href="tamlinux/graphics-blockers.html?level=1">Graphics and display blockers</a>). If you meet one, you have found a known blocker page — follow it, and report what it does not cover.</p>
 
 <h2>Two ways on from here</h2>

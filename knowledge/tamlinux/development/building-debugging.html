@@ -76,7 +76,7 @@ knowledge corpus 0.184.0 (dev d71c0bda9460)
 libtam 0.32.1
 Tamlinux cultivar Bear Swamp 0.8.9
 </pre>
-<p>Naming <code>PREFIX</code> makes the install noninteractive and installs the full layout: the command, its helper commands, the assembled Guide under <code>share/doc/tamlinux/knowledge</code>, the manual page, and Grow itself under <code>lib/tamlinux/grow</code>. Point <code>TAM_KNOWLEDGE_DIR</code> at the trial corpus and the trial command answers from the trial Guide — the <code>--version</code> line names both versions and the source revisions they were built from, so you can prove which pair you are running. Without the variable, an installed command reads its installed corpus, not your checkout.</p>
+<p>Naming <code>PREFIX</code> makes the install noninteractive and installs the full layout: the command, its helper commands, the assembled Guide under <code>share/doc/tamlinux/knowledge</code>, the manual page, and Grow itself under <code>lib/tamlinux/grow</code>. Point <code>TAM_KNOWLEDGE_DIR</code> at the trial corpus and the trial command answers from the trial Guide — the <code>--version</code> line names both versions and the source revisions they were built from, so you can prove which pair you are running. Do not leave the variable out: without it, any <code>tam</code> looks first for a corpus under <code>~/.local/share/doc/tamlinux/knowledge</code>, so on a machine that already has one your trial command answers from that older Guide rather than the trial corpus beside it.</p>
 <p>Now the two refusals. Ask for the forbidden prefix:</p>
 <pre class="session">
 $ make -C ~/Code/tamlinux/tam-bud install PREFIX=/usr/local
@@ -101,7 +101,7 @@ Commit or discard these changes first. Do not install another session's uncommit
 <dt><code>tam: refusing to install from a dirty tree: …</code></dt>
 <dd>The clean-tree target found uncommitted changes in the install sources. Commit your claimed paths first (or take the index-only commit the message prescribes), then install again. Never commit a neighbour&apos;s paths to clear the message.</dd>
 <dt>The trial <code>tam</code> reads the wrong Guide</dt>
-<dd>An installed command reads its installed corpus unless <code>TAM_KNOWLEDGE_DIR</code> overrides it. Set the variable to your trial prefix&apos;s knowledge directory, as above, and confirm with <code>--version</code>.</dd>
+<dd>A per-user corpus under <code>~/.local/share/doc/tamlinux/knowledge</code> is chosen ahead of the one installed beside a trial prefix, unless <code>TAM_KNOWLEDGE_DIR</code> overrides it. Set the variable to your trial prefix&apos;s knowledge directory, as above, and confirm with <code>--version</code>.</dd>
 <dt>A guided Grow install started instead of your trial</dt>
 <dd>Plain <code>make install</code> with neither <code>PREFIX</code> nor <code>DESTDIR</code> is the whole-system road. Stop it, and name a prefix explicitly for a per-user trial.</dd>
 </dl>
@@ -185,8 +185,8 @@ $ ls -l /tmp/tam-trial/build/tam
 <dd>Uncommitted changes in the install sources. If every named file is a regenerated index, take the prescribed index-refresh commit and retry; otherwise commit your own claimed paths — never a neighbour&apos;s — or discard. <code>DESTDIR</code> set bypasses the gate entirely (staging is not installing).</dd>
 <dt>A guided Grow interview starts when you wanted a trial</dt>
 <dd>Neither <code>PREFIX</code> nor <code>DESTDIR</code> was given, so <code>install</code> took the <code>grow-guide</code> road by design. Name <code>PREFIX</code> explicitly for a noninteractive trial.</dd>
-<dt>The trial command reads the packaged Guide (or the reverse)</dt>
-<dd>Installed <code>tam</code> reads its installed corpus; only <code>TAM_KNOWLEDGE_DIR</code> redirects it. Prove the pair with <code>--version</code>, which prints both source revisions — a mismatch there is the diagnosis, before any page behaviour is debated.</dd>
+<dt>The trial command reads another Guide</dt>
+<dd><code>tam</code> takes <code>TAM_KNOWLEDGE_DIR</code> first, then <code>TAM_DATADIR</code>, then a per-user corpus under <code>~/.local/share</code>, and only then the directory it was built to use. Prove the pair with <code>--version</code>, which prints both source revisions — a mismatch there is the diagnosis, before any page behaviour is debated.</dd>
 <dt><code>make corpus-check</code> passes but the installed Guide is stale</dt>
 <dd><code>corpus-check</code> validates the assembled build tree, not the installed tree. Reinstall (or use <code>install-corpus-dev</code> for a trial) and re-prove with <code>--version</code>; the index-lag follow-up commit applies after any corpus commit.</dd>
 <dt>A journal search finds nothing for your program</dt>
@@ -214,7 +214,8 @@ $ ls -l /tmp/tam-trial/build/tam
 
 <h3>Sources</h3>
 <p>Owning sources at the commits named at the head of this section, cited where their claims are made above: tam-bud <code>Makefile</code> (<code>PREFIX_EXPLICIT</code> road choice, <code>_install-noninteractive</code> refusal, <code>check-clean-tree</code> gate and index-only branch, <code>INSTALL_FULL_LAYOUT</code>, <code>grow-*</code> targets, <code>help</code> text, <code>sanitize</code> target), <code>grow/main.lua</code> and <code>grow/lua/tam_grow/*.lua</code> (the Grow engine and its verbs), <code>tools/dev.lua</code> (preflight and collect steps, via dry run), <code>src/version.h</code> and <code>VERSION</code> (0.96.1). Measurements on bosgame-tamlinux, 2026-12-21: scratch-prefix install timing and sizes, <code>wc -l src/*.c</code>, installed page count, journal lines. Background: <a href="tamlinux/development/tam.html">The tam Command: Architecture, Coding, and Lifecycle</a>, <a href="tamlinux/development/contributing.html">Contributing to Tamlinux</a> and <a href="tamlinux/development/tam-pane.html">tam-pane: compositor architecture</a>.</p>
-<p><strong>Open problems.</strong> The practical frontier is unification: the per-checkout prefix road and the Grow road assemble the same files through different paths, so a trial can pass while a delivery assembly still differs — recording only clean-tree Grow builds is the current answer, not a merged mechanism. One disagreement is named rather than fixed here: <code>--version</code> stamps the command with an older release revision (<code>51ec932</code> at measurement) than the checkout HEAD (<code>cb85561</code>), because the stamp is computed at configure time; the page therefore quotes <code>--version</code> output verbatim and never treats the stamp as HEAD.</p>
+<p><strong>Open problems.</strong> The practical frontier is unification: the per-checkout prefix road and the Grow road assemble the same files through different paths, so a trial can pass while a delivery assembly still differs — recording only clean-tree Grow builds is the current answer, not a merged mechanism.</p>
+<p>The revision <code>--version</code> prints for the command (<code>51ec932</code> at measurement) is not the checkout HEAD (<code>cb85561</code>). It names the last commit that touched the command&rsquo;s own sources (<code>TAM_BUILD_ID</code> in the <code>Makefile</code>), so a commit to pages or plans does not move it.</p>
 </section>
 
 <h2>Where next</h2>

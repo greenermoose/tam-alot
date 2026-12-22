@@ -1,0 +1,71 @@
+W89 NON-AUTHOR REVIEWS AND A LIVE-DESKTOP CORRECTION PASS
+
+Date: 2026-12-21
+AI harness: Claude Code
+AI model: claude-sonnet-5-6
+Machine: bosgame-tamlinux
+Commits: the commits adding this record
+Corpus: 0.185.2
+
+GUIDANCE
+
+  Fred: "Review the work muse has done in tam-alot. Clear any
+  reviews that you can: many milestones require a review by a
+  non-author. You should be able to do that. Ask me if you have
+  any questions. Fix any problems you find in the knowledge
+  corpus."
+
+DONE
+
+  Reviewed W76, W77, W79, W80, W81, W82, W83, W85, W86 and W87.
+  All pass with corrections; each record carries its reviewer
+  block. Fred's acceptance is still the gate for every one.
+
+  Then checked pages against the running desktop and corrected
+  what they taught that does not happen:
+
+  - Notifications and the on-screen display: nothing serves
+    either. The notifications page is rewritten to say so, and
+    the pages that promised pop-ups, history, silencing or
+    overlays follow it. Notification service: planned, 0.9.x.
+  - Shortcuts that are not bound: laptop screen and mirroring
+    chords, window split, pop-out, close-all, gaps, the
+    background chord, the bar chord, a touchpad key.
+  - tam-hyprland-* helpers, none of them installed: replaced by
+    the tam-monitor-* commands or by the compositor's own
+    bindings.
+  - Display mirroring: tam-pane has none. Its desktop "mirror"
+    mode is workspace selection.
+  - Moving a window to a workspace does not move the view.
+  - The touchpad switch fails (tam-hw-touchpad is missing).
+  - Bar widgets have no manifests.
+
+FOUND IN PROGRAMS, NOT FIXED (corpus work only)
+
+  - tam upgrade --check, plain text, prints "Selected stage:
+    unknown" even when a stage is recorded: it reads only
+    TAM_UPGRADE_STAGE. The --json form reads the receipt.
+  - tam-reminder runs a helper under ~/.local/share that does
+    not exist on this install.
+  - tam-toggle-input-device calls a missing helper and then
+    hyprctl.
+
+FAILED OR NOT DONE
+
+  - W76 and W80 reported that tam man ls fails. It did not
+    reproduce in an ordinary shell. The likely cause is the
+    author's sandbox; that was not tested.
+  - W78's review did not notice that no notification is ever
+    delivered. A review that only reruns what a page prints
+    misses what the page merely asserts.
+  - A first shortcut check looked only inside <code> and missed
+    most of the unbound chords.
+  - The pages were not read on a fresh install, and no chord was
+    pressed: bindings were compared with tam-menu-keybindings
+    --print and the shipped tam-pane.lua.
+
+VERIFIED
+
+  make lint, make corpus-check and make check in tam-alot, and
+  make corpus-check TAM_ALOT_SRC=../tam-alot and make
+  check-repo in tam-bud.

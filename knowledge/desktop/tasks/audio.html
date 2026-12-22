@@ -41,7 +41,7 @@
 <p><strong>Goal:</strong> you will be able to change the volume, mute it, switch to headphones or speakers, and mute the microphone.</p>
 <p><strong>Before you start:</strong> you need a graphical session and a sound device. The volume keys work even when another window has focus, unless that <a href="glossary/p/program.html">program</a> has captured the keys for itself.</p>
 <aside class="first-time">
-<p>Use the volume keys at the top of the keyboard. A small overlay shows the new level. Press the mute key to silence the output; press it again to restore the level. If you hear nothing, press <code>Shift</code> with the mute key to try the next output, such as headphones instead of speakers.</p>
+<p>Use the volume keys at the top of the keyboard. Nothing is drawn on screen for these keys yet, so check the level in the bar or the audio panel. Press the mute key to silence the output; press it again to restore the level. If you hear nothing, press <code>Shift</code> with the mute key to try the next output, such as headphones instead of speakers.</p>
 </aside>
 
 
@@ -75,11 +75,11 @@
 <h3>If it goes wrong</h3>
 <dl>
 <dt>No sound at all</dt>
-<dd>Press the mute key once and watch the overlay. Then press <code>Shift</code> with the mute key to check the output. Finally open the audio panel and confirm the intended device is selected.</dd>
+<dd>Press the mute key once and check the audio panel. Then press <code>Shift</code> with the mute key to check the output. Finally open the audio panel and confirm the intended device is selected.</dd>
 <dt>Sound comes from the wrong device</dt>
 <dd>Use <code>Shift</code> with the mute key to cycle outputs, or choose the device in the audio panel. Plugging in headphones normally switches to them.</dd>
 <dt>Other people cannot hear you</dt>
-<dd>Press the microphone-mute key and check the overlay. Then open the audio panel and confirm the intended microphone is the input.</dd>
+<dd>Press the microphone-mute key. Then open the audio panel, check that it is not muted, and confirm the intended microphone is the input.</dd>
 <dt>Sound stops working after a device change</dt>
 <dd>Run <code>tam-restart-audio</code> in a terminal. It restarts the sound service without rebooting.</dd>
 </dl>

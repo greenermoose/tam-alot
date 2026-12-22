@@ -154,7 +154,7 @@ $ ./hello
 <tr><td><code>wl_data_device_manager</code>, <code>zwp_primary_selection_device_manager_v1</code></td><td>at most 3; 1</td><td>Clipboard and primary selection</td></tr>
 <tr><td><code>zwp_text_input_manager_v3</code></td><td>1</td><td>Input methods in text fields</td></tr>
 </table>
-<p>Thirteen globals in all, bound in <code>on_global</code> (<code>src/wl/window.c</code>) at the lesser of the offered and supported versions. Widget constructors number 15: window, offscreen window, layer surface, box, label, button, separator, entry, text view, scroller, list, table, panes, canvas and dropdown. Signals number 7 (<code>ATOM_CLICKED</code> through <code>ATOM_SHORTCUTS_INHIBIT_CHANGED</code> in <code>atom/ui.h</code>); tooltips and confirmation dialogs are functions on an anchor, not constructors. Text fields hold plain UTF-8 up to 64 KiB.</p>
+<p>Thirteen globals in all, bound in <code>on_global</code> (<code>src/wl/window.c</code>) at the lesser of the offered and supported versions. Seventeen functions create widgets: window, offscreen window, layer surface, layer popup, box, label, button, separator, entry, text view, scroller, list, table, table cell, panes, canvas and dropdown. Signals number 7 (<code>ATOM_CLICKED</code> through <code>ATOM_SHORTCUTS_INHIBIT_CHANGED</code> in <code>atom/ui.h</code>); tooltips and confirmation dialogs are functions on an anchor, not constructors. Text fields hold plain UTF-8 up to 64 KiB.</p>
 
 <h3>How it works</h3>
 <p><strong>Startup and loop.</strong> <code>atom_init()</code> loads the theme and creates the loop on first use; the Wayland connection is made lazily on the first window. <code>atom_run()</code> iterates until <code>atom_quit(code)</code> or the last display window closes (unless <code>atom_keep_running_set</code>), then returns that code. An idle iteration blocks in <code>poll()</code> with no timeout — there is no busy-wait anywhere in the stack.</p>
@@ -165,7 +165,7 @@ $ ./hello
 <p><strong>Input.</strong> Tab and Shift+Tab move focus in creation order; arrows move focus when the focused widget leaves them unused; Space or Enter press a focused button. Window keys (<code>atom_win_key</code>) run before the focused widget wherever focus is; scope keys run inside a subtree first, nearest scope wins. Key state comes from compiled-in layouts, so names resolve without xkbcommon.</p>
 
 <h3>Quantities</h3>
-<p>Predicted from the tree, then measured: 12,267 lines of layer implementation (ui 6,375; wl 3,069; font 1,539; keys 488; draw 460; theme 336 — the loop layer is now a header over libtam, so the older per-layer counts in <code>arch/layers.md</code> no longer sum), 1,721 lines of public headers (<code>ui.h</code> alone 441), 15 widget constructors, 7 signals, 13 bound globals, a 512-entry theme ceiling, and a 64 KiB cap per text field. Measured 2026-12-21 on bosgame-tamlinux, tam-atom 0.6.4 (<code>2fa2412</code>):</p>
+<p>Predicted from the tree, then measured: 12,267 lines of layer implementation (ui 6,375; wl 3,069; font 1,539; keys 488; draw 460; theme 336 — the loop layer is now a header over libtam, so the older per-layer counts in <code>arch/layers.md</code> no longer sum), 1,721 lines of public headers (<code>ui.h</code> alone 441), 17 widget-creating functions, 7 signals, 13 bound globals, a 512-entry theme ceiling, and a 64 KiB cap per text field. Measured 2026-12-21 on bosgame-tamlinux, tam-atom 0.6.4 (<code>2fa2412</code>):</p>
 <pre class="session">
 $ atom-demo --version
 atom-demo 0.6.4

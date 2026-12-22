@@ -50,7 +50,7 @@
   cwd="/home/alex"
   lesson="plain"
   goal="Read a layout file">
-  <tam-cmd match="cat ~/.config/tamlinux/shell/layout.json" goal="true" hint="Look at position, the three sections, and one widget id in each.">
+  <tam-cmd match="cat ~/.config/tamlinux/shell/layout.json" goal="true" hint="Look at the center anchor, the sections, and the widget ids in each.">
     <out>{
   "centerAnchor": "fred.clock",
   "layout": {
@@ -104,7 +104,7 @@ registry: left off the bar: fred.clock: manifest.json is missing
 registry: left off the bar: fred.keyboard: manifest.json is missing
 registry: left off the bar: fred.monitor: manifest.json is missing
 </pre>
-<p>That empty result is the honest state of play, measured 2026-12-21 on bosgame-tamlinux: the registry can validate manifest plugins, but the shipped <code>fred.*</code> directories are helper dirs for native widgets, and no shipped plugin carries a manifest. Validating your example proves the claim slip is well formed; it does not put a widget in the bar. The expert section traces who, if anyone, reads these records in a live session.</p>
+<p>That empty result is the honest state of play, measured 2026-12-21 on bosgame-tamlinux: the registry can validate manifest plugins, but the shipped <code>fred.*</code> directories are helper dirs for native widgets, and no shipped plugin carries a manifest. Validating your example proves the manifest is well formed; it does not put a widget in the bar. The expert section traces who, if anyone, reads these records in a live session.</p>
 <h3>What just happened</h3>
 <p><code>validate</code> checked one directory: manifest present and not a symlink, <code>schemaVersion</code> 1, a dotted-or-plain id with no slash, the <code>bar-widget</code> kind listed, and an entry point that exists and resolves inside the plugin root. <code>entries</code> repeats that per directory, additionally requires the manifest id to equal the directory name, maps each survivor id to its entry file, and reports each failure without stopping. Both commands are the registry module run as a program; the same checks are available to a host that dofiles it.</p>
 <h3>Try it</h3>
@@ -123,7 +123,7 @@ registry: left off the bar: fred.monitor: manifest.json is missing
 <p>Decide your answer before you reveal it.</p>
 <details class="q">
 <summary><i>Your manifest validates cleanly. Why is your widget still not in the bar?</i></summary>
-<p>Validation only checks the claim slip. At the pinned tam-twig commit nothing in the session path loads registry entries — the shipped widgets are native C, and the only caller of the entries scan is the host test suite.</p>
+<p>Validation only checks the manifest and its entry file. At the pinned tam-twig commit nothing in the session path loads registry entries — the shipped widgets are native C, and the only caller of the entries scan is the host test suite.</p>
 </details>
 <details class="q">
 <summary><i><code>entries</code> over your scratch dir exits 0 although fred.broken is broken. Is the scan lying?</i></summary>
@@ -157,7 +157,7 @@ registry: left off the bar: fred.monitor: manifest.json is missing
 <tr><td><code>schemaVersion</code></td><td>Must be <code>1</code>.</td></tr>
 <tr><td><code>id</code></td><td>Non-empty string, no <code>/</code>, not <code>.</code> or <code>..</code>; unique across a scan; under <code>entries</code> it must equal the directory name.</td></tr>
 <tr><td><code>kinds</code></td><td>Array that must include <code>bar-widget</code>.</td></tr>
-<tr><td><code>entryPoints.barWidget</code></td><td>Relative path to an existing regular file that resolves inside the plugin root (symlink escape refused); the file may not be a symlink itself at the manifest path.</td></tr>
+<tr><td><code>entryPoints.barWidget</code></td><td>Relative path to an existing regular file that resolves inside the plugin root (symlink escape refused). <code>manifest.json</code> itself may not be a symlink.</td></tr>
 <tr><td>Load record</td><td><code>{id, root, entry}</code> with absolute resolved paths — what <code>validate</code> prints.</td></tr>
 </table>
 <p>Per-widget settings live in <code>settings.json</code> beside the layout: <code>{"version": 1, "entries": {"&lt;id&gt;": {"id": "&lt;id&gt;", …}}}</code>. The C widgets read and write their own entries there (the clock&apos;s <code>clock_save_settings</code> writes atomically at mode <code>0600</code>); the Lua <code>settings_store.lua</code> validates the same document shape — known ids only, scalar values, strings at most 512 bytes (<code>MAX_STRING</code>) — borrowing its JSON helpers from the registry module.</p>

@@ -56,16 +56,17 @@
 <table>
 <tr><th>Command</th><th>What it does</th></tr>
 <tr><td><code>tam-shell clipboard toggle</code></td><td>Open or close the clipboard history</td></tr>
-<tr><td><code>tam-notification-send "Headline" "Description"</code></td><td>Show a desktop notification</td></tr>
-<tr><td><code>tam-notification-send "Headline" "Description" --exec program arg</code></td><td>Show a notification that runs a program when clicked</td></tr>
-<tr><td><code>tam-toggle-notification-silencing</code></td><td>Silence notifications, or turn them back on</td></tr>
+<tr><td><code>tam-notification-send "Headline" "Description"</code></td><td>Send a desktop notification (fails today: nothing receives it)</td></tr>
+<tr><td><code>tam-notification-send "Headline" "Description" --exec program arg</code></td><td>Send a notification that would run a program when clicked (fails today)</td></tr>
+<tr><td><code>tam-toggle-notification-silencing</code></td><td>Silence notifications, or turn them back on (fails today)</td></tr>
 </table>
+<p>Tamlinux does not show notifications yet; see <a href="desktop/tasks/notifications.html">Reading and dismissing notifications</a>.</p>
 <p><code>tam-shell clipboard</code> also accepts <code>summon</code>, <code>hide</code>, <code>clear</code> and <code>status</code>. For <code>tam-notification-send</code>, <code>--exec</code> comes last and takes the command as separate words (not one quoted string).</p>
 <tam-sandbox title="Try it: tam-notification-send &quot;Tea is ready&quot; &quot;Take the ket"
   prompt="alex@tamlinux:~ $ " cwd="/home/alex" lesson="plain"
   goal="Read the sample and identify the command effect">
-<tam-cmd match="tam-notification-send &quot;Tea is ready&quot; &quot;Take the kettle off the heat&quot;"></tam-cmd>
-<tam-cmd match="tam-notification-send &quot;Guide&quot; &quot;Click to open&quot; --exec tam show desktop/tasks/notifications" goal="true"></tam-cmd>
+<tam-cmd match="tam-notification-send &quot;Tea is ready&quot; &quot;Take the kettle off the heat&quot;"><out>Call failed: The name is not activatable</out></tam-cmd>
+<tam-cmd match="tam-notification-send &quot;Guide&quot; &quot;Click to open&quot; --exec tam show desktop/tasks/notifications" goal="true"><out>Call failed: The name is not activatable</out></tam-cmd>
   <tam-init>Try: tam-notification-send "Tea is ready" "Take the kettle off the heat"</tam-init>
   <tam-hint after="1">Read the command after the prompt; do not type the prompt.</tam-hint>
   <tam-hint after="2">The sandbox uses sample data and cannot change the host.</tam-hint>
@@ -161,11 +162,14 @@ terminal font: 9 pt</out>
 <tr><td><code>tam-toggle-input-device touchpad on</code></td><td>Enable the touchpad</td></tr>
 <tr><td><code>tam-toggle-input-device touchscreen off</code></td><td>Disable a touchscreen</td></tr>
 </table>
+<p>All four forms fail today, because the helpers that name the device are missing.</p>
 <tam-sandbox title="Try it: tam-toggle-input-device touchpad off"
   prompt="alex@tamlinux:~ $ " cwd="/home/alex" lesson="plain"
   goal="Read the sample and identify the command effect">
-<tam-cmd match="tam-toggle-input-device touchpad off"></tam-cmd>
-<tam-cmd match="tam-toggle-input-device touchpad on" goal="true"></tam-cmd>
+<tam-cmd match="tam-toggle-input-device touchpad off"><out>/usr/bin/tamlinux/tam-toggle-input-device: line 55: tam-hw-touchpad: command not found
+No touchpad device found</out></tam-cmd>
+<tam-cmd match="tam-toggle-input-device touchpad on" goal="true"><out>/usr/bin/tamlinux/tam-toggle-input-device: line 55: tam-hw-touchpad: command not found
+No touchpad device found</out></tam-cmd>
   <tam-init>Try: tam-toggle-input-device touchpad off</tam-init>
   <tam-hint after="1">Read the command after the prompt; do not type the prompt.</tam-hint>
   <tam-hint after="2">The sandbox uses sample data and cannot change the host.</tam-hint>

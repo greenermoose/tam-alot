@@ -67,7 +67,7 @@ LuaJIT 2.1.1795877850 -- Copyright (C) 2005-2026 Mike Pall. https://luajit.org/
 $ tam-moon -v
 tam-moon 0.8.0  Lua 5.5.1  Copyright (C) 1994-2026 Lua.org, PUC-Rio
 </pre>
-<p>Four names, but really three families: stock Lua 5.5 (also the default <code>lua</code>), stock Lua 5.4, LuaJIT 2.1, and tam-moon, Tamlinux&apos;s Lua 5.5.1 build. Which one a tool uses is chosen by the caller, never by the module — the same source should run under the chosen runners.</p>
+<p>Four names, but really three families: Lua 5.5 (stock, which is the default <code>lua</code>, and tam-moon, Tamlinux&apos;s own Lua 5.5.1 build), stock Lua 5.4, and LuaJIT 2.1. Which one a tool uses is chosen by the caller, never by the module — the same source should run under the chosen runners.</p>
 <p>Now write two small files in a directory of your own. First the module, at <code>lua/tam_twig/tags.lua</code>:</p>
 <pre class="code">
 local M = {}
@@ -123,7 +123,7 @@ ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad
 <p>Decide your answer before you reveal it.</p>
 <details class="q">
 <summary><i>Your entry point sets package.path after the first require, and the module is still not found. Why did the order matter?</i></summary>
-<p>require searches package.path at the moment it runs, and caches failures not at all: a later assignment cannot help a search already done. Set the path in the entry point, before any project import.</p>
+<p>require searches package.path at the moment it runs. A failed search raises an error there and then, so an assignment further down is never reached, or comes too late for that call. Set the path in the entry point, before any project import.</p>
 </details>
 <details class="q">
 <summary><i>The same show-tag.lua printed Tag 2 under Lua 5.5, Lua 5.4 and tam-moon. What made that possible?</i></summary>

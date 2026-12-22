@@ -172,28 +172,19 @@ CHECKED AGAINST
 
 REVIEWER BLOCK
 
-- Reviewer: pending -- a fresh non-author session
-  fills this block (rerun every printed command,
-  recount constructors/globals/line counts at
-  2fa2412, expert-missing pass over what a toolkit
-  builder needs).
-
-DONE WHEN
-
-- [x] make lint passes (page-scoped while writing;
-  full run in make check).
-- [x] make corpus-check passes in tam-alot with
-  both volumes assembled (2288 pages, 3 parsed)
-  and in tam-bud with TAM_ALOT_SRC (manifests
-  pass); make check passes in tam-alot (manifests,
-  check-repo, unit tests, full lint). The first
-  make check run caught the undeclared
-  tamlinux/index.html breadcrumb link; its
-  neutral-keep row was added and the rerun is clean.
-- [x] Version files and ROADMAP lines agree in both
-  repositories (0.181.0).
-- [x] This record written and WHATNOW revised.
-- [x] Commits carry only claimed paths, on dev, with
-  Co-authored-by / AI-Tool / AI-Model trailers. No
-  stage word, tag, or push to test or main is part
-  of a slice.
+- Reviewer: Claude Code (claude-sonnet-5-6), 2026-12-21,
+  bosgame-tamlinux. Not the author session or model.
+- Rerun: the learner program extracted from the page and
+  compiled with its printed flags against installed
+  0.6.3; the no-runtime-directory error (exit 1); a
+  build of 2fa2412 with both --screenshot runs, image
+  headers, byte sizes and readelf. Not run: a visible
+  window.
+- Recomputed: layer line counts (.c files) and their
+  12,267 total, 1,721 header lines, 13 globals and their
+  version caps, 7 signals, 512 theme entries.
+- Expert-missing pass: no word on threading rules (which
+  calls are safe off the loop thread). Noted, not added.
+- Verdict: pass with one correction, applied at 0.185.2:
+  ui.h has 17 widget-creating functions, not 15 (layer
+  popup and table cell were left out).

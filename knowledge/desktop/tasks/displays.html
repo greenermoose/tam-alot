@@ -5,7 +5,7 @@
 <meta name="kind" content="how-to">
 <meta name="skills" content="devices.novice, desktop.novice">
 <meta name="topic" content="displays">
-<meta name="summary" content="Change brightness and text size, arrange monitors, and turn the laptop screen off or mirror it">
+<meta name="summary" content="Change brightness and text size, arrange monitors, and turn the laptop screen off">
 <meta name="keywords" content="display, monitor, screen, brightness, text size, scaling, resolution, mirror, laptop screen, external monitor">
 <meta name="level" content="novice, learner, expert">
 <meta name="track" content="desktop">
@@ -16,7 +16,7 @@
 <nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="desktop/index.html">Desktop and applications</a> / <a href="desktop/tasks/index.html">Everyday desktop tasks</a> / Arranging your screens and changing brightness</p></nav>
 
 
-<p>Adjust display brightness and text scaling, mirror displays, and arrange multiple monitors safely.</p>
+<p>Adjust display brightness and text scaling and arrange multiple monitors safely.</p>
 
 <section data-level="novice">
 <h2>Managing brightness, text size, and monitors</h2>
@@ -24,7 +24,7 @@
 <h3>Why it matters</h3>
 <p>A screen that is too bright is tiring, and tiny text is hard to read. A second monitor also needs to be arranged so the pointer moves between screens in the direction you expect.</p>
 <h3>How to think about it</h3>
-<p>Think of multiple monitors as side-by-side desks in one office. You can either spread different papers across both desks (extended display) or put an identical copy of the same view on both (mirrored display).</p>
+<p>Think of multiple monitors as side-by-side desks in one office. You can either spread different papers across both desks (extended display) or put an identical copy of the same view on both (mirrored display). Tamlinux extends the desktop; it does not offer mirroring yet.</p>
 <h3>New words</h3>
 <dl>
 <dt><a href="glossary/r/resolution.html">Resolution</a></dt>
@@ -32,7 +32,7 @@
 <dt><a href="glossary/s/scaling.html">Scaling</a></dt>
 <dd>Making everything on screen larger without lowering the resolution.</dd>
 <dt><a href="glossary/d/display-mirroring.html">Mirror</a></dt>
-<dd>Show the same picture on two screens.</dd>
+<dd>Show the same picture on two screens. Not available on Tamlinux yet.</dd>
 </dl>
 </section>
 
@@ -41,11 +41,11 @@
 <p><strong>Goal:</strong> you will be able to dim or brighten the screen, make text easier to read, and choose what a second monitor shows.</p>
 <p><strong>Before you start:</strong> you need a graphical session. Brightness keys usually control the built-in laptop screen. External monitors may respond only if they support a control standard called <a href="glossary/d/ddc.html">DDC</a>.</p>
 <aside class="first-time">
-<p>Press the brightness-down key a few times. An overlay shows the level falling. If the screen is still too bright, open the display panel with <code>Meta + Ctrl + D</code> and use the brightness control for the monitor you are looking at. For larger text everywhere, run <code>tam-display-text-size 14</code> in a terminal.</p>
+<p>Press the brightness-down key a few times. The screen dims; nothing else is drawn on screen yet. If the screen is still too bright, open the display panel with <code>Meta + Ctrl + D</code> and use the brightness control for the monitor you are looking at. For larger text everywhere, run <code>tam-display-text-size 14</code> in a terminal.</p>
 </aside>
 
 <ol>
-<li>Press the brightness-down key. The overlay shows the new level.</li>
+<li>Press the brightness-down key and watch the screen dim.</li>
 <li>Press <code>Shift</code> with the brightness-down key to go straight to the minimum, or <code>Shift</code> with brightness-up for the maximum.</li>
 <li>Open a terminal with <code>Meta + Return</code> and run <code>tam-display-text-size</code> to see the current text size.</li>
 <li>Run <code>tam-display-text-size 14</code> to make the shell and terminal text larger.</li>
@@ -112,8 +112,7 @@ terminal font: 9 pt</out>
 <tr><td><code>Alt</code> + Brightness up or down</td><td>Change brightness one percent at a time</td></tr>
 <tr><td><code>Shift</code> + Brightness up or down</td><td>Go to maximum or minimum brightness</td></tr>
 <tr><td><code>Meta + Ctrl + D</code></td><td>Open the display panel</td></tr>
-<tr><td><code>Meta + Ctrl + Delete</code></td><td>Turn the laptop screen on or off</td></tr>
-<tr><td><code>Meta + Shift + Delete</code></td><td>Mirror the laptop screen on another display</td></tr>
+<tr><td><code>tam-monitor-internal off</code>, <code>on</code> or <code>toggle</code></td><td>Turn a laptop&rsquo;s built-in screen off or on; no shortcut is bound</td></tr>
 <tr><td><code>tam-display-text-size</code></td><td>Show the current text size</td></tr>
 <tr><td><code>tam-display-text-size 14</code></td><td>Set text size from 9 to 20</td></tr>
 <tr><td><code>tam-display-text-size reset</code></td><td>Return to the default size</td></tr>

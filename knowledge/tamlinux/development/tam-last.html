@@ -73,7 +73,7 @@ fr
 <pre class="session">
 $ tam-last -e htop
 </pre>
-<p>You should now see htop filling the window. Quit it (or press Ctrl+C at a shell prompt) and the window closes; tam-last exits with the program&apos;s own exit status. The <code>--keys</code> trace shows every key press on its way through, in a bar at the bottom of the window and on standard error:</p>
+<p>You should now see htop filling the window. Press <code>q</code> to quit it and the window closes; tam-last exits with the program&apos;s own exit status. The <code>--keys</code> trace shows every key press on its way through, in a bar at the bottom of the window and on standard error:</p>
 <pre class="session">
 $ tam-last --keys -e sh
 </pre>
@@ -94,14 +94,14 @@ $ tam-last --keys -e sh
 <dd>Closing a tam-last window hangs up on the program behind the pty: it dies from <code>SIGHUP</code>, and 129 is the shell&apos;s record of that death (128 + 1), not a tam-last error.</dd>
 </dl>
 <aside class="tamlinux">
-<p>tam-last is Tamlinux&apos;s own terminal in C17, depending only on the C library and libtam beneath it, in place of the borrowed foot terminal it replaces.</p>
+<p>tam-last is Tamlinux&apos;s own terminal in C17, depending only on the C library and libtam beneath it, in place of the borrowed foot terminal.</p>
 </aside>
 <section class="quiz">
 <h3>Check yourself</h3>
 <p>Decide your answer before you reveal it.</p>
 <details class="q">
 <summary><i>The shell says <code>stty size</code> changed after you resized the window, but you never pressed a key. What told the shell?</i></summary>
-<p>tam-last wrote the new size to the pty master with <code>TIOCSWINSZ</code>; the kernel then sent <code>SIGWINCH</code> to the foreground program group, and <code>stty</code> read the size cmdline-fashion from that same setting. No key travel was involved.</p>
+<p>tam-last wrote the new size to the pty master with <code>TIOCSWINSZ</code>; the kernel then sent <code>SIGWINCH</code> to the foreground program group, and <code>stty</code> read the size from that same setting. No key travel was involved.</p>
 </details>
 <details class="q">
 <summary><i>Ctrl+C produced a beep-or-nothing in one program and a <code>^C</code> echo in another. Did tam-last encode them differently?</i></summary>
@@ -220,7 +220,7 @@ $ sh tests/headless.sh build/tam-last ../tam-pane/build/tam-pane
 <dt>Blurry text on a scaled output</dt>
 <dd>Sharp fractional drawing needs both <code>wp_viewporter</code> and <code>wp_fractional_scale_manager_v1</code>; without them tam-last draws at scale 1 and the compositor stretches it. Toplevels still work — separate the two capabilities before filing a bug.</dd>
 <dt>A program&apos;s clipboard read or notification does nothing</dt>
-<dd>Both are policy-gated, not broken: OSC 52 reads need <code>--osc52 read</code> or <code>both</code> (default is write-only), and notifications need <code>--notify yes</code> when the window is focused (default <code>unfocused</code>).</dd>
+<dd>Both are policy-gated, not broken: OSC 52 reads need <code>--osc52 read</code> or <code>both</code> (default is write-only), and notifications need <code>--notify yes</code> when the window is focused (default <code>unfocused</code>). On current Tamlinux no notification is shown whatever the policy, because nothing serves desktop notifications yet: see <a href="desktop/tasks/notifications.html">Reading and dismissing notifications</a>.</dd>
 <dt><code>$TERM</code> is <code>xterm-256color</code>, not <code>tam-last</code></dt>
 <dd>The tam-last terminfo entry is not installed where the program looks. Install tam-last completely, or set <code>--term tam-last</code> knowing programs that look the entry up will then fail to find it.</dd>
 </dl>

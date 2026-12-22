@@ -76,7 +76,7 @@ terminal font: 9 pt</out>
 <ol>
 <li><a href="desktop/tasks/screenshots.html?level=1">Taking a screenshot or recording the screen</a> &mdash; capture a region, copy text from it, or record a short clip.</li>
 <li><a href="desktop/tasks/clipboard.html?level=1">Finding something you copied earlier</a> &mdash; copy, paste, and recover an earlier item.</li>
-<li><a href="desktop/tasks/notifications.html?level=1">Reading and dismissing notifications</a> &mdash; dismiss a pop-up, open history, and silence alerts.</li>
+<li><a href="desktop/tasks/notifications.html?level=1">Reading and dismissing notifications</a> &mdash; learn why no pop-ups appear yet, and what to watch instead.</li>
 </ol>
 <section class="quiz">
 <h3><a href="glossary/c/checkpoint.html">Checkpoint</a></h3>
@@ -86,8 +86,8 @@ terminal font: 9 pt</out>
 <p>No. The clipboard holds a temporary selection until it is replaced or cleared. Save important text in a real file.</p>
 <p><strong>Expected sandbox state:</strong> No sandbox in this stage; no simulated files or output are expected.</p></details>
 <details class="q">
-<summary><i>If notifications are silenced, can you still read an earlier message?</i></summary>
-<p>Yes. Silencing stops new pop-ups; the message is still recorded in history, which <code>Meta + Shift + H</code> opens.</p>
+<summary><i>A long download finishes while you are away. Will a notification tell you?</i></summary>
+<p>No. Tamlinux does not show notifications yet and keeps no history of them. Check the program that did the work.</p>
 <p><strong>Expected sandbox state:</strong> No sandbox in this stage; no simulated files or output are expected.</p></details>
 </section>
 
@@ -111,7 +111,7 @@ terminal font: 9 pt</out>
 
 <h2>Stage 3: Screens and their hardware</h2>
 <ol>
-<li><a href="desktop/tasks/displays.html?level=1">Arranging your screens and changing brightness</a> &mdash; brightness, text size, monitor arrangement and mirroring.</li>
+<li><a href="desktop/tasks/displays.html?level=1">Arranging your screens and changing brightness</a> &mdash; brightness, text size and monitor arrangement.</li>
 <li><a href="desktop/displays.html?level=1">Displays and Monitors</a> &mdash; how panels, scaling and multi-head layouts work underneath.</li>
 </ol>
 <section class="quiz">
@@ -191,7 +191,7 @@ terminal font: 9 pt</out></tam-cmd>
 
 <h3>Mechanism: where the state lives</h3>
 <p>The values these checks print are not arguments in a file you edit. They are live session state: the default audio sink in PipeWire, the radio block in the kernel, the gamma ramp in the compositor, a state file for Stay Awake, three settings files driven in lockstep for text size. That is why step 3 works — the read-only check asks the same owner the control just changed, so agreement between the two readings is evidence the change landed, and disagreement localises the fault to the owner that did not move.</p>
-<p>Four helpers act without reporting back, and the pattern has to compensate. The Stay Awake toggle (<code>Meta + Ctrl + I</code>) is silent, so <code>tam-toggle-idle status</code> is the only confirmation. <code>tam-bluetooth-device</code> discards its pairing and connection output, so a failed pair looks exactly like a successful one until you check the panel or <code>bluetoothctl devices</code>. Brightness steps take a non-blocking lock: a second step while one is still running exits 0 and does nothing, so a press that seems ignored has not failed — read the level, then press again. The touchpad toggle has no state query at all: it switches by whether its disabled-name state file exists, and its enable path does not check the compositor call, so the on-screen display is the only report.</p>
+<p>Four helpers act without reporting back, and the pattern has to compensate. The Stay Awake toggle (<code>Meta + Ctrl + I</code>) is silent, so <code>tam-toggle-idle status</code> is the only confirmation. <code>tam-bluetooth-device</code> discards its pairing and connection output, so a failed pair looks exactly like a successful one until you check the panel or <code>bluetoothctl devices</code>. Brightness steps take a non-blocking lock: a second step while one is still running exits 0 and does nothing, so a press that seems ignored has not failed — read the level, then press again. The touchpad toggle does not work at present: the helper that names the device is missing, so it stops with <code>No touchpad device found</code> and changes nothing.</p>
 
 <h3>Quantities worth knowing</h3>
 <ul>
@@ -212,9 +212,9 @@ terminal font: 9 pt</out></tam-cmd>
 <tr><td><code>tam-brightness-display</code> prints nothing</td><td>The display backend cannot answer — an external monitor over DDC that does not reply, for example</td><td>Exit status 1 with no output means exactly that; the level is unchanged. See <a href="desktop/tasks/displays.html">Arranging your screens and changing brightness</a></td></tr>
 <tr><td>Volume keys move a level, but sound still comes from the wrong place</td><td>The resolved sink is a tuning filter chain with nothing downstream, so steps land on the filter instead of the physical output</td><td><code>tam-audio-output-sink</code> prints the sink actually used; switch away from the tuning sink with <code>tam-audio-output-switch</code>. See <a href="desktop/tasks/audio.html">Changing the volume and choosing speakers or headphones</a></td></tr>
 <tr><td>Pairing appeared to succeed, but the device never connects</td><td><code>tam-bluetooth-device</code> discards pairing output, so an out-of-range failure is silent</td><td><code>tam-bluetooth-power is-on; echo exit=$?</code> separates radio-off (exit 1) from device-level failure; then check <code>bluetoothctl devices</code>. See <a href="desktop/tasks/bluetooth.html">Connecting Bluetooth headphones or a mouse</a></td></tr>
-<tr><td>Silencing notifications errors instead of toggling</td><td>The command contract exists, but the dock route it calls is not provided yet — planned work, not a setting you missed</td><td><code>tam-toggle-notification-silencing</code> expects <code>on</code> or <code>off</code> back from the shell; anything else is an error. See <a href="desktop/tasks/notifications.html">Reading and dismissing notifications</a> and the Session control cluster in <a href="desktop/commands.html">Desktop commands</a></td></tr>
+<tr><td>No pop-up appears, and silencing notifications errors</td><td>No notification service runs yet; it is planned work, not a setting you missed</td><td><code>tam-notification-send</code> and <code>tam-toggle-notification-silencing</code> both exit with an error. See <a href="desktop/tasks/notifications.html">Reading and dismissing notifications</a> and the Session control cluster in <a href="desktop/commands.html">Desktop commands</a></td></tr>
 <tr><td>A screenshot or recording produced nothing</td><td>The region picker was cancelled, which exits without copying or saving anything; a recording helper also refuses to start while another capture holds its lock</td><td><code>tam-capture-screenrecording --status</code> prints nothing and exits 1 when it owns no running recorder. See <a href="desktop/tasks/screenshots.html">Taking a screenshot or recording the screen</a></td></tr>
-<tr><td>The touchpad toggle does not survive, or nothing happens</td><td>The toggle remembers a disabled device in a state file under a retired compositor's path, and on the current compositor nothing reads that file back</td><td>There is no read-only state query; treat the on-screen display as the only report and see the Input devices cluster in <a href="desktop/commands.html">Desktop commands</a></td></tr>
+<tr><td>The touchpad toggle says <code>No touchpad device found</code></td><td>Its helper <code>tam-hw-touchpad</code> is missing, and the command still speaks to the retired compositor</td><td>Nothing to change on your side; see the Input devices cluster in <a href="desktop/commands.html">Desktop commands</a></td></tr>
 </table>
 
 <h3>Advanced usage: the four readings as a script</h3>
@@ -224,13 +224,13 @@ terminal font: 9 pt</out></tam-cmd>
 <section class="quiz">
 <details class="q"><summary><i>Why does re-reading with the same check prove more than watching the panel change?</i></summary><p>The check asks the owner of the state (PipeWire, the kernel radio block, the compositor, the settings files) rather than the surface that sent the request, so agreement separates "the control responded" from "the state actually moved".</p><p><strong>Expected sandbox state:</strong> No sandbox in this expert section; no simulated files or output are expected.</p></details>
 <details class="q"><summary><i>A brightness key press seems ignored. Failed, or not?</i></summary><p>Not necessarily: overlapping steps are dropped silently with exit status 0 by the non-blocking lock. Read the level with <code>tam-brightness-display</code>; if it moved, the press landed, and if not, press again.</p><p><strong>Expected sandbox state:</strong> No sandbox in this expert section; no simulated files or output are expected.</p></details>
-<details class="q"><summary><i>Which everyday actions hide their outcome, and what compensates for each?</i></summary><p>Stay Awake (silent toggle — compensate with <code>tam-toggle-idle status</code>), Bluetooth pairing (<code>tam-bluetooth-device</code> discards output — compensate with the panel or <code>bluetoothctl devices</code>), a brightness step taken while another is still running (dropped silently with exit status 0 — compensate by reading the level), and the touchpad toggle (no state query — the on-screen display is the only report).</p><p><strong>Expected sandbox state:</strong> No sandbox in this expert section; no simulated files or output are expected.</p></details>
+<details class="q"><summary><i>Which everyday actions hide their outcome, and what compensates for each?</i></summary><p>Stay Awake (silent toggle — compensate with <code>tam-toggle-idle status</code>), Bluetooth pairing (<code>tam-bluetooth-device</code> discards output — compensate with the panel or <code>bluetoothctl devices</code>), a brightness step taken while another is still running (dropped silently with exit status 0 — compensate by reading the level), and the touchpad toggle (which fails at present; read its error message).</p><p><strong>Expected sandbox state:</strong> No sandbox in this expert section; no simulated files or output are expected.</p></details>
 </section>
 
 <h2>Sources, open problems and further reading</h2>
 <p>Helper mechanisms, quantities, and failure behaviour are documented cluster by cluster in <a href="desktop/commands.html">Desktop commands</a>, from the owning sources in <code>tam-stem/src/commands/</code> (<code>tam-audio-output-volume</code>, <code>tam-audio-output-sink</code>, <code>tam-audio-output-switch</code>, <code>tam-bluetooth-power</code>, <code>tam-bluetooth-device</code>, <code>tam-brightness-display</code>, <code>tam-display-text-size</code>, <code>tam-toggle-idle</code>, <code>tam-toggle-input-device</code>, <code>tam-toggle-notification-silencing</code>) and <code>tam-twig/src/commands/</code> (<code>tam-capture-screenshot</code>, <code>tam-capture-screenrecording</code>, <code>tam-shell</code>, <code>tam-system-lock</code>, <code>tam-toggle-nightlight</code>). Default shortcuts are from <code>src/desktop/session/tam-pane.lua</code> in tam-twig at commit <code>844b0d2</code>, as checked on the <a href="desktop/navigation/hotkeys.html">keybindings and configuration reference</a>.</p>
 <h3>Open problems and the practical frontier</h3>
-<p>No open problem hides in the pattern itself. The practical frontier is the two helpers without a read-only form: notification silencing, whose dock delivery is planned, and the touchpad toggle, whose persisted state nothing reads back on the current compositor. When either lands, its row in the hub table gains a check and the pattern covers all nine tasks.</p>
+<p>No open problem hides in the pattern itself. The practical frontier is the two helpers without a read-only form: notification silencing, whose dock delivery is planned, and the touchpad toggle, which cannot reach a device on the current compositor. When either lands, its row in the hub table gains a check and the pattern covers all nine tasks.</p>
 <h3>Improve it</h3>
 <p>If a task page gains a read-only check this section does not name, add it to the hub table and to the pattern's step 1 examples in the same change; the map is only useful while every row's check can actually be run.</p>
 </section>

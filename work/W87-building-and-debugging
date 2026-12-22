@@ -42,8 +42,25 @@ Slice header (docs/corpus-slice-brief.md):
   commit time (0.184.0 when planned).
 
 Author checks: filled at landing below.
-Reviewer block: none. This slice lands authored, awaiting
-non-author review and Fred acceptance, following W81-W86.
+REVIEWER BLOCK
+
+- Reviewer: Claude Code (claude-sonnet-5-6), 2026-12-21,
+  bosgame-tamlinux. Not the author session or model.
+- Rerun: a scratch-prefix install (24.5 s, 13.08 s
+  assembly), the /usr/local refusal, make dev DRY_RUN=1,
+  wc -l, and --version with and without
+  TAM_KNOWLEDGE_DIR. Not run: sanitize, install-corpus
+  on a dirty tree.
+- Recomputed: 27,833 lines, 15 Grow modules.
+- Sources checked: tam-bud Makefile (road choice,
+  TAM_BUILD_ID, DATADIR), src/corpus.c.
+- Expert-missing pass: nothing further.
+- Verdict: pass with corrections, applied at 0.185.2.
+  (1) "An installed command reads its installed corpus"
+  is false: a corpus under ~/.local/share wins over the
+  trial prefix's own, as measured. (2) The open problem
+  blamed configure time for the revision stamp; it is the
+  last commit touching the command sources.
 
 Checked against: tam-bud cb85561 (Makefile, grow/), measured
 commands recorded above. Stage records: fred-tamlinux-status

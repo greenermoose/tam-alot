@@ -185,29 +185,21 @@ CHECKED AGAINST
 
 REVIEWER BLOCK
 
-- Reviewer: pending -- a fresh non-author session
-  fills this block (rerun every printed command,
-  recount the 40 classified globals, verify each
-  advertised version at its creation site,
-  expert-missing pass over what a builder needs).
-
-DONE WHEN
-
-- [x] make lint passes (page-scoped while writing;
-  full run in make check).
-- [x] make corpus-check passes in tam-alot with
-  both volumes assembled (2287 pages, 2 parsed)
-  and in tam-bud with TAM_ALOT_SRC (2287 pages,
-  manifests pass). The first make check run
-  caught the undeclared tamlinux/index.html
-  breadcrumb link; its neutral-keep row was
-  added and the rerun is clean.
-- [x] make check passes in tam-alot (manifests,
-  check-repo, unit tests).
-- [x] Version files and ROADMAP lines agree in both
-  repositories (0.180.0).
-- [x] This record written and WHATNOW revised.
-- [x] Commits carry only claimed paths, on dev, with
-  Co-authored-by / AI-Tool / AI-Model trailers. No
-  stage word, tag, or push to test or main is part
-  of a slice.
+- Reviewer: Claude Code (claude-sonnet-5-6), 2026-12-21,
+  bosgame-tamlinux. Not the author session or model.
+- Rerun: tam-pane --version, msg version, monitors, tags,
+  lock_state, chord, freeze, and readelf -d, outside the
+  sandbox. Not run: subscribe (its four event names were
+  checked in src/lua_events.c).
+- Recomputed: 21 unprivileged and 19 privileged globals;
+  advertised versions at their creation sites; line and
+  buffer caps, swapchain, backend, tag, parked-monitor,
+  event queue, cascade and Lua memory limits.
+- Sources checked: src/server.c, security_policy.c,
+  ipc.c, main.c, the headers; src/ and include/ are
+  unchanged since b2214e4.
+- Expert-missing pass: nothing on X11 clients (whether
+  there is any XWayland) or on the renderer. Noted, not
+  added.
+- Verdict: pass with one correction, applied at 0.185.2:
+  the read-only msg verbs omitted chord.

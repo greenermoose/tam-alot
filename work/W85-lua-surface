@@ -150,30 +150,22 @@ AUTHOR CHECKS
 
 REVIEWER BLOCK
 
-- Reviewer: pending -- a fresh non-author session
-  fills this block (rerun every printed command,
-  recompute the 2,560-line total and the 64 MiB
-  arithmetic, recount safe libraries and tp fields in
-  src/lua.c/lua_bindings.c/lua_events.c/lua_rules.c at
-  708de55, recheck bit/ffi carriage per runner,
-  expert-missing pass over what a Tamlinux Lua builder
-  needs).
-
-DONE WHEN
-
-- [x] make lint passes (page-scoped while writing; full
-  run in make check).
-- [x] make corpus-check passes in tam-alot with both
-  volumes assembled; make check passes in tam-alot
-  (check-repo, unit tests, full lint, cross-volume
-  manifests, keybinding reference).
-- [x] Version files and ROADMAP lines agree in both
-  repositories (0.183.0).
-- [x] This record written and WHATNOW revised.
-- [x] Commits carry only claimed paths, on dev, with
-  Co-authored-by / AI-Tool / AI-Model trailers. No
-  stage word, tag, or push to test or main is part of
-  a slice.
+- Reviewer: Claude Code (claude-sonnet-5-6), 2026-12-21,
+  bosgame-tamlinux. Not the author session or model.
+- Rerun: the two files extracted from the page under lua,
+  lua5.4 and tam-moon; the relative-root refusal; all four
+  -v lines; bit and ffi under each runner; the sha256 and
+  json one-liners; the -E example; wc -l.
+- Recomputed: the 2,560-line total, the digest, the
+  64 MiB arithmetic and every tam-pane budget and cap
+  from include/tam-pane/lua.h.
+- Sources checked: tam-pane lua.c and lua.h, the tp
+  table names, the shipped defaults' vconsole read.
+- Expert-missing pass: coroutines and error tracebacks
+  inside hooks are not discussed. Noted, not added.
+- Verdict: pass with corrections, applied at 0.185.2:
+  "three families" listed four, and one quiz answer was
+  garbled.
 
 Checked against: tam-pane 708de55, libtam 5f2fcec,
 tam-moon 0.8.0, stock Lua 5.5.1 / 5.4.9 and LuaJIT

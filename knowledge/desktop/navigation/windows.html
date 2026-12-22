@@ -67,7 +67,7 @@
 </ol>
 
 <h3>Try it</h3>
-<p>Open two empty terminals. Use Meta + arrows to move focus, then Meta + Shift + a workspace number to move one window and follow it. Return both to your starting workspace before closing the practice windows.</p>
+<p>Open two empty terminals. Use Meta + arrows to move focus, then Meta + Shift + a workspace number to send one window to that workspace (your view stays where you are). Return it to your starting workspace before closing the practice windows.</p>
 
 <h3>If it goes wrong</h3>
 <dl>
@@ -78,7 +78,7 @@
 </dl>
 
 <aside class="tamlinux">
-<p>Helpers such as <code>tam-hyprland-window-pop</code>, <code>tam-hyprland-window-width</code>, and <code>tam-hyprland-workspace-layout-toggle</code> implement extra layout chords from <code>tiling.lua</code>.</p>
+<p>These window actions are built into the compositor; no helper script runs them.</p>
 </aside>
 
 <section class="quiz">
@@ -86,7 +86,7 @@
 <details class="q"><summary><i>Which chord toggles floating versus tiling on the focused window?</i></summary>
 <p>Meta + T.</p></details>
 <details class="q"><summary><i>Does Meta + Q close every window?</i></summary>
-<p>No—only the focused window. Ctrl + Alt + Delete runs <code>tam-hyprland-window-close-all</code> for a full close.</p></details>
+<p>No—only the focused window. No shortcut closes them all.</p></details>
 </section>
 </section>
 
@@ -98,18 +98,20 @@
 <tr><th>Chord (packaged)</th><th>Action</th></tr>
 <tr><td>Meta + Q / Meta + Backspace</td><td>Close focused window</td></tr>
 <tr><td>Meta + T</td><td>Toggle float</td></tr>
-<tr><td>Meta + J</td><td>Toggle split</td></tr>
-<tr><td>Meta + L</td><td><code>tam-hyprland-workspace-layout-toggle</code></td></tr>
-<tr><td>Meta + O</td><td><code>tam-hyprland-window-pop</code></td></tr>
-<tr><td>Meta + Ctrl + F</td><td><code>tam-hyprland-window-tiled-fullscreen-toggle</code></td></tr>
-<tr><td>Ctrl + Alt + Delete</td><td><code>tam-hyprland-window-close-all</code></td></tr>
+<tr><td>Meta + Shift + F</td><td>Full screen</td></tr>
+<tr><td>Meta + L</td><td>Cycle the workspace layout</td></tr>
+<tr><td>Meta + S</td><td>Show or hide the scratchpad</td></tr>
+<tr><td>Ctrl + Shift + S</td><td>Move window to the scratchpad</td></tr>
+<tr><td>Meta + arrow</td><td>Focus in that direction</td></tr>
+<tr><td>Meta + Shift + arrow</td><td>Swap windows in that direction</td></tr>
+<tr><td>Meta + comma, period, semicolon, apostrophe</td><td>Resize left, right, up, down; add Shift for a little, Ctrl for a lot</td></tr>
 </table>
 
 <h3>How it works</h3>
-<p><a href="glossary/t/tam-pane.html">tam-pane</a> applies layout and focus. Packaged chords in <code>tiling.lua</code> call compositor dispatchers or small <code>tam-hyprland-*</code> helpers for behaviors that need a script. Monitor and clamshell helpers (<code>tam-hyprland-monitor-*</code>) belong with display setup; see <a href="desktop/tasks/displays.html">Displays</a>.</p>
+<p><a href="glossary/t/tam-pane.html">tam-pane</a> applies layout and focus. The shipped bindings live in the session&rsquo;s <code>tam-pane.lua</code>, where each chord calls a compositor dispatcher directly. The layouts it cycles through are dwindle, master, scroller and monocle. Monitor helpers (<code>tam-monitor-*</code>) belong with display setup; see <a href="desktop/tasks/displays.html">Displays</a>.</p>
 
 <h3>Advanced usage</h3>
-<p>Silent workspace moves use Ctrl + Alt + workspace number (<code>follow = false</code>). Appearance toggles for gaps and transparency live on Meta + U family chords in <code>utilities.lua</code>.</p>
+<p>Meta + Shift + number and Ctrl + Alt + number do the same thing: the focused window moves to that workspace and your view does not follow. No shortcut toggles gaps or transparency.</p>
 
 <h3>Edge cases</h3>
 <ul>
@@ -119,8 +121,8 @@
 
 <section class="quiz">
 <h3>Check yourself</h3>
-<details class="q open"><summary><i>Why do some layout chords call <code>tam-hyprland-*</code> instead of a raw dispatcher?</i></summary>
-<p>Those actions need extra logic beyond a single compositor dispatch (for example pop-out pin behavior or tiled fullscreen toggles), so a small helper owns the steps.</p></details>
+<details class="q open"><summary><i>You press Meta + Shift + 3 and the window disappears. Where is it, and where are you?</i></summary>
+<p>The window is on workspace 3; you are still on the workspace you were viewing. Press Meta + 3 to follow it.</p></details>
 </section>
 </section>
 

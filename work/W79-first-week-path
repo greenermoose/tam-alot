@@ -137,25 +137,20 @@ CHECKED AGAINST
 
 REVIEWER BLOCK
 
-- Reviewer: pending -- a fresh non-author
-  session fills this block (rerun every link,
-  check stage fit and levels, expert-missing
-  pass over what a first-week reader needs).
-
-DONE WHEN
-
-- [x] make lint passes in tam-alot (full run).
-- [x] make corpus-check passes in tam-alot
-  with both volumes assembled (2285 pages;
-  first run caught stage 6 at six page steps,
-  restructured above and rerun clean).
-- [x] make check passes in tam-alot (manifests,
-  check-repo, unit tests); tam-bud make
-  corpus-check with TAM_ALOT_SRC passes.
-- [x] Version files and ROADMAP lines agree
-  in both repositories (0.178.0).
-- [x] This record written and WHATNOW revised.
-- [x] Commits carry only claimed paths, on
-  dev, with Co-authored-by / AI-Tool /
-  AI-Model trailers. No stage word, tag, or
-  push to test or main is part of a slice.
+- Reviewer: Claude Code (claude-sonnet-5-6), 2026-12-21,
+  bosgame-tamlinux. Not the author session or model.
+- Rerun: every linked page's existence, title and level
+  metadata; make corpus-check; the Left Arrow claim
+  against paths/first-steps.html.
+- Sources checked: tam-twig tam-shell (which services
+  tam-dock lacks), tam-twig plans/P07, tam-pane.lua
+  binds, and a live tam-notification-send.
+- Expert-missing pass: not applicable to a novice path.
+  A first-week reader would miss that no notification is
+  ever shown; now stated.
+- Verdict: pass with corrections, applied at 0.185.2.
+  (1) Stage 6 sent a novice to diagnose-from-principles,
+  an expert-only page whose prerequisites are three other
+  paths; it now links the messages page. (2) The limit
+  said only silencing fails. No notification is delivered
+  at all.

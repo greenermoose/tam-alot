@@ -193,29 +193,22 @@ AUTHOR CHECKS
 
 REVIEWER BLOCK
 
-- Reviewer: pending -- a fresh non-author session
-  fills this block (rerun every printed command,
-  recount the 15 ids and 20,185 widget lines at
-  tam-twig 844b0d2, recheck the plugin_entries caller
-  grep and the shipped-tree entries scan, expert-
-  missing pass over what a Tamlinux widget builder
-  needs).
-
-DONE WHEN
-
-- [x] make lint passes (page-scoped while writing;
-  full run clean).
-- [x] make corpus-check passes in tam-alot with both
-  volumes assembled (2291 pages rendered); make check
-  passes in tam-alot (check-repo, unit tests, full
-  lint, cross-volume manifests, keybinding reference).
-- [x] Version files and ROADMAP lines agree in both
-  repositories (0.184.0).
-- [x] This record written and WHATNOW revised.
-- [x] Commits carry only claimed paths, on dev, with
-  Co-authored-by / AI-Tool / AI-Model trailers. No
-  stage word, tag, or push to test or main is part of
-  a slice.
+- Reviewer: Claude Code (claude-sonnet-5-6), 2026-12-21,
+  bosgame-tamlinux. Not the author session or model.
+- Rerun: the validate and entries commands on a fresh
+  example and broken twin (in a scratch directory), both
+  shipped-tree scans, the listings and id counts.
+- Recomputed: 15 *-widget.c files, 20,185 lines, 15
+  default ids; no caller of plugin_entries outside
+  registry.lua and tests/test_host.lua.
+- Sources checked: tam-twig main.c (pin_info), the
+  registry; src/, data/ and Makefile unchanged since
+  844b0d2.
+- Expert-missing pass: nothing further.
+- Verdict: pass with wording corrections, applied at
+  0.185.2: a sandbox hint named a field the sample does
+  not have, "claim slip" was unexplained, and one table
+  cell was garbled.
 
 Checked against: tam-twig 844b0d2 (0.4.32; cited files
 unchanged at HEAD 7710714 by diff), installed tree

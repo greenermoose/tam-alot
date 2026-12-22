@@ -3,7 +3,7 @@ WHATNOW
 What tam-alot is doing and what comes next. Read this first;
 revise it at the end of every session (work/README-work).
 
-Updated: 2026-12-21, with W88
+Updated: 2026-12-21, with W89
 
 STATE
 
@@ -590,33 +590,25 @@ W83 (0.182.0) took PH08's third slice (P10,
   PH08's remaining items are the Lua surface,
   the plugin API, and building/debugging.
 
+  W89 (0.185.2) gave W76, W77, W79-W83 and W85-W87 their
+  non-author reviews (all pass with corrections), then
+  corrected pages against the running desktop:
+  notifications and the on-screen display do not work,
+  and several shortcuts and tam-hyprland-* commands the
+  pages taught do not exist.
+
 NEXT
 
-  1. PH07 (P09) is fully authored (W73-W80); what
-     remains is non-author review and Fred
-     acceptance of W76 (tam
-     command family reference, 0.175.0), W77
-     (upgrade and rollback, 0.176.0), W79
-     (first-week path, 0.178.0) and W80
-     (troubleshooting keyed to messages, 0.179.0),
-     Fred acceptance of W78 (everyday workflows,
-     0.177.0, reviewed at 0.177.1), Fred acceptance of
-     W75 (reviewed at 0.185.1, W88), and the P09
-     acceptance walkthrough on a real install.
-     Next phase in P07 order is PH08 (P10,
-     Tamlinux builder core); its first slice
-     (tam-pane architecture, W81, 0.180.0),
-     second slice (Ta toolkit, W82, 0.181.0)
-     and third slice (tam-last terminal, W83,
-     0.182.0), fourth slice (Lua scripting
-     surface, W85, 0.183.0) and fifth slice
-     (plugin API, W86, 0.184.0) are authored and
-     awaiting non-author review and Fred
-     acceptance. Its sixth and last slice
-     (building and debugging Tamlinux, W87, 0.185.0)
-     is now also authored and awaiting review and
-     acceptance; PH08 is fully authored and closes
-     only on Fred's acceptance.
+  1. PH07 (P09) and PH08 (P10) are fully authored and
+     reviewed. What remains is Fred's acceptance of each
+     slice not yet accepted, and the P09 acceptance
+     walkthrough on a real install.
+  -  Program faults met in W89, for their owning repos:
+     tam upgrade --check prints an unknown stage;
+     tam-reminder's helper path is missing;
+     tam-toggle-input-device calls a missing helper and
+     hyprctl. When notifications (tam-twig P07) or these
+     land, update the pages that say they fail.
   2. P24's two open points are deferred by Fred to when
      their work starts: help-link spelling with PH22
      stage 1 (after PH07), tester questions with the
@@ -630,6 +622,10 @@ WAITING FOR FRED
 
 WATCH OUT
 
+
+  - Run a page's claim on the live desktop, not only its
+    printed commands, and check shortcuts written as plain
+    text as well as inside <code> (W89).
   - Corpus authors: read AGENTS.md first. Hrefs are
     root-relative, pages and glossary terms are split
     across tam-bud and tam-alot, and the version series

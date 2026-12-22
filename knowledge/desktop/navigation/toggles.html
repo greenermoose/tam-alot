@@ -5,7 +5,7 @@
 <meta name="kind" content="tutorial">
 <meta name="skills" content="desktop.novice, desktop.learner">
 <meta name="topic" content="toggles">
-<meta name="summary" content="Idle, night light, notifications, and related Tamlinux toggles">
+<meta name="summary" content="Idle, night light, and related Tamlinux toggles">
 <meta name="keywords" content="toggle, idle, nightlight, notifications, silence">
 <meta name="level" content="novice, learner, expert">
 <meta name="track" content="desktop">
@@ -17,12 +17,12 @@
 <nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="desktop/index.html">Desktop and applications</a> / <a href="desktop/navigation/index.html">The Tamlinux Desktop</a> / Desktop toggles</p></nav>
 
 
-<p>This page explains on/off switches for idle behaviour, night light, notification silencing, and related helpers.</p>
+<p>This page explains on/off switches for idle behaviour, night light, and related helpers. Silencing notifications does not work yet: see <a href="desktop/tasks/notifications.html">Notifications</a>.</p>
 <section data-level="novice">
 <h2>What is a toggle?</h2>
-<p>A toggle is an on/off switch for a desktop behavior—such as keeping the screen awake during a presentation, warming display colors at night, or silencing pop-up notifications—without digging through a large settings <a href="glossary/p/program.html">program</a>.</p>
+<p>A toggle is an on/off switch for a desktop behavior—such as keeping the screen awake during a presentation, or warming display colors at night—without digging through a large settings <a href="glossary/p/program.html">program</a>.</p>
 <h3>Why it matters</h3>
-<p>Quick toggles prevent the machine from sleeping mid-task or interrupting you with alerts while you focus.</p>
+<p>Quick toggles prevent the machine from sleeping mid-task or keeping the colors cold late at night.</p>
 <h3>How to think about it</h3>
 <p>Think of toggles like wall switches in a room: flipping one turns a single behavior on or off immediately, and flipping it again puts it back the way it was.</p>
 <h3>New words</h3>
@@ -48,7 +48,7 @@
   prompt="alex@tamlinux:~ $ " cwd="/home/alex" lesson="plain"
   goal="Predict the effect of a toggle key">
   <tam-cmd match="tam-menu-keybindings" goal="true">
-    <out>Sample: Meta + U toggles gaps; repeat to restore the previous state</out>
+    <out>Sample: Meta + Ctrl + J toggles the night light; repeat to restore the previous state</out>
   </tam-cmd>
   <tam-init>Try: tam-menu-keybindings</tam-init>
   <tam-hint after="1">A toggle changes state each time it is pressed.</tam-hint>
@@ -82,16 +82,10 @@
 <tr><td><code>tam-toggle-enabled</code></td><td>Predicate testing if a named toggle flag is active</td></tr>
 <tr><td><code>tam-toggle-idle</code></td><td>Idle / stay-awake behaviour</td></tr>
 <tr><td><code>tam-toggle-nightlight</code></td><td>Night light</td></tr>
-<tr><td><code>tam-toggle-notification-silencing</code></td><td>Quiet notifications</td></tr>
+<tr><td><code>tam-toggle-notification-silencing</code></td><td>Meant to quiet notifications; fails until the service exists</td></tr>
 <tr><td><code>tam-toggle-input-device</code></td><td><a href="glossary/t/touchpad.html">Touchpad</a> and related devices</td></tr>
 <tr><td><code>tam-toggle-crash-capture</code></td><td>Crash capture helper</td></tr>
 <tr><td><code>tam-toggle-hybrid-gpu</code></td><td>Hybrid <a href="glossary/g/gpu.html">GPU</a> mode</td></tr>
-<tr><td><code>tam-hyprland-toggle</code></td><td>Compositor feature toggles</td></tr>
-<tr><td><code>tam-hyprland-toggle-enabled</code></td><td>Predicate testing if a compositor toggle is enabled</td></tr>
-<tr><td><code>tam-hyprland-toggle-disabled</code></td><td>Predicate testing if a compositor toggle is disabled</td></tr>
-<tr><td><code>tam-hyprland-window-gaps-toggle</code></td><td>Window gaps</td></tr>
-<tr><td><code>tam-hyprland-window-transparency-toggle</code></td><td>Window transparency</td></tr>
-<tr><td><code>tam-hyprland-window-single-square-aspect-toggle</code></td><td>Square aspect helper</td></tr>
 </table>
 <p>Window layout toggles also appear under
 <a href="desktop/navigation/windows.html">Windows and layouts</a>.</p>
