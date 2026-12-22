@@ -3,7 +3,7 @@ WHATNOW
 What tam-alot is doing and what comes next. Read this first;
 revise it at the end of every session (work/README-work).
 
-Updated: 2026-12-21, with W79
+Updated: 2026-12-21, with W80
 
 STATE
 
@@ -438,22 +438,32 @@ STATE
   0 broken links), standalone Volume 1 check passes
   (2219 pages).
 
+  W80 (0.179.0) authored PH07's eighth and last
+  slice (troubleshooting keyed to messages): new
+  Volume 0 tamlinux/troubleshooting.html ladder
+  quoting exact tam check, tam man and tam-pane
+  messages with causes, separating checks and
+  owning-page fixes; Grow and upgrade messages by
+  link. Awaiting non-author review and Fred
+  acceptance; PH07 closes only on Fred's
+  acceptance, and its real-install acceptance
+  walkthrough is still to run.
+
 NEXT
 
-  1. PH07 (P09) next and last item in order
-     (troubleshooting keyed to messages),
-     briefed on docs/corpus-slice-brief.md;
-     claim tam-bud too for pages that live
-     there. W75 (keybindings and configuration
-     reference, 0.174.0), W76 (tam command
-     family reference, 0.175.0), and W77
-     (upgrade and rollback, 0.176.0) are authored
-     and await non-author review and Fred
-     acceptance; W78 (everyday workflows, 0.177.0,
-     reviewed pass with corrections at 0.177.1)
-     and W79 (first-week path, 0.178.0) await
-     Fred acceptance, W79 also non-author
-     review; none blocks the next item.
+  1. PH07 (P09) is fully authored (W73-W80); what
+     remains is non-author review and Fred
+     acceptance of W75 (keybindings and
+     configuration reference, 0.174.0), W76 (tam
+     command family reference, 0.175.0), W77
+     (upgrade and rollback, 0.176.0), W79
+     (first-week path, 0.178.0) and W80
+     (troubleshooting keyed to messages, 0.179.0),
+     Fred acceptance of W78 (everyday workflows,
+     0.177.0, reviewed at 0.177.1), and the P09
+     acceptance walkthrough on a real install.
+     Next phase in P07 order is PH08 (P10,
+     Tamlinux builder core), not started.
   2. P24's two open points are deferred by Fred to when
      their work starts: help-link spelling with PH22
      stage 1 (after PH07), tester questions with the

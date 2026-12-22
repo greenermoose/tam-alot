@@ -1,0 +1,164 @@
+W80 TROUBLESHOOTING KEYED TO MESSAGES (P09 / PH07 EIGHTH AND LAST SLICE)
+
+Date: 2026-12-21
+AI harness: Muse Code
+AI model: muse-ember-1.1
+Commits: the commits adding this record
+Continues: W79
+
+SLICE HEADER (docs/corpus-slice-brief.md)
+
+- Goal: a reader who meets a Tamlinux error or journal line can
+  search its exact words on one page and find the cause, the
+  read-only check that separates the causes, and the fix on its
+  owning page.
+- Plan item: plans/P09-tamlinux-user-core.md,
+  "Troubleshooting keyed to messages" (PH07 eighth
+  and last item, in P09 order; WHATNOW NEXT item 1
+  named it next). W75, W76, W77 and W79 non-author
+  reviews and Fred acceptance of W75-W79 are still
+  pending and do not block it (WHATNOW NEXT 1).
+- Claim: tam-bud scopes knowledge/tamlinux/
+  troubleshooting.html, knowledge/tamlinux/index.html,
+  knowledge/volume1-pages.tsv, knowledge/version,
+  ROADMAP.md; tam-alot scopes knowledge/volume0-pages.tsv
+  (no row needed: the new page is Volume 0 and its
+  Volume 1 links are declared in tam-bud's manifest),
+  VERSION, knowledge/version, ROADMAP.md, P09,
+  work/W80-troubleshooting-messages, work/WHATNOW.
+  New cross-volume links (all neutral-keep, rows in
+  tam-bud volume1-pages.tsv): troubleshooting.html ->
+  glossary/j/journal.html,
+  systems/maintenance/troubleshooting.html,
+  systems/maintenance/logs.html, systems/power.html.
+- Owning volumes: tamlinux/troubleshooting.html is new
+  in Volume 0 (tam-bud), with the tamlinux blocker
+  pages; checked before creating: no troubleshooting
+  page under tamlinux/ in either volume (the existing
+  systems/maintenance/troubleshooting.html in Volume 1
+  is the generic page and is linked, not duplicated).
+  Topic tamlinux-troubleshooting (topic
+  "troubleshooting" is taken by the Volume 1 page).
+- Pages: tam-bud knowledge/tamlinux/troubleshooting.html
+  (new ladder); hub row in tamlinux/index.html.
+- Templates: docs/templates/layered.html shape as a
+  ladder (novice find-by-message, learner separating
+  checks with sandbox/Try it/If it goes wrong/quiz,
+  expert produced-by table, failure catalog,
+  trade-offs, folded answers). Declared levels:
+  novice, learner, expert.
+- Sources: tam-pane at b2214e4 (src/server.c 250 ms
+  warning and startup failures, src/monitor.c parked
+  output line, src/ipc_proto.c msg connect refusal,
+  src/tam-pane-output.c five-second connect deadline);
+  tam command 0.96.0 measured readings below; Grow and
+  upgrade messages owned by the install (W73) and
+  upgrade (W77) pages and linked, not restated.
+- Links: root-relative, no leading slash, no ../, no
+  fragment to another page.
+- Terms: no new glossary page; journal links its
+  existing glossary entry.
+- Version: minor step 0.178.0 -> 0.179.0 (new page),
+  set by hand in both repositories in the same change.
+  Re-read at claim time: both heads at 0.178.0, no
+  W80 taken, page name unused.
+
+INVENTORY AND REJECTIONS
+
+Kept (11 message groups, all source-traceable):
+tam check unknown ID; graphics_card fail evidence;
+tam man miss against man -w; tam-pane parked-output
+journal line; one-pass >=250 ms warning; cannot
+connect to Wayland; cannot start the backend / cannot
+open a Wayland socket; tam-pane msg connect refusal;
+Grow post-install verification failed / unfinished
+source transaction present; Grow live-recovery root
+approval / graphical session guards; upgrade check
+failed (transport).
+
+Rejected: the journal line "Workaround: a recovery is
+already running; skipping this trigger", seen in the
+2026-12-21 journal but not found in tam-pane, tam-stem
+or tam-twig source at their current commits, so it
+cannot be traced to an owning file and stays out.
+Session locked/unlocked lines are kept out as normal
+information, not faults; the parked-output and
+one-pass entries already teach that reading.
+
+AUTHOR CHECKS
+
+- [x] Reference table (expert): every message with its
+  producing file and meaning.
+- [x] Mechanism: parked outputs (monitor.h/monitor.c),
+  event-loop pass timing (server.c, 250 ms), connect
+  deadline (tam-pane-output.c, 5 s), check evidence.
+- [x] Quantities: 250 ms threshold, 5 s deadline, 14
+  checks listed, 412 ms and 263 ms observed passes;
+  predicted from source, then measured in the journal.
+- [x] Trade-offs: exact-text search against symptom
+  reading; owning page against restating the fix.
+- [x] Failure catalog: wrong page, restricted-shell
+  readings, one line as verdict, retrying a refusal.
+- [x] Check yourself: learner quiz (2) and expert
+  quiz (2), folded answers with one line of reasoning.
+- [x] Close: sources at named commits in place, one
+  genuine open problem (tam man miss cause not
+  separated, as in W76).
+- [x] Every command run as printed 2026-12-21 on
+  bosgame-tamlinux: tam check bogus_id (refusal,
+  exit 1), tam check / --terse (14 checks),
+  tam check graphics_card (fail, device none, in a
+  shell with no /dev/dri -- stated as such on the
+  page), tam man ls (exit 1) against man -w ls
+  (resolves), tam-pane msg with a bad socket in a
+  restricted shell (connect refusal, exit 1),
+  journalctl -t tam-pane (parked-output line 18:31,
+  one-pass 412 ms at 18:03 and 263 ms at 18:31).
+- [x] Sandbox output labelled fixed teaching data;
+  the measured refusal is quoted, not invented.
+- [x] Northstar: title/keywords carry the message
+  words a reader copies; measured claims dated with
+  host and versions; warnings before guarded steps;
+  generic diagnosis linked, not restated.
+
+CHECKED AGAINST
+
+  tam-pane b2214e4: src/server.c (tp_server_dispatch
+  250 ms, cannot start the backend, cannot open a
+  Wayland socket), src/monitor.c (output removed
+  parked line), include/tam-pane/monitor.h (parked
+  monitors), src/ipc_proto.c (msg connect format),
+  src/tam-pane-output.c (cannot connect to Wayland,
+  5000 ms deadline, exit 1); tam command 0.96.0
+  (dev ab586e8) readings listed above; journalctl -t
+  tam-pane 2026-12-21; install page (W73, Grow
+  c259d25) and upgrade page (W77) catalogues for the
+  linked Grow/upgrade entries; help/tam.html (W76)
+  exit-code contract. No Wayland-socket command was
+  run against the live compositor from the sandbox;
+  the msg connect probe used a bad socket path.
+
+REVIEWER BLOCK
+
+- Reviewer: pending -- a fresh non-author session
+  fills this block (rerun every printed command,
+  recompute the 250 ms and 5 s quantities from
+  source, expert-missing pass over messages a
+  reader meets that this page lacks).
+
+DONE WHEN
+
+- [x] make lint passes (tam-bud lint-corpus on the
+  page; tam-alot make check runs full lint).
+- [x] make corpus-check passes in tam-alot with both
+  volumes assembled (2286 pages, zero coverage
+  warnings) and in tam-bud with TAM_ALOT_SRC.
+- [x] make check passes in tam-alot (manifests,
+  keybindings, check-repo, unit tests).
+- [x] Version files and ROADMAP lines agree in both
+  repositories (0.179.0).
+- [x] This record written and WHATNOW revised.
+- [x] Commits carry only claimed paths, on dev, with
+  Co-authored-by / AI-Tool / AI-Model trailers. No
+  stage word, tag, or push to test or main is part
+  of a slice.

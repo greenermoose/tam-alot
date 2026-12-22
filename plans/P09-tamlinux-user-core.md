@@ -1,6 +1,6 @@
 # P09 · PH07 Tamlinux user core
 
-**Status:** In progress. Install, deepened landed at corpus `0.172.0` (W73) and passed non-author review with corrections at `0.172.1`; subject to Fred's acceptance. Tags, workspaces and monitor sets authored at corpus `0.173.0` (W74) and accepted by Fred on 2026-12-21. Keybindings and configuration reference authored at corpus `0.174.0` (W75), awaiting non-author review and Fred acceptance. Tam command family reference authored at corpus `0.175.0` (W76), awaiting non-author review and Fred acceptance. Upgrade and rollback authored at corpus `0.176.0` (W77), awaiting non-author review and Fred acceptance. Everyday workflows authored at corpus `0.177.0` (W78) and reviewed pass with corrections at `0.177.1`; subject to Fred's acceptance. First-week path authored at corpus `0.178.0` (W79), awaiting non-author review and Fred acceptance. Remaining item below is not started.
+**Status:** In progress. Install, deepened landed at corpus `0.172.0` (W73) and passed non-author review with corrections at `0.172.1`; subject to Fred's acceptance. Tags, workspaces and monitor sets authored at corpus `0.173.0` (W74) and accepted by Fred on 2026-12-21. Keybindings and configuration reference authored at corpus `0.174.0` (W75), awaiting non-author review and Fred acceptance. Tam command family reference authored at corpus `0.175.0` (W76), awaiting non-author review and Fred acceptance. Upgrade and rollback authored at corpus `0.176.0` (W77), awaiting non-author review and Fred acceptance. Everyday workflows authored at corpus `0.177.0` (W78) and reviewed pass with corrections at `0.177.1`; subject to Fred's acceptance. First-week path authored at corpus `0.178.0` (W79), awaiting non-author review and Fred acceptance. Troubleshooting keyed to messages authored at corpus `0.179.0` (W80), awaiting non-author review and Fred acceptance. That was P09's last item; PH07 closes only on Fred's acceptance.
 
 ## Goal
 
@@ -94,6 +94,14 @@ Assigned at landing. Work items, each sourced from the owning repository:
   messages a Tamlinux reader actually meets (from `tam-pane`, install and
   `tam check`), a troubleshooting page that quotes the message, gives the
   cause and the fix, and is found by searching the message text.
+  **Authored at 0.179.0 (W80):** new Volume 0 `tamlinux/troubleshooting.html`
+  ladder (novice find-by-message, learner separating checks, expert
+  produced-by table, failure catalog, trade-offs, folded answers, measured
+  readings) covering `tam check` unknown-ID and `graphics_card` evidence,
+  the measured `tam man` miss against `man -w`, tam-pane parked-output and
+  250 ms one-pass journal lines, connect/backend/socket startup refusals,
+  and one-line Grow/upgrade entries linking their owning pages; hub row and
+  manifest rows in tam-bud.
 
 ## Acceptance
 
