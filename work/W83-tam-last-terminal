@@ -214,3 +214,8 @@ REVIEWER BLOCK
   (1) "Ctrl+C at a shell prompt closes the window" is
   false. (2) The notification policy did not say that
   nothing serves notifications. (3) Two garbled phrases.
+
+ACCEPTANCE
+
+  Fred accepted this slice on 2026-12-22, reading the 0.185.2
+  build in the reader.
