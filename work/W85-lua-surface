@@ -171,3 +171,8 @@ Checked against: tam-pane 708de55, libtam 5f2fcec,
 tam-moon 0.8.0, stock Lua 5.5.1 / 5.4.9 and LuaJIT
 2.1.1795877850 on bosgame-tamlinux, 2026-12-21; the
 Tamlinux Lua module standard read in full.
+
+ACCEPTANCE
+
+  Fred accepted this slice on 2026-12-22, reading the 0.185.2
+  build in the reader.
