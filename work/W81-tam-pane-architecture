@@ -203,3 +203,8 @@ REVIEWER BLOCK
   added.
 - Verdict: pass with one correction, applied at 0.185.2:
   the read-only msg verbs omitted chord.
+
+ACCEPTANCE
+
+  Fred accepted this slice on 2026-12-22, reading the 0.185.2
+  build in the reader.
