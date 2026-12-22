@@ -30,16 +30,32 @@ Assigned at landing. Work items:
   blocker filed in the owning repository or fixed.
 - `make lint` and `make corpus-check` pass.
 
-## Proposed keyboard lesson (Tamlinux P40)
+## Keyboard lesson
 
-Teach the chord composer, Compose characters and named text macros
-with one keyboard-only exercise. Insert a sample signature by held
-chord, sequential entry and search. Add abbreviation and cancellation
-examples when supported. Compare a native editor, a terminal prompt
-and an external engine. Explain clipboard effects and how to inspect
-a conflict. Check examples against the tested default catalog and the
-actual session map. Keep personal entries local to tam-keys. Publish
-only gestures that pass in the documented version.
+Publish only gestures that pass in the version the page names. Explain what
+replaces the clipboard and how to inspect a conflict.
+
+## Slices
+
+One prompt does one slice. Take the first `todo` slice whose needs are done.
+The [slice
+order](https://github.com/greenermoose/tamlinux/blob/dev/plans/P40-keyboard-actions.md#slice-order)
+covers the other repositories. If other work has taken a version, use the
+next free one and keep the KB number.
+
+### KB29 — Teach the keyboard lesson (set when it lands)
+
+- **Status:** todo
+- **Who:** agent
+- **Needs:** KB13, KB15, KB22, KT4
+- **Claim:** one page under knowledge/desktop/, its hub and manifests
+- **Do:** One keyboard-only exercise: reach a sample signature by held
+  chord, built chord, sequence, search and :sig, then cancel. Say what works
+  in an editor, at a prompt and with an external engine. Point to tam-keys
+  for personal entries.
+- **Check:** make lint, make corpus-check and make check.
+- **Done when:** Every gesture on the page passes in the version the page
+  names.
 
 ## Dependencies
 
