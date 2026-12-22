@@ -3,9 +3,13 @@ WHATNOW
 What tam-alot is doing and what comes next. Read this first;
 revise it at the end of every session (work/README-work).
 
-Updated: 2026-12-22, with W90
+Updated: 2026-12-22, with W91
 
 STATE
+
+  W91 (0.185.4) rewrote the notification claims for tam-dock
+  0.4.35, which now serves notifications and the on-screen
+  display. This replaces what W89 found about them.
 
   W90 (0.185.3) renamed LuaJIT to tam-moon in Lua file headers
   across five repositories and updated the Lua page.
@@ -602,10 +606,6 @@ W83 (0.182.0) took PH08's third slice (P10,
 
 NEXT
 
-  -  tam-twig 0.4.33-0.4.35 serve notifications and draw the
-     on-screen display. Check them on a running desktop, then update
-     the pages that say they fail.
-
   1. PH07 (P09): every slice is accepted. What remains is the
      first-week walkthrough on a real install (who runs it, and on
      which host, is open in P09).
@@ -694,6 +694,5 @@ WATCH OUT
     reason; check tam-work status before re-claiming.
   - make dev commits carry no AI trailers yet; add them
     only if the loop learns trailers (W32 finding).
-  - tam-shell currently reports notifications as not provided by
-    tam-dock (P07); keep notification-command prose honest about
-    command contract vs running service (W57).
+  - Notifications and the on-screen display need tam-dock 0.4.35,
+    which no Tamlinux version includes yet (W91).

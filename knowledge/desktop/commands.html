@@ -56,17 +56,17 @@
 <table>
 <tr><th>Command</th><th>What it does</th></tr>
 <tr><td><code>tam-shell clipboard toggle</code></td><td>Open or close the clipboard history</td></tr>
-<tr><td><code>tam-notification-send "Headline" "Description"</code></td><td>Send a desktop notification (fails today: nothing receives it)</td></tr>
-<tr><td><code>tam-notification-send "Headline" "Description" --exec program arg</code></td><td>Send a notification that would run a program when clicked (fails today)</td></tr>
-<tr><td><code>tam-toggle-notification-silencing</code></td><td>Silence notifications, or turn them back on (fails today)</td></tr>
+<tr><td><code>tam-notification-send "Headline" "Description"</code></td><td>Send a desktop notification</td></tr>
+<tr><td><code>tam-notification-send "Headline" "Description" --exec program arg</code></td><td>Send a notification that runs a program when clicked</td></tr>
+<tr><td><code>tam-toggle-notification-silencing</code></td><td>Silence notifications, or turn them back on</td></tr>
 </table>
-<p>Tamlinux does not show notifications yet; see <a href="desktop/tasks/notifications.html">Reading and dismissing notifications</a>.</p>
+<p>Notifications need <code>tam-dock</code> 0.4.35 or later; see <a href="desktop/tasks/notifications.html">Reading and dismissing notifications</a>.</p>
 <p><code>tam-shell clipboard</code> also accepts <code>summon</code>, <code>hide</code>, <code>clear</code> and <code>status</code>. For <code>tam-notification-send</code>, <code>--exec</code> comes last and takes the command as separate words (not one quoted string).</p>
 <tam-sandbox title="Try it: tam-notification-send &quot;Tea is ready&quot; &quot;Take the ket"
   prompt="alex@tamlinux:~ $ " cwd="/home/alex" lesson="plain"
   goal="Read the sample and identify the command effect">
-<tam-cmd match="tam-notification-send &quot;Tea is ready&quot; &quot;Take the kettle off the heat&quot;"><out>Call failed: The name is not activatable</out></tam-cmd>
-<tam-cmd match="tam-notification-send &quot;Guide&quot; &quot;Click to open&quot; --exec tam show desktop/tasks/notifications" goal="true"><out>Call failed: The name is not activatable</out></tam-cmd>
+<tam-cmd match="tam-notification-send &quot;Tea is ready&quot; &quot;Take the kettle off the heat&quot;"></tam-cmd>
+<tam-cmd match="tam-notification-send &quot;Guide&quot; &quot;Click to open&quot; --exec tam show desktop/tasks/notifications" goal="true"></tam-cmd>
   <tam-init>Try: tam-notification-send "Tea is ready" "Take the kettle off the heat"</tam-init>
   <tam-hint after="1">Read the command after the prompt; do not type the prompt.</tam-hint>
   <tam-hint after="2">The sandbox uses sample data and cannot change the host.</tam-hint>
@@ -253,8 +253,8 @@ closed 300</pre>
 <p>The idle <code>enabled</code> field means Stay Awake is enabled. Night-light temperature and clipboard status are reported by the running session services.</p>
 
 <h2>Edge cases and open questions</h2>
-<p><code>tam-notification-send</code> rejects unknown options, missing option values, invalid urgency/ids/timeouts, and a malformed <code>--exec</code> form; the body may begin with <code>-</code> when it is not a known option. <code>tam-toggle-notification-silencing</code> depends on <code>tam-shell notifications toggleDnd</code>; in the current tam-shell source that notifications route is reported as not provided by tam-dock yet (planned in tam-twig P07), so the command contract exists but delivery depends on the running dock service. <code>tam-system-lock</code> and <code>tam-toggle-nightlight</code> depend on a running <code>tam-pane</code> session. There is no separate <code>tam-restart-hyprsunset</code> command in current Tamlinux source; night light is controlled through <code>tam-toggle-nightlight</code> and <code>tam-pane</code> gamma.</p>
-<p><strong>Open questions.</strong> When P07 lands, should the notifications expert section name the dock-owned DND/history surface explicitly? Should clipboard status/count fields be documented as a stable interface once tam-dock exposes them?</p>
+<p><code>tam-notification-send</code> rejects unknown options, missing option values, invalid urgency/ids/timeouts, and a malformed <code>--exec</code> form; the body may begin with <code>-</code> when it is not a known option. <code>tam-toggle-notification-silencing</code> depends on <code>tam-shell notifications toggleDnd</code>; <code>tam-dock</code> 0.4.35 serves that route and receives the notifications; an older or stopped dock makes both commands fail. <code>tam-system-lock</code> and <code>tam-toggle-nightlight</code> depend on a running <code>tam-pane</code> session. There is no separate <code>tam-restart-hyprsunset</code> command in current Tamlinux source; night light is controlled through <code>tam-toggle-nightlight</code> and <code>tam-pane</code> gamma.</p>
+<p><strong>Open questions.</strong> Should clipboard status/count fields be documented as a stable interface once tam-dock exposes them?</p>
 <p><strong>Source:</strong> <code>tam-stem/src/commands/tam-notification-send/tam-notification-send</code>, <code>tam-stem/src/commands/tam-toggle-notification-silencing/tam-toggle-notification-silencing</code>, <code>tam-stem/src/commands/tam-toggle-idle/tam-toggle-idle</code>, <code>tam-twig/src/commands/tam-shell/tam-shell</code>, <code>tam-twig/src/commands/tam-system-lock/tam-system-lock</code>, <code>tam-twig/src/commands/tam-toggle-nightlight/tam-toggle-nightlight</code>.</p>
 
 <h2>Screenshots and recording: how the helpers work</h2>

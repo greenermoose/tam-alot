@@ -5,8 +5,8 @@
 <meta name="kind" content="how-to">
 <meta name="skills" content="desktop.novice, devices.novice, desktop.learner">
 <meta name="topic" content="notifications">
-<meta name="summary" content="Why no notification pop-ups appear on Tamlinux yet, how to check, and what to use meanwhile">
-<meta name="keywords" content="notification, pop-up, toast, alert, dismiss, do not disturb, silence, notification history, DND, silencing, history">
+<meta name="summary" content="Read and dismiss notification pop-ups, find old ones under the bell, and silence them with Do Not Disturb">
+<meta name="keywords" content="notification, pop-up, toast, alert, dismiss, do not disturb, silence, notification history, DND, silencing, history, bell">
 <meta name="level" content="novice, learner, expert">
 <meta name="track" content="desktop">
 <meta name="parent" content="desktop/tasks/index.html">
@@ -15,91 +15,100 @@
 <body>
 <nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="desktop/index.html">Desktop and applications</a> / <a href="desktop/tasks/index.html">Everyday desktop tasks</a> / Reading and dismissing notifications</p></nav>
 
-<p><strong>Tamlinux does not show desktop notifications yet.</strong> No pop-up appears, no history is kept, and there is nothing to silence or dismiss. The notification service is planned for the dock (the bar at the edge of the screen) in Tamlinux 0.9.x. This page says what that means for you today. Checked on 2026-12-21.</p>
+<p>Notifications appear as pop-ups at the top right of the screen, and the bell in the bar (the strip at the edge of the screen) keeps the recent ones. This needs version 0.4.35 or later of <code>tam-dock</code>, the program that draws the bar. To see yours, run <code>tam-dock --version</code>. With an older version no pop-up appears. Checked on 2026-12-22.</p>
 
 <section data-level="novice">
-<h2>What desktop notifications are, and what is missing</h2>
-<p>Notifications are brief pop-up banners that <a href="glossary/p/program.html">programs</a> send to say that something finished, a battery is low, or a message arrived. On Tamlinux today nothing receives them, so a program that sends one is not heard.</p>
-<h3>Why it matters</h3>
-<p>Do not wait for a pop-up to tell you something. A low battery, a finished download or a reminder can pass without any sign. Look at the bar, or at the program itself.</p>
-<h3>How to think about it</h3>
-<p>Think of a letter box that has not been fitted to the door yet. Letters are written and carried to the house, and there is nowhere to put them.</p>
+<h2>Reading and dismissing a pop-up</h2>
+<p>A notification is a brief pop-up that a <a href="glossary/p/program.html">program</a> sends to say that something finished, a battery is low, or a message arrived. It does not interrupt your typing.</p>
+<h3>What to do</h3>
+<ul>
+<li><strong>Read it.</strong> Most pop-ups leave by themselves after a few seconds. An urgent one stays until you close it.</li>
+<li><strong>Close it.</strong> Press the cross on the pop-up, or click it with the right mouse button.</li>
+<li><strong>Act on it.</strong> Click the pop-up or one of its buttons. If the sender attached an action, it runs.</li>
+<li><strong>Find one you missed.</strong> Click the bell in the bar. The number beside it counts the ones you have not seen.</li>
+<li><strong>Get some quiet.</strong> Open the bell and press <em>Silence</em>. Press <em>Allow</em> to turn pop-ups back on.</li>
+</ul>
 <h3>New words</h3>
 <dl>
 <dt><a href="glossary/n/notification.html">Notification</a></dt>
 <dd>A short message a program shows without taking over the screen.</dd>
-<dt>Notification service</dt>
-<dd>The running program that receives those messages and puts them on the screen.</dd>
+<dt>Do Not Disturb</dt>
+<dd>A setting that keeps ordinary pop-ups off the screen while still saving them under the bell.</dd>
 </dl>
 </section>
 
 <section data-level="learner">
-<h2>See for yourself that nothing receives a notification</h2>
-<p><strong>Goal:</strong> you will be able to tell whether a notification service is running, and choose another way to learn that a job finished.</p>
+<h2>Send one yourself</h2>
+<p><strong>Goal:</strong> you will be able to send a notification, so that a long job can tell you it has finished.</p>
 <h3>Try the idea in a sandbox</h3>
-<tam-sandbox title="Try it: Send a notification and read the answer"
+<tam-sandbox title="Try it: Send a notification"
   prompt="alex@tamlinux:~ $ " cwd="/home/alex" lesson="plain"
-  goal="Read what happens when no service receives a notification">
-  <tam-cmd match="tam-notification-send &quot;Tea is ready&quot; &quot;Take the kettle off the heat&quot;" goal="true">
-    <out>Call failed: The name is not activatable</out>
-  </tam-cmd>
-  <tam-init>Try: tam-notification-send "Tea is ready" "Take the kettle off the heat"</tam-init>
-  <tam-hint after="1">The message says that no program answers to the name notifications are sent to.</tam-hint>
-  <tam-fallback>Try the command shown above (or type help).</tam-fallback>
+  goal="Send a notification and ask whether the dock is receiving them">
+  <tam-cmd match="tam-shell notifications ping"><out>ok</out></tam-cmd>
+  <tam-cmd match="tam-notification-send &quot;Tea is ready&quot; &quot;Take the kettle off the heat&quot;" goal="true"></tam-cmd>
+  <tam-init>Try: tam-shell notifications ping, then tam-notification-send "Tea is ready" "Take the kettle off the heat"</tam-init>
+  <tam-hint after="1">The send command prints nothing when it works. The pop-up is the result.</tam-hint>
+  <tam-fallback>Try one of the commands shown above (or type help).</tam-fallback>
 </tam-sandbox>
-<p>The output is fixed teaching data, taken from a real run. The sandbox does not inspect or alter your system.</p>
-<h3>What just happened</h3>
-<ol>
-<li><code>tam-notification-send</code> asked the session&rsquo;s message bus for the notification service.</li>
-<li>No program had taken that name, so the call failed and the command exited with a failure status.</li>
-<li>Nothing was stored. The message cannot be read later.</li>
-</ol>
+<p>The output is fixed teaching data. The sandbox does not inspect or alter your system.</p>
 <h3>Try it</h3>
-<p>Use this instead of a pop-up. To learn when a long command finishes, keep its terminal open and print a line after it:</p>
+<p>Add a notification after a long command, so you can look away while it runs:</p>
 <pre class="session">
-$ sleep 5; echo "finished"
-finished
+$ sleep 5; tam-notification-send "Finished" "The five seconds are over"
 </pre>
+<p>A pop-up appears after five seconds and leaves by itself.</p>
 <h3>If it goes wrong</h3>
 <dl>
-<dt>A program says it will notify you and nothing appears</dt>
-<dd>That is expected for now. Look in the program&rsquo;s own window, or in the <a href="systems/maintenance/logs.html">journal</a> if it runs in the background.</dd>
-<dt>A shortcut you remember for notifications does nothing</dt>
-<dd>Tamlinux ships no shortcuts to dismiss, silence or list notifications. <code>Meta + K</code> lists the shortcuts that do exist.</dd>
-<dt><code>tam-shell: tam-dock does not provide notifications &hellip; yet</code></dt>
-<dd>A command asked the dock for the missing service. Nothing is wrong with your settings.</dd>
+<dt><code>Call failed: The name is not activatable</code></dt>
+<dd>Nothing is receiving notifications. Run <code>tam-dock --version</code>. Below 0.4.35 this page does not apply yet. Otherwise the dock is not running.</dd>
+<dt>Do Not Disturb is on, but your own test still pops up</dt>
+<dd>That is intended. Messages from <code>tam-notification-send</code> use the name Tamlinux uses to answer your own actions, and those always show.</dd>
+<dt>A keyboard shortcut for notifications does nothing</dt>
+<dd>Tamlinux ships no shortcuts to dismiss, silence or list notifications. Use the mouse or the commands below.</dd>
 </dl>
 <section class="quiz">
 <h3>Check yourself</h3>
 <p>Decide your answer before you reveal it.</p>
 <details class="q">
 <summary><i>A notification was sent while you were away. Where do you read it?</i></summary>
-<p>Nowhere. No service received it, so no history holds it.</p>
+<p>Under the bell in the bar. It is gone if the dock has restarted since, for example after you logged out.</p>
 </details>
 <details class="q">
-<summary><i>You start a long copy and leave the desk. How will you know it finished?</i></summary>
-<p>From the terminal it runs in: print a line after the command, or check the result yourself. A pop-up will not come.</p>
+<summary><i>Do Not Disturb is on. Which pop-ups still appear?</i></summary>
+<p>Urgent ones, and Tamlinux&rsquo;s replies to your own actions.</p>
 </details>
 </section>
 </section>
 
 <section data-level="expert">
-<h2>What is missing, and what still runs</h2>
-<p>The session bus name <code>org.freedesktop.Notifications</code> has no owner. The retired Quickshell shell owned it and drew the on-screen display; <code>tam-dock</code> replaced that shell and does not serve either yet. The work is tam-twig plan <code>P07-notifications</code>, not started. A check that changes nothing:</p>
+<h2>How the notification service behaves</h2>
+<p><code>tam-dock</code> owns the session bus name <code>org.freedesktop.Notifications</code>, so programs that follow the desktop standard, including <code>notify-send</code>, reach it. A check that changes nothing:</p>
 <pre class="session">
 $ busctl --user status org.freedesktop.Notifications
 </pre>
-<p>It fails while the name has no owner.</p>
+<h3>Limits</h3>
+<ul>
+<li>Pop-ups open on the output that had focus when the first one appeared. Later ones join it until all have closed.</li>
+<li>Low urgency lasts 3 seconds and normal 5 unless the sender asks otherwise. Critical stays until dismissed. <code>tam-notification-send</code> defaults to low.</li>
+<li>Five pop-ups show at once. A new one pushes out the oldest that is not critical.</li>
+<li>The history keeps 50, in memory only. It ends with the dock, and message text is never written to disk. A sender can mark a message <code>transient</code> to keep it out.</li>
+<li>Do Not Disturb survives a dock restart.</li>
+<li>Pop-ups never take the keyboard.</li>
+</ul>
+<h3>Commands</h3>
 <table>
-<tr><th>Command</th><th>Meant to do</th><th>Today</th></tr>
-<tr><td><code>tam-notification-send</code></td><td>Send a notification</td><td>Fails: <code>Call failed: The name is not activatable</code></td></tr>
-<tr><td><code>tam-toggle-notification-silencing</code></td><td>Quiet or restore alerts</td><td>Fails: the dock does not provide <code>notifications toggleDnd</code></td></tr>
-<tr><td><code>tam-notification-wait</code></td><td>Wait until the service is ready</td><td>Gives up after its timeout</td></tr>
-<tr><td><code>tam-notification-time</code>, <code>tam-notification-battery</code></td><td>Show the time or a battery warning</td><td>Sent to no one</td></tr>
-<tr><td><code>tam-reminder</code></td><td>Set, list, and clear reminder timers</td><td>Its helper belonged to the retired shell and was not found on the machine checked</td></tr>
-<tr><td><code>tam-osd</code></td><td>Show volume and brightness feedback</td><td>Asks the dock, which does not provide it</td></tr>
+<tr><th>Command</th><th>What it does</th></tr>
+<tr><td><code>tam-shell notifications ping</code></td><td>Prints <code>ok</code> when the dock receives notifications</td></tr>
+<tr><td><code>tam-shell notifications dismissOne</code></td><td>Close the newest pop-up</td></tr>
+<tr><td><code>tam-shell notifications dismissAll</code></td><td>Close every pop-up</td></tr>
+<tr><td><code>tam-shell notifications dndState</code></td><td>Print <code>on</code> or <code>off</code></td></tr>
+<tr><td><code>tam-toggle-notification-silencing</code></td><td>Turn Do Not Disturb on or off and say which</td></tr>
+<tr><td><code>tam-osd -m "Saved" -p 40</code></td><td>Draw a message and a level bar near the bar, as the volume and brightness keys do</td></tr>
 </table>
-<p>The last row is why volume and brightness keys change the level without drawing anything on screen. Read the level from the bar or from the command that owns it.</p>
+<h3>A click can run a command</h3>
+<p>A sender can attach a command that runs when you click its pop-up, and any program on your session bus can do so. Check who sent a notification before you click it, especially if you run software you do not fully trust: a sandboxed program allowed to send notifications could use a click to run a command outside its sandbox.</p>
+<h3>Still missing</h3>
+<p><code>tam-reminder</code> does not work: it looks for a helper that was not on the machine checked. Use <code>sleep</code> followed by <code>tam-notification-send</code>, as above, keeping the terminal open.</p>
 </section>
 <h2>Next</h2><p><a href="desktop/tasks/clipboard.html">Finding something you copied earlier</a> &mdash; the clipboard keeps what you copy.</p>
 <h2>Related</h2><ul><li><a href="desktop/commands.html">Desktop commands</a> &mdash; the notification commands and their options.</li></ul>

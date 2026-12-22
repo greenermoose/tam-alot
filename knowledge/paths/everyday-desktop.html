@@ -76,7 +76,7 @@ terminal font: 9 pt</out>
 <ol>
 <li><a href="desktop/tasks/screenshots.html?level=1">Taking a screenshot or recording the screen</a> &mdash; capture a region, copy text from it, or record a short clip.</li>
 <li><a href="desktop/tasks/clipboard.html?level=1">Finding something you copied earlier</a> &mdash; copy, paste, and recover an earlier item.</li>
-<li><a href="desktop/tasks/notifications.html?level=1">Reading and dismissing notifications</a> &mdash; learn why no pop-ups appear yet, and what to watch instead.</li>
+<li><a href="desktop/tasks/notifications.html?level=1">Reading and dismissing notifications</a> &mdash; read, dismiss and silence pop-ups.</li>
 </ol>
 <section class="quiz">
 <h3><a href="glossary/c/checkpoint.html">Checkpoint</a></h3>
@@ -87,7 +87,7 @@ terminal font: 9 pt</out>
 <p><strong>Expected sandbox state:</strong> No sandbox in this stage; no simulated files or output are expected.</p></details>
 <details class="q">
 <summary><i>A long download finishes while you are away. Will a notification tell you?</i></summary>
-<p>No. Tamlinux does not show notifications yet and keeps no history of them. Check the program that did the work.</p>
+<p>Only if the program sends one. It is then kept under the bell in the bar until the dock restarts. Check the program that did the work as well.</p>
 <p><strong>Expected sandbox state:</strong> No sandbox in this stage; no simulated files or output are expected.</p></details>
 </section>
 
@@ -212,7 +212,7 @@ terminal font: 9 pt</out></tam-cmd>
 <tr><td><code>tam-brightness-display</code> prints nothing</td><td>The display backend cannot answer — an external monitor over DDC that does not reply, for example</td><td>Exit status 1 with no output means exactly that; the level is unchanged. See <a href="desktop/tasks/displays.html">Arranging your screens and changing brightness</a></td></tr>
 <tr><td>Volume keys move a level, but sound still comes from the wrong place</td><td>The resolved sink is a tuning filter chain with nothing downstream, so steps land on the filter instead of the physical output</td><td><code>tam-audio-output-sink</code> prints the sink actually used; switch away from the tuning sink with <code>tam-audio-output-switch</code>. See <a href="desktop/tasks/audio.html">Changing the volume and choosing speakers or headphones</a></td></tr>
 <tr><td>Pairing appeared to succeed, but the device never connects</td><td><code>tam-bluetooth-device</code> discards pairing output, so an out-of-range failure is silent</td><td><code>tam-bluetooth-power is-on; echo exit=$?</code> separates radio-off (exit 1) from device-level failure; then check <code>bluetoothctl devices</code>. See <a href="desktop/tasks/bluetooth.html">Connecting Bluetooth headphones or a mouse</a></td></tr>
-<tr><td>No pop-up appears, and silencing notifications errors</td><td>No notification service runs yet; it is planned work, not a setting you missed</td><td><code>tam-notification-send</code> and <code>tam-toggle-notification-silencing</code> both exit with an error. See <a href="desktop/tasks/notifications.html">Reading and dismissing notifications</a> and the Session control cluster in <a href="desktop/commands.html">Desktop commands</a></td></tr>
+<tr><td>No pop-up appears</td><td>Do Not Disturb is on, or the dock is stopped or older than 0.4.35</td><td><code>tam-shell notifications dndState</code> prints <code>on</code> or <code>off</code>, and errors when the dock cannot serve it; <code>tam-dock --version</code> names the version. See <a href="desktop/tasks/notifications.html">Reading and dismissing notifications</a> and the Session control cluster in <a href="desktop/commands.html">Desktop commands</a></td></tr>
 <tr><td>A screenshot or recording produced nothing</td><td>The region picker was cancelled, which exits without copying or saving anything; a recording helper also refuses to start while another capture holds its lock</td><td><code>tam-capture-screenrecording --status</code> prints nothing and exits 1 when it owns no running recorder. See <a href="desktop/tasks/screenshots.html">Taking a screenshot or recording the screen</a></td></tr>
 <tr><td>The touchpad toggle says <code>No touchpad device found</code></td><td>Its helper <code>tam-hw-touchpad</code> is missing, and the command still speaks to the retired compositor</td><td>Nothing to change on your side; see the Input devices cluster in <a href="desktop/commands.html">Desktop commands</a></td></tr>
 </table>
@@ -230,7 +230,7 @@ terminal font: 9 pt</out></tam-cmd>
 <h2>Sources, open problems and further reading</h2>
 <p>Helper mechanisms, quantities, and failure behaviour are documented cluster by cluster in <a href="desktop/commands.html">Desktop commands</a>, from the owning sources in <code>tam-stem/src/commands/</code> (<code>tam-audio-output-volume</code>, <code>tam-audio-output-sink</code>, <code>tam-audio-output-switch</code>, <code>tam-bluetooth-power</code>, <code>tam-bluetooth-device</code>, <code>tam-brightness-display</code>, <code>tam-display-text-size</code>, <code>tam-toggle-idle</code>, <code>tam-toggle-input-device</code>, <code>tam-toggle-notification-silencing</code>) and <code>tam-twig/src/commands/</code> (<code>tam-capture-screenshot</code>, <code>tam-capture-screenrecording</code>, <code>tam-shell</code>, <code>tam-system-lock</code>, <code>tam-toggle-nightlight</code>). Default shortcuts are from <code>src/desktop/session/tam-pane.lua</code> in tam-twig at commit <code>844b0d2</code>, as checked on the <a href="desktop/navigation/hotkeys.html">keybindings and configuration reference</a>.</p>
 <h3>Open problems and the practical frontier</h3>
-<p>No open problem hides in the pattern itself. The practical frontier is the two helpers without a read-only form: notification silencing, whose dock delivery is planned, and the touchpad toggle, which cannot reach a device on the current compositor. When either lands, its row in the hub table gains a check and the pattern covers all nine tasks.</p>
+<p>No open problem hides in the pattern itself. The practical frontier is the touchpad toggle, which has no read-only form and cannot reach a device on the current compositor. When it lands, its row in the hub table gains a check and the pattern covers all nine tasks.</p>
 <h3>Improve it</h3>
 <p>If a task page gains a read-only check this section does not name, add it to the hub table and to the pattern's step 1 examples in the same change; the map is only useful while every row's check can actually be run.</p>
 </section>

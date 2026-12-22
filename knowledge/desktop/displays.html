@@ -103,7 +103,7 @@
 </dl>
 
 <aside class="tamlinux">
-<p>Brightness and scaling changes draw nothing on screen yet: the dock does not provide the on-screen display that <code>tam-osd</code> asks for.</p>
+<p>Brightness changes show a level display, drawn by the dock when <code>tam-osd</code> asks for it (<code>tam-dock</code> 0.4.34 or later).</p>
 </aside>
 
 <section class="quiz">
@@ -128,7 +128,7 @@
 <tr><td><code>tam-monitor-clamshell</code></td><td>Disable the built-in panel when the lid is closed and an external monitor is active, otherwise enable it</td></tr>
 <tr><td><code>tam-monitor-external-active</code></td><td>Succeed when an external monitor is connected and active</td></tr>
 </table>
-<p>The compositor has no display-mirroring action, so there is no command for it. On-screen indicators are meant to go through <code>tam-osd</code>; the dock does not serve them yet.</p>
+<p>The compositor has no display-mirroring action, so there is no command for it. On-screen indicators go through <code>tam-osd</code>, which the dock draws from <code>tam-dock</code> 0.4.34.</p>
 </section>
 
 <h2>Next</h2><p><a href="desktop/tasks/displays.html">Arranging displays and changing brightness</a> — everyday task recipe.</p>

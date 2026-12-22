@@ -220,7 +220,7 @@ $ sh tests/headless.sh build/tam-last ../tam-pane/build/tam-pane
 <dt>Blurry text on a scaled output</dt>
 <dd>Sharp fractional drawing needs both <code>wp_viewporter</code> and <code>wp_fractional_scale_manager_v1</code>; without them tam-last draws at scale 1 and the compositor stretches it. Toplevels still work — separate the two capabilities before filing a bug.</dd>
 <dt>A program&apos;s clipboard read or notification does nothing</dt>
-<dd>Both are policy-gated, not broken: OSC 52 reads need <code>--osc52 read</code> or <code>both</code> (default is write-only), and notifications need <code>--notify yes</code> when the window is focused (default <code>unfocused</code>). On current Tamlinux no notification is shown whatever the policy, because nothing serves desktop notifications yet: see <a href="desktop/tasks/notifications.html">Reading and dismissing notifications</a>.</dd>
+<dd>Both are policy-gated, not broken: OSC 52 reads need <code>--osc52 read</code> or <code>both</code> (default is write-only), and notifications need <code>--notify yes</code> when the window is focused (default <code>unfocused</code>). A permitted notification also needs <code>tam-dock</code> 0.4.35 or later to show it: see <a href="desktop/tasks/notifications.html">Reading and dismissing notifications</a>.</dd>
 <dt><code>$TERM</code> is <code>xterm-256color</code>, not <code>tam-last</code></dt>
 <dd>The tam-last terminfo entry is not installed where the program looks. Install tam-last completely, or set <code>--term tam-last</code> knowing programs that look the entry up will then fail to find it.</dd>
 </dl>
