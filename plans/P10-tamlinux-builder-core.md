@@ -1,6 +1,6 @@
 # P10 · PH08 Tamlinux builder core
 
-**Status:** In progress. tam-pane architecture authored at corpus `0.180.0` (W81), Ta toolkit authored at corpus `0.181.0` (W82), tam-last terminal authored at corpus `0.182.0` (W83), the Lua scripting surface authored at corpus `0.183.0` (W85) and the plugin API authored at corpus `0.184.0` (W86), all awaiting non-author review and Fred acceptance. Remaining item: building and debugging Tamlinux.
+**Status:** In progress. tam-pane architecture authored at corpus `0.180.0` (W81), Ta toolkit authored at corpus `0.181.0` (W82), tam-last terminal authored at corpus `0.182.0` (W83), the Lua scripting surface authored at corpus `0.183.0` (W85), the plugin API authored at corpus `0.184.0` (W86) and building and debugging Tamlinux authored at corpus `0.185.0` (W87), all awaiting non-author review and Fred acceptance. All six items are now authored; PH08 closes on Fred's acceptance.
 
 ## Goal
 
@@ -74,11 +74,20 @@ named commit:
   `neutral-keep` manifest rows.
 - **Building and debugging Tamlinux.** Grow, `make` and `make install`,
   the Develop loop, logs, diagnosis, and a patch that gets accepted.
+  **Authored at 0.185.0 (W87):** new Volume 1 `tamlinux/development/building-debugging.html`
+  ladder sourced from tam-bud at `cb85561` (0.96.1) — the two install roads
+  decided by `PREFIX`/`DESTDIR` origin (explicit-prefix noninteractive
+  install versus guided Grow), the resolved-path `/usr/local` refusal, the
+  `check-clean-tree` gate with its index-only follow-up commit, the Develop
+  loop measured by dry run, journal reading by `_COMM` filter, the sanitizer
+  target, failure catalog, trade-offs, folded answers, and landing a patch;
+  quantities measured on bosgame-tamlinux (2026-12-21); hub row and three
+  `neutral-keep` manifest rows.
 
 ## Acceptance
 
-- Pages for tam-pane, Ta, tam-last, the Lua surface and the plugin API
-  meet the P08 depth standard.
+- Pages for tam-pane, Ta, tam-last, the Lua surface, the plugin API and
+  building and debugging Tamlinux meet the P08 depth standard.
 - Every named API or configuration surface matches the code at the named
   commit; differences are fixed in the code or the page.
 - The example application and the example plugin build by following the

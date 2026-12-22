@@ -3,7 +3,7 @@ WHATNOW
 What tam-alot is doing and what comes next. Read this first;
 revise it at the end of every session (work/README-work).
 
-Updated: 2026-12-21, with W86
+Updated: 2026-12-21, with W87
 
 STATE
 
@@ -49,6 +49,25 @@ STATE
   neutral-keep manifest rows. Awaiting non-author
   review and Fred acceptance; PH08's remaining item
   is building and debugging Tamlinux.
+
+  W87 (0.185.0) took PH08's sixth and last slice
+  (P10, building and debugging Tamlinux): new
+  Volume 1 tamlinux/development/building-debugging.html
+  ladder covering the two install roads decided by
+  PREFIX/DESTDIR origin (explicit-prefix noninteractive
+  install versus guided Grow from grow/main.lua), the
+  resolved-path /usr/local refusal, the check-clean-tree
+  gate with its index-only follow-up commit, the Develop
+  loop measured by dry run, journal reading by _COMM
+  filter, the sanitizer target, and landing a patch;
+  quantities measured at tam-bud cb85561 (0.96.1) on
+  bosgame-tamlinux (2026-12-21), including a scratch-prefix
+  install in 23 s wall (assemble guide 11.27 s), the
+  1,472,464-byte tam binary and 2,299 installed pages.
+  Hub row and three neutral-keep manifest rows. All six
+  PH08 items are now authored; PH08 closes only on Fred's
+  acceptance. Awaiting non-author review and Fred
+  acceptance.
 
   Phase B (W49, 0.166.9) synced the vendored linter from tam-bud's
   hardened corpus checks and fixed the real defects the stricter
@@ -582,8 +601,11 @@ NEXT
      surface, W85, 0.183.0) and fifth slice
      (plugin API, W86, 0.184.0) are authored and
      awaiting non-author review and Fred
-     acceptance. Its remaining item, in P10
-     order: building and debugging Tamlinux.
+     acceptance. Its sixth and last slice
+     (building and debugging Tamlinux, W87, 0.185.0)
+     is now also authored and awaiting review and
+     acceptance; PH08 is fully authored and closes
+     only on Fred's acceptance.
   2. P24's two open points are deferred by Fred to when
      their work starts: help-link spelling with PH22
      stage 1 (after PH07), tester questions with the

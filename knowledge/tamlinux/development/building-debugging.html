@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Building and debugging Tamlinux</title>
+<meta name="topic" content="building-debugging">
+<meta name="summary" content="Build Tamlinux from source with make, install under a chosen PREFIX or through Grow, read the logs when a build or program fails, and land a patch">
+<meta name="keywords" content="build, make, make install, PREFIX, DESTDIR, Grow, tam grow, Develop loop, make dev, make command, make corpus, journalctl, debugging, patch, tam-work, check-clean-tree">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="tamlinux">
+<meta name="parent" content="tamlinux/development/index.html">
+<meta name="prereqs" content="contributing, tam">
+<meta name="kind" content="how-to">
+<meta name="skills" content="contributing.novice, contributing.learner, contributing.expert">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="tamlinux/index.html">Tamlinux</a> / <a href="tamlinux/development/index.html">Developing Tamlinux</a> / Building and debugging Tamlinux</p></nav>
+
+<p>Tamlinux is built, not unpacked. Every bespoke program — the <code>tam</code> command, this Guide, the compositor — comes from a Git checkout built with <code>make</code> and installed with <code>make install</code>, or installed whole-system by <a href="glossary/c/cultivar.html">Grow</a>, the installer that assembles a machine from pinned sources. This page is the builder&apos;s companion to the component pages: how to compile one checkout without disturbing the installed system, how to diagnose what a failing build or a misbehaving program actually said, and how a patch travels from your editor to the <code>dev</code> branch. For reporting bugs and claiming paths first, read <a href="tamlinux/development/contributing.html">Contributing to Tamlinux</a>.</p>
+
+<section data-level="novice">
+<h2>Two ways to get Tamlinux onto a machine</h2>
+<p><strong>Grow</strong> installs Tamlinux as a system: it clones the pinned sources, builds them, and lays down a complete, verifiable installation, keeping earlier generations so a bad install can be rolled back. That is how a machine gets Tamlinux in the first place, and how a recorded release reaches test and run machines. You meet Grow as <code>tam grow</code> commands or through the install page; the <a href="tamlinux/install.html">install deepened</a> page covers verification and recovery.</p>
+<p><strong><code>make install</code> with a prefix</strong> is the developer&apos;s way: build one checkout and install it under a directory you choose — <code>PREFIX</code> — so the packaged commands stay untouched while you trial your build. The default prefix is <code>~/.local</code>, whose <code>bin</code> deliberately precedes <code>/usr/bin</code> in the path, so a development build shadows the packaged one until you remove it. One prefix is refused outright: <code>/usr/local</code>, which Tamlinux never writes to.</p>
+<h3>Why it matters</h3>
+<p>Almost every early confusion in building Tamlinux is confusing these two roads. Running plain <code>make install</code> in a checkout does not do a quick per-user install — with no prefix named, it starts the guided Grow installation. And installing from a dirty tree (uncommitted changes) is refused for the clean-tree targets, with the offending files listed, because an install must never silently package another session&apos;s unfinished work. Knowing which road you are on, before you press enter, prevents both surprises.</p>
+<h3>How to think about it</h3>
+<p>Think of <code>PREFIX</code> as the address a build is installed at, and <code>DESTDIR</code> as a staging porch in front of that address: packaging builds into <code>DESTDIR</code> first, then moves the tree to its real prefix. A <strong>lane</strong> is one half of a checkout — tam-bud splits into the command lane (the C program) and the corpus lane (the Guide pages) — and <code>make command</code> or <code>make corpus</code> builds just one. The <strong>Develop loop</strong> (<code>make dev</code>) is the everyday cycle around those lanes: claim your paths, edit, build, check, commit only your paths.</p>
+<h3>New words</h3>
+<dl>
+<dt><a href="glossary/b/build.html">Build</a></dt>
+<dd>Turning source files into installed programs and pages with <code>make</code>, as opposed to unpacking a finished package.</dd>
+<dt>Prefix</dt>
+<dd>The directory an installation is rooted at, named by <code>PREFIX</code> — <code>~/.local</code> for development builds, <code>/usr</code> for packaged ones.</dd>
+<dt>Grow</dt>
+<dd>Tamlinux&apos;s source installer: it builds pinned checkouts into a whole system, verifies the result, and keeps generations for rollback.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Build tam-bud into a scratch prefix, then break it on purpose</h2>
+<p><strong>Goal:</strong> build the <code>tam</code> command and the combined Guide from a tam-bud checkout, install them under a scratch prefix, prove the installed pair answers, and then meet the two refusal messages every builder meets sooner or later.</p>
+<h3>Background knowledge</h3>
+<ul>
+<li><a href="tamlinux/development/contributing.html">Contributing to Tamlinux</a> — claiming paths with <code>tam-work</code> before you edit, and the commit discipline this section ends with.</li>
+<li><a href="tamlinux/development/tam.html">The tam Command: Architecture, Coding, and Lifecycle</a> — what the command lane and corpus lane each contain.</li>
+</ul>
+<p>Work in a tam-bud checkout. First, ask the Makefile what it offers — <code>make help</code> prints every target with one line each. The build lanes you need are <code>command</code> (the C program, into <code>build/tam</code>) and <code>corpus</code> (the assembled Guide, into <code>build/guide</code>); plain <code>make</code> builds both. This sandbox shows fixed sample output; the expert section quotes measurements from a real run.</p>
+<tam-sandbox
+  title="Try it: Build one lane"
+  prompt="alex@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="plain"
+  goal="Build the command lane">
+  <tam-cmd match="make -C ~/Code/tamlinux/tam-bud command" goal="true" hint="The first build compiles every C file; later builds reuse unchanged objects.">
+    <out>cc -O2 -Wall -Wextra -Wpedantic -std=c17 -c src/tam.c -o build/tam.o
+…
+</out>
+  </tam-cmd>
+  <tam-init>Try: make -C ~/Code/tamlinux/tam-bud command</tam-init>
+  <tam-hint after="1">Watch for the final link line producing build/tam; warnings are printed, not hidden.</tam-hint>
+  <tam-fallback>Try make -C ~/Code/tamlinux/tam-bud command (or type help).</tam-fallback>
+</tam-sandbox>
+<p>The sandbox is fixed teaching data. Now install into a scratch prefix — a directory you own outright, so nothing packaged is touched:</p>
+<pre class="session">
+$ make -C ~/Code/tamlinux/tam-bud install PREFIX=/tmp/tam-trial
+$ ls /tmp/tam-trial/bin
+tam
+tam-archwiki
+tam-info
+tam-man
+tam-tldr
+tam-upgrade
+$ TAM_KNOWLEDGE_DIR=/tmp/tam-trial/share/doc/tamlinux/knowledge /tmp/tam-trial/bin/tam --version
+tam command 0.96.1 (dev 51ec932)
+knowledge corpus 0.184.0 (dev d71c0bda9460)
+libtam 0.32.1
+Tamlinux cultivar Bear Swamp 0.8.9
+</pre>
+<p>Naming <code>PREFIX</code> makes the install noninteractive and installs the full layout: the command, its helper commands, the assembled Guide under <code>share/doc/tamlinux/knowledge</code>, the manual page, and Grow itself under <code>lib/tamlinux/grow</code>. Point <code>TAM_KNOWLEDGE_DIR</code> at the trial corpus and the trial command answers from the trial Guide — the <code>--version</code> line names both versions and the source revisions they were built from, so you can prove which pair you are running. Without the variable, an installed command reads its installed corpus, not your checkout.</p>
+<p>Now the two refusals. Ask for the forbidden prefix:</p>
+<pre class="session">
+$ make -C ~/Code/tamlinux/tam-bud install PREFIX=/usr/local
+install: refusing to install to /usr/local (use PREFIX=$HOME/.local or /usr)
+</pre>
+<p>The refusal is absolute and happens before anything is installed: Tamlinux never installs into <code>/usr/local</code>, because that tree belongs to the machine&apos;s local administrator habits, not to either the packaged system (<code>/usr</code>) or your development prefix (<code>~/.local</code>). The other refusal guards the clean-tree installs (<code>install-full</code>, <code>install-corpus</code>):</p>
+<pre class="session">
+$ make -C ~/Code/tamlinux/tam-bud install-corpus PREFIX=/tmp/tam-trial
+tam: refusing to install from a dirty tree:
+  M knowledge/some-page.html
+Commit or discard these changes first. Do not install another session's uncommitted work.
+</pre>
+<p>(The file name above is schematic; the Makefile lists each dirty file by name.) When only the regenerated corpus indexes changed, the message says so instead and tells you the exact commit to make first — the index records each page&apos;s commit history, so it lags one commit behind by construction. Development installs that accept uncommitted work exist (<code>install-corpus-dev</code>), but they are trials, not evidence: nothing recorded for Test or Run is ever built from a dirty tree.</p>
+<h3>What just happened</h3>
+<p><code>make install</code> with an explicit <code>PREFIX</code> assembled the install Guide, then installed the files; the scratch run in the expert section took 23 seconds wall-clock end to end, most of it assembling the corpus. The command lane compiled with <code>cc -O2 -Wall -Wextra -Wpedantic -std=c17</code>; its objects land in <code>build/</code>, which <code>make clean</code> removes. And the two refusals are the Makefile doing exactly what its comments promise: <code>/usr/local</code> is never a destination, and a clean-tree install never packages uncommitted work.</p>
+<h3>Try it</h3>
+<p>Predict, then run: what does plain <code>make install</code> with no <code>PREFIX</code> and no <code>DESTDIR</code> do in a tam-bud checkout? (Read the novice section again if needed.) Then run <code>make -C ~/Code/tamlinux/tam-bud dev DRY_RUN=1</code> and predict which of its numbered steps report first on a clean tree.</p>
+<h3>If it goes wrong</h3>
+<dl>
+<dt><code>install: refusing to install to /usr/local …</code></dt>
+<dd>You named the one forbidden prefix. Use <code>PREFIX=$HOME/.local</code> for a development build or <code>PREFIX=/usr</code> for a packaged build; the Makefile checks the resolved path before installing anything.</dd>
+<dt><code>tam: refusing to install from a dirty tree: …</code></dt>
+<dd>The clean-tree target found uncommitted changes in the install sources. Commit your claimed paths first (or take the index-only commit the message prescribes), then install again. Never commit a neighbour&apos;s paths to clear the message.</dd>
+<dt>The trial <code>tam</code> reads the wrong Guide</dt>
+<dd>An installed command reads its installed corpus unless <code>TAM_KNOWLEDGE_DIR</code> overrides it. Set the variable to your trial prefix&apos;s knowledge directory, as above, and confirm with <code>--version</code>.</dd>
+<dt>A guided Grow install started instead of your trial</dt>
+<dd>Plain <code>make install</code> with neither <code>PREFIX</code> nor <code>DESTDIR</code> is the whole-system road. Stop it, and name a prefix explicitly for a per-user trial.</dd>
+</dl>
+<section class="quiz">
+<h3>Check yourself</h3>
+<p>Decide your answer before you reveal it.</p>
+<details class="q">
+<summary><i>You ran make install with PREFIX=/tmp/trial and it worked. A neighbour says you should have used install-full. Who is right?</i></summary>
+<p>Both, for different purposes. The plain explicit-prefix install accepts the working tree and is the development trial; install-full additionally requires a clean tree (and the sibling checkout), because its result is recorded evidence. A trial proves behaviour; a clean-tree install proves provenance.</p>
+</details>
+<details class="q">
+<summary><i>Why does the dirty-tree refusal list file names instead of just failing?</i></summary>
+<p>The list is the diagnosis: it separates your uncommitted edits from the index-only case (which gets its own prescribed commit) and from a neighbour&apos;s work you must not commit. The separating evidence is which files are named, not the exit code.</p>
+</details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>Prefixes, lanes, clean trees, and reading the journal</h2>
+<p>Everything below was checked against tam-bud at commit <code>cb85561</code> (command 0.96.1, corpus 0.184.0), measured 2026-12-21 on bosgame-tamlinux. The one-line version: naming <code>PREFIX</code> (or <code>DESTDIR</code>) makes <code>make install</code> a noninteractive per-user install; naming neither starts guided Grow; <code>/usr/local</code> is refused by resolved path; and the clean-tree install targets refuse uncommitted sources, naming them. Each claim names its Makefile rule so a reviewer can recheck it at that commit.</p>
+
+<h3>Reference</h3>
+<table>
+<tr><th>Target</th><th>What it builds or installs (<code>make help</code>, tam-bud <code>Makefile</code>)</th></tr>
+<tr><td><code>all</code></td><td>Command lane plus assembled corpus (default goal); on a bare rootstock without the sibling checkout, the bootstrap bud instead.</td></tr>
+<tr><td><code>command</code></td><td><code>build/tam</code> — the C command, compiled <code>cc -O2 -Wall -Wextra -Wpedantic -std=c17</code>.</td></tr>
+<tr><td><code>corpus</code></td><td>The assembled Guide into <code>build/guide</code>, reusing unchanged page summaries.</td></tr>
+<tr><td><code>corpus-check</code></td><td>Validates the assembled corpus with the built <code>tam</code>.</td></tr>
+<tr><td><code>dev</code></td><td>The interactive developer loop (<code>tools/dev.lua</code>); <code>DRY_RUN=1</code> previews it.</td></tr>
+<tr><td><code>sanitize</code></td><td><code>build/sanitize/tam</code> with ASan + UBSan; reports land under <code>build/sanitize/</code>.</td></tr>
+<tr><td><code>test</code> / <code>check</code></td><td>Bootstrap deps, command and corpus suites, Grow suites, and <code>check-repo</code>.</td></tr>
+<tr><td><code>install</code></td><td>Guided Grow installation when neither <code>PREFIX</code> nor <code>DESTDIR</code> is given; otherwise the noninteractive full layout under <code>$(DESTDIR)$(PREFIX)</code>.</td></tr>
+<tr><td><code>install-full</code> / <code>install-corpus</code></td><td>Clean-tree installs; refuse dirty sources (see failure catalog).</td></tr>
+<tr><td><code>install-corpus-dev</code></td><td>Development corpus install accepting uncommitted pages; no C build.</td></tr>
+<tr><td><code>grow-*</code></td><td><code>grow-guide</code> (the plain-<code>install</code> road), <code>grow-preflight</code>, <code>grow-deps</code>, <code>grow-build</code>, <code>grow-delivery</code>, <code>grow-install</code>, <code>grow-rollback</code>, <code>grow-verify</code> — each a <code>lua -E grow/main.lua &lt;verb&gt;</code> invocation.</td></tr>
+</table>
+<p>Install variables (<code>Makefile</code> head): <code>PREFIX</code> defaults to <code>$(HOME)/.local</code>; <code>BINDIR</code>, <code>DATADIR</code> (<code>share/doc/tamlinux/knowledge</code>), <code>DOCDIR</code>, <code>MANDIR</code>, <code>WIPEDIR</code> and <code>BASHCOMPDIR</code> derive from it and may be overridden individually; <code>DESTDIR</code> stages the whole tree for packaging; <code>LIBTAM_PREFIX</code> names where libtam headers live (default <code>$(HOME)/.local/include</code>); <code>TAM_ALOT_SRC</code> names the sibling Volume 1 checkout for full installs. The install layout puts Grow&apos;s Lua engine under <code>lib/tamlinux/grow/</code> (15 modules in <code>grow/lua/tam_grow/</code> at the pin: build, chop, files, guide, help, layout, main, manifest, preflight, serve, session, sources, source_snapshot, transaction, verify — plus <code>grow/main.lua</code> itself).</p>
+
+<h3>How it works</h3>
+<p><strong>Which install road you are on is decided by variable origin, not value.</strong> The Makefile records whether <code>PREFIX</code> was explicitly given (<code>PREFIX_EXPLICIT</code>) or <code>DESTDIR</code> is set. If neither, <code>install</code> depends on <code>grow-guide</code> and runs <code>grow/main.lua guide</code> — the interactive whole-system installation. Given either variable, <code>install</code> runs <code>_install-noninteractive</code>: refuse a resolved <code>/usr/local</code>, assemble the install Guide, then copy the command, helpers, corpus, man page, completions and Grow engine into <code>$(DESTDIR)$(PREFIX)</code>. That is why the same three words, <code>make install</code>, either interview you or finish quietly in seconds.</p>
+<p><strong>The clean-tree gate.</strong> <code>install-full</code> and <code>install-corpus</code> first run <code>check-clean-tree</code>, which lists <code>git status --porcelain</code> over the install sources (excluding the regenerated <code>knowledge/.build_id</code>). Any entry refuses the install naming each file; if only indexes changed (<code>knowledge/index.*</code>, <code>coverage.json</code>, <code>metrics.json</code>, <code>component-coverage.json</code>, <code>.build_id</code>), it instead prints the exact follow-up commit to make, because the corpus index records commit history and is one commit behind until refreshed. The development targets skip this gate deliberately: a trial may package uncommitted work, but may not be recorded as evidence.</p>
+<p><strong>The Develop loop.</strong> <code>make dev</code> runs <code>tools/dev.lua</code>, whose dry run on a clean tree reports, measured:</p>
+<pre class="session">
+$ make -C ~/Code/tamlinux/tam-bud dev DRY_RUN=1
+== 1. Preflight ==
+Preflight ok: on branch dev, tam-work ready.
+== 3. Collect changes ==
+Nothing to commit.
+Developer cycle: 0.63s wall, 0.63s local automated work, 0.00s prompts, 0.00s network.
+</pre>
+<p>Preflight checks branch and claim readiness before anything is touched; the collect step commits only claimed paths. Agents do not run the interactive loop as a side effect — the dry run above is the read-only way to see its shape.</p>
+<p><strong>Reading logs.</strong> Tamlinux programs log to the system journal. To follow the compositor, filter by command name:</p>
+<pre class="session">
+$ journalctl -b --no-pager _COMM=tam-pane -n 4 --no-hostname
+Dec 21 21:51:30 tam-pane[1698941]: show: #200 chrome visible id=35 app=tam-last scene=on chrome=1 content=0 await=4294967295 buf=560x430 win=1012x547 content=1006x541 mon=DP-1
+Dec 21 21:51:30 tam-pane[1698941]: show: #201 mapped (tiled) id=35 app=tam-last scene=on chrome=1 content=0 await=4294967295 buf=560x430 win=1012x547 content=1006x541 mon=DP-1
+</pre>
+<p>Lines like <code>main loop: one pass took 403 ms</code> (measured the same day) are the performance evidence the <a href="tamlinux/development/tam-pane.html">tam-pane architecture</a> page predicts from its watchdog budgets. For exact message wording — what a given line means and which page owns the fix — use <a href="tamlinux/troubleshooting.html">Tamlinux messages and what to do</a>, which quotes <code>tam check</code>, <code>tam man</code> and tam-pane messages verbatim. Check the session lock state before attributing compositor-log evidence taken across a lock or unlock.</p>
+
+<h3>Quantities</h3>
+<p>Predicted from the sources, then measured 2026-12-21 on bosgame-tamlinux with <code>PREFIX=/tmp/tam-trial BUILD=/tmp/tam-trial/build</code> (<code>BUILD</code> is overridable, so the checkout&apos;s own <code>build/</code> was not the trial tree):</p>
+<pre class="session">
+$ wc -l ~/Code/tamlinux/tam-bud/src/*.c | tail -1
+  27833 total
+$ find /tmp/tam-trial/share/doc/tamlinux/knowledge -name '*.html' | wc -l
+2299
+$ ls -l /tmp/tam-trial/build/tam
+-rwxr-xr-x 1 fred fred 1472464 Dec 21 21:54 /tmp/tam-trial/build/tam
+</pre>
+<p>The scratch install completed in 23 s wall-clock: the Makefile&apos;s own timing summary attributed 11.27 s to assembling the install Guide and 0.16 s to installing the files (the remainder is the C compile). The command lane is 27,833 lines of C across <code>src/*.c</code> at the pin, producing a 1,472,464-byte <code>tam</code> binary; the installed corpus holds 2,299 HTML pages in 26 MB (this page included). Assembly dominates install time and scales with page count, not with the C you changed — a learner-sized edit still pays the full corpus assembly on install, which is why iteration belongs in <code>make command</code> / <code>make corpus-check</code> and installs are the last step, not the loop.</p>
+
+<h3>Advanced usage</h3>
+<p>For reference, not practice. <strong>Stage a packaged tree without installing:</strong> <code>make install DESTDIR=/tmp/stage PREFIX=/usr</code> lays out exactly what a package would ship, prefix and all, under the staging directory — the shape recorded deliveries are built from. <strong>Build the sanitizer binary:</strong> <code>make sanitize</code> compiles <code>build/sanitize/tam</code> with ASan and UBSan, writing reports to <code>build/sanitize/asan</code> and <code>build/sanitize/ubsan</code>; run the failing command under it before reaching for a debugger. <strong>Demanding tests:</strong> anything that binds a Wayland socket (compositor and dock tests) runs outside agent sandboxes from the first attempt — a sandbox refusal to bind is an environment fact, not a test failure.</p>
+<p><strong>Landing a patch.</strong> Claim the exact paths with <code>tam-work begin</code> inside the owning clone; edit; run the lane&apos;s checks (<code>make lint</code> and <code>make corpus-check</code> here, <code>make test-command</code> / <code>make corpus-and-test</code> in tam-bud); commit only your paths with <code>git commit -m … -- &lt;paths&gt;</code>, carrying <code>Co-authored-by</code>, <code>AI-Tool</code> and <code>AI-Model</code> trailers when an agent helped; push <code>dev</code> only. <code>test</code>, <code>main</code>, tags and releases move only on Fred&apos;s exact-candidate word — a passing build is never that word. The full discipline lives on <a href="tamlinux/development/contributing.html">Contributing to Tamlinux</a>.</p>
+
+<h3>Edge cases and failure catalog</h3>
+<dl>
+<dt><code>install: refusing to install to /usr/local (use PREFIX=$HOME/.local or /usr)</code></dt>
+<dd>The resolved prefix is exactly <code>/usr/local</code>; the check runs before assembly output is installed, though a dependent <code>command</code> build may already have compiled. Separating check: <code>realpath -m</code> on your prefix, including through symlinks — the Makefile resolves before comparing.</dd>
+<dt><code>tam: refusing to install from a dirty tree:</code> followed by <code>M &lt;file&gt;</code> lines</dt>
+<dd>Uncommitted changes in the install sources. If every named file is a regenerated index, take the prescribed index-refresh commit and retry; otherwise commit your own claimed paths — never a neighbour&apos;s — or discard. <code>DESTDIR</code> set bypasses the gate entirely (staging is not installing).</dd>
+<dt>A guided Grow interview starts when you wanted a trial</dt>
+<dd>Neither <code>PREFIX</code> nor <code>DESTDIR</code> was given, so <code>install</code> took the <code>grow-guide</code> road by design. Name <code>PREFIX</code> explicitly for a noninteractive trial.</dd>
+<dt>The trial command reads the packaged Guide (or the reverse)</dt>
+<dd>Installed <code>tam</code> reads its installed corpus; only <code>TAM_KNOWLEDGE_DIR</code> redirects it. Prove the pair with <code>--version</code>, which prints both source revisions — a mismatch there is the diagnosis, before any page behaviour is debated.</dd>
+<dt><code>make corpus-check</code> passes but the installed Guide is stale</dt>
+<dd><code>corpus-check</code> validates the assembled build tree, not the installed tree. Reinstall (or use <code>install-corpus-dev</code> for a trial) and re-prove with <code>--version</code>; the index-lag follow-up commit applies after any corpus commit.</dd>
+<dt>A journal search finds nothing for your program</dt>
+<dd>Check the unit and the boot: <code>journalctl -b _COMM=&lt;name&gt;</code> only sees the current boot, and user-session services log under the user journal. Widen with <code>journalctl -b --no-pager _COMM=&lt;name&gt; -n 4</code> first, then drop the filter, so absence of the filter is not mistaken for absence of the program.</dd>
+<dt>Tests that bind Wayland sockets fail to start under an agent</dt>
+<dd>The sandbox blocks socket binding, including for headless compositors. Run those tests outside the sandbox from the first attempt; the failure is environmental, and rerunning inside will only reproduce it.</dd>
+</dl>
+
+<h3>Trade-offs</h3>
+<p><strong>Explicit-prefix install over Grow for trials.</strong> A prefix install builds one checkout in seconds-to-a-minute and touches nothing system-wide, at the price of assembling a system by hand: no generation retention, no recorded provenance, no rollback. Grow pays minutes to buy exactly those properties. Trials use the prefix; anything recorded for Test or Run uses Grow from pinned sources.</p>
+<p><strong>Clean-tree gates over trust.</strong> Refusing dirty installs costs an extra index-refresh commit on corpus work and blocks the occasional legitimate “install my unfinished edit” — which <code>install-corpus-dev</code> deliberately still allows as a trial. The gate exists because an install handed to another machine or another session must reproduce from a commit, not from someone&apos;s afternoon.</p>
+<p><strong>Journal over bespoke log files.</strong> One journal with <code>_COMM</code> filtering means the compositor, the command and the session owner are searchable the same way, with boot boundaries intact. The cost is verbosity (the sample above is four lines of window choreography) — filter first, read second, and key exact messages to <a href="tamlinux/troubleshooting.html">Tamlinux messages and what to do</a> rather than guessing from a grep.</p>
+
+<section class="quiz">
+<h3>Check yourself</h3>
+<details class="q open">
+<summary><i>make install PREFIX=/usr/local compiled for a minute, then refused. Did it half-install?</i></summary>
+<p>One sound line: the refusal fires in the noninteractive install step before any file is copied — the compile you saw was the <code>command</code> dependency building into <code>build/</code>, which installs nothing.</p>
+</details>
+<details class="q open">
+<summary><i>install-corpus refuses, naming only knowledge/index.html and coverage.json. What is the correct next action?</i></summary>
+<p>One sound line: commit the regenerated indexes with the message the Makefile prescribes, then rerun — the index records commit history, so this one-commit lag is expected, not data loss.</p>
+</details>
+</section>
+
+<h3>Sources</h3>
+<p>Owning sources at the commits named at the head of this section, cited where their claims are made above: tam-bud <code>Makefile</code> (<code>PREFIX_EXPLICIT</code> road choice, <code>_install-noninteractive</code> refusal, <code>check-clean-tree</code> gate and index-only branch, <code>INSTALL_FULL_LAYOUT</code>, <code>grow-*</code> targets, <code>help</code> text, <code>sanitize</code> target), <code>grow/main.lua</code> and <code>grow/lua/tam_grow/*.lua</code> (the Grow engine and its verbs), <code>tools/dev.lua</code> (preflight and collect steps, via dry run), <code>src/version.h</code> and <code>VERSION</code> (0.96.1). Measurements on bosgame-tamlinux, 2026-12-21: scratch-prefix install timing and sizes, <code>wc -l src/*.c</code>, installed page count, journal lines. Background: <a href="tamlinux/development/tam.html">The tam Command: Architecture, Coding, and Lifecycle</a>, <a href="tamlinux/development/contributing.html">Contributing to Tamlinux</a> and <a href="tamlinux/development/tam-pane.html">tam-pane: compositor architecture</a>.</p>
+<p><strong>Open problems.</strong> The practical frontier is unification: the per-checkout prefix road and the Grow road assemble the same files through different paths, so a trial can pass while a delivery assembly still differs — recording only clean-tree Grow builds is the current answer, not a merged mechanism. One disagreement is named rather than fixed here: <code>--version</code> stamps the command with an older release revision (<code>51ec932</code> at measurement) than the checkout HEAD (<code>cb85561</code>), because the stamp is computed at configure time; the page therefore quotes <code>--version</code> output verbatim and never treats the stamp as HEAD.</p>
+</section>
+
+<h2>Where next</h2>
+<ul>
+<li><a href="tamlinux/development/contributing.html">Contributing to Tamlinux</a> — claiming paths, provenance, and the stage discipline behind landing work.</li>
+<li><a href="tamlinux/install.html">Install deepened</a> — Grow verification, recovery and rollback on a real install.</li>
+<li><a href="tamlinux/troubleshooting.html">Tamlinux messages and what to do</a> — exact messages, causes, and owning fixes.</li>
+<li><a href="tamlinux/development/tam-pane.html">tam-pane: compositor architecture</a> — the program whose journal lines this page sampled.</li>
+</ul>
+</body>
+</html>
+

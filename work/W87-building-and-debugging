@@ -1,0 +1,78 @@
+W87 building and debugging Tamlinux (PH08 last slice, P10)
+
+Slice header (docs/corpus-slice-brief.md):
+
+- Goal: a reader can build tam-bud from source, install it under a
+  chosen PREFIX (or via Grow), diagnose a failed build or run from
+  logs, and land a patch.
+- Plan item: P10 (PH08 Tamlinux builder core), "Building and
+  debugging Tamlinux" (plans/P10-tamlinux-builder-core.md).
+- Claim: tam-alot paths knowledge/tamlinux/development/
+  building-debugging.html, the development hub index.html,
+  knowledge/volume0-pages.tsv, VERSION, knowledge/version,
+  ROADMAP.md, plans/P10-tamlinux-builder-core.md, work/.
+  No tam-bud paths: the page links Volume 0 pages that already
+  exist (install, troubleshooting); if the manifest checker
+  demands a tam-bud row, claim that one path then.
+- Owning volume: Volume 1 (tam-alot) for the new page and hub row.
+- Pages: knowledge/tamlinux/development/building-debugging.html
+  (new ladder); hub row only in index.html. No page rewritten.
+- Acceptance items: P10 Acceptance, last bullet (pages meet the
+  P08 depth standard); every named surface matches code at the
+  named commit; make lint and make corpus-check pass.
+- Templates: ladder.html shape, markup copied from
+  plugin-api.html. Levels novice, learner, expert.
+- Sources: tam-bud at cb85561 (command 0.96.1): Makefile (help
+  text, install/check-clean-tree/grow targets), grow/main.lua and
+  grow/lua/tam_grow/ (15 modules), tools/dev.lua dry-run output.
+  Measurements on bosgame-tamlinux, 2026-12-21: scratch-prefix
+  install rerun verbatim (23 s wall; assemble-guide 11.27 s,
+  install-files 0.16 s), tam binary 1,472,464 bytes, installed
+  corpus 2299 pages / 26M (this page included), src/*.c
+  27,833 lines, journalctl _COMM=tam-pane lines quoted in the
+  expert section. Printed commands rerun as printed after
+  authoring: scratch install, --version pair, /usr/local
+  refusal, dev dry run, journal filter, wc/find/ls counts.
+- Links: new cross-volume links to tamlinux/install.html and
+  tamlinux/troubleshooting.html (Volume 0) get neutral-keep rows
+  in knowledge/volume0-pages.tsv.
+- Terms: glossary/build and glossary/cultivar exist and are used;
+  no new glossary page.
+- Version: minor step for new pages, above the shared head at
+  commit time (0.184.0 when planned).
+
+Author checks: filled at landing below.
+Reviewer block: none. This slice lands authored, awaiting
+non-author review and Fred acceptance, following W81-W86.
+
+Checked against: tam-bud cb85561 (Makefile, grow/), measured
+commands recorded above. Stage records: fred-tamlinux-status
+--check reports status/current.md and PRIORITIES.md stale;
+repo slices do not edit tamlinux-private (next-work-slice runbook
+step 8), so this is reported to Fred, not fixed here.
+
+Author checks (docs/corpus-slice-brief.md), all ticked by the
+author: reference tables for targets and install variables;
+mechanism (PREFIX_EXPLICIT road choice, check-clean-tree gate,
+dev-loop preflight/collect, journal filtering) with read-only
+commands; quantities predicted from sources then measured
+(scratch install 23 s, binary bytes, page count, src lines);
+trade-offs (prefix vs Grow, clean-tree gates, journal);
+seven-entry failure catalog with separating checks; advanced
+usage (DESTDIR staging, sanitize target, sandbox socket rule,
+landing a patch); folded quiz answers in learner and expert;
+sources cited in place (Makefile rules, grow modules) plus
+closing Sources and open-problems paragraph naming the
+--version stamp disagreement. Northstar items: levels match
+content; keywords use builder search words; measured claims
+carry host, date and pin; generic Make material is not
+restated (only Tamlinux-specific rules are taught); warnings
+precede the steps they guard in the learner refusals. Sandbox
+output is labelled fixed teaching data; the one schematic
+file name in the dirty-tree sample is flagged in place.
+
+Done when: make lint passes (page-limited and full), make
+corpus-check passes (2292 pages assembled), make check-repo
+passes at 0.185.0 in both repos, this record and WHATNOW are
+written, and the commits carry only claimed paths with
+Co-authored-by, AI-Tool and AI-Model trailers.
