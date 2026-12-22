@@ -1,6 +1,6 @@
 # P09 · PH07 Tamlinux user core
 
-**Status:** In progress. Install, deepened landed at corpus `0.172.0` (W73) and passed non-author review with corrections at `0.172.1`; subject to Fred's acceptance. Tags, workspaces and monitor sets authored at corpus `0.173.0` (W74) and accepted by Fred on 2026-12-21. Keybindings and configuration reference authored at corpus `0.174.0` (W75), awaiting non-author review and Fred acceptance. Tam command family reference authored at corpus `0.175.0` (W76), awaiting non-author review and Fred acceptance. Upgrade and rollback authored at corpus `0.176.0` (W77), awaiting non-author review and Fred acceptance. Everyday workflows authored at corpus `0.177.0` (W78) and reviewed pass with corrections at `0.177.1`; subject to Fred's acceptance. Remaining items below are not started.
+**Status:** In progress. Install, deepened landed at corpus `0.172.0` (W73) and passed non-author review with corrections at `0.172.1`; subject to Fred's acceptance. Tags, workspaces and monitor sets authored at corpus `0.173.0` (W74) and accepted by Fred on 2026-12-21. Keybindings and configuration reference authored at corpus `0.174.0` (W75), awaiting non-author review and Fred acceptance. Tam command family reference authored at corpus `0.175.0` (W76), awaiting non-author review and Fred acceptance. Upgrade and rollback authored at corpus `0.176.0` (W77), awaiting non-author review and Fred acceptance. Everyday workflows authored at corpus `0.177.0` (W78) and reviewed pass with corrections at `0.177.1`; subject to Fred's acceptance. First-week path authored at corpus `0.178.0` (W79), awaiting non-author review and Fred acceptance. Remaining item below is not started.
 
 ## Goal
 
@@ -81,6 +81,15 @@ Assigned at landing. Work items, each sourced from the owning repository:
   what is known broken and how to report a problem; recipients get
   gentler extra steps. (From the 2026-12-21 documentation northstar,
   W70; audience decided by Fred, below.)
+  **Authored at 0.178.0 (W79):** new Volume 1
+  `paths/first-week.html` novice path — six stages
+  (first login, windows and workspaces, files,
+  network, everyday use and backup, help and
+  reporting), a checkpoint per stage, capstone,
+  tester/recipient branches, and a dated
+  what-does-not-work-yet collection. It links
+  existing pages only; the real-install
+  walkthrough in Acceptance is still to run.
 - **Troubleshooting keyed to messages.** For the journal lines and error
   messages a Tamlinux reader actually meets (from `tam-pane`, install and
   `tam check`), a troubleshooting page that quotes the message, gives the

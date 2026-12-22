@@ -5023,3 +5023,17 @@ terminal/shell/pipelines.html	terminal/editors/ex.html	neutral-keep
 terminal/shell/pipelines.html	terminal/shell/jobs.html	neutral-keep	
 welcome.html	desktop/navigation/transition.html	neutral-keep	
 welcome.html	paths/settle-in.html	neutral-keep	
+welcome.html	paths/first-week.html	neutral-keep	
+desktop/navigation/index.html	paths/first-week.html	neutral-keep	
+paths/first-steps.html	paths/first-week.html	neutral-keep	
+systems/storage/hierarchy.html	paths/first-week.html	neutral-keep	
+tamlinux/no-network.html	paths/first-week.html	neutral-keep	
+tamlinux/install-blockers.html	paths/first-week.html	neutral-keep	
+tamlinux/storage-stall.html	paths/first-week.html	neutral-keep	
+tamlinux/graphics-blockers.html	paths/first-week.html	neutral-keep	
+desktop/tasks/index.html	paths/first-week.html	neutral-keep	
+help/documentation.html	paths/first-week.html	neutral-keep	
+help/manuals.html	paths/first-week.html	neutral-keep	
+glossary/d/directory.html	paths/first-week.html	neutral-keep	
+glossary/p/path.html	paths/first-week.html	neutral-keep	
+paths/index.html	paths/first-week.html	neutral-keep	

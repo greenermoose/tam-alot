@@ -3,7 +3,7 @@ WHATNOW
 What tam-alot is doing and what comes next. Read this first;
 revise it at the end of every session (work/README-work).
 
-Updated: 2026-12-21, with W78
+Updated: 2026-12-21, with W79
 
 STATE
 
@@ -352,6 +352,23 @@ STATE
   silent-helper count harmonised to four);
   awaiting Fred acceptance.
 
+  W79 (0.178.0) authored PH07's seventh slice
+  (P09, first-week path): new Volume 1
+  paths/first-week.html, a novice linear path in
+  six stages (first login, windows and
+  workspaces, files, network, everyday use and
+  backup, help and reporting) with a checkpoint
+  per stage, a capstone, tester/recipient
+  branches, and a dated what-does-not-work-yet
+  collection linking its owning pages. It links
+  existing pages only and rewrites none; 14
+  neutral-keep manifest rows cover its Volume 0
+  links. The paths hub needs no edit (the reader
+  lists paths from meta), so tam-bud changes are
+  version and ROADMAP only. Awaiting non-author
+  review and Fred acceptance; the P09 acceptance
+  walkthrough on a real install is still to run.
+
   P06 is closed (W64). PH06 (P08) items 1-3 are
   done and the exemplar is deepened (W67). The
   Tamlinux-component exemplar is authored (W69) and
@@ -423,18 +440,20 @@ STATE
 
 NEXT
 
-  1. PH07 (P09) next item in order (first-week
-     path), briefed on
-     docs/corpus-slice-brief.md; claim tam-bud too for
-     pages that live there. W75 (keybindings and
-     configuration reference, 0.174.0), W76 (tam
-     command family reference, 0.175.0), and W77
+  1. PH07 (P09) next and last item in order
+     (troubleshooting keyed to messages),
+     briefed on docs/corpus-slice-brief.md;
+     claim tam-bud too for pages that live
+     there. W75 (keybindings and configuration
+     reference, 0.174.0), W76 (tam command
+     family reference, 0.175.0), and W77
      (upgrade and rollback, 0.176.0) are authored
      and await non-author review and Fred
      acceptance; W78 (everyday workflows, 0.177.0,
      reviewed pass with corrections at 0.177.1)
-     awaits Fred acceptance;
-     none blocks the next item.
+     and W79 (first-week path, 0.178.0) await
+     Fred acceptance, W79 also non-author
+     review; none blocks the next item.
   2. P24's two open points are deferred by Fred to when
      their work starts: help-link spelling with PH22
      stage 1 (after PH07), tester questions with the

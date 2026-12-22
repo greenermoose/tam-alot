@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Your first week with Tamlinux</title>
+<meta name="topic" content="first-week">
+<meta name="summary" content="From first login to daily use: the desktop model, files, network, backup, help and known limits, in one linear path.">
+<meta name="keywords" content="path, first week, first login, new to Tamlinux, getting started, tester, recipient, first-week-path">
+<meta name="level" content="novice">
+<meta name="track" content="paths">
+<meta name="parent" content="paths/index.html">
+<meta name="kind" content="path">
+<meta name="skills" content="desktop.novice, files.novice, networking.novice">
+<meta name="path-category" content="start-here">
+<meta name="path-order" content="9">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="paths/index.html">Learn step by step</a> / Your first week with Tamlinux</p></nav>
+
+<p>This path is for a new recipient of a Tamlinux machine or a tester trying one for the first time. It is one short walk from first login to daily use, in order, linking the existing pages that teach each step. It adds only the order and the checks between them; it is not a second copy of those pages.</p>
+
+<p><strong>Outcome:</strong> After this path, you can find your way around the desktop, keep files in their places, confirm you are connected, keep a backup, and find help — and you know what does not work yet and where each limit is written down.</p>
+<p><strong>Prerequisites:</strong> none beyond reading, and a machine you can log in to</p>
+<p><strong>Time:</strong> About 60 minutes, including checkpoints and the capstone. You do not have to finish it in one sitting; come back to the stage you reached.</p>
+<aside class="note"><p><strong>If you're stuck:</strong> read the
+<a href="help/manuals.html">program manuals</a> with <code>tam man &lt;command&gt;</code>,
+list built-in help with <code>tam help</code>, or search this guide with
+<code>tam search -- &lt;term&gt;</code>.</p></aside>
+
+<h2>Stage 1: First login — look around before changing anything</h2>
+<ol>
+<li><a href="welcome.html?level=1">Welcome</a> — the map of what is here. Read it first; it says where everything in this path lives.</li>
+<li><a href="desktop/navigation/index.html?level=1">The Tamlinux Desktop</a> — identify the bar, the menu and the terminal on the machine in front of you.</li>
+<li><a href="paths/first-steps.html?level=1">First steps</a> — the pager keys, opening a terminal, practising on temporary files, and finding your way back to the Guide.</li>
+</ol>
+<p>Do not change any setting in this stage. The goal is orientation: where you are, and how to get back here.</p>
+<section class="quiz"><h3>Check yourself</h3><details class="q"><summary><i>You have followed three links and want to return to the last page you read. What do you press?</i></summary><p>Left Arrow goes back in the Guide, as <a href="paths/first-steps.html?level=1">First steps</a> teaches. If you are lost entirely, search for the page title with <code>tam search -- &lt;term&gt;</code>.</p><p><strong>Expected sandbox state:</strong> No sandbox in this stage; no simulated files or output are expected.</p></details></section>
+
+<h2>Stage 2: Windows and workspaces — where windows live</h2>
+<ol>
+<li><a href="desktop/navigation/workspaces.html?level=1">Organizing windows and screens</a> — tags, workspaces and monitor sets: what a workspace groups, and how whole sets switch together.</li>
+<li><a href="paths/everyday-desktop.html?level=1">Everyday desktop tasks</a> — the small controls (screenshots, clipboard, sound, displays) and the habit this path keeps using: note the current value, change one thing, read it back, restore it.</li>
+</ol>
+<section class="quiz"><h3>Check yourself</h3><details class="q"><summary><i>Is a workspace the same thing as a file folder?</i></summary><p>No. A workspace organizes windows; a <a href="glossary/d/directory.html">directory</a> holds files. Moving a window to another workspace moves no files.</p><p><strong>Expected sandbox state:</strong> No sandbox in this stage; no simulated files or output are expected.</p></details></section>
+
+<h2>Stage 3: Files — where things are kept</h2>
+<ol>
+<li><a href="systems/storage/hierarchy.html?level=1">Files and folders</a> — the directory tree you were given, and the difference between your home directory and system places.</li>
+<li><a href="paths/files-and-apps.html?level=1">Files and applications</a> — opening files with the right program, and finding a file again by name or content.</li>
+</ol>
+<p>Keep practice files in the temporary directory the linked lessons use. A <a href="glossary/p/path.html">path</a> is a file's address; say it out loud once and you will stop losing files between windows.</p>
+<section class="quiz"><h3>Check yourself</h3><details class="q"><summary><i>You saved a practice file and cannot find it from a new window. What identifies exactly where it is?</i></summary><p>Its path — the full sequence of directories from the root to the file. Give the path, not just the file name, when you ask for help.</p><p><strong>Expected sandbox state:</strong> No sandbox in this stage; no simulated files or output are expected.</p></details></section>
+
+<h2>Stage 4: Network — confirm you are connected</h2>
+<ol>
+<li><a href="paths/network-setup.html?level=1">Set up a network connection</a> — connect, then prove it, in that order.</li>
+<li><a href="networking/quick-check.html?level=1">Check the network</a> — the short read-only checks that separate "not connected" from "connected, but this service is unreachable".</li>
+</ol>
+<p>If this machine has no network at all — on some older hardware the installer cannot see the adapter — stop here and follow <a href="tamlinux/no-network.html?level=1">No network connection on an older Mac</a> instead. That page is the workaround, not a dead end.</p>
+<section class="quiz"><h3>Check yourself</h3><details class="q"><summary><i>The connection looks up but a web page will not load. Which stage page separates the two cases?</i></summary><p><a href="networking/quick-check.html?level=1">Check the network</a>: its checks tell a missing connection apart from a name or service problem, and each answer names the page that owns the fix.</p><p><strong>Expected sandbox state:</strong> No sandbox in this stage; no simulated files or output are expected.</p></details></section>
+
+<h2>Stage 5: Everyday use and backup — settle the machine in</h2>
+<ol>
+<li><a href="desktop/tasks/index.html?level=1">Everyday desktop tasks</a> (the task hub) — one row per job: the default shortcut, the command underneath, and the read-only check that shows the current value.</li>
+<li><a href="systems/recovery/snapper.html?level=1">Using Snapper to help recover information</a> — what a snapshot keeps, and how to look inside one before you need it.</li>
+<li><a href="paths/keep-it-healthy.html?level=1">Keep it healthy</a> — updates and the ordinary care that keeps a working machine working.</li>
+</ol>
+<p>Before this week ends, confirm a backup exists and that you can browse it. A backup you have never opened is a hope, not a backup; the Snapper page shows the browsing half, and the recovery pages linked from it cover the restore half.</p>
+<section class="quiz"><h3>Check yourself</h3><details class="q"><summary><i>You changed the display size and want your old setting back. What is the safe order?</i></summary><p>You should already have the old value from the task hub's read-only check. Change one thing, read the new value back to confirm, and restore from the noted value if the result is wrong — the record / change / re-read / restore loop from stage 2.</p><p><strong>Expected sandbox state:</strong> No sandbox in this stage; no simulated files or output are expected.</p></details></section>
+
+<h2>Stage 6: Help and reporting a problem</h2>
+<ol>
+<li><a href="help/documentation.html?level=1">Finding and navigating documentation</a> — help inside the Guide: search, history, and the reading levels. When a Guide page is not enough, <a href="help/manuals.html?level=1">Finding instructions for programs</a> gives you the manual page for any command with <code>tam man &lt;command&gt;</code>.</li>
+<li><a href="paths/diagnose-from-principles.html?level=1">Diagnose from principles</a> — when something is wrong, how to narrow it down before asking anyone.</li>
+</ol>
+<p>When you report a problem, include: what you did, the path of the page or file involved, what you expected, what happened instead, and any message exactly as printed. A clear report helps the person receiving it more than a deadline does.</p>
+
+<section class="quiz"><h3>Check yourself</h3><details class="q"><summary><i>Notification silencing errors instead of toggling. Is your machine misconfigured?</i></summary><p>No. As of corpus 0.177.1 the dock route the command calls is not provided yet; the <a href="paths/everyday-desktop.html?level=1">Everyday desktop tasks</a> page states this in its failure catalog. Check the linked page for the current state before reporting it as new.</p><p><strong>Expected sandbox state:</strong> No sandbox in this stage; no simulated files or output are expected.</p></details></section>
+
+<h2>What does not work yet</h2>
+<p>Read these limits before trusting a setting. Each one is stated where it is owned; this path only collects them, dated at corpus 0.177.1.</p>
+<p><strong>Notification silencing:</strong> the toggle exists, but its delivery to the shell is planned work, not a setting you missed. See the failure catalog in <a href="paths/everyday-desktop.html?level=1">Everyday desktop tasks</a>.</p>
+<p><strong>Touchpad toggle state:</strong> the command remembers an off state that nothing reads back on the current compositor, so a reboot does not restore it. See <a href="desktop/tasks/index.html?level=1">Everyday desktop tasks</a> (the task hub) and its linked task page.</p>
+<p><strong>Install and hardware blockers:</strong> memory, offline media and login problems (<a href="tamlinux/install-blockers.html?level=1">Memory, offline media, and login blockers</a>), startup stalls with an internal drive error (<a href="tamlinux/storage-stall.html?level=1">Startup stalls with an internal drive error</a>), and graphics limits (<a href="tamlinux/graphics-blockers.html?level=1">Graphics and display blockers</a>). If you meet one, you have found a known blocker page — follow it, and report what it does not cover.</p>
+
+<h2>Two ways on from here</h2>
+<p><strong>If you are testing:</strong> work through <a href="tamlinux/install-blockers.html?level=1">the blocker pages</a> above as a checklist, try the everyday tasks from the hub, and report every place the Guide sent you wrong — with the page path and the message, as stage 6 describes. A report that the Guide itself was wrong is as valuable as a system bug report.</p>
+<p><strong>If this is your machine:</strong> take the gentler route — <a href="paths/settle-in.html?level=1">Settle in from macOS or Windows</a> finds the familiar versions of your old habits, and <a href="paths/desktop-basics.html?level=1">Desktop basics</a> fills the gaps this path skipped. Then make the machine yours one setting at a time, using the stage 5 loop.</p>
+
+<h2>Capstone</h2>
+<p>From a fresh login, without help: find the terminal and the Guide and return; move a window between workspaces and say where its file stayed; name the path of a file you created; run the network quick check and say connected or not, with evidence; open a snapshot and browse it; and find the manual page for one command you used. If any step needs this path open beside you, reread that stage — that is what it is for.</p>
+<details class="solution"><p>Each step names its owning page above: <a href="paths/first-steps.html?level=1">First steps</a> for orientation, <a href="desktop/navigation/workspaces.html?level=1">Organizing windows and screens</a> for workspaces, <a href="systems/storage/hierarchy.html?level=1">Files and folders</a> for paths, <a href="networking/quick-check.html?level=1">Check the network</a> for connectivity, <a href="systems/recovery/snapper.html?level=1">Using Snapper to help recover information</a> for the snapshot, and <a href="help/manuals.html?level=1">Finding instructions for programs</a> for the manual.</p></details>
+
+<h2>Next paths</h2>
+<p><a href="paths/settle-in.html?level=1">Settle in from macOS or Windows</a>; <a href="paths/everyday-desktop.html?level=1">Everyday desktop tasks</a>; <a href="paths/index.html">all goal paths</a>.</p>
+
+<h2>Sources and further reading</h2>
+<p>Every stage above is taught on its linked page; this path restates none of them. The dated "does not work yet" items are stated on the pages linked at each item (<a href="paths/everyday-desktop.html?level=1">Everyday desktop tasks</a> and the Tamlinux blocker pages), checked at corpus 0.177.1. When a linked page changes its stated state, update the item here to match it — the link is the source, this list is only the collection.</p>
+</body></html>

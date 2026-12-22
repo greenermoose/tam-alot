@@ -1,0 +1,161 @@
+W79 FIRST-WEEK PATH (P09 / PH07 SEVENTH SLICE)
+
+Date: 2026-12-21
+AI harness: Muse Code
+AI model: muse-ember-1.1
+Commits: the commits adding this record
+Continues: W78
+
+SLICE HEADER (docs/corpus-slice-brief.md)
+
+- Goal: a new recipient or tester can go from first
+  login to daily use along one linear path -- the
+  desktop model, files, network, help and reporting,
+  backup, and what does not work yet -- following
+  links to existing pages only, with a shared core
+  and then a tester or recipient branch.
+- Plan item: plans/P09-tamlinux-user-core.md,
+  "First-week path" (PH07 seventh item, in P09
+  order; WHATNOW NEXT item 1 names it next). W75,
+  W76 and W77 non-author reviews and W78 Fred
+  acceptance are still pending and do not block it
+  (WHATNOW NEXT 1).
+- Claim: tam-alot scopes
+  knowledge/paths/first-week.html,
+  knowledge/volume0-pages.tsv, VERSION,
+  knowledge/version, ROADMAP.md, P09,
+  work/W79-first-week-path, work/WHATNOW;
+  tam-bud scopes knowledge/paths/index.html,
+  knowledge/volume1-pages.tsv, knowledge/version,
+  ROADMAP.md. New cross-volume links:
+  paths/first-week.html -> welcome.html,
+  desktop/navigation/index.html,
+  paths/first-steps.html, systems/storage/
+  hierarchy.html, tamlinux/no-network.html,
+  tamlinux/install-blockers.html,
+  tamlinux/storage-stall.html,
+  tamlinux/graphics-blockers.html,
+  desktop/tasks/index.html, help/documentation.html,
+  help/manuals.html, glossary/d/directory.html,
+  glossary/p/path.html, paths/index.html
+  (rows in tam-alot volume0-pages.tsv, all
+  neutral-keep; 14 rows). No
+  Volume 0 page is edited to link back, so
+  tam-bud needs no volume1-pages.tsv row; its
+  claim covers the version files and ROADMAP.
+- Owning volumes: paths/first-week.html is new
+  in Volume 1 (tam-alot), following settle-in
+  and everyday-desktop; paths/index.html (the
+  hub that lists paths) is Volume 0. Checked
+  before creating: no first-week page exists in
+  either volume. One new page; no existing page
+  rewritten, as P09's item words it ("links
+  existing pages in order and adds only the
+  glue between them; it is not a second copy").
+- Pages: tam-alot knowledge/paths/first-week.html
+  (new; six stages, one checkpoint quiz each,
+  capstone, tester/recipient branch box). All
+  stage content lives on the linked pages.
+- Templates: docs/templates/path.html. Declared
+  level: novice only; stage links carry
+  ?level=1. No expert section -- a path's expert
+  depth is the maintenance of its links, stated
+  in the closing section, not padded content.
+- Sources: P09 item and Fred's 2026-12-21
+  audience decision (shared core, then branch);
+  linked pages' own claims at corpus 0.177.1.
+  The two dated limits named in stage 6 are
+  sourced where made: notification silencing
+  delivery is planned (everyday-desktop path,
+  W78 at 0.177.0, reviewed 0.177.1) and the
+  touchpad toggle's persisted state is not read
+  back on the current compositor (W63/W78).
+- Links: root-relative, no leading slash, no
+  ../, no fragment to another page.
+- Terms: no new glossary page; terms used
+  (directory, path) link existing entries as
+  the neighbouring paths do.
+- Version: minor step 0.177.1 -> 0.178.0 (new
+  page, W73-W78 precedent), set in the same
+  commits in both repositories. Re-read at
+  claim time: both heads at 0.177.1, no W79
+  taken, path name unused.
+
+AUTHOR CHECKS
+
+- [x] Path anatomy: outcome, prerequisites,
+  time from stage count (six stages, about 60
+  minutes), one stuck note, a checkpoint per
+  stage ending with its expected sandbox state,
+  capstone, next paths. The anatomy gate caps
+  a stage at four page steps (paths/ and
+  glossary/ links excluded): stage 6 was
+  restructured -- its steps are the two help
+  pages plus diagnose-from-principles, and
+  the what-does-not-work-yet collection sits
+  under its own heading after the stage quiz
+  so its links are not stage steps.
+- [x] Every stage link resolves to a real page
+  in the named volume at the declared level
+  (corpus-check renders all 2285 pages and
+  checks every link; ?level=1 targets all
+  declare novice).
+- [x] Northstar items: title and keywords use
+  the words a reader searches ("first week",
+  "new to Tamlinux", "first login"); planned
+  and not-yet-working claims dated and linked
+  to their owning page; no generic lore
+  restated -- each stage says what to do on
+  the linked page, not the lesson itself.
+- [x] Claims checked by reading the linked
+  pages at 0.177.1 (titles and levels
+  verified page by page before linking; the
+  dated limits traced to W63/W78 statements).
+
+CHECKED AGAINST
+
+  Linked pages' titles and level metadata at
+  corpus 0.177.1 in both volumes (welcome,
+  desktop navigation index and workspaces,
+  first-steps, everyday-desktop, settle-in,
+  desktop-basics, files-and-apps, hierarchy,
+  network-setup, quick-check, no-network,
+  tasks hub, snapper, keep-it-healthy,
+  help documentation and manuals,
+  diagnose-from-principles, and the three
+  Tamlinux blocker pages); skills ids
+  desktop.novice, files.novice and
+  networking.novice in tam-bud
+  knowledge/skills/skills.json; the limits
+  traced to the everyday-desktop failure
+  catalog (W78, 0.177.1) and the W63 input
+  cluster. No command output is quoted on
+  the page, so nothing was run; the page was
+  rendered by corpus-check (2285 pages)
+  rather than previewed in the reader, which
+  needs a Wayland socket the sandbox blocks.
+
+REVIEWER BLOCK
+
+- Reviewer: pending -- a fresh non-author
+  session fills this block (rerun every link,
+  check stage fit and levels, expert-missing
+  pass over what a first-week reader needs).
+
+DONE WHEN
+
+- [x] make lint passes in tam-alot (full run).
+- [x] make corpus-check passes in tam-alot
+  with both volumes assembled (2285 pages;
+  first run caught stage 6 at six page steps,
+  restructured above and rerun clean).
+- [x] make check passes in tam-alot (manifests,
+  check-repo, unit tests); tam-bud make
+  corpus-check with TAM_ALOT_SRC passes.
+- [x] Version files and ROADMAP lines agree
+  in both repositories (0.178.0).
+- [x] This record written and WHATNOW revised.
+- [x] Commits carry only claimed paths, on
+  dev, with Co-authored-by / AI-Tool /
+  AI-Model trailers. No stage word, tag, or
+  push to test or main is part of a slice.
