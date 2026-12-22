@@ -3,7 +3,7 @@ WHATNOW
 What tam-alot is doing and what comes next. Read this first;
 revise it at the end of every session (work/README-work).
 
-Updated: 2026-12-21, with W87
+Updated: 2026-12-21, with W88
 
 STATE
 
@@ -68,6 +68,17 @@ STATE
   PH08 items are now authored; PH08 closes only on Fred's
   acceptance. Awaiting non-author review and Fred
   acceptance.
+
+  W88 (0.185.1) is the non-author review of W75
+  (keybindings and configuration reference, 0.174.0) by a
+  fresh Muse session (muse-ember-1.1, not the W75 author
+  session; same model, disclosed in W88). The shipped
+  defaults are unchanged since 844b0d2 (empty diff to tam-twig
+  94e737d), the checker reruns clean, and every printed
+  command was rerun as printed: --print outside the sandbox
+  listed 199 rows. One correction: bind_list_set replacement
+  also keys on press-or-release, so the hotkeys page now says
+  so. Verdict subject to Fred acceptance, alongside W78's.
 
   Phase B (W49, 0.166.9) synced the vendored linter from tam-bud's
   hardened corpus checks and fixed the real defects the stricter
@@ -583,14 +594,14 @@ NEXT
 
   1. PH07 (P09) is fully authored (W73-W80); what
      remains is non-author review and Fred
-     acceptance of W75 (keybindings and
-     configuration reference, 0.174.0), W76 (tam
+     acceptance of W76 (tam
      command family reference, 0.175.0), W77
      (upgrade and rollback, 0.176.0), W79
      (first-week path, 0.178.0) and W80
      (troubleshooting keyed to messages, 0.179.0),
      Fred acceptance of W78 (everyday workflows,
-     0.177.0, reviewed at 0.177.1), and the P09
+     0.177.0, reviewed at 0.177.1), Fred acceptance of
+     W75 (reviewed at 0.185.1, W88), and the P09
      acceptance walkthrough on a real install.
      Next phase in P07 order is PH08 (P10,
      Tamlinux builder core); its first slice

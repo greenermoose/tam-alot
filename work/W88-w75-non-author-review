@@ -1,0 +1,90 @@
+W88 NON-AUTHOR REVIEW OF W75 (KEYBINDINGS AND CONFIGURATION)
+
+Date: 2026-12-21
+AI harness: Muse Code 1.5.1
+AI model: muse-ember-1.1
+Reviewer machine: bosgame-tamlinux, Lua 5.5.1
+Commits: the commits adding this record
+Reviews: W75 (Muse Code, muse-ember-1.1), corpus 0.174.0
+
+GUIDANCE
+
+  Fred: "Do the next work slice to improve the knowledge corpus in
+  tam-alot." Planned in-session (/plan), then approved with "go".
+  The only numbered todo slice here, KB29 in P15, waits on KT4
+  (Fred, todo in tamlinux P40), so per the next-work-slice
+  runbook this slice is the first agent item in WHATNOW NEXT:
+  the non-author review of W75. This session is fresh and is not
+  the W75 author session. It is the same model as the author
+  (muse-ember-1.1); the standard prefers a different model or
+  Fred, so that preference is unmet and disclosed here. Fred's
+  acceptance remains the gate either way.
+
+VERDICT
+
+  Pass with one correction applied (0.185.1). The checker reruns
+  clean, the defaults file is unchanged since W75, and every
+  printed command and source claim checked out. The one defect
+  is a precision gap in the hotkeys load-order paragraph (see
+  DONE). Subject to Fred's acceptance, alongside W73, W76-W81
+  and W83-W87 reviews still to come.
+
+DONE
+
+  - tam-twig defaults unchanged: empty diff for
+    src/desktop/session/tam-pane.lua between 844b0d2 (W75) and
+    HEAD 94e737d, and for tam-pane src/lua_bindings.c between
+    b2214e4 and HEAD. The 151+5 counts and 57 generated binds
+    (36 tag-loop + 12 resize + 9 bar-panel) still hold.
+  - tools/check-keybinding-reference.lua rerun against the
+    shipped defaults and the hotkeys page: exit 0, no findings.
+    Its unit test (tests/test_keybinding_reference.lua): OK.
+  - tam-bud knowledge/desktop/navigation/hotkeys.html: the
+    replacement sentence now keys on press-or-release too.
+    bind_list_set at tam-pane b2214e4 also matches on_release,
+    so a release binding replaces only the packaged release
+    binding, never its press partner. Corpus 0.185.1 in both
+    version files and both ROADMAPs; P09 status updated.
+  - No other page changed. config.html needed no correction.
+
+FAILED
+
+  Nothing failed. Two runs are recorded here because they differ
+  by sandbox, as W75's handoff predicted: inside the sandbox,
+  tam-menu-keybindings --print listed only the 2 static rows
+  (no compositor socket); outside the sandbox it listed the
+  full effective map, 199 rows. The page claim holds live.
+
+VERIFIED
+
+  Every printed command rerun as printed:
+  tam-settings-preserve --help printed
+  "usage: tam-settings-preserve KIND [--file PATH]...
+  [--value KEY VAL]...", matching the config page;
+  tam-menu-keybindings --print outside the sandbox: 199 rows.
+  Source claims rechecked: include order in tam-pane.lua
+  (idle under tp.idle_power, then theme, monitors, personal
+  init, macros) matches the load-order paragraph;
+  bind_list_set replacement keyed on mods, sym, keycode and
+  on_release (lua_bindings.c:390 at b2214e4);
+  tam-settings-preserve prints the snapshot path only after
+  the manifest write, schema 1, mode 700 (live snapshot dirs
+  under settings-recovery/ measure 700); initialize.lua
+  publishes absent-only and refuses a symlinked parent
+  (has_symlink_parent); session-owner.lua runs
+  tam-session-init at initialize. tam-stem files unchanged
+  since d147e90 (only af51223 paperwork since).
+  Checked against: tam-twig tam-pane.lua at 844b0d2 and
+  94e737d, tam-pane lua_bindings.c at b2214e4, tam-stem
+  initialize.lua and tam-settings-preserve at d147e90,
+  tam-twig session-owner.lua and tam-menu-keybindings,
+  tam-keys backend.c (source), live --print output.
+
+HANDOFF
+
+  - Fred acceptance of W75 (now W88-reviewed) is still the gate
+    for PH07's third slice; PH07 also still awaits reviews of
+    W76, W77, W79 and W80 and acceptance of W78.
+  - Next agent review in WHATNOW NEXT order: W76 (tam command
+    family reference, 0.175.0).
+  - KB29 in P15 still waits on Fred's KT4 trial.
