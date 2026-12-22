@@ -1,6 +1,6 @@
 # P10 · PH08 Tamlinux builder core
 
-**Status:** Not started (corpus `0.169.7`).
+**Status:** In progress. tam-pane architecture authored at corpus `0.180.0` (W81), awaiting non-author review and Fred acceptance. Remaining items: Ta (tam-atom), tam-last, the Lua scripting surface, the plugin API, and building and debugging Tamlinux.
 
 ## Goal
 
@@ -13,6 +13,13 @@ named commit:
 
 - **tam-pane architecture.** Protocols implemented and planned, surface
   and tag internals, input and output paths, failure modes.
+  **Authored at 0.180.0 (W81):** new Volume 1 `tamlinux/development/tam-pane.html`
+  ladder sourced from tam-pane at `b2214e4` — explicit backend selection
+  with retired-name refusals, native protocol groups with advertised
+  versions and the fail-closed classification, tag/slot/scene state,
+  input/output paths, measured quantities, failure catalog, trade-offs,
+  folded answers, and one named disagreement (`wl_drm` and syncobj are
+  classified but no advertisement was found in `src/wire/`).
 - **Ta (tam-atom) toolkit.** Widget model, layout, rendering, text,
   accessibility hooks, and one complete example application.
 - **tam-last terminal.** Architecture, keys, configuration, control

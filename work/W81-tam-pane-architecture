@@ -1,0 +1,213 @@
+W81 TAM-PANE ARCHITECTURE (P10 / PH08 FIRST SLICE)
+
+Date: 2026-12-21
+AI harness: Muse Code
+AI model: muse-ember-1.1
+Commits: the commits adding this record
+Continues: W80
+
+SLICE HEADER (docs/corpus-slice-brief.md)
+
+- Goal: a reader who builds or debugs Tamlinux can say which
+  backend tam-pane registered and why, which Wayland globals a
+  client can see, how tags/slots/scene state fits together, and
+  which read-only msg verb shows each part.
+- Plan item: plans/P10-tamlinux-builder-core.md,
+  "tam-pane architecture" (PH08 first item, in P10
+  order; WHATNOW NEXT item 1 names PH08 next after
+  PH07 was fully authored at W80). PH07 non-author
+  reviews (W75, W76, W77, W79, W80), Fred acceptance
+  of W75-W80 and the P09 real-install walkthrough are
+  still pending and do not block it (W79/W80
+  precedent). P10's remaining items (Ta, tam-last,
+  Lua surface, plugin API, building/debugging) are
+  later slices, not this one.
+- Claim: tam-alot scopes knowledge/tamlinux/
+  development/tam-pane.html, knowledge/tamlinux/
+  development/index.html, knowledge/volume0-pages.tsv,
+  VERSION, knowledge/version, ROADMAP.md, P10,
+  work/W81-tam-pane-architecture, work/WHATNOW;
+  tam-bud scopes knowledge/version, ROADMAP.md (the
+  ROADMAP scope was grown after another session's
+  claim on it ended; its tree changed underfoot at
+  51ec932 with the corpus version still 0.179.0).
+  New cross-volume link (neutral-keep, row in
+  tam-alot volume0-pages.tsv): tam-pane.html ->
+  tamlinux/troubleshooting.html. No Volume 0 page is
+  edited, so tam-bud needs no volume1-pages.tsv row.
+- Owning volumes: tamlinux/development/tam-pane.html
+  is new in Volume 1 (tam-alot), following tam.html
+  in the same folder; checked before creating: no
+  tam-pane architecture page in either volume (the
+  glossary entry glossary-tam-pane and the user-side
+  workspaces/compositors pages are linked, not
+  duplicated). P10's open point (component pages in
+  the Guide vs each component repo) stays open; the
+  Guide page follows the tam.html precedent and
+  Fred can redirect it.
+- Pages: tam-alot knowledge/tamlinux/development/
+  tam-pane.html (new ladder); hub row in tamlinux/
+  development/index.html.
+- Templates: docs/templates/ladder.html shape,
+  matching tam.html in the same folder. Declared
+  levels: novice, learner, expert.
+- Sources: tam-pane at b2214e4 (VERSION 0.8.47):
+  src/main.c (options, XDG_RUNTIME_DIR refusal,
+  startup split log), src/server.c create_backend
+  (explicit selection, retired names refused),
+  include/tam-pane/tp_backend.h (registry max 4),
+  src/security_policy.c (21 unprivileged + 19
+  privileged, fail-closed unknown, locker/capture
+  roles), src/wire/*.c global creation sites and
+  advertised versions, include/tam-pane/tags.h
+  (9 tags, 10 slots), server.h layer enum (9 trees),
+  swapchain.h cap 4, ipc.h caps (4096/65536),
+  ipc_proto.c msg verbs and 5 s timeouts, events.c
+  queue 256 / cascade 16, lua.h memory cap 64 MiB,
+  monitor.h parked max 8, backend/scene.c direct
+  scanout; arch/protocols.md, arch/backend.md,
+  arch/scene.md, arch/platform.md (code wins where
+  they disagree, per arch/README-arch).
+- Links: root-relative, no leading slash, no ../,
+  no fragment to another page.
+- Terms: no new glossary page; compositor, protocol,
+  Wayland and tam-pane link existing entries.
+  "surface" and "backend" have no glossary page in
+  either volume, so they are defined in the page's
+  New words list instead of linked.
+- Version: minor step 0.179.0 -> 0.180.0 (new page),
+  set by hand in both repositories in the same
+  change. Re-read at claim and commit time: both
+  heads at 0.179.0, no W81 taken, page name unused.
+
+INVENTORY AND REJECTIONS
+
+Kept: backend selection table (KMS+libinput DRM,
+nested, headless, retired-name refusals); protocol
+groups by creation site with advertised versions
+where the code states them (layer-shell v4, seat
+v9, xdg_wm_base v7, wl_output v4, xdg-output v3,
+cursor-shape v2, decoration v2, activation v1,
+shm v2); classification counts (21 + 19 = 40,
+counted by script from security_policy.c);
+startup sequence, tp_server state, surface-leaf
+rule, input path (never-inhibited hard-wired
+chords, locked-state clearing), output path
+(swapchain, lazy occlusion, no-partial-frame,
+direct scanout, SHM double-copy cost), IPC caps
+and read-only verb list; failure catalog keyed to
+the refusals the code actually prints.
+
+Rejected/corrected during authoring: the first
+draft's subscribe example named window.map and
+output.changed, which do not exist; the canonical
+names are window.focus, window.open, tag.change
+and monitor.add (src/lua_events.c), and the page
+now uses those. wl_drm and
+wp_linux_drm_syncobj_manager_v1 are classified
+unprivileged and listed as active in
+arch/protocols.md, but no tp_wire_global_add for
+either exists in src/wire/ at b2214e4; the page
+claims only their classification and names the
+disagreement as an open problem for the tam-pane
+owner (code wins per arch/README-arch).
+arch/data-structures.md still describes a wlroots
+core; the installed binary's NEEDED list (measured)
+and arch/platform.md (0.8.29) agree with the code
+that production links no wlroots.
+
+AUTHOR CHECKS
+
+- [x] Reference tables (expert): backend selection
+  by environment; protocol groups with class.
+- [x] Mechanism: startup order, one tp_server with
+  no globals, tag views/slots/layouts, nine layer
+  trees, surface leaf and popup parenting, seat
+  ownership and locked-state behaviour, present
+  path (collect/cull/scanout), IPC socket and caps.
+- [x] Quantities: 9 tags, 10 slots, 9 layers, max 4
+  backends (2 DRM / 1 nested / 1 headless), 4
+  swapchain slots, 40 classified globals, queue
+  256, cascade 16, Lua cap 64 MiB, parked max 8,
+  IPC 4096/65536 and 5 s timeouts; predicted from
+  headers, then measured below.
+- [x] Trade-offs: native wire/platform over
+  wlroots (SHM double copy is the named cost);
+  explicit selection over autocreate; tag masks
+  under ext-workspace numbers.
+- [x] Failure catalog: XDG_RUNTIME_DIR refusal,
+  retired backend refusals, invisible privileged
+  globals by policy, desktop select refusal,
+  parked outputs, refused tag views.
+- [x] Check yourself: learner quiz (2), expert
+  quiz (2), folded answers with one line of
+  reasoning.
+- [x] Close: owning sources at b2214e4 cited in
+  place plus three bibliography entries; genuine
+  open problems (wl_drm/syncobj advertisement
+  disagreement, SHM double-copy planned fix,
+  deferred syncobj support).
+- [x] Every command run as printed 2026-12-21 on
+  bosgame-tamlinux: tam-pane --version (0.8.47),
+  tam-pane msg version / monitors / tags /
+  lock_state / binds (outside the sandbox, live
+  compositor), tam-pane msg subscribe with the
+  four printed event names (ran 2 s, no events,
+  no refusal), readelf -d on the installed binary
+  (libEGL, libGLESv2, libgbm, libinput, libm,
+  libc only). Learner sandbox output is labelled
+  Sample fixed teaching data.
+- [x] Northstar: title/keywords carry the words a
+  builder searches (backend, KMS, protocols,
+  tam-pane msg); measured claims dated with host
+  and version; warnings before guarded steps;
+  generic Wayland/DRM background linked to the
+  bibliography and wayland pages, not restated.
+
+CHECKED AGAINST
+
+  tam-pane b2214e4: src/main.c, src/server.c
+  (create_backend), src/security_policy.c (counts
+  by Lua script: 21 unprivileged, 19 privileged),
+  src/ipc.c / ipc.h / ipc_proto.c (caps, verbs,
+  5000 ms connect), src/wire/ global_add sites and
+  versions, src/lua_events.c event names,
+  src/backend/scene.c try_direct_scanout,
+  include/tam-pane/{tags,server,tp_backend,
+  swapchain,monitor,lua,server_events}.h,
+  arch/{protocols,backend,scene,platform}.md;
+  installed tam-pane 0.8.47 readings and readelf
+  output 2026-12-21 on bosgame-tamlinux; linked
+  pages' titles/levels at corpus 0.179.0
+  (workspaces, compositors, wayland, tam,
+  troubleshooting). No Wayland-socket command was
+  run from inside the sandbox.
+
+REVIEWER BLOCK
+
+- Reviewer: pending -- a fresh non-author session
+  fills this block (rerun every printed command,
+  recount the 40 classified globals, verify each
+  advertised version at its creation site,
+  expert-missing pass over what a builder needs).
+
+DONE WHEN
+
+- [x] make lint passes (page-scoped while writing;
+  full run in make check).
+- [x] make corpus-check passes in tam-alot with
+  both volumes assembled (2287 pages, 2 parsed)
+  and in tam-bud with TAM_ALOT_SRC (2287 pages,
+  manifests pass). The first make check run
+  caught the undeclared tamlinux/index.html
+  breadcrumb link; its neutral-keep row was
+  added and the rerun is clean.
+- [x] make check passes in tam-alot (manifests,
+  check-repo, unit tests).
+- [x] Version files and ROADMAP lines agree in both
+  repositories (0.180.0).
+- [x] This record written and WHATNOW revised.
+- [x] Commits carry only claimed paths, on dev, with
+  Co-authored-by / AI-Tool / AI-Model trailers. No
+  stage word, tag, or push to test or main is part
+  of a slice.

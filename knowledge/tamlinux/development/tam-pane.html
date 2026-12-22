@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>tam-pane: compositor architecture</title>
+<meta name="topic" content="tam-pane">
+<meta name="summary" content="How tam-pane works: explicit backends, native Wayland protocols and access policy, tags and the scene, input and output paths, and failure modes">
+<meta name="keywords" content="tam-pane, compositor architecture, backend, KMS, libinput, nested, headless, Wayland protocol, wl_compositor, layer shell, xdg-shell, ext-workspace, session lock, screencopy, tag mask, scene, tam-pane msg, IPC socket">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="tamlinux">
+<meta name="parent" content="tamlinux/development/index.html">
+<meta name="prereqs" content="workspaces, wayland-display-protocol">
+<meta name="kind" content="how-to">
+<meta name="skills" content="contributing.novice, contributing.learner, contributing.expert">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="tamlinux/index.html">Tamlinux</a> / <a href="tamlinux/development/index.html">Developing Tamlinux</a> / tam-pane: compositor architecture</p></nav>
+
+<p><a href="glossary/t/tam-pane.html">tam-pane</a> is the Tamlinux <a href="glossary/c/compositor.html">compositor</a>: the one program that decides where every window goes, which screen shows it, who receives the keyboard, and what is painted on each output. This page explains how it is built, for a reader who wants to extend or debug Tamlinux itself.</p>
+
+<section data-level="novice">
+<h2>One program runs the desktop</h2>
+<p>When you log in, tam-pane starts before your windows. Programs connect to it over <a href="glossary/w/wayland.html">Wayland</a>, hand it a surface to draw, and tam-pane places that surface according to its tag, its layout and the screen it belongs to. Panels and the dock are also clients of tam-pane, with a special layer of their own. Everything you see on the desktop passed through this one program.</p>
+<h3>Why it matters</h3>
+<p>When the desktop misbehaves — a window on the wrong screen, a chord that does nothing, a black output — the cause is usually visible in tam-pane&apos;s own state. Its <code>msg</code> subcommand prints that state read-only, so a builder can check what the compositor believes before changing anything.</p>
+<h3>How to think about it</h3>
+<p>Think of tam-pane as a stage manager. Clients bring surfaces; the stage manager keeps nine named groups of windows (tags), four ways of arranging them, and a stack of nine layers from wallpaper at the back to the lock screen at the front. A window is shown when its tag meets the screen&apos;s current tag set; nothing moves until the manager arranges it.</p>
+<h3>New words</h3>
+<dl>
+<dt><a href="glossary/c/compositor.html">Compositor</a></dt>
+<dd>The program that receives surfaces from clients, arranges them, and presents the result on each output.</dd>
+<dt>Backend</dt>
+<dd>The part of tam-pane that talks to the hardware or to a host compositor: KMS and libinput on a real display, a nested client inside another compositor, or a headless fixture with no display at all.</dd>
+<dt><a href="glossary/p/protocol.html">Protocol</a></dt>
+<dd>The named interface a client binds to ask the compositor for a service, such as <code>wl_compositor</code> for surfaces or <code>xdg_wm_base</code> for application windows.</dd>
+<dt>Surface</dt>
+<dd>One client&apos;s drawable image, with its position, size, input region and stacking, as arranged by tam-pane.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Trace one window through tam-pane</h2>
+<p><strong>Goal:</strong> follow a mapped window from its client connection to its tag view, and read back what tam-pane believes about it.</p>
+<h3>Background knowledge</h3>
+<ul>
+<li><a href="desktop/navigation/workspaces.html">Organizing windows and screens</a> — tags, monitor sets and the desktop model this page builds on.</li>
+<li><a href="desktop/windowing/wayland.html">How Wayland draws windows</a> — surfaces, buffers and presentation in general.</li>
+<li><a href="desktop/session/compositors.html">How windows appear on your screen</a> — what a compositor does, in user terms.</li>
+</ul>
+<p>A client connects, binds the globals it needs, and commits a buffer to its surface. tam-pane maps the window, gives it a tag mask, inserts it into the monitor&apos;s layout tree for its view, and arranges. The learner sandbox below is fixed teaching data in the same field format; the expert section runs the real commands.</p>
+<tam-sandbox
+  title="Try it: Read the tag view"
+  prompt="alex@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="plain"
+  goal="Read what a monitor shows">
+  <tam-cmd match="tam-pane msg tags" goal="true" hint="Each line names one monitor, its current view, the previous view, and the tags in use.">
+    <out>Sample: tag monitor=HDMI-A-1 view=4 prev_view=256 occupied=4 focused=1</out>
+  </tam-cmd>
+  <tam-init>Try: tam-pane msg tags</tam-init>
+  <tam-hint after="1">The view is a mask, not a workspace number: 4 means tag 3 alone.</tam-hint>
+  <tam-hint after="2">occupied uses the same mask: which tags hold a mapped window here.</tam-hint>
+  <tam-fallback>Try tam-pane msg tags (or type help).</tam-fallback>
+</tam-sandbox>
+<h3>What just happened</h3>
+<p>The view mask decides visibility: a window is visible when its tags meet the view. Showing a set that is already shown, or an empty set, changes nothing, and a view can never become empty by toggling. Those refusals live in one place in the code so every caller — chords, <code>msg</code>, the Lua surface — behaves the same way.</p>
+<h3>Try it</h3>
+<p>Run <code>tam-pane msg version</code>, then <code>tam-pane msg monitors</code>, and match each monitor line to a screen you can see: name, position, size, usable area, scale, tags and layout kind.</p>
+<h3>If it goes wrong</h3>
+<dl>
+<dt><code>tam-pane msg: connect …: Connection refused</code> or no such socket</dt>
+<dd>The compositor is not reachable at that socket: it is not running in this session, or <code>WAYLAND_DISPLAY</code> names another display. Check <code>tam-pane msg version</code> first; the exact messages and their causes are on <a href="tamlinux/troubleshooting.html">Tamlinux messages and what to do</a>.</dd>
+<dt><code>tam-pane: XDG_RUNTIME_DIR must be set</code></dt>
+<dd>tam-pane refuses to start without a per-user runtime directory, because its sockets and IPC live there. Start it again from a session that sets it.</dd>
+</dl>
+<aside class="tamlinux">
+<p>tam-pane is Tamlinux&apos;s own compositor, built on our native platform and wire layers; the older wlroots backend names in its environment variables are refused (expert section), not honoured.</p>
+</aside>
+<section class="quiz">
+<h3>Check yourself</h3>
+<p>Decide your answer before you reveal it.</p>
+<details class="q">
+<summary><i>The view mask on a monitor is 5. Which tags&apos; windows are visible?</i></summary>
+<p>Tags 1 and 3: 5 is bits 0 and 2 set, and a window is visible when its mask meets the view. Tag 2 alone (mask 2) would be invisible, which tempts a reading of 5 as “tag 5”.</p>
+</details>
+<details class="q">
+<summary><i><code>tam-pane msg tags</code> refuses to connect. What does that tell you?</i></summary>
+<p>That no compositor answered at the IPC socket for this display — usually not running, or the wrong <code>WAYLAND_DISPLAY</code>. It says nothing about tags; separate the connection question first.</p>
+</details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>Backends, protocols, scene, and paths</h2>
+<p>Everything below was checked against <code>tam-pane</code> at commit <code>b2214e4</code> (version 0.8.47). Where our architecture notes and the code disagree, the code is right; the one disagreement found is named at the end.</p>
+
+<h3>Reference</h3>
+<table>
+<tr><th>Environment</th><th>Backend registered</th><th>Meaning</th></tr>
+<tr><td>unset, no <code>WAYLAND_DISPLAY</code>, no <code>DISPLAY</code></td><td>KMS + libinput (2 of at most 4 registry entries)</td><td>A DRM session: <code>libtam-kms</code> outputs plus direct libinput input. The only real-hardware path.</td></tr>
+<tr><td><code>WAYLAND_DISPLAY</code> set, or <code>WLR_BACKENDS=wayland</code></td><td>Nested (1 entry)</td><td>tam-pane runs as a Wayland client inside a host compositor; SHM buffers only. For develop trials.</td></tr>
+<tr><td><code>WLR_BACKENDS=headless</code></td><td>Headless (1 entry)</td><td>No output device; the fixture backend the tests drive.</td></tr>
+<tr><td><code>TAM_PANE_BACKEND=wlroots</code>, <code>WLR_BACKENDS=drm</code>, <code>TAM_PANE_INPUT=wlr</code></td><td>None — startup refused</td><td>Retired names. The error says tam KMS / tam libinput is the only backend and exits before serving.</td></tr>
+<tr><td>Any other <code>WLR_BACKENDS</code> value, or <code>DISPLAY</code> only</td><td>None — startup refused</td><td>Backend autocreate probing was retired: no guessed X11 or fallback backend.</td></tr>
+</table>
+<p>Selection is explicit in <code>create_backend</code> (<code>src/server.c</code>): the registry (<code>TP_BACKEND_MAX</code> 4, <code>include/tam-pane/tp_backend.h</code>) caches each backend&apos;s DRM fd and buffer capabilities once, instead of scanning children per query as wlroots&apos; multi-backend did. The installed 0.8.47 binary needs no wlroots, wayland-server, pixman or xkbcommon shared library — measured 2026-12-21 on bosgame-tamlinux: <code>readelf -d</code> lists only libEGL, libGLESv2, libgbm, libinput, libm and libc. <code>KMS</code> is atomic-only (<code>libtam-kms</code>); there is no legacy page-flip fallback.</p>
+
+<table>
+<tr><th>Group</th><th>Interfaces (advertised version)</th><th>Class</th></tr>
+<tr><td>Core surfaces and buffers</td><td><code>wl_compositor</code>, <code>wl_subcompositor</code>, <code>wl_shm</code> (v2), <code>zwp_linux_dmabuf_v1</code>, <code>wp_viewporter</code>, <code>wp_fractional_scale_manager_v1</code>, <code>wp_presentation</code>, <code>wl_fixes</code> (<code>src/wire/surface.c</code>, <code>shm.c</code>, <code>dmabuf.c</code>, <code>registry.c</code>)</td><td>Unprivileged</td></tr>
+<tr><td>Window shell</td><td><code>xdg_wm_base</code> (v7), <code>zxdg_decoration_manager_v1</code> (v2), <code>xdg_activation_v1</code> (v1) (<code>src/wire/shell.c</code>)</td><td>Unprivileged</td></tr>
+<tr><td>Output and seat</td><td><code>wl_output</code> (v4), <code>zxdg_output_manager_v1</code> (v3), <code>wl_seat</code> (v9), <code>wp_cursor_shape_manager_v1</code> (v2), <code>zwp_tablet_tool_v2</code> as a type dependency (<code>src/wire/output.c</code>, <code>seat.c</code>)</td><td>Unprivileged</td></tr>
+<tr><td>Clipboard and selection</td><td><code>wl_data_device_manager</code>, <code>zwp_primary_selection_device_manager_v1</code> (unprivileged); <code>zwlr_data_control_manager_v1</code>, <code>ext_data_control_manager_v1</code> (privileged) (<code>src/wire/data.c</code>)</td><td>Mixed</td></tr>
+<tr><td>Panels and desktop shell</td><td><code>zwlr_layer_shell_v1</code> (v4), <code>zwlr_foreign_toplevel_manager_v1</code>, <code>ext_foreign_toplevel_list_v1</code>, <code>ext_workspace_manager_v1</code> (<code>src/wire/layer.c</code>, <code>foreign.c</code>, <code>workspaces.c</code>)</td><td>Privileged</td></tr>
+<tr><td>Text input</td><td><code>zwp_text_input_manager_v3</code> (unprivileged); <code>zwp_input_method_manager_v2</code>, <code>zwp_virtual_keyboard_manager_v1</code> (privileged) (<code>src/wire/ime.c</code>)</td><td>Mixed</td></tr>
+<tr><td>Capture</td><td><code>zwlr_screencopy_manager_v1</code>, <code>ext_image_copy_capture_manager_v1</code>, <code>ext_output_image_capture_source_manager_v1</code>, <code>ext_foreign_toplevel_image_capture_source_manager_v1</code> (<code>src/wire/capture.c</code>)</td><td>Privileged, capture role only</td></tr>
+<tr><td>Session lock and idle</td><td><code>ext_session_lock_manager_v1</code> (locker role only), <code>ext_idle_notifier_v1</code>, <code>zwp_idle_inhibit_manager_v1</code>, <code>zwp_keyboard_shortcuts_inhibit_manager_v1</code> (<code>src/wire/session_lock.c</code>, <code>idle.c</code>, <code>shortcuts.c</code>)</td><td>Privileged, except idle-inhibit</td></tr>
+<tr><td>Output control</td><td><code>zwlr_output_manager_v1</code>, <code>zwlr_output_power_manager_v1</code>, <code>zwlr_gamma_control_manager_v1</code> (<code>src/wire/output_management.c</code>, <code>output_controls.c</code>)</td><td>Privileged</td></tr>
+<tr><td>Sandbox registration</td><td><code>wp_security_context_manager_v1</code> (<code>src/wire/security.c</code>)</td><td>Privileged</td></tr>
+</table>
+<p>Access policy is data, not convention: <code>src/security_policy.c</code> classifies 21 interfaces unprivileged and 19 privileged (40 in all), and an unclassified global fails closed — treated as privileged, never offered to a sandboxed client by accident. Privileged globals reach only a direct same-UID client with no security context. Two roles narrow that further: the session-lock manager is granted exclusively to the locker connection tam-pane itself launches, and the four capture managers only to connections authorized through <code>tp.capture</code>, revoked on disconnect. A client that cannot see a global it expects is usually sandboxed or cross-UID by design.</p>
+
+<h3>How it works</h3>
+<p><strong>Startup.</strong> <code>main</code> handles <code>msg</code> as a separate IPC client; otherwise it parses <code>-v/--version</code>, <code>-d</code>, <code>-c config</code> and <code>-s startup-command</code>, refuses to run without <code>XDG_RUNTIME_DIR</code>, loads Lua configuration into one settings struct, blocks shutdown signals before any backend or EGL thread starts, then initializes, starts, spawns the startup command once, and runs the event loop. It logs the split on every start: <code>tam-pane startup: lua=… init=… start=… total=…</code>.</p>
+<p><strong>State.</strong> One <code>tp_server</code> object on <code>main</code>&apos;s stack holds everything and is passed to every module; there are no globals. Each monitor keeps a two-slot tag view (current and previous), one layout slot per single tag plus a shared slot 0 (<code>TP_TAG_SLOTS</code> 10), its layer surfaces, and remembered focus per tag. Layouts are dwindle, master, scroller and monocle, each preserving its own split state across tag switches. Presentation paints nine layer trees, <code>BACKGROUND</code> through <code>LOCK</code>, with toplevels in <code>TILE</code>, <code>FLOAT</code> and <code>FULLSCREEN</code> between panels below and overlay chrome above; the lock layer sits above overlay and is reachable only by the locker.</p>
+<p><strong>Surfaces.</strong> A window&apos;s tree holds its decorations and one surface leaf; subsurfaces stay inside the leaf in protocol order (below, main, above) and popups are shell-parented nodes above it. The walker paints, hit-tests and damages the leaf as one node, expanding it only inside the surface implementation. Arrange is coalesced: mutations arm one idle source, so several changes in one pass produce a single layout pass per dirty monitor.</p>
+<p><strong>Input path.</strong> libinput events reach their device slot directly; the seat (<code>src/wire/seat.c</code>, <code>src/input/</code>) owns keyboard and pointer focus. Hard-wired chords are never inhibited: keyboard-shortcuts-inhibit is deactivated on focus loss and on lock, text input and input methods are cleared or deactivated while locked, and activation requests are ignored while locked.</p>
+<p><strong>Output path.</strong> Each monitor owns a 4-slot swapchain (<code>TP_SWAPCHAIN_CAP</code>). Present collects visible leaves, culls by lazy front-to-back occlusion against damage at paint time, skips the background clear when opaque rects cover the output, and keeps damage whole when frame collection cannot allocate — no partial frame is ever painted. A fullscreen opaque buffer matching the output can be scanned out directly, skipping compositing; on rejection a negative cache makes later probes O(1). Secondary outputs copy the primary tree with crop and input projection. Known cost, measured in our own notes: an SHM buffer is copied twice (into compositor storage, then into its texture), where wlroots uploaded from the client mapping at about half the CPU for full repaints of a large window.</p>
+<p><strong>IPC.</strong> <code>tam-pane msg</code> speaks a line protocol over a same-UID Unix socket in <code>$XDG_RUNTIME_DIR/tam-pane/</code> (<code>src/ipc.c</code>, <code>ipc_proto.c</code>): request lines cap at 4096 bytes, each client&apos;s output buffers at 65536 bytes with slow-subscriber eviction, connect and reply timeouts are 5 s, and <code>subscribe</code> streams events with no timeout. Read-only verbs (<code>version</code>, <code>monitors</code>, <code>windows</code>, <code>focused</code>, <code>tags</code>, <code>desktop</code>, <code>cursor</code>, <code>binds</code>, <code>keyboards</code>, <code>devices</code>, <code>lock_state</code>, <code>gamma</code>, <code>freeze</code>, <code>visuals</code>, <code>pixel</code>) change nothing; <code>lock</code>, <code>reload</code>, <code>dispatch</code> and <code>desktop select/cycle</code> do.</p>
+
+<h3>Quantities</h3>
+<p>Predicted from the headers, then checked: 9 tags (<code>TP_TAG_COUNT</code>), 10 layout slots per monitor, 9 layer trees, at most 4 registered backends (2 on DRM, 1 nested or headless), 4 swapchain slots, 40 classified globals (21 unprivileged, 19 privileged), a 256-entry deferred event queue with at most 16 cascade rounds from Lua hooks, a 64 MiB Lua memory cap inside guarded calls, and at most 8 parked monitors kept when an output is removed. Measured on bosgame-tamlinux, 2026-12-21, tam-pane 0.8.47:</p>
+<pre class="session">
+$ tam-pane --version
+tam-pane 0.8.47
+$ tam-pane msg version
+version	version=0.8.47	socket=wayland-1	display=
+$ tam-pane msg lock_state
+lock	locked=0	active=0	locker_running=0	surfaces=0	outputs=3
+</pre>
+<p>The <code>outputs=3</code> in the last line is this host&apos;s three monitors, not a constant; <code>msg monitors</code> and <code>msg tags</code> showed the same three names with <code>layout=dwindle</code> on each. The gap between prediction and measurement is only where the host decides the value.</p>
+
+<h3>Advanced usage</h3>
+<pre class="session">
+$ tam-pane msg monitors
+$ tam-pane msg tags
+$ tam-pane msg binds
+$ tam-pane msg subscribe window.focus window.open tag.change monitor.add
+</pre>
+<p>For reference, not practice: read the three state verbs together after a hot-plug, then subscribe in a second terminal while you switch tags. Events raised by your own Lua hooks arrive one cascade round deeper, drained between event-loop passes, and stop with a warning past round 16.</p>
+
+<h3>Edge cases and failure catalog</h3>
+<dl>
+<dt>Startup exits 1 with <code>XDG_RUNTIME_DIR must be set</code></dt>
+<dd>No runtime directory, no sockets. Set it in the session environment; tam-pane does not invent one.</dd>
+<dt>Startup refused: retired backend name</dt>
+<dd><code>TAM_PANE_BACKEND=wlroots</code>, <code>WLR_BACKENDS=drm</code> or <code>TAM_PANE_INPUT=wlr</code> name a removed backend. Unset them for tam KMS, or select headless/nested explicitly.</dd>
+<dt>A privileged global is missing in a client</dt>
+<dd>Expected for sandboxed (<code>wp_security_context_v1</code>) or cross-UID clients, and for everyone but the locker or a <code>tp.capture</code> connection on lock/capture globals. Check the client&apos;s context before filing a compositor bug.</dd>
+<dt><code>msg</code> connects but <code>desktop select</code> refuses</dt>
+<dd>Selection is validated against the actual mode and output; an out-of-range number or a disabled output changes nothing. Read <code>msg desktop</code> for the legal ranges first.</dd>
+<dt>An output vanishes and returns changed</dt>
+<dd>Up to 8 removed monitors are parked under their output name with view and layouts, so a suspend/resume re-add restores them; parked windows are dropped when they unmap or are explicitly moved. The journal line for a parked output is catalogued on <a href="tamlinux/troubleshooting.html">Tamlinux messages and what to do</a>.</dd>
+<dt>Refused tag views</dt>
+<dd>Showing the current set, showing empty, or toggling the last tag out of a view changes nothing. The refusal is in the tag module, so chords, <code>msg</code> and Lua all refuse identically.</dd>
+</dl>
+
+<h3>Trade-offs</h3>
+<p><strong>Native wire and platform layers over wlroots.</strong> We keep wlroots&apos; field names and semantics where a reader benefits, but own the message tables (generated C, looked up by opcode, no XML parsed at runtime), the KMS backend and the renderer seam. The cost is ours to pay: SHM uploads copy twice today, and protocol lifecycle bugs are now ours to find. The gain is a small, auditable binary with no compositor-stack dependency between the kernel interfaces and our code.</p>
+<p><strong>Explicit backend selection over autocreate.</strong> A guessed backend once meant probing displays and picking by heuristic; now the wrong environment is a clear refusal at startup. The cost is that a stray <code>DISPLAY</code> or <code>WLR_BACKENDS</code> in a develop shell stops tam-pane until unset — the error message names the fix.</p>
+<p><strong>Tag masks over numbered workspaces.</strong> Internally a window can carry several tags and a view is a mask, which a single-number workspace cannot express. The <code>ext-workspace</code> protocol still exposes groups 1–9 per monitor for clients that think in workspaces; the mask is the truth underneath.</p>
+
+<section class="quiz">
+<h3>Check yourself</h3>
+<details class="q open">
+<summary><i>A screenshot tool in a sandbox sees <code>wl_compositor</code> but no screencopy global, while the same tool outside the sandbox works. Bug or policy?</i></summary>
+<p>Policy, twice over: screencopy is privileged, so a security-context client is filtered out at the registry, and raw capture additionally requires a <code>tp.capture</code>-authorized connection. The reasoning to check first is the client&apos;s context and launch path, not the compositor.</p>
+</details>
+<details class="q open">
+<summary><i>Why does frame collection discard the whole frame on allocation failure instead of painting the leaves it already has?</i></summary>
+<p>One sound line: painting a prefix of the stack would present a frame that never existed — some windows new, some old — whereas skipping the frame keeps full damage, so the next present redraws everything correctly.</p>
+</details>
+</section>
+
+<h3>Sources</h3>
+<p>Owning source at <code>tam-pane b2214e4</code>, cited where its claims are made above: <code>src/main.c</code>, <code>src/server.c</code>, <code>src/security_policy.c</code>, <code>src/ipc.c</code> and <code>src/ipc_proto.c</code>, <code>src/wire/</code>, <code>include/tam-pane/tags.h</code>, the layer enum in <code>include/tam-pane/server.h</code>, <code>tp_backend.h</code> and <code>swapchain.h</code>; architecture notes <code>arch/protocols.md</code>, <code>arch/backend.md</code>, <code>arch/scene.md</code> and <code>arch/platform.md</code> in the same repository. General background: <a href="bibliography/wayland-protocol.html">Wayland protocol</a>, <a href="bibliography/drm-kms.html">Linux DRM/KMS Documentation</a>, <a href="bibliography/mesa.html">Mesa 3D Graphics Library Documentation</a>.</p>
+<p><strong>Open problems.</strong> Two classified interfaces, <code>wl_drm</code> and <code>wp_linux_drm_syncobj_manager_v1</code>, are listed as active in <code>arch/protocols.md</code>, but no advertisement was found in <code>src/wire/</code> at <code>b2214e4</code>; this page therefore claims only their classification, not their advertisement, and the disagreement is recorded for the tam-pane owner. The practical frontier is the SHM double copy: uploading at commit time and releasing the client buffer afterwards is the planned fix, and native syncobj support stays deferred unless a client requires it.</p>
+</section>
+
+<h2>Where next</h2>
+<ul>
+<li><a href="desktop/navigation/workspaces.html">Organizing windows and screens</a> — the tag model from the user side, with the measured <code>msg desktop</code> reading.</li>
+<li><a href="tamlinux/troubleshooting.html">Tamlinux messages and what to do</a> — exact tam-pane journal and startup messages, by search.</li>
+<li><a href="tamlinux/development/tam.html">The tam Command: Architecture, Coding, and Lifecycle</a> — the reader you are using to read this page, built the same way.</li>
+<li><a href="desktop/windowing/wayland.html">How Wayland draws windows</a> — surfaces and presentation without the Tamlinux specifics.</li>
+</ul>
+</body>
+</html>

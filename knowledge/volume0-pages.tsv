@@ -4949,8 +4949,10 @@ tamlinux/index.html	tamlinux/development/index.html	neutral-keep
 tamlinux/index.html	tamlinux/development/package-versions.html	neutral-keep	
 tamlinux/index.html	tamlinux/development/patches.html	neutral-keep	
 tamlinux/index.html	tamlinux/development/plugins.html	neutral-keep	
+tamlinux/index.html	tamlinux/development/tam-pane.html	neutral-keep	
 tamlinux/index.html	tamlinux/development/tam.html	neutral-keep	
 tamlinux/install.html	tamlinux/components.html	neutral-keep	
+tamlinux/troubleshooting.html	tamlinux/development/tam-pane.html	neutral-keep	
 tamlinux/upgrade.html	systems/recovery/rollback.html	neutral-keep	
 terminal/index.html	glossary/t/terminal-emulator.html	neutral-keep	
 terminal/index.html	tamlinux/components.html	neutral-keep	
