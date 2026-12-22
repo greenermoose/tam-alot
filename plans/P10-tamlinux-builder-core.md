@@ -1,6 +1,6 @@
 # P10 · PH08 Tamlinux builder core
 
-**Status:** In progress. tam-pane architecture authored at corpus `0.180.0` (W81), Ta toolkit authored at corpus `0.181.0` (W82), tam-last terminal authored at corpus `0.182.0` (W83) and the Lua scripting surface authored at corpus `0.183.0` (W85), all awaiting non-author review and Fred acceptance. Remaining items: the plugin API, and building and debugging Tamlinux.
+**Status:** In progress. tam-pane architecture authored at corpus `0.180.0` (W81), Ta toolkit authored at corpus `0.181.0` (W82), tam-last terminal authored at corpus `0.182.0` (W83), the Lua scripting surface authored at corpus `0.183.0` (W85) and the plugin API authored at corpus `0.184.0` (W86), all awaiting non-author review and Fred acceptance. Remaining item: building and debugging Tamlinux.
 
 ## Goal
 
@@ -59,6 +59,19 @@ named commit:
   `programming/lua.html`, and two `neutral-keep` manifest rows.
 - **Plugin API.** Beyond the dock-widget page: lifecycle, permissions,
   versions, publishing, and one plugin built end to end.
+  **Authored at 0.184.0 (W86):** new Volume 1 `tamlinux/development/plugin-api.html`
+  ladder sourced from tam-twig at `844b0d2` (0.4.32) — the fifteen default
+  dock widget ids and their native builders in tam-dock, seeded layout and
+  settings lifecycle, the helper resolution order (`TAMLINUX_PLUGINS_DIR`
+  with no fallback, `TAMLINUX_KEYBOARD_LAYOUTS`), closed-environment helper
+  jobs, and the shell-host manifest registry measured as validating Lua
+  plugins that nothing in the session path loads yet (the shipped helper
+  dirs carry no manifest; the empty `entries` scan is quoted as printed).
+  One manifest plugin is built and validated end to end in the learner
+  section, with its non-loading stated plainly; the live end-to-end path is
+  the helper-data override. Hub row, a pointer row on `plugins.html`, the
+  stale Quickshell/QML text in the Plugin glossary entry corrected, and two
+  `neutral-keep` manifest rows.
 - **Building and debugging Tamlinux.** Grow, `make` and `make install`,
   the Develop loop, logs, diagnosis, and a patch that gets accepted.
 

@@ -3,7 +3,7 @@ WHATNOW
 What tam-alot is doing and what comes next. Read this first;
 revise it at the end of every session (work/README-work).
 
-Updated: 2026-12-21, with W85
+Updated: 2026-12-21, with W86
 
 STATE
 
@@ -27,6 +27,28 @@ STATE
   rows. Awaiting non-author review and Fred
   acceptance; PH08's remaining items are the plugin
   API and building/debugging.
+
+  W86 (0.184.0) took PH08's fifth slice (P10,
+  plugin API): new Volume 1
+  tamlinux/development/plugin-api.html ladder covering
+  the fifteen default dock widget ids and their native
+  builders in tam-dock (tam-twig at 844b0d2, 0.4.32),
+  seeded layout/settings lifecycle, the helper
+  resolution order (TAMLINUX_PLUGINS_DIR with no
+  fallback, TAMLINUX_KEYBOARD_LAYOUTS first for
+  keyboards), closed-environment helper jobs, and the
+  shell-host manifest registry measured as validating
+  Lua plugins nothing in the session path loads yet:
+  no shipped plugin dir carries a manifest and the
+  only plugin_entries caller is tests/test_host.lua.
+  The learner section builds one manifest plugin end
+  to end through validate/entries with its
+  non-loading stated plainly; hub row, a pointer row
+  on plugins.html, the stale Quickshell/QML text in
+  the Plugin glossary entry corrected, and two
+  neutral-keep manifest rows. Awaiting non-author
+  review and Fred acceptance; PH08's remaining item
+  is building and debugging Tamlinux.
 
   Phase B (W49, 0.166.9) synced the vendored linter from tam-bud's
   hardened corpus checks and fixed the real defects the stricter
@@ -556,12 +578,12 @@ NEXT
      (tam-pane architecture, W81, 0.180.0),
      second slice (Ta toolkit, W82, 0.181.0)
      and third slice (tam-last terminal, W83,
-     0.182.0) and fourth slice (Lua scripting
-     surface, W85, 0.183.0) are authored and
+     0.182.0), fourth slice (Lua scripting
+     surface, W85, 0.183.0) and fifth slice
+     (plugin API, W86, 0.184.0) are authored and
      awaiting non-author review and Fred
-     acceptance. Its remaining items, in P10
-     order: the plugin API and building and
-     debugging Tamlinux.
+     acceptance. Its remaining item, in P10
+     order: building and debugging Tamlinux.
   2. P24's two open points are deferred by Fred to when
      their work starts: help-link spelling with PH22
      stage 1 (after PH07), tester questions with the

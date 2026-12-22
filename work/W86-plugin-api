@@ -1,0 +1,224 @@
+W86 PLUGIN API (P10 / PH08 FIFTH SLICE)
+
+Date: 2026-12-21
+AI harness: Muse Code
+AI model: muse-ember-1.1
+Commits: the commits adding this record
+Continues: W85
+
+Asked (Fred, verbatim prompts of this session):
+"Do the next work slice to improve the knowledge corpus in
+tam-alot." (a plan for this slice was presented and accepted),
+then: "go"
+
+SLICE HEADER (docs/corpus-slice-brief.md)
+
+- Goal: a reader who builds or extends Tamlinux can name
+  every shipped dock widget id and its native builder, say
+  where a widget's helper files and settings live and in
+  what order they are found, build one manifest plugin
+  through the registry end to end, and state plainly that
+  nothing in the shipped session loads manifest plugins
+  yet — with the measuring command to prove it.
+- Plan item: plans/P10-tamlinux-builder-core.md,
+  "Plugin API. Beyond the dock-widget page: lifecycle,
+  permissions, versions, publishing, and one plugin built
+  end to end" (PH08 fifth item, in P10 order after W85
+  Lua scripting surface). PH07 non-author reviews (W75,
+  W76, W77, W79, W80), PH08 non-author reviews (W81, W82,
+  W83, W85), Fred acceptance of W75-W85 and the P09
+  real-install walkthrough are still pending and do not
+  block it (W81-W85 precedent). P10's remaining item
+  (building/debugging) is the next slice.
+- Claim: tam-alot scopes knowledge/tamlinux/development/
+  plugin-api.html, knowledge/tamlinux/development/
+  plugins.html, knowledge/tamlinux/development/index.html,
+  knowledge/glossary/p/plugin.html,
+  knowledge/volume0-pages.tsv, VERSION, knowledge/version,
+  ROADMAP.md, plans/P10-tamlinux-builder-core.md,
+  work/W86-plugin-api, work/WHATNOW; tam-bud scopes
+  knowledge/version and ROADMAP.md for the shared version
+  bump. tam-twig is read-only source for this slice; no
+  component code changes. New cross-volume links (two
+  neutral-keep rows in tam-alot volume0-pages.tsv, both
+  declared up front): the breadcrumb tamlinux/index.html
+  -> plugin-api.html and plugin-api.html ->
+  tamlinux/troubleshooting.html. No Volume 0 page is
+  edited, so tam-bud needs no volume1-pages.tsv row.
+  Preflight: fred-tamlinux-session-start ran clean;
+  fred-tamlinux-status --check flags stale
+  tamlinux-private status/current.md and PRIORITIES.md —
+  a Tamlinux stage-records matter in another repo,
+  reported to Fred and kept out of this corpus slice.
+  No other session held claims or inbox messages in
+  either checkout at claim time.
+- Owning volumes: tamlinux/development/plugin-api.html
+  is new in Volume 1 (tam-alot), beside tam-pane.html,
+  tam-atom.html, tam-last.html and lua.html; checked
+  before creating: no plugin-api page in either volume.
+  plugins.html (Volume 1) gains one expert pointer row;
+  its novice/learner layout teaching is unchanged.
+  glossary/p/plugin.html (Volume 1) learner/expert text
+  is corrected in the same slice (see Disagreements).
+- Pages: tam-alot knowledge/tamlinux/development/
+  plugin-api.html (new ladder); hub row in
+  tamlinux/development/index.html; pointer sentence in
+  tamlinux/development/plugins.html expert section;
+  glossary/p/plugin.html learner/expert correction plus
+  a Learn-more link.
+- Templates: docs/templates/ladder.html shape, matching
+  lua.html in the same folder. Declared levels:
+  novice, learner, expert.
+- Sources: tam-twig at 844b0d2 (VERSION 0.4.32; every
+  file cited on the page unchanged at HEAD 7710714,
+  verified by diff — that commit touches only plan/work
+  records): src/main.c (add_control strcmp dispatch,
+  pin_info app: form, entry_id string-or-object,
+  GROUP_LIMIT 32 / CONTROL_LIMIT 96, layout and
+  settings paths), src/bar-widgets.c
+  (bar_widgets_supported), src/dock-util.c
+  (dock_plugin_helper root order, dock_exe_prefix,
+  dock_closed_env env -i plus allowlist),
+  src/clock-widget.c and src/calendar-widget.c
+  (fetch-events.lua / manage-event.lua helpers,
+  clock_save_settings atomic 0600), src/keyboard-board.c
+  (find_layouts_dir: TAMLINUX_KEYBOARD_LAYOUTS first),
+  src/monitor-widget.c (find_monitor_helper executable
+  check, closed-env keys), src/desktop/shell/host/
+  dock_start.lua (seed-if-absent via temp+fsync+link,
+  env defaults, exec tam-dock --menu-control),
+  src/desktop/shell/host/registry.lua (validate_manifest
+  rules, plugin_entries per-plugin scan),
+  src/desktop/shell/host/settings_store.lua (version 1
+  entries, MAX_STRING 512, JSON helpers borrowed from
+  registry), data/dock-layout.json (15 ids),
+  src/desktop/plugins/fred.* (helper dirs; no
+  manifest.json in any), Makefile install rules
+  (SESSION_TREES, dock-layout.json install path),
+  tests/test_host.lua (only live caller of
+  plugin_entries, found by grep over src/ and tests/).
+  Primary language source: bibliography/
+  lua-5-5-manual.html.
+
+AUTHOR CHECKS
+
+- [x] Reference tables (expert): 15 default layout ids
+  by section with builder files (12 *-widget.c seat 13,
+  keyboard-widget.c seating two; bar-widgets.c seats
+  two; calendar/display/power unseated by default);
+  helper resolution order per widget; manifest field
+  rules; settings document shape.
+- [x] Mechanism: dock_start seeds layout/settings once
+  (exists-or-symlink check, mkstemp+fsync+link) and
+  execs tam-dock; add_control strcmp dispatch in
+  main.c with silent NULL skip and app: pin fallback;
+  dock_plugin_helper first-hit order with
+  TAMLINUX_PLUGINS_DIR absolute-only and no fallback;
+  tam_exec jobs under dock_closed_env; registry
+  validate/entries semantics and its shelved status
+  (grep: only tests/test_host.lua calls
+  plugin_entries; settings_store borrows JSON helpers
+  only; no shipped manifest.json).
+- [x] Quantities: 15 ids by grep -c over the installed
+  dock-layout.json (1+6+8); 15 *-widget.c files,
+  20,185 lines (wc -l at the pin); layouts index = 2
+  field layouts + pc104-standin.json + fallback pc104
+  (tam.json decode as printed); this host's
+  settings.json = version 1, 2 entries (fred.clock,
+  fred.tamversion); GROUP_LIMIT 32 x 3 = 96 controls.
+- [x] Trade-offs: native C widget (full toolkit,
+  rebuild to change) vs helper data/scripts (no
+  rebuild, resolution-order traps) vs shelved manifest
+  registry (validator tested, loader and execution
+  policy absent); closed-environment jobs over
+  inherited environment.
+- [x] Failure catalog: unknown id silently skipped
+  (incl. malformed app: pins and >32 entries);
+  TAMLINUX_PLUGINS_DIR shadow with no fallback;
+  ~/.local/share helpers inert for the packaged dock
+  (stale Python clock helpers on this host named);
+  monitor helper executable-bit requirement; layout
+  seeding never overwrites; manifest id != directory
+  name per-plugin rejection; settings unknown-id
+  rejection in the Lua store vs per-widget C writes.
+- [x] Check yourself: learner quiz (2), expert quiz
+  (2), folded answers with one line of reasoning.
+- [x] Close: owning sources at the named commits cited
+  in place plus the Lua 5.5 manual bibliography entry;
+  open problems name the missing loader/execution
+  policy and the glossary correction.
+- [x] Every command run as printed 2026-12-21 on
+  bosgame-tamlinux: ls -1 over the installed plugins
+  tree and fred.keyboard/layouts; the registry learner
+  sequence at /tmp/tam-plugin-example (validate good
+  exit 0 with the JSON load record; validate broken
+  exit 1 "entry point does not exist: Missing.lua";
+  entries over the scratch dir maps fred.example,
+  reports fred.broken, exit 0; entries over the
+  shipped tree prints {} with four "manifest.json is
+  missing" lines, exit 0); grep -c '"id"' = 15; both
+  tam.json one-liners (layouts count/stand-in/fallback;
+  settings version/entries). The cp -r layouts example
+  was verified to a /tmp scratch target with identical
+  listing (home-directory writes are sandbox-denied);
+  the target in the page is ~/my-layouts. No Wayland
+  test was run: nothing printed binds a socket, and
+  the keyboard-dock pickup is stated as traced from
+  find_layouts_dir/tests, not measured live.
+  Learner sandbox output is labelled fixed teaching
+  data.
+- [x] Northstar: title/keywords carry reader words
+  (plugin, dock widget, tam-dock, fred.clock,
+  layout.json, settings.json, manifest.json,
+  registry.lua, TAMLINUX_PLUGINS_DIR); manifest
+  surface marked proposed wherever described;
+  measured claims dated with host; shipped-tree scan
+  shown so the non-loading claim is checkable by the
+  reader in one command.
+- [x] Disagreements named, code followed: the
+  registry validates manifest plugins completely yet
+  nothing in the session path loads them (only
+  tests/test_host.lua calls plugin_entries; shipped
+  fred.* dirs are helper dirs with no manifest.json)
+  — the page presents manifest plugins as proposed
+  with a working validator and quotes the empty scan.
+  glossary/p/plugin.html described a retired
+  Quickshell/QML contract (tamlinux/desktop/plugins/,
+  Launch.qml); its learner/expert text is corrected
+  in this same slice to the native-widget surface.
+  Stale ~/.local/share/tamlinux/plugins/fred.clock
+  Python helpers on this host vs shipped Lua helpers
+  named in the failure catalog (packaged dock never
+  reads the ~/.local copy).
+
+REVIEWER BLOCK
+
+- Reviewer: pending -- a fresh non-author session
+  fills this block (rerun every printed command,
+  recount the 15 ids and 20,185 widget lines at
+  tam-twig 844b0d2, recheck the plugin_entries caller
+  grep and the shipped-tree entries scan, expert-
+  missing pass over what a Tamlinux widget builder
+  needs).
+
+DONE WHEN
+
+- [x] make lint passes (page-scoped while writing;
+  full run clean).
+- [x] make corpus-check passes in tam-alot with both
+  volumes assembled (2291 pages rendered); make check
+  passes in tam-alot (check-repo, unit tests, full
+  lint, cross-volume manifests, keybinding reference).
+- [x] Version files and ROADMAP lines agree in both
+  repositories (0.184.0).
+- [x] This record written and WHATNOW revised.
+- [x] Commits carry only claimed paths, on dev, with
+  Co-authored-by / AI-Tool / AI-Model trailers. No
+  stage word, tag, or push to test or main is part of
+  a slice.
+
+Checked against: tam-twig 844b0d2 (0.4.32; cited files
+unchanged at HEAD 7710714 by diff), installed tree
+/usr/lib/tamlinux/current/share/tamlinux on
+bosgame-tamlinux, 2026-12-21; Lua 5.5.1 runner for
+registry and tam.json commands as printed.

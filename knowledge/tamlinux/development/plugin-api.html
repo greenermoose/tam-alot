@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Dock plugins: widgets, helpers and the manifest registry</title>
+<meta name="topic" content="plugin-api">
+<meta name="summary" content="Extending the Tamlinux dock: native fred.* widgets, helper files and settings, plus the manifest registry that validates plugins it does not load yet">
+<meta name="keywords" content="plugin, dock widget, tam-dock, fred.clock, fred.keyboard, fred.monitor, layout.json, settings.json, manifest.json, registry.lua, helper, TAMLINUX_PLUGINS_DIR, TAMLINUX_BAR_LAYOUT, app pin, bar layout">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="tamlinux">
+<meta name="parent" content="tamlinux/development/index.html">
+<meta name="prereqs" content="plugins, c-fluency">
+<meta name="kind" content="how-to">
+<meta name="skills" content="contributing.novice, contributing.learner, contributing.expert">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="tamlinux/index.html">Tamlinux</a> / <a href="tamlinux/development/index.html">Developing Tamlinux</a> / Dock plugins: widgets, helpers and the manifest registry</p></nav>
+
+<p>The bar at the edge of your screen is one program, <code>tam-dock</code>, and everything in it is there because a <a href="glossary/w/widget.html">widget</a> id in a layout file said so. This page is about extending that bar: which ids exist, where a widget&apos;s helper files and settings live, what a <a href="glossary/p/plugin.html">plugin</a> <a href="glossary/m/manifest.html">manifest</a> may claim, and — measured, not guessed — which of those surfaces the shipped dock actually loads today. For reading and rearranging the bar as a user, start at <a href="tamlinux/development/plugins.html">Dock Widgets and Layout</a>.</p>
+
+<section data-level="novice">
+<h2>One bar, three kinds of extension</h2>
+<p>Three different things can put something in the bar. First, <strong>native widgets</strong>: controls compiled into tam-dock itself — the clock, the weather readout, the workspace buttons. Their code is C, written with the <a href="tamlinux/development/tam-atom.html">tam-atom toolkit</a>, and it ships inside the dock binary; there is no separate file to install. Second, <strong>helper files</strong>: data and small programs a native widget loads at run time, such as the keyboard layout descriptions or the clock&apos;s calendar fetcher. Helpers live in per-plugin directories named after the widget, and unlike native code they can be replaced without rebuilding the dock. Third, <strong>app pins</strong>: layout entries of the form <code>app:&lt;desktop-file&gt;.desktop</code>, which put a launcher button for an installed application in the bar.</p>
+<h3>Why it matters</h3>
+<p>The three kinds fail differently, and telling them apart is most of debugging a bar. An unknown widget id in your layout is quietly skipped — the bar simply has a gap where you expected a control. A missing helper file leaves the widget present but empty or inert. And a manifest plugin that validates perfectly still will not appear, because — as the expert section shows by measurement — nothing in the shipped session loads manifest plugins yet. Knowing which kind you are holding tells you which directory to look in before you change anything.</p>
+<h3>How to think about it</h3>
+<p>Think of the layout file as a seating plan: it names who sits where (left, center, right), not how each control works. The <strong>settings</strong> file is the per-widget notebook beside it: one entry per widget id with that widget&apos;s own choices, such as the clock&apos;s time format. A <strong>helper directory</strong> is a widget&apos;s toolbox — files the widget opens by name when it needs data the binary does not carry. And a <strong>manifest</strong> is a claim slip a future kind of plugin would present at the door: its id, its kind, and the entry file it wants loaded. The registry checks the slip; checking is not the same as admitting.</p>
+<h3>New words</h3>
+<dl>
+<dt><a href="glossary/w/widget.html">Widget</a></dt>
+<dd>A control in the bar — a button, readout or group of buttons — identified by a dotted id such as <code>fred.clock</code> or <code>tamlinux.audio</code>.</dd>
+<dt>Helper</dt>
+<dd>A file a native widget loads by name from its plugin directory: layout data, a fetch script, or a small executable the widget runs as a job.</dd>
+<dt>Manifest</dt>
+<dd>A <code>manifest.json</code> file describing a Lua plugin: schema version, id, kinds and entry points. The registry validates it; no shipped plugin carries one yet.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Read your layout, then build a manifest plugin on paper</h2>
+<p><strong>Goal:</strong> read the layout and settings your session actually uses, locate each shipped helper directory, and build a small manifest plugin far enough to watch the registry accept it, reject a broken twin, and leave both kinds of shipped plugin off its map — with the reason printed.</p>
+<h3>Background knowledge</h3>
+<ul>
+<li><a href="tamlinux/development/plugins.html">Dock Widgets and Layout</a> — what the layout file controls, for the reader arranging the bar.</li>
+<li><a href="programming/lua.html">Lua: a language for giving programs instructions</a> — the registry is a Lua program; you only need to run it, not read it.</li>
+</ul>
+<p>Your session seeded two files the first time the dock started: <code>$XDG_CONFIG_HOME/tamlinux/shell/layout.json</code> (usually <code>~/.config/tamlinux/shell/layout.json</code>) and a <code>settings.json</code> beside it. The dock reads the layout from <code>$TAMLINUX_BAR_LAYOUT</code> when that variable is set, else from the seeded path. This sandbox shows fixed sample output; it does not read your files.</p>
+<tam-sandbox
+  title="Try it: Read a sample layout"
+  prompt="alex@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="plain"
+  goal="Read a layout file">
+  <tam-cmd match="cat ~/.config/tamlinux/shell/layout.json" goal="true" hint="Look at position, the three sections, and one widget id in each.">
+    <out>{
+  "centerAnchor": "fred.clock",
+  "layout": {
+    "left": [{ "id": "fred.workspaces" }],
+    "center": [{ "id": "fred.clock" }]
+  }
+}</out>
+  </tam-cmd>
+  <tam-init>Try: cat ~/.config/tamlinux/shell/layout.json</tam-init>
+  <tam-hint after="1">Each section is a list; an entry is either a bare id or an object with an id field.</tam-hint>
+  <tam-fallback>Try cat ~/.config/tamlinux/shell/layout.json (or type help).</tam-fallback>
+</tam-sandbox>
+<p>The sandbox is fixed teaching data. On this workstation the real file holds 15 widget ids (measured in the expert section), and its center anchor is the clock.</p>
+<p>Now ask where the helper directories are. They install below the dock&apos;s share tree, one directory per plugin id that carries helpers:</p>
+<pre class="session">
+$ ls -1 /usr/lib/tamlinux/current/share/tamlinux/plugins
+fred.agents
+fred.clock
+fred.keyboard
+fred.monitor
+README
+</pre>
+<p>Four helper dirs, and not one of them is a manifest plugin — hold that thought until the registry output below explains why that is expected, not a broken install.</p>
+<p>Build a manifest plugin in a scratch directory. A manifest names its schema version, its id (which must equal its directory name), the kinds it offers — <code>bar-widget</code> is required — and an entry point that must exist inside its own directory:</p>
+<pre class="session">
+$ mkdir -p /tmp/tam-plugin-example/fred.example
+$ printf '%s\n' '{"schemaVersion": 1, "id": "fred.example", "kinds": ["bar-widget"], "entryPoints": {"barWidget": "widget.lua"}}' &gt; /tmp/tam-plugin-example/fred.example/manifest.json
+$ printf '%s\n' '-- example widget entry point' &gt; /tmp/tam-plugin-example/fred.example/widget.lua
+$ lua5.5 /usr/lib/tamlinux/current/share/tamlinux/shell/host/registry.lua validate /tmp/tam-plugin-example/fred.example
+{"id": "fred.example", "root": "/tmp/tam-plugin-example/fred.example", "entry": "/tmp/tam-plugin-example/fred.example/widget.lua"}
+</pre>
+<p>Validation prints the load record — id, resolved root, resolved entry — and exits 0. Break the entry point and the same command refuses, naming the missing file, exit 1:</p>
+<pre class="session">
+$ mkdir -p /tmp/tam-plugin-example/fred.broken
+$ printf '%s\n' '{"schemaVersion": 1, "id": "fred.broken", "kinds": ["bar-widget"], "entryPoints": {"barWidget": "Missing.lua"}}' &gt; /tmp/tam-plugin-example/fred.broken/manifest.json
+$ lua5.5 /usr/lib/tamlinux/current/share/tamlinux/shell/host/registry.lua validate /tmp/tam-plugin-example/fred.broken
+registry: entry point does not exist: Missing.lua
+</pre>
+<p>Scanning a whole directory keeps the good plugin, leaves the broken one off the bar with a reason on stderr, and still exits 0 — one bad plugin never fails the scan:</p>
+<pre class="session">
+$ lua5.5 /usr/lib/tamlinux/current/share/tamlinux/shell/host/registry.lua entries /tmp/tam-plugin-example
+{"fred.example": "/tmp/tam-plugin-example/fred.example/widget.lua"}
+registry: left off the bar: fred.broken: entry point does not exist: Missing.lua
+</pre>
+<p>Run the same scan over the shipped helper tree and every shipped plugin is left off, for one repeated reason:</p>
+<pre class="session">
+$ lua5.5 /usr/lib/tamlinux/current/share/tamlinux/shell/host/registry.lua entries /usr/lib/tamlinux/current/share/tamlinux/plugins
+{}
+registry: left off the bar: fred.agents: manifest.json is missing
+registry: left off the bar: fred.clock: manifest.json is missing
+registry: left off the bar: fred.keyboard: manifest.json is missing
+registry: left off the bar: fred.monitor: manifest.json is missing
+</pre>
+<p>That empty result is the honest state of play, measured 2026-12-21 on bosgame-tamlinux: the registry can validate manifest plugins, but the shipped <code>fred.*</code> directories are helper dirs for native widgets, and no shipped plugin carries a manifest. Validating your example proves the claim slip is well formed; it does not put a widget in the bar. The expert section traces who, if anyone, reads these records in a live session.</p>
+<h3>What just happened</h3>
+<p><code>validate</code> checked one directory: manifest present and not a symlink, <code>schemaVersion</code> 1, a dotted-or-plain id with no slash, the <code>bar-widget</code> kind listed, and an entry point that exists and resolves inside the plugin root. <code>entries</code> repeats that per directory, additionally requires the manifest id to equal the directory name, maps each survivor id to its entry file, and reports each failure without stopping. Both commands are the registry module run as a program; the same checks are available to a host that dofiles it.</p>
+<h3>Try it</h3>
+<p>Change your example&apos;s manifest id to <code>fred.other</code> and rerun both commands: predict which one complains about the mismatch, and whether <code>entries</code> still exits 0. Then point <code>entries</code> at <code>/usr/lib/tamlinux/current/share/tamlinux/plugins/fred.keyboard</code> itself — predict the one-line problem it prints before you run it.</p>
+<h3>If it goes wrong</h3>
+<dl>
+<dt><code>registry: entry point does not exist: Missing.lua</code></dt>
+<dd>The manifest names a file that is not in the plugin directory. Create the file or fix <code>entryPoints.barWidget</code>; validation checks existence under the resolved root, so a path that escapes the directory is refused under a different message.</dd>
+<dt><code>entries</code> prints <code>{}</code> for the shipped tree</dt>
+<dd>Not a broken install. The four shipped dirs are helper directories for native widgets and carry no <code>manifest.json</code> — measured above, each is reported missing one. Helper plugins and manifest plugins are different surfaces.</dd>
+<dt><code>lua5.5: module 'ffi' not found</code> (on other runners)</dt>
+<dd>The registry binds libc <code>stat</code> and directory calls through Lua&apos;s <code>ffi</code> library. This workstation&apos;s Lua 5.5 carries <code>ffi</code> (measured); a runner without it cannot load the registry at all. Use the exact <code>lua5.5</code> above.</dd>
+</dl>
+<section class="quiz">
+<h3>Check yourself</h3>
+<p>Decide your answer before you reveal it.</p>
+<details class="q">
+<summary><i>Your manifest validates cleanly. Why is your widget still not in the bar?</i></summary>
+<p>Validation only checks the claim slip. At the pinned tam-twig commit nothing in the session path loads registry entries — the shipped widgets are native C, and the only caller of the entries scan is the host test suite.</p>
+</details>
+<details class="q">
+<summary><i><code>entries</code> over your scratch dir exits 0 although fred.broken is broken. Is the scan lying?</i></summary>
+<p>No: the contract is per-plugin. Survivors are mapped, failures are named on stderr and left off the bar, and the exit stays 0 so one bad plugin cannot fail the shell — the separating evidence is the <code>left off the bar</code> line, not the exit code.</p>
+</details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>Widgets compiled in, helpers loaded by name, manifests checked and shelved</h2>
+<p>Everything below was checked against tam-twig at commit <code>844b0d2</code> (version 0.4.32, the shipped dock; every file cited here is unchanged at tam-twig HEAD <code>7710714</code>, verified by diff), measured 2026-12-21 on bosgame-tamlinux against the installed tree under <code>/usr/lib/tamlinux/current/share/tamlinux</code>. The one-line version: a bar widget you can see today is native C in <code>tam-dock</code>; its plugin directory carries helper files the widget resolves by name; the manifest registry in the shell host validates Lua plugins that nothing in the session path loads yet. Each claim below names its file so a reviewer can recheck it at that commit.</p>
+
+<h3>Reference</h3>
+<p>The default layout (<code>data/dock-layout.json</code>, installed as <code>shell/host/dock-layout.json</code> and seeded into the user&apos;s config on first start) seats 15 ids:</p>
+<table>
+<tr><th>Section</th><th>Ids in order</th></tr>
+<tr><td>left</td><td><code>fred.workspaces</code></td></tr>
+<tr><td>center</td><td><code>tamlinux.indicators</code>, <code>fred.tamversion</code>, <code>fred.clock</code>, <code>tamlinux.keyboard-layout</code>, <code>fred.weather</code>, <code>fred.tides</code></td></tr>
+<tr><td>right</td><td><code>tamlinux.tray</code>, <code>fred.agents</code>, <code>tamlinux.bluetooth</code>, <code>tamlinux.network</code>, <code>tamlinux.audio</code>, <code>fred.keyboard</code>, <code>fred.monitor</code>, <code>fred.sysinfo</code></td></tr>
+</table>
+<p>Two of those builders live in <code>bar-widgets.c</code> together (<code>fred.workspaces</code> and <code>tamlinux.indicators</code>, dispatched by <code>bar_widgets_supported</code>). Of the fifteen <code>src/*-widget.c</code> files, twelve seat the other thirteen default ids — <code>keyboard-widget.c</code> seats two, <code>tamlinux.keyboard-layout</code> and <code>fred.keyboard</code>. The remaining three files seat nothing by default: <code>calendar-widget.c</code> is the clock&apos;s panel, while <code>display-widget.c</code> (<code>tamlinux.display</code>, also answered to by <code>fred.monitor</code> in the overflow glyph table) and <code>power-widget.c</code> (<code>tamlinux.power</code>) build bar widgets <code>add_control</code> accepts when a layout names them. Layout entries may be a bare string or an object with an <code>id</code> field (<code>entry_id</code> in <code>main.c</code>); each section holds at most 32 entries (<code>GROUP_LIMIT</code>), 96 controls in all.</p>
+<table>
+<tr><th>Helper need</th><th>Resolution order (<code>dock_plugin_helper</code>, <code>src/dock-util.c</code>)</th></tr>
+<tr><td><code>fred.clock</code>: <code>fetch-events.lua</code>, <code>manage-event.lua</code></td><td>1. <code>$TAMLINUX_PLUGINS_DIR/&lt;id&gt;/&lt;file&gt;</code> — only if the variable is set; it must be absolute, and a miss there returns nothing with no fallback. 2. <code>&lt;prefix&gt;/share/tamlinux/plugins/&lt;id&gt;/&lt;file&gt;</code> where prefix is the executable&apos;s parent of <code>bin/</code>. 3. <code>/usr/share/tamlinux/plugins/…</code>. 4. <code>/usr/lib/tamlinux/current/share/tamlinux/plugins/…</code>.</td></tr>
+<tr><td><code>fred.keyboard</code>: <code>layouts/index.json</code></td><td><code>TAMLINUX_KEYBOARD_LAYOUTS</code> first when it names a directory (<code>find_layouts_dir</code>), else the same helper order. The index names 2 field layouts, a stand-in file and a fallback id (measured below).</td></tr>
+<tr><td><code>fred.monitor</code>: <code>fred-monitor-state</code>, <code>fred-monitor-layout</code>, <code>fred-monitor-reset</code></td><td>Same helper order, then an executable-bit check (<code>find_monitor_helper</code>): a non-executable file is treated as absent.</td></tr>
+<tr><td><code>fred.agents</code></td><td>Ships a <code>LICENSE</code> only in its plugin dir; the widget runs its collectors under a closed environment instead (see Permissions).</td></tr>
+</table>
+<table>
+<tr><th>Manifest field</th><th>Rule (<code>validate_manifest</code>, <code>shell/host/registry.lua</code>)</th></tr>
+<tr><td><code>schemaVersion</code></td><td>Must be <code>1</code>.</td></tr>
+<tr><td><code>id</code></td><td>Non-empty string, no <code>/</code>, not <code>.</code> or <code>..</code>; unique across a scan; under <code>entries</code> it must equal the directory name.</td></tr>
+<tr><td><code>kinds</code></td><td>Array that must include <code>bar-widget</code>.</td></tr>
+<tr><td><code>entryPoints.barWidget</code></td><td>Relative path to an existing regular file that resolves inside the plugin root (symlink escape refused); the file may not be a symlink itself at the manifest path.</td></tr>
+<tr><td>Load record</td><td><code>{id, root, entry}</code> with absolute resolved paths — what <code>validate</code> prints.</td></tr>
+</table>
+<p>Per-widget settings live in <code>settings.json</code> beside the layout: <code>{"version": 1, "entries": {"&lt;id&gt;": {"id": "&lt;id&gt;", …}}}</code>. The C widgets read and write their own entries there (the clock&apos;s <code>clock_save_settings</code> writes atomically at mode <code>0600</code>); the Lua <code>settings_store.lua</code> validates the same document shape — known ids only, scalar values, strings at most 512 bytes (<code>MAX_STRING</code>) — borrowing its JSON helpers from the registry module.</p>
+
+<h3>How it works</h3>
+<p><strong>Seeding and launch.</strong> The session starts the shell host (<code>shell/host/dock_start.lua</code>, under <code>lua5.5 -E</code> from the session owner), which fills environment defaults — layout path, exclusivity, output selection, menu default — and seeds <code>settings.json</code> (empty entries) and the layout (from the installed <code>dock-layout.json</code>, or <code>TAMLINUX_DEFAULT_BAR_LAYOUT</code> when absolute) only where neither file nor symlink already exists, writing through a temp file, <code>fsync</code> and a hard link so a racing start cannot tear the file. It then execs <code>tam-dock --menu-control</code> with a sorted environment. Editing your seeded layout afterwards is therefore permanent: seeding never overwrites.</p>
+<p><strong>Widget creation.</strong> tam-dock reads the layout JSON, and for each section entry calls <code>add_control</code> in <code>src/main.c</code>: a <code>strcmp</code> chain over the ids above, each constructing its native widget and registering its panel. An id the chain does not know falls through to <code>pin_info</code>: only <code>app:&lt;name&gt;.desktop</code> (prefix <code>app:</code>, suffix <code>.desktop</code>, no slash, next char not <code>-</code>) becomes an application launcher button; anything else returns <code>NULL</code> and the entry is skipped without a word. There is no plugin-&gt;constructor table to extend from outside the binary — adding a native widget means adding a branch, a widget pair of files, and a rebuild.</p>
+<p><strong>Helpers and jobs.</strong> When a native widget needs a file, it asks <code>dock_plugin_helper(id, rel)</code> and gets the first existing regular file in the order tabled above. Executable helpers and shell-outs run as <code>tam_exec</code> jobs under <code>dock_closed_env</code>: the environment is rebuilt from <code>/usr/bin/env -i PATH=/usr/bin:/bin</code> plus a per-widget allowlist (the monitor allows <code>HOME</code>, locale, config and state homes, <code>WAYLAND_DISPLAY</code>, <code>TAM_PANE_SOCKET</code>, <code>TAMLINUX_BIN</code> and <code>TAMLINUX_PLUGINS_DIR</code>). The dock process itself runs with the session user&apos;s full privileges — native widgets are in-process code, not sandboxed guests.</p>
+<p><strong>The registry, and its shelved status.</strong> <code>registry.lua</code> is a complete validator: <code>validate_directory</code> requires a non-symlink <code>manifest.json</code>, and <code>plugin_entries</code> scans a plugins dir, skipping dot-names, leaving each invalid plugin off the map with a named problem. But at <code>844b0d2</code> its only caller outside itself is <code>tests/test_host.lua</code>; <code>dock_start.lua</code> never calls it, <code>settings_store.lua</code> borrows only its JSON helpers, and no shipped plugin directory contains a manifest. The learner section&apos;s empty scan over the shipped tree is that fact measured. Treat manifest plugins as <em>proposed, with a working validator</em> — the page says so wherever it describes them.</p>
+
+<h3>Quantities</h3>
+<p>Predicted from the sources, then measured 2026-12-21 on bosgame-tamlinux:</p>
+<pre class="session">
+$ grep -c '"id"' /usr/lib/tamlinux/current/share/tamlinux/shell/host/dock-layout.json
+15
+$ ls -1 /usr/lib/tamlinux/current/share/tamlinux/plugins/fred.keyboard/layouts
+hp-15-f233wm-us.json
+index.json
+lenovo-calliope.json
+pc104-standin.json
+README
+$ lua -e 'package.path = "/usr/share/tamlinux/lua/?.lua;" .. package.path; local j = require("tam.json"); local d = j.decode(io.open("/usr/lib/tamlinux/current/share/tamlinux/plugins/fred.keyboard/layouts/index.json"):read("a")); print(#d.layouts .. " layouts, stand-in " .. d.standIn .. ", fallback " .. d.fallback); for i, l in ipairs(d.layouts) do print(i .. ". " .. l.id .. " (" .. l.file .. ")") end'
+2 layouts, stand-in pc104-standin.json, fallback pc104
+1. lenovo-calliope (lenovo-calliope.json)
+2. hp-15-f233wm-us (hp-15-f233wm-us.json)
+$ lua -e 'package.path = "/usr/share/tamlinux/lua/?.lua;" .. package.path; local j = require("tam.json"); local d = j.decode(io.open(os.getenv("HOME") .. "/.config/tamlinux/shell/settings.json"):read("a")); local ks = {}; for k in pairs(d.entries) do ks[#ks+1] = k end; table.sort(ks); print("version " .. d.version .. ", " .. #ks .. " entries: " .. table.concat(ks, ", "))'
+version 1, 2 entries: fred.clock, fred.tamversion
+</pre>
+<p>The arithmetic closes: 15 ids in the default layout (1 + 6 + 8 by section) against 15 <code>src/*-widget.c</code> files totalling 20,185 lines at the pin (<code>wc -l</code> in a tam-twig checkout). Twelve of those files seat thirteen default ids — <code>keyboard-widget.c</code> seats two, <code>tamlinux.keyboard-layout</code> and <code>fred.keyboard</code> — while <code>calendar-widget.c</code> is the clock&apos;s panel with no bar id, <code>display-widget.c</code> and <code>power-widget.c</code> build widgets <code>add_control</code> accepts but the default layout leaves unseated, and <code>bar-widgets.c</code> supplies the remaining two seated ids. The keyboard index carries 2 field layouts; when neither matches the attached keyboard, the renderer falls back to the stand-in file and ultimately to id <code>pc104</code>. This host&apos;s settings hold entries for 2 of the 15 ids — settings exist per widget that has choices, not per seated id.</p>
+
+<h3>Advanced usage</h3>
+<p>For reference, not practice. The two live extension paths, in the shape the code actually takes:</p>
+<p><strong>Add a helper-data plugin (no rebuild).</strong> Copy a shipped layouts directory, add your board, register it in the copy&apos;s index, and point the widget at the copy for the next session. The keyboard path resolves its directory from <code>TAMLINUX_KEYBOARD_LAYOUTS</code> before the helper order, so a private copy wins without touching the installed tree:</p>
+<pre class="session">
+$ cp -r /usr/lib/tamlinux/current/share/tamlinux/plugins/fred.keyboard/layouts ~/my-layouts
+$ ls -1 ~/my-layouts
+hp-15-f233wm-us.json
+index.json
+lenovo-calliope.json
+pc104-standin.json
+README
+</pre>
+<p>Each <code>layouts</code> entry in <code>index.json</code> carries <code>id</code>, <code>file</code>, <code>name</code> and a <code>match</code> object (vendor/product or system fields plus a name pattern); a board file carries <code>schemaVersion</code>, <code>id</code>, <code>name</code> and key <code>rows</code>. Add both, then start the session with <code>TAMLINUX_KEYBOARD_LAYOUTS=$HOME/my-layouts</code> in its environment and the explorer matches your board first. That last step is traced from <code>find_layouts_dir</code> in <code>keyboard-board.c</code> and covered by <code>tests/keyboard-board.c</code>; it was not re-measured in a running dock for this page. The same pattern serves the clock: <code>TAMLINUX_PLUGINS_DIR</code> pointed at a directory holding <code>fred.clock/fetch-events.lua</code> replaces the fetcher for every widget at once — with the no-fallback warning in the catalog below.</p>
+<p><strong>Add a native widget (rebuild).</strong> In a tam-twig checkout: write <code>src/&lt;name&gt;-widget.c/.h</code> with an id define in the header (the pattern of <code>KEYBOARD_LAYOUT_ID</code>); add a <code>strcmp</code> branch to <code>add_control</code> in <code>src/main.c</code> constructing the widget and calling <code>register_panel</code>; add the id to <code>data/dock-layout.json</code> if it should seat by default; resolve any helper files through <code>dock_plugin_helper</code> and run jobs under <code>dock_closed_env</code>; add the widget&apos;s tests beside <code>tests/*-widget.c</code> and its headless Lua twin where the widget draws. There is no registration table to append to — the branch <em>is</em> the registration, which is why native widgets ship only with a new tam-twig.</p>
+<p><strong>Permissions, stated plainly.</strong> Native widgets run in-process with the dock&apos;s privileges; helper executables run as the session user under a rebuilt, allowlisted environment; neither is sandboxed. The registry&apos;s containment checks (entry inside the root, manifest not a symlink, id equals directory) limit where a <em>proposed</em> manifest plugin may point, not what its entry file could do if a loader ever ran it — a loader would need its own execution policy, which does not exist at this commit. Per-widget settings files are written <code>0600</code> by the C widgets.</p>
+
+<h3>Edge cases and failure catalog</h3>
+<dl>
+<dt>An id in your layout produces no widget and no error</dt>
+<dd>Unknown ids are skipped silently (<code>add_group</code> continues past a <code>NULL</code> from <code>add_control</code>). Separating check: compare your ids against the Reference table; only the <code>app:&lt;name&gt;.desktop</code> form is otherwise accepted, and a malformed pin (<code>app:-x.desktop</code>, a slash, a missing suffix) falls through to the same silence. A section past 32 entries is also truncated silently.</dd>
+<dt><code>TAMLINUX_PLUGINS_DIR</code> set, helpers suddenly missing</dt>
+<dd>Once the variable is set (absolute required), <code>dock_plugin_helper</code> looks <em>only</em> there and returns nothing on a miss — no fallback to the installed tree. A relative value is refused outright. Unset it, or mirror the full <code>fred.&lt;id&gt;/</code> tree you mean to shadow.</dd>
+<dt>Your edited helper in <code>~/.local/share/tamlinux/plugins/</code> has no effect</dt>
+<dd>For the packaged dock the executable prefix is <code>/usr</code>, so root 2 is <code>/usr/share/tamlinux/plugins</code> and root 4 is the current tree — <code>~/.local/share</code> is consulted only by a dock installed under <code>~/.local</code> (its own prefix) or via <code>TAMLINUX_PLUGINS_DIR</code>. This workstation carries a stale <code>~/.local</code> clock copy (Python helpers) beside the shipped Lua ones; the packaged dock never reads it.</dd>
+<dt>A monitor helper is present but the panel cannot run it</dt>
+<dd><code>find_monitor_helper</code> additionally requires the executable bit; a data file copied without <code>+x</code> is treated as absent. Check with <code>ls -l</code> on the resolved root&apos;s file.</dd>
+<dt>Your layout edits vanished after a reinstall</dt>
+<dd>Seeding happens once, where no file or symlink exists. A reinstall does not reseed, and deleting the seeded file reseeds the <em>then-current</em> default — your edits are the only copy from that point.</dd>
+<dt><code>registry: manifest id 'fred.other' is not the directory name</code></dt>
+<dd><code>validate</code> alone accepts any well-formed id; <code>entries</code> additionally requires id equals directory name and leaves mismatches off the map. Both exit paths are per-plugin by design.</dd>
+<dt>Settings rejected with <code>SettingsError: unknown plugin id</code></dt>
+<dd>The Lua settings store only accepts entries for ids in its allowlist, scalar values, strings up to 512 bytes. The C widgets write their own entries directly; a hand-edited <code>settings.json</code> with a typo&apos;d entry id is ignored by the widget that owns the rest of the file, not rejected wholesale.</dd>
+</dl>
+
+<h3>Trade-offs</h3>
+<p><strong>Native C widget over helper-only extension.</strong> A native widget can draw, listen, animate and open panels with the full toolkit, at the price of a tam-twig rebuild and reinstall for every change — there is no hot load. The clock, weather and network widgets pay that price because their behaviour is continuous, not data-shaped.</p>
+<p><strong>Helper data and scripts over native code.</strong> Keyboard layouts and calendar fetchers change carrier data and small programs without touching the binary, and <code>TAMLINUX_PLUGINS_DIR</code> / <code>TAMLINUX_KEYBOARD_LAYOUTS</code> let one session override them. The cost is the resolution order itself: four roots, one shadowing variable with no fallback, and an executable-bit trap — every override must be verified against the order table, not assumed.</p>
+<p><strong>Manifest registry shelved over manifest loading.</strong> The validator exists, is tested (<code>tests/test_host.lua</code> covers entries, symlink following and rejection), and enforces entry containment — but no session code calls it, so adopting it means wiring a loader <em>and</em> an execution policy (the registry checks paths, not privilege). Until then, presenting a validated manifest as a working plugin would be the exact fault this corpus exists to prevent; the page therefore describes the surface as proposed and shows the measuring command.</p>
+<p><strong>Closed-environment jobs over inherited environment.</strong> Widget-spawned helpers run under <code>env -i</code> with a per-widget allowlist, so a helper cannot accidentally inherit session secrets or another tool&apos;s variables. The cost is that a helper needing a new variable fails inertly until its widget&apos;s allowlist grows in code — another rebuild, deliberately.</p>
+
+<section class="quiz">
+<h3>Check yourself</h3>
+<details class="q open">
+<summary><i>You set TAMLINUX_PLUGINS_DIR to a scratch dir holding only fred.clock/fetch-events.lua, and the keyboard explorer loses its layouts. Why?</i></summary>
+<p>One sound line: the variable replaces the whole helper search — every <code>dock_plugin_helper</code> call looks only under it and returns nothing on a miss, so <code>fred.keyboard/layouts/index.json</code> is never reached in the installed roots.</p>
+</details>
+<details class="q open">
+<summary><i>Your layout names fred.broken, a widget that does not exist yet and an app pin for a removed application. What does the bar show?</i></summary>
+<p>One sound line: both unknown entries are skipped in silence — the bar simply lacks those controls; only a well-formed <code>app:&lt;name&gt;.desktop</code> for an installed application becomes a button.</p>
+</details>
+</section>
+
+<h3>Sources</h3>
+<p>Owning sources at the commits named at the head of this section, cited where their claims are made above: tam-twig <code>src/main.c</code> (<code>add_control</code>, <code>pin_info</code>, <code>entry_id</code>, <code>GROUP_LIMIT</code>, layout and settings paths), <code>src/bar-widgets.c</code> (<code>bar_widgets_supported</code>), <code>src/dock-util.c</code> (<code>dock_plugin_helper</code>, <code>dock_exe_prefix</code>, <code>dock_closed_env</code>), <code>src/clock-widget.c</code> and <code>src/calendar-widget.c</code> (helper names, settings writes), <code>src/keyboard-board.c</code> (<code>find_layouts_dir</code>), <code>src/monitor-widget.c</code> (<code>find_monitor_helper</code>), <code>src/desktop/shell/host/dock_start.lua</code> (seeding and launch), <code>src/desktop/shell/host/registry.lua</code> (manifest validation and scan), <code>src/desktop/shell/host/settings_store.lua</code> (settings shape and limits), <code>data/dock-layout.json</code>, <code>src/desktop/plugins/fred.*</code> (shipped helper dirs), <code>Makefile</code> install rules, and <code>tests/test_host.lua</code> / <code>tests/keyboard-board.c</code>. Primary language source: <a href="bibliography/lua-5-5-manual.html">Lua 5.5 Reference Manual</a>. Background: <a href="tamlinux/development/plugins.html">Dock Widgets and Layout</a>, <a href="tamlinux/development/tam-atom.html">tam-atom (Ta): the Tamlinux toolkit</a> and <a href="tamlinux/development/lua.html">Lua in Tamlinux</a>.</p>
+<p><strong>Open problems.</strong> The practical frontier is the loader that does not exist: at <code>844b0d2</code> nothing in the session path calls <code>plugin_entries</code>, no shipped plugin carries a manifest, and no execution policy bounds a manifest entry file if one is ever loaded. A second disagreement is corrected alongside this page: the glossary&apos;s Plugin entry still described a retired Quickshell/QML plugin contract; its learner and expert text now matches the native-widget surface above. The keyboard-layout override in Advanced usage is traced from code and tests, not re-measured in a running dock.</p>
+</section>
+
+<h2>Where next</h2>
+<ul>
+<li><a href="tamlinux/development/plugins.html">Dock Widgets and Layout</a> — reading and rearranging the bar as its user.</li>
+<li><a href="tamlinux/development/tam-atom.html">tam-atom (Ta): the Tamlinux toolkit</a> — the C toolkit native widgets are drawn with.</li>
+<li><a href="tamlinux/development/lua.html">Lua in Tamlinux</a> — the language the registry and shell host are written in.</li>
+<li><a href="tamlinux/troubleshooting.html">Tamlinux messages and what to do</a> — exact dock and session messages, by search.</li>
+</ul>
+</body>
+</html>
+
