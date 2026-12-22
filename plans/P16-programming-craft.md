@@ -30,7 +30,7 @@ Ready to run; the shared rules are in P07, "Ready slices".
 
 ### CS02 — Git
 
-- **Status:** todo
+- **Status:** done 2026-12-22, 0.187.0 (W95)
 - **Who:** agent
 - **Needs:** nothing
 - **Reader can then:** record work, read history, and get back a commit

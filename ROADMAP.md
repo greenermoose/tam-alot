@@ -2,8 +2,8 @@
 
 Tam-alot owns Volume 1 of the offline Tamlinux Guide.
 
-- **Current version:** `0.186.0` (branch `dev`)
-- **Progress:** PH01–PH06 and PH08 are done. PH07 has every slice accepted and waits only for a first-week walkthrough with the next clean install. On 2026-12-22 Fred put gaps first: CS01 (backup and restore) is done at 0.186.0, and the next work is CS02–CS06, in the order given in [P07](plans/P07-expert-corpus-program.md). PH09 is cut from 50 pages to 12. The phase tables below hold the detail.
+- **Current version:** `0.187.0` (branch `dev`)
+- **Progress:** PH01–PH06 and PH08 are done. PH07 has every slice accepted and waits only for a first-week walkthrough with the next clean install. On 2026-12-22 Fred put gaps first: CS01 (backup and restore) is done at 0.186.0 and CS02 (Git) at 0.187.0, and the next work is CS03–CS06, in the order given in [P07](plans/P07-expert-corpus-program.md). PH09 is cut from 50 pages to 12. The phase tables below hold the detail.
 - **Goal (Fred, 2026-12-21):** empower a reader to become a PhD-level expert about anything they want to know about their Tamlinux workstation.
 - **Versioning:** VERSION continues the corpus version series.
 
@@ -127,7 +127,7 @@ Versions are assigned when work lands, under the shared-series rule
 | PH11 | Data survival: backup, restore drills, sync, secrets and accounts | [P13](plans/P13-data-survival.md) | In progress: CS01 done (0.186.0) |
 | PH12 | Senses: audio, printing, scanning, cameras | [P14](plans/P14-senses-audio-print-scan.md) | Not started |
 | PH13 | Accessibility, input methods and locale, including proposed one-handed keyboard and macro lessons | [P15](plans/P15-accessibility-input-locale.md) | Not started |
-| PH14 | Programming craft: Git, debugging, build systems, packaging, IPC, testing | [P16](plans/P16-programming-craft.md) | Ready: CS02, CS04, CS06 |
+| PH14 | Programming craft: Git, debugging, build systems, packaging, IPC, testing | [P16](plans/P16-programming-craft.md) | In progress: CS02 done (0.187.0); ready: CS04, CS06 |
 | PH15 | Systems depth: kernel, filesystems, systemd, boot trust, power, tracing | [P17](plans/P17-systems-depth.md) | Not started |
 | PH16 | Network and security operations | [P18](plans/P18-network-security-operations.md) | Ready: CS05 |
 | PH17 | Creation and office workflows | [P19](plans/P19-creation-and-office.md) | Not started |
@@ -168,6 +168,7 @@ Versions are assigned when work lands, under the shared-series rule
 | 0.185.3 | Lua scripting surface page follows libtam 0.32.2: module headers now name tam-moon, so the recorded disagreement is removed (W90) | Done (2026-12-22) |
 | 0.185.4 | Notifications and on-screen display pages follow tam-dock 0.4.35 (W91) | Done; accepted by Fred 2026-12-22 |
 | 0.186.0 | Backup and restore (CS01, W94): three new Volume 1 recovery ladders (what a backup is for; making a backup in practice with restic as the worked example, Borg and rsync compared, schedule and prune run; the restore drill with checksum proof, a timed restore and a damaged-copy check comparison), a Backup glossary entry, restic and BorgBackup bibliography entries, recovery hub rows, five neutral-keep manifest rows, and back-links from snapper, rollback, archives and the rescue path | Done (2026-12-22); non-author review pass with corrections, applied and rechecked (W94) |
+| 0.187.0 | Git (CS02, W95): four new Volume 1 ladders under programming/version-control/ (how Git remembers: objects, commits, branches and the index seen with git cat-file and git log --graph; everyday Git: status, diff, commit, branch, merge and a bare-remote push/clone loop; recovering work: restore, revert, reset and the reflog rescue drill with a hash self-check, warnings before every discarding command), a Git manuals bibliography entry, a programming hub row and a glossary back-link | Done (2026-12-22); non-author review pass with corrections, applied and rechecked (W95) |
 
 ### Phase PH09: Expert-depth pilot on 12 explanation pages (in progress) — [P11-expert-depth-pilot.md](plans/P11-expert-depth-pilot.md)
 

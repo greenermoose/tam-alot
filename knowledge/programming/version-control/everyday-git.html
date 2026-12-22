@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html><head>
+<title>Everyday Git</title>
+<meta name="kind" content="tutorial">
+<meta name="skills" content="contributing.novice, contributing.learner, contributing.expert">
+<meta name="topic" content="version-control-everyday-git">
+<meta name="summary" content="The daily Git loop: status, diff, add, commit, branch, merge, and pushing to and pulling from a remote">
+<meta name="keywords" content="git status, git diff, git add, git commit, git branch, git merge, git remote, git push, git pull, git fetch, git clone">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="programming">
+<meta name="parent" content="programming/version-control/index.html">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="programming/index.html">Programming</a> / <a href="programming/version-control/index.html">Version control with Git</a> / Everyday Git</p></nav>
+
+<p>Most days with <a href="glossary/g/git.html">Git</a> are one loop: look at what changed, choose the changes to save, save them as a <a href="glossary/c/commit.html">commit</a>, and share the result. This page walks that loop, plus branches and remotes.</p>
+
+<section data-level="novice">
+<h2>Save, branch, share</h2>
+<p>Saving in Git is a two-step habit. You first choose which edits belong in the next save, then you record them with a short message saying what they do. A <a href="glossary/b/branch.html">branch</a> is a side line of work you can set aside and return to. A remote is another copy of the project, on another folder or machine, that you exchange commits with.</p>
+<h3>Why it matters</h3>
+<p>Small, described saves make history readable later: you can find when a change arrived, who made it, and undo just that change. Branches keep half-finished work from disturbing the line everyone else uses.</p>
+<h3>How to think about it</h3>
+<p>Think of the staging area as a tray by the door. You put the items for this parcel on the tray (<code>git add</code>), check the tray (<code>git diff --cached</code>), then seal the parcel (<code>git commit</code>). The parcel joins the chain of earlier parcels; nothing already sealed changes.</p>
+<h3>New words</h3>
+<dl>
+<dt>Staging area</dt>
+<dd>The tray of chosen changes for the next commit, also called the index. Only what is staged is saved.</dd>
+<dt><a href="glossary/c/clone.html">Clone</a></dt>
+<dd>A full copy of a repository, history included, made with <code>git clone</code>.</dd>
+<dt>Remote</dt>
+<dd>A named copy of the repository that this copy exchanges commits with, usually called <code>origin</code>.</dd>
+<dt><a href="glossary/m/merge.html">Merge</a></dt>
+<dd>Combining two lines of commits into one history.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Make, branch, merge, share</h2>
+<p><strong>Goal:</strong> you will be able to record a change, try an idea on a branch, merge it back, and exchange commits with a remote.</p>
+<h3>Background knowledge</h3>
+<ul>
+<li><a href="programming/version-control/git-model.html">How Git remembers</a></li>
+</ul>
+<h3>Worked example</h3>
+<p>The sandbox shows sample output in the shape Git prints; it does not touch your files. Your hashes will differ.</p>
+<tam-sandbox
+  title="Try it: branch, commit, and merge back"
+  prompt="alex@tamlinux:~ $ "
+  cwd="/home/alex/project"
+  lesson="plain"
+  goal="Merge a branch back into main">
+  <tam-cmd match="git checkout -b feature" goal="true" hint="A new branch starts at the current commit.">
+    <out>Switched to a new branch 'feature'</out>
+  </tam-cmd>
+  <tam-cmd match="git merge main" hint="Merging main while on feature brings main's commits into feature.">
+    <out>Already up to date.</out>
+  </tam-cmd>
+  <tam-init>Try: git checkout -b feature</tam-init>
+  <tam-hint after="1">The branch label now points where main pointed; committing moves only feature.</tam-hint>
+  <tam-hint after="2">The sample is fixed teaching data; compare its shape with the command.</tam-hint>
+  <tam-fallback>Try git checkout -b feature, then git merge main (or type help).</tam-fallback>
+</tam-sandbox>
+<p>The sandbox shows sample output; it does not read or change your system. Output shape checked with Git 2.56.1 on 2026-12-22.</p>
+<h3>What just happened</h3>
+<ol>
+<li><code>git checkout -b feature</code> creates a branch pointing at the current commit and moves <code>HEAD</code> to it. Commits now advance <code>feature</code> only.</li>
+<li>When the branch is ready, return to <code>main</code> and merge: Git combines the two lines, by fast-forward if <code>main</code> has not moved, or with a merge commit if both lines moved.</li>
+</ol>
+<h3>Try it</h3>
+<p>Run the whole loop in scratch, including a bare repository as the remote. A bare repository holds only the object store and refs, like a parcel depot with no working folder.</p>
+<pre class="session" data-risk="scratch">
+$ work=$(mktemp -d)
+$ mkdir "$work/drill" &amp;&amp; cd "$work/drill"
+$ git init -q -b main
+$ git config user.email alex@example.invalid
+$ git config user.name Alex
+$ printf 'first line\n' &gt; notes.txt
+$ git add notes.txt &amp;&amp; git commit -qm 'first version'
+$ git checkout -qb feature
+$ printf 'feature line\n' &gt; feature.txt
+$ git add feature.txt &amp;&amp; git commit -qm 'add feature file'
+$ git checkout -q main
+$ git merge -q --no-edit feature
+$ git init -q --bare -b main "$work/remote.git"
+$ git remote add origin "$work/remote.git"
+$ git push -q -u origin main
+$ git clone -q "$work/remote.git" "$work/copy"
+$ git -C "$work/copy" log --oneline | head -n 2
+</pre>
+<p>You should now see the feature commit on top in the copy: the merge fast-forwarded <code>main</code> to the branch tip, the push copied the objects to the remote, and the clone received the whole history.</p>
+<aside class="tamlinux"><p>Nothing in this loop is Tamlinux-specific: Git is the same tool on every system. Tamlinux adds discipline around commits &mdash; which paths a session may touch, and which branches only Fred's word may move &mdash; not different Git commands.</p></aside>
+<h3>If it goes wrong</h3>
+<dl>
+<dt><code>error: Your local changes to the following files would be overwritten by merge</code></dt>
+<dd>Uncommitted edits are in the way. Commit them, or set them aside deliberately (for example with <code>git stash</code>, which shelves them and can restore them later); a merge will not discard them for you. The <a href="programming/version-control/recovering-work.html">recovering work page</a> warns which commands do discard uncommitted work.</dd>
+<dt>Conflict markers <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code> in a file after a merge</dt>
+<dd>Both lines changed the same lines. Edit the file to the combined result, remove the markers, then <code>git add</code> the file and commit to finish the merge.</dd>
+<dt><code>! [rejected] main -&gt; main (non-fast-forward)</code> on push</dt>
+<dd>The remote has commits your copy does not. Fetch first, merge the remote line into yours, then push again.</dd>
+</dl>
+<section class="quiz">
+<h3>Check yourself</h3>
+<p>Decide your answer before you reveal it.</p>
+<details class="q"><summary><i>You edited two files but only want to save one of them now. What do you stage?</i></summary><p>Only the one file, with <code>git add that-file</code>. The commit records exactly what is staged; the other edit stays uncommitted in your working folder.</p></details>
+<details class="q"><summary><i>Your push is rejected as non-fast-forward. Did the push damage the remote?</i></summary><p>No. Git refused before changing anything because accepting your push would discard commits on the remote that your copy does not have. Fetch and merge those commits first, then push.</p></details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>What each everyday command changes</h2>
+<h3>Reference</h3>
+<table>
+<tr><th>Command</th><th>Effect on objects and refs</th></tr>
+<tr><td><code>git status</code>, <code>git diff</code></td><td>Read-only comparisons of working tree, index, and HEAD; <code>git diff --cached</code> compares the index with HEAD</td></tr>
+<tr><td><code>git add &lt;path&gt;</code></td><td>Writes the file's current contents as a blob and records its hash in the index</td></tr>
+<tr><td><code>git commit</code></td><td>Writes a tree from the index and a commit naming it; advances the current branch ref</td></tr>
+<tr><td><code>git checkout -b</code> / <code>git switch -c</code></td><td>Creates a ref at the current commit and points HEAD at it; no new objects</td></tr>
+<tr><td><code>git merge</code></td><td>Fast-forwards the branch ref if possible; otherwise writes a merge commit with two parents</td></tr>
+<tr><td><code>git fetch</code> / <code>git push</code></td><td>Copies objects between repositories and updates remote-tracking or remote refs; fetch never touches your working tree</td></tr>
+<tr><td><code>git pull</code></td><td><code>git fetch</code> followed by a merge of the fetched line into yours</td></tr>
+</table>
+<h3>How it works</h3>
+<p><code>git status</code> compares three trees: your working files, the index, and the tree <code>HEAD</code> names. That is why the same edit can be unstaged, staged, or committed depending on which comparison you ask for. A merge finds the common ancestor of the two tips (the merge base) and combines both sides' changes since it. Rebasing &mdash; replaying a series of commits onto a new base instead of merging &mdash; is beyond this page; the objects-and-refs model on the <a href="programming/version-control/git-model.html">model page</a> is what a rebase rewrites, and the <a href="programming/version-control/recovering-work.html">recovering work page</a> covers what rewriting published history risks. When one tip is an ancestor of the other, no combining is needed and the ref simply fast-forwards. Where this runs on your workstation is your <code>.git</code>: a read-only way to see the branch and its remote-tracking ref after the learner exercise is <code>git status --short --branch</code>, which printed <code>## main...origin/main</code> in the checking run on 2026-12-22.</p>
+<h3>Quantities</h3>
+<p>A fast-forward merge creates no objects at all: only the branch ref moves, from the old tip to the branch tip that already exists. In the checking run, merging <code>feature</code> into an unmoved <code>main</code> left <code>git log --oneline --graph --all</code> a single line ending at the feature commit. A merge where both lines moved creates one new commit object (naming the combined tree and both parents) plus any new trees and blobs the combined result needs.</p>
+<h3>Trade-offs</h3>
+<ul>
+<li><strong>Fast-forward against merge commit.</strong> A fast-forward keeps a straight line that reads as if the work happened in order. A merge commit records that two lines really were combined, at the cost of a graph branch future readers must fold mentally.</li>
+<li><strong>Fetch then merge, against pull.</strong> Fetching first lets you read the incoming commits before combining. <code>git pull</code> saves a step and makes that reading optional.</li>
+<li><strong>Commit small, against commit rarely.</strong> Small commits cost more messages and give finer history: each can be reverted or rescued alone. Large commits are quicker to write and coarser to undo.</li>
+</ul>
+<h3>Failure catalog</h3>
+<dl>
+<dt>Merge conflict</dt><dd>Symptom: <code>CONFLICT</code> lines and conflict markers in files. Cause: both lines changed overlapping text since the merge base, so no automatic combination is correct. Check: the markers name both versions; resolve in the file, stage it, and commit to complete the merge.</dd>
+<dt>Dirty tree blocks checkout or merge</dt><dd>Symptom: Git refuses, naming files your local changes would be overwritten. Cause: switching or merging would replace uncommitted edits. Check: <code>git status</code> shows what is uncommitted; commit it or carry it deliberately, never let a command discard it by surprise.</dd>
+<dt>Non-fast-forward push rejected</dt><dd>Symptom: <code>! [rejected]</code> on push. Cause: the remote ref names a commit that is not an ancestor of yours. Check: fetch and compare histories with <code>git log --oneline --graph --all</code> before merging the remote line.</dd>
+<dt>Committed on the wrong branch</dt><dd>Symptom: the work is on <code>main</code> but belongs on a feature branch. Cause: HEAD pointed at the wrong ref when committing. Check: the commits are sound objects on the wrong label; the <a href="programming/version-control/recovering-work.html">recovering work page</a> shows moving work between refs without losing it.</dd>
+</dl>
+<h3>Advanced usage</h3>
+<p>Read the three comparisons at once, for reference:</p>
+<pre data-risk="read-only">
+$ git status --short --branch
+## main...origin/main
+$ git log --oneline --graph --all | head -n 2
+* 910d104 add feature file
+* e30d693 first version
+</pre>
+<p>Captured in the checking run on 2026-12-22; your hashes differ. The status line pairs the local branch with its remote-tracking ref, so ahead-or-behind is visible before any push.</p>
+<section class="quiz">
+<h3>Check yourself</h3>
+<p>Decide before revealing a model answer.</p>
+<details class="q open"><summary><i>Why does fetch never endanger your uncommitted work, while pull can?</i></summary><p>Fetch only copies objects and updates remote-tracking refs; it does not touch your working tree or your branch. Pull adds a merge, and a merge can conflict with, or refuse because of, edits you have not committed.</p></details>
+<details class="q open"><summary><i>Both branches moved since they diverged. What will the merge commit's parents be?</i></summary><p>Your current branch tip first, then the merged branch tip. That pair of parents is what tells later readers the two lines were combined here, rather than one simply continuing the other.</p></details>
+</section>
+<h3>Sources</h3>
+<ul>
+<li><cite data-ref="git"><a href="bibliography/git.html">Git manuals</a></cite>: <a href="man:gittutorial(7)">gittutorial(7)</a> for the daily loop, branches, and remotes.</li>
+<li><a href="man:git-merge(1)">git-merge(1)</a> and <a href="man:git-fetch(1)">git-fetch(1)</a>: merge parents and fast-forward rules, and what fetch copies without touching your tree.</li>
+</ul>
+<h3>Improve it</h3>
+<p>Report a mismatch between these commands and what Git on your machine does, with the Git version and the command you ran, in the <a href="https://github.com/greenermoose/tamlinux">public product repository (online)</a>. Leave out file contents.</p>
+</section>
+<h2>Where next</h2>
+<ul>
+<li><a href="programming/version-control/recovering-work.html">Recovering work</a> &mdash; restore a file, revert a commit, reset a branch, and rescue from the reflog.</li>
+<li><a href="programming/version-control/git-model.html">How Git remembers</a> &mdash; the objects and refs behind these commands.</li>
+</ul>
+<h2>Sources and further reading</h2>
+<p>See the <a href="bibliography/index.html">bibliography</a> for external sources and background reading.</p>
+</body></html>

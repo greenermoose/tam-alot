@@ -3,29 +3,28 @@ WHATNOW
 What tam-alot is doing and what comes next. Read this first;
 revise it at the end of every session (work/README-work).
 
-Updated: 2026-12-22, with W94
+Updated: 2026-12-22, with W95
 
 STATE
 
-  Corpus 0.186.0 on dev. PH01-PH06 and PH08 are done. Every PH07
+  Corpus 0.187.0 on dev. PH01-PH06 and PH08 are done. Every PH07
   slice is accepted.
 
   On 2026-12-22 Fred put gaps first. CS01, backup and restore, is
-  done at 0.186.0 (W94): three recovery pages, a Backup glossary
-  entry, restic and Borg bibliography entries, with the restic
-  drill run as printed and a non-author review pass. The corpus
-  still has no teaching page on Git, statistics, debugging with
-  gdb, Wi-Fi or building an Arch package. The 50-page depth pilot
-  is cut to 12 (P11).
+  done at 0.186.0 (W94), and CS02, Git, at 0.187.0 (W95): four
+  version-control pages and a Git manuals bibliography entry,
+  with the reflog rescue drill run as printed and a non-author
+  review pass with corrections. The corpus still has no teaching
+  page on statistics, debugging with gdb, Wi-Fi or building an
+  Arch package. The 50-page depth pilot is cut to 12 (P11).
 
 NEXT
 
-  1. CS02, Git: plans/P16-programming-craft.md.
-  2. CS03, measurement and statistics:
+  1. CS03, measurement and statistics:
      plans/P12-research-method.md.
-  3. CS04, debugging with gdb and a core dump: P16.
+  2. CS04, debugging with gdb and a core dump: P16.
 
-  Then CS04-CS06, with one P11 cluster between each two. The order
+  Then CS05-CS06, with one P11 cluster between each two. The order
   and the rules are in plans/P07-expert-corpus-program.md, "Ready
   slices". One slice per session. A slice adds or changes what a
   reader can learn; planning alone is not a slice.

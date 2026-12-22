@@ -1,0 +1,144 @@
+W95 CS02 GIT
+
+Date: 2026-12-22
+AI harness: Muse Code
+AI model: muse-ember-1.1
+Commits: the commit adding this record
+Continues: W94
+
+GUIDANCE
+
+  Fred: "Do the next work slice to improve the knowledge corpus in
+  tam-alot." Then, on the plan for that slice: "go"
+
+SLICE HEADER (corpus-slice-brief)
+
+  Goal: the reader can record work with Git, read its history, and
+  get back a commit or file they thought was lost.
+  Plan item: plans/P16-programming-craft.md, CS02 Git (PH14).
+  Claim: tam-alot only -- knowledge/programming/version-control/,
+    knowledge/programming/index.html, knowledge/glossary/g/git.html,
+    knowledge/bibliography/git.html, knowledge/volume0-pages.tsv if
+    needed, VERSION, knowledge/version, ROADMAP.md,
+    plans/P16-programming-craft.md, work/WHATNOW, work/W95-git.
+  Owning volume: tam-alot (Volume 1) for every page; verified no
+    version-control path exists in tam-bud, and programming/ is a
+    Volume 1 track here.
+  Pages:
+    knowledge/programming/version-control/index.html (hub, single)
+    knowledge/programming/version-control/git-model.html (ladder)
+    knowledge/programming/version-control/everyday-git.html (ladder)
+    knowledge/programming/version-control/recovering-work.html (ladder)
+    knowledge/bibliography/git.html (single, new entry)
+  Acceptance items (P16 CS02 done-when): the exercise runs as
+    printed; every command that can lose work carries its warning
+    before the step; lint and corpus-check pass; reviewer block
+    filled. P16 acceptance: a learner exercise with a checkable
+    result on each craft page.
+  Templates: ladder.html for the three teaching pages (copying the
+    backup.html anatomy), single.html for hub and bibliography.
+    Levels novice, learner, expert on teaching pages; novice on
+    the hub; expert on the bibliography entry.
+  Sources: gittutorial(7), gitrevisions(7), git-reflog(1),
+    gitcore-tutorial(7) and git-config(1) as installed (Git
+    2.56.1, checked 2026-12-22). Tamlinux claims: none beyond the
+    workstation having Git installed; no Tamlinux component claim.
+  Links: root-relative, no fragments. Cross-volume rows added to
+    knowledge/volume0-pages.tsv only for a real new link to a
+    Volume 0 page.
+  Terms: link existing glossary pages (git, branch, commit,
+    repository, clone, merge, tag, patch, fork, upstream);
+    define HEAD, staging area, reflog and remote in place;
+    no new glossary page was needed.
+  Version: minor step for new pages; provisional 0.187.0 (higher
+    of tam-alot 0.186.0 and tam-bud 0.185.4 at claim time);
+    re-read both version files just before committing.
+  Skills: contributing.novice/learner/expert (existing registry
+    ids, as the Tamlinux development pages use).
+
+AUTHOR CHECKS
+
+  - [x] Reference tables on all three teaching pages (objects,
+    everyday commands, restore/revert/reset semantics).
+  - [x] Mechanism with workstation grounding: plain files under
+    .git, read-only checks printed (cat-file, rev-parse,
+    count-objects, status, reflog).
+  - [x] Quantities predicted then measured: 6 objects for two
+    commits (count-objects, size 24); SHA-1 40 hex;
+    gc.reflogExpire 90d / unreachable 30d from git-config(1).
+  - [x] Trade-offs, failure catalogs, advanced usage, folded
+    check-yourself questions on every teaching page.
+  - [x] Sources: at least two primary manuals per teaching page,
+    cited where claims are made; bibliography/git.html added.
+  - [x] Every printed command run as printed in fresh scratch
+    repos (author capture script twice, then a verification
+    script: all PASS, including count: 6, the 06fcdd77 blob,
+    ## main...origin/main, and rescue-ok by hash comparison).
+  - [x] Warnings before destructive steps (caution aside at
+    the head of recovering-work learner section; untracked-file
+    qualification added after review).
+  - [x] Sandbox sample output labelled sample on all three
+    teaching pages; no captured claim for sandbox output.
+  - [x] make lint (scoped and full), make corpus-check (2303
+    pages rendered) and make check (incl. manifests) pass,
+    pre-review; re-run after review corrections.
+
+DONE
+
+  - CS02 (plans/P16-programming-craft.md) at corpus 0.187.0:
+    four new Volume 1 pages under
+    knowledge/programming/version-control/ (hub, git-model,
+    everyday-git, recovering-work), a Git manuals bibliography
+    entry, a programming hub row, and a Learn-more link on the
+    Git glossary entry pointing at the new hub.
+  - Exercise re-run fresh before writing (capture script) and
+    again after a bare-remote HEAD fix (git init --bare -b
+    main): reflog lists HEAD@{1} as the pre-reset commit;
+    git branch rescue 'HEAD@{1}' names the saved hash
+    (rescue-ok); restore, revert, merge, push/clone and
+    detached-HEAD demos all ran as printed.
+  - Checked against: gittutorial(7), gitrevisions(7),
+    git-reflog(1), gitcore-tutorial(7), git-config(1),
+    git-merge(1), git-fetch(1) as installed (Git 2.56.1,
+    2026-12-22); pacman/man presence verified on this host.
+
+FAILED
+
+  - First capture run: the bare remote demo used a default
+    bare HEAD (master) while the branch was main, so the
+    clone had no checkout and the detached-HEAD demo failed.
+    Fixed by printing git init --bare -b main; the page
+    sequence then ran clean end to end.
+
+REVIEWER BLOCK
+
+  - Reviewer: Muse Code session (muse-ember-1.1), fresh
+    context, not the author; 2026-12-22, bosgame-tamlinux,
+    Git 2.56.1. Read-only; all runs in mktemp scratch repos.
+  - Every printed Try-it sequence rerun as printed: count: 6,
+    blob 06fcdd77 contents, ## main...origin/main, rescue-ok,
+    non-fast-forward rejection text, merge parent order, and
+    reflog expiry defaults all confirmed.
+  - Verdict: pass with corrections. Corrections applied at
+    0.187.0: everyday advanced log regained its * graph
+    prefixes (printed output now matches the command);
+    git-model sandbox cat-file sample gained the
+    author/committer lines and its label was tightened;
+    recovering-work now says git fsck --no-reflogs (plain
+    fsck prints nothing after a reset; verified), drops the
+    false "as a graph" for git log -g, retags the rescue
+    block data-risk="user", widens the Tag row, adds
+    git-merge(1)/git-fetch(1) citations, hedges reset --soft,
+    names git status --short --branch for HEAD (no branch),
+    and fixes the sandbox reflog HEAD@{0} hash. Expert-missing
+    notes also applied: git clean named with the untracked-file
+    qualification on restore/reset --hard, git stash pointer,
+    rebase pointer, ORIG_HEAD and branch reflogs.
+  - Slice done when this review passes with corrections
+    applied (P07 rule 9); Fred reads one page per phase.
+
+HANDOFF
+
+  - Next: CS03, measurement and statistics
+    (plans/P12-research-method.md), then CS04. CS02 is marked
+    done in P16; its review block is filled above.

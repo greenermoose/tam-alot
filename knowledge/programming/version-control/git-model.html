@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html><head>
+<title>How Git remembers</title>
+<meta name="kind" content="explanation">
+<meta name="skills" content="contributing.novice, contributing.learner, contributing.expert">
+<meta name="topic" content="version-control-git-model">
+<meta name="summary" content="Git stores content-addressed objects and named pointers to them; read a commit, its tree, and its branch with git cat-file and git log">
+<meta name="keywords" content="git, object model, blob, tree, commit, tag, HEAD, ref, index, staging area, cat-file, log graph">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="programming">
+<meta name="parent" content="programming/version-control/index.html">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="programming/index.html">Programming</a> / <a href="programming/version-control/index.html">Version control with Git</a> / How Git remembers</p></nav>
+
+<p><a href="glossary/g/git.html">Git</a> records the history of a folder as a chain of saved states. This page explains what Git actually stores, so the commands on the next pages stop looking like magic.</p>
+
+<section data-level="novice">
+<h2>A history book with snapshots, not a pile of edits</h2>
+<p>Every time you ask Git to save your work, it stores a complete picture of the project at that moment, and links that picture to the one before it. Reading backwards through those links gives you the whole history. Nothing you saved is overwritten when you save again: a new save makes a new picture.</p>
+<h3>Why it matters</h3>
+<p>If history is a chain of pictures, you can look at any earlier picture, compare two pictures to see exactly what changed, and return to a picture you liked. That is the whole basis of undo and recovery in Git.</p>
+<h3>How to think about it</h3>
+<p>Think of a <a href="glossary/c/commit.html">commit</a> as a photograph of the project folder, labelled with when it was taken, who took it, and a note about what it shows. A <a href="glossary/b/branch.html">branch</a> is a movable label that points at one photograph; saving usually moves the label to the newest photograph. The staging area before a save is your shopping list: you choose which changes go into the next photograph.</p>
+<h3>New words</h3>
+<dl>
+<dt><a href="glossary/c/commit.html">Commit</a></dt>
+<dd>One saved picture of the project, linked to the picture before it. In ordinary words, one recorded version.</dd>
+<dt><a href="glossary/b/branch.html">Branch</a></dt>
+<dd>A named label pointing at a commit. Committing while a branch label is current moves that label to the new commit.</dd>
+<dt><a href="glossary/r/repository.html">Repository</a></dt>
+<dd>The folder you track plus Git's own record of its history, kept in a hidden <code>.git</code> folder inside it.</dd>
+<dt>Staging area</dt>
+<dd>The list of changes you have chosen for the next commit. Git also calls it the index.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Read a commit and its tree</h2>
+<p><strong>Goal:</strong> you will be able to read the objects behind a commit &mdash; what files it holds and which commit came before it.</p>
+<h3>Background knowledge</h3>
+<ul>
+<li><a href="programming/version-control/index.html">Version control with Git</a></li>
+<li><a href="glossary/g/git.html">Git</a></li>
+</ul>
+<h3>Worked example</h3>
+<p>The sandbox shows sample output in the shape Git prints, with sample hashes (the tree hash is real for this content; the parent is invented); it does not touch your files. Your hashes and times will differ.</p>
+<tam-sandbox
+  title="Try it: read a commit object"
+  prompt="alex@tamlinux:~ $ "
+  cwd="/home/alex/project"
+  lesson="plain"
+  goal="Read what a commit names">
+  <tam-cmd match="git log --oneline --graph --all" goal="true" hint="The newest commit is at the top.">
+    <out>* a1b2c3d second version
+* 9f8e7d6 first version</out>
+  </tam-cmd>
+  <tam-cmd match="git cat-file -p HEAD" hint="HEAD is where the current branch label points.">
+    <out>tree 5af90d6eca5bea5adadfff440e5adbb9eab47931
+parent 9f8e7d6c58f2457fef3c4d8b992eb0788c83fded
+author Alex &lt;alex@example.invalid&gt; 1797960428 -0500
+committer Alex &lt;alex@example.invalid&gt; 1797960428 -0500
+
+second version</out>
+  </tam-cmd>
+  <tam-init>Try: git log --oneline --graph --all</tam-init>
+  <tam-hint after="1">The top line is the newest commit; each line names its parent below it.</tam-hint>
+  <tam-hint after="2">The sample is fixed teaching data; compare its shape with the command.</tam-hint>
+  <tam-fallback>Try git log --oneline --graph --all, then git cat-file -p HEAD (or type help).</tam-fallback>
+</tam-sandbox>
+<p>The sandbox shows sample output; it does not read or change your system. Output shape checked with Git 2.56.1 on 2026-12-22.</p>
+<h3>What just happened</h3>
+<ol>
+<li><code>git log</code> walks the chain from the newest commit backwards. The graph characters show the links between commits.</li>
+<li><code>git cat-file -p HEAD</code> prints the commit object itself: the <code>tree</code> it names, its <code>parent</code>, who made it, and the message. The files are not in the commit; the tree names them.</li>
+</ol>
+<h3>Try it</h3>
+<p>Make the same shape in a scratch folder. Predict first: two commits, each saving one changed file, should store six objects &mdash; a commit, a tree, and a file blob for each version.</p>
+<pre class="session" data-risk="scratch">
+$ work=$(mktemp -d)
+$ mkdir "$work/drill" &amp;&amp; cd "$work/drill"
+$ git init -q -b main
+$ git config user.email alex@example.invalid
+$ git config user.name Alex
+$ printf 'first line\n' &gt; notes.txt
+$ git add notes.txt &amp;&amp; git commit -qm 'first version'
+$ printf 'second line\n' &gt;&gt; notes.txt
+$ git add notes.txt &amp;&amp; git commit -qm 'second version'
+$ git count-objects -v
+</pre>
+<p>You should now see <code>count: 6</code>: three objects per commit, as predicted. A file that did not change between commits is not stored again.</p>
+<h3>If it goes wrong</h3>
+<dl>
+<dt><code>fatal: not a git repository</code></dt>
+<dd>Git could not find a <code>.git</code> folder at or above this directory. Move into the project folder, or run <code>git init</code> where you meant to start one.</dd>
+<dt><code>## HEAD (no branch)</code> in <code>git status --short --branch</code></dt>
+<dd>You checked out a commit by its hash instead of a branch, so the current-branch label is missing. Commits made here are not on any branch; the <a href="programming/version-control/recovering-work.html">recovering work page</a> shows how to give one a branch.</dd>
+</dl>
+<section class="quiz">
+<h3>Check yourself</h3>
+<p>Decide your answer before you reveal it.</p>
+<details class="q"><summary><i>A commit object names a tree and a parent. Where are the file contents?</i></summary><p>In blob objects, named by the tree. The commit names the tree for this version and the parent commit before it; the tree lists each file with the blob that holds its contents, so unchanged files are stored once and shared.</p></details>
+<details class="q"><summary><i>You make two commits and change only one file in the second. Why is the object count six and not five?</i></summary><p>Each commit stores a new commit object and a new tree (the tree changed because one entry changed), plus a new blob for the changed file: three new objects. Only the unchanged blob is reused.</p></details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>Objects, refs, and the index</h2>
+<h3>Reference</h3>
+<table>
+<tr><th>Object</th><th>What it names or holds</th><th>Read it with</th></tr>
+<tr><td>Blob</td><td>The contents of one file at one version</td><td><code>git cat-file -p &lt;hash&gt;</code></td></tr>
+<tr><td>Tree</td><td>One folder level: names, modes, and the hash of each entry</td><td><code>git cat-file -p HEAD^{tree}</code></td></tr>
+<tr><td>Commit</td><td>A tree, zero or more parents, author and committer, and a message</td><td><code>git cat-file -p HEAD</code></td></tr>
+<tr><td>Tag</td><td>An annotated label attached to an object (usually a commit); a lightweight tag is only a ref, with no tag object</td><td><code>git cat-file -p &lt;hash&gt;</code></td></tr>
+</table>
+<p>Refs are the mutable pointers: <code>HEAD</code> usually names the current branch ref under <code>refs/heads/</code>, and a branch ref holds one commit hash. The index (the staging area) is a binary file, <code>.git/index</code>, listing every path in the next tree with its blob hash and cached file information, so Git need not re-read unchanged files to compare them.</p>
+<h3>How it works</h3>
+<p>Every object is addressed by a hash of its contents: the same contents always produce the same name. A commit therefore cannot be edited in place &mdash; changing anything makes a different object with a different hash, and commits that pointed at the old object are untouched. Loose objects live under <code>.git/objects</code> and are later packed together for storage; packing changes storage, not names or history. Where this runs on your workstation is plain files under <code>.git</code> in the project folder. Two read-only checks show the shape:</p>
+<pre data-risk="read-only">
+$ git rev-parse --show-object-format
+sha1
+$ git cat-file -p 'HEAD^{tree}'
+100644 blob 06fcdd77c9348567c50638b30d406500f521c304	notes.txt
+</pre>
+<p>Measured on the checking machine on 2026-12-22 with Git 2.56.1: the repository uses SHA-1 object names, 40 hexadecimal characters, and the tree lists the one file with its blob hash. Other repositories can use SHA-256 instead; the model is the same, only the name length differs.</p>
+<h3>Quantities</h3>
+<p>The learner exercise predicted the count from the mechanism and measured it: two commits of one changing file store 6 loose objects (commit, tree, and blob per version), and <code>git count-objects -v</code> reported <code>count: 6</code> and <code>size: 24</code> (24 KiB stored for those six small objects) on 2026-12-22. The count is the exact part; the size depends on content and compression, which is why the prediction was about objects, not bytes. Sharing is the economy: history keeps one blob per distinct file version, however many commits name it through their trees.</p>
+<h3>Trade-offs</h3>
+<ul>
+<li><strong>Snapshots against stored diffs.</strong> Git stores full trees and shares unchanged parts, which makes checkout, branching, and comparing any two versions direct. The cost is paid in rename and similarity detection, which must be worked out when diffing rather than read from storage.</li>
+<li><strong>Content addressing against names.</strong> A hash names contents, so identical contents deduplicate and any corruption breaks the name. The cost is that hashes are unreadable; refs and short hash prefixes are the human layer over them.</li>
+<li><strong>Distributed against central.</strong> Every clone holds the whole object store, so history is available offline and no server is a single point of failure. The cost is that large histories are copied in full to every clone.</li>
+</ul>
+<h3>Failure catalog</h3>
+<dl>
+<dt>Detached HEAD</dt><dd>Symptom: <code>git status --short --branch</code> shows <code>## HEAD (no branch)</code> (plain <code>git status</code> says <code>HEAD detached at</code> a hash) and new commits belong to no branch. Cause: a commit hash was checked out instead of a branch ref, so no ref moves when you commit. Check: name a branch at the commit before moving on; the <a href="programming/version-control/recovering-work.html">recovering work page</a> covers rescuing commits this way.</dd>
+<dt>Corrupt or missing object</dt><dd>Symptom: a command reading history stops with an error from <code>git cat-file</code> or a reader. Cause: the object the hash names is damaged or absent from <code>.git/objects</code>. Check: the failing hash is the expected name of the missing contents; a fresh clone has its own copy of the object store.</dd>
+<dt>Empty repository</dt><dd>Symptom: <code>HEAD</code> names a branch that does not exist yet and there is nothing to log. Cause: no commit has been made. Check: <code>git log</code> has no parent chain to walk until the first commit exists.</dd>
+</dl>
+<h3>Advanced usage</h3>
+<p>Follow one file's entry from tree to blob, for reference:</p>
+<pre data-risk="read-only">
+$ git cat-file -p 'HEAD^{tree}'
+100644 blob 06fcdd77c9348567c50638b30d406500f521c304	notes.txt
+$ git cat-file -p 06fcdd77c9348567c50638b30d406500f521c304
+first line
+second line
+</pre>
+<p>The second command was run as printed in the checking run; the blob holds exactly the file's contents at that commit.</p>
+<section class="quiz">
+<h3>Check yourself</h3>
+<p>Decide before revealing a model answer.</p>
+<details class="q open"><summary><i>Why can a commit never be edited in place?</i></summary><p>Its name is a hash of its contents, which include its tree, its parent, and its message. Changing any part makes a different object under a different name; the old commit still exists and any ref pointing at it still names the old history.</p></details>
+<details class="q open"><summary><i>A branch is deleted. What, if anything, is lost?</i></summary><p>Only the pointer. The commits remain in the object store until Git prunes unreferenced objects, which is why a deleted branch's tip can often be given a new branch from the reflog &mdash; see the recovering work page.</p></details>
+</section>
+<h3>Sources</h3>
+<ul>
+<li><cite data-ref="git"><a href="bibliography/git.html">Git manuals</a></cite>: <a href="man:gitcore-tutorial(7)">gitcore-tutorial(7)</a> is the object-model tutorial; <a href="man:gitrevisions(7)">gitrevisions(7)</a> defines <code>HEAD^{tree}</code> and similar names.</li>
+<li><a href="man:gittutorial(7)">gittutorial(7)</a>: the introductory model this page simplifies.</li>
+</ul>
+<h3>Improve it</h3>
+<p>Report a mismatch between this model and what Git on your machine prints, with the Git version and the command you ran, in the <a href="https://github.com/greenermoose/tamlinux">public product repository (online)</a>. Leave out file contents.</p>
+</section>
+<h2>Where next</h2>
+<ul>
+<li><a href="programming/version-control/everyday-git.html">Everyday Git</a> &mdash; make commits, branch, merge, and share work with a remote.</li>
+<li><a href="programming/version-control/recovering-work.html">Recovering work</a> &mdash; restore, revert, reset, and the reflog.</li>
+</ul>
+<h2>Sources and further reading</h2>
+<p>See the <a href="bibliography/index.html">bibliography</a> for external sources and background reading.</p>
+</body></html>

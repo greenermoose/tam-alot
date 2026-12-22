@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html><head>
+<title>Recovering work</title>
+<meta name="kind" content="tutorial">
+<meta name="skills" content="contributing.novice, contributing.learner, contributing.expert">
+<meta name="topic" content="version-control-recovering-work">
+<meta name="summary" content="Restore a file, revert a commit, reset a branch, and rescue a lost commit from the reflog; which commands destroy uncommitted work">
+<meta name="keywords" content="git restore, git revert, git reset, git reflog, rescue lost commit, undo, HEAD at reflog">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="programming">
+<meta name="parent" content="programming/version-control/index.html">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="programming/index.html">Programming</a> / <a href="programming/version-control/index.html">Version control with Git</a> / Recovering work</p></nav>
+
+<p>Mistakes in Git come in two kinds: a saved version you regret, and edits you have not saved yet. This page shows how to undo each kind &mdash; and warns, before the steps, which commands can destroy the second kind for good.</p>
+
+<section data-level="novice">
+<h2>Three ways back</h2>
+<p>Sometimes you want one file back the way it was, and sometimes you want a whole saved version undone. Git offers a different tool for each, and they differ in one important way: some write a new correction into history, and some move history backwards.</p>
+<h3>Why it matters</h3>
+<p>Choosing the backwards-moving tool for work other people already have can strand them, while choosing the correction tool for a private mistake leaves needless clutter. Choosing any of them carelessly can discard edits that were never saved anywhere.</p>
+<h3>How to think about it</h3>
+<p>Think of history as a printed book. <i>Revert</i> prints a new page that cancels an earlier page; the book only grows. <i>Reset</i> tears pages out of your copy; nobody else's copy changes, but the torn-out pages are gone from your book unless you copy their page numbers first. The reflog is the librarian's notebook of where your bookmark has been.</p>
+<h3>New words</h3>
+<dl>
+<dt>Restore</dt>
+<dd>Put files back to a saved state, discarding edits. For tracked files the edit is gone once restored.</dd>
+<dt>Revert</dt>
+<dd>Record a new commit that undoes an earlier commit's changes, leaving history intact.</dd>
+<dt>Reset</dt>
+<dd>Move the current branch label to another commit, rewriting where your history stands.</dd>
+<dt>Reflog</dt>
+<dd>Git's notebook recording where HEAD has pointed, newest first. It is your map back to commits no branch names.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Rescue a lost commit</h2>
+<p><strong>Goal:</strong> you will be able to find a commit you reset away, give it a branch again, and check by hash that you rescued the right one.</p>
+<h3>Background knowledge</h3>
+<ul>
+<li><a href="programming/version-control/git-model.html">How Git remembers</a></li>
+<li><a href="programming/version-control/everyday-git.html">Everyday Git</a></li>
+</ul>
+<aside class="caution"><p><strong>Before the steps:</strong> two commands on this page can destroy work. <code>git restore &lt;file&gt;</code> discards that tracked file's uncommitted edits permanently, and <code>git reset --hard</code> discards all uncommitted edits to tracked files and moves the branch. Neither can be undone for edits that were never committed, and the reflog cannot help: it remembers only commits and never held your uncommitted edits. Untracked files survive both commands &mdash; deleting those is <code>git clean</code>'s job, named in the expert section. Commit anything you care about before using either command outside the scratch drill below.</p></aside>
+<h3>Worked example</h3>
+<p>The sandbox shows sample output in the shape Git prints, with shortened made-up hashes; it does not touch your files. Your hashes will differ.</p>
+<tam-sandbox
+  title="Try it: find the lost commit in the reflog"
+  prompt="alex@tamlinux:~ $ "
+  cwd="/home/alex/project"
+  lesson="plain"
+  goal="Name a branch at the lost commit">
+  <tam-cmd match="git reflog" goal="true" hint="HEAD@{0} is where HEAD was most recently.">
+    <out>9f8e7d6 HEAD@{0}: reset: moving to HEAD~1
+a1b2c3d HEAD@{1}: commit: second version
+9f8e7d6 HEAD@{2}: commit (initial): first version</out>
+  </tam-cmd>
+  <tam-cmd match="git branch rescue 'HEAD@{1}'" hint="HEAD@{1} is the position before the reset.">
+    <out></out>
+  </tam-cmd>
+  <tam-init>Try: git reflog</tam-init>
+  <tam-hint after="1">The commit after the reset line is the one you reset away from.</tam-hint>
+  <tam-hint after="2">No output means success: the branch now names that commit.</tam-hint>
+  <tam-fallback>Try git reflog, then git branch rescue 'HEAD@{1}' (or type help).</tam-fallback>
+</tam-sandbox>
+<p>The sandbox shows sample output; it does not read or change your system. Output shape checked with Git 2.56.1 on 2026-12-22.</p>
+<h3>What just happened</h3>
+<ol>
+<li><code>git reflog</code> lists where HEAD has pointed, newest first. After a reset, <code>HEAD@{0}</code> is the reset itself and <code>HEAD@{1}</code> is the commit you moved away from.</li>
+<li><code>git branch rescue 'HEAD@{1}'</code> creates a plain branch label at that commit. Silence means it worked. The self-check in Try it proves the rescue branch names the original hash.</li>
+</ol>
+<h3>Try it</h3>
+<p>Run the full drill in scratch. The reset below is safe here because everything is committed and the scratch folder is disposable; the warning above applies to real work.</p>
+<pre class="session" data-risk="scratch">
+$ work=$(mktemp -d)
+$ mkdir "$work/drill" &amp;&amp; cd "$work/drill"
+$ git init -q -b main
+$ git config user.email alex@example.invalid
+$ git config user.name Alex
+$ printf 'first line\n' &gt; notes.txt
+$ git add notes.txt &amp;&amp; git commit -qm 'first version'
+$ printf 'second line\n' &gt;&gt; notes.txt
+$ git add notes.txt &amp;&amp; git commit -qm 'second version'
+$ saved=$(git rev-parse HEAD)
+$ git reset -q --hard HEAD~1
+$ git reflog
+$ git branch rescue 'HEAD@{1}'
+$ test "$(git rev-parse rescue)" = "$saved" &amp;&amp; echo rescue-ok
+</pre>
+<p>You should now see the reflog listing and the single line <code>rescue-ok</code>: the rescue branch names exactly the commit saved before the reset. Running this drill twice in the checking session printed <code>rescue-ok</code> both times, with different hashes each run.</p>
+<h3>If it goes wrong</h3>
+<dl>
+<dt><code>HEAD@{1}</code> is not the commit you wanted</dt>
+<dd>Every HEAD move renumbers the reflog. If you committed, checked out, or reset again after the loss, <code>HEAD@{1}</code> is a different position. Read the hashes in the <code>git reflog</code> listing and name the branch at the hash itself: <code>git branch rescue &lt;hash&gt;</code>.</dd>
+<dt>The lost commit is not in the reflog at all</dt>
+<dd>Uncommitted work is never in the reflog, and old entries expire (see the expert section). A commit made on another machine or another clone is found in that clone's history, not this one's notebook.</dd>
+</dl>
+<section class="quiz">
+<h3>Check yourself</h3>
+<p>Decide your answer before you reveal it.</p>
+<details class="q"><summary><i>You ran <code>git reset --hard HEAD~1</code> with unsaved edits in a tracked file. Can the reflog bring the edits back?</i></summary><p>No. The reflog records where HEAD pointed, which covers commits only. The unsaved edits were never an object Git stored, and <code>--hard</code> discarded them; rescuing the previous commit by branch cannot restore them.</p></details>
+<details class="q"><summary><i>A commit you share with others is wrong. Revert or reset?</i></summary><p>Revert it. Revert adds a cancelling commit, so the shared history stays valid for everyone. Reset rewrites your local line; the shared copy keeps the bad commit, and the copies diverge.</p></details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>Restore, revert, reset, reflog</h2>
+<h3>Reference</h3>
+<table>
+<tr><th>Command</th><th>What moves or is written</th><th>Uncommitted edits</th></tr>
+<tr><td><code>git restore &lt;path&gt;</code></td><td>Working tree files rewritten from the index</td><td>Tracked edits discarded, permanently; untracked files untouched</td></tr>
+<tr><td><code>git restore --staged &lt;path&gt;</code></td><td>Index entry rewritten from HEAD</td><td>Kept in the working tree</td></tr>
+<tr><td><code>git revert &lt;commit&gt;</code></td><td>New commit applying the inverse changes; branch ref advances normally</td><td>Kept, unless they conflict</td></tr>
+<tr><td><code>git reset --soft &lt;target&gt;</code></td><td>Branch ref moves; index and working tree untouched</td><td>Kept; changes from the undone commits are now staged against the new HEAD, previously unstaged edits stay unstaged</td></tr>
+<tr><td><code>git reset --mixed &lt;target&gt;</code> (default)</td><td>Branch ref and index move; working tree untouched</td><td>Kept, now unstaged</td></tr>
+<tr><td><code>git reset --hard &lt;target&gt;</code></td><td>Branch ref, index, and working tree all move</td><td>Tracked edits discarded, permanently; untracked files untouched</td></tr>
+</table>
+<h3>How it works</h3>
+<p>Each ref update appends an entry to that ref's reflog under <code>.git/logs/</code>, recording the old and new values and the reason (<code>commit</code>, <code>reset</code>, <code>checkout</code>). <code>HEAD@{n}</code> counts entries back through HEAD's reflog, so any HEAD move renumbers it. Reverting computes the inverse diff of a commit against its parent and applies it as a new commit, which conflicts only where later changes overlap. Reset changes only the ref (and, for <code>--mixed</code> and <code>--hard</code>, the index and working tree); the commit objects it moves away from stay in the object store, named by the reflog, until Git prunes unreferenced objects. A read-only place to watch this on your workstation is <code>git reflog</code> itself, or <code>git log -g --oneline</code> for the same entries as a listing. Branches keep reflogs of their own (<code>main@{1}</code> is that branch's previous position), and <code>ORIG_HEAD</code> records where HEAD pointed before a merge or reset moved it.</p>
+<h3>Quantities</h3>
+<p>Reflog entries expire. The defaults in <code>git-config(1)</code>, checked with Git 2.56.1 on 2026-12-22, are <code>gc.reflogExpire</code> 90 days for reachable entries and <code>gc.reflogExpireUnreachable</code> 30 days for entries no ref can reach. A rescued-today commit is safe; the same rescue attempted after expiry depends on the objects surviving pruning. The learner drill's self-check is the quantitative habit: compare hashes with <code>test</code>, do not trust that a branch was probably created at the right place.</p>
+<h3>Trade-offs</h3>
+<ul>
+<li><strong>Revert against reset.</strong> Revert preserves a truthful, shared history and is safe to publish; its cost is visible clutter and a possible re-merge of the reverted change later. Reset keeps a clean private line; its cost is rewritten history that redistributing copies must reconcile.</li>
+<li><strong>Restore against editing by hand.</strong> Restore is exact and instant, and destroys the edits it replaces. Editing by hand preserves them but can leave a file that is neither version.</li>
+<li><strong>Rescue by position against rescue by hash.</strong> <code>HEAD@{1}</code> is short to type and renumbers silently. The hash printed in the reflog listing is stable however the reflog has been renumbered since.</li>
+</ul>
+<h3>Failure catalog</h3>
+<dl>
+<dt>Uncommitted work destroyed by <code>reset --hard</code> or <code>restore</code></dt><dd>Symptom: the edits are gone and no ref names them. Cause: they were never committed, so no object and no reflog entry ever held them. Check: <code>git status</code> before any discarding command is the only separation; afterwards there is nothing to check.</dd>
+<dt>Reflog entry expired</dt><dd>Symptom: the lost commit is absent from <code>git reflog</code>. Cause: the entry aged past <code>gc.reflogExpireUnreachable</code> (30 days by default) and was pruned. Check: <code>git fsck --no-reflogs</code> lists dangling commits still in the object store (plain <code>git fsck</code> treats reflog entries as heads and prints nothing for them); if pruning took them too, only another clone holds them.</dd>
+<dt>Rescued the wrong position</dt><dd>Symptom: the rescue branch names a commit that is not the lost one, and the hash self-check fails. Cause: HEAD moved after the loss, renumbering <code>HEAD@{n}</code>. Check: compare <code>git rev-parse rescue</code> with the saved hash, as the drill does, and re-rescue by the hash from the reflog listing.</dd>
+<dt>Untracked files deleted by <code>git clean</code></dt><dd>Symptom: untracked files or folders are gone after a cleanup. Cause: <code>git clean -f</code> (and <code>-fd</code> for directories) deletes untracked files, the one class <code>restore</code> and <code>reset --hard</code> leave alone. Check: nothing can restore them from Git, because Git never stored them; <code>git clean -n</code> lists what would be deleted first.</dd>
+<dt>Revert conflicts</dt><dd>Symptom: revert stops with conflicts where later commits changed the same lines. Cause: the inverse diff no longer applies cleanly. Check: resolve in the files, stage them, and commit to complete the revert; the original commit remains in history either way.</dd>
+</dl>
+<h3>Advanced usage</h3>
+<p>Rescue by the stable hash from the listing, after reading it:</p>
+<pre data-risk="user">
+$ git reflog
+9f8e7d6 HEAD@{0}: reset: moving to HEAD~1
+a1b2c3d HEAD@{1}: commit: second version
+9f8e7d6 HEAD@{2}: commit (initial): first version
+$ git branch rescue a1b2c3d
+</pre>
+<p>The hashes above are the sandbox's sample values, shortened as <code>git reflog</code> prints them; in real work copy the hash from your own listing. Accepting a short hash works when it names the same object unambiguously.</p>
+<section class="quiz">
+<h3>Check yourself</h3>
+<p>Decide before revealing a model answer.</p>
+<details class="q open"><summary><i>A colleague already has your bad commit. Why is reset the wrong repair even though it works locally?</i></summary><p>Reset moves only your ref. Their copy still names the bad commit as an ancestor, so you now hold two histories and the next exchange must force or reconcile them &mdash; exactly the divergence revert avoids by appending a correction.</p></details>
+<details class="q open"><summary><i>Your reflog rescue worked last month for a teammate but finds nothing today. What most likely changed?</i></summary><p>Time. Unreachable reflog entries expire after 30 days by default, and pruning may since have removed the objects. The rescue window is a retention setting, not a property of the commit.</p></details>
+</section>
+<h3>Sources</h3>
+<ul>
+<li><cite data-ref="git"><a href="bibliography/git.html">Git manuals</a></cite>: <a href="man:git-reflog(1)">git-reflog(1)</a> for <code>HEAD@{n}</code> naming and recovery; <code>git-config(1)</code> for the <code>gc.reflogExpire</code> defaults quoted above.</li>
+<li><a href="man:gitrevisions(7)">gitrevisions(7)</a>: the <code>@{n}</code> reflog syntax this page uses.</li>
+</ul>
+<h3>Improve it</h3>
+<p>Report a mismatch between these commands and what Git on your machine does, with the Git version and the command you ran, in the <a href="https://github.com/greenermoose/tamlinux">public product repository (online)</a>. Leave out file contents.</p>
+</section>
+<h2>Where next</h2>
+<ul>
+<li><a href="programming/version-control/git-model.html">How Git remembers</a> &mdash; why rescued commits still exist at all.</li>
+<li><a href="programming/version-control/everyday-git.html">Everyday Git</a> &mdash; the daily loop these repairs interrupt.</li>
+</ul>
+<h2>Sources and further reading</h2>
+<p>See the <a href="bibliography/index.html">bibliography</a> for external sources and background reading.</p>
+</body></html>
