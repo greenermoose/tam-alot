@@ -385,3 +385,8 @@ CORRECTIONS APPLIED (0.172.1, author)
   recorded above as gaps for later slices, per the
   reviewer block; none blocks this verdict.
   Patch bump 0.172.0 -> 0.172.1 in both repos.
+
+ACCEPTANCE
+
+  Fred accepted this slice on 2026-12-22, reading the 0.185.2
+  build in the reader.
