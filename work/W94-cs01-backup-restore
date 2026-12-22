@@ -1,0 +1,68 @@
+W94 CS01 BACKUP AND RESTORE
+
+Date: 2026-12-22
+AI harness: Muse Code 1.5.1
+AI model: muse-ember-1.1
+Commits: the commit adding this record
+Continues: W93
+
+GUIDANCE
+
+  Fred: "Do the next work slice to improve the knowledge corpus in
+  tam-alot." Then, on the plan for that slice: "go"
+
+DONE
+
+  - CS01 (plans/P13-data-survival.md) at corpus 0.186.0: three new
+    recovery ladders -- backup.html (backup, sync, snapshot and
+    archive told apart; 3-2-1, encryption and the lost-password
+    risk), backup-in-practice.html (restic as the worked example,
+    Borg and rsync compared with dates and exit paths, schedule
+    and prune), restore-drill.html (one-file and folder restore,
+    checksum proof, timed restore, damaged-copy comparison).
+  - Backup glossary entry (glossary/b/backup.html); restic and
+    borgbackup bibliography entries; recovery hub rows; back-links
+    from snapper, rollback, archives and paths/rescue.
+  - Exercise re-run fresh before writing, then twice more: checksums
+    OK after restore; single-file --include '*/list.txt' OK; damaged
+    copy: restic check exit 0, check --read-data exit 1, both runs.
+    forget --keep-last 1 --prune run on a scratch repository.
+  - make lint and make corpus-check pass (2298 pages rendered);
+    re-run after review corrections, still passing. Five
+    neutral-keep rows in knowledge/volume0-pages.tsv for the
+    Volume 0 systems hub and hierarchy links the new pages carry;
+    make check passes including the manifest check (which
+    corpus-check alone does not run).
+  - Non-author review by a separate Muse session (same model,
+    fresh context): pass with corrections. Reviewer re-ran both
+    sequences as printed, verified exit status 12, check depths,
+    the sharing claim and the Borg table (1.4.5 docs; borg not
+    installed here), and reproduced the absolute-path ownership
+    failure. Corrections applied: checksums are recorded after the
+    backup, before deletion (three places said "before the
+    backup"); KiB figures rounded with path-length variance noted;
+    Borg export-tar lossy caveat added; prune test provenance
+    stated; sandbox shortening noted.
+  - Checked against: restic-backup(1), restic-restore(1),
+    restic-check(1), restic-forget(1), restic-ls(1), rsync(1) as
+    installed (restic 0.20.0, rsync 3.5.2); borgbackup.readthedocs.io
+    usage pages 1.4.5 read 2026-12-22; pacman -Q restic rsync.
+
+FAILED
+
+  - First drill attempt: restic cache under the home directory was
+    unwritable in the agent sandbox (stack trace, backup refused).
+    Fix, now printed on the page: RESTIC_CACHE_DIR inside scratch.
+  - Backing up an absolute scratch path recorded the /tmp parents;
+    restore then failed with an lchown error. The drill backs up
+    the relative folder name instead; the page warns about this.
+  - Damaged-copy step first picked a random pack by name order and
+    twice damaged a tree pack, which the plain check does catch.
+    Fixed by making the data pack deterministically largest (one
+    random file) and selecting the largest pack file; a first fix
+    using repeated 'x' bytes compressed away and did not work.
+
+HANDOFF
+
+  - Next: CS02, Git (plans/P16-programming-craft.md), then CS03.
+    CS01 is marked done in P13; its review block is filled there.

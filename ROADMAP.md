@@ -2,8 +2,8 @@
 
 Tam-alot owns Volume 1 of the offline Tamlinux Guide.
 
-- **Current version:** `0.185.4` (branch `dev`)
-- **Progress:** PH01–PH06 and PH08 are done. PH07 has every slice accepted and waits only for a first-week walkthrough with the next clean install. On 2026-12-22 Fred put gaps first: the next work is slice CS01 (backup and restore), then CS02–CS06, in the order given in [P07](plans/P07-expert-corpus-program.md). PH09 is cut from 50 pages to 12. The phase tables below hold the detail.
+- **Current version:** `0.186.0` (branch `dev`)
+- **Progress:** PH01–PH06 and PH08 are done. PH07 has every slice accepted and waits only for a first-week walkthrough with the next clean install. On 2026-12-22 Fred put gaps first: CS01 (backup and restore) is done at 0.186.0, and the next work is CS02–CS06, in the order given in [P07](plans/P07-expert-corpus-program.md). PH09 is cut from 50 pages to 12. The phase tables below hold the detail.
 - **Goal (Fred, 2026-12-21):** empower a reader to become a PhD-level expert about anything they want to know about their Tamlinux workstation.
 - **Versioning:** VERSION continues the corpus version series.
 
@@ -124,7 +124,7 @@ Versions are assigned when work lands, under the shared-series rule
 | PH08 | Tamlinux builder core: tam-pane, Ta, tam-last, Lua surface, plugin API, building Tamlinux | [P10](plans/P10-tamlinux-builder-core.md) | **Done** (tam-pane architecture authored at 0.180.0, W81; Ta toolkit authored at 0.181.0, W82; tam-last terminal authored at 0.182.0, W83; Lua scripting surface authored at 0.183.0, W85; plugin API authored at 0.184.0, W86; building and debugging Tamlinux authored at 0.185.0, W87; all slices authored and reviewed pass with corrections at 0.185.2 (W89); closed on Fred's acceptance, 2026-12-22) |
 | PH09 | Expert-depth pilot on 12 explanation pages | [P11](plans/P11-expert-depth-pilot.md) | In progress (12 pages in four clusters, after CS03; none deepened yet) |
 | PH10 | Research method, statistics and measurement | [P12](plans/P12-research-method.md) | Ready: CS03 |
-| PH11 | Data survival: backup, restore drills, sync, secrets and accounts | [P13](plans/P13-data-survival.md) | Ready: CS01, the next slice |
+| PH11 | Data survival: backup, restore drills, sync, secrets and accounts | [P13](plans/P13-data-survival.md) | In progress: CS01 done (0.186.0) |
 | PH12 | Senses: audio, printing, scanning, cameras | [P14](plans/P14-senses-audio-print-scan.md) | Not started |
 | PH13 | Accessibility, input methods and locale, including proposed one-handed keyboard and macro lessons | [P15](plans/P15-accessibility-input-locale.md) | Not started |
 | PH14 | Programming craft: Git, debugging, build systems, packaging, IPC, testing | [P16](plans/P16-programming-craft.md) | Ready: CS02, CS04, CS06 |
@@ -167,6 +167,7 @@ Versions are assigned when work lands, under the shared-series rule
 | 0.185.2 | Non-author reviews of W76, W77, W79-W83 and W85-W87 (tam-alot W89), with their corrections, then a correction pass against the running desktop: notifications and on-screen display marked as not working, unbound shortcuts and missing `tam-hyprland-*` commands removed, display mirroring and the touchpad switch marked unavailable | Done (2026-12-21), accepted by Fred 2026-12-22 |
 | 0.185.3 | Lua scripting surface page follows libtam 0.32.2: module headers now name tam-moon, so the recorded disagreement is removed (W90) | Done (2026-12-22) |
 | 0.185.4 | Notifications and on-screen display pages follow tam-dock 0.4.35 (W91) | Done; accepted by Fred 2026-12-22 |
+| 0.186.0 | Backup and restore (CS01, W94): three new Volume 1 recovery ladders (what a backup is for; making a backup in practice with restic as the worked example, Borg and rsync compared, schedule and prune run; the restore drill with checksum proof, a timed restore and a damaged-copy check comparison), a Backup glossary entry, restic and BorgBackup bibliography entries, recovery hub rows, five neutral-keep manifest rows, and back-links from snapper, rollback, archives and the rescue path | Done (2026-12-22); non-author review pass with corrections, applied and rechecked (W94) |
 
 ### Phase PH09: Expert-depth pilot on 12 explanation pages (in progress) — [P11-expert-depth-pilot.md](plans/P11-expert-depth-pilot.md)
 

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html><head>
+<title>Making a backup in practice</title>
+<meta name="kind" content="how-to">
+<meta name="skills" content="files.novice, files.learner, files.expert">
+<meta name="topic" content="backup-in-practice">
+<meta name="summary" content="Choose a backup tool, run and schedule a first backup, verify it and prune old states">
+<meta name="keywords" content="backup tool, restic, borg, rsync, init, backup, forget, prune, schedule, retention">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="systems">
+<meta name="parent" content="systems/recovery/index.html">
+<meta name="prereqs" content="filesystem, backup">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="systems/index.html">Systems and administration</a> / <a href="systems/recovery/index.html">Recovery and rollback</a> / Making a backup in practice</p></nav>
+
+<p>A backup tool does the repeating work for you: it copies your files into a repository as dated states you can restore from. This page chooses among such tools, then runs a first backup in a scratch folder you can safely throw away.</p>
+
+<section data-level="novice">
+<h2>Picking a tool that keeps dated copies</h2>
+<p>Many programs can copy files. A backup tool is the kind that keeps several dated states of the same folder, so you can go back to last Tuesday, not only to today.</p>
+<h3>Why it matters</h3>
+<p>The tool you pick decides what a restore costs you later: whether old states are kept, whether the copy is scrambled so strangers cannot read it, and whether you can still get your files out if you stop using the tool.</p>
+<h3>How to think about it</h3>
+<p>Think of the tool as a librarian with a date stamp. Each run files a new dated bundle, sharing unchanged pages with yesterday's bundle instead of copying them again. Your job is to choose the librarian, decide how many bundles to keep, and occasionally prove a bundle can be opened.</p>
+<h3>New words</h3>
+<dl>
+<dt><a href="glossary/r/repository.html">Repository</a></dt>
+<dd>The folder where a backup tool stores its copies and dated states. Restic and Borg both call their store a repository.</dd>
+<dt>Snapshot (in a backup tool)</dt>
+<dd>One dated state in the repository. Restic calls each backup run a snapshot; it is not the same thing as a filesystem <a href="glossary/s/snapshot.html">snapshot</a> on the same disk.</dd>
+<dt>Prune</dt>
+<dd>Deleting old dated states, and the stored contents only they used, so the repository stops growing.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Run a first backup in a scratch folder</h2>
+<p><strong>Goal:</strong> you will be able to create a throwaway repository, back up one folder into it, and list what was stored.</p>
+<h3>Background knowledge</h3>
+<ul>
+<li><a href="systems/storage/hierarchy.html">Files and folders</a></li>
+<li><a href="systems/recovery/backup.html">What a backup is for</a></li>
+</ul>
+<h3>Worked example</h3>
+<p>Restic is the worked example on this page. It is an example, not a Tamlinux default: Tamlinux ships and recommends no backup tool. The sandbox shows sample output in the shape restic prints (shortened; live output adds a timestamp and host line), with invented ids and times; it does not touch your files. Your ids, sizes, and times will differ.</p>
+<tam-sandbox
+  title="Try it: create a repository and back up one folder"
+  prompt="alex@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="plain"
+  goal="Create a repository and back up one folder">
+  <tam-cmd match="restic init" goal="true" hint="The repository password is the only key. The drill uses a throwaway one.">
+    <out>created restic repository 842f10d336 at /home/alex/backup-drill/repo
+
+Please note that knowledge of your password is required to access
+the repository. Losing your password means that your data is
+irrecoverably lost.</out>
+  </tam-cmd>
+  <tam-cmd match="restic backup data" hint="Run this from the folder that contains data.">
+    <out>no parent snapshot found, will read all files
+
+Files:           3 new,     0 changed,     0 unmodified
+Dirs:            1 new,     0 changed,     0 unmodified
+Added to the repository: 196.783 KiB (196.280 KiB stored)
+
+processed 3 files, 195.335 KiB in 0:00
+snapshot 13be04e0 saved</out>
+  </tam-cmd>
+  <tam-init>Try: restic init</tam-init>
+  <tam-hint after="1">Read the password warning; losing the password loses the repository.</tam-hint>
+  <tam-hint after="2">The sample output is fixed teaching data; compare its shape with the command.</tam-hint>
+  <tam-fallback>Try restic init, then restic backup data (or type help).</tam-fallback>
+</tam-sandbox>
+<p>The sandbox shows sample output; it does not read or change your system. Output shape checked with restic 0.20.0 on 2026-12-22.</p>
+<h3>What just happened</h3>
+<ol>
+<li><code>restic init</code> creates the repository folder and keys it to your password. There is no account and no recovery service: the password is the key.</li>
+<li><code>restic backup data</code> reads the folder, stores new contents, and saves one dated snapshot that names them. Unchanged contents are stored once and shared between snapshots.</li>
+<li>The sizes are measured, not promised: the drill's largest file is random data, which neither compresses nor deduplicates, so almost all of it was stored. Real documents usually store far less per run.</li>
+</ol>
+<h3>Try it</h3>
+<p>Run the real thing in a scratch folder. The password below is a throwaway for this drill only; never use it for a real repository. The cache is pointed inside the scratch folder so the drill leaves nothing in your home directory.</p>
+<pre class="session" data-risk="scratch">
+$ work=$(mktemp -d)
+$ mkdir -p "$work/data"
+$ printf 'first file\n' &gt; "$work/data/notes.txt"
+$ printf 'second file\n' &gt; "$work/data/list.txt"
+$ head -c 200000 /dev/urandom &gt; "$work/data/big.txt"
+$ export RESTIC_REPOSITORY="$work/repo"
+$ export RESTIC_PASSWORD='throwaway-drill-password'
+$ export RESTIC_CACHE_DIR="$work/cache"
+$ restic init
+$ (cd "$work" &amp;&amp; restic backup data)
+$ restic snapshots
+</pre>
+<p>Back up the named folder <code>data</code> from inside the scratch folder. Backing up an absolute path such as <code>restic backup "$work/data"</code> makes the tool record the parent directories too, and restoring can then try to set ownership on directories you do not own; in the checking run that produced ownership errors for the scratch parent and a failed restore, while the relative <code>data</code> recorded only the folder itself. Name the folder you mean.</p>
+<h3>If it goes wrong</h3>
+<dl>
+<dt>The tool asks for a password you did not expect</dt><dd><code>RESTIC_PASSWORD</code> was not set in this terminal. Each terminal starts fresh, so export it again, or let the tool prompt you and type the drill password.</dd>
+<dt>Wrong password or no repository found</dt><dd>Check the spelling of <code>RESTIC_REPOSITORY</code> and that <code>restic init</code> ran in this drill. A wrong password is refused; there is no reset.</dd>
+<dt>It backed up different files than I meant</dt><dd>List the snapshot with <code>restic ls latest</code>, which shows the paths as stored, then run the backup again with the intended folder. The next <a href="systems/recovery/restore-drill.html">page</a> uses that listing.</dd>
+</dl>
+<aside class="tamlinux"><p>Tamlinux has no backup tool yet, so there is no Tamlinux default to install or schedule. The commands here are the tool's own, run in a scratch folder. Scheduling a real run is your choice of <code>systemd</code> timer or <code>cron</code> entry running the same command; test a restore after scheduling, not only before.</p></aside>
+<section class="quiz">
+<h3>Check yourself</h3>
+<p>Decide your answer before you reveal it.</p>
+<details class="q"><summary><i>Why does the second backup of an unchanged folder store almost nothing?</i></summary><p>The repository already holds those contents. A new snapshot records a new dated tree that points at the same stored contents, so only changed files add space.</p></details>
+<details class="q"><summary><i>Is the throwaway drill password acceptable for a real repository?</i></summary><p>No. Anyone who knows it can read the repository. It is printed here only so the drill runs as shown in a folder you delete afterwards.</p></details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>Choosing, scheduling, pruning</h2>
+<h3>Reference</h3>
+<p>Three tools cover most workstation choices. The table is dated 2026-12-22: restic and rsync were run and read on the checking machine; Borg was read from its 1.4.5 documentation and was not installed there, so no Borg command on this page was run.</p>
+<table>
+<tr><th>Tool</th><th>Model</th><th>Dated states and pruning</th><th>Checking</th><th>Exit if you stop using it</th></tr>
+<tr><td>Restic 0.20.0 (<cite data-ref="restic"><a href="bibliography/restic.html">manuals</a></cite>)</td><td>Encrypted repository; contents stored once and shared between snapshots</td><td><code>restic forget --keep-last N --prune</code> keeps the newest N states and deletes the rest</td><td><code>restic check</code>, and <code>restic check --read-data</code> to read every pack</td><td>Files can be restored to a plain folder with <code>restic restore</code>; the folder is ordinary files</td></tr>
+<tr><td>BorgBackup 1.4.5 (<cite data-ref="borgbackup"><a href="bibliography/borgbackup.html">documentation</a></cite>)</td><td>Encrypted, deduplicated repository of named archives</td><td><code>borg prune</code> with keep rules per archive series</td><td><code>borg check</code></td><td><code>borg export-tar</code> writes a standard tar archive you can leave with any tool; the Borg documentation calls this a lossy conversion for BSD flags, ACLs, extended attributes, and atime/ctime</td></tr>
+<tr><td>Rsync 3.5.2 (<a href="man:rsync(1)">rsync(1)</a>)</td><td>File-to-file copy that transfers only changes; a mirror, not a repository</td><td>None built in: dated states are a naming scheme or script you maintain, for example with <code>--link-dest</code></td><td>None built in: compare with <code>sha256sum</code> yourself, as the drill does</td><td>Trivial: the destination is already plain files</td></tr>
+</table>
+<p>All three can copy files to another disk or machine. Only the first two give you encrypted, deduplicated, dated states with a built-in check. Rsync's strength is the opposite: what lands is plain files, readable with no tool at all, and a script you write is the retention policy.</p>
+<h3>How it works</h3>
+<p>A repository tool splits files into content-addressed chunks, encrypts and packs them, then records each snapshot as a tree of names pointing at chunks. That is why unchanged files cost nothing on later runs and why deleting a snapshot frees only what no kept snapshot references. Pruning rebuilds the pack set from the snapshots you keep. On the checking machine, in a separate scratch repository holding a three-byte test file changed once, two snapshots were reduced to one with:</p>
+<pre data-risk="scratch">
+$ restic forget --keep-last 1 --prune
+Applying Policy: keep 1 latest snapshots
+...
+1 snapshots have been removed, running prune
+...
+done
+$ restic check
+no errors were found
+</pre>
+<p>A plain <code>restic check</code> verifies packs, indexes, snapshots and trees; it does not read file contents. Reading every pack is the slower <code>--read-data</code> form, and the difference matters: the <a href="systems/recovery/restore-drill.html">restore drill</a> damages a copy on purpose and watches the plain check pass where the reading check fails.</p>
+<h3>Quantities</h3>
+<p>Measured on the checking machine (restic 0.20.0, 2026-12-22): the drill folder held about 195 KiB of files, almost all of it one random file, and the first backup added about 197 KiB, storing about 196 KiB. The last digits vary between runs with the stored path length; the sizes, not the decimals, carry the lesson. Random data is the worst case: it compresses not at all and shares nothing with anything. A folder of text that mostly does not change reverses both numbers on later runs, which is the quantitative reason a repository beats nightly full copies. Predict your own change rate from <code>restic snapshots</code> sizes after a week of runs, and keep only the states that arithmetic says you can afford.</p>
+<h3>Trade-offs</h3>
+<ul>
+<li><strong>Repository against plain mirror.</strong> A repository buys encryption, deduplication, dated states, and a check, at the cost of needing the tool and its password to read anything back. A mirror buys immediate readability at the cost of a hand-made retention scheme.</li>
+<li><strong>Tool against script.</strong> A tested tool's prune and check have seen more disks than yours will. A script you wrote is transparent and is exactly as correct as you are.</li>
+<li><strong>Local against off site.</strong> The same repository copied to a second place (restic repositories are folders; copy the folder, or use a remote backend the tool documents) is the 3-2-1 second place from the <a href="systems/recovery/backup.html">backup page</a>. Scheduling the copy is a separate job from scheduling the backup.</li>
+</ul>
+<h3>Failure catalog</h3>
+<dl>
+<dt>Scheduled run silently stopped</dt><dd>Symptom: no new snapshots for weeks. Cause: the timer or cron entry died with an edited path or a full disk. Check: <code>restic snapshots</code> shows the newest date; a schedule is proved by its newest snapshot, not by its configuration file.</dd>
+<dt>Repository grows until the disk fills</dt><dd>Symptom: every run succeeds and space shrinks. Cause: nothing prunes. Check: run <code>restic forget</code> with a retention rule, then <code>restic check</code>.</dd>
+<dt>Backup of the wrong folder, for months</dt><dd>Symptom: snapshots exist and restores work, of the wrong tree. Cause: a relative path resolved somewhere else when the schedule ran. Check: <code>restic ls latest</code> lists the stored paths; compare them with intent.</dd>
+<dt>Password prompts break the schedule</dt><dd>Symptom: unattended runs fail. Cause: the password source the schedule expects is absent. Check: run the scheduled command by hand in a clean terminal and read its error.</dd>
+</dl>
+<h3>Advanced usage</h3>
+<p>Retention as a policy, run by hand or from the schedule, for example keep the last 7 states and prune the rest:</p>
+<pre data-risk="scratch">
+$ restic forget --keep-last 7 --prune
+$ restic check
+</pre>
+<p>Read the <a href="man:restic-forget(1)">restic-forget(1)</a> manual for daily and weekly keep rules before choosing numbers; <code>--keep-last</code> keeps newest states regardless of age, which suits a drill and misleads a real history.</p>
+<section class="quiz">
+<h3>Check yourself</h3>
+<p>Decide before revealing a model answer.</p>
+<details class="q open"><summary><i>A mirror with dated folder names holds seven copies. What does the repository tool still give you?</i></summary><p>Encryption of the stored contents, sharing of unchanged contents between states, and a check that reads the repository's own structure. The dated folders give you the states; they give you none of the other three.</p></details>
+<details class="q open"><summary><i>Why prune from the schedule instead of by hand once a year?</i></summary><p>Unpruned repositories grow by every change every day, and the disk fills on the tool's schedule, not yours. A small regular prune keeps growth bounded and is itself tested by running.</p></details>
+</section>
+<h3>Sources</h3>
+<ul>
+<li><cite data-ref="restic"><a href="bibliography/restic.html">Restic documentation and manuals</a></cite>: <a href="man:restic-backup(1)">restic-backup(1)</a>, <a href="man:restic-forget(1)">restic-forget(1)</a>, <a href="man:restic-check(1)">restic-check(1)</a>.</li>
+<li><cite data-ref="borgbackup"><a href="bibliography/borgbackup.html">BorgBackup documentation</a></cite>: usage for create, prune, check, and export-tar (online, version 1.4.5, read 2026-12-22).</li>
+<li><a href="man:rsync(1)">rsync(1)</a>: transfer and link-dest behaviour.</li>
+</ul>
+<h3>Improve it</h3>
+<p>Report a tool behaviour that differs from this table, with the tool version and the command you ran, in the <a href="https://github.com/greenermoose/tamlinux">public product repository (online)</a>. Leave out passwords and file contents.</p>
+</section>
+<h2>Where next</h2>
+<ul>
+<li><a href="systems/recovery/restore-drill.html">The restore drill</a> &mdash; restore one file and one folder, time it, and prove the copies match.</li>
+<li><a href="systems/recovery/backup.html">What a backup is for</a> &mdash; copies, places, versions, and password custody.</li>
+</ul>
+<h2>Sources and further reading</h2>
+<p>See the <a href="bibliography/index.html">bibliography</a> for external sources and background reading.</p>
+</body></html>

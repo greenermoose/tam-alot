@@ -4907,6 +4907,9 @@ systems/index.html	systems/storage/usb-drives.html	neutral-keep
 systems/index.html	systems/virtual-memory.html	neutral-keep	
 systems/index.html	systems/virtualization.html	neutral-keep	
 systems/index.html	tamlinux/components.html	neutral-keep	
+systems/index.html	systems/recovery/backup.html	neutral-keep	
+systems/index.html	systems/recovery/backup-in-practice.html	neutral-keep	
+systems/index.html	systems/recovery/restore-drill.html	neutral-keep	
 systems/storage/hierarchy.html	paths/command-line-fluency.html	neutral-keep	
 systems/storage/hierarchy.html	paths/files-and-apps.html	neutral-keep	
 systems/storage/hierarchy.html	paths/settle-in.html	neutral-keep	
@@ -4919,6 +4922,8 @@ systems/storage/hierarchy.html	systems/recovery/checkpoint.html	neutral-keep
 systems/storage/hierarchy.html	systems/recovery/recovery.html	neutral-keep	
 systems/storage/hierarchy.html	systems/recovery/rollback.html	neutral-keep	
 systems/storage/hierarchy.html	systems/recovery/snapper.html	neutral-keep	
+systems/storage/hierarchy.html	systems/recovery/backup.html	neutral-keep	
+systems/storage/hierarchy.html	systems/recovery/backup-in-practice.html	neutral-keep	
 systems/storage/index.html	systems/storage/archives.html	neutral-keep	
 systems/storage/index.html	systems/storage/drives.html	neutral-keep	
 systems/storage/index.html	systems/storage/filesystems.html	neutral-keep	

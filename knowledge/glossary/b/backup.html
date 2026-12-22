@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html><head>
+<title>Backup</title>
+<meta name="topic" content="glossary-backup">
+<meta name="summary" content="Backup: definition, dated copies and restore proof at each level">
+<meta name="keywords" content="glossary-backup, backup, restore, copy, version, learning">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="glossary">
+<meta name="parent" content="glossary/b/index.html">
+<meta name="kind" content="glossary">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A–Z</a> / <a href="glossary/b/index.html">Terms beginning with B</a> / Backup</p></nav>
+
+<p>A backup is a separate copy of your files, kept in a different place and in dated states, so you can restore them after a loss.</p>
+<section data-level="novice"><p>Think of a backup as a photocopy of your papers kept in another building. If the originals are lost or damaged, the copy is still there to work from. A copy that sits next to the originals, on the same disk, is not safe from the same accident.</p></section>
+<section data-level="learner"><p>A backup differs from a sync, which keeps two sets the same and copies mistakes to both, and from a filesystem <a href="glossary/s/snapshot.html">snapshot</a>, which usually shares the disk with the originals. What makes a copy a backup is that it keeps older dated states in a separate place, and that a restore from it has been tried and checked. An <a href="systems/storage/archives.html">archive</a> is files packed into one file; packing alone is not a backup routine.</p><details class="q"><summary><i>Your folder is copied to a second disk every night, replacing the previous copy. Is that a backup?</i></summary><p>It covers losing the first disk, but each night destroys the only older state. If a bad edit is noticed a week later, the good version has already been replaced. Keeping dated states is the missing piece.</p></details></section>
+<section data-level="expert"><p>In practice: at least three copies counting the original, on at least two kinds of storage, with one copy in a different building (the 3-2-1 rule of thumb), kept in several dated states so a late-discovered mistake still has somewhere to go back to. The stored copy is normally <a href="glossary/e/encryption.html">encrypted</a>, which makes the password the single point of failure: kept with the backup it protects nothing, kept nowhere it loses everything. A backup is a claim about a future restore; the <a href="systems/recovery/restore-drill.html">restore drill</a> is how the claim is tested, with <a href="glossary/c/checksum.html">checksums</a> as the independent witness.</p></section>
+<h2>Learn more</h2><ul><li><a href="systems/recovery/backup.html">What a backup is for</a></li><li><a href="systems/recovery/backup-in-practice.html">Making a backup in practice</a></li><li><a href="systems/recovery/restore-drill.html">The restore drill</a></li><li><a href="systems/recovery/rollback.html">Returning to an earlier working state</a></li></ul>
+
+<h2>Sources and further reading</h2>
+<p>See the <a href="bibliography/index.html">bibliography</a> for external sources and background reading.</p>
+</body></html>

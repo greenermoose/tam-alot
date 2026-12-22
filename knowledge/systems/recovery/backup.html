@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html><head>
+<title>What a backup is for</title>
+<meta name="kind" content="explanation">
+<meta name="skills" content="files.novice, files.learner, files.expert">
+<meta name="topic" content="backup">
+<meta name="summary" content="Tell a backup apart from sync, a snapshot and an archive, and choose copies, places and versions">
+<meta name="keywords" content="backup, restore, sync, snapshot, archive, 3-2-1, encryption, retention, version">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="systems">
+<meta name="parent" content="systems/recovery/index.html">
+<meta name="prereqs" content="filesystem">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="systems/index.html">Systems and administration</a> / <a href="systems/recovery/index.html">Recovery and rollback</a> / What a backup is for</p></nav>
+
+<p>A <dfn><a href="glossary/b/backup.html">backup</a></dfn> is a separate copy of your files that you keep so you can restore them after a loss. This page explains what makes a copy a backup, and how a backup differs from three things it is often confused with.</p>
+
+<section data-level="novice">
+<h2>Keeping a spare copy of your work</h2>
+<p>A backup is a second copy of your files, kept in a different place from the originals. If the originals are deleted, damaged, or lose their storage, the copy is still there to restore from.</p>
+<h3>Why it matters</h3>
+<p>Files can be lost in ordinary ways: you delete the wrong folder, a program writes over a document, or a disk stops working. A backup turns each of those from a loss into an inconvenience, because you can put the files back.</p>
+<h3>How to think about it</h3>
+<p>Think of a backup as a photocopy kept in another building. The photocopy does not change when you edit the original, and a fire in one building does not take both copies. A copy on the same disk in the same folder is closer to a second sheet on the same desk: a single accident can take both.</p>
+<h3>New words</h3>
+<dl>
+<dt><a href="glossary/b/backup.html">Backup</a></dt>
+<dd>A separate copy of files, kept so the files can be restored after a loss. A backup is only proved when a restore works.</dd>
+<dt><a href="glossary/s/snapshot.html">Snapshot</a></dt>
+<dd>A saved point-in-time state of a filesystem. Snapshots are usually on the same disk, so they do not survive losing that disk.</dd>
+<dt>Sync</dt>
+<dd>Keeping two sets of files the same as each other. Sync copies changes in both directions, so a deletion can sync too.</dd>
+<dt>Archive</dt>
+<dd>Files packed together into one file for storage or transport, as on the <a href="systems/storage/archives.html">archives page</a>. An archive is a package, not by itself a backup routine.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Tell a backup from its neighbours</h2>
+<p><strong>Goal:</strong> you will be able to say, for any copy you are offered, whether it is a backup, a sync, a snapshot, or an archive, and what would have to change to make it one.</p>
+<h3>Background knowledge</h3>
+<ul>
+<li><a href="systems/storage/hierarchy.html">Files and folders</a></li>
+<li><a href="systems/recovery/rollback.html">Returning to an earlier working state</a></li>
+</ul>
+<h3>Four copies, four jobs</h3>
+<table>
+<tr><th>Kind</th><th>What it keeps</th><th>What it does not do</th></tr>
+<tr><td>Backup</td><td>Dated copies in a separate place, kept so you can restore an earlier state</td><td>It does not stay current by itself; you run it on a schedule</td></tr>
+<tr><td>Sync</td><td>Two sets of files kept the same as each other</td><td>A mistake syncs too: delete a file in one set and it can vanish from both</td></tr>
+<tr><td>Snapshot</td><td>A point-in-time view of a filesystem, usually on the same disk</td><td>It shares the disk with the originals, so disk loss takes both</td></tr>
+<tr><td>Archive</td><td>Files packed into one file, such as a <code>.tar.gz</code></td><td>Packing alone gives you no schedule, no older versions, and no checked restore</td></tr>
+</table>
+<p>Real setups mix these. A sync service can be part of a backup plan, and a backup tool can store snapshots. The question is never the label; it is whether some copy survives the accident you are worried about, in a state you can restore.</p>
+<h3>Try it</h3>
+<p>On paper, take one folder you care about and answer four questions for its current copy, if it has one. Where is the copy? What else shares that place? How old a state can you restore? When did you last restore a file from it and check it? Any question you cannot answer names the gap the next page closes.</p>
+<aside class="tamlinux"><p>Tamlinux ships no default backup tool and recommends none. These pages teach the practice and compare tools; naming a tool here never makes it the Tamlinux default. The <a href="systems/recovery/snapper.html">Snapper page</a> covers snapshots, which Tamlinux updates do use, and why they are not a backup.</p></aside>
+<h3>If it goes wrong</h3>
+<dl>
+<dt>I keep my files in two places, so I am backed up</dt>
+<dd>If the two places are kept the same by sync, a deletion or a corrupted edit reaches both. You have two live copies and no older state to go back to.</dd>
+<dt>My backups run every night</dt>
+<dd>A schedule is not a proof. Until a restore is tried and the restored files are checked, you have a hope, not a backup.</dd>
+</dl>
+<section class="quiz">
+<h3>Check yourself</h3>
+<p>Decide your answer before you reveal it.</p>
+<details class="q"><summary><i>A folder is copied to a second disk every night, replacing the previous copy. Is that a backup?</i></summary><p>It is a copy in a separate place, which covers disk loss. But each night overwrites the only older state, so a bad edit that is discovered a week later has already replaced the good copy. A backup keeps several dated states.</p></details>
+<details class="q"><summary><i>Why is a snapshot on the same disk not a backup?</i></summary><p>The snapshot shares the physical disk with the originals. It can undo a bad update or an accidental edit, but losing the disk loses the snapshot with everything else.</p></details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>Copies, places, versions, keys</h2>
+<h3>Reference</h3>
+<table>
+<tr><th>Decision</th><th>Rule of thumb</th><th>What it protects against</th></tr>
+<tr><td>Copies</td><td>Three copies of anything you cannot recreate, counting the original</td><td>Any single copy being lost, damaged, or silently wrong</td></tr>
+<tr><td>Places and media</td><td>At least two different places or media; at least one copy in a different building</td><td>Fire, theft, flood, and a single device failure</td></tr>
+<tr><td>Versions</td><td>Keep several dated states, not only the newest</td><td>Mistakes discovered late, and damage discovered later still</td></tr>
+<tr><td><dfn><a href="glossary/e/encryption.html">Encryption</a></dfn></td><td>Encrypt the backup; keep the password somewhere separate from the backup itself</td><td>A stolen or discarded copy leaking your files</td></tr>
+</table>
+<p>The first three rows are the practice usually called 3-2-1. It is a rule of thumb, not a standard: three copies, on two kinds of storage, with one off site.</p>
+<h3>How it works</h3>
+<p>A backup tool reads your files, stores their contents in its own repository, and records a dated state (restic calls one snapshot) that names the tree of files at that moment. Later runs reuse unchanged stored contents, so keeping many dated states costs mostly the space for what changed. Where this runs on your workstation is ordinary file storage: the repository is a folder of files on whatever disk or service you point it at, and the terminal commands on the next pages are the whole interface. A read-only way to see the shape of an installed example is:</p>
+<pre data-risk="read-only">
+$ restic version
+restic 0.20.0 compiled with go1.27.4-X:nodwarf5 on linux/amd64
+</pre>
+<p>That output was measured on the checking machine on 2026-12-22; your version line can differ. The repository password is the only key: <cite data-ref="restic"><a href="bibliography/restic.html">restic prints a warning at creation</a></cite> that losing it means the data is irrecoverably lost. Encryption therefore moves the risk rather than removing it. A password kept only in the same notebook as the backup disk protects nothing; a password kept nowhere loses everything, in a safer-looking way.</p>
+<h3>Quantities</h3>
+<p>Retention is arithmetic, not a feeling. Suppose a folder changes by about 50 MB a day and a tool stores each day's changes once. Keeping the last 7 daily states costs one full copy plus roughly six days of changes, about 300 MB beyond the floor. Older states still kept cost only the changes between neighbours, so a month of weekly states adds roughly 350 MB per week. The full copy sets the floor: no retention policy makes the first copy free. Deleting old states (pruning) is what stops the total growing without bound, and the <a href="systems/recovery/backup-in-practice.html">next page</a> runs it.</p>
+<h3>Trade-offs</h3>
+<ul>
+<li><strong>Off site against reachable.</strong> A copy in another building survives a house fire. It is also slower to restore and sometimes costs money or a network account. A copy in a drawer at home covers disk failure and mistakes, not the building.</li>
+<li><strong>Encryption against the lost password.</strong> Encryption keeps a stolen backup private and makes a forgotten password a total loss. Password managers belong to a later data-survival topic; the drill pages use a throwaway password in a scratch folder and say so.</li>
+<li><strong>Versions against space.</strong> Every kept state costs the changes since its neighbour. Keeping a month of dailies is cheap for documents and expensive for large media files.</li>
+</ul>
+<h3>Failure catalog</h3>
+<dl>
+<dt>The backup exists but was never restored</dt><dd>Symptom: the schedule reports success for months. Cause: success at writing says nothing about reading back. Check: run the <a href="systems/recovery/restore-drill.html">restore drill</a> and compare checksums.</dd>
+<dt>One copy, one disk, one folder</dt><dd>Symptom: disk failure takes originals and backup together. Cause: the copy shared the original's place. Check: the copy's storage is a different device, and at least one copy is elsewhere.</dd>
+<dt>Sync mistaken for backup</dt><dd>Symptom: an edited or deleted file is wrong everywhere at once. Cause: sync had no dated states to return to. Check: can you restore yesterday's version, not only today's?</dd>
+<dt>Encrypted backup, password gone</dt><dd>Symptom: the repository is intact and unreadable. Cause: the password was the only key and it was lost. Check: the password is stored separately from the backup, and a second person or place holds a copy if the data matters.</dd>
+</dl>
+<h3>Advanced usage</h3>
+<p>No advanced command belongs on this page: the practice is choosing copies, places, versions, and password custody before any tool runs. The tool work is on the <a href="systems/recovery/backup-in-practice.html">next page</a>.</p>
+<section class="quiz">
+<h3>Check yourself</h3>
+<p>Decide before revealing a model answer.</p>
+<details class="q open"><summary><i>Your backup is encrypted and its password is in a file on the same disk. What has the encryption bought you?</i></summary><p>Protection against the backup medium being read on its own, beyond little else. Anyone who can read the disk can read the password file with it. The password has to live somewhere the backup does not.</p></details>
+<details class="q open"><summary><i>Which single change most improves a nightly copy that overwrites itself?</i></summary><p>Keeping dated states instead of replacing the only copy. The separate place already covers device loss; versions are what cover a mistake noticed late.</p></details>
+</section>
+<h3>Sources</h3>
+<ul>
+<li><cite data-ref="restic"><a href="bibliography/restic.html">Restic documentation and manuals</a></cite>: repository creation warning, snapshots, and checks.</li>
+<li><a href="man:snapper(8)">snapper(8)</a>: what a same-disk snapshot does and does not cover.</li>
+</ul>
+<h3>Improve it</h3>
+<p>Report a mismatch between these distinctions and what a tool on your machine does, with the tool version and the command you ran, in the <a href="https://github.com/greenermoose/tamlinux">public product repository (online)</a>. Leave out file contents and passwords.</p>
+</section>
+<h2>Where next</h2>
+<ul>
+<li><a href="systems/recovery/backup-in-practice.html">Making a backup in practice</a> &mdash; choose a tool, run a first backup in a scratch folder, schedule and prune it.</li>
+<li><a href="systems/recovery/restore-drill.html">The restore drill</a> &mdash; prove a backup by restoring from it and checking the result.</li>
+</ul>
+<h2>Sources and further reading</h2>
+<p>See the <a href="bibliography/index.html">bibliography</a> for external sources and background reading.</p>
+</body></html>

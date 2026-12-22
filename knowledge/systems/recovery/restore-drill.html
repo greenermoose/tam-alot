@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html><head>
+<title>The restore drill</title>
+<meta name="kind" content="tutorial">
+<meta name="skills" content="files.novice, files.learner, files.expert">
+<meta name="topic" content="restore-drill">
+<meta name="summary" content="Restore one file and one folder, prove the copies match checksums, and time the drill">
+<meta name="keywords" content="restore, restic restore, checksum, sha256sum, drill, restic check, read-data, damaged repository">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="systems">
+<meta name="parent" content="systems/recovery/index.html">
+<meta name="prereqs" content="filesystem, backup, backup-in-practice">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="systems/index.html">Systems and administration</a> / <a href="systems/recovery/index.html">Recovery and rollback</a> / The restore drill</p></nav>
+
+<p>A backup you have never restored from is a hope, not a backup. This page is the proof: restore files from the drill repository, check that the copies match, time how long it took, and watch a damaged copy fail the deep check.</p>
+
+<section data-level="novice">
+<h2>Prove the spare copy opens</h2>
+<p>A restore drill is a practice run: you pretend a file is lost, take it back from your backup instead of from the original, and check the copy that comes back.</p>
+<h3>Why it matters</h3>
+<p>Backups fail quietly. A disk can fill, a schedule can stop, or a copy can be damaged, and everything looks fine until the day you need it. A drill finds those failures on a calm day, with nothing at stake.</p>
+<h3>How to think about it</h3>
+<p>Think of a fire drill. Nobody expects the building to burn down during one; the point is that the exits are known to work before anyone needs them. A restore drill is the same check for your files, and the checksum is how you know the restored copy is the file you meant, byte for byte.</p>
+<h3>New words</h3>
+<dl>
+<dt>Restore</dt>
+<dd>Bringing files back from a backup into a folder. Restoring into an empty folder first keeps the drill, and you, safe.</dd>
+<dt><a href="glossary/c/checksum.html">Checksum</a></dt>
+<dd>A short fingerprint of a file's contents. Two files with equal checksums are, for practical purposes, the same file. The drill uses <code>sha256sum</code>.</dd>
+<dt>Drill password</dt>
+<dd>The throwaway password from the <a href="systems/recovery/backup-in-practice.html">previous page</a>. It exists only so the drill repository can be opened again in the same session.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Restore, match, and time it</h2>
+<p><strong>Goal:</strong> you will be able to restore one file and one folder from a backup, prove the copies match their checksums, and say how long the restore took.</p>
+<h3>Background knowledge</h3>
+<ul>
+<li><a href="systems/recovery/backup.html">What a backup is for</a></li>
+<li><a href="systems/recovery/backup-in-practice.html">Making a backup in practice</a></li>
+</ul>
+<h3>Worked example</h3>
+<p>The sandbox shows sample output in the shape restic and <code>sha256sum</code> print (shortened; live output adds a timestamp and host line). It does not touch your files; your snapshot ids and times will differ. The terminal variables from the previous page (<code>work</code>, <code>RESTIC_REPOSITORY</code>, <code>RESTIC_PASSWORD</code>) are still set in the real drill below.</p>
+<tam-sandbox
+  title="Try it: restore a folder and check it"
+  prompt="alex@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="plain"
+  goal="Restore a folder and check the copies">
+  <tam-cmd match="restic restore latest --target restored" goal="true" hint="Restore into an empty folder first, never over the originals.">
+    <out>restoring snapshot 13be04e0 of [/home/alex/backup-drill/data] to /home/alex/backup-drill/restored
+Summary: Restored 4 files/dirs (195.335 KiB) in 0:00</out>
+  </tam-cmd>
+  <tam-cmd match="sha256sum -c checksums.txt" hint="Run this inside the restored data folder, where the recorded names live.">
+    <out>notes.txt: OK
+list.txt: OK
+big.txt: OK</out>
+  </tam-cmd>
+  <tam-init>Try: restic restore latest --target restored</tam-init>
+  <tam-hint after="1">The restore only writes; the checksum line is the proof.</tam-hint>
+  <tam-hint after="2">The sample output is fixed teaching data; compare its shape with the command.</tam-hint>
+  <tam-fallback>Try restic restore latest --target restored (or type help).</tam-fallback>
+</tam-sandbox>
+<p>The sandbox shows sample output; it does not read or change your system. Output shape checked with restic 0.20.0 on 2026-12-22.</p>
+<h3>What just happened</h3>
+<ol>
+<li><code>restic restore latest --target</code> writes the newest snapshot's folder under the target. Nothing is overwritten in your originals because the target starts empty.</li>
+<li><code>sha256sum -c</code> recomputes each fingerprint and compares it with the list recorded from the untouched originals after the backup and before the deletion. <code>OK</code> on every line means the restored bytes are the backed-up bytes.</li>
+</ol>
+<h3>Try it</h3>
+<p>Continue the scratch drill from the previous page. First record the checksums you will compare against, if you did not already:</p>
+<pre class="session" data-risk="scratch">
+$ (cd "$work/data" &amp;&amp; sha256sum notes.txt list.txt big.txt) &gt; "$work/checksums.txt"
+$ rm "$work/data/notes.txt"
+$ restic restore latest --target "$work/restored"
+$ (cd "$work/restored/data" &amp;&amp; sha256sum -c "$work/checksums.txt")
+</pre>
+<p>The deleted <code>notes.txt</code> comes back inside the restored folder, and every line should read <code>OK</code>. Now restore one file on its own, and time a whole-folder restore so you know what a real one costs:</p>
+<pre class="session" data-risk="scratch">
+$ restic restore latest --target "$work/one" --include '*/list.txt'
+$ cat "$work/one/data/list.txt"
+$ rm -rf "$work/restored2"
+$ time restic restore latest --target "$work/restored2"
+$ (cd "$work/restored2/data" &amp;&amp; sha256sum -c "$work/checksums.txt")
+</pre>
+<p>Write the time down. On the checking machine the drill restore reported 0:00 and the wall time was between about one and one-and-a-half seconds in repeated runs, almost all of it starting the tool; your machine and folder will give your own number, and that number is the one to plan with.</p>
+<h3>Prove a plain check can miss damage</h3>
+<p>A repository check has two depths. The plain form verifies packs, indexes, snapshots and trees. The reading form actually reads the stored contents. Damage one byte in a copy of the drill repository and compare them. Repository pack files are read-only, so the copy's largest pack (the random file makes the data pack the largest) is made writable first:</p>
+<pre class="session" data-risk="scratch">
+$ cp -a "$work/repo" "$work/repo-copy"
+$ pack=$(find "$work/repo-copy/data" -type f -printf '%s %p\n' | sort -n | tail -n 1 | cut -d' ' -f2-)
+$ chmod u+w "$pack"
+$ printf 'Z' | dd of="$pack" bs=1 seek=1000 conv=notrunc status=none
+$ RESTIC_REPOSITORY="$work/repo-copy" restic check; echo "exit:$?"
+$ RESTIC_REPOSITORY="$work/repo-copy" restic check --read-data; echo "exit:$?"
+</pre>
+<p>Checked twice on 2026-12-22 with restic 0.20.0, this printed <code>no errors were found</code> with <code>exit:0</code> for the plain check, then a damaged-pack error with <code>exit:1</code> for <code>--read-data</code>. That pair of results is the reason for the drill: a backup can pass the shallow check and still hold bytes that will not come back. Only the copy was damaged; the drill repository itself is untouched.</p>
+<h3>If it goes wrong</h3>
+<dl>
+<dt>sha256sum says FAILED or a file is missing</dt><dd>The restored folder does not match the recorded list. Put the command's directory and the checksums file in the report; do not rerun the backup over the evidence. First confirm you are inside the restored <code>data</code> folder, which is the commonest cause.</dd>
+<dt>The single-file restore brought back nothing</dt><dd>The <code>--include</code> pattern matched no stored path. List the snapshot with <code>restic ls latest</code> and match against those paths; the drill pattern <code>'*/list.txt'</code> works because the stored path ends in <code>/data/list.txt</code>.</dd>
+<dt>The damaged copy fails the plain check too</dt><dd>You damaged a pack holding trees or indexes, or wrote past its end. Restore the copy from the drill repository and damage the largest pack again, inside its size.</dd>
+</dl>
+<aside class="tamlinux"><p>End the drill by deleting the scratch folder. The drill password was printed on the previous page, so the drill repository must not outlive the drill: <code>rm -rf "$work"</code> after checking the last <code>OK</code> lines. A real repository gets its own password, kept apart from the backup, as the <a href="systems/recovery/backup.html">backup page</a> sets out.</p></aside>
+<section class="quiz">
+<h3>Check yourself</h3>
+<p>Decide your answer before you reveal it.</p>
+<details class="q"><summary><i>The restore printed a summary with no errors. Is the backup proved?</i></summary><p>Not yet. The proof is the checksum comparison: it shows the restored bytes equal the recorded bytes. A restore can complete and still write the wrong contents if the repository was already damaged.</p></details>
+<details class="q"><summary><i>Plain check passed. Why run the drill's damaged-copy comparison at all?</i></summary><p>To learn that passing is depth-dependent. The plain check does not read file contents, so damaged contents pass it; <code>--read-data</code> reads them and fails. Knowing which check you ran is part of knowing what was proved.</p></details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>Failure catalog and drill arithmetic</h2>
+<h3>Reference</h3>
+<table>
+<tr><th>Symptom</th><th>Likely cause</th><th>Separating check</th></tr>
+<tr><td>Restore exits with an error about the password</td><td>Wrong or unset repository password</td><td>Exit status 12 in the <a href="man:restic-restore(1)">restic-restore(1)</a> manual means incorrect password; confirm the environment in this terminal</td></tr>
+<tr><td>Restore writes the wrong folder tree</td><td>Target and stored paths misunderstood</td><td><code>restic ls latest</code> lists stored paths; the target gains that tree under itself</td></tr>
+<tr><td>Checksums OK, but the file is still wrong</td><td>Checksums were recorded after the damage, from the damaged files themselves</td><td>Record <code>sha256sum</code> output from the source folder after the backup, before you delete or change anything, as the drill does, and keep the list apart from the folder</td></tr>
+<tr><td>Plain check passes, restore fails mid-way</td><td>Damaged contents the plain check never reads</td><td><code>restic check --read-data</code> on a copy, exactly as the drill demonstrates</td></tr>
+<tr><td>Ownership errors while restoring parents</td><td>The backup recorded parent directories the restoring user does not own</td><td>Back up the named folder from inside its parent, as the drill does; restoring parents is a privileged operation, not a drill step</td></tr>
+</table>
+<h3>How it works</h3>
+<p>Restore is the backup read backwards: the tool loads the snapshot tree, reads each named blob from its pack, verifies it against the repository's own hashes while decrypting, and writes the file. That built-in verification is why a damaged pack fails during restore instead of writing silently wrong bytes. The external <code>sha256sum -c</code> in the drill is a second, independent witness: it compares against fingerprints taken from the untouched originals before the restore, with a tool that knows nothing about restic. Two witnesses agreeing is the drill's whole claim.</p>
+<p>Where this runs on your workstation is the same storage as the backup: reading packs is sequential file reading from the repository folder, and writing the restore is ordinary file creation under your target. Nothing needs privilege for a drill in your own scratch folder. A read-only command that shows the interface on the checking machine is:</p>
+<pre data-risk="read-only">
+$ restic version
+restic 0.20.0 compiled with go1.27.4-X:nodwarf5 on linux/amd64
+</pre>
+<h3>Quantities</h3>
+<p>Measured on the checking machine (restic 0.20.0 on 2026-12-22, drill folder of about 195 KiB; restic varies in the last digit with the stored path length): the folder restore reported <code>Restored 4 files/dirs</code> at about 195 KiB in 0:00, and timed runs took roughly one to one-and-a-half seconds of wall time for process start and repository open. The lesson is in the split, not the total: for a small folder the fixed cost of opening the repository dominates, so a drill time measured on three files tells you almost nothing about restoring three hundred gigabytes. Time the real folder once, expect the reading of its packs to dominate there, and write both numbers down with the date. A timed drill repeated quarterly turns the second number into a trend.</p>
+<h3>Trade-offs</h3>
+<ul>
+<li><strong>Reading check against restore as the test.</strong> <code>restic check --read-data</code> proves every pack can be read and verified, at the cost of reading the whole repository. A drill restore proves one snapshot restores and matches, at the cost of one folder. Do the drill often and the reading check on schedule.</li>
+<li><strong>Restore in place against restore aside.</strong> Restoring over the originals is one step shorter and destroys the surviving copy's context; restoring aside, then moving files, keeps every option open until the checksums pass.</li>
+<li><strong>One file against the folder.</strong> A single-file restore is the fast, common case and matches the <code>--include</code> pattern to stored paths. The folder restore is the disaster case. Drill both, because they fail differently.</li>
+</ul>
+<h3>Advanced usage</h3>
+<p>Reading back a whole repository without restoring it, for reference:</p>
+<pre data-risk="read-only">
+$ restic check --read-data
+</pre>
+<p>The manuals are the authority for the variants: <a href="man:restic-restore(1)">restic-restore(1)</a> for target, include, and dry-run behaviour, <a href="man:restic-check(1)">restic-check(1)</a> for check depth, and <a href="man:restic-ls(1)">restic-ls(1)</a> for the stored paths your patterns must match.</p>
+<section class="quiz">
+<h3>Check yourself</h3>
+<p>Decide before revealing a model answer.</p>
+<details class="q open"><summary><i>Your checksums pass and the reading check passes, but the restored folder is last month's. What failed?</i></summary><p>The drill targeted the wrong snapshot, most likely <code>latest</code> after a newer backup replaced the state you meant. Checksums prove a restore matches its recording; choosing the snapshot is a separate step, proved by listing snapshots and naming the one you restored.</p></details>
+<details class="q open"><summary><i>When is a restore drill more honest than a reading check?</i></summary><p>When the question is whether you can get files back: choosing a snapshot, matching stored paths, finding the password, and having somewhere to put the result. The reading check is more honest about every pack, including snapshots you never drill.</p></details>
+</section>
+<h3>Sources</h3>
+<ul>
+<li><cite data-ref="restic"><a href="bibliography/restic.html">Restic documentation and manuals</a></cite>: <a href="man:restic-restore(1)">restic-restore(1)</a>, <a href="man:restic-check(1)">restic-check(1)</a>, <a href="man:restic-ls(1)">restic-ls(1)</a>.</li>
+<li><a href="man:sha256sum(1)">sha256sum(1)</a>: recording and comparing the independent witness.</li>
+</ul>
+<h3>Improve it</h3>
+<p>Report a drill step whose printed result differs on your machine, with the restic version and the exact commands, in the <a href="https://github.com/greenermoose/tamlinux">public product repository (online)</a>. Leave out passwords and file contents.</p>
+</section>
+<h2>Where next</h2>
+<ul>
+<li><a href="systems/recovery/backup-in-practice.html">Making a backup in practice</a> &mdash; choose, run, schedule, and prune.</li>
+<li><a href="systems/recovery/snapper.html">Snapper snapshots</a> &mdash; the same-disk state rollback, and its limits.</li>
+</ul>
+<h2>Sources and further reading</h2>
+<p>See the <a href="bibliography/index.html">bibliography</a> for external sources and background reading.</p>
+</body></html>

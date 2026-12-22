@@ -3,25 +3,27 @@ WHATNOW
 What tam-alot is doing and what comes next. Read this first;
 revise it at the end of every session (work/README-work).
 
-Updated: 2026-12-22, with W93
+Updated: 2026-12-22, with W94
 
 STATE
 
-  Corpus 0.185.4 on dev. PH01-PH06 and PH08 are done. Every PH07
+  Corpus 0.186.0 on dev. PH01-PH06 and PH08 are done. Every PH07
   slice is accepted.
 
-  On 2026-12-22 Fred put gaps first. The corpus has no teaching
-  page on backup, Git, statistics, debugging with gdb, Wi-Fi or
-  building an Arch package. Six slices now cover those, each with
-  pages, sources and a "done when"; five of the six exercises have
-  been trial-run (W93). The 50-page depth pilot is cut to 12 (P11).
+  On 2026-12-22 Fred put gaps first. CS01, backup and restore, is
+  done at 0.186.0 (W94): three recovery pages, a Backup glossary
+  entry, restic and Borg bibliography entries, with the restic
+  drill run as printed and a non-author review pass. The corpus
+  still has no teaching page on Git, statistics, debugging with
+  gdb, Wi-Fi or building an Arch package. The 50-page depth pilot
+  is cut to 12 (P11).
 
 NEXT
 
-  1. CS01, backup and restore: plans/P13-data-survival.md.
-  2. CS02, Git: plans/P16-programming-craft.md.
-  3. CS03, measurement and statistics:
+  1. CS02, Git: plans/P16-programming-craft.md.
+  2. CS03, measurement and statistics:
      plans/P12-research-method.md.
+  3. CS04, debugging with gdb and a core dump: P16.
 
   Then CS04-CS06, with one P11 cluster between each two. The order
   and the rules are in plans/P07-expert-corpus-program.md, "Ready
@@ -41,6 +43,9 @@ WATCH OUT
     match your work.
   - Try a page's claims on the live desktop, not only its printed
     commands (W89).
+  - Restic drills: point RESTIC_CACHE_DIR inside the scratch
+    folder, and back up a relative folder name, not an absolute
+    path (parents record ownership errors on restore) (W94).
   - Another session can take the next version or W number. Read
     them again just before committing.
   - Do not write "awaiting Fred" on a slice. He reads one page per

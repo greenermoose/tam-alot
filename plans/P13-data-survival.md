@@ -1,6 +1,6 @@
 # P13 · PH11 Data survival
 
-**Status:** Ready to start; slices below (corpus `0.169.7`).
+**Status:** In progress: CS01 done at corpus `0.186.0` (W94); further slices follow the P07 order.
 
 ## Goal
 
@@ -32,7 +32,7 @@ Ready to run; the shared rules are in P07, "Ready slices".
 
 ### CS01 — Backup and restore
 
-- **Status:** todo
+- **Status:** done 2026-12-22, 0.186.0 (W94)
 - **Who:** agent
 - **Needs:** nothing
 - **Reader can then:** make a backup, restore one file, prove it matches,
@@ -68,6 +68,15 @@ Ready to run; the shared rules are in P07, "Ready slices".
   checksums match; the damaged-copy result is reproduced; no page calls
   a tool the Tamlinux default; `make lint` and `make corpus-check` pass;
   the reviewer block is filled.
+- **Review:** non-author review by a separate Muse session
+  (muse-ember-1.1), 2026-12-22: pass with corrections. The reviewer
+  re-ran both pages' sequences as printed (checksums OK, single-file
+  restore OK, damaged copy: plain check exit 0, `--read-data` exit 1),
+  verified the manual claims including exit status 12 and the Borg
+  table against the 1.4.5 documentation, and tried the absolute-path
+  backup warning on the live system. Corrections applied: checksum
+  timing wording, measured-figure rounding notes, Borg export-tar
+  lossy caveat, prune-test provenance (W94).
 
 ## Acceptance
 
