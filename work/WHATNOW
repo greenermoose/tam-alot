@@ -3,9 +3,23 @@ WHATNOW
 What tam-alot is doing and what comes next. Read this first;
 revise it at the end of every session (work/README-work).
 
-Updated: 2026-12-22, with W91
+Updated: 2026-12-22, with W92
 
 STATE
+
+  W92 chose PH09's 50 pilot pages (P11, work-only, no
+  version change): a stated rule over the assembled Guide
+  at 0.185.4 -- not hubs, glossary, bibliography or paths,
+  expert level declared, exemplars excluded; score is
+  distinct inbound pages plus 3x path memberships; top 4
+  per track, filled to 50 by score. Desktop 10, hardware
+  8, systems 8, four each in tamlinux, security,
+  networking, programming, terminal and help; 40 pages in
+  tam-alot, 10 in tam-bud. Before: median expert section
+  370 words by the W92 tokenizer, 40 of 50 with fewer
+  than 2 citations in the expert section. Batches of ten
+  by round-robin across tracks are listed in W92; batch
+  slices claim Volume 0 pages in tam-bud too.
 
   W91 (0.185.4) rewrote the notification claims for tam-dock
   0.4.35, which now serves notifications and the on-screen
@@ -606,21 +620,26 @@ W83 (0.182.0) took PH08's third slice (P10,
 
 NEXT
 
-  1. PH07 (P09): every slice is accepted. What remains is the
+  1. PH09 (P11) batch 1: deepen the ten B1 pages in W92
+     to the expert standard, one slice, non-author review.
+     B1 spans both volumes; claim its Volume 0 pages in
+     tam-bud too. Then batches 2-5 in W92 order.
+  2. Next scheduled audit per cadence (about ten new or
+     changed pages, or monthly; last 2026-12-02). Read-only;
+     fixes are separate slices.
+  3. PH07 (P09): every slice is accepted. What remains is the
      first-week walkthrough on a real install (who runs it, and on
-     which host, is open in P09).
+     which host, is open in P09; needs Fred).
   -  Program faults met in W89, for their owning repos:
      tam upgrade --check prints an unknown stage;
      tam-reminder's helper path is missing;
      tam-toggle-input-device calls a missing helper and
      hyprctl. When notifications (tam-twig P07) or these
      land, update the pages that say they fail.
-  2. P24's two open points are deferred by Fred to when
+  4. P24's two open points are deferred by Fred to when
      their work starts: help-link spelling with PH22
      stage 1 (after PH07), tester questions with the
      0.10 move. Neither blocks PH07.
-  3. Next scheduled audit per cadence (about ten new or
-     changed pages, or monthly).
 
   Fred accepted every PH07 slice (W73-W80), W74 on 2026-12-21 and the
   rest on 2026-12-22. The P09 walkthrough on a real install has not

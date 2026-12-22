@@ -1,6 +1,8 @@
 # P11 · PH09 Expert-depth pilot: 50 central pages
 
-**Status:** Not started (corpus `0.169.7`). C2 in P06 is the same kind of
+**Status:** In progress. The 50 were chosen and the batches ordered
+in W92 (2026-12-22, work-only at corpus `0.185.4`); before-depth
+metrics are recorded there. C2 in P06 is the same kind of
 work on Tamlinux pages and continues the method.
 
 ## Goal

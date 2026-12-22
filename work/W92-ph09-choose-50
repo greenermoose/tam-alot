@@ -1,0 +1,184 @@
+W92 PH09 CHOOSE THE 50
+
+Date: 2026-12-22
+AI harness: Muse Code
+AI model: muse-ember-1.1
+Machine: bosgame-tamlinux
+Commits: the commit adding this record
+Continues: W91
+
+GUIDANCE
+
+  Fred: "Do the next work slice to improve the knowledge corpus
+  in tam-alot." Plan approved, then: "go".
+
+SLICE HEADER (docs/corpus-slice-brief.md)
+
+  Goal: publish the 50 central pages PH09 will deepen, with
+    before-depth metrics, so five batches of ten can follow.
+  Plan item: P11 (PH09) first work item, choose the 50.
+  Claim: tam-alot work/, plans/P11-expert-depth-pilot.md,
+    ROADMAP.md. No tam-bud claim: no Volume 0 page is edited
+    in this slice. 10 of the 50 live in Volume 0, so later
+    batch slices claim those pages in tam-bud too.
+  Owning volume: checked per page below (V0/V1).
+  Pages changed: none. Pages targeted: the 50 listed.
+  Templates: none used (selection only). Batch slices copy
+    the page's own kind; theory on the modular-arithmetic
+    exemplar, Tamlinux components on the workspaces one.
+  Sources: assembled Guide at corpus 0.185.4, tam-alot
+    c16924e and tam-bud 5a51b39 on bosgame-tamlinux,
+    2026-12-22. Whole-corpus build: 2292 pages.
+  Links: none new. Terms: none new. Version: none --
+    work-only slice, as W62 and W70. check-repo re-run
+    passes on 0.185.4 in both volumes.
+
+HOW THE 50 WERE CHOSEN (reproducible rule)
+
+  Raw centrality is unusable: the top inbound pages are
+  hubs (index.html 2291, bibliography/index.html 2016)
+  and glossary entries (CPU 201, Command 154). P11 warns
+  centrality alone favours theory pages. So:
+
+  - Eligible: kind is not hub; not under glossary/,
+    bibliography/, tldr/, paths/ or templates/; declares
+    an expert level; not index.html or welcome.html;
+    not the two P08 exemplars (modular-arithmetic,
+    workspaces), already deepened and reviewed (W67/W71).
+  - Score = distinct inbound source pages + 3 x path
+    memberships (index.paths.tsv). Inbound counted over
+    the assembled build/guide hrefs, fragments stripped,
+    self-links excluded.
+  - Take the top 4 per track (tamlinux, hardware,
+    systems, desktop, security, networking,
+    programming, terminal, help), then fill to 50 by
+    score. Result: desktop 10, hardware 8, systems 8,
+    tamlinux/security/networking/programming/terminal/
+    help 4 each. Volumes: 40 in tam-alot, 10 in tam-bud.
+  - Batches of ten by round-robin across tracks in the
+    order above, within track by score, so batch 1
+    tests every kind of page.
+  - Expert words: words inside the data-level=expert
+    section, tags stripped. My tokenizer totals 292141
+    corpus-wide against build-index's 279968 (metrics
+    median substantive 331); counts here are for
+    before/after comparison by the same method, not
+    gates. Citations counted as <cite> tags.
+
+BEFORE METRICS (the 50, derived method above)
+
+  Median expert words 370.5, mean 448.5. 40 of 50 have
+  fewer than 2 citations inside their expert section;
+  P11 acceptance needs at least 2 primary sources cited
+  where the claim is made. Every page has a learner
+  sandbox and quiz markup today (must not regress).
+  Tallest expert sections already: help/tam.html 1856,
+  terminal/input/escape-sequences.html 1268,
+  tamlinux/development/tam.html 1312. Thinnest:
+  help/manuals.html 11, help/documentation.html 14,
+  help/practice.html 14, hardware/energy/
+  sustainability.html 16, systems/storage/
+  hierarchy.html 24, terminal/shell/index.html 29.
+
+THE 50 (batch, page, volume, inbound, paths, score,
+expert words before, citations in expert before)
+  B1 tamlinux/components.html                       V1 in30   p0 sc30   ew203    c0
+  B1 hardware/displays/display-cables.html          V1 in16   p1 sc19   ew878    c3
+  B1 systems/recovery/rollback.html                 V1 in24   p2 sc30   ew197    c1
+  B1 desktop/navigation/index.html                  V0 in21   p5 sc36   ew61     c0
+  B1 security/permissions.html                      V0 in8    p5 sc23   ew274    c0
+  B1 networking/connections.html                    V1 in17   p1 sc20   ew924    c0
+  B1 programming/c/toolchains.html                  V1 in26   p1 sc29   ew277    c0
+  B1 terminal/shell/index.html                      V0 in41   p3 sc50   ew29     c0
+  B1 help/manuals.html                              V0 in49   p1 sc52   ew11     c0
+  B1 tamlinux/development/tam.html                  V1 in27   p1 sc30   ew1312   c0
+  B2 hardware/foundations/digital-logic.html        V1 in16   p1 sc19   ew847    c1
+  B2 systems/storage/hierarchy.html                 V0 in14   p4 sc26   ew24     c0
+  B2 desktop/apps/media.html                        V1 in28   p1 sc31   ew30     c0
+  B2 security/cryptography/public-key-cryptography.html V1 in13   p1 sc16   ew660    c2
+  B2 networking/email/identity-and-transport-security.html V1 in14   p1 sc17   ew356    c16
+  B2 programming/numeric/fractions-and-floating-point.html V1 in19   p1 sc22   ew175    c0
+  B2 terminal/input/escape-sequences.html           V1 in21   p0 sc21   ew1268   c1
+  B2 help/documentation.html                        V0 in3    p3 sc12   ew14     c0
+  B2 tamlinux/development/package-versions.html     V1 in12   p3 sc21   ew504    c0
+  B2 hardware/architecture/computer-architecture.html V1 in15   p1 sc18   ew759    c1
+  B3 systems/maintenance/resources.html             V1 in15   p3 sc24   ew399    c0
+  B3 desktop/session/compositors.html               V1 in22   p2 sc28   ew93     c0
+  B3 security/cryptography/quantum-safe-cryptography.html V1 in12   p1 sc15   ew637    c2
+  B3 networking/communication-protocols.html        V1 in11   p1 sc14   ew970    c0
+  B3 programming/databases/very-large-data-sets.html V1 in15   p1 sc18   ew374    c4
+  B3 terminal/configuration.html                    V1 in14   p1 sc17   ew518    c1
+  B3 help/tam.html                                  V0 in9    p1 sc12   ew1856   c0
+  B3 tamlinux/development/patches.html              V1 in13   p2 sc19   ew593    c1
+  B3 hardware/displays/computer-graphics.html       V1 in15   p1 sc18   ew843    c2
+  B3 systems/boot/boot-recovery.html                V1 in13   p2 sc19   ew418    c0
+  B4 desktop/tasks/screenshots.html                 V0 in14   p4 sc26   ew105    c0
+  B4 security/practice/passwords.html               V1 in9    p2 sc15   ew248    c1
+  B4 networking/email/spam-and-abuse.html           V1 in10   p1 sc13   ew367    c4
+  B4 programming/scripting.html                     V1 in14   p1 sc17   ew181    c0
+  B4 terminal/ttys-and-virtual-consoles.html        V1 in14   p1 sc17   ew132    c0
+  B4 help/practice.html                             V0 in5    p1 sc8    ew14     c0
+  B4 hardware/foundations/circuits-and-power.html   V1 in12   p2 sc18   ew1149   c0
+  B4 systems/recovery/recovery.html                 V1 in16   p1 sc19   ew528    c1
+  B4 desktop/tasks/clipboard.html                   V1 in15   p3 sc24   ew60     c0
+  B4 hardware/architecture/gpu-architecture.html    V1 in14   p1 sc17   ew850    c3
+  B5 systems/maintenance/logs.html                  V1 in12   p2 sc18   ew454    c0
+  B5 desktop/tasks/audio.html                       V1 in6    p4 sc18   ew88     c0
+  B5 hardware/displays/display-history.html         V1 in14   p1 sc17   ew714    c2
+  B5 systems/packages/packaging.html                V1 in14   p1 sc17   ew388    c0
+  B5 desktop/navigation/meta-key.html               V0 in8    p3 sc17   ew292    c0
+  B5 hardware/energy/sustainability.html            V1 in14   p1 sc17   ew16     c0
+  B5 systems/power.html                             V1 in14   p1 sc17   ew716    c0
+  B5 desktop/tasks/displays.html                    V1 in11   p2 sc17   ew130    c0
+  B5 desktop/windowing/wayland.html                 V1 in14   p1 sc17   ew405    c3
+  B5 desktop/tasks/night-light.html                 V1 in10   p2 sc16   ew85     c0
+
+DONE
+
+  - make corpus-check passes (2292 pages rendered,
+    checks passed, 35.6s) before deriving anything.
+  - Hand recount over the source trees (grep href= in
+    tam-alot/knowledge + tam-bud/knowledge, self
+    excluded) matches the derivation exactly on five
+    samples: help/manuals.html 49, terminal/shell/
+    index.html 41, tamlinux/components.html 30,
+    hardware/displays/display-cables.html 16,
+    systems/storage/hierarchy.html 14.
+  - make check-repo, lint and corpus-check re-run
+    after writing (see review block).
+  - Derivation and selection scripts were throwaway
+    Lua 5.5 in /tmp, not committed; rebuilding after
+    any batch slice must re-derive the same table.
+
+REVIEWER BLOCK
+
+  Reviewer: fresh Muse session (muse-ember-1.1, not the
+    author session; same model, disclosed), 2026-12-22,
+    bosgame-tamlinux. Verdict: pass. Independently
+    recounted all five sampled inbound counts (49, 41,
+    30, 16, 14: exact match), confirmed all 50 volumes
+    (10 in tam-bud, 40 here; no page in both), the 50-row
+    and track-mix counts, and eligibility (no hub kind,
+    no excluded prefix, every page declares expert).
+    Note: counting ?level=N href variants as inbound
+    would raise three samples (41->44, 16->18, 14->19);
+    the stated closing-quote method is what both counts
+    use. No corrections needed.
+
+NOT DONE
+
+  - No page deepened yet: batches 1-5 are later slices.
+  - The scheduled corpus audit (cadence since
+    2026-12-02) is separate read-only work and stays
+    in WHATNOW NEXT after this slice.
+  - PH07 walkthrough on a real install still needs
+    Fred: who runs it, and on which host (P09).
+
+HANDOFF
+
+  - Next slice: PH09 batch 1 (B1 above), one claim in
+    each volume it touches (B1 has V0 pages: desktop/
+    navigation/index.html, security/permissions.html,
+    terminal/shell/index.html, help/manuals.html).
+  - Checked against: build/guide at corpus 0.185.4;
+    metrics.json totals; source-tree href recount.
