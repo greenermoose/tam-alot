@@ -1,6 +1,6 @@
 # P10 · PH08 Tamlinux builder core
 
-**Status:** In progress. tam-pane architecture authored at corpus `0.180.0` (W81) and Ta toolkit authored at corpus `0.181.0` (W82), both awaiting non-author review and Fred acceptance. Remaining items: tam-last, the Lua scripting surface, the plugin API, and building and debugging Tamlinux.
+**Status:** In progress. tam-pane architecture authored at corpus `0.180.0` (W81), Ta toolkit authored at corpus `0.181.0` (W82) and tam-last terminal authored at corpus `0.182.0` (W83), all awaiting non-author review and Fred acceptance. Remaining items: the Lua scripting surface, the plugin API, and building and debugging Tamlinux.
 
 ## Goal
 
@@ -32,6 +32,18 @@ named commit:
   the toolkit's planned 0.7.x work and are named as such on the page.
 - **tam-last terminal.** Architecture, keys, configuration, control
   surface. This creates the topic (no page names it today).
+  **Authored at 0.182.0 (W83):** new Volume 1 `tamlinux/development/tam-last.html`
+  ladder sourced from tam-last at `605ce22` (0.3.21) — own Wayland wire
+  and TrueType rasterizer, ten bound globals with version caps, seven
+  compiled layouts and key encoding including the kitty keyboard
+  protocol, the pty path, INI configuration, server mode with a shared
+  font cache and the OSC 7777 footer row, quantities recomputed
+  (cells measured at 28 bytes with `sizeof`) and measured headless
+  under tam-pane (six windows mapped, exit statuses propagated,
+  footer row reserved and released), failure catalog, trade-offs,
+  folded answers, and three stale-record disagreements named in the
+  tam-last tree (README 0.0.2 sections, the 16-byte cell, the grapheme
+  open point).
 - **Lua scripting surface.** Lua 5.5 written to run unchanged on 5.4
   where the module standard says so, the API, errors and sandboxing.
 - **Plugin API.** Beyond the dock-widget page: lifecycle, permissions,

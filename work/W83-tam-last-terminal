@@ -1,0 +1,224 @@
+W83 TAM-LAST TERMINAL (P10 / PH08 THIRD SLICE)
+
+Date: 2026-12-21
+AI harness: Muse Code
+AI model: muse-ember-1.1
+Commits: the commits adding this record
+Continues: W82
+
+Asked (Fred, verbatim prompts of this session):
+"Do the next work slice to improve the knowledge corpus in
+tam-alot." (a plan for this slice was presented and accepted),
+then: "go"
+
+SLICE HEADER (docs/corpus-slice-brief.md)
+
+- Goal: a reader who builds or debugs Tamlinux can say what
+  tam-last's parts are and where each runs, which ten Wayland
+  globals it binds and at what versions, how a key press
+  travels from evdev code to program byte and back to light,
+  and can configure the terminal and run it in server mode
+  by following the page.
+- Plan item: plans/P10-tamlinux-builder-core.md,
+  "tam-last terminal. Architecture, keys, configuration,
+  control surface" (PH08 third item, in P10 order after
+  W81 tam-pane architecture and W82 Ta toolkit). PH07
+  non-author reviews (W75, W76, W77, W79, W80), Fred
+  acceptance of W75-W82 and the P09 real-install
+  walkthrough are still pending and do not block it
+  (W81/W82 precedent). P10's remaining items (Lua surface,
+  plugin API, building/debugging) are later slices.
+- Claim: tam-alot scopes knowledge/tamlinux/development/
+  tam-last.html, knowledge/tamlinux/development/
+  index.html, knowledge/volume0-pages.tsv, VERSION,
+  knowledge/version, ROADMAP.md, plans/
+  P10-tamlinux-builder-core.md, work/W83-tam-last-terminal,
+  work/WHATNOW; tam-bud scopes knowledge/version and
+  ROADMAP.md for the shared version bump. New
+  cross-volume links (two neutral-keep rows in tam-alot
+  volume0-pages.tsv, both declared up front): the
+  breadcrumb tamlinux/index.html -> tam-last.html and
+  tam-last.html -> tamlinux/troubleshooting.html. No
+  Volume 0 page is edited, so tam-bud needs no
+  volume1-pages.tsv row. No glossary page exists for
+  tam-last in either volume, so there is no Learn-more
+  backlink edit (contrast W82).
+- Owning volumes: tamlinux/development/tam-last.html is
+  new in Volume 1 (tam-alot), beside tam-pane.html and
+  tam-atom.html in the same folder; checked before
+  creating: no tam-last page in either volume (one passing
+  mention in tam-bud's install verification page only).
+  P10's open point (component pages in the Guide vs each
+  component repo) stays open in the plan; the Guide page
+  follows the tam-pane.html/tam-atom.html precedent.
+- Pages: tam-alot knowledge/tamlinux/development/
+  tam-last.html (new ladder); hub row in tamlinux/
+  development/index.html.
+- Templates: docs/templates/ladder.html shape, matching
+  tam-atom.html in the same folder. Declared levels:
+  novice, learner, expert.
+- Sources: tam-last at 605ce22 (VERSION 0.3.21):
+  src/main.c (options, shortcut chords, exit handling),
+  src/window.c on_global (ten globals with version caps)
+  and required-global error strings, src/wl/conn.c
+  (XDG_RUNTIME_DIR / wayland-0 default, error strings),
+  src/keys/{keymap,encode,compose,trace}.c, src/font/
+  {font,ttf,raster}.c (font search chain, cell metrics,
+  16,384-slot cache), src/osc.c (OSC dispatch table),
+  src/config.c (every INI key, ranges, defaults),
+  src/ipc.c (default socket path), src/pty.c ($SHELL
+  fallback /bin/sh), include/tam-last/{term,vt,wire,
+  font}.h (limits), arch/{key-path,data-structures,
+  dependencies,principles}.md, README, ROADMAP.md,
+  tests/headless.sh, terminfo/tam-last.ti. Measured
+  below, not just read.
+- Links: root-relative, no leading slash, no ../, no
+  fragment to another page.
+- Terms: no new glossary page; terminal emulator, pty,
+  escape sequence, evdev, compositor, Wayland and
+  tam-pane link existing entries. "Cell" is defined in
+  the page's New words list (no glossary/c/cell.html
+  exists in either volume).
+- Version: minor step 0.181.0 -> 0.182.0 (new page),
+  set by hand in both repositories in the same change.
+  Re-read at claim and commit time: both heads at
+  0.181.0, no W83 taken, page name unused, tam-last HEAD
+  unchanged at 605ce22 since planning.
+
+INVENTORY AND REJECTIONS
+
+Kept: option reference from the measured --help; INI
+reference from src/config.c (ranges and defaults read,
+not copied from man pages); bound globals with version
+caps from on_global (compositor >=4 cap 6, seat cap 8,
+data device cap 3, the rest v1); OSC table from the
+dispatch switch in src/osc.c; shortcut chords from
+src/main.c; key path, pty path, output path, text and
+wire mechanisms; failure catalog keyed to error strings
+the code prints.
+
+Rejected/corrected during authoring: three records in
+the tam-last tree disagree with its code at 605ce22 and
+were not followed. (1) The README's opening sections
+still describe 0.0.2: its "come next" list (scrollback,
+clipboard, kitty keyboard protocol) and its silence on
+server mode predate PH01-PH03, all shipped by 0.2.4 per
+ROADMAP.md. (2) arch/data-structures.md (0.0.1) gives a
+cell as 16 bytes; sizeof(struct tl_cell) compiled
+against include/tam-last/term.h at this commit measures
+28 bytes, and the page recomputes from 28. (3)
+arch/dependencies.md calls grapheme clusters an open
+point; 0.3.7 shipped them behind the graphemes setting
+(default yes), which the page teaches. All three are
+named on the page as open problems for the tam-last
+owner. arch/key-path.md's control column ("Hyprland
+today") also predates the tam-pane cutover; the page
+states the mechanism without that column and relied on
+src/keys/ and src/window.c for current behaviour.
+
+AUTHOR CHECKS
+
+- [x] Reference tables (expert): options, INI keys with
+  ranges/defaults, ten bound globals with version caps,
+  OSC table, shortcut chords.
+- [x] Mechanism: evdev codes unchanged over wl_keyboard,
+  own bitmap/layout/encoder, pty + tty-layer effects,
+  vt->term->render on frame callback, own wire with
+  bounds-checked framing, own TrueType text, server
+  mode with shared font cache.
+- [x] Quantities: 14,141 implementation lines (main
+  2,672; term 1,500; window 1,299; osc 868; render 744;
+  ipc 524; pty 432; font group 2,313; keys group 1,040;
+  wl 934), 1,819 header lines; cell 28 bytes measured
+  with sizeof (80x24 -> 1,920 cells / 53,760 bytes;
+  4,096-row scrollback at 80 columns -> 327,680 cells /
+  9,175,040 bytes); glyph cache cap 16,384 slots; wire
+  limits 16 KiB buffers / 28 fds / 1,024 objects /
+  4,096-byte messages; build binary 1,207,792 bytes.
+  The 7x17 cell at 9pt is labelled predicted from font
+  metrics (README figure), not GUI-measured.
+- [x] Trade-offs: own wire/keymap/rasterizer over
+  libwayland/xkbcommon/FreeType (2026-11-17 side-by-side
+  crispness decision in arch/dependencies.md); compiled
+  layouts over honouring XKB; one thread + frame-paced
+  drawing over threads/GPU; server mode over process
+  per window.
+- [x] Failure catalog: XDG_RUNTIME_DIR unset,
+  cannot-connect, lacks-required-global, no-font-found
+  (+ CFF unread), bad-config-value warnings,
+  fractional-scale fallback, policy-gated OSC 52 /
+  notifications, TERM fallback, hangup exit 129.
+- [x] Check yourself: learner quiz (2), expert quiz
+  (2), folded answers with one line of reasoning.
+- [x] Close: owning sources at 605ce22 cited in place
+  plus the Wayland protocol bibliography entry; open
+  problems are the planned 1.1.x roadmap work, the
+  pending footer trial, and the three stale records.
+- [x] Every command run as printed 2026-12-21 on
+  bosgame-tamlinux: tam-last --version prints 0.3.21,
+  --help reproduced in the reference table, -l list
+  prints the seven layouts, readelf -d "$(command -v
+  tam-last)" lists only libm/libc NEEDED. The whole
+  path ran under a headless tam-pane via
+  tests/headless.sh (outside the agent sandbox, as it
+  binds Wayland sockets): six windows mapped, exit
+  statuses 3 / 7 / 7 / 129 propagated, footer row
+  reserved and released (stty rows -1 then restored),
+  client cwd forwarded, server clean shutdown with
+  socket removed; all eight checks passed. Shortcut
+  chords are read from src/main.c, not key-pressed in
+  the headless run; the page presents them as things
+  to try in a live session. Learner sandbox output is
+  labelled fixed teaching data.
+- [x] Northstar: title/keywords carry the words a
+  terminal user searches (tam-last, terminal emulator,
+  pty, TrueType, evdev, OSC 52, server mode, footer
+  row, tam-last.ini); measured claims dated with host
+  and version; planned 1.1.x work marked planned;
+  generic Wayland background linked, not restated.
+
+CHECKED AGAINST
+
+  tam-last 605ce22: src/main.c, src/window.c,
+  src/wl/{conn,proto}.c, src/keys/{keymap,encode,
+  compose,trace}.c, src/font/{font,ttf,raster}.c,
+  src/osc.c, src/config.c, src/ipc.c, src/pty.c,
+  include/tam-last/{term,vt,wire,font,window,config,
+  keys,osc}.h, arch/{key-path,data-structures,
+  dependencies,principles}.md, README, ROADMAP.md,
+  tests/headless.sh, terminfo/tam-last.ti; executed
+  readings 2026-12-21 on bosgame-tamlinux (tam-last
+  --version/--help/-l list, readelf -d, wc -l counts,
+  sizeof snippet, headless tam-pane run above);
+  corpus-check (2289 pages) and make check (manifests,
+  check-repo, full lint) in tam-alot. No live desktop
+  window was opened; GUI-only behaviour (pixel cell
+  size, key-press handling in a live session) is
+  labelled predicted or presented as reader exercises,
+  never as measured here.
+
+REVIEWER BLOCK
+
+- Reviewer: pending -- a fresh non-author session
+  fills this block (rerun every printed command,
+  recompute line counts, cell arithmetic, glyph-cache
+  and wire limits at 605ce22, recount bound globals
+  from on_global, expert-missing pass over what a
+  terminal builder needs; key-press claims need a live
+  session or tests/test_session_keys.c).
+
+DONE WHEN
+
+- [x] make lint passes (page-scoped while writing; full
+  run in make check).
+- [x] make corpus-check passes in tam-alot with both
+  volumes assembled (2289 pages, 2 parsed); make check
+  passes in tam-alot (check-repo, unit tests, full
+  lint, cross-volume manifests, keybinding reference).
+- [x] Version files and ROADMAP lines agree in both
+  repositories (0.182.0).
+- [x] This record written and WHATNOW revised.
+- [x] Commits carry only claimed paths, on dev, with
+  Co-authored-by / AI-Tool / AI-Model trailers. No
+  stage word, tag, or push to test or main is part of
+  a slice.

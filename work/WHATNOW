@@ -3,7 +3,7 @@ WHATNOW
 What tam-alot is doing and what comes next. Read this first;
 revise it at the end of every session (work/README-work).
 
-Updated: 2026-12-21, with W82
+Updated: 2026-12-21, with W83
 
 STATE
 
@@ -491,6 +491,32 @@ STATE
   remaining items are tam-last, the Lua surface,
   the plugin API, and building/debugging.
 
+W83 (0.182.0) took PH08's third slice (P10,
+  tam-last terminal): new Volume 1
+  tamlinux/development/tam-last.html ladder
+  covering own Wayland wire, the ten bound
+  globals with version caps, seven compiled
+  layouts and key encoding including the kitty
+  keyboard protocol, own TrueType text, the pty
+  path, INI configuration, server mode with a
+  shared font cache and the OSC 7777 footer
+  row; quantities recomputed at tam-last
+  605ce22 (0.3.21) — cells measured at 28 bytes
+  with sizeof — and measured headless under
+  tam-pane (six windows mapped, exit statuses
+  3/7/7/129 propagated, footer row reserved
+  and released, server clean shutdown).
+  Three stale tam-last records are named on
+  the page: the README's 0.0.2 sections list
+  shipped work as future, arch/data-structures
+  gives a 16-byte cell, and arch/dependencies
+  calls grapheme clusters an open point
+  shipped at 0.3.7. Hub row and two
+  neutral-keep manifest rows. Awaiting
+  non-author review and Fred acceptance;
+  PH08's remaining items are the Lua surface,
+  the plugin API, and building/debugging.
+
 NEXT
 
   1. PH07 (P09) is fully authored (W73-W80); what
@@ -506,13 +532,14 @@ NEXT
      acceptance walkthrough on a real install.
      Next phase in P07 order is PH08 (P10,
      Tamlinux builder core); its first slice
-     (tam-pane architecture, W81, 0.180.0) and
-     second slice (Ta toolkit, W82, 0.181.0) are
-     authored and awaiting non-author review and
-     Fred acceptance. Its remaining items, in
-     P10 order: tam-last, the Lua surface,
-     the plugin API, building and debugging
-     Tamlinux.
+     (tam-pane architecture, W81, 0.180.0),
+     second slice (Ta toolkit, W82, 0.181.0)
+     and third slice (tam-last terminal, W83,
+     0.182.0) are authored and awaiting
+     non-author review and Fred acceptance.
+     Its remaining items, in P10 order: the
+     Lua surface, the plugin API, building
+     and debugging Tamlinux.
   2. P24's two open points are deferred by Fred to when
      their work starts: help-link spelling with PH22
      stage 1 (after PH07), tester questions with the

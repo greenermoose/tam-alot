@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>tam-last: the Tamlinux terminal</title>
+<meta name="topic" content="tam-last">
+<meta name="summary" content="How tam-last works: own Wayland wire, TrueType text and key encoding, the evdev-to-pty path, configuration, server mode, and building it">
+<meta name="keywords" content="tam-last, terminal emulator, Wayland terminal, pty, pseudo-terminal, TrueType, evdev, key encoding, kitty keyboard protocol, OSC 52, clipboard, server mode, footer row, configuration, tam-last.ini">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="tamlinux">
+<meta name="parent" content="tamlinux/development/index.html">
+<meta name="prereqs" content="wayland-display-protocol, tam-pane, c-fluency">
+<meta name="kind" content="how-to">
+<meta name="skills" content="contributing.novice, contributing.learner, contributing.expert">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="tamlinux/index.html">Tamlinux</a> / <a href="tamlinux/development/index.html">Developing Tamlinux</a> / tam-last: the Tamlinux terminal</p></nav>
+
+<p><a href="glossary/t/terminal-emulator.html">tam-last</a> is Tamlinux&apos;s <a href="glossary/t/terminal-emulator.html">terminal emulator</a>: the window where a shell and text programs run, drawn on the screen by Tamlinux&apos;s own code talking to <a href="glossary/t/tam-pane.html">tam-pane</a> over <a href="glossary/w/wayland.html">Wayland</a>. This page explains how it is built and how it works, for a reader who wants to use, configure or debug the terminal itself.</p>
+
+<section data-level="novice">
+<h2>A window full of text cells</h2>
+<p>Open a terminal and you see a grid of character cells. Behind the window, your shell or program runs in a <a href="glossary/p/pty.html">pseudo-terminal</a> — a pair of connected ends, one held by tam-last and one by the program. What you type travels down that pair as bytes; what the program prints travels back and becomes letters, colours and cursor movements in the grid. tam-last is both ends of the middle of that story: it turns key presses into bytes, and bytes back into a picture.</p>
+<h3>Why it matters</h3>
+<p>Most terminals borrow nearly every part: a library for the display protocol, one for the keyboard map, one for drawing font outlines. A fault then lives in someone else&apos;s code, and a key press changes meaning somewhere you cannot see. In tam-last every hop from the keyboard&apos;s code numbers to the bytes a program reads is Tamlinux code we can read, test and fix — the full path is documented in tam-last&apos;s own architecture notes, and this page follows it.</p>
+<h3>How to think about it</h3>
+<p>Think of three things. The <strong>grid</strong>: rows and columns of cells, each holding one character (two for a wide one), a foreground and background colour and a few style flags, plus a cursor and a scrollback of lines that scrolled off the top. The <strong>parser</strong>: program output arrives as a byte stream where plain UTF-8 text is mixed with <a href="glossary/e/escape-sequence.html">escape sequences</a> that move the cursor, set colours or ask questions; the parser separates the three and applies them to the grid. The <strong>pty</strong>: the pipe to the program, whose size follows the window so programs can wrap lines to fit.</p>
+<h3>New words</h3>
+<dl>
+<dt><a href="glossary/t/terminal-emulator.html">Terminal emulator</a></dt>
+<dd>A program that draws a text grid in a window and connects it to a pseudo-terminal, so a shell or text program behaves as it would on a physical terminal.</dd>
+<dt><a href="glossary/p/pty.html">Pseudo-terminal (pty)</a></dt>
+<dd>A kernel pair of ends impersonating serial hardware: a program&apos;s standard input, output and error attach to one end; the terminal holds the other.</dd>
+<dt>Cell</dt>
+<dd>One character position in the grid: a code point, foreground and background colours, and style flags. A wide character occupies two cells.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Run a command in it and watch the keys</h2>
+<p><strong>Goal:</strong> check the installed tam-last, start it on a command of your own, and see where your key presses go.</p>
+<h3>Background knowledge</h3>
+<ul>
+<li><a href="desktop/windowing/wayland.html">How Wayland draws windows</a> — surfaces and buffers in general; tam-last is the client side of this.</li>
+<li><a href="tamlinux/development/tam-pane.html">tam-pane: compositor architecture</a> — the other end of the connection tam-last makes.</li>
+<li><a href="programming/c-fluency.html">C fluency</a> — tam-last is a C17 program; building it is ordinary <code>make</code> with a C compiler.</li>
+</ul>
+<p>First check which tam-last your session will use. This is fixed teaching data in sample form; your installed version may differ, and the expert section names the exact source this page was checked against.</p>
+<tam-sandbox
+  title="Try it: Check the terminal version"
+  prompt="alex@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="plain"
+  goal="Read the installed tam-last version">
+  <tam-cmd match="tam-last --version" goal="true" hint="The answer is one version line; it names the terminal your session starts.">
+    <out>tam-last 0.3.21</out>
+  </tam-cmd>
+  <tam-init>Try: tam-last --version</tam-init>
+  <tam-hint after="1">No output line means tam-last is not installed; build it from its own tree first (expert section).</tam-hint>
+  <tam-fallback>Try tam-last --version (or type help).</tam-fallback>
+</tam-sandbox>
+<p>The keyboard layouts compiled into tam-last list the same way, and are measured here exactly as printed:</p>
+<pre class="session">
+$ tam-last -l list
+us
+us-intl
+dvorak
+colemak
+uk
+de
+fr
+</pre>
+<p>Start the terminal on a command instead of your shell with <code>-e</code>; everything after it is the command and its arguments:</p>
+<pre class="session">
+$ tam-last -e htop
+</pre>
+<p>You should now see htop filling the window. Quit it (or press Ctrl+C at a shell prompt) and the window closes; tam-last exits with the program&apos;s own exit status. The <code>--keys</code> trace shows every key press on its way through, in a bar at the bottom of the window and on standard error:</p>
+<pre class="session">
+$ tam-last --keys -e sh
+</pre>
+<p>Type <code>Ctrl+C</code>, then <code>Ctrl+Up</code>, then the letters <code>stty size</code> and Enter. The trace names each press, its codes and the bytes written to the program, and the shell answers with the window size as <code>rows columns</code>. Resize the window and run <code>stty size</code> again: the numbers follow the window, because tam-last tells the kernel the new size and the program hears a <code>SIGWINCH</code> signal.</p>
+<h3>What just happened</h3>
+<p>The compositor sent tam-last codes, not letters: the same <a href="glossary/e/evdev.html">evdev</a> numbers the kernel gave it, unchanged. tam-last&apos;s own layout table turned a code into characters under the modifiers held, and its encoder folded Ctrl with a letter into the single control byte a program expects (Ctrl+C is byte <code>0x03</code>). Those bytes went to the pty master; the tty layer in the kernel then acted on them — with <code>ISIG</code> set, byte <code>0x03</code> is not passed on at all but becomes <code>SIGINT</code> to the program. None of that used the compositor&apos;s keymap: tam-last closes the keymap it is sent unread and uses its compiled-in layouts, the seven listed above.</p>
+<h3>Try it</h3>
+<p>Start <code>tam-last -l de -e sh</code> and type the characters around <code>Y</code> and <code>Z</code>: under the German layout their positions swap, which you can see in the shell&apos;s echo. Then scroll: run <code>seq 100</code>, press <code>Shift+PageUp</code> twice to read back, and <code>Shift+PageDown</code> to return. Finally select some text with the mouse and press <code>Ctrl+Shift+C</code>, then <code>Ctrl+Shift+V</code> at a fresh prompt to paste it back.</p>
+<h3>If it goes wrong</h3>
+<dl>
+<dt><code>tam-last: XDG_RUNTIME_DIR is not set</code></dt>
+<dd>No per-user runtime directory, so there is no socket path to name. Run tam-last from a normal login session, or set the variable.</dd>
+<dt><code>the compositor lacks wl_compositor version 4</code> (or <code>wl_shm</code>, <code>xdg_wm_base</code>)</dt>
+<dd>The compositor answered but offers too little: tam-last needs a compositor at version 4 or later, shared-memory buffers and toplevel windows. Check <code>tam-pane msg version</code> first; exact tam-pane messages are catalogued on <a href="tamlinux/troubleshooting.html">Tamlinux messages and what to do</a>.</dd>
+<dt><code>no font found; use --font FILE</code></dt>
+<dd>No usable TrueType font was found in the searched paths. Pass <code>--font FILE</code> with a <code>.ttf</code> file, or set <code>TAM_LAST_FONT</code>; fonts with CFF outlines (<code>.otf</code>) are not read yet.</dd>
+<dt>The exit status is 129 after the window was closed for you</dt>
+<dd>Closing a tam-last window hangs up on the program behind the pty: it dies from <code>SIGHUP</code>, and 129 is the shell&apos;s record of that death (128 + 1), not a tam-last error.</dd>
+</dl>
+<aside class="tamlinux">
+<p>tam-last is Tamlinux&apos;s own terminal in C17, depending only on the C library and libtam beneath it, in place of the borrowed foot terminal it replaces.</p>
+</aside>
+<section class="quiz">
+<h3>Check yourself</h3>
+<p>Decide your answer before you reveal it.</p>
+<details class="q">
+<summary><i>The shell says <code>stty size</code> changed after you resized the window, but you never pressed a key. What told the shell?</i></summary>
+<p>tam-last wrote the new size to the pty master with <code>TIOCSWINSZ</code>; the kernel then sent <code>SIGWINCH</code> to the foreground program group, and <code>stty</code> read the size cmdline-fashion from that same setting. No key travel was involved.</p>
+</details>
+<details class="q">
+<summary><i>Ctrl+C produced a beep-or-nothing in one program and a <code>^C</code> echo in another. Did tam-last encode them differently?</i></summary>
+<p>No: both received the same byte <code>0x03</code>. The difference is the tty layer&apos;s <code>ISIG</code> flag: with it set the kernel turns the byte into <code>SIGINT</code> and the program never sees it; a program in raw mode leaves <code>ISIG</code> off and reads the byte itself.</p>
+</details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>Wire, keys, text and the pty</h2>
+<p>Everything below was checked against <code>tam-last</code> at commit <code>605ce22</code> (version 0.3.21). Where tam-last&apos;s own older notes and the code disagree — the README&apos;s opening sections and the cell size in <code>arch/data-structures.md</code> are the known cases — the code is right, and the disagreements are named at the end.</p>
+
+<h3>Reference</h3>
+<table>
+<tr><th>Option</th><th>Meaning</th></tr>
+<tr><td><code>--server</code> / <code>--client</code></td><td>Run as a multi-window server with a shared font cache, or open one window on a running server (the installed <code>tam-last-client</code> is the client form).</td></tr>
+<tr><td><code>-S</code>, <code>--socket PATH</code></td><td>Unix socket for server/client mode. Default: <code>$XDG_RUNTIME_DIR/tam-last-&lt;display&gt;.sock</code>, where &lt;display&gt; is the basename of <code>$WAYLAND_DISPLAY</code> or <code>wayland-0</code>.</td></tr>
+<tr><td><code>-N</code>, <code>--no-wait</code></td><td>In client mode, exit once the window is created instead of waiting for its program.</td></tr>
+<tr><td><code>-c</code>, <code>--config FILE</code></td><td>Configuration file. Default: <code>$XDG_CONFIG_HOME/tam-last/tam-last.ini</code>, else <code>~/.config/tam-last/tam-last.ini</code>.</td></tr>
+<tr><td><code>-f</code>, <code>--font FILE</code></td><td>A TrueType font file. Default: <code>$TAM_LAST_FONT</code>, else the first installed of JetBrains Mono, its Nerd Font build, DejaVu Sans Mono, Liberation Mono and Noto Sans Mono.</td></tr>
+<tr><td><code>-s</code>, <code>--size POINTS</code></td><td>Font size in points. Default 9; the config file accepts 3 to 200.</td></tr>
+<tr><td><code>-l</code>, <code>--layout NAME</code></td><td>Keyboard layout. Default <code>us</code>; <code>list</code> prints the seven compiled-in layouts: us, us-intl, dvorak, colemak, uk, de, fr.</td></tr>
+<tr><td><code>--term NAME</code></td><td>Override <code>$TERM</code> for the program. Default: <code>tam-last</code> if its terminfo entry is installed, else <code>xterm-256color</code>.</td></tr>
+<tr><td><code>--osc52 POLICY</code></td><td>Clipboard policy for program requests: <code>write</code>/<code>copy</code> (default), <code>disabled</code>/<code>none</code>, <code>read</code>/<code>paste</code>, <code>both</code>/<code>copy-paste</code>.</td></tr>
+<tr><td><code>--notify POLICY</code></td><td>Desktop notifications from OSC 99/777: <code>unfocused</code> (default), <code>yes</code>/<code>always</code>, <code>no</code>/<code>disabled</code>.</td></tr>
+<tr><td><code>--keys</code></td><td>Trace every key event to standard error and to a bar at the bottom of the window.</td></tr>
+<tr><td><code>-e COMMAND [ARG...]</code></td><td>Run COMMAND instead of <code>$SHELL</code> (or <code>/bin/sh</code> when <code>SHELL</code> is unset).</td></tr>
+</table>
+<p>The INI config file (parsed by libtam&apos;s <code>tam_ini</code>) takes, in <code>[main]</code>: <code>font</code>, <code>font-bold</code>, <code>font-italic</code>, <code>font-bold-italic</code> and <code>font-fallback</code> paths (<code>~</code> expands); <code>layout</code>; <code>term</code> (no spaces, control characters or <code>/</code>); <code>size</code> (3–200, default 9); <code>pad</code> (0–64, default 2); <code>osc52</code> and <code>notify</code> as above; <code>confirm-close</code>, <code>graphemes</code> and <code>header</code> (yes/no, all default yes); and <code>include</code> for another file, nested at most 4 deep. In <code>[colors]</code> or <code>[colors-dark]</code>: <code>foreground</code>, <code>background</code>, <code>cursor</code> (either <code>RRGGBB</code> or foot-style <code>TEXT BG</code>), <code>cursor-text</code>, <code>regular0</code>–<code>regular7</code>, <code>bright0</code>–<code>bright7</code> and <code>colorN</code> for N 0–15, all as six-digit hex with optional <code>#</code>. A bad value is warned about on standard error (<code>tam-last: config: bad size: …</code>) and the previous value kept; unrecognised keys are ignored.</p>
+
+<table>
+<tr><th>Global bound</th><th>Version bound</th><th>For</th></tr>
+<tr><td><code>wl_compositor</code></td><td>offered ≥4, bound at most 6</td><td>Surfaces; version 6 gates fractional-scale use</td></tr>
+<tr><td><code>wl_shm</code></td><td>1</td><td>Shared-memory buffers — the only buffer path</td></tr>
+<tr><td><code>wl_seat</code></td><td>at most 8</td><td>Keyboard, pointer and axis input</td></tr>
+<tr><td><code>xdg_wm_base</code></td><td>1</td><td>Toplevel windows</td></tr>
+<tr><td><code>wp_viewporter</code>, <code>wp_fractional_scale_manager_v1</code></td><td>1</td><td>Sharp drawing at fractional scales</td></tr>
+<tr><td><code>wp_cursor_shape_manager_v1</code></td><td>1</td><td>Cursor shapes</td></tr>
+<tr><td><code>wl_data_device_manager</code>, <code>zwp_primary_selection_device_manager_v1</code></td><td>at most 3; 1</td><td>Clipboard and primary selection</td></tr>
+<tr><td><code>zwp_text_input_manager_v3</code></td><td>1</td><td>Input methods</td></tr>
+</table>
+<p>Ten globals in all, bound in <code>on_global</code> (<code>src/window.c</code>). The first, second and fourth are required: without one tam-last exits naming the missing piece (<code>the compositor lacks wl_compositor version 4</code>, <code>wl_shm</code> or <code>xdg_wm_base</code>). The compositor&apos;s XKB keymap, sent as a file descriptor on <code>wl_keyboard</code>, is closed unread.</p>
+
+<table>
+<tr><th>OSC</th><th>Effect</th></tr>
+<tr><td><code>0</code>, <code>2</code></td><td>Window title</td></tr>
+<tr><td><code>4</code>; <code>104</code></td><td>Set palette entries; reset palette</td></tr>
+<tr><td><code>7</code></td><td>Current working directory (reported to the compositor)</td></tr>
+<tr><td><code>8</code></td><td>Hyperlinks: clickable, stored per cell</td></tr>
+<tr><td><code>9;4</code></td><td>Progress strip in the header bar</td></tr>
+<tr><td><code>10</code>, <code>11</code>, <code>12</code>; <code>110</code>, <code>111</code>, <code>112</code></td><td>Query/set foreground, background, cursor colour; reset each</td></tr>
+<tr><td><code>52</code></td><td>Clipboard read/write, gated by the <code>--osc52</code> policy (default: programs may write, never read)</td></tr>
+<tr><td><code>99</code>, <code>777</code></td><td>Desktop notifications, gated by the <code>--notify</code> policy</td></tr>
+<tr><td><code>7777</code></td><td>Footer row below the grid: <code>OSC 7777;footer;RIGHT;LEFT</code> sets it (right part at most 128 bytes, left at most 512), bare <code>OSC 7777;footer</code> clears it. Programs detect support from <code>TAM_LAST_FOOTER=1</code> in their environment.</td></tr>
+</table>
+
+<table>
+<tr><th>Keys</th><th>Action</th></tr>
+<tr><td><code>Ctrl+Shift+C</code> (also <code>Ctrl+Insert</code>)</td><td>Copy the mouse selection</td></tr>
+<tr><td><code>Ctrl+Shift+V</code> (also <code>Shift+Insert</code>)</td><td>Paste at the cursor (bracketed paste when the program asked for it)</td></tr>
+<tr><td><code>Ctrl+Shift+R</code></td><td>Search scrollback</td></tr>
+<tr><td><code>Ctrl+Shift+O</code></td><td>URL mode: step through links in the output</td></tr>
+<tr><td><code>Ctrl+Shift+S</code></td><td>Save scrollback to a file</td></tr>
+<tr><td><code>Shift+PageUp</code> / <code>Shift+PageDown</code></td><td>Scroll half a screen. Plain <code>PageUp</code>/<code>PageDown</code> do the same on the main screen when no full-screen or mouse-reporting program owns the keys.</td></tr>
+</table>
+
+<h3>How it works</h3>
+<p><strong>The key path.</strong> The compositor forwards evdev codes unchanged on <code>wl_keyboard</code>. tam-last tracks held keys in its own bitmap — held modifiers come from its bitmap, not the compositor&apos;s masks — then its layout table (<code>src/keys/keymap.c</code>) and encoder (<code>src/keys/encode.c</code>) turn code plus modifiers into bytes: Ctrl folds letters to C0 controls, cursor and function keys become CSI/SS3 sequences (application mode switches SS3), and the kitty keyboard protocol lets a program ask for the presses the legacy encoding loses (releases, repeats, Ctrl+Shift+letter distinguished from Ctrl+letter). The encoder is tested both ways: <code>tests/test_keys.c</code> encodes with tam-last and decodes with libtam&apos;s <code>tam_key</code>, the decoder Tamlinux&apos;s own programs use, so a break on either side fails the build. <code>--keys</code> (<code>src/keys/trace.c</code>) prints each hop. Compose and dead keys are matched locally by libtam-keymap through a thin adapter (<code>src/keys/compose.c</code>): Escape and Backspace cancel a pending sequence and are not sent, focus loss, a paste and input-method text reset it, and when no rule accepts a letter the accent is dropped and the letter sent.</p>
+<p><strong>The pty.</strong> <code>src/pty.c</code> forks the program on a pseudo-terminal pair (<code>posix_openpt</code>), sets its size from the window, and puts <code>$TERM</code> in the program&apos;s environment. Resize is <code>TIOCSWINSZ</code> on the master, which makes the kernel send <code>SIGWINCH</code>. What the program sees is then the kernel tty layer&apos;s doing, not tam-last&apos;s: <code>ISIG</code> turns <code>0x03</code> into <code>SIGINT</code>, <code>ICANON</code> collects lines with erase and echo, <code>OPOST</code>/<code>ONLCR</code> turns <code>\n</code> into <code>\r\n</code> on the way back.</p>
+<p><strong>The way back.</strong> <code>src/vt.c</code> splits program output into UTF-8 text, controls and escape sequences; <code>src/term.c</code> applies them to the cell grid (scroll regions, alternate screen, wide characters, grapheme clusters when enabled, the kitty flag stack, synchronized output) and answers queries by writing replies to the pty. <code>src/render.c</code> draws only when the compositor&apos;s frame callback has returned and something changed: cell backgrounds, cached glyph masks, then the cursor, into a shared-memory buffer handed over with <code>attach</code>, <code>damage_buffer</code> and <code>commit</code>. An idle tam-last sleeps in <code>poll()</code> with no timeout and draws nothing — there is no cursor blink and no busy-wait.</p>
+<p><strong>Text.</strong> The font file is <code>mmap</code>ed read-only and parsed by tam-last&apos;s own TrueType code (<code>src/font/ttf.c</code>): <code>glyf</code> outlines only — fonts with CFF outlines (<code>.otf</code>) are not read yet. The rasterizer (<code>src/font/raster.c</code>) produces an antialiased coverage mask per glyph and width, cached in a table capped at 16,384 slots. Cell width is the font&apos;s advance rounded to whole pixels; cell height is ascent plus descent plus a line gap (<code>src/font/font.c</code>). Fallback faces cover what the primary lacks — Symbols Nerd Font Mono first for prompt and file-manager icons, then Noto, DejaVu and Droid faces — at most five at a time. Bold, italic and bold-italic faces are separate files from config or fallback.</p>
+<p><strong>Wire.</strong> The Wayland client is hand-written (<code>src/wl/conn.c</code>, <code>src/wl/proto.c</code>): a non-blocking Unix socket to <code>$WAYLAND_DISPLAY</code> (default <code>wayland-0</code>) under <code>$XDG_RUNTIME_DIR</code>, 16 KiB buffers each way, at most 28 queued file descriptors, a 1,024-entry object table indexed by id, and messages capped at 4,096 bytes. Everything from the compositor is bounds-checked; a malformed message sets the event&apos;s <code>bad</code> flag instead of reading past the buffer.</p>
+<p><strong>Server mode.</strong> <code>--server</code> (<code>src/ipc.c</code>) holds one Wayland connection and one font cache for many windows; a <code>--client</code> sends its working directory, <code>$SHELL</code>, config and font paths, layout, term name, policy flags and command line, and the server spawns the window. <code>-N</code> returns as soon as the window exists. Stopping the server hangs up on every program it serves — measured below, that is a hangup death, never a clean exit.</p>
+
+<h3>Quantities</h3>
+<p>Predicted from the headers, then measured: 14,141 lines of implementation (main 2,672; term 1,500; window 1,299; osc 868; render 744; ipc 524; pty 432; the font group 2,313 and the keys group 1,040; wl 934) and 1,819 lines of headers. A cell is <code>struct tl_cell</code>: code point, up to two combining code points, foreground, background, attributes, link id — <code>sizeof</code> at this commit is 28 bytes, so an 80 × 24 screen holds 1,920 cells (53,760 bytes, about 52.5 KiB) and the scrollback cap of 4,096 rows at 80 columns is 327,680 cells (9,175,040 bytes, about 8.8 MiB). A glyph mask is <code>cell_w × span</code> by <code>cell_h</code> bytes; tam-last&apos;s README records 7 × 17 pixels for JetBrains Mono at 9 points (119 bytes a mask, under 2 MB for a completely full 16,384-slot cache) — predicted from the font metrics above, not measured in a live window here. The parser caps are 32 parameters of at most 65535 and a 128 KiB OSC. Measured 2026-12-21 on bosgame-tamlinux, tam-last 0.3.21 (<code>605ce22</code>):</p>
+<pre class="session">
+$ tam-last --version
+tam-last 0.3.21
+$ readelf -d "$(command -v tam-last)" | grep NEEDED
+Shared library: [libm.so.6]
+Shared library: [libc.so.6]
+</pre>
+<p>The build binary is 1,207,792 bytes and links only libm and libc — libtam is static — which is the dependency claim measured rather than asserted. The whole path was also run against a real compositor without touching the desktop: tam-last&apos;s own <code>tests/headless.sh</code> under a headless tam-pane mapped six windows (standalone, then two concurrent clients and more on one server), propagated program exit statuses (3 standalone, 7 through a client, 7 after the window had already been closed, 129 for the hangup when the server was stopped under a running program), reserved and released the footer row (the program&apos;s <code>stty size</code> rows dropped by exactly one and came back), forwarded a client&apos;s working directory, and shut the server down cleanly with its socket removed. All eight checks passed.</p>
+
+<h3>Advanced usage</h3>
+<p>For reference, not practice. One server, windows opened on it, a private socket under your runtime directory:</p>
+<pre class="session">
+$ tam-last --server --socket "$XDG_RUNTIME_DIR/tam-last.sock" &amp;
+$ tam-last --client --socket "$XDG_RUNTIME_DIR/tam-last.sock" -N -e htop
+$ tam-last --client --socket "$XDG_RUNTIME_DIR/tam-last.sock" -e sh
+</pre>
+<p>The server commands above were measured in the headless run described under Quantities; in a live session the same lines open real windows. A program asks for the footer row and detects support from its environment:</p>
+<pre class="session">
+$ printf '\033]7777;footer;ready;left text\033\\' &gt; /dev/tty
+$ echo "$TAM_LAST_FOOTER"
+1
+</pre>
+<p>From a tam-last build tree, the check that never touches the running desktop (needs a tam-pane build beside it; it reports itself skipped without one):</p>
+<pre class="session">
+$ sh tests/headless.sh build/tam-last ../tam-pane/build/tam-pane
+</pre>
+
+<h3>Edge cases and failure catalog</h3>
+<dl>
+<dt><code>tam-last: XDG_RUNTIME_DIR is not set</code></dt>
+<dd>No runtime directory, no socket path. Measured in exactly this shape at the wire layer; run from a login session, or set the variable.</dd>
+<dt><code>cannot connect to …: …</code></dt>
+<dd>The socket path was named but nothing answered: no compositor in this session, or <code>WAYLAND_DISPLAY</code> names another display. Check <code>tam-pane msg version</code> first; exact tam-pane messages are catalogued on <a href="tamlinux/troubleshooting.html">Tamlinux messages and what to do</a>.</dd>
+<dt><code>the compositor lacks wl_compositor version 4</code> (or <code>wl_shm</code> / <code>xdg_wm_base</code>)</dt>
+<dd>The compositor answered but is too small: the connection works, the required globals do not. Nested and minimal compositors hit this first; viewporter and fractional-scale are optional extras, these three are not.</dd>
+<dt><code>no font found; use --font FILE</code></dt>
+<dd>None of the searched font paths is readable. Pass <code>--font FILE</code> or set <code>TAM_LAST_FONT</code>. A <code>.otf</code> file will not save you: CFF outlines are not read yet, only TrueType <code>glyf</code>.</dd>
+<dt><code>tam-last: config: bad size: …</code> (and siblings)</dt>
+<dd>The value failed its check (size outside 3–200, pad outside 0–64, bad hex colour, unknown layout or policy): a warning on standard error and the previous value kept, so a typo degrades to the old setting instead of a dead terminal. An unknown layout warns as <code>tam-last: config: unknown layout: …</code>.</dd>
+<dt>Blurry text on a scaled output</dt>
+<dd>Sharp fractional drawing needs both <code>wp_viewporter</code> and <code>wp_fractional_scale_manager_v1</code>; without them tam-last draws at scale 1 and the compositor stretches it. Toplevels still work — separate the two capabilities before filing a bug.</dd>
+<dt>A program&apos;s clipboard read or notification does nothing</dt>
+<dd>Both are policy-gated, not broken: OSC 52 reads need <code>--osc52 read</code> or <code>both</code> (default is write-only), and notifications need <code>--notify yes</code> when the window is focused (default <code>unfocused</code>).</dd>
+<dt><code>$TERM</code> is <code>xterm-256color</code>, not <code>tam-last</code></dt>
+<dd>The tam-last terminfo entry is not installed where the program looks. Install tam-last completely, or set <code>--term tam-last</code> knowing programs that look the entry up will then fail to find it.</dd>
+</dl>
+
+<h3>Trade-offs</h3>
+<p><strong>Own wire, keymap and rasterizer over libwayland, xkbcommon and FreeType.</strong> The gain is a path with no hidden hop: protocol messages, key encoding and glyph outlines are code we can read in an afternoon, test without a display, and fix. The cost is also ours: protocol lifecycle, layout coverage and font edge cases are maintained here — on 2026-11-17 the developer compared 0.0.2&apos;s text side by side with foot&apos;s, found it as crisp, and FreeType stayed out on that evidence.</p>
+<p><strong>Compiled layouts, compositor keymap closed unread, over honouring XKB.</strong> The same key press encodes identically under every compositor, and the round-trip test against libtam&apos;s decoder pins the byte contract. The cost is a fixed menu: only the seven compiled-in layouts can be selected, so an exotic hardware layout the compositor knows cannot be adopted without a new compiled table.</p>
+<p><strong>One thread, poll, draw on frame callback over threads and a GPU path.</strong> An idle terminal uses no CPU and never blinks; however fast a program writes, drawing happens at most once per compositor frame and only where damaged. The cost is CPU rasterization: glyphs are cached masks, but a program that damages the whole grid every frame pays a full repaint every frame.</p>
+<p><strong>Server mode over a process per window.</strong> Many windows share one font cache and one Wayland connection, and a client can forward its directory and command line to an existing server. The cost is coupling: stopping the server hangs up on every program it serves (the measured 129), where standalone windows are unaffected by each other&apos;s deaths.</p>
+
+<section class="quiz">
+<h3>Check yourself</h3>
+<details class="q open">
+<summary><i>A nested compositor accepts tam-last&apos;s connection but no window appears, and it prints one line about lacking something. What is the first thing to check?</i></summary>
+<p>Which of the three required globals is missing — the error names it (<code>wl_compositor version 4</code>, <code>wl_shm</code> or <code>xdg_wm_base</code>). A working socket proves only reachability; viewporter, fractional-scale and the rest are optional and their absence never stops a window.</p>
+</details>
+<details class="q open">
+<summary><i>Why does an idle tam-last use no CPU while a program floods it with output at full speed?</i></summary>
+<p>One sound line: input waits in <code>poll()</code> with no timeout when nothing arrives, and output is parsed into the grid continuously but drawn at most once per compositor frame callback, only where damaged — flood cost is parsing, not repainting.</p>
+</details>
+</section>
+
+<h3>Sources</h3>
+<p>Owning source at <code>tam-last 605ce22</code>, cited where its claims are made above: <code>src/main.c</code> (options, shortcuts), <code>src/window.c</code> (<code>on_global</code>, required globals), <code>src/wl/conn.c</code> and <code>src/wl/proto.c</code> (wire), <code>src/keys/keymap.c</code>, <code>encode.c</code>, <code>compose.c</code> and <code>trace.c</code>, <code>src/font/font.c</code>, <code>ttf.c</code> and <code>raster.c</code>, <code>src/osc.c</code>, <code>src/config.c</code>, <code>src/ipc.c</code>, <code>src/pty.c</code>; architecture notes <code>arch/key-path.md</code>, <code>arch/data-structures.md</code>, <code>arch/dependencies.md</code> and <code>arch/principles.md</code> in the same repository, the check in <code>tests/headless.sh</code>, and the terminfo source in <code>terminfo/tam-last.ti</code>. General background: <a href="bibliography/wayland-protocol.html">Wayland protocol</a>.</p>
+<p><strong>Open problems.</strong> The practical frontier is tam-last&apos;s own roadmap: per-window server isolation (optional user scopes) and a headless VT boundary are planned at 1.1.x, not shipped, and this page will need a revision where they land. The footer row is new in 0.3.21 and marked developed with the developer&apos;s trial still pending there. Three records in the tam-last tree are stale and were not followed here: the README&apos;s opening sections still describe 0.0.2, listing scrollback, the kitty keyboard protocol and server mode as future work they now ship; <code>arch/data-structures.md</code> gives a cell as 16 bytes where <code>sizeof</code> at this commit measures 28; <code>arch/dependencies.md</code> calls grapheme clusters an open point where 0.3.7 shipped them behind the <code>graphemes</code> setting.</p>
+</section>
+
+<h2>Where next</h2>
+<ul>
+<li><a href="tamlinux/development/tam-pane.html">tam-pane: compositor architecture</a> — the other end of the connection this terminal makes.</li>
+<li><a href="tamlinux/development/tam-atom.html">tam-atom (Ta): the Tamlinux toolkit</a> — the widget toolkit beside the terminal&apos;s own drawing code.</li>
+<li><a href="tamlinux/troubleshooting.html">Tamlinux messages and what to do</a> — exact compositor and <code>tam</code> messages, by search.</li>
+<li><a href="desktop/windowing/wayland.html">How Wayland draws windows</a> — surfaces and presentation without the Tamlinux specifics.</li>
+</ul>
+</body>
+</html>
