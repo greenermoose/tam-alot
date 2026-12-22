@@ -1,6 +1,6 @@
 # P13 · PH11 Data survival
 
-**Status:** Not started (corpus `0.169.7`).
+**Status:** Ready to start; slices below (corpus `0.169.7`).
 
 ## Goal
 
@@ -25,6 +25,49 @@ Assigned at landing. Work items:
 - Personal data services: CalDAV and CardDAV, mail archives, export and
   exit plans.
 - A data-survival path whose test is a verified restore.
+
+## Slices
+
+Ready to run; the shared rules are in P07, "Ready slices".
+
+### CS01 — Backup and restore
+
+- **Status:** todo
+- **Who:** agent
+- **Needs:** nothing
+- **Reader can then:** make a backup, restore one file, prove it matches,
+  and say what the backup does not protect.
+- **Claim:** the pages below, `knowledge/systems/recovery/index.html`,
+  new glossary and bibliography pages, manifests if a cross-volume link
+  is added, version files, ROADMAP, this plan and `work/`.
+- **Pages (new, under knowledge/systems/recovery/):**
+  1. backup.html — what a backup is for; backup, sync, snapshot and
+     archive told apart; copies, places, versions, encryption and the
+     lost-password risk.
+  2. backup-in-practice.html — choose, run, schedule and prune; compare
+     at least three tools with dates, export and exit; restic is the
+     worked example, labelled as an example and not a Tamlinux default.
+  3. restore-drill.html — restore one file, restore a folder, time it,
+     and a failure catalog.
+- **Also:** link the new pages from the snapper, rollback, archives and
+  rescue-path pages where they already mention backup. Add a Backup
+  glossary entry; none exists.
+- **Sources:** restic(1), restic-backup(1), restic-restore(1) and
+  restic-check(1) as installed; restic's published design document;
+  the manuals of the other tools compared.
+- **Exercise (run on bosgame with restic 0.20.0, W93):** in a scratch
+  folder, record `sha256sum` of two files, `restic init`, `backup`,
+  delete one file, `restore latest --target`, then `sha256sum -c`.
+  Next, change one byte in a copy of the repository: `restic check`
+  still exits 0, and `restic check --read-data` exits 1. Teach that
+  difference; it is the reason for the drill. Use a throwaway
+  repository and password, never the reader's real ones.
+- **Leave out:** sync tools, password managers, calendars (later P13
+  slices), whole-machine bare-metal restore, any one person's setup.
+- **Done when:** the exercise runs as printed on the page and the
+  checksums match; the damaged-copy result is reproduced; no page calls
+  a tool the Tamlinux default; `make lint` and `make corpus-check` pass;
+  the reviewer block is filled.
 
 ## Acceptance
 

@@ -3,7 +3,7 @@
 Tam-alot owns Volume 1 of the offline Tamlinux Guide.
 
 - **Current version:** `0.185.4` (branch `dev`)
-- **Progress:** PH01–PH06 done (P06 closed on Fred's acceptance of C2, 2026-12-21; PH06 closed on Fred's acceptance of W68 and W71, 2026-12-21). PH06 (P08, foundations and measurement) is done: the metrics baseline landed at 0.169.9 (W64), checked cross-volume manifests at 0.169.10 (W65), and the expert-depth standard at 0.169.11 (W66). W67 (0.170.0) deepened its exemplar and tightened the standard after review; W68 (0.170.1) reviewed it by a non-author session, correcting one stale RSA-250 superlative. The Tamlinux-component exemplar was authored at 0.171.0 (W69) and reviewed by a non-author session at 0.171.1 (W71, pass with corrections); the slice brief landed at 0.171.2 (W72), PH06's last work item. Fred accepted W68 and W71 on 2026-12-21, closing PH06. Fred accepted PH21 (P23, hardware depth) on 2026-12-21, and PH22 (P24, help entry points, starting with `tam` after PH07) on the same day. PH07–PH20 (P09–P22) come from review R4; Fred accepted their order on 2026-12-21. PH07's first slice (install deepened, W73) landed at 0.172.0 and passed non-author review with corrections at 0.172.1. PH07's second slice (tags, workspaces and monitor sets, W74) was authored at 0.173.0 and accepted by Fred on 2026-12-21. PH07's third slice (keybindings and configuration reference, W75) was authored at 0.174.0. PH07's fourth slice (tam command family reference, W76) was authored at 0.175.0. PH07's fifth slice (upgrade and rollback, W77) was authored at 0.176.0. PH07's sixth slice (everyday workflows, W78) was authored at 0.177.0 and passed non-author review with corrections at 0.177.1. PH07's seventh slice (first-week path, W79) was authored at 0.178.0. PH07's eighth and last slice (troubleshooting keyed to messages, W80) was authored at 0.179.0. PH08's first slice (tam-pane architecture, W81) was authored at 0.180.0. PH08's second slice (Ta toolkit, W82) was authored at 0.181.0. PH08's third slice (tam-last terminal, W83) was authored at 0.182.0. PH08's fourth slice (Lua scripting surface, W85) was authored at 0.183.0. PH08's fifth slice (plugin API, W86) was authored at 0.184.0. PH08's sixth and last slice (building and debugging Tamlinux, W87) was authored at 0.185.0. PH07's third slice (W75) passed non-author review with one correction at 0.185.1 (W88). Fred accepted the remaining PH07 slices and all of PH08 on 2026-12-22, closing PH08; PH07 stays open for the P09 walkthrough on a real install.
+- **Progress:** PH01–PH06 and PH08 are done. PH07 has every slice accepted and waits only for a first-week walkthrough with the next clean install. On 2026-12-22 Fred put gaps first: the next work is slice CS01 (backup and restore), then CS02–CS06, in the order given in [P07](plans/P07-expert-corpus-program.md). PH09 is cut from 50 pages to 12. The phase tables below hold the detail.
 - **Goal (Fred, 2026-12-21):** empower a reader to become a PhD-level expert about anything they want to know about their Tamlinux workstation.
 - **Versioning:** VERSION continues the corpus version series.
 
@@ -40,7 +40,7 @@ Tam-alot owns Volume 1 of the offline Tamlinux Guide.
 | --- | --- | --- |
 | 0.152.0 | Fix S1: expand 65 bare acronym glossary titles | **Done** |
 | 0.152.1 | Correct the Northern Torch desktop and recovery guidance | **Done** |
-| 0.152.2 | Agent onboarding: AGENTS.md, authoring guide corrected for tam-alot, own linter (`make lint`), doc drift check | Awaiting Fred |
+| 0.152.2 | Agent onboarding: AGENTS.md, authoring guide corrected for tam-alot, own linter (`make lint`), doc drift check | Done; closed by Fred 2026-12-22 without a separate review, after agents had used and revised it |
 | 0.152.3 | Fix 17 level meta tags, rework standalone Volume 1 builds, sync linter, and polish make dev | **Done** (2026-12-06) |
 | 0.153.0 | Fix S2: add first-mention glossary links across 370 pages | Superseded by 0.154.1 (series had passed 0.153.0) |
 | 0.154.0 | Resolve S3: bibliography sourcing decision and implementation | **Done** (2026-12-07): hybrid decided; 169 more term pages sourced, zero remaining unsourced pages name a spec document |
@@ -122,14 +122,14 @@ Versions are assigned when work lands, under the shared-series rule
 | PH06 | Foundations and measurement: metrics from the build, checked cross-volume links, expert-depth standard | [P08](plans/P08-foundations-and-measurement.md) | **Done** (metrics baseline at 0.169.9, W64; manifests checked at 0.169.10, W65; expert-depth standard at 0.169.11, W66; exemplar deepened at 0.170.0, W67 and reviewed at 0.170.1, W68; Tamlinux-component exemplar authored at 0.171.0, W69, reviewed at 0.171.1, W71 (pass with corrections); slice brief landed at 0.171.2, W72 — closed on Fred's acceptance of W68 and W71, 2026-12-21) |
 | PH07 | Tamlinux user core: install, tags and monitor sets, keybinding and command reference, upgrade and rollback | [P09](plans/P09-tamlinux-user-core.md) | In progress (install deepened at 0.172.0, W73; reviewed 0.172.1; tags and monitor sets authored at 0.173.0, W74, accepted by Fred 2026-12-21; keybindings and configuration reference authored at 0.174.0, W75; tam command family reference authored at 0.175.0, W76; upgrade and rollback authored at 0.176.0, W77; everyday workflows authored at 0.177.0, W78; reviewed pass with corrections at 0.177.1; first-week path authored at 0.178.0, W79; troubleshooting keyed to messages authored at 0.179.0, W80; W75 reviewed pass with one correction at 0.185.1, W88; W76, W77, W79 and W80 reviewed pass with corrections at 0.185.2 (W89)) |
 | PH08 | Tamlinux builder core: tam-pane, Ta, tam-last, Lua surface, plugin API, building Tamlinux | [P10](plans/P10-tamlinux-builder-core.md) | **Done** (tam-pane architecture authored at 0.180.0, W81; Ta toolkit authored at 0.181.0, W82; tam-last terminal authored at 0.182.0, W83; Lua scripting surface authored at 0.183.0, W85; plugin API authored at 0.184.0, W86; building and debugging Tamlinux authored at 0.185.0, W87; all slices authored and reviewed pass with corrections at 0.185.2 (W89); closed on Fred's acceptance, 2026-12-22) |
-| PH09 | Expert-depth pilot on 50 central pages | [P11](plans/P11-expert-depth-pilot.md) | In progress (the 50 chosen in W92, 2026-12-22; batches of ten to follow) |
-| PH10 | Research method, statistics and measurement | [P12](plans/P12-research-method.md) | Not started |
-| PH11 | Data survival: backup, restore drills, sync, secrets and accounts | [P13](plans/P13-data-survival.md) | Not started |
+| PH09 | Expert-depth pilot on 12 explanation pages | [P11](plans/P11-expert-depth-pilot.md) | In progress (12 pages in four clusters, after CS03; none deepened yet) |
+| PH10 | Research method, statistics and measurement | [P12](plans/P12-research-method.md) | Ready: CS03 |
+| PH11 | Data survival: backup, restore drills, sync, secrets and accounts | [P13](plans/P13-data-survival.md) | Ready: CS01, the next slice |
 | PH12 | Senses: audio, printing, scanning, cameras | [P14](plans/P14-senses-audio-print-scan.md) | Not started |
 | PH13 | Accessibility, input methods and locale, including proposed one-handed keyboard and macro lessons | [P15](plans/P15-accessibility-input-locale.md) | Not started |
-| PH14 | Programming craft: Git, debugging, build systems, packaging, IPC, testing | [P16](plans/P16-programming-craft.md) | Not started |
+| PH14 | Programming craft: Git, debugging, build systems, packaging, IPC, testing | [P16](plans/P16-programming-craft.md) | Ready: CS02, CS04, CS06 |
 | PH15 | Systems depth: kernel, filesystems, systemd, boot trust, power, tracing | [P17](plans/P17-systems-depth.md) | Not started |
-| PH16 | Network and security operations | [P18](plans/P18-network-security-operations.md) | Not started |
+| PH16 | Network and security operations | [P18](plans/P18-network-security-operations.md) | Ready: CS05 |
 | PH17 | Creation and office workflows | [P19](plans/P19-creation-and-office.md) | Not started |
 | PH18 | Foundations: mathematics, law, history, people | [P20](plans/P20-foundations-math-law-history.md) | Not started |
 | PH19 | Mastery architecture and currency (takes in P06 C3) | [P21](plans/P21-mastery-and-currency.md) | Not started |
@@ -166,13 +166,13 @@ Versions are assigned when work lands, under the shared-series rule
 | 0.185.0 | Building and debugging Tamlinux (W87): new Volume 1 `tamlinux/development/building-debugging.html` ladder covering the two install roads decided by PREFIX/DESTDIR origin (noninteractive prefix install versus guided Grow), the resolved-path `/usr/local` refusal, the clean-tree gate with its index-only follow-up commit, the Develop loop measured by dry run, journal reading by `_COMM` filter, the sanitizer target, and landing a patch; quantities measured at tam-bud `cb85561` (0.96.1) on bosgame-tamlinux (2026-12-21); development hub row and three `neutral-keep` manifest rows | Authored by W87; reviewed pass with corrections at 0.185.2 (W89); accepted by Fred 2026-12-22 |
 | 0.185.2 | Non-author reviews of W76, W77, W79-W83 and W85-W87 (tam-alot W89), with their corrections, then a correction pass against the running desktop: notifications and on-screen display marked as not working, unbound shortcuts and missing `tam-hyprland-*` commands removed, display mirroring and the touchpad switch marked unavailable | Done (2026-12-21), accepted by Fred 2026-12-22 |
 | 0.185.3 | Lua scripting surface page follows libtam 0.32.2: module headers now name tam-moon, so the recorded disagreement is removed (W90) | Done (2026-12-22) |
-| 0.185.4 | Notifications and on-screen display pages follow tam-dock 0.4.35 (W91) | Done (2026-12-22), subject to Fred acceptance |
+| 0.185.4 | Notifications and on-screen display pages follow tam-dock 0.4.35 (W91) | Done; accepted by Fred 2026-12-22 |
 
-### Phase PH09: Expert-depth pilot on 50 central pages (in progress) — [P11-expert-depth-pilot.md](plans/P11-expert-depth-pilot.md)
+### Phase PH09: Expert-depth pilot on 12 explanation pages (in progress) — [P11-expert-depth-pilot.md](plans/P11-expert-depth-pilot.md)
 
 | Version | Milestone | Status |
 | --- | --- | --- |
-| — | Choose the 50 (W92, work-only, no version change): stated rule over the assembled Guide at 0.185.4 — eligible pages are not hubs, glossary, bibliography, paths or templates, declare an expert level, and are not the two P08 exemplars; score is distinct inbound pages plus 3× path memberships; top 4 per track, filled to 50 by score (desktop 10, hardware 8, systems 8, four each in tamlinux, security, networking, programming, terminal and help; 40 in tam-alot, 10 in tam-bud). Before: median expert section 370 words (W92 tokenizer), 40 of 50 with fewer than 2 citations in the expert section. Batches of ten by round-robin across tracks are listed in W92 | Done (2026-12-22), subject to Fred acceptance; batch slices to follow |
+| — | Choose the 50 (W92, work-only, no version change): stated rule over the assembled Guide at 0.185.4 — eligible pages are not hubs, glossary, bibliography, paths or templates, declare an expert level, and are not the two P08 exemplars; score is distinct inbound pages plus 3× path memberships; top 4 per track, filled to 50 by score (desktop 10, hardware 8, systems 8, four each in tamlinux, security, networking, programming, terminal and help; 40 in tam-alot, 10 in tam-bud). Before: median expert section 370 words (W92 tokenizer), 40 of 50 with fewer than 2 citations in the expert section. Batches of ten by round-robin across tracks are listed in W92 | Done (2026-12-22); cut to 12 pages by Fred the same day (P11) |
 
 Supporting plans, all done: [P03](plans/P03-refactor-dev-lua.md) (dev.lua
 refactor), [P04](plans/P04-makefile-and-scripts-cleanup.md) (Makefile and
@@ -181,4 +181,4 @@ relaxation).
 
 ## How a milestone is done
 
-The phase checks pass and Fred accepts the build. Update VERSION, the plan, and this roadmap together.
+The checks and the non-author review pass. Fred reads one page per phase. Update VERSION, the plan, and this roadmap together.

@@ -1,40 +1,45 @@
-# P11 · PH09 Expert-depth pilot: 50 central pages
+# P11 · PH09 Expert-depth pilot: 12 explanation pages
 
-**Status:** In progress. The 50 were chosen and the batches ordered
-in W92 (2026-12-22, work-only at corpus `0.185.4`); before-depth
-metrics are recorded there. C2 in P06 is the same kind of
-work on Tamlinux pages and continues the method.
+**Status:** In progress; no page deepened yet. W92 (2026-12-22) ranked
+50 pages. Fred cut the pilot to 12 the same day, because the list held
+21 how-to pages that expert theory would only pad, each batch mixed nine
+subjects, and deepening old pages fills no gap. C2 in P06 is the same
+kind of work on Tamlinux pages and continues the method.
 
 ## Goal
 
-Show the expert layer can carry real weight, on the pages readers use
-most.
+Show the expert layer can carry real weight, on explanation pages
+readers use.
 
 ## Versions
 
 Assigned at landing. Work items:
 
-- **Choose the 50.** By inbound links, path membership and centrality,
-  from the P08 metrics; publish the list and reasons in a `work/` record.
-  Centrality alone favours theory pages that many glossary entries link
-  to. Make sure the 50 include Tamlinux component pages, hardware pages
-  and systems pages, so the pilot tests the standard on every kind of
-  page, and model each batch on the matching P08 exemplar.
-- **Deepen in five batches of ten.** Each batch one slice, to the P08
-  standard.
-- **Before and after.** Report the depth metrics for the 50.
+- **Deepen four clusters.** One cluster is one slice, to the P08
+  standard. All are explanation pages from the W92 list:
+
+  | Cluster | Pages |
+  | --- | --- |
+  | The machine | hardware/foundations/circuits-and-power.html, hardware/foundations/digital-logic.html, hardware/architecture/computer-architecture.html |
+  | Storage, power and links | systems/storage/hierarchy.html (Volume 0), systems/power.html, networking/communication-protocols.html |
+  | The picture on the screen | hardware/displays/display-cables.html, hardware/displays/computer-graphics.html, hardware/architecture/gpu-architecture.html, desktop/windowing/wayland.html |
+  | Cryptography | security/cryptography/public-key-cryptography.html, security/cryptography/quantum-safe-cryptography.html |
+
+- **Order.** After CS03, one cluster between each two gap slices (P07,
+  "Ready slices").
 
 ## Acceptance
 
-- All 50 pass the standard on review by someone other than the author.
+- All 12 pass the standard on review by someone other than the author.
 - Each cites at least two primary sources (textbooks do not count),
   each cited where its claim is made.
 - Each expert section shows where its topic runs on the workstation,
   with a read-only command.
 - Novice and learner sections do not regress; sandboxes stay in learner,
   quizzes stay intact.
-- Indicator, not gate: median expert section on the 50 well above the
-  370-word baseline (R4 suggested at least 900).
+- The reviewer names, for each page, one thing a reader can now work out
+  that the old page did not teach. Word counts are not reported: the
+  scripts behind W92's counts were not kept.
 
 ## Dependencies
 

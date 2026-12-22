@@ -1,0 +1,51 @@
+W93 PUT THE GAPS FIRST AND PREPARE SIX SLICES
+
+Date: 2026-12-22
+AI harness: Claude Code 2.1.355
+AI model: claude-opus-5-6
+Machine: bosgame-tamlinux
+Commits: the commit adding this record
+Continues: W92
+
+GUIDANCE
+
+  Fred: "It seems like the WHATNOW and work slices aren't prepped
+  to allow it to make any forward progress. ... What needs to be
+  done so that we can actually improve the knowledge corpus and
+  start filling in real gaps?"
+  Fred, on the recommendation: "Yes, go ahead on that basis,
+  backup first"
+  Fred, on tamlinux/troubleshooting.html: "I just read the
+  troubleshooting page. It's fine."
+
+DONE
+
+  - Wrote slices CS01-CS06 in P12, P13, P16 and P18, and the
+    order and rules in P07.
+  - Cut the P11 pilot from 50 pages to 12 in four clusters. W92's
+    batches are replaced; its scripts were not kept, so its word
+    counts are no longer a measure.
+  - Removed PH07 and PH09 as needs of the gap and depth phases.
+  - Recorded Fred's acceptance of 0.185.4 and closed the W14 item.
+  - Review rule: a non-author reviews each slice; Fred reads one
+    page per phase.
+  - Rewrote WHATNOW (717 lines before). Its history is in the W
+    records and git; its traps are in docs/corpus-traps.md.
+  - Trial-ran the exercises for CS01-CS04 and CS06 in a scratch
+    folder. Findings are in the slice entries.
+
+FAILED
+
+  - coredumpctl listed no dump for the trial crash. Cause not
+    found; CS04 must find it.
+
+NOT DONE
+
+  - No Guide page changed, so no version change.
+  - CS05's exercise was not run: the Wi-Fi radio on this host was
+    down.
+  - The page paths in the slices are proposals.
+
+HANDOFF
+
+  - Next: CS01 in plans/P13-data-survival.md.

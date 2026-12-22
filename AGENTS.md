@@ -114,7 +114,9 @@ for sources.
 ## Records
 
 Follow `work/README-work`: read `work/WHATNOW` first, write one
-`work/W<n>-<name>` record per session, and revise WHATNOW. Commits made with
+`work/W<n>-<name>` record per session, and revise WHATNOW. The next work is the lowest ready CS slice; the rules
+and the order are in `plans/P07-expert-corpus-program.md`, "Ready slices".
+Tool and page traps are in `docs/corpus-traps.md`. Commits made with
 AI help carry `Co-authored-by`, `AI-Tool` and `AI-Model` trailers. Public
 files never contain session ids, home-directory paths or private
 repository names.

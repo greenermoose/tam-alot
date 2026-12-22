@@ -39,7 +39,8 @@ the brief is wrong — fix the brief in the same change.
   parent hub or a new skill id in `skills.json` is tam-bud work.
 - **Pages:** the paths created or deepened, listed one per line.
   One slice is 3–8 new pages or one deepened cluster. Split bigger
-  work before starting.
+  work before starting. A ready slice (CS number) lists its pages in
+  its plan.
 - **Acceptance items:** what must be true for this slice to be
   done, beyond the checklists below — the phase plan's acceptance
   list for this item, carried into the record.
@@ -151,7 +152,8 @@ the record by tool and model, or as Fred.
       do not change the verdict.
 - **Verdict:** pass, pass with corrections, or fail. Corrections
   are applied and recorded, with the corpus version they landed
-  in. A phase closes only when Fred accepts it.
+  in. A slice is done when its review passes. Fred reads one page per
+  phase as a reader; do not ask him to accept each slice (P07, rule 10).
 
 ## Done when
 

@@ -1,8 +1,8 @@
 # P09 · PH07 Tamlinux user core
 
-**Status:** In progress. Install, deepened landed at corpus `0.172.0` (W73) and passed non-author review with corrections at `0.172.1`; accepted by Fred on 2026-12-22. Tags, workspaces and monitor sets authored at corpus `0.173.0` (W74) and accepted by Fred on 2026-12-21. Keybindings and configuration reference authored at corpus `0.174.0` (W75), reviewed pass with one correction at `0.185.1` (W88) and accepted by Fred on 2026-12-22. Tam command family reference authored at corpus `0.175.0` (W76), reviewed pass with corrections at `0.185.2` and accepted by Fred on 2026-12-22. Upgrade and rollback authored at corpus `0.176.0` (W77), reviewed pass with corrections at `0.185.2` and accepted by Fred on 2026-12-22. Everyday workflows authored at corpus `0.177.0` (W78), reviewed pass with corrections at `0.177.1` and accepted by Fred on 2026-12-22. First-week path authored at corpus `0.178.0` (W79), reviewed pass with corrections at `0.185.2` and accepted by Fred on 2026-12-22. Troubleshooting keyed to messages authored at corpus `0.179.0` (W80), reviewed pass with corrections at `0.185.2` and accepted by Fred on 2026-12-22. That was P09's last item; PH07 closes only on Fred's acceptance.
+**Status:** In progress. Install, deepened landed at corpus `0.172.0` (W73) and passed non-author review with corrections at `0.172.1`; accepted by Fred on 2026-12-22. Tags, workspaces and monitor sets authored at corpus `0.173.0` (W74) and accepted by Fred on 2026-12-21. Keybindings and configuration reference authored at corpus `0.174.0` (W75), reviewed pass with one correction at `0.185.1` (W88) and accepted by Fred on 2026-12-22. Tam command family reference authored at corpus `0.175.0` (W76), reviewed pass with corrections at `0.185.2` and accepted by Fred on 2026-12-22. Upgrade and rollback authored at corpus `0.176.0` (W77), reviewed pass with corrections at `0.185.2` and accepted by Fred on 2026-12-22. Everyday workflows authored at corpus `0.177.0` (W78), reviewed pass with corrections at `0.177.1` and accepted by Fred on 2026-12-22. First-week path authored at corpus `0.178.0` (W79), reviewed pass with corrections at `0.185.2` and accepted by Fred on 2026-12-22. Troubleshooting keyed to messages authored at corpus `0.179.0` (W80), reviewed pass with corrections at `0.185.2` and accepted by Fred on 2026-12-22. That was P09's last item. Fred read the troubleshooting page as a reader on 2026-12-22 and called it fine. Only the first-week walkthrough remains; it runs with the next clean install and holds up no other phase.
 
-Reviews: W76, W77, W79 and W80 were reviewed pass with corrections at 0.185.2 (W89). Every slice has now had a non-author review; Fred's acceptance remains.
+Reviews: W76, W77, W79 and W80 were reviewed pass with corrections at 0.185.2 (W89). Every slice has had a non-author review and Fred's acceptance.
 
 ## Goal
 
@@ -134,4 +134,4 @@ None added.
 
 ## Open points
 
-- Who runs the install walkthrough, and on which host.
+- Which clean install the walkthrough goes with. It needs a person.
