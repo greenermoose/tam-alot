@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>tam-atom (Ta): the Tamlinux toolkit</title>
+<meta name="topic" content="tam-atom">
+<meta name="summary" content="How Ta (tam-atom) works: its layers from poll loop to widgets, hand-written Wayland wire, own TrueType text, theme as data, and building one app">
+<meta name="keywords" content="tam-atom, Ta, toolkit, widget, C17, Wayland wire, wl_compositor, layer shell, TrueType, Tamarack theme, atom-demo, pkg-config, libatom.a">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="tamlinux">
+<meta name="parent" content="tamlinux/development/index.html">
+<meta name="prereqs" content="wayland-display-protocol, tam-pane, c-fluency">
+<meta name="kind" content="how-to">
+<meta name="skills" content="contributing.novice, contributing.learner, contributing.expert">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="tamlinux/index.html">Tamlinux</a> / <a href="tamlinux/development/index.html">Developing Tamlinux</a> / tam-atom (Ta): the Tamlinux toolkit</p></nav>
+
+<p><a href="glossary/t/tam-atom.html">tam-atom</a>, also called <strong>Ta</strong>, is Tamlinux&apos;s <a href="glossary/t/toolkit.html">toolkit</a>: the set of building blocks every Tamlinux window is made from, from the dock and panels down to the smallest dialog. This page explains how it is built, for a reader who wants to write or debug a Tamlinux program itself.</p>
+
+<section data-level="novice">
+<h2>Building blocks for every window</h2>
+<p>When a Tamlinux program opens a window, it does not draw pixels by hand and it does not borrow a toolkit from elsewhere. It asks tam-atom for a window, puts boxes and labels and buttons inside it, and tam-atom turns that tree of <a href="glossary/w/widget.html">widgets</a> into text and shapes on the screen, talking to the <a href="glossary/c/compositor.html">compositor</a> (<a href="glossary/t/tam-pane.html">tam-pane</a>) over <a href="glossary/w/wayland.html">Wayland</a> itself. The same blocks build the dock, the panels, the on-screen keyboard and small dialogs.</p>
+<h3>Why it matters</h3>
+<p>Because the whole stack is ours and small, a Tamlinux program links almost nothing else: the standard C library and one Tamlinux library underneath. When something on screen is wrong, the cause is in code we can read, step through and fix — not in a dozen libraries between the program and the display.</p>
+<h3>How to think about it</h3>
+<p>Think of a tam-atom app as a tree. A window is the root; every widget is created inside its parent and appears at once — there is no separate “pack and show” step. The parent owns its children, so deleting a window deletes everything in it. Sizes you give are logical pixels, and tam-atom scales them to the screen. A <a href="glossary/t/theme.html">theme</a> — colours, spacing, corner rounding, as plain data — decides how the blocks look.</p>
+<h3>New words</h3>
+<dl>
+<dt><a href="glossary/w/widget.html">Widget</a></dt>
+<dd>One on-screen element a program creates inside a parent: a window, a box, a label, a button, a text field.</dd>
+<dt><a href="glossary/t/toolkit.html">Toolkit</a></dt>
+<dd>The library of widgets plus the machinery that draws them, lays them out and delivers input. Tamlinux&apos;s is tam-atom (Ta).</dd>
+<dt>Logical pixel</dt>
+<dd>The size you write in code, before tam-atom scales it to the output&apos;s real (device) pixels.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Build a small window</h2>
+<p><strong>Goal:</strong> write the smallest tam-atom program, build it against the installed toolkit, and see its one window.</p>
+<h3>Background knowledge</h3>
+<ul>
+<li><a href="desktop/windowing/wayland.html">How Wayland draws windows</a> — surfaces and buffers in general; tam-atom is the client side of this.</li>
+<li><a href="tamlinux/development/tam-pane.html">tam-pane: compositor architecture</a> — the other end of the connection your program will make.</li>
+<li><a href="programming/c-fluency.html">C fluency</a> — tam-atom is a C17 library; its API is ordinary C functions over opaque handles.</li>
+</ul>
+<p>First check which tam-atom your build will use. This is fixed teaching data in sample form; your installed version may differ, and the expert section names the exact source this page was checked against.</p>
+<tam-sandbox
+  title="Try it: Check the toolkit version"
+  prompt="alex@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="plain"
+  goal="Read the installed tam-atom version">
+  <tam-cmd match="pkg-config --modversion tam-atom" goal="true" hint="The answer is one version line; it names the toolkit your compiler flags come from.">
+    <out>Sample: 0.6.4</out>
+  </tam-cmd>
+  <tam-init>Try: pkg-config --modversion tam-atom</tam-init>
+  <tam-hint after="1">No output line means tam-atom is not installed for pkg-config; build it from its own tree first (expert section).</tam-hint>
+  <tam-fallback>Try pkg-config --modversion tam-atom (or type help).</tam-fallback>
+</tam-sandbox>
+<p>The whole program is one window, one vertical box, one label and one button. Note the shape: create the window, check it is not <code>NULL</code>, build the children, then run. <code>atom_win_add</code> returns <code>NULL</code> when the display cannot be reached, and <code>atom_error()</code> then holds the reason — checked before anything is built on top of it.</p>
+<pre class="session">
+#include &lt;stdio.h&gt;
+
+#include &lt;atom/atom.h&gt;
+
+static void on_close(atom_widget *w, void *data)
+{
+	(void)data;
+	atom_del(atom_window(w));
+}
+
+int main(void)
+{
+	atom_init();
+	atom_widget *win = atom_win_add("Hello", "org.tamlinux.hello", 0, 0);
+	if (win == NULL) {                 /* no display */
+		fprintf(stderr, "app: %s\n", atom_error());
+		return 1;
+	}
+	atom_widget *box = atom_box_add(win, ATOM_VERTICAL);
+	atom_label_add(box, "Hello, world");
+	atom_widget *ok = atom_button_add(box, "Close");
+	atom_on(ok, ATOM_CLICKED, on_close, NULL);
+	int code = atom_run();             /* until atom_quit or last close */
+	atom_shutdown();
+	return code;
+}
+</pre>
+<p>Save this as <code>hello.c</code> and build it against an installed tam-atom:</p>
+<pre class="session">
+$ cc -std=c17 -o hello hello.c $(pkg-config --cflags --libs tam-atom libtam-keymap libtam)
+$ ./hello
+</pre>
+<p>You should now see a small window titled Hello with the words “Hello, world” and a Close button. Clicking Close deletes the window; because it was the last window, <code>atom_run()</code> returns and the program ends. This exact program was compiled the same way while this page was written.</p>
+<h3>What just happened</h3>
+<p>Nothing was packed or shown explicitly: each widget appeared in its parent as it was created, and the parent owns it. <code>atom_on</code> connected the button&apos;s <code>ATOM_CLICKED</code> signal to <code>on_close</code>; deleting the window from inside its own callback is safe — the widget is unhooked at once and freed after the event. A window created with width and height 0 takes its content&apos;s natural size.</p>
+<h3>Try it</h3>
+<p>Run the built program with no runtime directory in its environment — <code>env -u XDG_RUNTIME_DIR ./hello</code> — and read the one-line error it prints before exiting 1. Then run the toolkit&apos;s own complete demo offscreen, which draws the same kind of window into a file instead of opening it: <code>atom-demo --screenshot demo.ppm</code> from a tam-atom build tree.</p>
+<h3>If it goes wrong</h3>
+<dl>
+<dt><code>app: XDG_RUNTIME_DIR is not set</code>, exit 1</dt>
+<dd>The program found no per-user runtime directory, so it cannot name the Wayland socket. This is the checked <code>NULL</code> window above, not a crash: run it from a normal login session.</dd>
+<dt>Compiler cannot find <code>atom/atom.h</code></dt>
+<dd><code>pkg-config</code> has no <code>tam-atom</code> entry: the toolkit is not installed under the prefix your <code>PKG_CONFIG_PATH</code> searches. Install it with <code>make install</code> in its own tree (expert section), or point the flags at that tree&apos;s build.</dd>
+<dt>The window opens but clicks do nothing</dt>
+<dd>Almost always a missing signal connection (<code>atom_on</code>) rather than a drawing fault: the tree is visible, so layout and rendering worked; only the handler is absent.</dd>
+</dl>
+<aside class="tamlinux">
+<p>tam-atom is Tamlinux&apos;s own toolkit in C17, depending only on the C library and libtam beneath it; it replaces the borrowed Qt Quick and GTK layers the older desktop used.</p>
+</aside>
+<section class="quiz">
+<h3>Check yourself</h3>
+<p>Decide your answer before you reveal it.</p>
+<details class="q">
+<summary><i>The program prints an error and exits 1 before any window appears. Was the layout wrong?</i></summary>
+<p>No: <code>atom_win_add</code> returned <code>NULL</code> because the display was unreachable, and the program reported <code>atom_error()</code> and stopped. Layout never ran; separate the connection question first.</p>
+</details>
+<details class="q">
+<summary><i>Why is deleting the window safe inside the button&apos;s own click callback?</i></summary>
+<p>The parent owns the tree, and tam-atom unhooks a deleted widget at once and frees it only after the event returns — so the callback&apos;s widget is gone from the tree but not freed under the callback itself.</p>
+</details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>Layers, wire, text and layout</h2>
+<p>Everything below was checked against <code>tam-atom</code> at commit <code>2fa2412</code> (version 0.6.4). Where the architecture notes and the code disagree — the loop layer&apos;s line counts are the known case — the code is right.</p>
+
+<h3>Reference</h3>
+<table>
+<tr><th>Layer</th><th>Header</th><th>Job</th></tr>
+<tr><td><code>loop</code></td><td><code>atom/loop.h</code></td><td>Thin wrapper over libtam&apos;s <code>tam_loop</code>: one <code>poll()</code> over file descriptors, monotonic timers, deferred jobs. Idle means blocked in <code>poll()</code> with no timeout, so an idle program uses no CPU. There is no <code>src/loop/</code> any more; <code>atom_loop_init</code> is a kept no-op.</td></tr>
+<tr><td><code>draw</code></td><td><code>atom/draw.h</code></td><td>Software drawing into XRGB8888 surfaces: fills, antialiased rounded rectangles and borders, coverage-mask blits, a clip rectangle, and the damage list that records what changed.</td></tr>
+<tr><td><code>font</code></td><td><code>atom/font.h</code>, <code>ttf.h</code>, <code>raster.h</code></td><td>Own TrueType parsing and rasterizing — no FreeType, no fontconfig. Proportional text with quarter-pixel positions: measure, fit, ellipsis, wrapping, and fallback faces for icons.</td></tr>
+<tr><td><code>theme</code></td><td><code>atom/theme.h</code></td><td>The look as data: the built-in Tamarack dark theme, replaceable colour by colour from an INI file (<code>$ATOM_THEME</code>, else <code>$XDG_CONFIG_HOME/tamlinux/atom/theme.ini</code>). At most 512 entries, keys and values at most 63 characters.</td></tr>
+<tr><td><code>keys</code></td><td><code>atom/keys.h</code>, <code>evdev.h</code></td><td>Keyboard state: evdev codes to characters under Shift, Caps Lock and AltGr, compiled-in layouts, dead keys and Compose.</td></tr>
+<tr><td><code>wl</code></td><td><code>atom/wl.h</code>, <code>wire.h</code>, <code>proto.h</code>, <code>shm.h</code></td><td>Hand-written Wayland wire code — no libwayland. Windows and layer surfaces, shared-memory buffers, fractional scale.</td></tr>
+<tr><td><code>ui</code></td><td><code>atom/ui.h</code></td><td>Widgets, layout, focus and signals, drawn frame-paced and only where damaged. A layer uses only the layers below it, and all seven ship as one static archive, <code>libatom.a</code>: the linker takes only the objects a program uses, so a program that draws into memory pulls in no Wayland code.</td></tr>
+</table>
+<p>Underneath the stack sits libtam (strings, files, XDG paths, INI, UTF-8, logging — and, since 0.4.9, the loop itself), then libc and libm. Nothing else is linked, at build time or run time.</p>
+
+<table>
+<tr><th>Global bound</th><th>Version bound</th><th>For</th></tr>
+<tr><td><code>wl_compositor</code></td><td>offered ≥4, bound at most 6</td><td>Surfaces; version 6 gates fractional-scale use</td></tr>
+<tr><td><code>wl_shm</code></td><td>1</td><td>Shared-memory buffers — the only buffer path</td></tr>
+<tr><td><code>wl_seat</code></td><td>at most 8</td><td>Keyboard, pointer and axis input; release events need ≥3, axis discrete ≥8</td></tr>
+<tr><td><code>xdg_wm_base</code></td><td>at most 3</td><td>Toplevel windows; sized configure needs ≥3</td></tr>
+<tr><td><code>zwlr_layer_shell_v1</code></td><td>at most 4</td><td>Panels and bars; absent means <code>atom_layer_add</code> returns <code>NULL</code></td></tr>
+<tr><td><code>wl_output</code></td><td>at most 4</td><td>Output names, scales and sizes for layer surfaces</td></tr>
+<tr><td><code>wp_viewporter</code>, <code>wp_fractional_scale_manager_v1</code></td><td>1</td><td>Sharp drawing at fractional scales</td></tr>
+<tr><td><code>wp_cursor_shape_manager_v1</code></td><td>1</td><td>Cursor shapes</td></tr>
+<tr><td><code>zwp_keyboard_shortcuts_inhibit_manager_v1</code></td><td>1</td><td>Window capture (<code>atom_win_inhibit_shortcuts</code>)</td></tr>
+<tr><td><code>wl_data_device_manager</code>, <code>zwp_primary_selection_device_manager_v1</code></td><td>at most 3; 1</td><td>Clipboard and primary selection</td></tr>
+<tr><td><code>zwp_text_input_manager_v3</code></td><td>1</td><td>Input methods in text fields</td></tr>
+</table>
+<p>Thirteen globals in all, bound in <code>on_global</code> (<code>src/wl/window.c</code>) at the lesser of the offered and supported versions. Widget constructors number 15: window, offscreen window, layer surface, box, label, button, separator, entry, text view, scroller, list, table, panes, canvas and dropdown. Signals number 7 (<code>ATOM_CLICKED</code> through <code>ATOM_SHORTCUTS_INHIBIT_CHANGED</code> in <code>atom/ui.h</code>); tooltips and confirmation dialogs are functions on an anchor, not constructors. Text fields hold plain UTF-8 up to 64 KiB.</p>
+
+<h3>How it works</h3>
+<p><strong>Startup and loop.</strong> <code>atom_init()</code> loads the theme and creates the loop on first use; the Wayland connection is made lazily on the first window. <code>atom_run()</code> iterates until <code>atom_quit(code)</code> or the last display window closes (unless <code>atom_keep_running_set</code>), then returns that code. An idle iteration blocks in <code>poll()</code> with no timeout — there is no busy-wait anywhere in the stack.</p>
+<p><strong>Connection.</strong> <code>atom_wire_connect</code> (<code>src/wl/conn.c</code>) dials <code>$WAYLAND_DISPLAY</code> or <code>wayland-0</code> under <code>$XDG_RUNTIME_DIR</code> over a non-blocking Unix socket — the same directory and naming tam-pane serves. Failure is reported through the caller&apos;s error buffer and surfaces as <code>atom_error()</code> text such as <code>XDG_RUNTIME_DIR is not set</code> or <code>cannot connect to …</code>.</p>
+<p><strong>Layout.</strong> GTK&apos;s measure-then-allocate with EFL&apos;s arithmetic: each widget reports a minimum and natural size (height measured at the width it will get, so wrapped text knows its height); a box gives every child its minimum, shares the remainder toward natural sizes evenly, then distributes the rest by expand weight; inside its share a child fills or takes its natural size at its alignment. Labels start left and sit mid-height vertically; every widget fills by default.</p>
+<p><strong>Drawing.</strong> Drawing happens when the compositor asks for a frame, and only into damaged regions: the draw layer keeps a damage list (merged rectangles, in the LVGL style), so an unchanged window costs no repaint. Offscreen windows (<code>atom_win_offscreen</code>, scale in 120ths) run the same layout and draw into memory — that is how tests feed it input and how <code>atom-demo --screenshot</code> writes a PPM with no display at all.</p>
+<p><strong>Text.</strong> Fonts are found by role without fontconfig — Noto Sans, its bold, JetBrains Mono, TamlinuxIcons and Symbols Nerd Font Mono — each overridable by an <code>ATOM_FONT_*</code> environment variable. Glyphs rasterize from the TrueType outlines tam-atom parses itself, with fallback faces chained behind the primary face.</p>
+<p><strong>Input.</strong> Tab and Shift+Tab move focus in creation order; arrows move focus when the focused widget leaves them unused; Space or Enter press a focused button. Window keys (<code>atom_win_key</code>) run before the focused widget wherever focus is; scope keys run inside a subtree first, nearest scope wins. Key state comes from compiled-in layouts, so names resolve without xkbcommon.</p>
+
+<h3>Quantities</h3>
+<p>Predicted from the tree, then measured: 12,267 lines of layer implementation (ui 6,375; wl 3,069; font 1,539; keys 488; draw 460; theme 336 — the loop layer is now a header over libtam, so the older per-layer counts in <code>arch/layers.md</code> no longer sum), 1,721 lines of public headers (<code>ui.h</code> alone 441), 15 widget constructors, 7 signals, 13 bound globals, a 512-entry theme ceiling, and a 64 KiB cap per text field. Measured 2026-12-21 on bosgame-tamlinux, tam-atom 0.6.4 (<code>2fa2412</code>):</p>
+<pre class="session">
+$ atom-demo --version
+atom-demo 0.6.4
+$ atom-demo --screenshot demo.ppm
+$ head -2 demo.ppm
+P6
+650 610
+</pre>
+<p>The PPM body checks itself: 650 × 610 × 3 bytes of RGB plus a 15-byte header is 1,189,515 bytes — the file the demo wrote. At <code>--scale 150</code> the same window is 813 × 763 (1,860,972 bytes), not an exact 1.5× of each axis, because natural sizes round per widget. The demo binary links only libm and libc (<code>readelf -d</code> lists no other <code>NEEDED</code> entry), which is the dependency claim measured rather than asserted. One honest gap: the installed toolkit on this host is 0.6.3, one patch behind the source this page cites; the learner program above was compiled against the installed 0.6.3 and uses no 0.6.4-only API.</p>
+
+<h3>Advanced usage</h3>
+<pre class="session">
+$ atom-demo --screenshot demo.ppm --scale 150
+$ atom-demo --exit-after 50
+</pre>
+<p>For reference, not practice: the first draws the complete demo offscreen at 1.5×; the second opens the window under a headless compositor and exits by itself after 50 ms — the shape tam-atom&apos;s own headless check uses for atom-demo, Signal Decoder and layer-smoke, so CI never touches the running desktop. Keeping an app&apos;s model (data, parsing, I/O) in files with no tam-atom calls, as tam-keys keeps <code>model.c</code> apart from <code>ui.c</code>, leaves the model testable with no display at all.</p>
+
+<h3>Edge cases and failure catalog</h3>
+<dl>
+<dt><code>atom_win_add</code> returns <code>NULL</code>; <code>atom_error()</code> says <code>XDG_RUNTIME_DIR is not set</code></dt>
+<dd>No runtime directory, no socket path. Measured exactly this way (exit 1) with the variable unset. Run from a login session, or set it.</dd>
+<dt><code>atom_error()</code> says <code>cannot connect to …</code></dt>
+<dd>The socket path was named but nothing answered: the compositor is not running in this session, or <code>WAYLAND_DISPLAY</code> names another display. Check <code>tam-pane msg version</code> first; exact tam-pane messages are catalogued on <a href="tamlinux/troubleshooting.html">Tamlinux messages and what to do</a>.</dd>
+<dt><code>atom_layer_add</code> returns <code>NULL</code> though windows open</dt>
+<dd>The compositor offered no <code>zwlr_layer_shell_v1</code> (or the arguments were invalid). Toplevels need <code>xdg_wm_base</code>; panels additionally need layer shell. Separate the two capabilities before filing a bug.</dd>
+<dt>Blurry text at fractional scale</dt>
+<dd>Fractional sharpness needs <code>wp_viewporter</code> and <code>wp_fractional_scale_manager_v1</code> from the compositor, and a <code>wl_compositor</code> bound at version 6 in tam-atom. If either is missing the window still draws, at the nearest integer scale.</dd>
+<dt>A callback that builds on a deleted widget</dt>
+<dd>Deletion inside a callback is safe only because freeing is deferred until the event returns. Storing the widget pointer and using it after the callback — or after <code>atom_del</code> from outside any event — is use-after-free; <code>atom_data_get</code> on it will not save you.</dd>
+<dt>Text field setter returns −1</dt>
+<dd>Invalid UTF-8, text over 64 KiB, or allocation failure. The setter also resets undo and puts the caret at the end, so a “successful” set is a content replacement, not an insertion; use <code>atom_entry_insert</code> for typed-at-caret semantics.</dd>
+</dl>
+
+<h3>Trade-offs</h3>
+<p><strong>One small native stack over GTK, Qt or EFL.</strong> The gain is auditability and size: one archive, only libc/libm/libtam beneath it, and bugs fixed in our own wire and raster code instead of worked around. The cost is also ours: protocol lifecycle, font shaping edge cases and accessibility hooks (planned in the toolkit&apos;s own roadmap, not shipped) are our work now, and the widget set is deliberately narrower than GTK&apos;s.</p>
+<p><strong>Parent-owned tree over retained-mode scene graphs.</strong> Creating a widget inside its parent and showing it at once removes EFL&apos;s three-call create/pack/show dance, and ownership makes deletion trivially correct. The cost is that reparenting is not part of the model — a widget belongs to the parent it was created in, so restructuring a screen means rebuilding that subtree.</p>
+<p><strong>Measure-then-allocate over absolute positioning.</strong> Natural sizes make wrapped text and mixed scales come out right without the app computing rectangles. The cost is that a widget&apos;s height can depend on the width it is offered, so layout callbacks that change children must respect the prepare-before-allocate contract (<code>atom_win_prepare_layout_set</code>) rather than fighting the allocator mid-pass.</p>
+<p><strong>Software rendering over a GPU path.</strong> Tamlinux apps draw on the CPU into shared-memory buffers: no GPU driver surface to debug, and offscreen windows work everywhere. The cost is CPU work per damaged pixel, which the damage list exists to bound — an app that damages its whole window every frame pays full repaint every frame.</p>
+
+<section class="quiz">
+<h3>Check yourself</h3>
+<details class="q open">
+<summary><i>A panel program opens no layer surface under a nested compositor, while its toplevel windows work. What is the first thing to check?</i></summary>
+<p>Whether the compositor offered <code>zwlr_layer_shell_v1</code>: tam-pane offers it to same-UID clients, but a host compositor or sandbox policy may not, and <code>atom_layer_add</code> then returns <code>NULL</code> with the reason in <code>atom_error()</code>. Toplevels needing only <code>xdg_wm_base</code> prove nothing about layer shell.</p>
+</details>
+<details class="q open">
+<summary><i>Why does an idle tam-atom program use no CPU, when many toolkits spin at a frame rate?</i></summary>
+<p>One sound line: the loop is a single <code>poll()</code> over the Wayland socket, timers and watches, blocked with no timeout when nothing is pending — drawing happens on compositor frame callbacks, not on a self-imposed tick.</p>
+</details>
+</section>
+
+<h3>Sources</h3>
+<p>Owning source at <code>tam-atom 2fa2412</code>, cited where its claims are made above: <code>include/atom/ui.h</code>, <code>loop.h</code>, <code>theme.h</code> and <code>font.h</code>, <code>src/wl/window.c</code> (<code>on_global</code>) and <code>src/wl/conn.c</code>, <code>src/theme/theme.c</code> and <code>tamarack.c</code>, <code>src/font/font.c</code>; architecture notes <code>arch/layers.md</code>, <code>arch/api.md</code> and <code>arch/rendering.md</code> in the same repository, and the complete example in <code>playpen/atom-demo.c</code>. General background: <a href="bibliography/wayland-protocol.html">Wayland protocol</a>.</p>
+<p><strong>Open problems.</strong> The practical frontier is the toolkit&apos;s own roadmap: controls and forms (switches, sliders, meters, calendar) are planned at 0.5.x, drawing and motion at 0.6.x in its numbering, and theme integration with accessibility hooks at 0.7.x — none of that is claimed here as shipped, and this page will need a revision where it lands. One disagreement is recorded for the tam-atom owner: <code>arch/layers.md</code> still tabulates 0.1.0 line counts including a <code>loop</code> layer that no longer exists as source, so its table sums to a toolkit that is not the one at <code>2fa2412</code>.</p>
+</section>
+
+<h2>Where next</h2>
+<ul>
+<li><a href="tamlinux/development/tam-pane.html">tam-pane: compositor architecture</a> — the other end of the connection this toolkit makes.</li>
+<li><a href="tamlinux/development/plugins.html">Dock Widgets and Layout</a> — building a panel widget on the layer surfaces described above.</li>
+<li><a href="tamlinux/troubleshooting.html">Tamlinux messages and what to do</a> — exact compositor and <code>tam</code> messages, by search.</li>
+<li><a href="desktop/windowing/wayland.html">How Wayland draws windows</a> — surfaces and presentation without the Tamlinux specifics.</li>
+</ul>
+</body>
+</html>
+

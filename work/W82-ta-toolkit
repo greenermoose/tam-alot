@@ -1,0 +1,199 @@
+W82 TA TOOLKIT (P10 / PH08 SECOND SLICE)
+
+Date: 2026-12-21
+AI harness: Muse Code
+AI model: muse-ember-1.1
+Commits: the commits adding this record
+Continues: W81
+
+SLICE HEADER (docs/corpus-slice-brief.md)
+
+- Goal: a reader who builds or debugs Tamlinux can say what
+  Ta's seven layers are and where each runs, which thirteen
+  Wayland globals a tam-atom client binds and at what
+  versions, how a widget tree is laid out and drawn only
+  where damaged, and can build and run one complete small
+  app by following the page.
+- Plan item: plans/P10-tamlinux-builder-core.md,
+  "Ta (tam-atom) toolkit" (PH08 second item, in P10
+  order after W81 tam-pane architecture). PH07
+  non-author reviews (W75, W76, W77, W79, W80), Fred
+  acceptance of W75-W81 and the P09 real-install
+  walkthrough are still pending and do not block it
+  (W81 precedent). P10's remaining items (tam-last,
+  Lua surface, plugin API, building/debugging) are
+  later slices, not this one.
+- Claim: tam-alot scopes knowledge/tamlinux/
+  development/tam-atom.html, knowledge/tamlinux/
+  development/index.html, knowledge/glossary/t/
+  tam-atom.html, knowledge/volume0-pages.tsv,
+  VERSION, knowledge/version, ROADMAP.md, plans/
+  P10-tamlinux-builder-core.md, work/W82-ta-toolkit,
+  work/WHATNOW; tam-bud scopes knowledge/version and
+  ROADMAP.md for the shared version bump. New
+  cross-volume links (two neutral-keep rows in
+  tam-alot volume0-pages.tsv): tam-atom.html ->
+  tamlinux/troubleshooting.html, and the
+  breadcrumb tamlinux/index.html -> tam-atom.html
+  (the second caught by the first make check run,
+  as in W81). No Volume 0 page is
+  edited, so tam-bud needs no volume1-pages.tsv row.
+- Owning volumes: tamlinux/development/tam-atom.html
+  is new in Volume 1 (tam-alot), beside tam-pane.html
+  in the same folder; checked before creating: no
+  tam-atom architecture page in either volume (the
+  glossary stub only, now deepened by a Learn more
+  link). P10's open point (component pages in the
+  Guide vs each component repo) stays open; the
+  Guide page follows the tam.html/tam-pane.html
+  precedent and Fred can redirect it.
+- Pages: tam-alot knowledge/tamlinux/development/
+  tam-atom.html (new ladder); hub row in tamlinux/
+  development/index.html; Learn more link in
+  glossary/t/tam-atom.html.
+- Templates: docs/templates/ladder.html shape,
+  matching tam-pane.html in the same folder. Declared
+  levels: novice, learner, expert.
+- Sources: tam-atom at 2fa2412 (VERSION 0.6.4):
+  include/atom/ui.h (15 constructors, 7 signals,
+  64 KiB entry cap), loop.h (tam_loop wrapper, no
+  src/loop), theme.h (512 entries, 64-char key/
+  value), font.h and src/font/font.c (five roles,
+  ATOM_FONT_* overrides), src/wl/window.c on_global
+  (13 globals with version caps), src/wl/conn.c
+  (XDG_RUNTIME_DIR / wayland-0 default, error
+  strings), src/theme/{theme,tamarack}.c, arch/
+  layers.md, arch/api.md, arch/rendering.md,
+  playpen/atom-demo.c as the complete example.
+  Measured below, not just read.
+- Links: root-relative, no leading slash, no ../,
+  no fragment to another page.
+- Terms: no new glossary page; widget, toolkit,
+  theme, compositor, Wayland, font and tam-pane
+  link existing entries. "Logical pixel" is defined
+  in the page's New words list.
+- Version: minor step 0.180.0 -> 0.181.0 (new page),
+  set by hand in both repositories in the same
+  change. Re-read at claim and commit time: both
+  heads at 0.180.0, no W82 taken, page name unused.
+
+INVENTORY AND REJECTIONS
+
+Kept: layer reference table (loop as libtam wrapper,
+draw/font/theme/keys/wl/ui with headers); bound
+globals with version caps from on_global (compositor
+>=4 cap 6, seat cap 8, xdg_wm_base cap 3, layer
+shell cap 4, output cap 4, data device cap 3, the
+rest v1); constructor/signal counts from ui.h;
+startup/loop, connection, layout, drawing, text and
+input mechanisms; failure catalog keyed to the
+refusals the code prints.
+
+Rejected/corrected during authoring: the README and
+ui.h Hello snippets do not check atom_win_add for
+NULL; with an unreachable display the unchecked form
+runs on regardless (verified: it blocks in atom_run).
+The page teaches the checked shape from arch/api.md
+instead, which was compiled and run as printed.
+arch/layers.md still tabulates 0.1.0 line counts
+including a loop layer that no longer exists as
+source; the page recomputes counts at 2fa2412 and
+names the disagreement as an open problem (code
+wins). The installed toolkit on this host is 0.6.3,
+one patch behind the cited source; the page says so
+and claims no 0.6.4-only API in its example.
+
+AUTHOR CHECKS
+
+- [x] Reference tables (expert): seven layers with
+  headers; thirteen bound globals with version caps.
+- [x] Mechanism: poll loop over tam_loop, lazy
+  connection, measure-then-allocate layout, damage-
+  only drawing, own TrueType text, compiled-in key
+  layouts.
+- [x] Quantities: 12,267 implementation lines by
+  layer (ui 6,375; wl 3,069; font 1,539; keys 488;
+  draw 460; theme 336), 1,721 header lines, 15
+  constructors, 7 signals, 13 globals, theme cap
+  512, entry cap 64 KiB; PPM sizes self-check
+  (650x610 -> 1,189,515 bytes; 813x763 at scale 150
+  -> 1,860,972 bytes, both measured files).
+- [x] Trade-offs: native stack over GTK/Qt/EFL;
+  parent-owned tree over scene graphs; measure-
+  then-allocate over absolute positioning; software
+  rendering over a GPU path.
+- [x] Failure catalog: XDG_RUNTIME_DIR unset,
+  cannot-connect, missing layer-shell global,
+  fractional-scale fallback, deleted-widget
+  lifetime, entry setter -1.
+- [x] Check yourself: learner quiz (2), expert
+  quiz (2), folded answers with one line of
+  reasoning.
+- [x] Close: owning sources at 2fa2412 cited in
+  place plus the Wayland protocol bibliography
+  entry; open problems are the roadmap-planned
+  0.5.x/0.6.x/0.7.x toolkit work and the stale
+  arch/layers.md counts.
+- [x] Every command run as printed 2026-12-21 on
+  bosgame-tamlinux: the learner program compiled
+  with the exact printed cc line against installed
+  tam-atom 0.6.3 (no warnings needed, no 0.6.4 API),
+  run with XDG_RUNTIME_DIR unset prints "app:
+  XDG_RUNTIME_DIR is not set" and exits 1; tam-atom
+  built at 2fa2412, atom-demo --version prints
+  0.6.4, --screenshot writes the measured PPMs
+  above, readelf -d lists only libm/libc NEEDED.
+  Learner sandbox output is labelled Sample fixed
+  teaching data.
+- [x] Northstar: title/keywords carry the words a
+  builder searches (tam-atom, Ta, widget, layer
+  shell, atom-demo, pkg-config); measured claims
+  dated with host and version; planned roadmap
+  work marked planned; generic Wayland background
+  linked, not restated.
+
+CHECKED AGAINST
+
+  tam-atom 2fa2412: include/atom/{ui,loop,theme,
+  font,draw,keys,wl,proto,wire,shm,ttf,raster,
+  evdev,atom}.h, src/wl/{window,conn}.c,
+  src/theme/{theme,tamarack}.c, src/font/font.c,
+  src/ui/, playpen/atom-demo.c, arch/{layers,api,
+  rendering}.md, README; built tree readings
+  2026-12-21 on bosgame-tamlinux (atom-demo
+  --version/--screenshot at two scales, readelf -d,
+  ldd); compiled learner program readings; linked
+  pages (tam-pane, plugins, troubleshooting,
+  wayland, c-fluency) at corpus 0.180.0. No live
+  window was opened from inside the sandbox; the
+  GUI run blocked in atom_run as expected and was
+  terminated, which is how the unchecked-NULL
+  defect above was found.
+
+REVIEWER BLOCK
+
+- Reviewer: pending -- a fresh non-author session
+  fills this block (rerun every printed command,
+  recount constructors/globals/line counts at
+  2fa2412, expert-missing pass over what a toolkit
+  builder needs).
+
+DONE WHEN
+
+- [x] make lint passes (page-scoped while writing;
+  full run in make check).
+- [x] make corpus-check passes in tam-alot with
+  both volumes assembled (2288 pages, 3 parsed)
+  and in tam-bud with TAM_ALOT_SRC (manifests
+  pass); make check passes in tam-alot (manifests,
+  check-repo, unit tests, full lint). The first
+  make check run caught the undeclared
+  tamlinux/index.html breadcrumb link; its
+  neutral-keep row was added and the rerun is clean.
+- [x] Version files and ROADMAP lines agree in both
+  repositories (0.181.0).
+- [x] This record written and WHATNOW revised.
+- [x] Commits carry only claimed paths, on dev, with
+  Co-authored-by / AI-Tool / AI-Model trailers. No
+  stage word, tag, or push to test or main is part
+  of a slice.

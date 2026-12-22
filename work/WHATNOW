@@ -3,7 +3,7 @@ WHATNOW
 What tam-alot is doing and what comes next. Read this first;
 revise it at the end of every session (work/README-work).
 
-Updated: 2026-12-21, with W81
+Updated: 2026-12-21, with W82
 
 STATE
 
@@ -468,6 +468,29 @@ STATE
   remaining items are Ta, tam-last, the Lua
   surface, the plugin API, and building/debugging.
 
+  W82 (0.181.0) took PH08's second slice (P10,
+  Ta toolkit): new Volume 1
+  tamlinux/development/tam-atom.html ladder
+  covering the seven layers in one static archive
+  (loop now a header over libtam's tam_loop), the
+  thirteen bound Wayland globals with version
+  caps from on_global, parent-owned widgets,
+  measure-then-allocate layout, damage-only
+  drawing, own TrueType text without FreeType or
+  fontconfig, and the Tamarack theme as INI data;
+  quantities recomputed at tam-atom 2fa2412
+  (0.6.4) and measured (atom-demo PPM sizes,
+  libm/libc-only binary). The learner example is
+  the checked-NULL shape from arch/api.md,
+  compiled and run as printed; the unchecked
+  README/ui.h snippet blocks in atom_run when the
+  display is unreachable, recorded in W82.
+  arch/layers.md's 0.1.0 counts are stale and the
+  page names that disagreement. Awaiting
+  non-author review and Fred acceptance; PH08's
+  remaining items are tam-last, the Lua surface,
+  the plugin API, and building/debugging.
+
 NEXT
 
   1. PH07 (P09) is fully authored (W73-W80); what
@@ -483,10 +506,11 @@ NEXT
      acceptance walkthrough on a real install.
      Next phase in P07 order is PH08 (P10,
      Tamlinux builder core); its first slice
-     (tam-pane architecture, W81, 0.180.0) is
+     (tam-pane architecture, W81, 0.180.0) and
+     second slice (Ta toolkit, W82, 0.181.0) are
      authored and awaiting non-author review and
      Fred acceptance. Its remaining items, in
-     P10 order: Ta, tam-last, the Lua surface,
+     P10 order: tam-last, the Lua surface,
      the plugin API, building and debugging
      Tamlinux.
   2. P24's two open points are deferred by Fred to when

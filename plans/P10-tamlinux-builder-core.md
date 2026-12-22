@@ -1,6 +1,6 @@
 # P10 · PH08 Tamlinux builder core
 
-**Status:** In progress. tam-pane architecture authored at corpus `0.180.0` (W81), awaiting non-author review and Fred acceptance. Remaining items: Ta (tam-atom), tam-last, the Lua scripting surface, the plugin API, and building and debugging Tamlinux.
+**Status:** In progress. tam-pane architecture authored at corpus `0.180.0` (W81) and Ta toolkit authored at corpus `0.181.0` (W82), both awaiting non-author review and Fred acceptance. Remaining items: tam-last, the Lua scripting surface, the plugin API, and building and debugging Tamlinux.
 
 ## Goal
 
@@ -22,6 +22,14 @@ named commit:
   classified but no advertisement was found in `src/wire/`).
 - **Ta (tam-atom) toolkit.** Widget model, layout, rendering, text,
   accessibility hooks, and one complete example application.
+  **Authored at 0.181.0 (W82):** new Volume 1 `tamlinux/development/tam-atom.html`
+  ladder sourced from tam-atom at `2fa2412` (0.6.4) — the seven layers
+  in one static archive, thirteen bound Wayland globals with version
+  caps, parent-owned widgets, measure-then-allocate layout, damage-only
+  drawing, own TrueType text, recomputed quantities with measured PPM
+  sizes, failure catalog, trade-offs, folded answers, and the learner
+  example compiled and run as printed; accessibility hooks remain in
+  the toolkit's planned 0.7.x work and are named as such on the page.
 - **tam-last terminal.** Architecture, keys, configuration, control
   surface. This creates the topic (no page names it today).
 - **Lua scripting surface.** Lua 5.5 written to run unchanged on 5.4
