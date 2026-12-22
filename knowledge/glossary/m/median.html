@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html><head>
+<title>Median</title>
+<meta name="topic" content="glossary-median">
+<meta name="summary" content="Median: the middle value of a sorted set; half the values lie at or below it">
+<meta name="keywords" content="glossary-median, median, middle value, sorted, timing, typical value">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="glossary">
+<meta name="parent" content="glossary/m/index.html">
+<meta name="kind" content="glossary">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A–Z</a> / <a href="glossary/m/index.html">Terms beginning with M</a> / Median</p></nav>
+
+<p>The median is the middle value of a sorted set of numbers. Half the values are at or below it and half are at or above it.</p>
+<section data-level="novice"><p>Line the numbers up from smallest to largest and pick the one in the middle. With an even count there are two middle numbers, so the median is their average. A few wild values at the ends barely move it, which is why the median describes a typical case well.</p></section>
+<section data-level="learner"><p>For the thirty timings on the <a href="research/describing-data.html">describing-data page</a>, the sorted values place 20.777 ms and 20.784 ms in the middle, so the median is 20.781 ms. The mean of the same set is higher, 20.923 ms, because five slow trials pull it up. When the median and the mean disagree, the shape of the set is skewed and the disagreement is worth reporting beside both numbers.</p></section>
+<section data-level="expert"><p>The median is a robust statistic: up to half the observations can be replaced by arbitrary values without dragging it to arbitrary places, unlike the mean, which one extreme value can move without bound. Its own sampling variability under repeated measurement is not sd / sqrt(n) — that formula prices the mean — so attach launch-to-launch spread, not a within-run standard error, when quoting a median from correlated trials.</p></section>
+<h2>Learn more</h2><ul><li><a href="research/describing-data.html">Describing a set of timings</a></li><li><a href="research/uncertainty.html">Uncertainty: how sure is that number?</a></li></ul>
+
+<h2>Sources and further reading</h2>
+<p>See the <a href="bibliography/index.html">bibliography</a> for external sources and background reading.</p>
+</body></html>

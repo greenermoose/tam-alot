@@ -1,0 +1,197 @@
+W96 CS03 MEASUREMENT AND STATISTICS
+
+Date: 2026-12-22
+AI harness: Muse Code
+AI model: muse-ember-1.1
+Commits: the commit adding this record
+Continues: W95
+
+GUIDANCE
+
+  Fred: "Do the next work slice to improve the knowledge corpus in
+  tam-alot." Then, on the plan for that slice: "go"
+
+SLICE HEADER (corpus-slice-brief)
+
+  Goal: the reader can time something, state the result with its
+  uncertainty, and say whether two results really differ.
+  Plan item: plans/P12-research-method.md, CS03 Measurement and
+  statistics (PH10).
+  Claim: tam-alot only -- knowledge/research/measurement.html,
+    knowledge/research/describing-data.html,
+    knowledge/research/uncertainty.html,
+    knowledge/research/practice.html,
+    knowledge/paths/research-practice.html,
+    knowledge/glossary/m/median.html,
+    knowledge/glossary/o/outlier.html,
+    knowledge/glossary/s/standard-deviation.html,
+    knowledge/glossary/s/standard-error.html,
+    knowledge/glossary/c/confidence-interval.html,
+    knowledge/bibliography/nist-e-handbook.html,
+    knowledge/bibliography/jcgm-100.html,
+    knowledge/volume0-pages.tsv, VERSION, knowledge/version,
+    ROADMAP.md, plans/P12-research-method.md, work/WHATNOW,
+    work/W96-measurement-statistics.
+  Owning volume: tam-alot (Volume 1) for every new page; verified
+    no measurement/describing-data/uncertainty teaching path and
+    no research/ page beyond practice.html in either volume.
+    The new pages' parent is tamlinux/index.html (Volume 0), as
+    research/practice.html's is, hence the manifest rows.
+  Pages:
+    knowledge/research/measurement.html (ladder)
+    knowledge/research/describing-data.html (ladder)
+    knowledge/research/uncertainty.html (ladder)
+    five glossary entries (single, levels novice/learner/expert)
+    knowledge/bibliography/nist-e-handbook.html (single, expert)
+    knowledge/bibliography/jcgm-100.html (single, expert)
+  Acceptance items (P12 CS03 done-when): the script runs as
+    printed under stock Lua 5.5; every statistic recomputed by
+    the reviewer; the research path includes the pages; lint
+    and corpus-check pass; reviewer block filled.
+  Templates: ladder.html for the three teaching pages (copying
+    research/practice.html anatomy); single.html shapes for
+    glossary and bibliography entries, following
+    glossary/b/backup.html and bibliography/git.html. Levels
+    novice, learner, expert on teaching pages and glossary
+    entries; expert on bibliography entries.
+  Sources: NIST/SEMATECH e-Handbook ch. 2, sections 2.5.2.1
+    (uncertainty steps), 2.5.7 (standard and expanded
+    uncertainty, k=2 approx. 95% for large df) and 2.4.6 (gauge
+    study before/after), read at itl.nist.gov 2026-12-22;
+    JCGM 100:2008 (GUM) landing page at bipm.org, DOI
+    10.59161/JCGM100-2008E, read 2026-12-22. Tamlinux claims:
+    none beyond Lua 5.5 as installed and tam-work/corpus
+    conventions already documented; the processor line was
+    measured, not sourced.
+  Links: root-relative, no fragments. Cross-volume: the three
+    pages link tamlinux/index.html as parent, declared with
+    neutral-keep rows in knowledge/volume0-pages.tsv.
+  Terms: existing glossary linked (measurement, unit via
+    measurement page context); new glossary entries only for
+    median, outlier, standard deviation, standard error and
+    confidence interval, the terms the three pages use
+    repeatedly. Mean, bias, noise, warm-up, measurand,
+    resolution (timer sense, not the display glossary page),
+    spread and significance are defined in place on first use.
+    No term was added to tam-bud's first-mention lists.
+  Version: minor step for new pages; provisional 0.188.0
+    (higher of tam-alot 0.187.0 and tam-bud 0.185.4), re-read
+    and still free just before committing.
+  Skills: software.novice/learner/expert (existing registry
+    ids, as research/practice.html uses); no new skill id.
+  Exercise data: one measured run of 30 timings on
+    bosgame-tamlinux, Lua 5.5.1, 2026-12-22 (median 20.781 ms,
+    mean 20.923 ms, sd 0.415 ms, se 0.076 ms) printed in full
+    sorted on describing-data so every figure recomputes from
+    the page; six further whole launches (medians 20.716 to
+    21.118 ms, se 0.040 to 0.081 ms) printed on uncertainty.
+
+AUTHOR CHECKS
+
+  - [x] Expert sections carry reference tables, mechanism with
+    workstation grounding and read-only checks (lua -v,
+    /proc/cpuinfo, sort/head/tail, grep pipelines), quantities
+    predicted then measured with host/version/date, trade-offs,
+    failure catalogs, advanced usage, folded check-yourself
+    questions, sources at least two primary per teaching page
+    cited where claims are made.
+  - [x] Printed Lua script extracted verbatim from
+    measurement.html and run: sink 59971.362 identical every
+    run; summary shape as printed. Expert grep commands run
+    as printed.
+  - [x] Every statistic recomputed by the author from the
+    printed sorted list in Lua (sum 627.687, mean 20.923,
+    median 20.7805 -> 20.781, sd 0.415, se 0.076, range
+    1.615, histogram bins 11/14/1/1/1/0/1/1).
+  - [x] Sandbox sample outputs labelled sample; sandbox files
+    hold the measured values verbatim so sort/head/tail
+    claims match the file contents.
+  - [x] make lint, make corpus-check (2313 pages rendered,
+    checks passed) and make check (incl. manifests) pass,
+    pre-review; re-run after review corrections and after the
+    version bump.
+  - [x] No bibliography/index.html rows added (corpus-traps
+    precedent: new entries need none).
+
+DONE
+
+  - CS03 (plans/P12-research-method.md) at corpus 0.188.0:
+    three new Volume 1 research ladders, five glossary
+    entries, two bibliography entries, a back-link paragraph
+    on research/practice.html, the three pages woven into
+    stages 1-3 of paths/research-practice.html, and three
+    neutral-keep manifest rows for the tamlinux/index.html
+    parent link.
+  - Exercise re-run fresh before writing: six whole launches
+    of the final script (medians 20.731, 21.118, 20.716,
+    20.783, 20.781, 20.747 ms) plus the capture run printed
+    on describing-data; one launch median sat 0.335 ms above
+    its neighbour against se values of 0.040-0.081 ms, the
+    non-independence lesson the uncertainty page teaches.
+  - Checked against: Lua 5.5.1 (lua and lua5.5, this host);
+    /proc/cpuinfo model name; sort -n, head, tail, grep as
+    printed; NIST e-Handbook sections 2.5.2.1, 2.5.7, 2.4.6;
+    BIPM JCGM100-2008E page; tam-bud skills registry
+    (software.* ids) and first-mention term lists; both
+    volumes searched for clashing paths and glossary titles.
+
+FAILED
+
+  - First author recomputation caught three errors in the
+    author's own draft, fixed before review: the stated sum
+    of the printed (rounded) timings was 627.683 from the
+    unrounded capture, not the 627.687 the printed list
+    sums to; the mean-median gap was called "about a fifth"
+    of the range (it is 0.142 of 1.615 ms, under a tenth);
+    and a text-sort example had its order backwards.
+  - Median quoted as 20.781 ms is the half-up rounding of
+    20.7805 ms from the printed rounded values; Lua's %.3f
+    on the rounded list prints 20.780. The pages give the
+    two middle values so a reader can see the rounding.
+  - Reviewer corrections (see REVIEWER BLOCK): histogram
+    bins 11/14 not 12/13; median priced with the mean's se
+    in the launch comparison; run-order claims initially
+    unevidenced on the page; CI bound 21.08 rested on
+    rounded inputs without saying so.
+
+REVIEWER BLOCK
+
+  - Reviewer: Muse Code session (muse-ember-1.1), fresh
+    context, not the author; 2026-12-22, bosgame-tamlinux.
+    Read-only; all runs in mktemp scratch.
+  - Verdict: pass with corrections. Verified: printed script
+    extracted verbatim and run 3x (sink identical, fields as
+    printed); both expert grep commands work as printed;
+    lua -v and cpuinfo lines match exactly; every headline
+    statistic recomputed from the printed list in Lua;
+    sandbox sort outputs match file contents; all 8 cite
+    refs match bibliography ids; NIST section claims traced
+    verbatim; corpus link/level/summary rules clean.
+  - Corrections applied at 0.188.0: histogram first two bins
+    corrected to 11 and 14 (20.750 belongs to the second bin
+    under the half-open label; the author's capture script
+    had binned it by float error); launch comparisons now
+    lead with launch means (range 0.506 ms against se for
+    the mean) and note the median's own se runs about a
+    quarter larger again, still far below the 0.335 ms gap,
+    instead of pricing medians with the mean's se; the
+    unsorted run-order timings are now printed on
+    describing-data so the late-episode claims are checkable
+    (five slow trials at positions 19, 24, 25, 29, 30);
+    median and confidence-interval bounds carry their
+    rounding basis (20.7805 -> 20.781 ms; bounds from rounded
+    figures stated explicitly); the uncertainty manifest row
+    lost an extra trailing tab; median is glossary-linked at
+    first mention on measurement and uncertainty;
+    standard-deviation and breakdown-point wordings aligned
+    with the glossary entries.
+  - Slice done when this review passes with corrections
+    applied (P07 rule 9); Fred reads one page per phase.
+
+HANDOFF
+
+  - Next: CS04, debugging with gdb and a core dump (P16),
+    then CS05-CS06 with one P11 pilot cluster between each
+    two (P07). CS03 is marked done in P12; the scheduled
+    read-only audit (last 2026-12-02) remains due and is not
+    a CS slice.

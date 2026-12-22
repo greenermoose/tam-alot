@@ -1,6 +1,7 @@
 # P12 · PH10 Research method, statistics and measurement
 
-**Status:** Ready to start; slices below (corpus `0.169.7`). Builds on W50's
+**Status:** In progress: CS03 done at corpus `0.188.0` (W96); further
+slices follow the P07 order. Builds on W50's
 `research/practice.html` and the Research practice path.
 
 ## Goal
@@ -31,7 +32,7 @@ Ready to run; the shared rules are in P07, "Ready slices".
 
 ### CS03 — Measurement and statistics
 
-- **Status:** todo
+- **Status:** done 2026-12-22, 0.188.0 (W96)
 - **Who:** agent
 - **Needs:** nothing
 - **Reader can then:** time something, state the result with its

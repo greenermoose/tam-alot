@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html><head>
+<title>Describing a set of timings</title>
+<meta name="kind" content="tutorial">
+<meta name="skills" content="software.novice, software.learner, software.expert">
+<meta name="topic" content="research-describing-data">
+<meta name="summary" content="Turn repeated timings into a median, a mean, a spread and a text shape, and see what each summary hides">
+<meta name="keywords" content="statistics, median, mean, average, spread, outlier, distribution, histogram, text plot, range">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="tamlinux">
+<meta name="parent" content="tamlinux/index.html">
+<meta name="prereqs" content="research-measurement">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="tamlinux/index.html">Tamlinux</a> / Describing a set of timings</p></nav>
+
+<p>Thirty timings are evidence you can look at all at once. This page turns a set of repeated measurements into a few honest summaries &mdash; a middle value, an average, a spread, and a drawn shape &mdash; and shows what each summary leaves out.</p>
+
+<section data-level="novice">
+<h2>The middle, the average, and the odd one out</h2>
+<p>When a computer does the same job many times, the times are never identical. Two summaries describe the centre. The <a href="glossary/m/median.html">median</a> is the middle value once the times are sorted: half are faster, half slower. The mean (the average) adds every time and divides by how many there were.</p>
+<h3>Why it matters</h3>
+<p>Picking the wrong summary can make a machine look faster or slower than it is. One very slow trial drags the mean upward but barely moves the median. Knowing which number you are quoting is the difference between evidence and advertising.</p>
+<h3>How to think about it</h3>
+<p>Imagine nine friends' ages and one friend's grandfather in the same room. The median age is still a friend's age. The mean age jumps toward the grandfather. Neither number lies; they answer different questions, and the odd one out &mdash; the <a href="glossary/o/outlier.html">outlier</a> &mdash; is exactly what they disagree about.</p>
+<h3>New words</h3>
+<dl>
+<dt><a href="glossary/m/median.html">Median</a></dt><dd>The middle value of a sorted set. With an even count, it is the average of the two middle values.</dd>
+<dt>Mean</dt><dd>The average: add all the values and divide by how many there were. The script on the measurement page prints it as mean.</dd>
+<dt><a href="glossary/o/outlier.html">Outlier</a></dt><dd>A value far from the rest of the set. An outlier is a fact to explain, not automatically a mistake to delete.</dd>
+<dt>Spread</dt><dd>How far apart the values lie. The simplest spread is the range: the largest value minus the smallest.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Sort the timings and draw them</h2>
+<p><strong>Goal:</strong> you will be able to sort a set of timings, compute its median, mean, and range, and draw a text histogram that shows the shape the summaries hide.</p>
+<h3>Background knowledge</h3>
+<ul>
+<li><a href="research/measurement.html">Measuring something on your workstation</a></li>
+<li><a href="research/practice.html">Research practice</a></li>
+</ul>
+<h3>Worked example</h3>
+<p>The sandbox file holds thirty timings measured on bosgame-tamlinux with Lua 5.5.1 on 2026-12-22, from one run of the timing script on the measurement page. They are a measured sample set, printed here so every figure on this page can be recomputed from them.</p>
+<tam-sandbox
+  title="Worked example: sort thirty timings"
+  prompt="alex@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="plain"
+  goal="Sort the timings and find the middle">
+  <tam-fs>
+<dir name="/home/alex">
+  <file name="timings.txt" size="210">measured sample (bosgame-tamlinux, 2026-12-22)
+20.663
+20.690
+20.696
+20.710
+20.725
+20.727
+20.734
+20.737
+20.738
+20.740
+20.749
+20.750
+20.753
+20.759
+20.777
+20.784
+20.794
+20.802
+20.802
+20.811
+20.812
+20.827
+20.828
+20.841
+20.870
+21.003
+21.361
+21.736
+22.190
+22.278</file>
+</dir>
+  </tam-fs>
+  <tam-cmd match="sort -n timings.txt | head -n 3" hint="The three fastest timings come first.">
+    <out>20.663
+20.690
+20.696</out>
+  </tam-cmd>
+  <tam-cmd match="sort -n timings.txt | tail -n 3" goal="true" hint="The slowest trials form a tail.">
+    <out>21.736
+22.190
+22.278</out>
+  </tam-cmd>
+  <tam-init>Try: sort -n timings.txt | head -n 3</tam-init>
+  <tam-hint after="1">Sorting changes nothing about the trials. It only puts them in an order where the middle can be found.</tam-hint>
+  <tam-hint after="2">Count fifteen values from each end. The 15th and 16th values, 20.777 and 20.784, average to the median 20.781 ms.</tam-hint>
+  <tam-fallback>Try sort -n timings.txt | head -n 3, then sort -n timings.txt | tail -n 3 (or type help).</tam-fallback>
+</tam-sandbox>
+<h3>What just happened</h3>
+<table>
+<tr><th>Summary</th><th>Value for these thirty timings</th><th>How it comes out</th></tr>
+<tr><td>n</td><td>30</td><td>Count the values.</td></tr>
+<tr><td>Minimum</td><td>20.663 ms</td><td>The first value once sorted.</td></tr>
+<tr><td>Median</td><td>20.781 ms</td><td>Average of the 15th and 16th sorted values: (20.777 + 20.784) / 2 = 20.7805 ms from the rounded list, rounding to 20.781 ms; the script computed it from unrounded trials before printing.</td></tr>
+<tr><td>Mean</td><td>20.923 ms</td><td>Add all thirty values (627.687 ms) and divide by 30.</td></tr>
+<tr><td>Maximum</td><td>22.278 ms</td><td>The last value once sorted.</td></tr>
+<tr><td>Range</td><td>1.615 ms</td><td>22.278 minus 20.663.</td></tr>
+</table>
+<p>Twenty-five of the thirty values lie at or below 20.870 ms. Five values &mdash; 21.003, 21.361, 21.736, 22.190, and 22.278 ms &mdash; form a right-hand tail. That tail is why the mean (20.923 ms) sits above the median (20.781 ms): the mean feels every slow trial, the median mostly ignores how slow they were.</p>
+<p>A text histogram draws the same shape. Each row covers a quarter-millisecond bin and has one star per timing in that bin:</p>
+<pre>[20.50, 20.75) *********** 11
+[20.75, 21.00) ************** 14
+[21.00, 21.25) * 1
+[21.25, 21.50) * 1
+[21.50, 21.75) * 1
+[21.75, 22.00)  0
+[22.00, 22.25) * 1
+[22.25, 22.50) * 1</pre>
+<p>Read the shape, not just the stars: a tight block, then a thinning tail to the right. Timing data usually looks like this, because a trial can be delayed almost without limit but cannot run faster than the work itself allows. The slow direction is open-ended; the fast direction has a floor.</p>
+<h3>Try it</h3>
+<p>Run the timing script from the measurement page three times. Before looking, predict: if a slow tail appears in one run, will its mean or its median move further from the other runs?</p>
+<p>Then check: write each run's thirty trials in trial order before sorting &mdash; or simply watch whether the mean-minus-median gap changes between runs. A run with a tail shows a larger gap. You have just used the gap as a shape detector, which is more than either number alone tells you.</p>
+<h3>If it goes wrong</h3>
+<dl>
+<dt>You deleted the slow trials and the mean improved</dt><dd>Deleting values because they are slow manufactures the result you wanted. An outlier may be removed only for a stated reason tied to the trial (warm-up, a known interruption), never for its value alone &mdash; and the deletion must be reported beside the summary.</dd>
+<dt>Your histogram shows one tall bar and nothing else</dt><dd>The bins are probably too wide, or the values are not what you think (a plain text sort puts 10 before 9 &mdash; that is why the sandbox uses numeric sort). Change the bin width and sort numerically, then look again.</dd>
+<dt>Median and mean disagree and you do not know which to quote</dt><dd>Quote both, with n and the machine. They disagree because the shape is skewed; the disagreement itself is information the next page needs.</dd>
+</dl>
+<section class="quiz">
+<h3>Check yourself</h3>
+<p>Decide your answer before you reveal it.</p>
+<details class="q"><summary><i>One extra trial takes 30 ms. Which moves more, the mean or the median of these thirty timings?</i></summary><p>The mean. Adding 30 ms to a set totalling 627.687 ms lifts the mean by roughly 0.3 ms. The median only shifts one position in the sorted order, a few thousandths of a millisecond here. Slow outliers charge the mean and tip the median barely at all.</p></details>
+<details class="q"><summary><i>Why do timing histograms usually tail to the right instead of symmetrically?</i></summary><p>Interruption only adds time. A trial can be delayed by background work, frequency drops, or cache misses, but nothing makes the fixed work execute faster than its floor. Delays accumulate in one direction only.</p></details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>Summaries, and what each one costs you</h2>
+<h3>Reference</h3>
+<table>
+<tr><th>Statistic</th><th>Definition</th><th>Use it for</th><th>It hides</th></tr>
+<tr><td>Minimum</td><td>Smallest trial.</td><td>The floor: the fastest the work ran, closest to uninterrupted cost.</td><td>Everything else; one lucky trial sets it.</td></tr>
+<tr><td><a href="glossary/m/median.html">Median</a></td><td>Middle of the sorted values; average of the two middle values for even n.</td><td>A typical trial that slow tails cannot drag around.</td><td>How bad the tail is and how many trials were slow.</td></tr>
+<tr><td>Mean</td><td>Sum of the values divided by n.</td><td>Total cost accounting: mean times n is the total time actually spent.</td><td>Shape; five slow trials hide inside it.</td></tr>
+<tr><td>Maximum</td><td>Largest trial.</td><td>The worst single experience a user of this work could hit.</td><td>Whether the worst was one trial or half of them.</td></tr>
+<tr><td>Range</td><td>Maximum minus minimum.</td><td>A first, crude sense of spread (here 1.615 ms).</td><td>Where the mass sits; the range here mostly measures the tail.</td></tr>
+<tr><td><a href="glossary/s/standard-deviation.html">Standard deviation</a></td><td>Square root of the average squared distance from the mean, dividing by n minus 1 (the sample correction) rather than n.</td><td>The spread figure the uncertainty page builds on.</td><td>Asymmetry; on skewed data it mixes bulk width with tail length.</td></tr>
+</table>
+<h3>How it works</h3>
+<p>On this workstation the summaries are arithmetic over values the Lua script already holds: sorting thirty numbers is trivial beside timing them, and the same values can be inspected with the shell's numeric sort, as the sandbox shows. Nothing here needs special hardware. What does need care is the data's provenance: the script's summary sorts the trials, so the printed block alone forgets the order they ran in. Order is where warm-up and slow episodes live; keep the unsorted list when diagnosing, and sort only for the statistics.</p>
+<p>The full sorted set behind this page, measured on bosgame-tamlinux with Lua 5.5.1 on 2026-12-22, in milliseconds: 20.663, 20.690, 20.696, 20.710, 20.725, 20.727, 20.734, 20.737, 20.738, 20.740, 20.749, 20.750, 20.753, 20.759, 20.777, 20.784, 20.794, 20.802, 20.802, 20.811, 20.812, 20.827, 20.828, 20.841, 20.870, 21.003, 21.361, 21.736, 22.190, 22.278. Every figure on this page recomputes from that list, the median to its stated rounding (20.7805 ms, printed as 20.781 ms).</p>
+<p>The same thirty trials in run order, before sorting: 20.663, 20.753, 20.725, 20.827, 20.740, 20.696, 20.734, 20.738, 20.737, 20.811, 20.727, 20.750, 20.710, 20.784, 20.777, 20.828, 20.759, 20.841, 21.003, 20.802, 20.749, 20.802, 20.812, 22.190, 22.278, 20.870, 20.690, 20.794, 21.361, 21.736 ms. All five slow-tail trials ran at position 19 or later, four of them in the final seven trials, with fast trials in between. That is an episode pattern &mdash; conditions deteriorated late in the run and recovered between the slow trials &mdash; not a steady slowdown, and sorting alone would have hidden it.</p>
+<h3>Quantities</h3>
+<p>The bulk-tell: twenty-five values within 0.207 ms of each other (20.663 to 20.870 ms), then five values spread over the next 1.408 ms. The mean-median gap is 0.142 ms, less than a tenth of the whole range, produced entirely by those five values. Change the story by changing the statistic: minimum says the work costs about 20.66 ms; median says a typical trial costs 20.78 ms; mean says the average cost, tail included, is 20.92 ms. All three are true statements about different questions.</p>
+<h3>Trade-offs</h3>
+<ul>
+<li><strong>Median versus mean.</strong> The median is robust: up to half the trials can be replaced by arbitrary values without dragging it to arbitrary places (a 50 percent breakdown point). The mean is accountable: multiply it back by n and you recover the total time spent, tail included. Choose by the question &mdash; typical experience or total cost &mdash; and say which you chose.</li>
+<li><strong>Minimum versus median for "the" cost.</strong> The minimum estimates the uninterrupted cost and ignores real-world delay; the median estimates the usual cost including ordinary delay. Benchmarks quoted from minima flatter every machine equally, which is why they mislead.</li>
+<li><strong>Histogram bin width.</strong> Narrow bins show structure and noise; wide bins show the outline and hide both. Here a 0.25 ms bin separates bulk from tail; a 2 ms bin would merge them into one bar and the shape lesson would vanish.</li>
+<li><strong>Reporting the shape versus reporting summaries.</strong> Summaries travel well into other people's reports; the shape stays home. Report summaries, but keep the sorted list so a skeptic can redraw the shape.</li>
+</ul>
+<h3>Failure catalog</h3>
+<dl>
+<dt>Silent outlier deletion</dt><dd>Symptom: a clean-looking mean after slow trials were removed. Cause: values excluded for being inconvenient. Check: the reported n must match the trials run, and any exclusion needs a cause stated per trial.</dd>
+<dt>Text sort on numbers</dt><dd>Symptom: 20.10 lands after 20.9 and the median comes out wrong. Cause: lexicographic ordering. Check: numeric sort (<code>sort -n</code>), or sort inside the script.</dd>
+<dt>Average of averages</dt><dd>Symptom: combining two runs by averaging their means. Cause: the runs can hold different counts, and the average of averages weights a trial in the small run more. Check: pool the trials, then summarise once.</dd>
+<dt>Bin-width storytelling</dt><dd>Symptom: the same data shows one bar in one report and two humps in another. Cause: bin width and bin edges chosen, consciously or not, for the desired picture. Check: state the bin width beside the plot, as this page does.</dd>
+<dt>Small-n certainty</dt><dd>Symptom: a median from five trials quoted to three decimals. Cause: summaries look as solid at n=5 as at n=30. Check: n stands beside every summary; the uncertainty page shows what small n does to the error bars.</dd>
+</dl>
+<h3>Advanced usage</h3>
+<p>Inspect the ends of a timing file without the script, for reference:</p>
+<pre data-risk="read-only">
+$ sort -n timings.txt | head -n 3
+$ sort -n timings.txt | tail -n 3
+</pre>
+<p>The same file the sandbox sorts. Head reads the floor; tail reads the tail; the distance between them is the range the table reports.</p>
+<section class="quiz">
+<h3>Check yourself</h3>
+<p>Decide before revealing a model answer.</p>
+<details class="q open"><summary><i>Two versions of a change report the same median but different means. What most likely differs between them?</i></summary><p>The tail. The median says the typical trial is unchanged; the mean says the slow trials got slower (or more frequent). The right follow-up is to look at the largest trials of each and ask what delayed them, not to argue about which summary wins.</p></details>
+<details class="q open"><summary><i>Why is pooling trials before averaging correct while averaging two run means can be wrong?</i></summary><p>Pooling weights every trial equally, which matches the question "what did trials cost on average". Averaging run means weights every run equally, so trials in the smaller run count double. When runs have equal n the two coincide &mdash; one more reason to state n.</p></details>
+</section>
+<h3>Sources</h3>
+<ul>
+<li><cite data-ref="nist-e-handbook"><a href="bibliography/nist-e-handbook.html">NIST/SEMATECH e-Handbook</a></cite>: the measurement process characterization chapter &mdash; define the reported result and cover the sources of variation before summarising trials into it.</li>
+<li><cite data-ref="jcgm-100"><a href="bibliography/jcgm-100.html">JCGM 100:2008 (GUM)</a></cite>: evaluation of measurement data; the summaries here are the descriptive half of the practice its uncertainty half completes.</li>
+</ul>
+<h3>Improve it</h3>
+<p>Report a mismatch between this page and what describing your own timings shows, with the Lua version and the command you ran, in the <a href="https://github.com/greenermoose/tamlinux">public product repository (online)</a>. Leave out file contents.</p>
+</section>
+<h2>Where next</h2>
+<ul>
+<li><a href="research/uncertainty.html">Uncertainty: how sure is that number?</a> &mdash; attach an error figure to the median and mean, and compare two results.</li>
+<li><a href="research/measurement.html">Measuring something on your workstation</a> &mdash; back to how the trials themselves were taken.</li>
+<li><a href="algorithms/measuring-performance.html">Measuring algorithm performance</a> &mdash; the same caution, aimed at growth-rate claims.</li>
+</ul>
+<h2>Sources and further reading</h2>
+<p>See the <a href="bibliography/index.html">bibliography</a> for external sources and background reading.</p>
+</body></html>

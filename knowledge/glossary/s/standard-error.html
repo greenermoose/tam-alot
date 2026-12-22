@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html><head>
+<title>Standard Error</title>
+<meta name="topic" content="glossary-standard-error">
+<meta name="summary" content="Standard error: the expected wobble of an average under repeated measurement, sd divided by sqrt(n)">
+<meta name="keywords" content="glossary-standard-error, standard error, se, uncertainty, average, sqrt n">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="glossary">
+<meta name="parent" content="glossary/s/index.html">
+<meta name="kind" content="glossary">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A–Z</a> / <a href="glossary/s/index.html">Terms beginning with S</a> / Standard Error</p></nav>
+
+<p>The standard error sizes how much an average would be expected to move if the whole measurement were repeated. It is the standard deviation divided by the square root of n.</p>
+<section data-level="novice"><p>Single trials wobble a lot; averages wobble less, because fast and slow trials partly cancel. The standard error measures the wobble that remains in the average. Quadrupling the number of trials halves it.</p></section>
+<section data-level="learner"><p>The timing script prints it as se. For the describing-data sample, sd is 0.415 ms and n is 30, so se is 0.415 divided by sqrt(30), about 0.076 ms. About twice the se gives a rough 95 percent <a href="glossary/c/confidence-interval.html">confidence interval</a> for the mean. The formula assumes the trials vary independently — inside one launch of the script they share machine conditions, so whole launches can move by more than one launch's se suggests.</p></section>
+<section data-level="expert"><p>The standard error of the mean is a Type A standard uncertainty under the GUM: a standard deviation of the estimator over hypothetical repetitions. Correlation between trials invalidates the sqrt(n) pricing — shared conditions pass through the average undiminished — which is why launch-to-launch spread is the safer uncertainty statement when launches behave as episodes. The se of the median is a different quantity again and must not be read off the se of the mean.</p></section>
+<h2>Learn more</h2><ul><li><a href="research/uncertainty.html">Uncertainty: how sure is that number?</a></li><li><a href="research/measurement.html">Measuring something on your workstation</a></li></ul>
+
+<h2>Sources and further reading</h2>
+<p>See the <a href="bibliography/index.html">bibliography</a> for external sources and background reading.</p>
+</body></html>

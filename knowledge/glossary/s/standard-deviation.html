@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html><head>
+<title>Standard Deviation</title>
+<meta name="topic" content="glossary-standard-deviation">
+<meta name="summary" content="Standard deviation: the typical distance of single values from their mean, used to size spread">
+<meta name="keywords" content="glossary-standard-deviation, standard deviation, sd, spread, variance, timing">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="glossary">
+<meta name="parent" content="glossary/s/index.html">
+<meta name="kind" content="glossary">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A–Z</a> / <a href="glossary/s/index.html">Terms beginning with S</a> / Standard Deviation</p></nav>
+
+<p>The standard deviation is the typical distance of the values in a set from their mean. It sizes the spread of single values, in the same unit as the values themselves.</p>
+<section data-level="novice"><p>Find the average, measure how far each value sits from it, and combine those distances into one number. Bigger means the values are more spread out. The square of the standard deviation is called the variance.</p></section>
+<section data-level="learner"><p>The timing script prints it as sd. For the thirty timings on the <a href="research/describing-data.html">describing-data page</a>, sd is 0.415 ms around a mean of 20.923 ms. The script squares each distance from the mean, averages them dividing by n minus 1 (the sample form), and takes the square root to return to milliseconds. On skewed data the standard deviation mixes the width of the bulk with the length of the tail, so read it beside the shape, not instead of it.</p></section>
+<section data-level="expert"><p>Dividing by n minus 1 rather than n corrects the downward bias of a sample variance computed around the sample mean; the correction vanishes as n grows and matters at small n. The standard deviation is the input to the <a href="glossary/s/standard-error.html">standard error</a> of the mean and, in the GUM framework, a Type A estimate of a standard uncertainty component. It describes single observations; it is not by itself the uncertainty of the reported result.</p></section>
+<h2>Learn more</h2><ul><li><a href="research/describing-data.html">Describing a set of timings</a></li><li><a href="research/uncertainty.html">Uncertainty: how sure is that number?</a></li></ul>
+
+<h2>Sources and further reading</h2>
+<p>See the <a href="bibliography/index.html">bibliography</a> for external sources and background reading.</p>
+</body></html>

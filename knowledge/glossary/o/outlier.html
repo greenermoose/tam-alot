@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html><head>
+<title>Outlier</title>
+<meta name="topic" content="glossary-outlier">
+<meta name="summary" content="Outlier: a value far from the rest of a set, to be explained rather than silently deleted">
+<meta name="keywords" content="glossary-outlier, outlier, extreme value, slow trial, tail, timing">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="glossary">
+<meta name="parent" content="glossary/o/index.html">
+<meta name="kind" content="glossary">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A–Z</a> / <a href="glossary/o/index.html">Terms beginning with O</a> / Outlier</p></nav>
+
+<p>An outlier is a value far from the rest of its set. It is a fact to explain, not automatically a mistake to delete.</p>
+<section data-level="novice"><p>In thirty timings of the same job, twenty-five values may cluster tightly while a few run far slower. Those few are outliers. They pull the average up but leave the middle value almost untouched, so the gap between average and middle often announces them.</p></section>
+<section data-level="learner"><p>On the <a href="research/describing-data.html">describing-data page</a>, five timings from 21.003 ms to 22.278 ms sit above a bulk that ends at 20.870 ms. They arrived late in run order, which points at a slow episode on the machine rather than at the work being timed. Removing them would be justified only by a stated cause per trial — warm-up, a known interruption — never by their values alone, and any removal must be reported beside the summary.</p></section>
+<section data-level="expert"><p>Whether a value counts as an outlier depends on the model of the set: on the right-skewed distribution timing data normally has, slow values are expected tail members, not anomalies. Deleting them biases the mean and any standard error built on it. Prefer reporting robust summaries (median) beside the mean, keeping the full list, and treating a cluster of outliers in run order as evidence about conditions, not about the measurand.</p></section>
+<h2>Learn more</h2><ul><li><a href="research/describing-data.html">Describing a set of timings</a></li><li><a href="research/measurement.html">Measuring something on your workstation</a></li></ul>
+
+<h2>Sources and further reading</h2>
+<p>See the <a href="bibliography/index.html">bibliography</a> for external sources and background reading.</p>
+</body></html>

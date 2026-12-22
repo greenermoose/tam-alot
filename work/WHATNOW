@@ -3,33 +3,34 @@ WHATNOW
 What tam-alot is doing and what comes next. Read this first;
 revise it at the end of every session (work/README-work).
 
-Updated: 2026-12-22, with W95
+Updated: 2026-12-22, with W96
 
 STATE
 
-  Corpus 0.187.0 on dev. PH01-PH06 and PH08 are done. Every PH07
+  Corpus 0.188.0 on dev. PH01-PH06 and PH08 are done. Every PH07
   slice is accepted.
 
   On 2026-12-22 Fred put gaps first. CS01, backup and restore, is
-  done at 0.186.0 (W94), and CS02, Git, at 0.187.0 (W95): four
-  version-control pages and a Git manuals bibliography entry,
-  with the reflog rescue drill run as printed and a non-author
-  review pass with corrections. The corpus still has no teaching
-  page on statistics, debugging with gdb, Wi-Fi or building an
-  Arch package. The 50-page depth pilot is cut to 12 (P11).
+  done at 0.186.0 (W94), CS02, Git, at 0.187.0 (W95), and CS03,
+  measurement and statistics, at 0.188.0 (W96): three research
+  ladders timed with a Lua script run as printed, whose whole
+  launches disagree by more than one launch's standard error
+  because trials in a launch are not independent. The corpus
+  still has no teaching page on debugging with gdb, Wi-Fi or
+  building an Arch package. The 50-page depth pilot is cut to
+  12 (P11).
 
 NEXT
 
-  1. CS03, measurement and statistics:
-     plans/P12-research-method.md.
-  2. CS04, debugging with gdb and a core dump: P16.
+  1. CS04, debugging with gdb and a core dump: P16.
 
   Then CS05-CS06, with one P11 cluster between each two. The order
   and the rules are in plans/P07-expert-corpus-program.md, "Ready
   slices". One slice per session. A slice adds or changes what a
   reader can learn; planning alone is not a slice.
 
-  After CS03: the scheduled read-only audit (last 2026-12-02).
+  The scheduled read-only audit is still due (last 2026-12-02);
+  it is not a CS slice.
 
 WAITING FOR FRED
 

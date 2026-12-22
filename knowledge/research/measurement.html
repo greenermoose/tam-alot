@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html><head>
+<title>Measuring something on your workstation</title>
+<meta name="kind" content="tutorial">
+<meta name="skills" content="software.novice, software.learner, software.expert">
+<meta name="topic" content="research-measurement">
+<meta name="summary" content="Time a loop, name what limits the timer, and change one thing at a time so a measurement means what you claim">
+<meta name="keywords" content="measurement, timing, timer, os.clock, resolution, bias, noise, warm-up, repeatability, benchmark">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="tamlinux">
+<meta name="parent" content="tamlinux/index.html">
+<meta name="prereqs" content="research-practice">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="tamlinux/index.html">Tamlinux</a> / Measuring something on your workstation</p></nav>
+
+<p>A measurement answers one narrow question with a number you can defend: how long something took, under stated conditions, on this machine. This page shows how to time a small Lua loop honestly, so that later claims about speed rest on evidence instead of one lucky run.</p>
+
+<section data-level="novice">
+<h2>One question, answered with a number</h2>
+<p><a href="glossary/m/measurement.html">Measurement</a> is more than glancing at a clock. You decide exactly what you are timing, you time the same thing more than once, and you write down the conditions. A single trial can be a fluke. Repeated trials show which numbers to trust.</p>
+<h3>Why it matters</h3>
+<p>People act on timing claims every day: this option is faster, that machine is quicker, the new version fixed the wait. Without a careful measurement, those claims are guesses wearing a number as a disguise.</p>
+<h3>How to think about it</h3>
+<p>Think of timing a recipe with a kitchen stopwatch. You time the same steps, in the same kitchen, more than once. If the oven was still warming up the first time, the first trial runs slow for a reason that has nothing to do with the recipe. A computer has its own warm-up: caches fill, the processor raises its speed, and background work comes and goes.</p>
+<h3>New words</h3>
+<dl>
+<dt>Measurand</dt><dd>The exact thing you claim to measure. "The loop" is vague; "600,000 sine calculations in Lua, timed with the processor clock" is a measurand.</dd>
+<dt>Bias</dt><dd>A steady push in one direction. A timer that always starts late makes every result a little too small, every time.</dd>
+<dt>Noise</dt><dd>Random variation from trial to trial that no single cause explains.</dd>
+<dt>Warm-up</dt><dd>The early trials run under different conditions &mdash; cold caches, a processor at idle speed &mdash; until the machine settles.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Time one loop, thirty times</h2>
+<p><strong>Goal:</strong> you will be able to time a fixed piece of work repeatedly, name the timer and its limits, and change one thing at a time between trials.</p>
+<h3>Background knowledge</h3>
+<ul>
+<li><a href="research/practice.html">Research practice</a></li>
+<li><a href="glossary/m/measurement.html">Measurement (glossary)</a></li>
+</ul>
+<h3>Worked example</h3>
+<p>The sandbox runs a sample of the script on this page. Sample output is labelled sample; its shape and figures were checked with Lua 5.5.1 on bosgame-tamlinux on 2026-12-22, and your timings will differ.</p>
+<tam-sandbox
+  title="Worked example: time a loop thirty times"
+  prompt="alex@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="plain"
+  goal="Run the timing script and read its summary">
+  <tam-cmd match="lua time-loop.lua" goal="true" hint="One summary block: sink, n, minimum, median, mean, maximum, sd and se.">
+    <out>sample output (teaching example)
+sink    59971.362
+n       30
+minimum 20.663 ms
+median  20.781 ms
+mean    20.923 ms
+maximum 22.278 ms
+sd      0.415 ms
+se      0.076 ms</out>
+  </tam-cmd>
+  <tam-init>Try: lua time-loop.lua</tam-init>
+  <tam-hint after="1">The sink value is the same on every run. If it changes, the work timed has changed.</tam-hint>
+  <tam-hint after="2">The median sits below the mean. A few slow trials pull the mean up; the next page shows the shape behind that.</tam-hint>
+  <tam-fallback>Try lua time-loop.lua (or type help).</tam-fallback>
+</tam-sandbox>
+<h3>What just happened</h3>
+<ol>
+<li>The loop does the same fixed work 30 times: 600,000 sine calculations per trial. Only the timing changes.</li>
+<li><code>os.clock()</code> is the timer standard Lua provides. It reports processor time used by the process, in seconds, so the script multiplies by 1000 to print milliseconds.</li>
+<li>The printed <code>sink</code> proves the loop really ran: every trial adds the same values, so the total is the same on every run. If a future edit changed the work, the sink would change too.</li>
+<li>The script sorts the 30 timings and prints the smallest, the two middle values averaged as the <a href="glossary/m/median.html">median</a>, the mean, the largest, and two spread figures. The next two pages explain those figures.</li>
+</ol>
+<h3>Try it</h3>
+<p>Save this script as <code>time-loop.lua</code> in a scratch folder, then run it three times and compare the medians.</p>
+<pre data-risk="scratch">-- time-loop.lua: time one fixed loop 30 times and summarise
+local runs = {}
+local sink = 0.0
+for r = 1, 30 do
+  local t0 = os.clock()
+  for i = 1, 600000 do
+    sink = sink + math.sin(i * 0.001)
+  end
+  runs[r] = (os.clock() - t0) * 1000
+end
+table.sort(runs)
+local n = #runs
+local median = (runs[15] + runs[16]) / 2
+local sum = 0.0
+for _, v in ipairs(runs) do sum = sum + v end
+local mean = sum / n
+local sq = 0.0
+for _, v in ipairs(runs) do sq = sq + (v - mean) ^ 2 end
+local sd = math.sqrt(sq / (n - 1))
+local se = sd / math.sqrt(n)
+print("sink   ", string.format("%.3f", sink))
+print("n      ", n)
+print("minimum", string.format("%.3f ms", runs[1]))
+print("median ", string.format("%.3f ms", median))
+print("mean   ", string.format("%.3f ms", mean))
+print("maximum", string.format("%.3f ms", runs[n]))
+print("sd     ", string.format("%.3f ms", sd))
+print("se     ", string.format("%.3f ms", se))</pre>
+<pre class="session" data-risk="scratch">
+$ lua time-loop.lua
+$ lua time-loop.lua
+$ lua time-loop.lua
+</pre>
+<p>Predict first: the medians should be close, because the work is identical. If one run lands far from the others, the machine changed around the script &mdash; that whole-run shift is the subject of the <a href="research/uncertainty.html">uncertainty page</a>. Note also that the median line reads positions 15 and 16 because n is 30; change the repeat count and those positions must change too.</p>
+<h3>If it goes wrong</h3>
+<dl>
+<dt>Every trial reads near zero</dt><dd>The work is too small for the timer to resolve, so timer overhead dominates. Make the loop larger, as this script does, until one trial takes many milliseconds.</dd>
+<dt>The sink value differs between runs</dt><dd>The work itself changed: an edit altered the loop body or its bounds. A timing comparison across different work measures nothing.</dd>
+<dt>The first whole run is slower than the rest</dt><dd>Warm-up. Caches were cold and the processor was at idle speed. Either discard a stated number of warm-up trials or report that you kept them; do not silently delete the inconvenient ones.</dd>
+<dt>One trial in thirty is far slower</dt><dd>Something interrupted the work: another process, a frequency change, thermal limits. Keep the value and let the <a href="research/describing-data.html">describing-data page</a> show what it does to the summary.</dd>
+</dl>
+<aside class="tamlinux"><p>Tamlinux scripts in Lua use the processor timers the language provides, such as <code>os.clock()</code> here. There is no separate Tamlinux timing command to learn; the discipline is in the repetitions and the reporting, not in a special tool.</p></aside>
+<section class="quiz">
+<h3>Check yourself</h3>
+<p>Decide your answer before you reveal it.</p>
+<details class="q"><summary><i>You run the script twice. The medians differ by 0.9 ms and the sink is unchanged. What changed?</i></summary><p>The work did not change &mdash; the sink proves the loop ran the same calculations. The machine around the script changed: processor speed state, background load, or temperature. That is why a timing claim needs repeated whole runs, not one run of thirty trials.</p></details>
+<details class="q"><summary><i>A friend times a loop once, gets 19 ms, and reports "the loop takes 19 ms". What is missing?</i></summary><p>Everything that makes the number a measurement: how many trials, what timer, what machine, and how much the trials varied. One trial could be warm-up, luck, or an interruption you never saw.</p></details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>What a timing measurement is made of</h2>
+<h3>Reference</h3>
+<table>
+<tr><th>Item</th><th>Meaning</th><th>How you check it here</th></tr>
+<tr><td>Measurand</td><td>The quantity claimed: this loop, this timer, this machine, these conditions.</td><td>State it in one sentence beside every number.</td></tr>
+<tr><td>Resolution</td><td>The smallest time step the timer can report. Below it, readings quantise and overhead dominates.</td><td>Time an empty loop, then a loop many times larger; if the larger loop is not proportionally slower, the timer is the story.</td></tr>
+<tr><td>Bias</td><td>A steady error in one direction, such as starting the clock late or always timing a warm cache.</td><td>Swap the order of the two things compared, and repeat on a fresh process.</td></tr>
+<tr><td>Noise</td><td>Trial-to-trial variation with no single assignable cause.</td><td>Look at the shape of many trials; the describing-data page does this.</td></tr>
+<tr><td>Warm-up</td><td>Early trials under unsettled conditions: cold caches, idle frequency state, first-touch pages.</td><td>Print trials in order and watch the first values settle.</td></tr>
+</table>
+<p>The uncertainty steps in the <cite data-ref="nist-e-handbook"><a href="bibliography/nist-e-handbook.html">NIST/SEMATECH e-Handbook</a></cite> begin the same way: define the result to be reported first, then make sure the collected data cover the random sources &mdash; instrument imprecision, day-to-day variation, long-term variation &mdash; and the biases, such as differences among instruments and operators.</p>
+<h3>How it works</h3>
+<p>On this workstation the measurement runs through the Lua interpreter, the C library sine function it calls, and the processor that executes both. <code>os.clock()</code> reports processor time consumed by the process, read from the operating system's process-time clock; time the process spends waiting to run is not counted the way a wall clock counts it. The loop's cost is therefore mostly instruction execution: the sine calculations, the interpreter's dispatching, cache behaviour for the loop body, and the processor's current frequency, which rises and falls with load and temperature.</p>
+<p>Read-only checks that name the machine doing the work:</p>
+<pre data-risk="read-only">
+$ lua -v
+Lua 5.5.1  Copyright (C) 1994-2026 Lua.org, PUC-Rio
+$ grep -m1 'model name' /proc/cpuinfo
+model name	: AMD Ryzen 7 5700U with Radeon Graphics
+</pre>
+<p>The processor line was read on bosgame-tamlinux on 2026-12-22; yours will name your own processor. Knowing which machine timed the loop is part of the measurand, not decoration.</p>
+<h3>Quantities</h3>
+<p>Prediction first: 600,000 sine evaluations in an interpreter should take tens of milliseconds, not microseconds and not seconds. Measured on bosgame-tamlinux with Lua 5.5.1 on 2026-12-22, one run of thirty trials gave a median of 20.781 ms and a mean of 20.923 ms, a smallest trial of 20.663 ms and a largest of 22.278 ms. The gap between median and mean is the slow tail: five trials ran long while twenty-five clustered between 20.663 ms and 20.870 ms. The <a href="research/describing-data.html">describing-data page</a> prints all thirty values.</p>
+<h3>Trade-offs</h3>
+<ul>
+<li><strong>Many short trials versus fewer long trials.</strong> Short trials give more samples but each is closer to timer resolution; long trials average over interruptions inside the trial and hide them.</li>
+<li><strong>Processor time versus wall time.</strong> Processor time says what the work cost the machine; wall time says what a user waited. They answer different questions, and mixing them in one comparison invalidates both.</li>
+<li><strong>Discarding warm-up versus reporting it.</strong> Discarding a stated number of warm-up trials gives a cleaner steady-state number; reporting them shows the transient a real first use would meet.</li>
+<li><strong>One change at a time versus changing the setup.</strong> Changing two things at once &mdash; a new script version and a quieter machine &mdash; leaves no way to say which change moved the number.</li>
+</ul>
+<h3>Failure catalog</h3>
+<dl>
+<dt>Whole runs disagree with each other</dt><dd>Symptom: medians from repeated launches of the same script differ by more than one run's spread suggests. Cause: trials inside one launch share processor frequency state, cache state, and background load, so they are not independent samples. Check: compare launches, not just trials; the uncertainty page works this out in numbers.</dd>
+<dt>The first trials crawl, then settle</dt><dd>Symptom: early values in run order are slower and descend. Cause: warm-up. Check: print trials in order before sorting; the script's sorted summary hides this, which is why the order matters during diagnosis.</dd>
+<dt>Times quantise to a few distinct values</dt><dd>Symptom: many identical readings for tiny work. Cause: the work is below timer resolution. Check: scale the work up by ten and see whether timings scale with it.</dd>
+<dt>The sink changed</dt><dd>Symptom: the printed total differs from previous runs. Cause: the loop body or bounds changed, so a different amount of work was timed. Check: treat the runs as measurements of different things and do not compare them.</dd>
+<dt>Two machines, one conclusion</dt><dd>Symptom: a number measured elsewhere is quoted against your machine. Cause: the measurand silently changed machine, processor, and conditions. Check: restate the claim with its machine, or re-measure.</dd>
+</dl>
+<h3>Advanced usage</h3>
+<p>Collect one median per launch, for reference:</p>
+<pre data-risk="scratch">
+$ for i in 1 2 3 4 5; do lua time-loop.lua | grep median; done
+</pre>
+<p>Five launches give five medians. Their spread is evidence about launch-to-launch conditions that no single launch, however many trials it contains, can provide.</p>
+<section class="quiz">
+<h3>Check yourself</h3>
+<p>Decide before revealing a model answer.</p>
+<details class="q open"><summary><i>Why does changing the loop and the machine at once destroy the measurement, even if both changes are improvements?</i></summary><p>The result is a single number with two candidate causes and no remaining evidence to separate them. Measurement discipline is not fussiness: one change at a time is what lets a later reader attribute the difference to the thing you claim.</p></details>
+<details class="q open"><summary><i>Your thirty trials are tightly clustered, so you report the median to a tenth of a millisecond. What could still be wrong?</i></summary><p>Tight clustering inside one launch only shows the trials agreed under one set of conditions. Processor frequency state, cache state, and background load were shared across all thirty, so the tenths digit can still be moved by relaunching. Precision inside one run is not accuracy across runs.</p></details>
+</section>
+<h3>Sources</h3>
+<ul>
+<li><cite data-ref="nist-e-handbook"><a href="bibliography/nist-e-handbook.html">NIST/SEMATECH e-Handbook</a></cite>: the uncertainty-analysis steps &mdash; define the reported result first, then cover random sources and biases &mdash; in the measurement process characterization chapter.</li>
+<li><cite data-ref="jcgm-100"><a href="bibliography/jcgm-100.html">JCGM 100:2008 (GUM)</a></cite>: the general rules for evaluating and expressing uncertainty in measurement; this page uses its vocabulary of measurand, bias, and resolution.</li>
+</ul>
+<h3>Improve it</h3>
+<p>Report a mismatch between this page and what timing on your machine prints, with the Lua version and the command you ran, in the <a href="https://github.com/greenermoose/tamlinux">public product repository (online)</a>. Leave out file contents.</p>
+</section>
+<h2>Where next</h2>
+<ul>
+<li><a href="research/describing-data.html">Describing a set of timings</a> &mdash; turn thirty numbers into a median, a mean, a spread, and a shape.</li>
+<li><a href="research/practice.html">Research practice</a> &mdash; the claim-and-evidence habit this measurement serves.</li>
+<li><a href="algorithms/measuring-performance.html">Measuring algorithm performance</a> &mdash; why one benchmark cannot prove a growth rate.</li>
+</ul>
+<h2>Sources and further reading</h2>
+<p>See the <a href="bibliography/index.html">bibliography</a> for external sources and background reading.</p>
+</body></html>

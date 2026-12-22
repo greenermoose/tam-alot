@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html><head>
+<title>Uncertainty: how sure is that number?</title>
+<meta name="kind" content="tutorial">
+<meta name="skills" content="software.novice, software.learner, software.expert">
+<meta name="topic" content="research-uncertainty">
+<meta name="summary" content="Attach a standard error to a timing, compare two results, and spot the ways significance gets misused">
+<meta name="keywords" content="uncertainty, standard error, standard deviation, confidence interval, significance, error bars, comparison, independent samples">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="tamlinux">
+<meta name="parent" content="tamlinux/index.html">
+<meta name="prereqs" content="research-describing-data">
+</head><body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="tamlinux/index.html">Tamlinux</a> / Uncertainty: how sure is that number?</p></nav>
+
+<p>Every measurement carries doubt about its own digits. This page puts a size on that doubt: it attaches a standard error to a timing result, shows how to tell whether two results really differ, and names the standard ways the arithmetic gets misused.</p>
+
+<section data-level="novice">
+<h2>How much would the number move?</h2>
+<p>Time the same job thirty times and you get thirty slightly different times. Their <a href="glossary/s/standard-deviation.html">standard deviation</a> says how much single trials spread out. Their <a href="glossary/s/standard-error.html">standard error</a> says something more useful: how much the average of the trials would be expected to jump around if you measured again.</p>
+<h3>Why it matters</h3>
+<p>Without an uncertainty figure, any two different numbers look like a real difference. With one, you can ask the only question that matters: is the gap between these results bigger than the wobble in measuring them?</p>
+<h3>How to think about it</h3>
+<p>Think of each timing run as rolling a slightly loaded stopwatch thirty times and averaging. The average settles down as you roll more, but it never lands in exactly the same place. The standard error is the size of that landing wobble. A <a href="glossary/c/confidence-interval.html">confidence interval</a> stretches the wobble into a range: values near your result that the data cannot rule out.</p>
+<h3>New words</h3>
+<dl>
+<dt>Uncertainty</dt><dd>A number that sizes your doubt about a result. It is part of the measurement, not an apology attached to it.</dd>
+<dt><a href="glossary/s/standard-error.html">Standard error</a></dt><dd>The expected wobble of the average when you repeat the whole measurement. For the mean it is the standard deviation divided by the square root of n.</dd>
+<dt><a href="glossary/c/confidence-interval.html">Confidence interval</a></dt><dd>A range around a result, built from the uncertainty, inside which plausible values lie.</dd>
+<dt>Significant</dt><dd>In statistics, a loaded word: a difference is called significant when it is unlikely under a stated "no difference" model. It does not mean important.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Put an error figure on the result</h2>
+<p><strong>Goal:</strong> you will be able to read the standard error the timing script prints, turn it into an approximate confidence interval, and judge whether two whole runs really differ.</p>
+<h3>Background knowledge</h3>
+<ul>
+<li><a href="research/describing-data.html">Describing a set of timings</a></li>
+<li><a href="research/measurement.html">Measuring something on your workstation</a></li>
+</ul>
+<h3>Worked example</h3>
+<p>The sandbox file holds the <a href="glossary/m/median.html">median</a> of six whole launches of the timing script, measured on bosgame-tamlinux with Lua 5.5.1 on 2026-12-22. Four launches agree closely. One launch sits far above the rest. That pattern is the lesson.</p>
+<tam-sandbox
+  title="Worked example: six whole runs, one of them shifted"
+  prompt="alex@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="plain"
+  goal="Sort the six run medians and spot the shifted run">
+  <tam-fs>
+<dir name="/home/alex">
+  <file name="run-medians.txt" size="120">measured sample (bosgame-tamlinux, 2026-12-22)
+20.731
+21.118
+20.716
+20.783
+20.781
+20.747</file>
+</dir>
+  </tam-fs>
+  <tam-cmd match="sort -n run-medians.txt" goal="true" hint="Five medians cluster near 20.7 ms; one sits at 21.118 ms.">
+    <out>20.716
+20.731
+20.747
+20.781
+20.783
+21.118</out>
+  </tam-cmd>
+  <tam-init>Try: sort -n run-medians.txt</tam-init>
+  <tam-hint after="1">Each number is one whole launch of thirty trials, not one trial.</tam-hint>
+  <tam-hint after="2">The gap from 20.783 to 21.118 ms is 0.335 ms. Each launch's printed standard error, for its mean, was only 0.040 to 0.081 ms.</tam-hint>
+  <tam-fallback>Try sort -n run-medians.txt (or type help).</tam-fallback>
+</tam-sandbox>
+<h3>What just happened</h3>
+<p>The timing script prints two spread figures for its run of thirty. The standard deviation (sd, 0.415 ms in the measured sample on the describing-data page) describes single trials. The standard error (se, 0.076 ms there) is that figure divided by the square root of 30, and it describes the mean:</p>
+<pre data-risk="read-only">se = sd / sqrt(n) = 0.415 / 5.477 = 0.076 ms</pre>
+<p>A rough 95 percent confidence interval for the mean is the mean plus or minus about twice the standard error: 20.923 ms plus or minus 0.152 ms (twice the printed se), or about 20.771 ms to 21.075 ms from those rounded figures. "About" and "roughly" are doing honest work in that sentence: twice the standard error is the large-sample approximation, and the whole calculation assumes the thirty trials vary independently.</p>
+<p>Now compare whole launches. Their means ran from 20.772 ms to 21.278 ms, a range of 0.506 ms, while each launch's own standard error &mdash; the figure for its mean &mdash; was between 0.040 ms and 0.081 ms. The medians tell the same story: one launch's median sat 0.335 ms above its nearest neighbour. A median's own standard error is somewhat larger than the mean's printed se (about a quarter larger again for roughly symmetric data, roughly 0.050 ms to 0.102 ms here), and still several times smaller than that gap. If the thirty trials inside a launch were independent witnesses, whole launches would agree far better than that.</p>
+<p>They are not independent. Inside one launch, every trial shares the same processor frequency state, the same cache warmth, the same background load, and the same thermal history. A slow episode inflates the whole launch together, the way the late slow trials in the describing-data sample cluster at the end of its run order. The standard error formula assumes independence, so a within-launch standard error understates how much launches (and days, and machines) really move.</p>
+<h3>Try it</h3>
+<p>Run the timing script five times in a row, as the measurement page's advanced example shows, and write down each launch's mean, median, and se. Then:</p>
+<ol>
+<li>Find the range of the five means, and of the five medians.</li>
+<li>Compare the mean range with the se values printed beside them (the se belongs to the mean; a median's own se runs somewhat larger).</li>
+<li>Wait a minute, or do something else on the machine, and run the script once more. Note where the new mean and median land.</li>
+</ol>
+<p>Expect the means and medians to move by more than the se figures suggest, at least sometimes. That gap is correlated samples announcing themselves. The honest error figure labels both levels: the within-launch se, and the observed spread across launches.</p>
+<h3>If it goes wrong</h3>
+<dl>
+<dt>"The intervals overlap, so there is no difference"</dt><dd>Overlap of two confidence intervals is not a test of their difference. Two results can differ by more than their comparison allows while their intervals still overlap. Compare the difference itself against its own uncertainty, or just collect launches of both and look at the two sets.</dd>
+<dt>"p is below 0.05, so the change works and matters"</dt><dd>A significance figure speaks only to the stated no-difference model. It says nothing about whether the difference is worth having, and nothing about the probability that your preferred explanation is right. A tiny, useless improvement can be significant; a large one can fail to reach significance on noisy data.</dd>
+<dt>Your interval is suspiciously narrow</dt><dd>Check the independence assumption before celebrating. Thirty trials inside one launch are thirty looks at one set of conditions. If launches disagree by more than the se allows, the se was answering a smaller question than the one you asked.</dd>
+</dl>
+<section class="quiz">
+<h3>Check yourself</h3>
+<p>Decide your answer before you reveal it.</p>
+<details class="q"><summary><i>Version A averages 20.9 ms with se 0.08 ms. Version B averages 21.1 ms with se 0.08 ms. Do they really differ?</i></summary><p>On these figures alone, the 0.2 ms gap is about 1.8 times the combined standard error of the difference (the square root of 0.08 squared plus 0.08 squared, about 0.11 ms) &mdash; suggestive, not decisive, and that is before asking whether the trials were independent. Collect whole launches of each version, interleaved in time, and compare the sets of launch medians.</p></details>
+<details class="q"><summary><i>Why does dividing by the square root of n shrink the standard error?</i></summary><p>Averaging cancels part of the random ups and downs: a trial that runs slow is balanced by one that runs fast. Doubling the trials does not halve the wobble, though &mdash; it shrinks it by the square root of two, about 1.4 times &mdash; and no amount of within-launch repetition fixes a shared launch condition.</p></details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>Uncertainty, stated properly</h2>
+<h3>Reference</h3>
+<table>
+<tr><th>Term</th><th>Meaning</th><th>Here, in numbers</th></tr>
+<tr><td><a href="glossary/s/standard-deviation.html">Standard deviation</a> (sd)</td><td>Spread of single trials around their mean; sample form divides by n minus 1.</td><td>0.415 ms for the describing-data sample.</td></tr>
+<tr><td><a href="glossary/s/standard-error.html">Standard error</a> (se)</td><td>Standard deviation of the mean under repeated sampling: sd / sqrt(n), valid when trials are independent.</td><td>0.076 ms, from 0.415 / sqrt(30).</td></tr>
+<tr><td><a href="glossary/c/confidence-interval.html">Confidence interval</a></td><td>Result plus or minus a multiple of the standard error. About twice the se approximates 95 percent coverage for large degrees of freedom.</td><td>20.923 ms plus or minus about 0.152 ms.</td></tr>
+<tr><td>Standard uncertainty (u)</td><td>The combined standard deviation of a reported result after combining all components, Type A and Type B, by root sum of squares with their sensitivity coefficients.</td><td>The se is its Type A part only; resolution and bias terms would add in quadrature.</td></tr>
+<tr><td>Expanded uncertainty (U)</td><td>U = k times u, with k chosen for the wanted coverage; k = 2 approximates 95 percent coverage for large degrees of freedom.</td><td>With u = se = 0.076 ms, U is about 0.152 ms &mdash; under the independence assumption the next section disputes.</td></tr>
+<tr><td>Type A / Type B</td><td>Type A: evaluated from the statistics of repeated observations. Type B: evaluated by other means &mdash; resolution, calibration, stated limits.</td><td>The script's se is Type A. Timer resolution contributes a Type B term the script does not print.</td></tr>
+</table>
+<p>This vocabulary follows the <cite data-ref="jcgm-100"><a href="bibliography/jcgm-100.html">JCGM 100:2008 Guide to the Expression of Uncertainty in Measurement (GUM)</a></cite>, which establishes the general rules for evaluating and expressing uncertainty, and the <cite data-ref="nist-e-handbook"><a href="bibliography/nist-e-handbook.html">NIST/SEMATECH e-Handbook</a></cite>, whose uncertainty steps separate Type A components from Type B components and combine them into a standard uncertainty, then an expanded uncertainty for a stated coverage.</p>
+<h3>How it works</h3>
+<p>On this workstation a "measurement" is thirty executions sharing one interpreter process. Everything that persists across those executions &mdash; processor frequency governor state, cache warmth, memory placement, co-tenant load, temperature &mdash; is a shared cause, and shared causes correlate the trials. The standard error formula sd / sqrt(n) prices only the variation that behaves like independent coin flips; correlated variation passes through the average undiminished. That is exactly what the six-launch experiment shows: within-launch se values of 0.040 ms to 0.081 ms, yet launch medians spanning 0.402 ms.</p>
+<p>The handbook's gauge-study discussion names the remedy in its own domain: run the characterising study before and after the measurements, and let agreement or disagreement between the two tell you whether the process itself changed in the interim. Translated here: interleave the two things being compared across launches and time, and let launch-to-launch spread &mdash; not within-launch se alone &mdash; carry the uncertainty statement.</p>
+<h3>Quantities</h3>
+<p>Measured on bosgame-tamlinux with Lua 5.5.1 on 2026-12-22, six launches of the timing script gave medians of 20.731, 21.118, 20.716, 20.783, 20.781, and 20.747 ms (means 20.785, 21.278, 20.772, 20.844, 20.853, and 20.820 ms), with within-launch standard errors for the means from 0.040 ms to 0.081 ms. Five medians lie within 0.067 ms of each other; the sixth sits 0.335 ms above its nearest neighbour. Treat the five-launch cluster as the typical within-episode agreement and the sixth as an episode shift: a background job, a frequency-state change, or thermals moving the shared conditions of one launch. The describing-data sample shows the same physics at trial scale, its five slow trials arriving late in run order.</p>
+<p>Prediction against measurement: if trials were independent, a launch mean should move by roughly its se between launches &mdash; hundredths of a millisecond &mdash; and a launch median by somewhat more, about a quarter more again for roughly symmetric data. Observed movement is occasionally tenths. The gap between prediction and observation is the correlation the formula cannot see, and it is the number to report.</p>
+<h3>Trade-offs</h3>
+<ul>
+<li><strong>Within-launch se versus between-launch spread.</strong> The se is cheap and built in; the launch spread costs launches and patience. The se answers "how settled is this launch"; the spread answers "how much does the result move in the world". Report both when they disagree.</li>
+<li><strong>More trials versus more launches.</strong> Quadrupling trials halves the se on paper. One extra launch tests the assumption the paper rests on. For correlated data the launch is worth more than the trial.</li>
+<li><strong>Approximate interval versus exact interval.</strong> Twice the se is a serviceable rule for thirty trials; exact t multipliers refine the second digit. Neither rescues a violated independence assumption, so spend effort there first.</li>
+<li><strong>Significance testing versus effect size.</strong> A test asks whether a difference is detectable; the reader usually needs how large it is and whether it matters. Report the difference with its uncertainty, not a verdict word alone.</li>
+</ul>
+<h3>Failure catalog</h3>
+<dl>
+<dt>Correlated trials, confident interval</dt><dd>Symptom: intervals from repeated launches barely overlap the next launch's point result. Cause: sd / sqrt(n) applied to trials sharing launch conditions. Check: compare launch-level results; if they move by more than the se allows, independence has failed and the interval is too narrow.</dd>
+<dt>Significance read as importance</dt><dd>Symptom: "significant at p below 0.05" offered as proof a change is worthwhile. Cause: the test speaks only to a no-difference model; it never weighs the size of the effect against any purpose. Check: state the effect and its interval, then argue importance separately.</dd>
+<dt>Significance read as probability of being right</dt><dd>Symptom: "95 percent certain the new version is faster". Cause: inverting the conditional. A confidence procedure covers at its stated rate over repetitions; it does not assign that probability to this one comparison, least of all on correlated trials. Check: rephrase as the size of difference the data support.</dd>
+<dt>Overlapping intervals</dt><dd>Symptom: two intervals overlap, so the results are declared equal. Cause: overlap is a stricter demand than the comparison of the difference requires. Check: compute the difference and its combined uncertainty, or compare launch sets directly.</dd>
+<dt>Cherry-picked launch</dt><dd>Symptom: the fastest launch of ten becomes the reported result. Cause: selecting on the outcome. Check: report all launches, or a pre-stated rule (such as the median of launches) applied blind to which launch wins.</dd>
+<dt>Vanishing n</dt><dd>Symptom: a mean and se with no trial count or launch count. Cause: the se depends on n and on independence, so without both it cannot be audited. Check: every uncertainty statement carries n, launches, timer, and machine.</dd>
+</dl>
+<h3>Advanced usage</h3>
+<p>An honest report sentence, filled from the measured sample:</p>
+<pre data-risk="read-only">mean 20.923 ms, within-launch se 0.076 ms (n=30, one launch);
+launch medians over six launches span 20.716 to 21.118 ms,
+so the between-launch spread, not the se, bounds the claim</pre>
+<p>And the collection pattern that produces the second clause, for reference:</p>
+<pre data-risk="scratch">
+$ for i in 1 2 3 4 5; do lua time-loop.lua | grep -E '^(median|se)'; done
+</pre>
+<p>Interleaving two compared scripts launch by launch, rather than running all launches of one then all of the other, keeps slow episodes from masquerading as a version effect.</p>
+<section class="quiz">
+<h3>Check yourself</h3>
+<p>Decide before revealing a model answer.</p>
+<details class="q open"><summary><i>A result is significant at the 1 percent level, but the intervals from six launches all overlap heavily. Which statement deserves trust?</i></summary><p>The launches. Significance computed inside launches assumed independence that the launch overlap refutes; the test answered its narrow question correctly and irrelevantly. Recompute at launch level: treat each launch as one observation and let their spread set the uncertainty.</p></details>
+<details class="q open"><summary><i>Why does the GUM combine Type A and Type B components by root sum of squares rather than adding them?</i></summary><p>Variances of independent components add; standard deviations do not. Root-sum-of-squares is variance addition wearing a square root, and it stops one modest component from dominating the total the way plain addition would. Correlated components break the shortcut, which is the same lesson as the launches.</p></details>
+</section>
+<h3>Sources</h3>
+<ul>
+<li><cite data-ref="jcgm-100"><a href="bibliography/jcgm-100.html">JCGM 100:2008 (GUM)</a></cite>: the general rules for evaluating and expressing uncertainty &mdash; standard uncertainty, propagation, and expanded uncertainty for a stated coverage.</li>
+<li><cite data-ref="nist-e-handbook"><a href="bibliography/nist-e-handbook.html">NIST/SEMATECH e-Handbook</a></cite>: uncertainty steps separating Type A and Type B components; standard and expanded uncertainties with k = 2 approximating 95 percent coverage for large degrees of freedom; gauge studies run before and after to detect process change.</li>
+</ul>
+<h3>Improve it</h3>
+<p>Report a mismatch between this page and what your own launches show, with the Lua version and the command you ran, in the <a href="https://github.com/greenermoose/tamlinux">public product repository (online)</a>. Leave out file contents.</p>
+</section>
+<h2>Where next</h2>
+<ul>
+<li><a href="research/practice.html">Research practice</a> &mdash; state the claim, the evidence, and what would change your mind.</li>
+<li><a href="paths/research-practice.html">Research practice path</a> &mdash; walk the three pages of this cluster in order, with its capstone.</li>
+<li><a href="algorithms/measuring-performance.html">Measuring algorithm performance</a> &mdash; carry the same scepticism to growth-rate claims.</li>
+</ul>
+<h2>Sources and further reading</h2>
+<p>See the <a href="bibliography/index.html">bibliography</a> for external sources and background reading.</p>
+</body></html>
