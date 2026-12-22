@@ -25,9 +25,12 @@ DONE
     notifications, and when I open the notification applet I see
     the list of notifications"
 
+  - Fred, same day: "yes, the pop-ups and volume level display
+    both appear"
+
 NOT DONE
 
-  - Pop-up position, timeouts, limits and click behaviour come from
+  - Timeouts, limits and click behaviour come from
     the source at tam-twig 0774858, not from watching the screen.
     tam-pane msg has no layers command to check them.
   - tam-reminder still fails: its helper is missing.
