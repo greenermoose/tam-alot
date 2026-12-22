@@ -1,0 +1,181 @@
+W85 LUA SCRIPTING SURFACE (P10 / PH08 FOURTH SLICE)
+
+Date: 2026-12-21
+AI harness: Muse Code
+AI model: muse-ember-1.1
+Commits: the commits adding this record
+Continues: W84
+
+Asked (Fred, verbatim prompts of this session):
+"Do the next work slice to improve the knowledge corpus in
+tam-alot." (a plan for this slice was presented and accepted),
+then: "go"
+
+SLICE HEADER (docs/corpus-slice-brief.md)
+
+- Goal: a reader who builds or debugs Tamlinux can say which
+  Lua interpreters this workstation offers and which of them
+  carry bit/ffi, write a module and entry point that run
+  unchanged under Lua 5.5, Lua 5.4 and tam-moon, use the
+  shared tam.* modules, and configure tam-pane inside its
+  sandboxed Lua surface without reaching for io/os/package.
+- Plan item: plans/P10-tamlinux-builder-core.md,
+  "Lua scripting surface. Lua 5.5 written to run unchanged
+  on 5.4 where the module standard says so, the API, errors
+  and sandboxing" (PH08 fourth item, in P10 order after
+  W81 tam-pane architecture, W82 Ta toolkit and W83
+  tam-last terminal). PH07 non-author reviews (W75, W76,
+  W77, W79, W80), PH08 non-author reviews (W81, W82, W83),
+  Fred acceptance of W75-W83 and the P09 real-install
+  walkthrough are still pending and do not block it
+  (W81-W83 precedent). P10's remaining items (plugin API,
+  building/debugging) are later slices.
+- Claim: tam-alot scopes knowledge/tamlinux/development/
+  lua.html, knowledge/tamlinux/development/index.html,
+  knowledge/programming/lua.html,
+  knowledge/volume0-pages.tsv, VERSION, knowledge/version,
+  ROADMAP.md, plans/P10-tamlinux-builder-core.md,
+  work/W85-lua-surface, work/WHATNOW; tam-bud scopes
+  knowledge/version and ROADMAP.md for the shared version
+  bump. New cross-volume links (two neutral-keep rows in
+  tam-alot volume0-pages.tsv, both declared up front): the
+  breadcrumb tamlinux/index.html -> lua.html and lua.html ->
+  tamlinux/troubleshooting.html. No Volume 0 page is edited,
+  so tam-bud needs no volume1-pages.tsv row. The claim
+  initially refused: a codex session held both checkouts
+  exclusively while committing W84 ("Commit reviewed
+  keyboard plans and session records", tam-bud read-only
+  sibling). A message was left in that session's tam-work
+  inbox; it committed W84 (34df501) and released, and this
+  slice then claimed inside the clean tree.
+- Owning volumes: tamlinux/development/lua.html is new in
+  Volume 1 (tam-alot), beside tam-pane.html, tam-atom.html
+  and tam-last.html; checked before creating: no
+  tamlinux/development/lua page in either volume.
+  programming/lua.html (Volume 1, the language page) gains
+  one expert reference row pointing here; its thin
+  "embedding and desktop use" table is not rewritten.
+  P10's open point (component pages in the Guide vs each
+  component repo) stays open in the plan; the Guide page
+  follows the tam-pane/tam-atom/tam-last precedent.
+- Pages: tam-alot knowledge/tamlinux/development/lua.html
+  (new ladder); hub row in tamlinux/development/index.html;
+  one pointer row in programming/lua.html.
+- Templates: docs/templates/ladder.html shape, matching
+  tam-last.html in the same folder. Declared levels:
+  novice, learner, expert.
+- Sources: tam-pane at 708de55 (VERSION 0.8.47; src/lua.c,
+  src/lua_bindings.c, src/lua_events.c, src/lua_rules.c
+  and include/tam-pane/lua.h unchanged since b2214e4,
+  verified by diff); libtam at 5f2fcec (VERSION 0.32.1;
+  lua/tam/*.lua and Makefile unchanged since 4835d8f,
+  verified by diff); tam-moon 0.8.0; the Tamlinux Lua
+  module standard (tamlinux-private/agent/docs/
+  agent-guides/lua-modules.md); tam-twig session defaults
+  tam-pane.lua for the tp.config shape (shipped defaults
+  read /etc/vconsole.conf via tp.read_file). Primary
+  language source: bibliography/lua-5-5-manual.html.
+
+AUTHOR CHECKS
+
+- [x] Reference tables (expert): four interpreters with
+  versions and bit/ffi carriage, seven tam.* modules with
+  requirements, tam-pane embedded surface (safe libraries,
+  tp table, config path) and its budgets/caps.
+- [x] Mechanism: inert imports and entry-point
+  package.path, require caching, caller-selected runner
+  (CORPUS_LUA), -E for privileged entry points; tam-pane
+  staged config, guarded pcall watchdog (count hook +
+  monotonic deadline + pattern-matcher deadline),
+  1-instruction re-raise against nested pcall traps,
+  allocator refusal past 64 MiB inside guarded calls
+  only, print routed to the log.
+- [x] Quantities: versions measured (Lua 5.5.1, Lua 5.4.9,
+  LuaJIT 2.1.1795877850, tam-moon 0.8.0); bit present
+  under lua/tam-moon, absent under lua5.4 (pcall checks
+  as printed); tam.* installed lines 97/322/785/569/249/
+  94/444 = 2,560 (wc -l as printed); tam.sha256 hex of
+  "abc" matches sha256sum; tam.json encodes
+  {ok = true} as {"ok": true} under lua and tam-moon,
+  fails at require("bit") under lua5.4; 64 << 20 =
+  67,108,864 = 64 MiB; config 1,500 ms / 10,000,000 and
+  callback 100 ms / 1,000,000 with a 10,000-instruction
+  hook interval, from lua.h.
+- [x] Trade-offs: Lua 5.5 standard with LuaJIT-shaped
+  libraries behind it; pure Lua vs FFI per module;
+  sandboxed embedding with budgets vs open embedding;
+  caller-selected runner vs per-module choice.
+- [x] Failure catalog: bit/ffi not found (with the
+  separating pcall check), nil io/os/package in the
+  sandbox, watchdog timeout/instruction messages,
+  64 MiB allocator message, bytecode refused at load
+  (text-only mode), print routed to the log,
+  checkout-vs-installed search root.
+- [x] Check yourself: learner quiz (2), expert quiz
+  (2), folded answers with one line of reasoning.
+- [x] Close: owning sources at the named commits cited
+  in place plus the Lua 5.5 manual bibliography entry;
+  open problems name the practical frontier (the five
+  bit/ffi modules) and the two stale records below.
+- [x] Every command run as printed 2026-12-21 on
+  bosgame-tamlinux: the four -v lines; the bit pcall
+  lines (yes/no form); wc -l over the installed tam.*
+  (2560 total); the learner module + entry point run as
+  printed under lua, lua5.4 and tam-moon (Tag 2 each);
+  the tam.sha256 one-liner against the installed
+  /usr/share path (digest matches sha256sum); tam.json
+  encode under lua and tam-moon, load failure under
+  lua5.4; the -E advanced example (tam.cli: loaded).
+  Learner sandbox output is labelled fixed teaching
+  data. No Wayland-socket test was needed: nothing on
+  the page runs tam-pane; its budgets are header reads,
+  and reload behaviour is stated from the staged-exec
+  source, not measured live.
+- [x] Northstar: title/keywords carry the words a Lua
+  user searches (lua 5.5, luajit, tam-moon, bit, ffi,
+  package.path, tp.config, sandbox); measured claims
+  dated with host and versions; the LuaJIT retirement
+  marked as direction, with measured behaviour stated
+  between the two texts; generic language background
+  linked (programming/lua.html), not restated.
+- [x] Disagreements named on the page, code followed:
+  libtam headers call json/posix/proc/re/toml "Pure
+  LuaJIT" while the module standard retires LuaJIT for
+  new code (Plan 73); the standard's 5.4 portability
+  holds for pure source, not for bit/ffi modules under
+  stock 5.4. Pins moved during authoring (tam-pane
+  b2214e4 -> 708de55, libtam 4835d8f -> 5f2fcec) with
+  empty diffs in every Lua file cited; the page cites
+  the later pins and says so.
+
+REVIEWER BLOCK
+
+- Reviewer: pending -- a fresh non-author session
+  fills this block (rerun every printed command,
+  recompute the 2,560-line total and the 64 MiB
+  arithmetic, recount safe libraries and tp fields in
+  src/lua.c/lua_bindings.c/lua_events.c/lua_rules.c at
+  708de55, recheck bit/ffi carriage per runner,
+  expert-missing pass over what a Tamlinux Lua builder
+  needs).
+
+DONE WHEN
+
+- [x] make lint passes (page-scoped while writing; full
+  run in make check).
+- [x] make corpus-check passes in tam-alot with both
+  volumes assembled; make check passes in tam-alot
+  (check-repo, unit tests, full lint, cross-volume
+  manifests, keybinding reference).
+- [x] Version files and ROADMAP lines agree in both
+  repositories (0.183.0).
+- [x] This record written and WHATNOW revised.
+- [x] Commits carry only claimed paths, on dev, with
+  Co-authored-by / AI-Tool / AI-Model trailers. No
+  stage word, tag, or push to test or main is part of
+  a slice.
+
+Checked against: tam-pane 708de55, libtam 5f2fcec,
+tam-moon 0.8.0, stock Lua 5.5.1 / 5.4.9 and LuaJIT
+2.1.1795877850 on bosgame-tamlinux, 2026-12-21; the
+Tamlinux Lua module standard read in full.

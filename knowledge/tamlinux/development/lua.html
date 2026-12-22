@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Lua in Tamlinux: scripts, modules and the compositor sandbox</title>
+<meta name="topic" content="lua-surface">
+<meta name="summary" content="How Lua runs on Tamlinux: Lua 5.5 standalone scripts and modules, the shared tam.* libraries, LuaJIT compatibility, and tam-pane's sandboxed configuration surface">
+<meta name="keywords" content="lua, lua 5.5, lua5.4, luajit, tam-moon, bit, ffi, module, require, package.path, entry point, tam.sha256, tam.json, libtam lua, tam-pane init.lua, tp.config, sandbox, embedded lua, bytecode">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="tamlinux">
+<meta name="parent" content="tamlinux/development/index.html">
+<meta name="prereqs" content="lua, c-fluency">
+<meta name="kind" content="how-to">
+<meta name="skills" content="contributing.novice, contributing.learner, contributing.expert">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="tamlinux/index.html">Tamlinux</a> / <a href="tamlinux/development/index.html">Developing Tamlinux</a> / Lua in Tamlinux: scripts, modules and the compositor sandbox</p></nav>
+
+<p><a href="glossary/e/embedded-interpreter.html">Lua</a> is the small language Tamlinux programs use for tools, tests and configuration. This page is about how Lua itself is wired up here — which interpreters you will meet, how a module is written and found, and what happens when Lua runs inside <a href="glossary/t/tam-pane.html">tam-pane</a> as its configuration language. The language itself is <a href="programming/lua.html">Lua: a language for giving programs instructions</a>; this page covers the surface around it.</p>
+
+<section data-level="novice">
+<h2>One language, three jobs</h2>
+<p>On a Tamlinux workstation the same Lua appears in three places. First, <strong>standalone scripts</strong>: tools, tests and build helpers that start with an interpreter, read arguments, and print results — most Tamlinux commands and all of the corpus tools are written this way. Second, <strong>shared modules</strong>: named pieces of Lua, such as <code>tam.json</code> or <code>tam.sha256</code>, that several scripts load with <code>require</code> instead of copying code. Third, <strong>embedded configuration</strong>: tam-pane loads your <code>init.lua</code> file into an interpreter it owns, with a restricted set of libraries, to learn how you want the desktop to behave.</p>
+<h3>Why it matters</h3>
+<p>The three jobs run under different rules, and confusing them is the usual first fault. A standalone script may read files, run programs and set its exit status. Your tam-pane configuration may do none of that directly: it has no <code>io</code>, <code>os</code> or <code>package</code> library, and every call it makes is timed and memory-capped by the compositor. Knowing which job you are writing for tells you which libraries exist before you meet the error that says so.</p>
+<h3>How to think about it</h3>
+<p>Think of an <strong>interpreter</strong> as a reader that runs Lua text one chunk at a time and throws away nothing. A <strong>module</strong> is a file that builds one table of functions and returns it; <code>require</code> runs that file once and hands the same table to every later caller. A <strong>sandbox</strong> is the host program deciding which libraries the reader may open: tam-pane opens the safe ones (base, coroutine, math, string, table, utf8) and leaves the file and process libraries closed, so a configuration file can describe the desktop but cannot run arbitrary commands on its own.</p>
+<h3>New words</h3>
+<dl>
+<dt><a href="glossary/i/interpreter.html">Interpreter</a></dt>
+<dd>A program that reads and executes another language&apos;s text directly. Here it is <code>lua</code> (Lua 5.5), <code>lua5.4</code>, <code>luajit</code> and Tamlinux&apos;s <code>tam-moon</code>.</dd>
+<dt><a href="glossary/m/module.html">Module</a></dt>
+<dd>A Lua file that returns one table of named functions. Callers bind it once, <code>local tags = require("tam_twig.tags")</code>, and call through the table: <code>tags.label(2)</code>.</dd>
+<dt><a href="glossary/s/sandbox.html">Sandbox</a></dt>
+<dd>An interpreter whose library set the host has restricted, with limits on time and memory, so untrusted or merely mistaken configuration cannot hang or crash the host.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Write a module and run it three ways</h2>
+<p><strong>Goal:</strong> check which interpreters your workstation offers, then write a two-file Lua program — one module, one entry point — and run it unchanged under Lua 5.5, Lua 5.4 and tam-moon.</p>
+<h3>Background knowledge</h3>
+<ul>
+<li><a href="programming/lua.html">Lua: a language for giving programs instructions</a> — the language itself: tables, concatenation and <code>print</code>.</li>
+<li><a href="programming/c-fluency.html">C fluency</a> — not needed to run Lua, but the embedded surface below is a C program&apos;s API, and reading its tables assumes C.</li>
+</ul>
+<p>First ask your workstation which interpreters it has. This sandbox answer is fixed teaching data in sample form; the measured lines under it are exact output from bosgame-tamlinux on 2026-12-21.</p>
+<tam-sandbox
+  title="Try it: Ask which Lua you have"
+  prompt="alex@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="plain"
+  goal="Read the default Lua version">
+  <tam-cmd match="lua -v" goal="true" hint="The answer names the version and its copyright years on one line.">
+    <out>Lua 5.5.1  Copyright (C) 1994-2026 Lua.org, PUC-Rio</out>
+  </tam-cmd>
+  <tam-init>Try: lua -v</tam-init>
+  <tam-hint after="1">No output line means lua is not installed; the expert section names the runner this corpus itself selects.</tam-hint>
+  <tam-fallback>Try lua -v (or type help).</tam-fallback>
+</tam-sandbox>
+<pre class="session">
+$ lua -v
+Lua 5.5.1  Copyright (C) 1994-2026 Lua.org, PUC-Rio
+$ lua5.4 -v
+Lua 5.4.9  Copyright (C) 1994-2026 Lua.org, PUC-Rio
+$ luajit -v
+LuaJIT 2.1.1795877850 -- Copyright (C) 2005-2026 Mike Pall. https://luajit.org/
+$ tam-moon -v
+tam-moon 0.8.0  Lua 5.5.1  Copyright (C) 1994-2026 Lua.org, PUC-Rio
+</pre>
+<p>Four names, but really three families: stock Lua 5.5 (also the default <code>lua</code>), stock Lua 5.4, LuaJIT 2.1, and tam-moon, Tamlinux&apos;s Lua 5.5.1 build. Which one a tool uses is chosen by the caller, never by the module — the same source should run under the chosen runners.</p>
+<p>Now write two small files in a directory of your own. First the module, at <code>lua/tam_twig/tags.lua</code>:</p>
+<pre class="code">
+local M = {}
+
+function M.label(n)
+    return ("Tag %d"):format(n)
+end
+
+return M
+</pre>
+<p>Then the entry point, at <code>tools/show-tag.lua</code>. Its one job before anything else is to tell Lua where modules live:</p>
+<pre class="code">
+local module_root = assert(arg[1], "expected an absolute module root")
+assert(module_root:sub(1, 1) == "/", "module root must be absolute")
+package.path = module_root .. "/?.lua"
+
+local tags = require("tam_twig.tags")
+print(tags.label(2))
+</pre>
+<p>Run it, passing the module root as an absolute path. You should see exactly one line:</p>
+<pre class="session">
+$ lua tools/show-tag.lua "$PWD/lua"
+Tag 2
+$ lua5.4 tools/show-tag.lua "$PWD/lua"
+Tag 2
+$ tam-moon tools/show-tag.lua "$PWD/lua"
+Tag 2
+</pre>
+<p>The dotted name <code>tam_twig.tags</code> becomes the path <code>tam_twig/tags.lua</code> under the root in <code>package.path</code>; the <code>?</code> in the template is replaced by that path. Because the root is absolute, the same command works from any working directory.</p>
+<p>Finally, load a shared module the workstation already installed. The <code>tam.*</code> modules install under <code>share/tamlinux/lua</code> below the install prefix — <code>/usr/share/tamlinux/lua</code> here:</p>
+<pre class="session">
+$ lua -e 'package.path = "/usr/share/tamlinux/lua/?.lua;" .. package.path; local s = require("tam.sha256"); print(s.hex("abc"))'
+ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad
+</pre>
+<h3>What just happened</h3>
+<p><code>require</code> searched the templates in <code>package.path</code>, ran the first matching file once, and cached the returned table, so a second <code>require("tam_twig.tags")</code> would return the same table without rerunning the file. The module did no importing of project code, printed nothing and touched no files — all side effects lived in the entry point, which is the Tamlinux module standard: imports are inert, entry points run the program. <code>tam.sha256</code> is written in pure Lua 5.5 (native bitwise operators), so it loads under stock interpreters with no extra libraries; its answer above is the SHA-256 of <code>abc</code> with nothing appended, the same digest <code>sha256sum</code> prints for those three bytes.</p>
+<h3>Try it</h3>
+<p>Run the <code>tam.sha256</code> one-liner under <code>tam-moon</code> and under <code>lua5.4</code>: predict first whether each prints the same digest. Then change <code>tags.label(2)</code> to <code>tags.label(7)</code> and rerun — only the printed number changes.</p>
+<h3>If it goes wrong</h3>
+<dl>
+<dt><code>module 'tam_twig.tags' not found</code></dt>
+<dd>The search path was not set before the first <code>require</code>, or the root is wrong. <code>package.path</code> must be assigned in the entry point, before importing project code; a module cannot fix its own path after the fact.</dd>
+<dt><code>module root must be absolute</code></dt>
+<dd>You passed a relative root such as <code>lua</code>. The entry point asserts a leading <code>/</code> on purpose: a relative root would silently change meaning when the caller's working directory changes.</dd>
+<dt><code>module 'bit' not found</code> (under <code>lua5.4</code>)</dt>
+<dd>Some <code>tam.*</code> modules — <code>tam.json</code> among them — are written for LuaJIT&apos;s <code>bit</code> and <code>ffi</code> libraries. Stock Lua 5.4 here has no <code>bit</code> module (measured: the <code>require</code> fails, naming the paths it searched), while this workstation&apos;s Lua 5.5, tam-moon and LuaJIT all provide it. Check with <code>lua5.4 -e 'print(pcall(require, "bit"))'</code> before blaming the module.</dd>
+</dl>
+<aside class="tamlinux">
+<p>Tamlinux&apos;s own corpus tools run this way: the Makefile selects one runner (<code>tam-moon</code> when present, else <code>lua</code>) and every tool is plain Lua 5.5 source that either interpreter can load.</p>
+</aside>
+<section class="quiz">
+<h3>Check yourself</h3>
+<p>Decide your answer before you reveal it.</p>
+<details class="q">
+<summary><i>Your entry point sets package.path after the first require, and the module is still not found. Why did the order matter?</i></summary>
+<p>require searches package.path at the moment it runs, and caches failures not at all: a later assignment cannot help a search already done. Set the path in the entry point, before any project import.</p>
+</details>
+<details class="q">
+<summary><i>The same show-tag.lua printed Tag 2 under Lua 5.5, Lua 5.4 and tam-moon. What made that possible?</i></summary>
+<p>It uses only portable Lua — a table, a format string and require — with no bit, ffi or version-specific library. Portability is a property of the source, runner by runner, not of the file name.</p>
+</details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>Interpreters, shared modules and the sandbox</h2>
+<p>Everything below was checked against tam-pane at commit <code>708de55</code> (version 0.8.47; its Lua files are unchanged since <code>b2214e4</code>), libtam at <code>5f2fcec</code> (version 0.32.1; its <code>lua/</code> tree is unchanged since <code>4835d8f</code>), and tam-moon 0.8.0, measured 2026-12-21 on bosgame-tamlinux. The module rules are the Tamlinux Lua module standard: target Lua 5.5 for new standalone code, one source for stock <code>lua</code> and tam-moon, the caller selects the runner, and LuaJIT dependencies are retired for new code (Plan 73) — a direction the older <code>tam.*</code> headers still describe from the other side, named under Sources.</p>
+
+<h3>Reference</h3>
+<table>
+<tr><th>Interpreter</th><th>Version here</th><th>Carries bit/ffi?</th><th>Used for</th></tr>
+<tr><td><code>lua</code>, <code>lua5.5</code></td><td>Lua 5.5.1</td><td>Yes — this build ships <code>bit</code> and <code>ffi.so</code> under <code>/usr/lib/lua/5.5</code> (measured)</td><td>Default runner: commands, tests, corpus tools (<code>LUA ?= lua</code>)</td></tr>
+<tr><td><code>tam-moon</code></td><td>0.8.0 (Lua 5.5.1)</td><td>Yes (measured)</td><td>Preferred corpus runner when present (<code>CORPUS_LUA</code>); same source as stock lua</td></tr>
+<tr><td><code>lua5.4</code></td><td>Lua 5.4.9</td><td>No — <code>require("bit")</code> fails (measured)</td><td>Compatibility check for modules the standard says must run unchanged on 5.4</td></tr>
+<tr><td><code>luajit</code></td><td>LuaJIT 2.1.1795877850</td><td>Yes, natively; reports itself as Lua 5.1</td><td>Remaining LuaJIT-shaped <code>tam.*</code> modules and their callers</td></tr>
+</table>
+<table>
+<tr><th>Module (<code>tam.*</code>)</th><th>Needs</th><th>What it is</th></tr>
+<tr><td><code>tam.cli</code></td><td>pure Lua</td><td>Argparse-style parser: <code>parse(argv, spec)</code> over flags, valued options, repeats and shorts.</td></tr>
+<tr><td><code>tam.sha256</code></td><td>pure Lua 5.5</td><td>SHA-256 with native bitwise operators: <code>hex(msg)</code>, <code>file(path)</code>.</td></tr>
+<tr><td><code>tam.json</code></td><td><code>bit</code></td><td>RFC 8259 encoder/decoder: sorted keys, custom separators and indent, duplicate-key rejection, nesting cap.</td></tr>
+<tr><td><code>tam.toml</code></td><td><code>bit</code></td><td>Strict, bounded TOML 1.0 parser: invalid UTF-8, duplicate keys, deep nesting and oversized integers rejected.</td></tr>
+<tr><td><code>tam.posix</code></td><td><code>ffi</code>, <code>bit</code></td><td>FFI bindings to Linux POSIX APIs; the foundation the other FFI modules build on.</td></tr>
+<tr><td><code>tam.proc</code></td><td><code>ffi</code>, <code>bit</code>, <code>tam.posix</code></td><td>Subprocess execution, a parallel worker pool, a PTY driver, and shell quoting/tokenizing.</td></tr>
+<tr><td><code>tam.re</code></td><td><code>ffi</code>, <code>bit</code></td><td>Wrapper over libpcre2-8 with Python-style semantics (lookbehinds, alternation, backreferences, flags).</td></tr>
+</table>
+<p>The seven modules install together (<code>LUA_MODULES</code> in libtam&apos;s Makefile) to <code>$(PREFIX)/share/tamlinux/lua/tam/</code>. Two are pure Lua and portable to every interpreter above; five are LuaJIT-shaped and load only where <code>bit</code>/<code>ffi</code> exist — on this workstation measured as Lua 5.5 (distro build), tam-moon and LuaJIT, but not stock Lua 5.4.</p>
+<table>
+<tr><th>tam-pane embedded surface</th><th>Detail</th></tr>
+<tr><td>Libraries opened</td><td>base, coroutine, math, string, table, utf8 only. No <code>io</code>, <code>os</code>, <code>package</code> or <code>debug</code>; <code>dofile</code> and <code>loadfile</code> are set to nil; <code>print</code> is routed to the compositor log.</td></tr>
+<tr><td>Config file</td><td><code>$XDG_CONFIG_HOME/tam-pane/init.lua</code>, else <code>~/.config/tam-pane/init.lua</code>; loaded as text only — precompiled bytecode chunks are rejected.</td></tr>
+<tr><td><code>tp</code> table</td><td><code>config</code>, <code>idle_power</code>, <code>spawn</code>, <code>lock</code>, <code>capture</code>, <code>read_file</code>, <code>include</code>, <code>monitor</code>, <code>clear_monitors</code>, <code>focused_window</code>, plus <code>bind</code>/<code>unbind</code>/<code>clear_binds</code>, <code>mouse_bind</code>/<code>mouse_unbind</code>, the <code>dsp</code> dispatcher table (<code>spawn</code>, <code>terminal</code>, <code>close</code>, <code>focus</code>, <code>reload</code>, <code>layout</code>, …), <code>on</code>/<code>off</code>/<code>clear_hooks</code>, and <code>rule</code>/<code>remove_rule</code>/<code>clear_rules</code>. It also carries <code>version</code>, <code>home</code> and <code>config_dir</code> strings.</td></tr>
+<tr><td>Config call budget</td><td>1,500 ms wall clock and 10,000,000 instructions (<code>TP_LUA_CONFIG_TIMEOUT_MS</code>, <code>TP_LUA_CONFIG_MAX_INSTRUCTIONS</code>)</td></tr>
+<tr><td>Callback budget</td><td>100 ms and 1,000,000 instructions per hook/rule callback; the hook counter runs every 10,000 instructions</td></tr>
+<tr><td>Memory</td><td>64 MiB (<code>TP_LUA_MEMORY_MAX = 64 &lt;&lt; 20</code>), refused only inside guarded calls — see How it works</td></tr>
+<tr><td>Read and spawn caps</td><td><code>tp.read_file</code>: 65,536 bytes by default, at most 1,048,576. <code>tp.spawn</code> argv: at most 64 entries. Rule subjects match at most 255 bytes.</td></tr>
+</table>
+
+<h3>How it works</h3>
+<p><strong>Standalone modules.</strong> The standard shape is one local table returned at the end (<code>local M = {}</code>, <code>function M.name()</code>, <code>return M</code>), private helpers kept local, no <code>module()</code>, no global exports, no manual writes to <code>package.loaded</code>. Imports are inert: reading <code>arg</code>, printing results and setting the exit status belong to the entry point, so a module can be loaded by a test without running the program. Dependencies stay acyclic, imports happen at file scope or one-time setup — never inside loops or per-event handlers — and the first <code>require</code> runs the file while later ones return the cached table, so module state is shared within one interpreter process and fresh in the next. The entry point (or launcher, or Make recipe) sets <code>package.path</code> before the first project import, resolving checkout roots from its own location or an explicit absolute path from Make; installed modules resolve the same dotted name under <code>$(PREFIX)/share/tamlinux/lua</code>. A privileged entry point runs its interpreter with <code>-E</code>, ignoring ambient Lua startup settings, and sets both paths to trusted absolute templates, with an empty <code>package.cpath</code> when no native module is needed.</p>
+<p><strong>The embedded sandbox.</strong> tam-pane creates one Lua 5.5 state (<code>luaL_newstate</code>, <code>src/lua.c</code>), opens only the safe libraries, nils <code>dofile</code>/<code>loadfile</code>, repoints <code>print</code> at its log, and registers the <code>tp</code> table. Configuration runs staged: the chunk fills a copy of the current settings, and only a chunk that finishes inside its budget commits it — a failed or aborted chunk leaves the running configuration untouched, which is why a reload with a broken <code>init.lua</code> keeps the old desktop rather than half-applying the new one.</p>
+<p><strong>The guard.</strong> Every config and callback call goes through <code>tp_lua_guarded_pcall</code>: a count hook every 10,000 instructions and a monotonic deadline are installed, the call runs under <code>lua_pcall</code>, and the previous hook and budgets are restored afterwards. Exceeding either budget raises from inside the hook (<code>execution timed out in …</code>, <code>execution exceeded instruction budget in …</code>) and a 1-instruction hook then keeps re-raising, so a nested <code>pcall</code> in the chunk cannot trap the abort and keep running. The same deadline is checked by the patched pattern matcher every 4,096 steps, because pattern matching runs in C where the count hook never fires. Memory is enforced in the allocator itself: inside a guarded call, growth past 64 MiB is refused, Lua turns the refusal into a not-enough-memory error, and the guard&apos;s <code>pcall</code> catches it as <code>Lua memory limit (64 MiB) reached</code>. Outside guarded calls nothing is refused — the host&apos;s own small pushes there are unprotected, and a memory error at that point would panic and abort the compositor.</p>
+<p><strong>Errors in standalone code.</strong> There is no host guard: a failed <code>require</code> or a runtime error stops the script with the interpreter&apos;s message and a non-zero exit, which is deliberate — tools report, entry points decide. Well-behaved modules therefore fail at import time with the searched paths named, and entry points either let that propagate or catch it with <code>pcall</code> and print their own diagnosis.</p>
+
+<h3>Quantities</h3>
+<p>Predicted from the sources, then measured 2026-12-21 on bosgame-tamlinux:</p>
+<pre class="session">
+$ lua -v; lua5.4 -v; luajit -v; tam-moon -v
+Lua 5.5.1  Copyright (C) 1994-2026 Lua.org, PUC-Rio
+Lua 5.4.9  Copyright (C) 1994-2026 Lua.org, PUC-Rio
+LuaJIT 2.1.1795877850 -- Copyright (C) 2005-2026 Mike Pall. https://luajit.org/
+tam-moon 0.8.0  Lua 5.5.1  Copyright (C) 1994-2026 Lua.org, PUC-Rio
+$ lua -e 'print(pcall(require, "bit") and "bit: yes" or "bit: no")'
+bit: yes
+$ lua5.4 -e 'print(pcall(require, "bit") and "bit: yes" or "bit: no")'
+bit: no
+$ wc -l /usr/share/tamlinux/lua/tam/*.lua
+   97 /usr/share/tamlinux/lua/tam/cli.lua
+  322 /usr/share/tamlinux/lua/tam/json.lua
+  785 /usr/share/tamlinux/lua/tam/posix.lua
+  569 /usr/share/tamlinux/lua/tam/proc.lua
+  249 /usr/share/tamlinux/lua/tam/re.lua
+   94 /usr/share/tamlinux/lua/tam/sha256.lua
+  444 /usr/share/tamlinux/lua/tam/toml.lua
+ 2560 total
+</pre>
+<p>The seven installed <code>tam.*</code> modules total 2,560 lines (785 + 569 + 444 + 322 + 249 + 97 + 94 = 2,560). The learner example printed <code>Tag 2</code> under Lua 5.5, Lua 5.4 and tam-moon; <code>tam.sha256</code> printed <code>ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad</code> for <code>"abc"</code>, matching <code>printf abc | sha256sum</code> byte for byte; <code>tam.json</code> encoded <code>{ok = true}</code> as <code>{"ok": true}</code> under both stock <code>lua</code> and tam-moon, and failed to load under <code>lua5.4</code> at its <code>require("bit")</code> line. The tam-pane budgets are arithmetic from <code>include/tam-pane/lua.h</code>: 64 &lt;&lt; 20 bytes is 67,108,864 bytes = 64 MiB; a config chunk at the 1,500 ms deadline with a 10,000-instruction hook interval is checked at most every 10,000 of its 10,000,000 instructions.</p>
+
+<h3>Advanced usage</h3>
+<p>For reference, not practice. A tam-pane configuration chunk in the shape of the shipped session defaults — one <code>tp.config</code> table, values computed by ordinary Lua before the call:</p>
+<pre class="code">
+tp.config{
+  gaps = 8,
+  border_width = 3,
+  focus_follows_mouse = true,
+  kb_layout = "us",
+  kb_options = "compose:caps",
+}
+</pre>
+<p>What is <em>not</em> available in that chunk, by construction: <code>io.open</code>, <code>os.execute</code> and <code>require</code> do not exist; reading a file goes through the capped <code>tp.read_file</code>, running a program through <code>tp.spawn</code> (at most 64 argv entries), and including another chunk through <code>tp.include</code>. The shipped defaults read <code>/etc/vconsole.conf</code> exactly that way.</p>
+<p>For a standalone tool that must not inherit a user&apos;s Lua startup files, the standard privileged shape is an interpreter invoked with <code>-E</code> and both paths set explicitly before the first import:</p>
+<pre class="session">
+$ lua -E -e 'package.path = "/usr/share/tamlinux/lua/?.lua"; package.cpath = ""; print(pcall(require, "tam.cli") and "tam.cli: loaded" or "tam.cli: failed")'
+tam.cli: loaded
+</pre>
+<p>And when speed or behaviour differs between runners, the caller — not the module — chooses: corpus Makefiles already do this with <code>CORPUS_LUA ?= $(or $(shell command -v tam-moon 2&gt;/dev/null),$(LUA))</code>, one source serving both interpreters.</p>
+
+<h3>Edge cases and failure catalog</h3>
+<dl>
+<dt><code>module 'bit' not found</code> / <code>module 'ffi' not found</code></dt>
+<dd>The runner lacks the LuaJIT compatibility libraries this build of Lua 5.5 and tam-moon happen to carry. Separating check: <code>lua -e 'print(pcall(require, "bit") and "bit: yes" or "bit: no")'</code> under the exact runner the tool uses. Pure-Lua modules (<code>tam.cli</code>, <code>tam.sha256</code>) load regardless; the five FFI/bit modules do not.</dd>
+<dt><code>attempt to index a nil value</code> on <code>io</code>, <code>os</code> or <code>package</code> in <code>init.lua</code></dt>
+<dd>Not a bug in your chunk: those libraries are never opened inside tam-pane. Read files with <code>tp.read_file</code>, run programs with <code>tp.spawn</code>, include chunks with <code>tp.include</code>.</dd>
+<dt><code>execution timed out in lua</code> / <code>execution exceeded instruction budget in lua</code></dt>
+<dd>The watchdog stopped the chunk at 1,500 ms (config) or 100 ms (callback), or at 10,000,000 / 1,000,000 instructions. A long loop, an accidentally unbounded pattern match, or work doing a whole session&apos;s setup in one callback all land here; the staged settings are discarded, so the previous configuration keeps running. The log carries the <code>lua: …</code> warning with the context name.</dd>
+<dt><code>Lua memory limit (64 MiB) reached</code></dt>
+<dd>Allocator refusals inside a guarded call, reported as a caught error rather than a crash. Building a very large table in a callback is the usual cause; the callback budget (100 ms) is normally reached first.</dd>
+<dt>Precompiled bytecode in <code>init.lua</code> is refused at load</dt>
+<dd>Config chunks load with mode <code>"t"</code> (text only, in <code>luaL_loadbufferx</code>). Bytecode produced by <code>luac</code> for another build would also be version-locked; ship the text.</dd>
+<dt><code>print</code> in <code>init.lua</code> never reaches a terminal</dt>
+<dd>tam-pane replaces <code>print</code> with its log function. Look in the compositor log; a missing terminal line is the sandbox working as designed.</dd>
+<dt>A module works in your checkout and fails installed (or the reverse)</dt>
+<dd>The search root differs: checkout entry points prepend their own tree, installed ones resolve <code>$(PREFIX)/share/tamlinux/lua</code>. Run the entry point from another directory, as the standard requires, before trusting it.</dd>
+</dl>
+
+<h3>Trade-offs</h3>
+<p><strong>Lua 5.5 standalone, LuaJIT-shaped libraries behind it, over one interpreter for everything.</strong> New tools and tests target stock Lua 5.5 and tam-moon from one source, portable and versioned with the system. The cost is the two-world reality measured above: five <code>tam.*</code> modules still need <code>bit</code>/<code>ffi</code>, which this workstation&apos;s Lua 5.5 happens to provide but stock Lua 5.4 does not — so "runs under lua" is a claim to check per runner, not per file.</p>
+<p><strong>Pure Lua where it suffices (<code>tam.cli</code>, <code>tam.sha256</code>), FFI where it does not (<code>tam.posix</code>, <code>tam.proc</code>, <code>tam.re</code>).</strong> Pure modules load everywhere and port by inspection; FFI modules reach the kernel and libpcre2 directly, at the price of runner dependence and C-shaped failure modes. The split is visible in the file headers, which is why they were kept.</p>
+<p><strong>Sandboxed embedding with budgets over open embedding.</strong> tam-pane&apos;s chunk cannot block the compositor: instruction and wall-clock budgets, a 64 MiB allocator ceiling enforced as a catchable error, staged commit-or-discard settings, and no file/process libraries by default. The cost is a smaller language for configuration — no <code>require</code>, no direct file or process access — with <code>tp.read_file</code>, <code>tp.include</code> and <code>tp.spawn</code> as the deliberate, capped crossings.</p>
+<p><strong>Caller-selected runner over per-module interpreter choice.</strong> Makefiles pick <code>tam-moon</code> or <code>lua</code> once (<code>CORPUS_LUA</code>, <code>LUA ?=
+lua</code>), so behaviour and speed can be compared across a whole tree by changing one variable. The cost is discipline: a module that secretly depends on one runner&apos;s <code>bit</code> breaks the comparison, which is why the standard tells authors to run their test suites under both.</p>
+
+<section class="quiz">
+<h3>Check yourself</h3>
+<details class="q open">
+<summary><i>Your init.lua loops forever building a table, yet the desktop stays responsive and keeps its old settings after reload. Which two mechanisms guarantee that?</i></summary>
+<p>One sound line: the watchdog&apos;s instruction/deadline budget aborts the chunk (and re-raises against nested pcall traps), and settings only commit when a chunk finishes inside budget — so the abort discards the staged copy and the running configuration is untouched.</p>
+</details>
+<details class="q open">
+<summary><i>tam.json loads under lua and tam-moon here but not under lua5.4. Is the module broken?</i></summary>
+<p>No: it requires LuaJIT&apos;s bit library at its first lines. This workstation&apos;s Lua 5.5 build and tam-moon provide bit; stock Lua 5.4 does not. The separating check is pcall(require, "bit") under each runner.</p>
+</details>
+</section>
+
+<h3>Sources</h3>
+<p>Owning sources at the commits named at the head of this section, cited where their claims are made above: tam-pane <code>src/lua.c</code> (safe libraries, guarded call, staged exec, default config path), <code>src/lua_bindings.c</code> (<code>tp.bind</code> family and the <code>dsp</code> table), <code>src/lua_events.c</code> (<code>tp.on</code>/<code>off</code>), <code>src/lua_rules.c</code> (<code>tp.rule</code> family) and <code>include/tam-pane/lua.h</code> (budgets and caps); libtam <code>Makefile</code> (<code>LUA_MODULES</code>, <code>LUADIR</code>) and <code>lua/tam/*.lua</code> (cli, sha256, json, toml, posix, proc, re); the Tamlinux Lua module standard (module shape, entry-point paths, <code>-E</code> for privileged entry points, Plan 73 retirement). Primary language source: <a href="bibliography/lua-5-5-manual.html">Lua 5.5 Reference Manual</a>. Background: <a href="programming/lua.html">Lua: a language for giving programs instructions</a> and <a href="tamlinux/development/tam-pane.html">tam-pane: compositor architecture</a>.</p>
+<p><strong>Open problems.</strong> Two records disagree with the code and were not followed here. The libtam module headers still call themselves "Pure LuaJIT" (json, posix, proc, re, toml) while the module standard says LuaJIT is retired across Tamlinux repositories and new standalone code targets Lua 5.5 — measured behaviour sits between the two texts: they run wherever <code>bit</code>/<code>ffi</code> exist, including this workstation&apos;s Lua 5.5 and tam-moon. And the standard&apos;s "run unchanged on 5.4" applies to portable source (the learner example qualifies); it does not make the <code>bit</code>/<code>ffi</code> modules load under stock 5.4. The practical frontier is those five modules: a future revision of this page is due when they are ported to pure Lua 5.5 or the retirement completes.</p>
+</section>
+
+<h2>Where next</h2>
+<ul>
+<li><a href="programming/lua.html">Lua: a language for giving programs instructions</a> — the language this surface runs.</li>
+<li><a href="tamlinux/development/tam-pane.html">tam-pane: compositor architecture</a> — the host whose sandbox is described above.</li>
+<li><a href="tamlinux/development/tam-atom.html">tam-atom (Ta): the Tamlinux toolkit</a> — the C toolkit beside Lua&apos;s compositor role.</li>
+<li><a href="tamlinux/troubleshooting.html">Tamlinux messages and what to do</a> — exact compositor and <code>tam</code> messages, by search.</li>
+</ul>
+</body>
+</html>

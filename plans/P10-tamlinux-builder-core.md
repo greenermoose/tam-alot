@@ -1,6 +1,6 @@
 # P10 · PH08 Tamlinux builder core
 
-**Status:** In progress. tam-pane architecture authored at corpus `0.180.0` (W81), Ta toolkit authored at corpus `0.181.0` (W82) and tam-last terminal authored at corpus `0.182.0` (W83), all awaiting non-author review and Fred acceptance. Remaining items: the Lua scripting surface, the plugin API, and building and debugging Tamlinux.
+**Status:** In progress. tam-pane architecture authored at corpus `0.180.0` (W81), Ta toolkit authored at corpus `0.181.0` (W82), tam-last terminal authored at corpus `0.182.0` (W83) and the Lua scripting surface authored at corpus `0.183.0` (W85), all awaiting non-author review and Fred acceptance. Remaining items: the plugin API, and building and debugging Tamlinux.
 
 ## Goal
 
@@ -46,6 +46,17 @@ named commit:
   open point).
 - **Lua scripting surface.** Lua 5.5 written to run unchanged on 5.4
   where the module standard says so, the API, errors and sandboxing.
+  **Authored at 0.183.0 (W85):** new Volume 1 `tamlinux/development/lua.html`
+  ladder sourced from libtam at `5f2fcec` (0.32.1), tam-pane at `708de55`
+  (0.8.47) and tam-moon 0.8.0 — the four interpreters on this workstation
+  measured per runner (stock Lua 5.5 here carries `bit`/`ffi`, stock 5.4
+  does not), the module standard (inert imports, entry-point
+  `package.path`, `-E` for privileged entry points), the seven shared
+  `tam.*` modules (two pure Lua, five needing `bit`/`ffi`), tam-pane's
+  sandboxed configuration surface (`tp` table, safe libraries only,
+  staged commit-or-discard, watchdog budgets), the stale LuaJIT-header
+  disagreement named on the page, hub row, a pointer row on
+  `programming/lua.html`, and two `neutral-keep` manifest rows.
 - **Plugin API.** Beyond the dock-widget page: lifecycle, permissions,
   versions, publishing, and one plugin built end to end.
 - **Building and debugging Tamlinux.** Grow, `make` and `make install`,

@@ -87,6 +87,7 @@
 <tr><td><code>luac(1)</code></td><td>Compiler</td><td>Produces bytecode for a matching Lua version</td></tr>
 <tr><td>C API</td><td>Host integration</td><td>Registers functions and exchanges values</td></tr>
 <tr><td>tam-pane</td><td>Compositor scripting target</td><td>Configuration through its Lua files with live reload</td></tr>
+<tr><td><a href="tamlinux/development/lua.html">Lua in Tamlinux</a></td><td>Tamlinux Lua surface</td><td>Interpreters, the module standard, shared tam.* modules and the tam-pane sandbox, in the development pages</td></tr>
 </table>
 <h3>How it works</h3>
 <p>An embedded interpreter exposes a stack-based C API. The host registers functions, loads a chunk, and calls it with arguments. <a href="glossary/c/concatenation.html">Concatenation</a> converts numbers to strings, while tables provide the main data structure for configuration.</p>

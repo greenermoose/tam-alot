@@ -3,12 +3,30 @@ WHATNOW
 What tam-alot is doing and what comes next. Read this first;
 revise it at the end of every session (work/README-work).
 
-Updated: 2026-12-21, with W84
+Updated: 2026-12-21, with W85
 
 STATE
 
   W84 planned a keyboard exercise in P15 alongside Tamlinux P40.
   No corpus or schedule change. Use verified defaults before authoring.
+
+  W85 (0.183.0) took PH08's fourth slice (P10,
+  Lua scripting surface): new Volume 1
+  tamlinux/development/lua.html ladder covering the
+  interpreters on this workstation (stock Lua 5.5.1,
+  Lua 5.4.9, LuaJIT 2.1, tam-moon 0.8.0), the module
+  standard, the seven shared tam.* modules (two pure
+  Lua, five needing bit/ffi, measured per runner:
+  this workstation's Lua 5.5 and tam-moon carry them,
+  stock 5.4 does not), and tam-pane's sandboxed Lua
+  5.5 configuration surface (tp table, safe libraries
+  only, staged commit-or-discard, watchdog budgets,
+  64 MiB allocator cap) at tam-pane 708de55 and
+  libtam 5f2fcec. Hub row, a pointer row on
+  programming/lua.html, two neutral-keep manifest
+  rows. Awaiting non-author review and Fred
+  acceptance; PH08's remaining items are the plugin
+  API and building/debugging.
 
   Phase B (W49, 0.166.9) synced the vendored linter from tam-bud's
   hardened corpus checks and fixed the real defects the stricter
@@ -538,11 +556,12 @@ NEXT
      (tam-pane architecture, W81, 0.180.0),
      second slice (Ta toolkit, W82, 0.181.0)
      and third slice (tam-last terminal, W83,
-     0.182.0) are authored and awaiting
-     non-author review and Fred acceptance.
-     Its remaining items, in P10 order: the
-     Lua surface, the plugin API, building
-     and debugging Tamlinux.
+     0.182.0) and fourth slice (Lua scripting
+     surface, W85, 0.183.0) are authored and
+     awaiting non-author review and Fred
+     acceptance. Its remaining items, in P10
+     order: the plugin API and building and
+     debugging Tamlinux.
   2. P24's two open points are deferred by Fred to when
      their work starts: help-link spelling with PH22
      stage 1 (after PH07), tester questions with the
