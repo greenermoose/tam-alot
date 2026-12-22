@@ -3,9 +3,12 @@ WHATNOW
 What tam-alot is doing and what comes next. Read this first;
 revise it at the end of every session (work/README-work).
 
-Updated: 2026-12-21, with W89
+Updated: 2026-12-22, with W90
 
 STATE
+
+  W90 (0.185.3) renamed LuaJIT to tam-moon in Lua file headers
+  across five repositories and updated the Lua page.
 
   W84 planned a keyboard exercise in P15 alongside Tamlinux P40.
   No corpus or schedule change. Use verified defaults before authoring.
@@ -598,6 +601,10 @@ W83 (0.182.0) took PH08's third slice (P10,
   pages taught do not exist.
 
 NEXT
+
+  -  tam-twig 0.4.33-0.4.35 serve notifications and draw the
+     on-screen display. Check them on a running desktop, then update
+     the pages that say they fail.
 
   1. PH07 (P09): every slice is accepted. What remains is the
      first-week walkthrough on a real install (who runs it, and on

@@ -1,0 +1,32 @@
+W90 LUA FILE HEADERS NAME TAM-MOON
+
+Date: 2026-12-22
+AI harness: Claude Code 2.1.355
+AI model: claude-sonnet-5-6
+Commits: 32bb1b2 and the commit adding this record
+Continues: W85
+
+GUIDANCE
+
+  Fred: "Fix the Lua headers. We're using tam-moon not LuaJIT now."
+
+DONE
+
+  - Rewrote header comments that named LuaJIT: libtam (json, posix,
+    re, toml; 0.32.2), tam-stem, tam-twig, tam-bud and here. No code
+    changed. proc.lua never named LuaJIT, though the Lua page said so.
+  - The five libtam modules load under tam-moon. libtam test-lua and
+    check-man pass.
+  - Lua page: removed the header disagreement (0.185.3). make check
+    passes here.
+
+FAILED
+
+  - tam-bud make check fails three test_lint_corpus tests, with or
+    without this change.
+
+HANDOFF
+
+  - tam-twig 0.4.33 to 0.4.35 add notifications and the on-screen
+    display to tam-dock. Pages that say they fail need checking on a
+    running desktop.
