@@ -154,3 +154,9 @@ REVIEWER BLOCK
   paths; it now links the messages page. (2) The limit
   said only silencing fails. No notification is delivered
   at all.
+
+ACCEPTANCE
+
+  Fred accepted this slice on 2026-12-22, reading the 0.185.2
+  build in the reader. The P09 walkthrough on a real install
+  is still to run.
