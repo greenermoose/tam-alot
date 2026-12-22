@@ -215,3 +215,8 @@ unchanged at HEAD 7710714 by diff), installed tree
 /usr/lib/tamlinux/current/share/tamlinux on
 bosgame-tamlinux, 2026-12-21; Lua 5.5.1 runner for
 registry and tam.json commands as printed.
+
+ACCEPTANCE
+
+  Fred accepted this slice on 2026-12-22, reading the 0.185.2
+  build in the reader.
