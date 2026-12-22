@@ -599,10 +599,9 @@ W83 (0.182.0) took PH08's third slice (P10,
 
 NEXT
 
-  1. PH07 (P09) and PH08 (P10) are fully authored and
-     reviewed. What remains is Fred's acceptance of each
-     slice not yet accepted, and the P09 acceptance
-     walkthrough on a real install.
+  1. PH07 (P09): every slice is accepted. What remains is the
+     first-week walkthrough on a real install (who runs it, and on
+     which host, is open in P09).
   -  Program faults met in W89, for their owning repos:
      tam upgrade --check prints an unknown stage;
      tam-reminder's helper path is missing;
@@ -620,8 +619,8 @@ NEXT
   rest on 2026-12-22. The P09 walkthrough on a real install has not
   run, so PH07 is not closed.
 
-  PH08: Fred accepted W81 (tam-pane), W82 (Ta), W83 (tam-last),
-  W85 (Lua) and W86 (plugin API) on 2026-12-22.
+  PH08 is closed: Fred accepted all six slices (W81-W83, W85-W87)
+  on 2026-12-22.
 
 WAITING FOR FRED
 

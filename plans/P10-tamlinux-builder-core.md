@@ -1,6 +1,6 @@
 # P10 · PH08 Tamlinux builder core
 
-**Status:** In progress. tam-pane architecture authored at corpus `0.180.0` (W81), Ta toolkit authored at corpus `0.181.0` (W82), tam-last terminal authored at corpus `0.182.0` (W83), the Lua scripting surface authored at corpus `0.183.0` (W85), the plugin API authored at corpus `0.184.0` (W86) and building and debugging Tamlinux authored at corpus `0.185.0` (W87), all reviewed pass with corrections at 0.185.2 (W89) and awaiting Fred acceptance. All six items are now authored; PH08 closes on Fred's acceptance.
+**Status:** Done. tam-pane architecture (W81, corpus `0.180.0`), Ta toolkit (W82, `0.181.0`), tam-last terminal (W83, `0.182.0`), Lua scripting surface (W85, `0.183.0`), plugin API (W86, `0.184.0`) and building and debugging Tamlinux (W87, `0.185.0`) were reviewed pass with corrections at `0.185.2` (W89). Fred accepted all six on 2026-12-22, closing PH08.
 
 ## Goal
 

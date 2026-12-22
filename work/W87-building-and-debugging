@@ -93,3 +93,8 @@ corpus-check passes (2292 pages assembled), make check-repo
 passes at 0.185.0 in both repos, this record and WHATNOW are
 written, and the commits carry only claimed paths with
 Co-authored-by, AI-Tool and AI-Model trailers.
+
+ACCEPTANCE
+
+  Fred accepted this slice on 2026-12-22, reading the 0.185.2
+  build in the reader. With it PH08 closed.
