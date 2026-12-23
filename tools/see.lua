@@ -52,7 +52,10 @@ function M.source_pages(roots)
     local pages = {}
     for i = 1, #roots do
         for _, f in ipairs(posix.walk_files(posix.join(roots[i], "knowledge"))) do
-            if is_page(f.rel) and not pages[f.rel] then pages[f.rel] = f end
+            if is_page(f.rel) and not pages[f.rel] then
+                f.root = roots[i]
+                pages[f.rel] = f
+            end
         end
     end
     return pages
@@ -63,6 +66,23 @@ function M.head_fields(text)
     local out = { text:match("<title>(.-)</title>") or "" }
     for tag in text:gmatch("<meta%s[^>]*>") do out[#out + 1] = tag end
     return table.concat(out, "\n")
+end
+
+-- Pages with uncommitted changes in a checkout, as a set of page paths.
+-- nil when git cannot say, for example in an unpacked archive.
+function M.uncommitted(root)
+    if not posix.exists(posix.join(root, ".git")) or not posix.which("git") then return nil end
+    local res = proc.run({
+        "git", "--no-optional-locks", "-C", root, "status", "--porcelain=v1", "-z",
+        "--no-renames", "--untracked-files=all", "--", "knowledge",
+    }, { capture = true, inherit_env = true })
+    if res.code ~= 0 then return nil end
+    local set = {}
+    for entry in (res.stdout or ""):gmatch("[^%z]+") do
+        local rel = entry:sub(4):match("^knowledge/(.+)$")
+        if rel then set[rel] = true end
+    end
+    return set
 end
 
 local function newer(a, b)
@@ -103,7 +123,7 @@ function M.plan(roots, dest, only, has_bud)
         local old = posix.read_file(posix.join(dest, rel))
         if old ~= text and ((only and #only > 0) or not indexed or newer(src.stat, indexed)) then
             plan.copy[#plan.copy + 1] = {
-                rel = rel, text = text, new = old == nil,
+                rel = rel, text = text, root = src.root, new = old == nil,
                 retitled = old ~= nil and M.head_fields(old) ~= M.head_fields(text),
             }
         end
@@ -172,6 +192,26 @@ local function print_list(items, format_item)
     if #items > M.LIST_LIMIT then print(string.format("  ... and %d more", #items - M.LIST_LIMIT)) end
 end
 
+-- Split copied pages by whether git holds them: uncommitted, committed, and
+-- unknown where git cannot say.
+function M.group(copied)
+    local groups, status = { uncommitted = {}, committed = {}, unknown = {} }, {}
+    for i = 1, #copied do
+        local item = copied[i]
+        if status[item.root] == nil then status[item.root] = M.uncommitted(item.root) or false end
+        local set = status[item.root]
+        local name = not set and "unknown" or (set[item.rel] and "uncommitted" or "committed")
+        groups[name][#groups[name] + 1] = item
+    end
+    return groups
+end
+
+local function print_pages(heading, items)
+    if #items == 0 then return end
+    print(heading)
+    print_list(items, function(item) return "tam show " .. item.rel:sub(1, -6) end)
+end
+
 function M.main(argv)
     local start = posix.monotonic()
     local opts = cli.parse(argv, {
@@ -213,7 +253,10 @@ function M.main(argv)
         print("The installed Guide already has every page as it is here.")
     else
         print(string.format("%d page(s) ready to see (%.2fs):", #plan.copy, posix.monotonic() - start))
-        print_list(plan.copy, function(item) return "tam show " .. item.rel:sub(1, -6) end)
+        local groups = M.group(plan.copy)
+        print_pages("Edited, not committed yet:", groups.uncommitted)
+        print_pages("Already committed; the installed copy was different:", groups.committed)
+        print_pages("Different from the installed copy:", groups.unknown)
     end
 
     local findings = M.lint(plan, dest)

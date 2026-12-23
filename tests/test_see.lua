@@ -10,6 +10,7 @@ package.path = script_dir .. "/../tools/?.lua;" .. script_dir .. "/../tools/lib/
     .. package.path
 
 local posix = require("tam.posix")
+local proc = require("tam.proc")
 local vendor = script_dir .. "/vendor"
 package.path = vendor .. "/?/init.lua;" .. vendor .. "/?.lua;" .. package.path
 local T = require("tam_test")
@@ -174,6 +175,29 @@ S.test("without tam-bud, only pages newer than the last full install count", fun
         local plan = see.plan({ f.alot }, f.dest, nil, false)
         T.eq(rels(plan), { "desktop/a.html" })
         T.eq(plan.deleted, {})
+    end)
+end)
+
+S.test("uncommitted edits are listed apart from committed pages", function()
+    T.with_tempdir(function(base)
+        local f = fixture(base)
+        local function git(...)
+            local res = proc.run({ "git", "-C", f.alot, "-c", "user.name=t", "-c", "user.email=t@example.invalid",
+                "-c", "commit.gpgsign=false", "-c", "core.hooksPath=/dev/null", ... }, { capture = true, inherit_env = true })
+            T.eq(res.code, 0, res.stderr)
+        end
+        put(f.alot, "knowledge/desktop/b.html", page("B", "committed later"))
+        git("init", "-q")
+        git("add", "knowledge")
+        git("commit", "-q", "-m", "pages")
+        put(f.alot, "knowledge/desktop/a.html", page("A", "edited"))
+        put(f.alot, "knowledge/desktop/new/c.html", page("C", "untracked"))
+        put(f.bud, "knowledge/index.html", page("Guide", "no git here"))
+        local ok, rc, out = run(args(f))
+        T.ok(ok, rc)
+        T.contains(out, "Edited, not committed yet:\n  tam show desktop/a\n  tam show desktop/new/c\n"
+            .. "Already committed; the installed copy was different:\n  tam show desktop/b\n"
+            .. "Different from the installed copy:\n  tam show index")
     end)
 end)
 

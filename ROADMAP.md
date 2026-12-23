@@ -2,7 +2,7 @@
 
 Tam-alot owns Volume 1 of the offline Tamlinux Guide.
 
-- **Current version:** `0.188.1` (branch `dev`)
+- **Current version:** `0.188.2` (branch `dev`)
 - **Progress:** PH01–PH06 and PH08 are done. PH07 has every slice accepted and waits only for a first-week walkthrough with the next clean install. On 2026-12-22 Fred put gaps first: CS01 (backup and restore) is done at 0.186.0, CS02 (Git) at 0.187.0, and CS03 (measurement and statistics) at 0.188.0, and the next work is CS04–CS06, in the order given in [P07](plans/P07-expert-corpus-program.md). PH09 is cut from 50 pages to 12. The phase tables below hold the detail.
 - **Goal (Fred, 2026-12-21):** empower a reader to become a PhD-level expert about anything they want to know about their Tamlinux workstation.
 - **Versioning:** VERSION continues the corpus version series.
@@ -170,7 +170,8 @@ Versions are assigned when work lands, under the shared-series rule
 | 0.186.0 | Backup and restore (CS01, W94): three new Volume 1 recovery ladders (what a backup is for; making a backup in practice with restic as the worked example, Borg and rsync compared, schedule and prune run; the restore drill with checksum proof, a timed restore and a damaged-copy check comparison), a Backup glossary entry, restic and BorgBackup bibliography entries, recovery hub rows, five neutral-keep manifest rows, and back-links from snapper, rollback, archives and the rescue path | Done (2026-12-22); non-author review pass with corrections, applied and rechecked (W94) |
 | 0.187.0 | Git (CS02, W95): four new Volume 1 ladders under programming/version-control/ (how Git remembers: objects, commits, branches and the index seen with git cat-file and git log --graph; everyday Git: status, diff, commit, branch, merge and a bare-remote push/clone loop; recovering work: restore, revert, reset and the reflog rescue drill with a hash self-check, warnings before every discarding command), a Git manuals bibliography entry, a programming hub row and a glossary back-link | Done (2026-12-22); non-author review pass with corrections, applied and rechecked (W95) |
 | 0.188.0 | Measurement and statistics (CS03, W96): three new Volume 1 research ladders (measuring something on your workstation: measurand, resolution, bias, noise and warm-up with a Lua 5.5 timing script run as printed; describing a set of timings: median, mean, spread and a text histogram over a measured 30-timing set recomputed from the printed list; uncertainty: standard error, confidence intervals, comparing two results and significance misuse, with whole launches shown to disagree by more than one launch's standard error because trials in a launch are not independent), five glossary entries (median, outlier, standard deviation, standard error, confidence interval), NIST e-Handbook and JCGM 100 bibliography entries, back-links from research practice, the new pages woven into the Research practice path, and three neutral-keep manifest rows | Done (2026-12-22); non-author review pass with corrections, applied and rechecked (W96) |
-| 0.188.1 | `make see` (W97): copies edited pages into the installed Guide so `tam` shows them in under a second, with no build; no page changed | Done (2026-12-23); Fred has not tried it yet |
+| 0.188.1 | `make see` (W97): copies edited pages into the installed Guide so `tam` shows them in under a second, with no build; no page changed | Done; tried by Fred 2026-12-23 |
+| 0.188.2 | `make see` lists uncommitted edits apart from committed pages the installed Guide did not have yet (W97) | Done (2026-12-23) |
 
 ### Phase PH09: Expert-depth pilot on 12 explanation pages (in progress) — [P11-expert-depth-pilot.md](plans/P11-expert-depth-pilot.md)
 

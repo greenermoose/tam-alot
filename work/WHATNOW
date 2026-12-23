@@ -7,7 +7,7 @@ Updated: 2026-12-23, with W97
 
 STATE
 
-  Corpus 0.188.1 on dev. PH01-PH06 and PH08 are done. Every PH07
+  Corpus 0.188.2 on dev. PH01-PH06 and PH08 are done. Every PH07
   slice is accepted.
 
   On 2026-12-22 Fred put gaps first. CS01, backup and restore, is
@@ -37,9 +37,9 @@ NEXT
 
 WAITING FOR FRED
 
-  - Try `make see` after editing a page (W97). The second half of that
-    plan, a one-page build under 3 seconds, is tam-bud work and
-    follows his trial.
+  - His word to start the second half of the W97 plan, a one-page
+    build under 3 seconds. It is tam-bud work. He has tried
+    `make see` and it works.
 
   - PH07's first-week walkthrough, with the next clean install.
     It holds up nothing else.
