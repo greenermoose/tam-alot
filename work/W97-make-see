@@ -63,7 +63,7 @@ FAILED
 
 HANDOFF
 
-  - Fred tried make see. On his word, the tam-bud half: C SHA-256 for
+  - Done in tam-bud W120, without the C SHA-256. The plan was: C SHA-256 for
     tam-moon, hashing each file once, a page cache in pieces, and
     installing only changed files. Target: one page under 3 s, output
     byte-identical to an uncached build.

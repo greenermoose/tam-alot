@@ -66,7 +66,7 @@ Everything runs in this checkout; you never need to run anything in tam-bud.
 | Command | What it does | When |
 | --- | --- | --- |
 | `make lint` | tam-alot's own linter: entities, glossary titles, first-mention links, quiz and risk markup. Seconds; needs no tam-bud. `PAGES=knowledge/x.html` limits it. | after every page |
-| `make corpus-check` | Assembles the whole Guide with `../tam-bud` and validates links, indexes, paths and rendering (about 30 seconds). | before every commit |
+| `make corpus-check` | Assembles the whole Guide with `../tam-bud` and validates links, indexes, paths and rendering (about 5 seconds after an edit, 40 the first time). | before every commit |
 | `make see` | Copies edited pages from both volumes into the installed Guide, so plain `tam show` displays them. Under a second; lists uncommitted edits apart from committed pages, and lints both as warnings. `PAGES=glossary/p/png.html` limits it, which matters when another session has edits here. Search and topic lists wait for `make install-corpus-dev`. | while writing |
 | `make preview PAGE=<topic>` | Shows a page as a reader sees it. | when writing |
 | `make check` | check-repo, unit tests and lint. | before committing tools or docs |

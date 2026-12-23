@@ -21,7 +21,8 @@ STATE
   12 (P11).
 
   0.188.1 adds `make see` (W97): it copies edited pages into the
-  installed Guide, so tam shows them without a build.
+  installed Guide, so tam shows them without a build. Full builds are
+  faster too (tam-bud W120, 0.188.3): about 2.4 seconds for one page.
 
 NEXT
 
@@ -36,10 +37,6 @@ NEXT
   it is not a CS slice.
 
 WAITING FOR FRED
-
-  - His word to start the second half of the W97 plan, a one-page
-    build under 3 seconds. It is tam-bud work. He has tried
-    `make see` and it works.
 
   - PH07's first-week walkthrough, with the next clean install.
     It holds up nothing else.
