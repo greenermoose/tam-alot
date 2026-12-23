@@ -3,11 +3,11 @@ WHATNOW
 What tam-alot is doing and what comes next. Read this first;
 revise it at the end of every session (work/README-work).
 
-Updated: 2026-12-22, with W96
+Updated: 2026-12-23, with W97
 
 STATE
 
-  Corpus 0.188.0 on dev. PH01-PH06 and PH08 are done. Every PH07
+  Corpus 0.188.1 on dev. PH01-PH06 and PH08 are done. Every PH07
   slice is accepted.
 
   On 2026-12-22 Fred put gaps first. CS01, backup and restore, is
@@ -19,6 +19,9 @@ STATE
   still has no teaching page on debugging with gdb, Wi-Fi or
   building an Arch package. The 50-page depth pilot is cut to
   12 (P11).
+
+  0.188.1 adds `make see` (W97): it copies edited pages into the
+  installed Guide, so tam shows them without a build.
 
 NEXT
 
@@ -34,10 +37,17 @@ NEXT
 
 WAITING FOR FRED
 
+  - Try `make see` after editing a page (W97). The second half of that
+    plan, a one-page build under 3 seconds, is tam-bud work and
+    follows his trial.
+
   - PH07's first-week walkthrough, with the next clean install.
     It holds up nothing else.
 
 WATCH OUT
+
+  - After `make see` the installed Guide is a mixture: its build id
+    ends in -edited until the next full install (W97).
 
   - Read AGENTS.md, then docs/corpus-traps.md for the traps that
     match your work.

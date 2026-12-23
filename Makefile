@@ -12,6 +12,9 @@
 # (tools/lint.lua: a vendored copy of tam-bud's engine plus a rules snapshot);
 # it needs no tam-bud checkout. `make lint-sync` refreshes the copy from BUD.
 #
+# `make see` copies edited pages into the installed Guide so `tam` shows them
+# at once. It builds, commits and bumps nothing (tools/see.lua).
+#
 # `make update` bumps and commits tam-alot's corpus version (reading
 # tam-bud/knowledge/version read-only when present).
 #
@@ -57,7 +60,7 @@ ASSEMBLE_CMD = $(if $(and $(BUD),$(wildcard $(BUD)/tools/assemble-corpus.lua)),\
         corpus-check _corpus-check corpus-check-all _corpus-check-all preview \
         tldr-index _tldr-index audit-glossary _audit-glossary \
         install _install install-corpus-dev _install-corpus-dev \
-        uninstall-corpus _uninstall-corpus clean _clean dev update \
+        uninstall-corpus _uninstall-corpus clean _clean see dev update \
         lint _lint lint-review _lint-review lint-sync _lint-sync \
         lint-sync-check _lint-sync-check manifests _manifests \
         keybindings _keybindings
@@ -65,6 +68,7 @@ ASSEMBLE_CMD = $(if $(and $(BUD),$(wildcard $(BUD)/tools/assemble-corpus.lua)),\
 help:
 	@printf 'tam-alot - Tamlinux Guide Volume 1\n\n'
 	@printf 'Targets:\n'
+	@printf '  see             Show edited pages in tam at once, without a build (PAGES=<page> ... to limit)\n'
 	@printf '  help            Show this help (default)\n'
 	@printf '  check           Run check-repo, unit tests, lint, manifest and keybinding checks\n'
 	@printf '  manifests       Check volume0-pages.tsv against Volume 0 (needs $$BUD)\n'
@@ -124,6 +128,7 @@ _test:
 		tests/test_archwiki_preprocess.lua \
 		tests/test_version_sync.lua \
 		tests/test_dev_tools.lua \
+		tests/test_see.lua \
 		tests/test_lint.lua \
 		tests/test_doc_refs.lua
 	@$(RUN_STAGE) "Library tests (tools/lib/)" $(LUA) tools/lib/test_lib.lua
@@ -261,6 +266,9 @@ clean:
 
 _clean:
 	@$(RUN_STAGE) "Remove build output" rm -rf "$(BUILD)"
+
+see:
+	@$(CORPUS_LUA) tools/see.lua --dest "$(DESTDIR)$(DATADIR)" $(if $(BUD),--bud "$(BUD)") $(foreach p,$(PAGES),--only "$(p)")
 
 dev:
 	@$(LUA) tools/dev.lua $(if $(DRY_RUN),--dry-run) $(if $(PREFIX),--prefix "$(PREFIX)") $(if $(BUD),--bud "$(BUD)")

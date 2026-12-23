@@ -1,0 +1,59 @@
+W97 MAKE SEE
+
+Date: 2026-12-23
+AI harness: Claude Code
+AI model: claude-opus-5-6
+Commits: the commit adding this record
+Continues: W96
+
+GUIDANCE
+
+  Fred: "When I edit a file in tam-alot I want to be able to run make
+  dev or some other make target and have it build quickly so I can see
+  the change." He asked for many approaches to be weighed, including a
+  separate command for browsing the Guide. Then, on the plan: "Start
+  the plan"
+
+WHAT WAS MEASURED (bosgame, 2,313 pages)
+
+  - The full build reassembles everything: 5.5 s with no edits, about
+    15 s to check one edited page, 46 s for an uncached check.
+  - About two-thirds of a one-page build is SHA-256 in plain Lua and
+    writing JSON caches.
+  - tam opens a page's HTML straight from the installed Guide. Only
+    search, lists and revision stamps come from the indexes.
+
+DONE
+
+  - tools/see.lua and the target `make see`: copy pages that differ
+    from the installed copy, from tam-alot and tam-bud; lint only
+    those, as warnings; report new, deleted and retitled pages as
+    needing make install-corpus-dev; mark the build id -edited.
+  - tests/test_see.lua, nine tests, in make test.
+  - On a scratch copy of the installed Guide: 0.47 s with one changed
+    page, 0.24 s with none.
+
+DECISIONS
+
+  - make dev keeps its meaning, the commit loop. The new target is
+    make see; Fred was asked about the name and has not objected.
+  - tam stays one command. Editing a page never compiles C, so a
+    separate Guide command would not make this faster.
+  - Not symlinks to the checkout: tam would show every session's
+    half-finished edits. Not a watcher: it would use power all day.
+  - Glossary section indexes are skipped. The assembler generates
+    them, so the checkout's copies always differ from the installed.
+  - Without tam-bud, installed pages can have links stripped, so only
+    pages newer than the last full install count as edited.
+
+FAILED
+
+  - The first profiling script did not set the tldr builder path; its
+    runs stopped early and were repeated.
+
+HANDOFF
+
+  - Fred tries make see. Then the tam-bud half: C SHA-256 for
+    tam-moon, hashing each file once, a page cache in pieces, and
+    installing only changed files. Target: one page under 3 s, output
+    byte-identical to an uncached build.
