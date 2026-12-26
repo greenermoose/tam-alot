@@ -3,12 +3,16 @@ WHATNOW
 What tam-alot is doing and what comes next. Read this first;
 revise it at the end of every session (work/README-work).
 
-Updated: 2026-12-23, with W97
+Updated: 2026-12-26, with W98
 
 STATE
 
-  Corpus 0.188.2 on dev. PH01-PH06 and PH08 are done. Every PH07
+  Corpus 0.190.0 on dev. PH01-PH06 and PH08 are done. Every PH07
   slice is accepted.
+
+  0.190.0 (W98) updates Tamlinux desktop terminology across Volume 1
+  glossary and desktop pages (display, desktop, workspace, dock, window,
+  backdrop, and tag 1-9) and docs/corpus-authoring.md.
 
   On 2026-12-22 Fred put gaps first. CS01, backup and restore, is
   done at 0.186.0 (W94), CS02, Git, at 0.187.0 (W95), and CS03,

@@ -177,6 +177,23 @@ Naming the developer:
   Historical Super/SUPER belongs only on `desktop/navigation/meta-key.html` and
   `glossary/m/meta.html` (D217). `lint-corpus.lua` rule `SUPER-MOD`
   enforces this.
+- Canonical Tamlinux desktop terms:
+  - **Display** (`glossary/d/display.html`) — a physical screen that your
+    computer can use to show images. A laptop by itself usually has one
+    display; connected to a separate monitor, it has two displays.
+  - **Desktop** (`glossary/d/desktop.html`) — the set of displays together
+    and everything they can show.
+  - **Workspace** (`glossary/w/workspace.html`) — what is showing on one
+    display. A workspace consists of a **dock** (bar) at the top or bottom of
+    the display (movable to top or bottom to suit your preference), zero or
+    more **windows** in which programs show information, and a **backdrop**
+    (what shows on a display behind the windows; it may show the Tamlinux
+    wallpaper and may also show menus).
+  - **Tag** (`glossary/t/window-tag.html`) — a number from 1 to 9 assigned
+    to windows and workspaces. Each workspace is set to a tag number and
+    shows windows matching that tag; if no windows match, it shows just the
+    dock and backdrop. Windows move from workspace to workspace by changing
+    their tag number or changing the tag number of the workspace.
 
 ## How a page teaches
 

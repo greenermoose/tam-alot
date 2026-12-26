@@ -2,8 +2,8 @@
 <html><head>
 <title>Workspace</title>
 <meta name="topic" content="glossary-workspace">
-<meta name="summary" content="Workspace: learning reference and next steps">
-<meta name="keywords" content="glossary-workspace, learning">
+<meta name="summary" content="Workspace: What is showing on one display—a dock, zero or more windows, and a backdrop, set to a tag number 1 to 9.">
+<meta name="keywords" content="glossary-workspace, workspace, display, dock, backdrop, window, tag, learning">
 <meta name="level" content="novice, learner, expert">
 <meta name="track" content="glossary">
 <meta name="parent" content="glossary/w/index.html">
@@ -12,11 +12,11 @@
 </head><body>
 <nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="glossary/index.html">Glossary A–Z</a> / <a href="glossary/w/index.html">Terms beginning with W</a> / Workspace</p></nav>
 
-<p>A workspace is a named or numbered group of windows that you can switch between to keep different tasks separated on the same screen.</p>
-<section data-level="novice"><p>Think of a workspace like having several clean desks in one room. You can keep your web browser on Desk 1 and your editor on Desk 2, and switch between desks with a shortcut instead of minimizing windows on one crowded screen.</p></section>
-<section data-level="learner"><p>In Linux window managers and compositors, viewing another workspace is different from moving the focused window to it: one changes what you see, while the other relocates the window without necessarily following it. On multi-monitor setups, also notice whether workspaces are bound to each monitor individually or can be pulled across screens.</p>
-<details class="q"><summary><i>If you switch to workspace 2 and a window you wanted stays on workspace 1, which action did you perform?</i></summary><p>You changed the active workspace view rather than moving the window; relocating the window requires a “move window to workspace” shortcut or action.</p></details></section>
-<section data-level="expert"><p>A compositor-managed grouping and visibility abstraction (or <code>_NET_CURRENT_DESKTOP</code> in X11 EWMH) whose output mapping and migration semantics depend on the compositor. In per-output models (such as Sway/i3), each workspace is bound to a <code>wl_output</code> and switching workspaces swaps the visible render tree on that output without altering client <code>xdg-shell</code> state; distinguish focus changes, container/window moves between workspaces, and whole-workspace moves across physical outputs.</p></section>
+<p>A workspace is what is showing on one <a href="glossary/d/display.html">display</a>.</p>
+<section data-level="novice"><p>A workspace consists of a <a href="glossary/d/dock.html">dock</a> (bar) at the top or bottom of the display (which you can move to the top or bottom to suit your preference), zero or more <a href="glossary/w/window.html">windows</a> in which programs show information, and a <a href="glossary/b/backdrop.html">backdrop</a> behind the windows that may show the Tamlinux <a href="glossary/w/wallpaper.html">wallpaper</a> and menus. Each workspace is set to a <a href="glossary/t/window-tag.html">tag</a> number from 1 to 9 and shows the windows tagged with that number; if no windows match that tag, the workspace shows just the dock and backdrop.</p></section>
+<section data-level="learner"><p>You can move windows from workspace to workspace in two ways: by changing a window's tag number, or by changing the tag number of the workspace. Changing the workspace's tag number changes what that display shows without altering any window's tag; changing a window's tag relocates that window to another tag.</p>
+<details class="q"><summary><i>What three parts make up a workspace on Tamlinux?</i></summary><p>A dock (at the top or bottom of the display), zero or more windows, and a backdrop behind the windows.</p></details></section>
+<section data-level="expert"><p>In <a href="glossary/t/tam-pane.html">tam-pane</a>, each active <code>wl_output</code> display holds a workspace view represented as a 9-bit tag mask. Windows whose tag masks intersect the display's active view mask are rendered between the background layer (backdrop) and the layer-shell dock surface. Multi-display desktop modes (set, mirror, independent) coordinate how tag numbers change across displays.</p></section>
 <p><a href="glossary/index.html">All glossary terms</a>; <a href="bibliography/index.html">reference sources</a>.</p>
-<h2>Learn more</h2><ul><li><a href="desktop/navigation/workspaces.html">Organizing windows and screens</a></li></ul>
+<h2>Learn more</h2><ul><li><a href="desktop/navigation/workspaces.html">Organizing windows and displays</a></li></ul>
 </body></html>
