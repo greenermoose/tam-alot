@@ -1,0 +1,18 @@
+W101-remove-backgrounds-previews
+
+Date: 2026-12-28
+Version: 0.191.2
+Plan: tamlinux P44-remove-backgrounds-and-previews (D364, D365)
+
+Prompt:
+  /plan Remove background and preview
+
+Changes:
+  - Rewrote background/wallpaper sections of knowledge/desktop/appearance/
+    (theming.html, themes.html, index.html), removing tam-theme-bg-* commands
+    and solid_png documentation.
+  - Updated knowledge/glossary/w/wallpaper.html and
+    knowledge/glossary/b/backdrop.html to reflect the subdued tree wallpaper
+    on empty backdrops (D364).
+  - Removed tam-menu-images from knowledge/desktop/apps/media.html.
+  - Verified with make check and make corpus-check (2,320 pages).

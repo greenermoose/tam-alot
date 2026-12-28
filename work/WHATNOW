@@ -3,9 +3,14 @@ WHATNOW
 What tam-alot is doing and what comes next. Read this first;
 revise it at the end of every session (work/README-work).
 
-Updated: 2026-12-28, with W100
+Updated: 2026-12-28, with W101
 
 STATE
+
+  0.191.2 on dev (W101, P44): updated appearance, media, and glossary pages
+  (theming, themes, appearance index, media, wallpaper, backdrop) to remove
+  theme background and preview guidance and reflect the subdued tree
+  wallpaper on empty backdrops (D364).
 
   0.191.1 on dev (W100): three pages on bar widgets say which are now
   applets from tam-lets (tam-dock 0.4.74).

@@ -217,23 +217,6 @@ for fg in ('foreground', 'muted', 'primary', 'accent', 'danger', 'info'):
 
 <p>Any token failing the 4.5:1 ratio halts execution before any file is written.</p>
 
-<h4>4. Direct binary <a href="glossary/p/png.html">PNG</a> synthesis without dependencies</h4>
-
-<p>To avoid adding large dependencies (such as Pillow or ImageMagick) to the Tamlinux scion, the theme engine generates solid wallpaper PNGs and preview swatches directly using Python&apos;s standard <code>struct</code> and <code>zlib</code> libraries:</p>
-
-<pre data-risk="read-only">
-def solid_png(color):
-    pixel = bytes.fromhex(color[1:])
-    def chunk(kind, data):
-        return struct.pack('!I', len(data)) + kind + data + struct.pack('!I', zlib.crc32(kind + data))
-    return (b'\x89PNG\r\n\x1a\n'
-            + chunk(b'IHDR', struct.pack('!IIBBBBB', 1, 1, 8, 2, 0, 0, 0))
-            + chunk(b'IDAT', zlib.compress(b'\x00' + pixel))
-            + chunk(b'IEND', b''))
-</pre>
-
-<p>This generates a valid 1&times;1 24-bit TrueColor PNG image with proper PNG headers, chunks, and <a href="glossary/c/crc-32.html">CRC-32</a> checksums in under 100 microseconds.</p>
-
 <h3>Future work for smaller code and higher efficiency</h3>
 
 <p>The current Tamlinux theme system is robust, but there are multiple paths to make it leaner and more efficient:</p>
@@ -259,10 +242,6 @@ def solid_png(color):
 <details class="q open">
 <summary><i>Why is renameat2 with RENAME_EXCHANGE superior to deleting an old directory and moving a new one in?</i></summary>
 <p>Deleting the old directory and moving the new one introduces a race window where the path does not exist. If any running application attempts to load an asset or read configuration during that window, it fails with a &ldquo;No such file or directory&rdquo; error. <code>RENAME_EXCHANGE</code> swaps the two directory inodes atomically in a single kernel operation, eliminating any missing-path window.</p>
-</details>
-<details class="q open">
-<summary><i>How does direct binary PNG generation in Python improve system leanness?</i></summary>
-<p>By using standard <code>struct</code> and <code>zlib</code> modules to write raw PNG chunks, Tamlinux generates solid wallpapers and color swatches without installing large third-party graphics libraries (like Pillow) or external image utilities (like ImageMagick), keeping the base rootstock and scion minimal.</p>
 </details>
 <details class="q open">
 <summary><i>What is the primary benefit of consolidating adapter shell scripts into the main engine?</i></summary>
