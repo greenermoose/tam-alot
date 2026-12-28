@@ -3,9 +3,12 @@ WHATNOW
 What tam-alot is doing and what comes next. Read this first;
 revise it at the end of every session (work/README-work).
 
-Updated: 2026-12-26, with W98
+Updated: 2026-12-28, with W100
 
 STATE
+
+  0.191.1 on dev (W100): three pages on bar widgets say which are now
+  applets from tam-lets (tam-dock 0.4.74).
 
   Corpus 0.190.0 on dev. PH01-PH06 and PH08 are done. Every PH07
   slice is accepted.

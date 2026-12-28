@@ -1,0 +1,19 @@
+W100 SOME BAR WIDGETS ARE APPLETS (0.191.1)
+
+Date: 2026-12-28
+AI harness: Claude Code 2.1.358
+AI model: claude-sonnet-5-6
+Commits: This record accompanies the change.
+
+GUIDANCE
+
+  Fred: "Plan: do the next work slice for tam-lets" then "Start the plan".
+
+DONE
+
+  - plugin-api.html, bar.html and the plugin glossary page no longer say
+    that every bar widget is compiled into tam-dock.
+
+NOT DONE
+
+  - The rest of the plugin-api page still describes tam-dock 0.4.32.
