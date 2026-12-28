@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Reach one keyboard action several ways</title>
+<meta name="kind" content="tutorial">
+<meta name="skills" content="desktop.novice, desktop.learner">
+<meta name="topic" content="keyboard-actions">
+<meta name="summary" content="Define a text signature once and insert it by held chord, built chord, sequence, search, or typed abbreviation">
+<meta name="keywords" content="keyboard, actions, macros, composer, sequence, abbreviation, tam-keys, tam-pane, tam-input, clipboard">
+<meta name="level" content="novice, learner, expert">
+<meta name="track" content="desktop">
+<meta name="parent" content="desktop/tasks/index.html">
+<meta name="prereqs" content="input">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="desktop/index.html">Desktop and applications</a> / <a href="desktop/tasks/index.html">Everyday desktop tasks</a> / Reach one keyboard action several ways</p></nav>
+
+<p>Define a text snippet once and insert it by held chord, one-handed built chord, sequence, search, or typed abbreviation &mdash; without overwriting your clipboard.</p>
+
+<section data-level="novice">
+<h2>One action, several ways to reach it</h2>
+<p>In Tamlinux, a keyboard action (such as a signature or short template) is defined once in a plain-text actions file. You do not need to memorize one hard-to-reach shortcut: you can trigger the same action by holding a chord, building it one key at a time, stepping through a short sequence, searching for it by name, or typing a short abbreviation.</p>
+
+<h3>Why it matters</h3>
+<p>Two-hand chords are fast when you remember them, while one-handed sequences and name search work when your other hand is busy or you forget the key. Because Tamlinux inserts the text directly into the focused editor, your clipboard stays untouched.</p>
+
+<h3>How to think about it</h3>
+<p>Think of the actions file as one catalog of named entries. <a href="glossary/t/tam-pane.html">tam-pane</a> reads it for desktop chords and sequences, <code>tam-input</code> reads it for typed abbreviations and templates, and <code>tam-keys</code> lets you search, preview, and edit every entry in one place.</p>
+
+<h3>New words</h3>
+<dl>
+<dt><a href="glossary/k/keybinding.html">Keybinding</a></dt>
+<dd>A chord or sequence that triggers a named action.</dd>
+<dt><a href="glossary/c/compose-key.html">Compose key</a></dt>
+<dd>A key (Menu by default, with Caps Lock opening the composer) that lets you type accented characters or build chords one step at a time.</dd>
+</dl>
+</section>
+
+<section data-level="learner">
+<h2>Exercise: insert a signature five ways, then cancel</h2>
+<p><strong>Goal:</strong> using only the keyboard, insert a sample signature by held chord, built chord, sequence, search, and typed abbreviation, and cancel a sequence or template cleanly.</p>
+<p><strong>Verified on:</strong> Tamlinux 0.8.11+ (<code>tam-pane</code> 0.9.3, <code>tam-twig</code> 0.4.50, <code>tam-keys</code> 0.3.3, <code>tam-atom</code> 0.6.20, <code>tam-clam</code> 0.5.0, <code>tam-balm</code> 0.4.4).</p>
+
+<aside class="first-time">
+<p>Open <code>tam-keys</code> with <code>Meta + K</code> to create or edit your own signature entry (for example with ID <code>signature</code>, held chord <code>Meta+Alt+m</code>, sequence <code>m s</code>, and abbreviation <code>:sig</code>). Personal entries live in <code>~/.config/tamlinux/actions</code>.</p>
+</aside>
+
+<ol>
+<li><strong>Held chord:</strong> focus an editor (such as a Ta text entry or <code>tam-edit</code>) and press <code>Meta + Alt + m</code>. Your signature appears directly in the editor, and whatever you last copied to the clipboard remains unchanged.</li>
+<li><strong>Built chord (one-handed):</strong> tap <code>Caps Lock</code> (or solo <code>Right Alt</code>) to open the composer, tap the modifiers and <code>m</code> one key at a time, and confirm. The same signature inserts without holding keys down together.</li>
+<li><strong>Sequence:</strong> open the composer, press <code>Enter</code> to enter Sequences, tap <code>m</code> then <code>s</code>. The overlay shows the steps so far and the available next keys.</li>
+<li><strong>Search in <code>tam-keys</code>:</strong> press <code>Meta + K</code>, type <code>signature</code> (or <code>:sig</code>) to filter by title, ID, or trigger, inspect which file defines it, and edit it in one place.</li>
+<li><strong>Typed abbreviation:</strong> in a Ta (<code>tam-atom</code>) text entry, type <code>:sig</code> followed by <code>Space</code>. The token is replaced in place with your signature. For a template entry such as <code>:note</code>, press <code>Tab</code> to move across fields and <code>Enter</code> to finish.</li>
+<li><strong>Cancel cleanly:</strong> press <code>Escape</code> at any point during a sequence or template to cancel without inserting or changing text (or <code>Alt + Shift</code> to close the Caps composer). The next key you type behaves normally.</li>
+</ol>
+
+<h3>Where each method works</h3>
+<ul>
+<li><strong>Tamlinux graphical editors (Ta / <code>tam-atom</code>, <code>tam-edit</code>):</strong> held chords, built chords, sequences, and typed abbreviations/templates all work.</li>
+<li><strong>Chromium and other third-party browsers:</strong> held chords and built chords work. Typed abbreviation expansion (<code>:sig</code>) is not supported in Chromium; use a chord instead.</li>
+<li><strong>Shell prompt (<code>tam-clam</code>):</strong> search and insert actions directly at the prompt. Multiline text inserts as a bracketed paste so lines are never executed accidentally.</li>
+<li><strong>Text console (<code>tam-balm</code> 0.4.4+):</strong> <code>Meta + Alt + &lt;key&gt;</code> inserts text macros from the same action files, refusing password prompts and sending multiline text as bracketed paste only when the program asks for it.</li>
+<li><strong>External input methods (IBus or Fcitx5):</strong> desktop chords and direct text insertion through <code>tam-pane</code> keep working even if <code>tam-input</code> is disabled or another input method is active.</li>
+</ul>
+
+<h3>What replaces the clipboard</h3>
+<p>Older macro tools copied text into the clipboard and pasted it, erasing what you had copied. On Tamlinux, <code>tam-pane</code> delivers macro text directly through Wayland text input (checked against window focus, sensitivity, and lock state in one step). Password fields and locked screens always refuse insertion. In terminals, multiline text uses bracketed paste so embedded newlines do not run commands.</p>
+
+<h3>Inspecting a conflict</h3>
+<p>Open <code>tam-keys</code> (<code>Meta + K</code>) to see every active action, its context, and any conflict or reason a trigger is unavailable. You can also check what an application reports for itself from a terminal:</p>
+<tam-sandbox
+  title="Try it: Check an application's active bindings"
+  prompt="alex@tamlinux:~ $ "
+  cwd="/home/alex"
+  lesson="plain"
+  goal="Inspect the effective bindings reported by tam-clif">
+  <tam-cmd match="tam-clif --binds" goal="true" hint="Each line prints context, key, action, and title separated by tabs."><out>default	Ctrl+q	quit	Quit
+default	g	guidance	Guidance
+messages	j	line-down	Line down</out></tam-cmd>
+  <tam-init>Try: tam-clif --binds</tam-init>
+  <tam-hint after="1">tam-keys reads this same --binds output to display application keys.</tam-hint>
+  <tam-hint after="2">The output is fixed teaching data; it does not modify your settings.</tam-hint>
+  <tam-fallback>Try tam-clif --binds (or type help).</tam-fallback>
+</tam-sandbox>
+<p>The sandbox shows fixed sample output; it does not read or change your system.</p>
+
+<h3>If it goes wrong</h3>
+<dl>
+<dt>A bad edit to <code>~/.config/tamlinux/actions</code></dt>
+<dd>Programs keep their last good action set and report the file and line of the mistake. Fix the line in <code>tam-keys</code> or your editor and reload; lock, emergency, and VT keys never depend on the actions file.</dd>
+<dt><code>:sig</code> does not expand in Chromium</dt>
+<dd>That is expected: use the held or built chord (such as <code>Meta + Alt + m</code>) in Chromium instead.</dd>
+<dt>Nothing inserts into a password field</dt>
+<dd>That is intentional: sensitive fields and locked screens refuse macro insertion and abbreviation expansion.</dd>
+</dl>
+
+<section class="quiz">
+<h3>Check yourself</h3>
+<p>Decide your answer before you reveal it.</p>
+<details class="q">
+<summary><i>Does inserting a macro with <code>Meta + Alt + m</code> overwrite your clipboard?</i></summary>
+<p>No. <code>tam-pane</code> inserts the text directly into the focused editor without touching the clipboard.</p>
+</details>
+<details class="q">
+<summary><i>How do you cancel an in-progress sequence or template?</i></summary>
+<p>Press <code>Escape</code>. Your next keystroke types normally.</p>
+</details>
+<details class="q">
+<summary><i>Where do you edit personal keyboard actions and inspect conflicts?</i></summary>
+<p>In <code>tam-keys</code> (opened with <code>Meta + K</code>), which edits <code>~/.config/tamlinux/actions</code> safely.</p>
+</details>
+</section>
+</section>
+
+<section data-level="expert">
+<h2>Action layers and dispatch rules</h2>
+<p>All participating programs read the same line-based action format through <code>libtam-actions</code>: system drop-ins under <code>share/tamlinux/actions.d/</code>, local drop-ins under <code>$XDG_DATA_HOME/tamlinux/actions.d/</code>, and personal entries in <code>~/.config/tamlinux/actions</code>. Every program reports a content hash of its effective set so stale reloads are visible.</p>
+<table>
+<tr><th>Component</th><th>Responsibility</th></tr>
+<tr><td><code>libtam-actions</code></td><td>Parse, validate, layer, and atomically write action files without Wayland or <code>libxkbcommon</code></td></tr>
+<tr><td><code>tam-pane</code></td><td>Match desktop chords and sequences, show next keys, and insert chosen macro text directly into the focused editor</td></tr>
+<tr><td><code>tam-input</code></td><td>Handle Compose rules, typed token abbreviations, and template field navigation in eligible editors</td></tr>
+<tr><td><code>tam-keys</code></td><td>Search, inspect conflicts and application <code>--binds</code>, preview the composer, and edit personal entries</td></tr>
+<tr><td><code>tam-balm</code></td><td>Insert single-line or bracketed-paste text macros on the Linux text console</td></tr>
+</table>
+</section>
+
+<h2>Next</h2><p><a href="desktop/tasks/keyboard-touchpad.html">Turning the touchpad on or off and finding keyboard shortcuts</a> &mdash; shortcut viewer and input hardware controls.</p>
+<h2>Related</h2><ul><li><a href="desktop/input.html">Input Devices</a> &mdash; keyboard, pointer, and compositor input architecture.</li><li><a href="desktop/tasks/clipboard.html">Clipboard</a> &mdash; copying and pasting on the desktop.</li></ul>
+
+<h2>Sources and further reading</h2>
+<p>See the <a href="bibliography/index.html">bibliography</a> for external sources and background reading.</p>
+</body>
+</html>

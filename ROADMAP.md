@@ -2,7 +2,7 @@
 
 Tam-alot owns Volume 1 of the offline Tamlinux Guide.
 
-- **Current version:** `0.190.0` (branch `dev`)
+- **Current version:** `0.191.0` (branch `dev`)
 - **Progress:** PH01–PH06 and PH08 are done. PH07 has every slice accepted and waits only for a first-week walkthrough with the next clean install. On 2026-12-22 Fred put gaps first: CS01 (backup and restore) is done at 0.186.0, CS02 (Git) at 0.187.0, and CS03 (measurement and statistics) at 0.188.0, and the next work is CS04–CS06, in the order given in [P07](plans/P07-expert-corpus-program.md). PH09 is cut from 50 pages to 12. The phase tables below hold the detail.
 - **Goal (Fred, 2026-12-21):** empower a reader to become a PhD-level expert about anything they want to know about their Tamlinux workstation.
 - **Versioning:** VERSION continues the corpus version series.
@@ -173,6 +173,7 @@ Versions are assigned when work lands, under the shared-series rule
 | 0.188.1 | `make see` (W97): copies edited pages into the installed Guide so `tam` shows them in under a second, with no build; no page changed | Done; tried by Fred 2026-12-23 |
 | 0.188.2 | `make see` lists uncommitted edits apart from committed pages the installed Guide did not have yet (W97) | Done (2026-12-23) |
 | 0.190.0 | Desktop terminology update (W98): new glossary entries for display, desktop, dock, backdrop, and tag (workspace); updated workspace, window, wallpaper, tam-dock, displays, bar, and workspaces pages plus `docs/corpus-authoring.md` to standardize on displays, desktop, workspace, dock, windows, backdrop, and tags 1–9 | Done (2026-12-26) |
+| 0.191.0 | Keyboard actions lesson (KB29, W99): new Volume 1 `desktop/tasks/keyboard-actions.html` teaching how to insert a signature by held chord, built chord, sequence, `tam-keys` search, and `:sig` abbreviation, then cancel, with clipboard replacement, conflict inspection, and verified context boundaries | Done (2026-12-27) |
 
 ### Phase PH09: Expert-depth pilot on 12 explanation pages (in progress) — [P11-expert-depth-pilot.md](plans/P11-expert-depth-pilot.md)
 

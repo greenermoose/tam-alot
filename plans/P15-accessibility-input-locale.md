@@ -1,7 +1,7 @@
 # P15 · PH13 Accessibility, input methods and locale
 
-**Status:** Not started (corpus `0.169.7`). The Compose key page (0.169.0)
-covers one input path.
+**Status:** In progress (corpus `0.191.0`). The Compose key page (0.169.0)
+and the keyboard actions lesson (KB29, 0.191.0) are published.
 
 ## Goal
 
@@ -43,9 +43,9 @@ order](https://github.com/greenermoose/tamlinux/blob/dev/plans/P40-keyboard-acti
 covers the other repositories. If other work has taken a version, use the
 next free one and keep the KB number.
 
-### KB29 — Teach the keyboard lesson (set when it lands)
+### KB29 — Teach the keyboard lesson (0.191.0)
 
-- **Status:** todo
+- **Status:** done 2026-12-27, 0.191.0 ([W99](../work/W99-keyboard-actions-lesson))
 - **Who:** agent
 - **Needs:** KB13, KB15, KB22, KT4
 - **Claim:** one page under knowledge/desktop/, its hub and manifests

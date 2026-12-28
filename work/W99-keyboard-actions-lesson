@@ -1,0 +1,13 @@
+W99 — Keyboard actions lesson page (KB29, 0.191.0)
+Date: 2026-12-27
+
+Added `knowledge/desktop/tasks/keyboard-actions.html`, a keyboard-only
+exercise teaching how to insert a signature by held chord, built chord,
+sequence, `tam-keys` search, and `:sig` abbreviation, then cancel cleanly.
+
+Documents verified behavior only (including clipboard replacement via
+`tam-pane` direct text insertion, conflict inspection via `tam-keys` and
+`--binds`, prompt and `tam-balm` console behavior, external input methods,
+and the Chromium abbreviation deferral). Linked from
+`knowledge/desktop/input.html` and
+`knowledge/desktop/tasks/keyboard-touchpad.html`.
