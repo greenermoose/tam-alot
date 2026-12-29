@@ -18,7 +18,7 @@ WHERE THINGS ARE
   knowledge/    Volume 1 pages and curated tldr
   tools/        tldr indexing and optional Arch Wiki preparation
   patches/      Arch Wiki preparation notes and link corrections
-  tests/        Arch Wiki preparation tests
+  tests/        Guide, tool, and Arch Wiki preparation tests
   docs/         corpus authoring guides, templates, and curriculum plans
   work/         current handoff and AI-assisted work records
   ROADMAP.md    milestones and plan links
