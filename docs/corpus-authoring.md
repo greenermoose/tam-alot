@@ -69,7 +69,8 @@ to confirm it quickly.
 
 ## What the Guide writes and what it links
 
-The released Tamlinux desktop runs on an Arch rootstock, and the Arch Wiki
+Tamlinux runs on four Linux rootstocks: Alpine (preferred), Arch, Gentoo and
+Void. Name all four, in that order, where a page lists them. The Arch Wiki
 already documents generic Linux configuration well and keeps it current.
 Restating that material here creates pages that go stale. So (for a page
 about another rootstock, read "the Arch Wiki" as that rootstock's own
@@ -119,9 +120,9 @@ translation could be made from them without rewriting:
 | Tamlinux versions, candidate letters, stages | `tamlinux` repository: `VERSIONING.md`, `VERSION`, `deliveries/` | remembered numbers |
 | Packaging, pins, deployment | `tamlinux/components.lock`, `tamlinux/deliveries/`, `tam-bud/grow/` and its contracts; pinned Git sources built with `make` and `make install` | Nix, Home Manager, `tam-bundle`, `flake.nix`, `tamlinux-packages` paths |
 | Installed package versions | `pacman -Q <package>`; say which system you checked | |
-| Base-system and compositor direction | In the `tamlinux` repository: `README` (Desktop line), `plans/P33-northern-torch.md` (complete), `plans/P34-bear-swamp.md` and `ROADMAP.md`; the released desktop is Arch with `tam-pane` and `tam-dock`, while Hyprland and Quickshell are retired | calling `tam-pane` a trial, naming Hyprland as the released compositor, or naming Sway/wlroots as a Tamlinux plan |
+| Base-system and compositor direction | In the `tamlinux` repository: `README` (Desktop line), `plans/P33-northern-torch.md` (complete), `plans/P34-bear-swamp.md` and `ROADMAP.md`; the desktop is `tam-pane` and `tam-dock` on Alpine (preferred), Arch, Gentoo and Void, while Hyprland and Quickshell are retired | calling `tam-pane` a trial, naming Hyprland as the released compositor, or naming Sway/wlroots as a Tamlinux plan |
 | Compositor-owned window and workspace state | In the `tam-pane` repository: `include/tam-pane/tags.h`, `arch/data-structures.md`, `include/tam-pane/workspace.h`, `src/workspace.c`, `arch/wire-desktop-shell.md` and `arch/native-cutover.md`; read-only state with `tam-pane msg tags` | the live desktop's personal layout, Hyprland or Sway internals, or another distribution's workspace model |
-| Base-system trials on other rootstocks | `tamlinux/plans/P03-base-operating-system.md`; write a candidate rootstock as a trial or plan, never as current Tamlinux | remembered roles, an outside project's claims about Tamlinux, or microkernel research with no public source |
+| Base-system trials on other rootstocks | `tamlinux/rootstocks.json` and `tamlinux/plans/P03-base-operating-system.md`; the four supported ones are Alpine, Arch, Gentoo and Void, and there is no plan for a fifth | remembered roles, an outside project's claims about Tamlinux, or microkernel research with no public source |
 | Third-party tool flags | the tool's `--help` or manual page; if the tool is not installed, say it is optional and name its package | |
 | How agents work on Tamlinux | each repository's `AGENTS.md`; `tam-work --help` | |
 

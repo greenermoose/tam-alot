@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>Rootstocks: Arch, Void, and antiX</title>
+<title>Rootstocks: Alpine, Arch, Gentoo and Void</title>
 <meta name="topic" content="distros">
-<meta name="summary" content="Choosing the rootstock: Arch Linux today, Void Linux next, antiX Core as fallback">
-<meta name="keywords" content="distro, distros, distribution, arch, void, antix, debian, alpine, gentoo, base os, rootstock">
+<meta name="summary" content="Choosing the rootstock: Alpine Linux is preferred, and Arch, Gentoo and Void Linux work too">
+<meta name="keywords" content="distro, distros, distribution, alpine, arch, gentoo, void, base os, rootstock">
 <meta name="level" content="novice, learner, expert">
 <meta name="track" content="tamlinux">
 <meta name="parent" content="tamlinux/design/index.html">
@@ -12,64 +12,68 @@
 <meta name="paths" content="understand-design:3">
 </head>
 <body>
-<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="tamlinux/index.html">Tamlinux</a> / <a href="tamlinux/design/index.html">Design and philosophy</a> / Rootstocks: Arch, Void, and antiX</p></nav>
+<nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="tamlinux/index.html">Tamlinux</a> / <a href="tamlinux/design/index.html">Design and philosophy</a> / Rootstocks: Alpine, Arch, Gentoo and Void</p></nav>
 
-<p>A rootstock is the base operating system beneath Tamlinux; this page separates today’s working choice from the planned pilot and fallback.</p>
+<p>A rootstock is the base operating system beneath Tamlinux; this page names the four that Tamlinux supports and says which one to choose.</p>
 <section data-level="novice">
 <h2>What is a rootstock?</h2>
 <p>A <a href="glossary/l/linux.html">Linux</a> distribution provides the <a href="glossary/k/kernel.html">kernel</a>, system libraries, and core package manager that make a computer boot and run. Tamlinux builds its own desktop and tools on top of an underlying base distribution, which Tamlinux calls the <dfn><a href="glossary/r/rootstock.html">rootstock</a></dfn>.</p>
 <h3>Why it matters</h3>
-<p>Knowing which rootstock is current, planned, or kept as a fallback ensures that package, update, and recovery instructions always aim at the right underlying system.</p>
+<p>Tamlinux looks and works the same on all four rootstocks, but each installs packages and starts services in its own way. Knowing which one you have ensures that package, update, and recovery instructions aim at the right system.</p>
+<h3>Which one to choose</h3>
+<p>Choose <strong>Alpine Linux</strong> for a new computer. It is the preferred rootstock. <strong>Arch Linux</strong>, <strong>Gentoo Linux</strong> and <strong>Void Linux</strong> are supported too, so a computer that already runs one of them can keep it.</p>
 <h3>How to think about it</h3>
 <p>Think of the rootstock as the roots and trunk of a fruit tree, and the Tamlinux cultivar as the grafted branches on top. Keeping the two layers distinct makes it possible to change the base deliberately without redesigning the entire workstation.</p>
 <h3>New words</h3>
 <dl>
 <dt><a href="glossary/r/rootstock.html">Rootstock</a></dt>
-<dd>The underlying base operating system that Tamlinux builds upon (currently Arch Linux).</dd>
+<dd>The underlying base operating system that Tamlinux builds upon: Alpine, Arch, Gentoo or Void Linux.</dd>
 <dt><a href="glossary/c/cultivar.html">Cultivar</a></dt>
 <dd>A named Tamlinux workstation release built on top of a rootstock.</dd>
 </dl>
 </section>
 
 <section data-level="learner">
-<h2>Separate current, pilot and fallback</h2>
-<p><strong>Goal:</strong> filter a fixed rootstock list to find the working choice</p>
+<h2>Compare the four rootstocks</h2>
+<p><strong>Goal:</strong> filter a fixed rootstock list to find the preferred one</p>
 
 <tam-sandbox
   title="Try it: read the rootstock roles"
   prompt="you@tamlinux:~ $ "
   cwd="/home/alex"
   lesson="paths"
-  goal="Show only the current rootstock line">
+  goal="Show only the preferred rootstock line">
    <tam-fs>
     <dir name="/home/alex">
-      <file name="choices.txt" size="76">current  Arch Linux  pacman
-pilot    Void Linux  xbps
-fallback antiX Core  runit</file>
+      <file name="choices.txt" size="143">Alpine  OpenRC   apk      preferred
+Arch    systemd  pacman   supported
+Gentoo  OpenRC   Portage  supported
+Void    runit    xbps     supported</file>
     </dir>
   </tam-fs>
-   <tam-cmd match="grep &#x27;^current&#x27; choices.txt" goal="true" hint="The plan and fallback are separate lines; do not merge them into current state.">
-    <out>current  Arch Linux  pacman</out>
+   <tam-cmd match="grep preferred choices.txt" goal="true" hint="The last column says which rootstock is preferred.">
+    <out>Alpine  OpenRC   apk      preferred</out>
   </tam-cmd>
-  <tam-cmd match="cat choices.txt" hint="Read all three roles before filtering.">
-    <out>current  Arch Linux  pacman
-pilot    Void Linux  xbps
-fallback antiX Core  runit</out>
+  <tam-cmd match="cat choices.txt" hint="Read all four lines before filtering.">
+    <out>Alpine  OpenRC   apk      preferred
+Arch    systemd  pacman   supported
+Gentoo  OpenRC   Portage  supported
+Void    runit    xbps     supported</out>
   </tam-cmd>
-  <tam-init>Three fixed lines name a current base, a pilot target and a fallback.</tam-init>
-   <tam-hint after="1">The plan and fallback are separate lines; do not merge them into current state.</tam-hint>
-  <tam-hint after="2">Read all three roles before filtering.</tam-hint>
-  <tam-fallback>Try cat choices.txt, then grep ^current choices.txt.</tam-fallback>
+  <tam-init>Each fixed line names a rootstock, its init system, its package manager and its status.</tam-init>
+   <tam-hint after="1">The last column says which rootstock is preferred.</tam-hint>
+  <tam-hint after="2">Read all four lines before filtering.</tam-hint>
+  <tam-fallback>Try cat choices.txt, then grep preferred choices.txt.</tam-fallback>
 </tam-sandbox>
 <h3>What just happened</h3>
-<p>The current line names Arch Linux, while Void is the pilot and antiX Core the fallback. The output shown in this sandbox is a sample from fixed teaching data, not a reading from your machine. Selecting a pilot in a plan is not evidence that it is running on a host.</p>
+<p>The preferred line names Alpine, with OpenRC as its init system and <code>apk</code> as its package manager. The output shown in this sandbox is a sample from fixed teaching data, not a reading from your machine. Being preferred does not mean it is the one running on your computer.</p>
 <h3>Try it</h3>
-<p>Read all three lines, then filter for pilot and explain why the result is not the current rootstock.</p>
+<p>Read all four lines, then filter for OpenRC and name the two rootstocks that use it. On your own computer, <code>cat /etc/os-release</code> names the rootstock you have.</p>
 <h3>If it goes wrong</h3>
 <p>If a design page and an installed report disagree, inspect the host; the report describes the machine.</p>
 <section class="quiz">
 <h3>Check yourself</h3>
-<details class="q"><summary><i>Does a planned pilot prove it is installed?</i></summary><p>No. A plan proposes a direction; host inspection supplies current evidence.</p></details>
+<details class="q"><summary><i>Alpine is preferred. Must a computer that runs Arch change to it?</i></summary><p>No. Alpine is the choice for new computers. Arch, Gentoo and Void are supported, so an existing installation can stay as it is.</p></details>
 </section>
 </section>
 
@@ -77,7 +81,7 @@ fallback antiX Core  runit</out>
 <section data-level="expert">
 <h2>Engineering trade-offs behind the choices</h2>
 
-<p>Arch supplies current kernels, Mesa, Qt and Wayland protocols through pacman, but its systemd-centred design conflicts with the long-term minimal-rootstock goal. Void offers independent packaging with xbps and runit; antiX Core is the systemd-free fallback for low-resource hardware. A microkernel base remains research, not a delivered target.</p>
+<p>The four differ in C library, init and packaging. Alpine is built on musl, and Arch and Gentoo here on glibc. Void comes with either, and Tamlinux uses its musl version. Arch uses systemd, Void uses runit, and Alpine and Gentoo use OpenRC. Alpine has a small base, which suits the goal of a minimal rootstock. Arch supplies very current packages through <code>pacman</code>. Gentoo’s Portage can compile each package with chosen features or install a binary one. Void packages independently with <code>xbps</code>. Testing on all four keeps Tamlinux from depending on one C library, init system or package manager. A microkernel base remains research, not a delivered rootstock.</p>
 
 <p><strong>Further reading in this topic:</strong> <a href="glossary/s/scion.html">scion</a> · <a href="glossary/h/host.html">host</a> · <a href="glossary/w/wayland.html">Wayland</a> · <a href="tamlinux/development/patches.html">Carried patches</a> · <a href="systems/init.html">Init and service supervision</a> · <a href="glossary/x/xbps.html">XBPS</a> · <a href="glossary/n/nix.html">Nix</a> · <a href="programming/c/libc.html">C standard libraries</a> · <a href="glossary/r/ram.html">RAM</a> · <a href="systems/operating-systems/index.html">Operating systems reference</a>.</p>
 </section>

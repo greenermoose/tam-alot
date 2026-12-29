@@ -14,7 +14,7 @@
 <nav aria-label="Breadcrumb"><p><a href="index.html">Guide</a> / <a href="paths/index.html">Learn step by step</a> / Understand the design</p></nav>
 
 <p>These readings explain how the parts of Tamlinux fit together.</p>
-<p>Fred uses <a href="glossary/r/rootstock.html">rootstock</a> for the base operating system (today Arch Linux) installed on a <a href="glossary/h/host.html">host</a>, and <a href="glossary/s/scion.html">scion</a> for Tamlinux's own software. Planned rootstock moves are under <a href="tamlinux/design/distros.html">distributions and rootstocks</a>.</p>
+<p>Fred uses <a href="glossary/r/rootstock.html">rootstock</a> for the base operating system (Alpine, Arch, Gentoo or Void Linux) installed on a <a href="glossary/h/host.html">host</a>, and <a href="glossary/s/scion.html">scion</a> for Tamlinux's own software. The four are compared under <a href="tamlinux/design/distros.html">distributions and rootstocks</a>.</p>
 <p><strong>Outcome:</strong> After this path, you can explain the boundaries between the rootstock, Tamlinux packages and a user session.</p>
 <p><strong>Prerequisites:</strong> none beyond reading</p>
 <p><strong>Time:</strong> About 60 minutes, including checkpoints and the capstone.</p>
@@ -26,7 +26,7 @@ list built-in help with <code>tam help</code>, or search this guide with
 <p><a href="tamlinux/design/philosophy.html?level=2">Philosophy</a> names the three commitments: free software, open standards and resource efficiency. <a href="hardware/energy/sustainability.html?level=2">Sustainability</a> turns the third into a practice: hardware longevity, less e-waste, and capability-based profiles rather than a new machine per release.</p>
 <section class="quiz"><h3>Check yourself</h3><details class="q"><summary><i>Which commitment makes a software choice a long-term hardware decision?</i></summary><p>Resource efficiency, read through sustainability: a heavier stack shortens the useful life of the machine it runs on.</p><p><strong>Expected sandbox state:</strong> No sandbox in this stage; no simulated files or output are expected.</p></details></section>
 <h2>Stage 2: Rootstocks and delivery</h2>
-<p><a href="tamlinux/design/distros.html?level=2">Rootstocks</a>: Arch Linux today, Void next and antiX Core as fallback, and why the base can move without changing what you use. Then <a href="systems/packages/packaging.html?level=2">how software is delivered</a>: distinguish rootstock packages, the user assembly and mutable settings.</p>
+<p><a href="tamlinux/design/distros.html?level=2">Rootstocks</a>: Alpine Linux, which is preferred, and Arch, Gentoo and Void, and why the base can differ without changing what you use. Then <a href="systems/packages/packaging.html?level=2">how software is delivered</a>: distinguish rootstock packages, the user assembly and mutable settings.</p>
 <section class="quiz"><h3>Check yourself</h3><details class="q"><summary><i>Does a user-generation rollback necessarily restore personal files?</i></summary><p>No. Mutable files need their own recovery method.</p><p><strong>Expected sandbox state:</strong> No sandbox in this stage; no simulated files or output are expected.</p></details></section>
 <h2>Stage 3: Trace a version</h2>
 <p><a href="tamlinux/development/package-versions.html?level=2">Trace a version</a>: distinguish a source revision from a selected package output. Then <a href="systems/packages/nix.html?level=2">Nix and Home Manager</a>: a description becomes an immutable store path, and modules become a switchable user generation.</p>

@@ -1,0 +1,22 @@
+W102-four-rootstocks
+
+Date: 2026-12-29
+Version: 0.191.3
+AI harness: Claude Code 2.1.358
+AI model: claude-opus-5-6
+
+Prompt:
+  "Do a sweep through all repos to check that we're correctly listing all
+  four rootstocks in our docs: Alpine Linux (our preferred rootstock),
+  Arch, Gentoo, and Void."
+
+Changes:
+  - Rewrote knowledge/tamlinux/design/distros.html. It called Arch
+    current, Void the pilot and antiX Core the fallback. It now compares
+    the four rootstocks and says which to choose (D317, D330, D350).
+  - Corrected the same statement on 22 other pages about the design,
+    init, packages, operating systems and glossary terms.
+  - docs/corpus-authoring.md tells authors to name all four.
+
+Checked against: tamlinux rootstocks.json and tamlinux-private DECISIONS.
+  make check and make corpus-check pass.

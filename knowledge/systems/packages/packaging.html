@@ -22,7 +22,7 @@
 
 <section data-level="novice">
 <h2>How is Tamlinux software packaged?</h2>
-<p>Software on Tamlinux comes from two clear layers: the underlying rootstock&apos;s native package manager (currently <code>pacman</code> on Arch Linux) installs ecosystem software, while Tamlinux&apos;s own bespoke programs and desktop <a href="glossary/f/file.html">files</a> are built and installed cleanly from pinned <a href="glossary/g/git.html">Git</a> source repositories.</p>
+<p>Software on Tamlinux comes from two clear layers: the underlying rootstock&apos;s native package manager (<code>apk</code> on Alpine Linux, <code>pacman</code> on Arch, Portage on Gentoo, <code>xbps</code> on Void) installs ecosystem software, while Tamlinux&apos;s own bespoke programs and desktop <a href="glossary/f/file.html">files</a> are built and installed cleanly from pinned <a href="glossary/g/git.html">Git</a> source repositories.</p>
 <h3>Why it matters</h3>
 <p>Before reporting a bug or planning an update, you need to know which layer owns a program and which exact version is installed. Read-only package queries let you inspect installed software safely without changing anything or needing administrator privileges.</p>
 <h3>How to think about it</h3>
@@ -56,7 +56,7 @@ Tamlinux Cultivar (Desktop &amp; Commands) --&gt; Make source install (/usr/bin,
 User Toolchains (Developer / Agent CLIs) --&gt; Mise (~/.local/share/mise)
 </pre>
 
-<p>Each command on your system should have one clear owner. Pacman owns the <dfn><a href="glossary/r/rootstock.html">rootstock</a></dfn> (the base operating system beneath the Tamlinux <dfn><a href="glossary/s/scion.html">scion</a></dfn>; currently Arch Linux, with plans to migrate to Void Linux and later explore a microkernel). Tamlinux builds and installs its own desktop and bespoke tools from pinned Git clones with <code>make</code> and <code>make install</code> (transitioning away from earlier bundle tools; <a href="glossary/n/nix.html">Nix</a> and Home Manager are retired). Fast-moving developer and agent CLIs are owned by <a href="glossary/m/mise.html">Mise</a>.</p>
+<p>Each command on your system should have one clear owner. The distribution’s package manager owns the <dfn><a href="glossary/r/rootstock.html">rootstock</a></dfn> (the base operating system beneath the Tamlinux <dfn><a href="glossary/s/scion.html">scion</a></dfn>; Alpine, Arch, Gentoo or Void Linux). Tamlinux builds and installs its own desktop and bespoke tools from pinned Git clones with <code>make</code> and <code>make install</code> (transitioning away from earlier bundle tools; <a href="glossary/n/nix.html">Nix</a> and Home Manager are retired). Fast-moving developer and agent CLIs are owned by <a href="glossary/m/mise.html">Mise</a>.</p>
 <h3>Explore: Query an installed package</h3>
 <tam-sandbox
   title="Try it: Query an installed package"
@@ -127,7 +127,7 @@ User Toolchains (Developer / Agent CLIs) --&gt; Mise (~/.local/share/mise)
 <tr><th>Architecture</th><th>Mechanism</th><th>Guarantees</th></tr>
 <tr><td>Tamlinux Source Install</td><td>/usr/lib/tamlinux/source/</td><td>Pinned Git commits built via <a href="glossary/m/make.html">Make</a>, verified by <a href="glossary/s/sha-256.html">SHA-256</a> manifest digest, with root-owned state and console rollback.</td></tr>
 <tr><td>Pacman DB</td><td>/var/lib/pacman/local/</td><td>Transactional package archives (.pkg.tar.zst) with strict file ownership checks.</td></tr>
-<tr><td><a href="glossary/x/xbps.html">XBPS</a></td><td>/var/db/xbps/</td><td>Atomic package state machine and binary transactions for the Void Linux target rootstock.</td></tr>
+<tr><td><a href="glossary/x/xbps.html">XBPS</a></td><td>/var/db/xbps/</td><td>Atomic package state machine and binary transactions on a Void Linux rootstock.</td></tr>
 <tr><td>Mise</td><td>~/.local/share/mise/</td><td>Per-directory or global tool version shims without root access.</td></tr>
 </table>
 

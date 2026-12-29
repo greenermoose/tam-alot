@@ -15,7 +15,7 @@
 
 
 <p>This page introduces versions of <a href="glossary/l/linux.html">Linux</a> that were built independently of larger projects.</p>
-<p>These systems were built independently rather than from a larger Linux family. Void Linux, a planned Tamlinux target <a href="glossary/r/rootstock.html">rootstock</a>, is one example. In Tamlinux, the rootstock is the base <a href="glossary/o/operating-system.html">operating system</a> installed on a <a href="glossary/h/host.html">host</a> beneath the Tamlinux <a href="glossary/s/scion.html">scion</a>. Currently Tamlinux uses Arch Linux as its rootstock, with plans to migrate to Void Linux in future versions and explore a microkernel beyond that.</p>
+<p>These systems were built independently rather than from a larger Linux family. Three of them are supported as a Tamlinux <a href="glossary/r/rootstock.html">rootstock</a>: Alpine Linux, which is preferred for new computers, Gentoo Linux and Void Linux. In Tamlinux, the rootstock is the base <a href="glossary/o/operating-system.html">operating system</a> installed on a <a href="glossary/h/host.html">host</a> beneath the Tamlinux <a href="glossary/s/scion.html">scion</a>. The fourth, Arch Linux, has <a href="systems/operating-systems/arch-family.html">its own page</a>.</p>
 
 <h2>Contents</h2>
 
@@ -46,7 +46,7 @@
 <li><strong>Kernel, init and C library:</strong> Linux, OpenRC, musl, with BusyBox for many basic commands.</li>
 <li><strong>Packages and releases:</strong> <code>apk</code>. Stable branches twice a year, and a rolling edge branch.</li>
 <li><strong>Known for:</strong> its very small size, which makes it a favorite base for containers.</li>
-<li><strong>Tamlinux role:</strong> evaluate, for how small a base can be and for portability.</li>
+<li><strong>Tamlinux role:</strong> preferred rootstock, for its small base. Tamlinux runs on it with musl and OpenRC.</li>
 </ul>
 
 <h2 id="chimera-linux">Chimera Linux</h2>
@@ -65,7 +65,7 @@
 <li><strong>Lineage:</strong> independent.</li>
 <li><strong><a href="glossary/i/init.html">Init</a> and C library:</strong> OpenRC or systemd; glibc or musl.</li>
 <li><strong>Packages:</strong> Portage builds software from recipes called ebuilds, with USE flags to choose which features each program is built with. Gentoo now also offers binary packages, so a machine need not compile everything.</li>
-<li><strong>Tamlinux role:</strong> evaluate, as the most configurable of the major distributions. Building everything from source is slow on older hardware.</li>
+<li><strong>Tamlinux role:</strong> supported rootstock, with glibc and OpenRC, and the most configurable of the four. Building everything from source is slow on older hardware, so Tamlinux uses its binary packages where it can.</li>
 </ul>
 
 <h2 id="kaos">KaOS</h2>
@@ -104,7 +104,7 @@
 <li><strong>Kernel, init and C library:</strong> Linux and runit, with a choice of glibc or musl; see <a href="systems/init.html">Init and service supervision</a> and <a href="programming/c/libc.html">C standard libraries</a>.</li>
 <li><strong>Packages and releases:</strong> rolling. <a href="glossary/x/xbps.html">XBPS</a> installs binary packages, and <code>xbps-src</code> builds them from source templates in a clean environment.</li>
 <li><strong>Reading offline:</strong> the <code>void-docs</code> package installs the Void Handbook.</li>
-<li><strong>Tamlinux role:</strong> target rootstock. The glibc profile is evaluated first. The musl profile is evaluated separately, because some software, such as the proprietary NVIDIA driver, does not support musl.</li>
+<li><strong>Tamlinux role:</strong> supported rootstock, with musl and runit. Some software, such as the proprietary NVIDIA driver, does not support musl.</li>
 </ul>
 
 <h2>Sources and further reading</h2>

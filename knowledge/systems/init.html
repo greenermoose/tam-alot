@@ -24,11 +24,15 @@
 <h3>Why it matters</h3>
 <p>Networking, logging, and many desktop helpers all run as managed services. Knowing which manager started a service—and how to check its status—prevents guesswork and unnecessary reboots when a background feature stops working.</p>
 <h3>How to think about it</h3>
-<p>Think of the kernel as the building&apos;s foundation and electricity, and init (on Arch-based Tamlinux, <dfn><a href="glossary/s/systemd.html">systemd</a></dfn>) as the building superintendent who opens every room in the right order each morning and checks on equipment that trips a breaker.</p>
+<p>Think of the kernel as the building&apos;s foundation and electricity, and init (OpenRC, runit or <dfn><a href="glossary/s/systemd.html">systemd</a></dfn>, depending on the rootstock) as the building superintendent who opens every room in the right order each morning and checks on equipment that trips a breaker.</p>
 <h3>New words</h3>
 <dl>
 <dt><a href="glossary/s/systemd.html">systemd</a></dt>
-<dd>The init and service manager used on Arch-based Tamlinux.</dd>
+<dd>The init and service manager on an Arch rootstock.</dd>
+<dt>OpenRC</dt>
+<dd>The service manager on an Alpine or Gentoo rootstock.</dd>
+<dt>runit</dt>
+<dd>The init and service manager on a Void rootstock.</dd>
 </dl>
 </section>
 
@@ -38,7 +42,7 @@
 <p><strong>Before you start:</strong> read-only <a href="glossary/c/command.html">commands</a> only.</p>
 <aside class="first-time"><p>Do not restart services while learning. Looking is enough.</p></aside>
 <h3>Mental model</h3>
-<p>Process ID 1 (init) starts the system and supervises services. On the current Arch <a href="glossary/r/rootstock.html">rootstock</a>, that manager is <strong>systemd</strong>. A planned Void rootstock uses <strong>runit</strong>. Seat access for graphics is a related but separate boundary (<code>logind</code> today; <code>seatd</code> on runit targets).</p>
+<p>Process ID 1 (init) starts the system and supervises services. On an Arch <a href="glossary/r/rootstock.html">rootstock</a>, that manager is <strong>systemd</strong>. Alpine and Gentoo use <strong>OpenRC</strong>, and Void uses <strong>runit</strong>. Seat access for graphics is a related but separate boundary (<code>logind</code> with systemd, <code>elogind</code> on the other three).</p>
 
 <tam-sandbox
   title="Try it: Explore command output"
@@ -59,7 +63,7 @@
 <p>Run <code>systemctl is-system-running</code> if available and record the word it prints.</p>
 <h3>If it goes wrong</h3>
 <dl><dt>command not found</dt><dd>You may not be on a systemd rootstock; stop and identify the init in use.</dd></dl>
-<aside class="tamlinux"><p><strong>On Tamlinux:</strong> systemd is current; runit is planned with a future Void rootstock. Keep shell tools free of hard systemd assumptions where practical.</p></aside>
+<aside class="tamlinux"><p><strong>On Tamlinux:</strong> the init belongs to the rootstock: OpenRC on Alpine and Gentoo, systemd on Arch, runit on Void. Keep shell tools free of hard systemd assumptions where practical.</p></aside>
 <section class="quiz"><h3>Check yourself</h3>
 <details class="q"><summary><i>Does finding systemctl prove every service is healthy?</i></summary><p>No. It only shows the tool is installed. Inspect specific units for health.</p></details>
 </section>
@@ -67,7 +71,7 @@
 <section data-level="expert">
 <h2>Units, seats and failure boundaries</h2>
 <p>systemd units, sockets and targets group work; the journal stores structured logs. A <a href="glossary/w/wayland.html">Wayland</a> compositor needs seat permission for <a href="glossary/d/drm.html">DRM</a> and input. On systemd systems <code>systemd-logind</code> grants seats; without systemd, <code>seatd</code> and <code>libseat</code> can. Restarting a login or display-related unit can end sessions—capture evidence first.</p>
-<p>Why runit is attractive on the target rootstock: simple <code>run</code> scripts, direct supervision, small footprint. That is design rationale, not a claim that your current host runs runit.</p>
+<p>Void’s runit uses simple <code>run</code> scripts and direct supervision, with a small footprint. OpenRC, on Alpine and Gentoo, runs service scripts in dependency order. Check which one your computer runs before you follow service instructions.</p>
 <section class="quiz"><h3>Check yourself</h3>
 <details class="q open"><summary><i>A greeter or desktop fails only after a service restart you triggered. What should your note include?</i></summary><p>The unit name, time, prior status evidence, and that the restart may have terminated sessions. Prefer read-only diagnosis before further restarts.</p></details>
 </section>

@@ -32,7 +32,7 @@
 </section>
 <section data-level="learner">
 <h2>Boot phases and runlevels</h2>
-<p>A boot phase describes part of the startup sequence. A runlevel is a configuration of services for a running system, traditionally identified by a number. The current Arch-based setup uses systemd targets to group units. Runit can also support named service sets called runlevels; its three initialization, operation and shutdown stages are a different use of the word stage. Neither runlevels nor targets are the firmware and bootloader sequence described above.</p>
+<p>A boot phase describes part of the startup sequence. A runlevel is a configuration of services for a running system, traditionally identified by a number. On an Arch rootstock, systemd uses targets to group units. OpenRC, on Alpine and Gentoo, uses runlevels. Runit can also support named service sets called runlevels; its three initialization, operation and shutdown stages are a different use of the word stage. Neither runlevels nor targets are the firmware and bootloader sequence described above.</p>
 </section>
 <section data-level="expert">
 <h2>Handoffs and evidence</h2>

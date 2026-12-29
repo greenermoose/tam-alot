@@ -16,7 +16,7 @@
 
 <p>This page explains what happens when your computer starts and where to look if startup fails.</p>
 <p>For the names and order of the <a href="systems/boot/boot-phases.html">boot phases</a>, start with the short overview.</p>
-<p>These exercises look at information without changing startup files. This page also describes tools used by the current Arch Linux system; another system may use different tools.</p>
+<p>These exercises look at information without changing startup files. This page also describes tools used on an Arch rootstock; Alpine, Gentoo and Void use some different ones.</p>
 <section data-level="novice">
 <h2>What happens when the computer starts?</h2>
 <p>Booting is the ordered handoff that turns a powered-off computer into a running workstation: motherboard firmware wakes up the hardware, a bootloader loads the Linux kernel and its early helpers, the root filesystem mounts, and login services start.</p>
@@ -95,7 +95,7 @@ that every kernel driver or storage device is healthy.</p></details>
 are in a container, live environment or the installed session. If the computer
 cannot start a terminal, record the last visible message and use
 <a href="systems/boot/boot-recovery.html?level=1">fallback orientation</a>.</p>
-<aside class="tamlinux"><p>The current Arch provider
+<aside class="tamlinux"><p>On an Arch rootstock, the boot provider
 uses <a href="glossary/l/limine.html">Limine</a>/mkinitcpio and snapshot synchronization. The product's native updater
 gates transactions on a separate boot-recovery handoff, then creates a Snapper
 checkpoint before the native transaction. A user-space or cultivar rollback alone does

@@ -19,11 +19,11 @@
 
 <h2>What the applications must fit</h2>
 
-<p>The survey judged applications against the planned platform, not the current
-Arch desktop:</p>
+<p>The survey judged applications against what all four
+<a href="glossary/r/rootstock.html">rootstocks</a> offer, not only Arch:</p>
 
 <table>
-<tr><td><strong>The planned base</strong></td><td>the target Void base runs runit and seatd without systemd, so applications must work without systemd user sessions or logind.</td></tr>
+<tr><td><strong>The base</strong></td><td>Alpine, Gentoo and Void run without systemd, so applications must work without systemd user sessions.</td></tr>
 <tr><td><strong>The Northern Torch desktop</strong></td><td><code>tam-pane</code> handles window placement and keyboard input. <code>tam-dock</code> supplies the bar and panels. Applications should accept server-side decorations and avoid background polling.</td></tr>
 </table>
 
