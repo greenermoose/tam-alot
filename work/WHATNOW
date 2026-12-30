@@ -12,34 +12,21 @@ STATE
   rewritten; antiX is no longer called a fallback. Pin it with tam-bud
   0.124.2.
 
-  0.191.2 on dev (W101, P44): updated appearance, media, and glossary pages
-  (theming, themes, appearance index, media, wallpaper, backdrop) to remove
-  theme background and preview guidance and reflect the subdued tree
-  wallpaper on empty backdrops (D364).
+  0.191.2 on dev (W101): appearance, media, and glossary pages updated
+  to remove theme background and preview guidance and reflect the
+  subdued tree wallpaper on empty backdrops.
 
   0.191.1 on dev (W100): three pages on bar widgets say which are now
   applets from tam-lets (tam-dock 0.4.74).
 
-  Corpus 0.190.0 on dev. PH01-PH06 and PH08 are done. Every PH07
-  slice is accepted.
+  PH01-PH06 and PH08 are done. Every PH07 slice is accepted.
+  CS01 (backup and restore), CS02 (Git), and CS03 (measurement and
+  statistics) are done. The corpus still has no teaching page on
+  debugging with gdb, Wi-Fi, or building an Arch package. The 50-page
+  depth pilot is cut to 12 (P11).
 
-  0.190.0 (W98) updates Tamlinux desktop terminology across Volume 1
-  glossary and desktop pages (display, desktop, workspace, dock, window,
-  backdrop, and tag 1-9) and docs/corpus-authoring.md.
-
-  On 2026-12-22 Fred put gaps first. CS01, backup and restore, is
-  done at 0.186.0 (W94), CS02, Git, at 0.187.0 (W95), and CS03,
-  measurement and statistics, at 0.188.0 (W96): three research
-  ladders timed with a Lua script run as printed, whose whole
-  launches disagree by more than one launch's standard error
-  because trials in a launch are not independent. The corpus
-  still has no teaching page on debugging with gdb, Wi-Fi or
-  building an Arch package. The 50-page depth pilot is cut to
-  12 (P11).
-
-  0.188.1 adds `make see` (W97): it copies edited pages into the
-  installed Guide, so tam shows them without a build. Full builds are
-  faster too (tam-bud W120, 0.188.3): about 2.4 seconds for one page.
+  `make see` copies edited pages into the installed Guide, so tam shows
+  them without a build (see WATCH OUT).
 
 NEXT
 
