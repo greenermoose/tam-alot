@@ -1,4 +1,4 @@
-#!/usr/bin/env lua
+#!/usr/bin/env lua5.5
 -- build-tldr-index.lua: Build knowledge/tldr/index.tsv from knowledge/tldr/pages/.
 --
 -- Each tldr Markdown page under pages/<platform>/<name>.md starts with:

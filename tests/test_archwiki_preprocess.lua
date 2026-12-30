@@ -1,4 +1,4 @@
-#!/usr/bin/env lua
+#!/usr/bin/env lua5.5
 -- test_archwiki_preprocess.lua: Tests for tools/build-archwiki-tam.lua pre-processor.
 
 local script_source = debug.getinfo(1, "S").source:match("^@(.*)$") or (arg and arg[0]) or "."

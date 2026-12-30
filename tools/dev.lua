@@ -1,4 +1,4 @@
-#!/usr/bin/env lua
+#!/usr/bin/env lua5.5
 -- dev.lua: Interactive developer loop for committing, testing, and installing tam-alot corpus edits.
 --
 -- Runs the corpus-lane workflow:

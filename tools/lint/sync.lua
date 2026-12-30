@@ -1,4 +1,4 @@
-#!/usr/bin/env lua
+#!/usr/bin/env lua5.5
 -- lint/sync.lua: refresh or check tam-alot's copy of the corpus linter.
 --
 -- Usage: lua tools/lint/sync.lua [--check] --bud DIR

@@ -1,4 +1,4 @@
-#!/usr/bin/env lua
+#!/usr/bin/env lua5.5
 -- lint.lua: tam-alot's corpus linter.
 --
 -- Usage: lua tools/lint.lua [--root DIR] [--review] [PAGE ...]

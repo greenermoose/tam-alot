@@ -1,4 +1,4 @@
-#!/usr/bin/env lua
+#!/usr/bin/env lua5.5
 -- see.lua: Put edited Guide pages where `tam` reads them, without a build.
 --
 -- Usage: lua tools/see.lua --dest DIR [--bud DIR] [--only PAGE]...

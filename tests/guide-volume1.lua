@@ -1,4 +1,4 @@
-#!/usr/bin/env lua
+#!/usr/bin/env lua5.5
 -- guide-volume1.lua: Standalone Volume 1 reader verification for tam-alot.
 -- Invoked by corpus_pipeline.lua during `make corpus-check BUD=` against the
 -- assembled standalone Volume 1 tree.

@@ -30,7 +30,7 @@
 #   9. Push to origin/dev
 #  10. Finish
 
-LUA     ?= lua
+LUA     ?= lua5.5
 CORPUS_LUA ?= $(or $(shell command -v tam-moon 2>/dev/null),$(LUA))
 TIMING  ?= 1
 export TIMING

@@ -1,4 +1,4 @@
-#!/usr/bin/env lua
+#!/usr/bin/env lua5.5
 -- build-archwiki-tam.lua: Pre-process arch-wiki-docs and arch-wiki-lite into compact tam-pager HTML.
 --
 -- Takes arch-wiki-docs (archive or html/en directory) and arch-wiki-lite

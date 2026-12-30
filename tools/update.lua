@@ -1,4 +1,4 @@
-#!/usr/bin/env lua
+#!/usr/bin/env lua5.5
 -- update.lua: Single-command corpus version bump and commit for tam-alot.
 -- Reads sibling tam-bud/knowledge/version read-only (if present) to compute
 -- the merged version, then updates and commits only inside tam-alot.
