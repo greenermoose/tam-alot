@@ -1,7 +1,10 @@
 # Bug Report: `make dev` Validation Errors in tam-alot
 
-- **Status:** Fix available
+- **Status:** Verified
 - **Fixed in:** 61b8548 (tam-alot), 707870c (tam-bud)
+- **Verified:** 2026-12-29, in tam-bud 0.124.2 and Guide 0.191.3, as shipped:
+  every page passes `make corpus-check` with 0 errors (173 before), and
+  `make corpus-tool-tests` passes, the six tests below included
 
 ## Summary
 `make dev` in tam-alot fails with validation errors when trying to build and test the corpus. The errors are not related to C source files (as initially suspected) but are validation failures in tam-bud's `build-index.lua` strict validation rules that tam-alot pages don't meet.
