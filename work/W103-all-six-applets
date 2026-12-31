@@ -1,0 +1,31 @@
+W103 ALL SIX BAR APPLETS IN TAM-LETS (0.191.4)
+
+Date: 2026-12-31
+AI harness: Antigravity CLI
+AI model: Gemini Helium (High)
+Commits: This record accompanies the change.
+
+GUIDANCE
+
+  Tamlinux 0.9 slice NB66c: make the Guide match the staged build where all
+  six migrated applets run in separate tam-lets processes.
+
+DONE
+
+  - knowledge/tamlinux/development/plugin-api.html: updated the novice
+    summary and the Helpers/Permissions notes for all six applets
+    (weather, tides, agents, sysinfo, monitor, and the clock calendar
+    panel) at tam-dock 0.4.78+ / 0.4.112 and tam-lets 0.3.1+ / 0.4.4,
+    including on-demand fred.monitor exit on close (tam-dock 0.4.103).
+    The 0.4.32 deep-dive reference table remains explicitly scoped.
+  - knowledge/tamlinux/development/plugins.html: updated "Develop a widget"
+    to distinguish core widgets and remaining helpers in tam-twig from the
+    six applets and migrated helpers in tam-lets.
+  - knowledge/desktop/navigation/bar.html: listed all six tam-lets applets.
+  - knowledge/glossary/p/plugin.html: updated the learner example to match
+    all six applets and noted tam-lets alongside tam-twig.
+
+NOT DONE
+
+  - The 0.4.32 reference table in plugin-api.html remains a historical
+    snapshot (noted in W100).

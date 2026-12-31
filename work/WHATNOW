@@ -3,9 +3,14 @@ WHATNOW
 What tam-alot is doing and what comes next. Read this first;
 revise it at the end of every session (work/README-work).
 
-Updated: 2026-12-29, with W102
+Updated: 2026-12-31, with W103
 
 STATE
+
+  0.191.4 on dev (W103): bar, plugin, plugin-api, and plugin glossary
+  pages match Tamlinux 0.9.5 (tam-dock 0.4.112, tam-lets 0.4.4): all six
+  applets including fred.monitor (on demand when omitted from the layout)
+  run from tam-lets, and helpers moved with them.
 
   0.191.3 on dev (W102): every page that lists rootstocks names Alpine
   (preferred), Arch, Gentoo and Void. The page on choosing one is
